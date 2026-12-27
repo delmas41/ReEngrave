@@ -1,0 +1,1287 @@
+"""ROADMAP 2.676 -- THE CASE BOOK, VERSION 1: a new rule is tried on Sean's answered bars, wrong and right, before any page is read.
+
+    python3 -m tools.omr.staged.case_book build  [--name NAME] [--read DIR/NAME ...]      # make the book from saved reads + his bar truth
+    python3 -m tools.omr.staged.case_book admit  [--name NAME] [--controls N]             # keep only the cases whose slice says what the page says
+    python3 -m tools.omr.staged.case_book run    [--name NAME] (--cause C02c | --drawer accidentals | --case ID ...) [--env OMR_X=1 ...]
+    python3 -m tools.omr.staged.case_book run    [--name NAME] --controls-whole [--env OMR_X=1 ...]   # every control, from the saved reads whole
+    python3 -m tools.omr.staged.case_book stale  [--name NAME]                            # the GATHER readers landed since each gather
+    python3 -m tools.omr.staged.case_book check-reference --read f078                     # the page-in-context reference vs the whole read (where it fits)
+    python3 -m tools.omr.staged.case_book fixture --case ID --out FILE.json.gz           # cut a test fixture of real rows from the book
+    python3 -m tools.omr.staged.case_book list   [--name NAME] [--refused]
+
+PATH: STAGED, a CHECKING TOOL ONLY. It decides nothing, changes no reader, verdict or byte of any exported file (`reach.NOT_A_STAGE`,
+`rule_kinds.INFRA`, `DERIVED_CHECK = True`). It runs the REAL deciding stages (`review.rerun.rebuild_gather` + `run_stages` +
+`export.to_musicxml` under `lane_report.traced_export`) over saved GATHER rows, in child processes with every `OMR_*` switch unset
+except the ones `--env` names.
+
+WHY (Sean, 2026-12-26): *"Could we find a way to use the information that we have about the mistakes to test what we build without reading
+pages?"* -- *"Yes plan it. If we are focusing on accidentals or ledger line notes I would like to focus just on those and do quick iterations
+before sending to a page read."* -- and to the plan: *"Yes build it"*. The plan: loss-ledger FINDINGS "THE CASE BOOK, THE PLAN".
+
+A CASE is one answered bar: his place (edition, page, system, staff, cell) and his bar number, and
+  * its SLICE: the saved GATHER rows the planner proved a bar needs -- its whole staff line, every staff at that bar, every `page/<its page>`
+    row, and the HEADER of every system of EVERY page of the read (all `staff/...` and `system/...` rows, the first bar's glyph and cell
+    rows), with every row those rows name (`closure`; without it the rebuild raises `DanglingRowId`). THE CARRY: a meter printed on an
+    earlier page is carried by the case's own rows (that page's staff rows and first bars are in the slice); nothing is injected. A case
+    whose slice does not reach the header the reference reached is NOT admitted, and is counted under that reason.
+  * the EXPECTED header (clef, key, meter in force at the bar in the reference's written file) -- an expectation the slice must reach again
+    itself, never a value handed to it;
+  * what the page DECIDED and WROTE for the bar (every written note and rest of it, the watched verdicts of its subjects), on the tree the
+    book was built on -- a SAME-TREE re-decide of the case's whole page IN CONTEXT (the page, and the headers of every other page of the
+    read), never the saved file (today's tree differs from it). The whole read itself is not the reference: re-decided whole, a three-page
+    Brahms read peaked at 7.1 GB (over the machine's 6 GB per job); where the whole read fits (Litolff f013, f078) `check_reference`
+    compares the page-in-context reference with it, bar by bar;
+  * for a wrong mark, the loss-ledger row and its CAUSE (`loss_ledger` on the same-tree re-decide; the cause by `cause_of`, the two drawers);
+  * a picture cut from the PDF, a bar and most of a staff of margin, for looking only; the gather's commit and the truth's commit.
+  Right or wrong is NEVER stored: it is scored from his truth on every run (`bar_truth.score_file`).
+
+TWO DRAWERS ONLY: `accidentals` (C02a a sign never read, C02b a sign read as another sign, C02c a sign bound to another note or left open,
+C02d an accidental not carried through a tie) and `noteheads` (C01 a head placed a line or space off). A bar of another cause is built only
+as a CONTROL, and only where it holds a right note of those two marks (a note with a printed sign bound to it; a far head the ledger readers
+looked at).
+
+ADMISSION (`admit`): a case is admitted only if its slice, re-decided, reproduces what the page (in context) decided and wrote for that bar -- every
+written note and rest (kind, pitch, value, blue, onset) and every watched verdict -- and reaches the expected header. Cases that do not are
+listed with the reason and never used. An empty comparison on both sides FAILS (`EmptyComparison`), never "agrees".
+
+THE THREE NUMBERS (`run`, unset against ON): reads X = his wrong marks of the cases' causes now right; changes right = his right marks now not
+right (must be 0, listed by bar); invents = a wrong writing ON has that unset had not (anything written that he did not answer as printed).
+One line per publisher, and a picture of every bar that changed with a thin box at each changed mark's own size. A plant or a switch that
+changes no written mark is reported as NO EFFECT, never as a pass.
+
+WHAT IT CANNOT SHOW: a new or changed GATHER reader (a GATHER reader is not run; version 2), anything the detector never boxed, bars outside
+the slice, pages with no truth, whole-movement carries beyond the read's pages, other publishers. One page read per lane stays the proof.
+
+THE BOOK lives machine-local (`library/_shared-records/case-book/<name>/`, never in git): `manifest.json`, `ref/<read>.json.gz` (the
+same-tree outcome per answered bar, the ledger rows), `ref/<read>.musicxml.gz`, `slices/<case>.ids.json.gz`, `pictures/<case>.png`,
+`runs/<stamp>/`.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import gc
+import gzip
+import json
+import os
+import pathlib
+import re
+import resource
+import subprocess
+import sys
+import tempfile
+import time
+import xml.etree.ElementTree as ET
+from fractions import Fraction
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
+
+#: An instrument, not a consumer: it names quantities of the saved read to REPORT and COMPARE them, never to decide.
+DERIVED_CHECK = True
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+LIB = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave/library")
+BOOK_ROOT = LIB / "_shared-records" / "case-book"
+DEFAULT_NAME = "v1"
+#: The four truth reads the book was first built from (ROADMAP 2.676; gathered 2026-12-25 on 9cf6723b0).
+FRESH_1225 = pathlib.Path("/private/tmp/claude-501/s/939606582134/scratchpad/fresh-1225")
+DEFAULT_READS = ("f013", "f0259", "f078", "br014")
+PUBLISHER = {"litolff": "Litolff", "litolff-fullsize": "Litolff", "brahms": "Breitkopf"}
+
+#: The verdict quantities a case's admission compares for every subject of its bar (the two drawers' deciders and what hangs on them).
+WATCH = ("accidental", "accidental_owner", "accidental_is_not_an_accidental", "notehead_position", "pitch", "clef", "duration",
+         "notehead_is_not_a_notehead")
+#: The quantities whose rows say a ledger reader looked at a far head (the planner's `cases.py`).
+FAR_QUANTITIES = ("far_head_ledger_position", "far_head_owner_ledger", "ledger_rung_ink", "off_staff_by_own_ink")
+#: The rows a plant of "the field the decider reads" moves for a hollow head (ROADMAP 2.676 plan: the half-note reader's own row).
+HALF_NOTE_READER_ROW = "half_note_heads_along_stem"
+HEAD_PLACE_ROWS = ("notehead_staff_position", "notehead_staff_position_ink")
+
+#: THE TWO DRAWERS: cause code -> (drawer, the cause in a musician's words). Ported from the ledger recount's `cause.py`
+#: (scratch `ledger-1224/cause.py`, 2026-12-24) for these causes only; every other first loss is `None` here.
+CAUSES = {
+    "C01": ("noteheads", "head placed a line or space (or more) off"),
+    "C02a": ("accidentals", "sign never read"),
+    "C02b": ("accidentals", "sign read as another sign"),
+    "C02c": ("accidentals", "sign bound to another note, or left open"),
+    "C02d": ("accidentals", "accidental not carried through a tie"),
+}
+DRAWERS = ("accidentals", "noteheads")
+
+_IDRE = re.compile(r"\b(?:obs|abs):\d+")
+
+
+class EmptyComparison(RuntimeError):
+    """Both sides of a comparison hold nothing: it proves nothing, so it FAILS (the planner's own control that passed while empty)."""
+
+
+# ───────────────────────────── 1. places ─────────────────────────────
+
+def place(subject: Optional[str]) -> Tuple[str, Tuple[int, ...]]:
+    """`glyph/1/0/2/1/10` -> ('glyph', (1, 0, 2, 1, 10)); a subject with no numbers -> (kind, ())."""
+    p = (subject or "").split("/")
+    nums: List[int] = []
+    for x in p[1:]:
+        if not x.lstrip("-").isdigit():
+            break
+        nums.append(int(x))
+    return p[0], tuple(nums)
+
+
+def in_bar(subject: Optional[str], key: Tuple[int, int, int, int]) -> bool:
+    k, n = place(subject)
+    return k in ("glyph", "cell") and n[:4] == tuple(key)
+
+
+def case_id(read: str, key: Tuple[int, int, int, int]) -> str:
+    return "%s.p%d.s%d.st%d.c%d" % ((read,) + tuple(key))
+
+
+def parse_case_id(cid: str) -> Tuple[str, Tuple[int, int, int, int]]:
+    m = re.fullmatch(r"(.+)\.p(-?\d+)\.s(\d+)\.st(\d+)\.c(\d+)", cid)
+    if not m:
+        raise ValueError("not a case id: %r" % cid)
+    return m.group(1), tuple(int(m.group(i)) for i in range(2, 6))
+
+
+# ───────────────────────────── 2. the slice ─────────────────────────────
+
+#: The slice levels. `book` is the one a case holds; `bar` and `cross` exist to show the admission control FAILING (a bar alone, and its
+#: staff line and bar column without the page's other headers, tell a false story: the plan's 3 of 9 / 0 of 5, and Brahms bar 8's D-flat).
+#: `page` is the REFERENCE: the case's whole page with the same headers of every other page (`book`'s carry) -- the whole read re-decided
+#: does not fit the machine for Brahms (a 3-page read peaked at 7.1 GB, 2026-12-26), so the reference is the page in context, and the
+#: build checks it against the whole read where the whole read fits (`check_reference`).
+LEVELS = ("bar", "cross", "book", "page")
+
+
+def keeps(key: Tuple[int, int, int, int], level: str):
+    """The predicate on a row's subject for one case's slice at `level` (before closure)."""
+    P, S, ST, C = key
+    if level not in LEVELS:
+        raise ValueError("slice level %r (one of %s)" % (level, ", ".join(LEVELS)))
+
+    def keep(sub: str) -> bool:
+        k, n = place(sub)
+        if k == "document":
+            return True
+        if not n:
+            return False
+        if level in ("book", "page"):          # every system's header on EVERY page of the read: its staff and system rows and its first bar
+            if k in ("staff", "system"):
+                return True
+            if k in ("glyph", "cell") and len(n) >= 4 and n[3] == 0:
+                return True
+        if n[0] != P:
+            return False
+        if k == "page" or level == "page":
+            return True
+        if len(n) < 2 or n[1] != S:
+            return False
+        if k == "system":
+            return True
+        if k == "staff":
+            return level != "bar" or (len(n) >= 3 and n[2] == ST)
+        if len(n) < 4:
+            return False
+        if level == "bar":
+            return n[2] == ST and n[3] == C
+        return n[2] == ST or n[3] == C
+    return keep
+
+
+def closure(seed: Iterable[dict], by_id: Dict[str, dict]) -> Tuple[List[dict], int]:
+    """`seed` with every row its rows name (value, detail, basis), to a fixed point: (rows sorted by id, rows added)."""
+    rows = {r["id"]: r for r in seed}
+    frontier = list(rows.values())
+    added = 0
+    while frontier:
+        want: Set[str] = set()
+        for r in frontier:
+            want.update(_IDRE.findall(json.dumps([r.get("value"), r.get("detail"), r.get("basis")], default=str)))
+        new = [by_id[i] for i in want if i not in rows and i in by_id]
+        for r in new:
+            rows[r["id"]] = r
+        added += len(new)
+        frontier = new
+    return sorted(rows.values(), key=lambda r: _row_no(r["id"])), added
+
+
+def _row_no(row_id: str) -> int:
+    try:
+        return int(str(row_id).split(":")[-1])
+    except ValueError:
+        return 0
+
+
+def slice_rows(rec: dict, key: Tuple[int, int, int, int], level: str = "book", by_id: Optional[Dict[str, dict]] = None) -> Tuple[dict, dict]:
+    """(the slice as a record, {seed, closure, rows}) for one case at `level`, cut from a saved GATHER record."""
+    if by_id is None:
+        by_id = rows_by_id(rec)
+    keep = keeps(key, level)
+    seed = [r for r in rec.get("observations", ()) if keep(r["subject"])] + [r for r in rec.get("abstentions", ()) if keep(r["subject"])]
+    rows, added = closure(seed, by_id)
+    return as_record(rows, rec.get("format")), dict(level=level, seed=len(seed), closure=added, rows=len(rows))
+
+
+def rows_by_id(rec: dict) -> Dict[str, dict]:
+    out = {r["id"]: r for r in rec.get("observations", ())}
+    out.update({r["id"]: r for r in rec.get("abstentions", ())})
+    return out
+
+
+def as_record(rows: Iterable[dict], fmt: Any = None) -> dict:
+    rows = list(rows)
+    return {"format": fmt, "verdicts": [], "observations": [r for r in rows if str(r["id"]).startswith("obs")],
+            "abstentions": [r for r in rows if str(r["id"]).startswith("abs")]}
+
+
+def select(rec: dict, ids: Iterable[str]) -> dict:
+    by = rows_by_id(rec)
+    return as_record((by[i] for i in sorted(set(ids), key=_row_no) if i in by), rec.get("format"))
+
+
+# ───────────────────────────── 3. the plant (a control that must be able to fail) ─────────────────────────────
+
+def plant(rec: dict, subject: str, quantity: str, delta: int = 1) -> Tuple[dict, int]:
+    """A copy of `rec` with `subject`'s `quantity` rows moved `delta` steps (a line or space each), as a changed reader would file them:
+    the value, and the detail fields that say the same place (`rounded`, `head_place_from_ink`; for the half-note reader's own row its
+    `heads[head].step`). Returns (record, rows moved); 0 rows moved is reported, never a pass."""
+    moved = 0
+    out_obs = []
+    for r in rec.get("observations", ()):
+        if r["subject"] == subject and r["quantity"] == quantity and isinstance(r.get("value"), (int, float)) and not isinstance(r.get("value"), bool):
+            d = dict(r.get("detail") or {})
+            for k in ("rounded", "head_place_from_ink"):
+                if isinstance(d.get(k), (int, float)):
+                    d[k] = d[k] + delta
+            if quantity == HALF_NOTE_READER_ROW and isinstance(d.get("heads"), list) and isinstance(d.get("head"), int) and d["head"] < len(d["heads"]):
+                hs = [dict(h) for h in d["heads"]]
+                hs[d["head"]]["step"] = hs[d["head"]]["step"] + delta
+                d["heads"] = hs
+            r = dict(r, value=r["value"] + delta, detail=d)
+            moved += 1
+        out_obs.append(r)
+    return dict(rec, observations=out_obs), moved
+
+
+# ───────────────────────────── 4. deciding and reading back ─────────────────────────────
+
+def decide(rec: dict) -> Tuple[dict, str, dict]:
+    """The real deciding stages over `rec`'s GATHER rows: (record json with verdicts, the traced MusicXML, the export report)."""
+    from .review import rerun as RR
+    from . import export as E, lane_report as L
+    log, _ = RR.rebuild_gather(rec)
+    RR.run_stages(log)
+    j, summ = log.to_json(), log.summary()
+    del log
+    with L.traced_export():
+        xml, report = E.to_musicxml({"record": j, "summary": summ})
+    release_spelled()
+    return j, xml, report
+
+
+def release_spelled() -> None:
+    """Let go of every finished Log. `record._SPELLED` (ROADMAP 2.249, speed only) keeps recently spelled bases up to 20M ids,
+    each entry holding its `LazyBasis` and through it the WHOLE `Log` it came from: one page-sized decide leaves its Log alive
+    (about 220 MB on a Litolff book slice), and a child deciding many cases grows by that per case until the 20M budget. Found
+    2026-12-26 by walking the referrers of a dead case's Log. Emptying the cache between decides changes no output (it is
+    re-spelled on the next read)."""
+    from . import record as R
+    R._SPELLED.clear()
+    R._SPELLED_IDS[0] = 0
+
+
+def written(xml: str, observations: Sequence[dict]) -> Dict[str, list]:
+    """{written glyph key: [kind, pitch, value type, blue, onset]} -- every note and rest the file writes, by the glyph it was written from."""
+    from . import lane_report as L
+    sym = L.parse_symbols(xml, L.glyph_boxes(observations))
+    return {h["rg"]: [h["kind"], h.get("pitch"), h.get("type"), h.get("blue"), str(h.get("onset"))] for h in sym["hosts"] if h.get("rg")}
+
+
+def headers_in_force(xml: str) -> Dict[str, dict]:
+    """{written glyph key: {clef, key, meter}} -- the header in force where each note or rest of the file stands (its part's last
+    `<attributes>` before it). What the written file says, not a verdict."""
+    out: Dict[str, dict] = {}
+    root = ET.fromstring(xml)
+    for part in root.iter("part"):
+        clef: Dict[str, str] = {}
+        key = meter = None
+        for m in part.findall("measure"):
+            for el in m:
+                if el.tag == "attributes":
+                    for c in el.findall("clef"):
+                        clef[c.get("number") or "1"] = "%s%s" % (c.findtext("sign") or "?", c.findtext("line") or "")
+                    k = el.find("key")
+                    if k is not None:
+                        key = k.findtext("fifths")
+                    t = el.find("time")
+                    if t is not None:
+                        meter = "%s/%s" % (t.findtext("beats"), t.findtext("beat-type"))
+                elif el.tag == "note" and el.get("rg"):
+                    st = el.findtext("staff") or "1"
+                    out.setdefault(el.get("rg"), dict(clef=clef.get(st) or clef.get("1"), key=key, meter=meter))
+    return out
+
+
+def bar_outcome(j: dict, xml: str, key: Tuple[int, int, int, int], wr: Optional[Dict[str, list]] = None,
+                hdr: Optional[Dict[str, dict]] = None) -> dict:
+    """What a decide wrote and decided for ONE bar: written notes/rests, the watched verdicts of its subjects, the header in force."""
+    wr = written(xml, j["observations"]) if wr is None else wr
+    hdr = headers_in_force(xml) if hdr is None else hdr
+    w = {rg: v for rg, v in wr.items() if in_bar(rg, key)}
+    v = {"%s|%s" % (x["subject"], x["quantity"]): [x["outcome"], json.dumps(x.get("value"), default=str, sort_keys=True), x.get("decider"),
+                                                    x.get("reason")]
+         for x in j["verdicts"] if x["quantity"] in WATCH and in_bar(x["subject"], key)}
+    hs = sorted({json.dumps(hdr[rg], sort_keys=True) for rg in w if rg in hdr})
+    return dict(written=w, verdicts=v, header=[json.loads(h) for h in hs])
+
+
+def compare(a: dict, b: dict) -> List[str]:
+    """The differences between two bar outcomes, as lines; `EmptyComparison` when both are empty (nothing written, nothing decided)."""
+    if not (a.get("written") or a.get("verdicts")) and not (b.get("written") or b.get("verdicts")):
+        raise EmptyComparison("both sides of the comparison are empty: nothing written and nothing decided in the bar")
+    out = []
+    for part in ("written", "verdicts"):
+        x, y = a.get(part) or {}, b.get(part) or {}
+        for k in sorted(set(x) | set(y)):
+            if x.get(k) != y.get(k):
+                out.append("%s %s: %s -> %s" % (part, k, x.get(k), y.get(k)))
+    if a.get("header") != b.get("header"):
+        out.append("header: %s -> %s" % (a.get("header"), b.get("header")))
+    return out
+
+
+# ───────────────────────────── 5. scoring against his truth (never stored) ─────────────────────────────
+
+def score_bar(xml: str, observations: Sequence[dict], plate: str, page: int, his_bars: List[dict], key: Tuple[int, int, int, int],
+              work: pathlib.Path) -> List[dict]:
+    """His items of ONE bar scored against a written file (`bar_truth.score_file`, paired by place through the file's own glyph boxes).
+    `his_bars` = his answered bars of the page (the whole page, so the scorer's arc edges are its own)."""
+    from . import bar_truth as BT
+    boxes = [o for o in observations if o.get("quantity") == "glyph_box" and place(o.get("subject"))[1][:1] == (page,)]
+    work.mkdir(parents=True, exist_ok=True)
+    rec = work / ("score.%d.%d.%d.%d.json" % tuple(key))
+    rec.write_text(json.dumps({"observations": boxes}, default=str))
+    try:
+        res = BT.score_file(xml, plate, [page], truth={(plate, page): his_bars}, record=rec)
+    finally:
+        rec.unlink()
+    return [dict(kind=i["kind"], sub=i["sub"], verdict=i["verdict"], truth=i.get("truth"), got=i.get("got"), flag=i.get("flag"))
+            for i in res["items"] if (i["page"], i["system"], i["staff"], i["cell"]) == tuple(key)]
+
+
+def three_numbers(rows: Sequence[dict]) -> dict:
+    """From per-case pairs of scored items (unset `a`, ON `b`, and the case's wrong `targets`): reads, changes right, invents, moved.
+    `EmptyComparison` if no item was scored on either side."""
+    n_a = sum(len(r["a"]) for r in rows)
+    n_b = sum(len(r["b"]) for r in rows)
+    if n_a == 0 and n_b == 0:
+        raise EmptyComparison("no item of his was scored on either side: the run compared nothing")
+    out = dict(cases=len(rows), items_unset=n_a, items_on=n_b, reads=0, changes_right=0, invents=0, other_moved=0, lists=collections.defaultdict(list))
+    for r in rows:
+        A = {(i["kind"], i["sub"]): i for i in r["a"]}
+        B = {(i["kind"], i["sub"]): i for i in r["b"]}
+        wrong_a = {(i["kind"], i["sub"], i.get("got")) for i in r["a"] if i["verdict"] == "wrong"}
+        for k in sorted(set(A) | set(B)):
+            a, b = A.get(k), B.get(k)
+            va, vb = (a or {}).get("verdict"), (b or {}).get("verdict")
+            if va == "right" and vb != "right":
+                out["changes_right"] += 1
+                out["lists"]["changes_right"].append("%s %s %s: right -> %s (%s)" % (r["case"], r["where"], k[1], vb, (b or {}).get("got")))
+            elif vb == "wrong" and (k[0], k[1], (b or {}).get("got")) not in wrong_a:
+                out["invents"] += 1
+                out["lists"]["invents"].append("%s %s %s %s: %s -> wrote %s" % (r["case"], r["where"], k[0], k[1], va, (b or {}).get("got")))
+            elif k[1] in r.get("targets", ()) and k[0] == "pitch" and va != "right" and vb == "right":
+                out["reads"] += 1
+                out["lists"]["reads"].append("%s %s %s: %s -> right" % (r["case"], r["where"], k[1], va))
+            elif va != vb or (a or {}).get("got") != (b or {}).get("got"):
+                out["other_moved"] += 1
+                out["lists"]["other_moved"].append("%s %s %s %s: %s %s -> %s %s" % (r["case"], r["where"], k[0], k[1], va, (a or {}).get("got"),
+                                                                                     vb, (b or {}).get("got")))
+    out["lists"] = dict(out["lists"])
+    return out
+
+
+# ───────────────────────────── 6. the cause (the two drawers) ─────────────────────────────
+
+def cause_of(row: dict) -> Optional[str]:
+    """The cause code of ONE loss-ledger first-loss row, for the two drawers only (None for any other cause). The words and the order are
+    the 12-24 ledger recount's (`cause.py`): a note one or more steps off is the head's place; an accidental-only loss is the sign's --
+    at EXPORT not carried through a tie, at `apply_printed_accidental` read as another sign, at an owner or not-an-accidental decider
+    bound elsewhere or left open, otherwise never read."""
+    if not row.get("first_loss", True):
+        return None
+    if row.get("kind") == "slash" or row.get("kind") == "clef" or any(w in str(row.get("reader") or "") for w in ("clef_carried", "clef_change")):
+        return None
+    loss, st, rd = row.get("loss"), str(row.get("stage") or ""), str(row.get("reader") or "")
+    if loss in ("note one step off", "note two or more steps off"):
+        return "C01"
+    if loss == "note: accidental only":
+        if st.startswith("EXPORT"):
+            return "C02d"
+        if "apply_printed_accidental" in rd:
+            return "C02b"
+        if "accidental_owner" in rd or "accidental_is_not" in rd:
+            return "C02c"
+        return "C02a"
+    return None
+
+
+def drawer_of(code: Optional[str]) -> Optional[str]:
+    return CAUSES[code][0] if code in CAUSES else None
+
+
+# ───────────────────────────── 7. pictures ─────────────────────────────
+
+def picture(pdf: pathlib.Path, page: int, box_px: Sequence[float], out: pathlib.Path, dpi_page: float = 600.0, dpi_out: int = 150,
+            marks: Sequence[Sequence[float]] = ()) -> pathlib.Path:
+    """The bar cut from the PDF (`clip`, never the page raster), with one bar and most of a staff of margin; `marks` = page-pixel boxes
+    drawn as thin boxes at their own size. For looking only."""
+    import fitz
+    x0, y0, x1, y1 = (float(v) for v in box_px)
+    w, h = x1 - x0, y1 - y0
+    k = 72.0 / dpi_page
+    doc = fitz.open(str(pdf))
+    try:
+        pg = doc[page]
+        clip = fitz.Rect(max(0, (x0 - w) * k), max(0, (y0 - 0.8 * h) * k), (x1 + w) * k, (y1 + 0.8 * h) * k) & pg.rect
+        pix = pg.get_pixmap(dpi=dpi_out, clip=clip, alpha=False)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        pix.save(str(out))
+    finally:
+        doc.close()
+    if marks:
+        from PIL import Image, ImageDraw
+        im = Image.open(out).convert("RGB")
+        dr = ImageDraw.Draw(im)
+        s = dpi_out / dpi_page
+        ox, oy = clip.x0 / k, clip.y0 / k
+        for b in marks:
+            dr.rectangle([(b[0] - ox) * s - 1, (b[1] - oy) * s - 1, (b[2] - ox) * s + 1, (b[3] - oy) * s + 1], outline=(208, 0, 0), width=1)
+        im.save(out)
+    return out
+
+
+# ───────────────────────────── 8. git: commits and stale readers ─────────────────────────────
+
+def _git(*args: str) -> str:
+    try:
+        return subprocess.run(["git", *args], cwd=str(ROOT), capture_output=True, text=True, timeout=60).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def gather_files() -> List[str]:
+    """The GATHER files of the staged path (`reach.STAGE_OF_FILE`)."""
+    from . import reach
+    return sorted("tools/omr/staged/" + f for f, st in reach.STAGE_OF_FILE.items() if st == "GATHER")
+
+
+def stale_lines(commit: Optional[str]) -> List[str]:
+    """Commits on the GATHER files since `commit` (the gather's tree): what a count on this gather lacks."""
+    if not commit:
+        return ["gather commit unknown: cannot say which GATHER readers it lacks"]
+    if not _git("cat-file", "-t", commit):
+        return ["gather commit %s is not in this repository" % commit[:10]]
+    log = _git("log", "--format=%h %ad %s", "--date=short", "%s..HEAD" % commit, "--", *gather_files())
+    return [l for l in log.splitlines() if l] or []
+
+
+def truth_commit(path: pathlib.Path) -> str:
+    return _git("log", "-1", "--format=%H", "--", str(path.relative_to(ROOT)) if path.is_absolute() else str(path))
+
+
+# ───────────────────────────── 9. the book on disk ─────────────────────────────
+
+def book_dir(name: str) -> pathlib.Path:
+    return pathlib.Path(os.environ.get("CASE_BOOK_ROOT") or BOOK_ROOT) / name
+
+
+def _wjson(path: pathlib.Path, obj: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix == ".gz":
+        with gzip.open(path, "wt") as fh:
+            json.dump(obj, fh, default=str)
+    else:
+        path.write_text(json.dumps(obj, indent=1, default=str))
+
+
+def _rjson(path: pathlib.Path) -> Any:
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt") as fh:
+            return json.load(fh)
+    return json.loads(path.read_text())
+
+
+def load_manifest(name: str) -> dict:
+    p = book_dir(name) / "manifest.json"
+    if not p.exists():
+        raise SystemExit("no case book %r at %s: run `python3 -m tools.omr.staged.case_book build --name %s` first" % (name, p.parent, name))
+    return _rjson(p)
+
+
+def du(path: pathlib.Path) -> int:
+    return sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
+
+
+# ───────────────────────────── 10. children (one process per read and arm: a clean switch set, memory given back) ─────────────────────────────
+
+def _clean_env(env: Dict[str, str]) -> Dict[str, str]:
+    e = {k: v for k, v in os.environ.items() if not k.startswith("OMR_")}
+    e.update(OMR_SURYA_KEEP_ALIVE="0", PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(ROOT))
+    e.update(env)
+    return e
+
+
+def run_child(job: dict, env: Optional[Dict[str, str]] = None, log=print) -> dict:
+    """Run one job in a fresh process (`_child`), its `OMR_*` switches exactly `env`; returns its result with `peak_rss_mb` and `seconds`."""
+    with tempfile.TemporaryDirectory(prefix="case_book.") as td:
+        jp, op = pathlib.Path(td) / "job.json", pathlib.Path(td) / "out.json"
+        jp.write_text(json.dumps(dict(job, out=str(op)), default=str))
+        t = time.time()
+        proc = subprocess.Popen([sys.executable, "-u", "-m", "tools.omr.staged.case_book", "_child", str(jp)], cwd=str(ROOT), env=_clean_env(env or {}),
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        tail: List[str] = []
+        for line in proc.stdout:
+            line = line.rstrip()
+            tail = (tail + [line])[-40:]
+            if line.startswith("[case_book]"):
+                log("    " + line[len("[case_book] "):])
+        rc = proc.wait()
+        if rc != 0 or not op.exists():
+            raise RuntimeError("case_book child %s exited %s:\n%s" % (job.get("op"), rc, "\n".join(tail)))
+        res = json.loads(op.read_text())
+        res["seconds"] = round(time.time() - t, 1)
+        res["peak_rss_mb"] = res.get("peak_rss_mb") or resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // 1048576
+        return res
+
+
+#: Cases per child process. Before `release_spelled` each re-decide left its whole `Log` alive (about 220 MB a case on Litolff, the
+#: holder `record._SPELLED`); with it one Log stays alive and the child still grows about 50 MB a case (the allocator keeping freed
+#: pages, measured 2026-12-26 over 5 cases: 876 -> 1192 MB), so a child still takes a batch and exits, giving the memory back.
+BATCH = 30
+
+
+def run_batched(job: dict, env: Optional[Dict[str, str]] = None, log=print, batch: int = BATCH) -> dict:
+    """`run_child` over `job["cases"]` in batches of `batch` (one fresh process each): the cases' results joined, the largest peak kept."""
+    cs = job["cases"]
+    out = dict(read=job.get("read"), cases=[], seconds=0.0, peak_rss_mb=0, children=0)
+    for i in range(0, len(cs), batch):
+        r = run_child(dict(job, cases=cs[i:i + batch]), env=env, log=log)
+        out["cases"] += r["cases"]
+        out["seconds"] = round(out["seconds"] + r["seconds"], 1)
+        out["peak_rss_mb"] = max(out["peak_rss_mb"], r["peak_rss_mb"])
+        out["children"] += 1
+    return out
+
+
+def _say(*a: Any) -> None:
+    print("[case_book]", *a, flush=True)
+
+
+def _rss_mb() -> int:
+    try:
+        import psutil
+        return int(psutil.Process().memory_info().rss // 1048576)
+    except Exception:       # noqa: BLE001 -- a measurement, never a decision
+        return -1
+
+
+def _peak_mb() -> int:
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1048576
+
+
+def _load_gathered(path: str) -> dict:
+    from .record_io import load_record
+    r = load_record(path)
+    rec = r.get("record", r)
+    rec["verdicts"] = []
+    return rec
+
+
+def _child(job_path: str) -> int:
+    job = json.loads(pathlib.Path(job_path).read_text())
+    op = job["op"]
+    res: Dict[str, Any]
+    if op == "ref":
+        res = _child_ref(job)
+    elif op in ("admit", "arm"):
+        res = _child_cases(job)
+    elif op == "whole":
+        res = _child_whole(job)
+    else:
+        raise SystemExit("unknown child op %r" % op)
+    res["peak_rss_mb"] = _peak_mb()
+    pathlib.Path(job["out"]).write_text(json.dumps(res, default=str))
+    return 0
+
+
+def _child_ref(job: dict) -> dict:
+    """THE SAME-TREE REFERENCE: the whole saved read re-decided on this tree; per answered bar what it wrote and decided and the header in
+    force; the loss ledger on it; the far / signed notes. Written once per read into the book."""
+    from . import lane_report as L, loss_ledger as LL, bar_truth as BT, red_bar_reasons as RBR
+    from .judged import _QUANTITIES as JQ
+    t = time.time()
+    full = _load_gathered(job["gathered"])
+    pages = job["pages"]
+    far = sorted({r["subject"] for r in full["observations"] if r["quantity"] in FAR_QUANTITIES and r["subject"].startswith("glyph/")
+                  and place(r["subject"])[1][0] in set(pages)})
+    rec, rinfo = slice_rows(full, (pages[0], 0, 0, 0), "page")
+    del full
+    _say("loaded %s p%s in context: %d rows (%.1fs, rss %d MB)" % (job["read"], pages[0], rinfo["rows"], time.time() - t, _rss_mb()))
+    from .review import rerun as RR
+    from . import export as E
+    log, _ = RR.rebuild_gather(rec)
+    del rec
+    gc.collect()
+    RR.run_stages(log)
+    j, summ = log.to_json(), log.summary()
+    del log
+    gc.collect()
+    t_dec = time.time() - t
+    with L.traced_export():
+        xml, report = E.to_musicxml({"record": j, "summary": summ})
+    _say("decided + exported %s (%.0fs, rss %d MB)" % (job["read"], time.time() - t, _rss_mb()))
+    obs = j["observations"]
+    wr = written(xml, obs)
+    hdr = headers_in_force(xml)
+    keys = [tuple(k) for k in job["keys"]]
+    outcomes = {"%d/%d/%d/%d" % k: bar_outcome(j, xml, k, wr, hdr) for k in keys}
+    signed = sorted({str(v.get("value")) for v in j["verdicts"] if v["quantity"] == "accidental_owner" and v["outcome"] == "decided" and v.get("value")})
+    boxes = {o["subject"]: (o.get("detail") or {}).get("bbox_page_px") for o in obs if o.get("quantity") == "glyph_box" and place(o["subject"])[1][:1] and
+             place(o["subject"])[1][0] in set(pages)}
+    # the ledger reads the arm files lane_report writes; written to a scratch folder, read, and removed
+    work = pathlib.Path(job["work"])
+    work.mkdir(parents=True, exist_ok=True)
+    stem = work / job["read"]
+    sym = L.parse_symbols(xml, L.glyph_boxes(obs))
+    cp = set(pages)
+    sym_out = dict(hosts=[h for h in sym["hosts"] if h["page"] is None or h["page"] in cp], loose=[d for d in sym["loose"] if d.get("page") is None or d["page"] in cp],
+                   unprinted=sym["unprinted"], red_bar_reasons=RBR.restrict(report["red_bar_reasons"], cp))
+    (work / (job["read"] + ".musicxml")).write_text(xml)
+    mini = {"observations": [o for o in obs if o.get("quantity") == "glyph_box"], "abstentions": [],
+            "verdicts": [v for v in j["verdicts"] if v["quantity"] in JQ], "lean_reads": L.lean_reads(j, cp)}
+    (work / (job["read"] + ".mini-record.json")).write_text(json.dumps(mini, default=str))
+    (work / (job["read"] + ".symbols.json")).write_text(json.dumps(sym_out, default=str))
+    (work / (job["read"] + ".extra.json")).write_text(json.dumps([v for v in j["verdicts"] if v["quantity"] in L.EXTRA_QUANTITIES], default=str))
+    del j, mini, sym
+    gc.collect()
+    truth = {k: v for k, v in BT.load_truth(job["plate"]).items() if k[1] in cp}
+    r = LL.complete(LL.Read(plate=job["plate"], pages=pages, xml=pathlib.Path(str(stem) + ".musicxml"), source="case book reference " + job["read"]))
+    rows, right, info = LL.ledger_for_read(r, truth=truth, log=lambda *a: None)
+    sc = BT.score_file(xml, job["plate"], pages, truth=truth, record=pathlib.Path(str(stem) + ".mini-record.json"))
+    keep_row = ("page", "system", "staff", "cell", "where", "kind", "bt_kind", "sub", "his", "ours", "verdict", "loss", "stage", "reader", "reason",
+                "first_loss", "hanging", "who")
+    ledger = [{k: x.get(k) for k in keep_row} for x in rows]
+    items = [dict(page=i["page"], system=i["system"], staff=i["staff"], cell=i["cell"], kind=i["kind"], sub=i["sub"], verdict=i["verdict"],
+                  got=i.get("got"), t=i.get("t")) for i in sc["items"]]
+    for f in work.glob(job["read"] + ".*"):
+        f.unlink()
+    return dict(read=job["read"], page=pages[0], context_rows=rinfo["rows"], seconds_decide=round(t_dec, 1), seconds=round(time.time() - t, 1), outcomes=outcomes, written=wr, far=far, signed=signed,
+                boxes=boxes, ledger=ledger, items=items, our_to_his=sc.get("our_to_his"), cuts=sc.get("cuts"), xml=xml,
+                ledger_info={k: info.get(k) for k in ("pages", "items", "not_covered")})
+
+
+def _child_cases(job: dict) -> dict:
+    """ADMISSION / ONE ARM: every listed case of one read, its slice re-decided (optionally planted), its bar's outcome, and (arm) his items."""
+    t0 = time.time()
+    rec = _load_gathered(job["gathered"])
+    by_id = rows_by_id(rec)
+    _say("loaded %s for %d cases (%.1fs, rss %d MB)" % (job["read"], len(job["cases"]), time.time() - t0, _rss_mb()))
+    from . import bar_truth as BT
+    truth = BT.load_truth(job["plate"]) if job["op"] == "arm" else {}
+    work = pathlib.Path(job["work"])
+    out = []
+    for c in job["cases"]:
+        key = tuple(c["key"])
+        t = time.time()
+        if c.get("ids_file"):
+            ids = _rjson(pathlib.Path(c["ids_file"]))
+            sl = as_record((by_id[i] for i in ids if i in by_id), rec.get("format"))
+            info = dict(level="book", rows=len(ids), missing=sum(1 for i in ids if i not in by_id))
+        else:
+            sl, info = slice_rows(rec, key, c.get("level") or "book", by_id)
+        moved = None
+        if c.get("plant"):
+            p = c["plant"]
+            sl, moved = plant(sl, p["subject"], p["quantity"], int(p.get("delta", 1)))
+        try:
+            j, xml, _rep = decide(sl)
+        except Exception as e:      # noqa: BLE001 -- reported, never hidden: the case is refused with the error
+            out.append(dict(id=c["id"], error="%s: %s" % (type(e).__name__, str(e)[:400]), seconds=round(time.time() - t, 1), slice=info))
+            continue
+        res = dict(id=c["id"], slice=info, outcome=bar_outcome(j, xml, key), seconds=round(time.time() - t, 1), plant_rows_moved=moved)
+        if job["op"] == "arm":
+            his = truth.get((job["plate"], key[0])) or []
+            res["items"] = score_bar(xml, j["observations"], job["plate"], key[0], his, key, work)
+            res["boxes"] = {o["subject"]: (o.get("detail") or {}).get("bbox_page_px") for o in j["observations"]
+                            if o.get("quantity") == "glyph_box" and in_bar(o["subject"], key)}
+        del j, xml, sl
+        gc.collect()
+        res["rss_mb"] = _rss_mb()
+        _say("%s %.1fs rows %d rss %d MB" % (c["id"], res["seconds"], info["rows"], res["rss_mb"]))
+        out.append(res)
+    return dict(read=job["read"], cases=out, seconds=round(time.time() - t0, 1))
+
+
+def _child_whole(job: dict) -> dict:
+    """THE CONTROL PASS, one arm: the whole saved read re-decided; his items of the truth pages scored, with each written note's marks."""
+    from . import bar_truth as BT
+    t = time.time()
+    full = _load_gathered(job["gathered"])
+    if job.get("whole"):
+        rec = full
+    else:
+        rec, _ = slice_rows(full, (job["pages"][0], 0, 0, 0), "page")
+    del full
+    j, xml, _rep = decide(rec)
+    del rec
+    gc.collect()
+    work = pathlib.Path(job["work"])
+    work.mkdir(parents=True, exist_ok=True)
+    mini = work / ("%s.whole.%s.json" % (job["read"], os.getpid()))
+    mini.write_text(json.dumps({"observations": [o for o in j["observations"] if o.get("quantity") == "glyph_box"]}, default=str))
+    truth = {k: v for k, v in BT.load_truth(job["plate"]).items() if k[1] in set(job["pages"])}
+    try:
+        sc = BT.score_file(xml, job["plate"], job["pages"], truth=truth, record=mini)
+    finally:
+        mini.unlink()
+    items = [dict(page=i["page"], system=i["system"], staff=i["staff"], cell=i["cell"], kind=i["kind"], sub=i["sub"], verdict=i["verdict"],
+                  got=i.get("got"), t=i.get("t"), where=i.get("where")) for i in sc["items"]]
+    return dict(read=job["read"], items=items, written=written(xml, j["observations"]), seconds=round(time.time() - t, 1))
+
+
+# ───────────────────────────── 11. build ─────────────────────────────
+
+def _host_of(item: dict, wr: Dict[str, list], key: Tuple[int, int, int, int]) -> Optional[str]:
+    """The written glyph of one of his pitch items: our note in his bar at his beat whose pitch the scorer paired (`got`), by place."""
+    def name(p: Optional[str]) -> Optional[str]:
+        m = re.fullmatch(r"([A-G])((?:-?[12])?)(-?\d)", p or "")
+        if not m:
+            return p
+        a = int(m.group(2)) if m.group(2) else 0
+        return m.group(1) + {-2: "bb", -1: "b", 0: "", 1: "#", 2: "x"}[a] + m.group(3)
+    want = (item.get("got") or "").replace("n", "")
+    t = item.get("t")
+    cand = [rg for rg, v in wr.items() if in_bar(rg, key) and v[0] == "note" and v[4] not in (None, "None") and t is not None
+            and abs(float(Fraction(v[4])) - float(t)) < 1e-6 and (name(v[1]) or "").replace("n", "") == want]
+    return cand[0] if len(cand) == 1 else None
+
+
+def build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
+    """Make the book: per read, the same-tree reference (child), then one case per answered bar of the drawers' wrong marks and of the
+    controls, its slice ids, picture and expectations. Nothing is admitted here."""
+    from . import bar_truth as BT
+    bd = book_dir(name)
+    bd.mkdir(parents=True, exist_ok=True)
+    tree = _git("rev-parse", "HEAD")
+    man = dict(name=name, version=1, tree=tree, built=time.strftime("%Y-%m-%d %H:%M"), reads={}, cases=[], refused_at_build=[],
+               slice_rule=("a case's slice: its staff line, every staff at its bar (bar column), every page/<its page> row, every staff/ and "
+                           "system/ row of EVERY page of the read and the first bar (cell 0) of every system of every page, closed over every "
+                           "row id those rows name"),
+               carry=("a meter or key printed on an earlier page is carried by the case's own rows: that page's staff/system rows and first bars "
+                      "are in the slice. Nothing is injected; a case whose slice does not reach the header the reference reached is not "
+                      "admitted (reason 'header not reached') and is counted."),
+               reference=("a same-tree re-decide of each truth page IN CONTEXT (every row of the page, and the staff/system rows and first bars "
+                          "of every other page of the read: the carry the cases hold), made at build on the tree named here; the whole read does "
+                          "not fit the machine for Brahms (7.1 GB). `check_reference` compares it with the whole read where that fits."),
+               right_wrong="never stored: scored from his truth (bar_truth.score_file) on every run")
+    for rd in reads:
+        nm = rd.name
+        gathered = rd.parent / (nm + ".gathered.json")
+        if not gathered.exists():
+            raise SystemExit("no saved gather %s" % gathered)
+        log("read %s: %s" % (nm, gathered))
+        from .record_io import load_record
+        full = load_record(str(gathered))
+        prov = full.get("provenance") or {}
+        rec = full.get("record", full)
+        del full
+        args = (prov.get("settings") or {}).get("args") or {}
+        pdf = pathlib.Path(args.get("pdf") or "")
+        read_pages = sorted({place(r["subject"])[1][0] for r in rec["observations"] if place(r["subject"])[1] and place(r["subject"])[0] != "document"})
+        edition = (re.search(r"(imslp\d+)", pdf.name) or [None, None])[1] if pdf.name else None
+        tdir = BT.TRUTH_DIR / (edition or "?")
+        tpages = sorted(int(f.stem) for f in tdir.glob("*.json")) if tdir.exists() else []
+        pages = [p for p in read_pages if p in tpages]
+        if not pages:
+            log("  no truth page in this read: skipped")
+            continue
+        plate = json.loads((tdir / ("%d.json" % pages[0])).read_text()).get("plate") or BT.PLATE_OF_EDITION.get(edition)
+        truth = {k: v for k, v in BT.load_truth(plate).items() if k[1] in set(pages)}
+        keys = [(p, b["place"]["system"], b["place"]["staff"], b["place"]["cell"]) for (pl_, p), bars in sorted(truth.items()) for b in bars]
+        info = dict(dir=str(rd.parent), gathered=str(gathered), plate=plate, edition=edition, publisher=PUBLISHER.get(plate, plate), pdf=str(pdf),
+                    dpi=float(args.get("dpi") or 600), read_pages=read_pages, pages=pages, gather_commit=prov.get("commit"),
+                    truth_commits={str(p): truth_commit(tdir / ("%d.json" % p)) for p in pages}, rows=len(rec["observations"]) + len(rec["abstentions"]))
+        log("  pages %s (truth %s), %d answered bars; reference: each truth page re-decided in context on %s ..." % (read_pages, pages, len(keys), tree[:10]))
+        (bd / "ref").mkdir(parents=True, exist_ok=True)
+        ref: Dict[str, Any] = dict(outcomes={}, written={}, far=[], signed=[], boxes={}, ledger=[], items=[], our_to_his={}, cuts=[], pages={})
+        for p in pages:
+            r = run_child(dict(op="ref", read=nm, gathered=str(gathered), plate=plate, pages=[p], keys=[k for k in keys if k[0] == p],
+                               work=str(bd / "work")), log=log)
+            with gzip.open(bd / "ref" / ("%s.p%d.musicxml.gz" % (nm, p)), "wt") as fh:
+                fh.write(r.pop("xml"))
+            for k in ("outcomes", "written", "boxes", "our_to_his"):
+                ref[k].update(r.get(k) or {})
+            for k in ("far", "signed", "ledger", "items", "cuts"):
+                ref[k] += r.get(k) or []
+            ref["pages"][str(p)] = dict(seconds=r["seconds"], seconds_decide=r["seconds_decide"], peak_rss_mb=r["peak_rss_mb"],
+                                        context_rows=r["context_rows"], ledger_info=r.get("ledger_info"))
+            log("  reference p%d (the page in context, %d rows): %.0fs (decide %.0fs), peak %d MB; ledger %d rows not right" % (
+                p, r["context_rows"], r["seconds"], r["seconds_decide"], r["peak_rss_mb"], len(r["ledger"])))
+        info["reference"] = ref["pages"]
+        _wjson(bd / "ref" / (nm + ".json.gz"), ref)
+        man["reads"][nm] = info
+        # the cases
+        by_id = rows_by_id(rec)
+        signed, far = set(ref["signed"]), set(ref["far"])
+        items_by_bar: Dict[tuple, List[dict]] = collections.defaultdict(list)
+        for i in ref["items"]:
+            items_by_bar[(i["page"], i["system"], i["staff"], i["cell"])].append(i)
+        led_by_bar: Dict[tuple, List[dict]] = collections.defaultdict(list)
+        for x in ref["ledger"]:
+            led_by_bar[(x["page"], x["system"], x["staff"], x["cell"])].append(x)
+        cut = {(int(k.split("/")[0]), int(k.split("/")[1])) for k in (ref.get("our_to_his") or {})}
+        for (pl_, p), bars in sorted(truth.items()):
+            for b in bars:
+                pl = b["place"]
+                key = (p, pl["system"], pl["staff"], pl["cell"])
+                cid = case_id(nm, key)
+                causes = []
+                for x in led_by_bar.get(key, []):
+                    code = cause_of(x)
+                    if code and x.get("bt_kind") == "pitch":
+                        causes.append(dict(code=code, drawer=drawer_of(code), cause=CAUSES[code][1], sub=x["sub"], his=x.get("his"), ours=x.get("ours"),
+                                           loss=x.get("loss"), stage=x.get("stage"), reader=x.get("reader"), reason=str(x.get("reason"))[:200]))
+                marks = collections.defaultdict(list)
+                for i in items_by_bar.get(key, []):
+                    if i["kind"] != "pitch" or i["verdict"] != "right":
+                        continue
+                    rg = _host_of(i, ref["written"], key)
+                    if rg and rg in signed:
+                        marks["sign"].append(i["sub"])
+                    if rg and rg in far:
+                        marks["far"].append(i["sub"])
+                if not causes and not marks:
+                    continue
+                role = "wrong" if causes else "control"
+                c = dict(id=cid, read=nm, key=list(key), edition=edition, plate=plate, publisher=info["publisher"], bar=pl.get("bar"),
+                         staff_name=pl.get("staff_name"), where="%s bar %s" % (pl.get("staff_name"), pl.get("bar")), role=role,
+                         drawers=sorted({x["drawer"] for x in causes}) or sorted({"accidentals" if m == "sign" else "noteheads" for m in marks}),
+                         causes=causes, controls=dict(marks), targets=sorted({x["sub"] for x in causes}),
+                         gather_commit=info["gather_commit"], truth_commit=info["truth_commits"][str(p)], built_on=tree)
+                if (key[0], key[1]) in cut:
+                    man["refused_at_build"].append(dict(c, reason="our read cut this system otherwise than the print (his bar is not one bar of ours)"))
+                    continue
+                oc = ref["outcomes"]["%d/%d/%d/%d" % key]
+                c["page_decided"] = oc
+                c["expected_header"] = oc["header"]
+                sl, sinfo = slice_rows(rec, key, "book", by_id)
+                ids = [r["id"] for r in sl["observations"]] + [r["id"] for r in sl["abstentions"]]
+                _wjson(bd / "slices" / (cid + ".ids.json.gz"), sorted(ids, key=_row_no))
+                c["slice"] = dict(sinfo, file="slices/%s.ids.json.gz" % cid)
+                box = pl.get("cell_box_page_px")
+                if box and pdf.exists():
+                    try:
+                        picture(pdf, p, box, bd / "pictures" / (cid + ".png"), info["dpi"])
+                        c["picture"] = "pictures/%s.png" % cid
+                    except Exception as e:      # noqa: BLE001 -- a picture is for looking only; its failure is said
+                        c["picture_error"] = "%s: %s" % (type(e).__name__, e)
+                c["admission"] = dict(status="not tried")
+                man["cases"].append(c)
+        del rec, by_id
+        gc.collect()
+        _wjson(bd / "manifest.json", man)
+    man["size_bytes"] = du(bd)
+    _wjson(bd / "manifest.json", man)
+    return man
+
+
+# ───────────────────────────── 12. admit ─────────────────────────────
+
+def admit(name: str, controls_per_page: int = 4, level: str = "book", only: Optional[Sequence[str]] = None, log=print) -> dict:
+    """Run every wrong case's slice (and up to `controls_per_page` control bars per page and mark) and keep the ones that reproduce the
+    page's bar. Writes each case's `admission` into the manifest."""
+    bd = book_dir(name)
+    man = load_manifest(name)
+    pick: Dict[str, List[dict]] = collections.defaultdict(list)
+    taken = collections.Counter()
+    for c in man["cases"]:
+        if only and c["id"] not in only:
+            continue
+        if not only and c["role"] == "control":
+            k = (c["read"], c["key"][0], tuple(sorted(c["controls"])))
+            if taken[k] >= controls_per_page:
+                continue
+            taken[k] += 1
+        pick[c["read"]].append(c)
+    by = {c["id"]: c for c in man["cases"]}
+    for rd, cs in pick.items():
+        info = man["reads"][rd]
+        log("admit %s: %d cases" % (rd, len(cs)))
+        job = dict(op="admit", read=rd, gathered=info["gathered"], plate=info["plate"], work=str(bd / "work"),
+                   cases=[dict(id=c["id"], key=c["key"], ids_file=None if level != "book" else str(bd / c["slice"]["file"]), level=level) for c in cs])
+        res = run_batched(job, log=log)
+        for r in res["cases"]:
+            c = by[r["id"]]
+            adm = dict(level=level, seconds=r.get("seconds"), rss_mb=r.get("rss_mb"), tree=_git("rev-parse", "HEAD"))
+            if r.get("error"):
+                adm.update(status="refused", reason="the deciding stages raised: " + r["error"])
+            else:
+                try:
+                    d = compare(c["page_decided"], r["outcome"])
+                except EmptyComparison as e:
+                    d = None
+                    adm.update(status="refused", reason="empty comparison: " + str(e))
+                if d is not None:
+                    hdr_ok = r["outcome"]["header"] == c["expected_header"]
+                    if not d:
+                        adm.update(status="admitted")
+                    elif not hdr_ok:
+                        adm.update(status="refused", reason="header not reached", differences=d[:12], n_differences=len(d))
+                    else:
+                        adm.update(status="refused", reason="the slice does not reproduce the bar", differences=d[:12], n_differences=len(d))
+            c["admission"] = adm
+        info["admit_peak_rss_mb"] = res["peak_rss_mb"]
+        info["admit_seconds"] = res["seconds"]
+        _wjson(bd / "manifest.json", man)
+    return man
+
+
+# ───────────────────────────── 13. run ─────────────────────────────
+
+def parse_env(pairs: Sequence[str]) -> Dict[str, str]:
+    out = {}
+    for p in pairs or ():
+        if "=" not in p:
+            raise SystemExit("--env wants NAME=VALUE, got %r" % p)
+        k, v = p.split("=", 1)
+        out[k] = v
+    return out
+
+
+def choose(man: dict, cause: Optional[str] = None, drawer: Optional[str] = None, ids: Sequence[str] = (), with_controls: bool = True) -> List[dict]:
+    """The admitted cases a run tries: those of the cause / drawer / ids, and the admitted controls of the same drawer."""
+    adm = [c for c in man["cases"] if (c.get("admission") or {}).get("status") == "admitted"]
+    if ids:
+        return [c for c in adm if c["id"] in set(ids)]
+    want_drawer = drawer or (CAUSES[cause][0] if cause in CAUSES else None)
+    if cause and cause not in CAUSES:
+        raise SystemExit("cause %r is not in the book's drawers (%s)" % (cause, ", ".join(sorted(CAUSES))))
+    out = [c for c in adm if c["role"] == "wrong" and any((x["code"] == cause) if cause else (x["drawer"] == want_drawer) for x in c["causes"])]
+    if with_controls:
+        out += [c for c in adm if c["role"] == "control" and want_drawer in c["drawers"]]
+    return out
+
+
+def run(name: str, cases: Sequence[dict], env: Dict[str, str], plant_spec: Optional[dict] = None, unset_env: Optional[Dict[str, str]] = None,
+        log=print) -> dict:
+    """Unset against ON on the chosen cases: the three numbers per publisher, the lists, a picture of every changed bar."""
+    bd = book_dir(name)
+    man = load_manifest(name)
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    out_dir = bd / "runs" / stamp
+    for rd in sorted({c["read"] for c in cases}):
+        st = stale_lines(man["reads"][rd]["gather_commit"])
+        log("STALE %s (gathered on %s): %s" % (rd, (man["reads"][rd]["gather_commit"] or "?")[:10],
+                                                "no GATHER reader landed since" if not st else "%d GATHER commits since:" % len(st)))
+        for l in st[:12]:
+            log("    " + l)
+    if not cases:
+        raise EmptyComparison("no admitted case was chosen: the run would compare nothing")
+    arms = {}
+    for arm, e in (("unset", unset_env or {}), ("on", env)):
+        res = {}
+        for rd in sorted({c["read"] for c in cases}):
+            info = man["reads"][rd]
+            cs = [c for c in cases if c["read"] == rd]
+            jcs = []
+            for c in cs:
+                jc = dict(id=c["id"], key=c["key"], ids_file=str(bd / c["slice"]["file"]))
+                if plant_spec and arm == "on" and (plant_spec.get("case") in (None, c["id"])):
+                    jc["plant"] = plant_spec
+                jcs.append(jc)
+            log("arm %s %s: %d cases%s" % (arm, rd, len(cs), (" with " + " ".join("%s=%s" % kv for kv in e.items())) if e else " (every OMR_ switch unset)"))
+            r = run_batched(dict(op="arm", read=rd, gathered=info["gathered"], plate=info["plate"], cases=jcs, work=str(bd / "work")), env=e, log=log)
+            for x in r["cases"]:
+                res[x["id"]] = x
+            arms.setdefault("peak_rss_mb", {})["%s/%s" % (arm, rd)] = r["peak_rss_mb"]
+            arms.setdefault("seconds", {})["%s/%s" % (arm, rd)] = r["seconds"]
+        arms[arm] = res
+    pairs, changed = collections.defaultdict(list), []
+    for c in cases:
+        a, b = arms["unset"].get(c["id"]) or {}, arms["on"].get(c["id"]) or {}
+        if a.get("error") or b.get("error"):
+            log("  %s: ERROR unset %s / on %s" % (c["id"], a.get("error"), b.get("error")))
+            continue
+        pairs[c["publisher"]].append(dict(case=c["id"], where=c["where"], a=a["items"], b=b["items"], targets=c["targets"]))
+        wa, wb = a["outcome"]["written"], b["outcome"]["written"]
+        moved = sorted(k for k in set(wa) | set(wb) if wa.get(k) != wb.get(k))
+        if moved:
+            changed.append((c, moved, b.get("boxes") or a.get("boxes") or {}))
+    summary = dict(name=name, stamp=stamp, env=env, plant=plant_spec, cases=len(cases), by_publisher={}, changed_bars=len(changed),
+                   peak_rss_mb=arms.get("peak_rss_mb"), seconds=arms.get("seconds"))
+    all_rows = [r for v in pairs.values() for r in v]
+    summary["all"] = three_numbers(all_rows)
+    for pub, rows in sorted(pairs.items()):
+        summary["by_publisher"][pub] = three_numbers(rows)
+    for c, moved, boxes in changed:
+        info = man["reads"][c["read"]]
+        his = _his_box(c)
+        if his and pathlib.Path(info["pdf"]).exists():
+            picture(pathlib.Path(info["pdf"]), c["key"][0], his, out_dir / (c["id"] + ".png"), info["dpi"], marks=[boxes[k] for k in moved if boxes.get(k)])
+    summary["no_effect"] = not changed
+    summary["changed"] = [dict(case=c["id"], where=c["where"], moved=moved) for c, moved, _ in changed]
+    _wjson(out_dir / "summary.json", summary)
+    return summary
+
+
+def _his_box(c: dict) -> Optional[list]:
+    from . import bar_truth as BT
+    for (pl, p), bars in BT.load_truth(c["plate"]).items():
+        if p != c["key"][0]:
+            continue
+        for b in bars:
+            pl_ = b["place"]
+            if [p, pl_["system"], pl_["staff"], pl_["cell"]] == list(c["key"]):
+                return pl_.get("cell_box_page_px")
+    return None
+
+
+def run_controls_whole(name: str, env: Dict[str, str], log=print) -> dict:
+    """THE QUARTER-HOUR PASS: every truth page of every saved read re-decided whole (in context, as the reference), unset and ON; every item of his truth pages scored; the three numbers, and the
+    right notes of the two marks (printed sign bound; far head) counted apart."""
+    bd = book_dir(name)
+    man = load_manifest(name)
+    res = collections.defaultdict(dict)
+    for rd, info in man["reads"].items():
+        st = stale_lines(info["gather_commit"])
+        log("STALE %s: %s" % (rd, "no GATHER reader landed since" if not st else "%d GATHER commits since the gather" % len(st)))
+        ref = _rjson(bd / "ref" / (rd + ".json.gz"))
+        for arm, e in (("unset", {}), ("on", env)):
+            acc = dict(items=[], written={})
+            for p in info["pages"]:
+                r = run_child(dict(op="whole", read=rd, gathered=info["gathered"], plate=info["plate"], pages=[p], work=str(bd / "work")), env=e, log=log)
+                acc["items"] += r["items"]
+                acc["written"].update(r["written"])
+                log("  %s %s p%d in context: %.0fs peak %d MB" % (arm, rd, p, r["seconds"], r["peak_rss_mb"]))
+            res[rd][arm] = acc
+        res[rd]["ref"] = ref
+    rows = collections.defaultdict(list)
+    marks = collections.Counter()
+    for rd, x in res.items():
+        pub = man["reads"][rd]["publisher"]
+        ga = collections.defaultdict(list)
+        gb = collections.defaultdict(list)
+        for i in x["unset"]["items"]:
+            ga[(i["page"], i["system"], i["staff"], i["cell"])].append(i)
+        for i in x["on"]["items"]:
+            gb[(i["page"], i["system"], i["staff"], i["cell"])].append(i)
+        signed, far = set(x["ref"]["signed"]), set(x["ref"]["far"])
+        for k in sorted(set(ga) | set(gb)):
+            rows[pub].append(dict(case=case_id(rd, k), where=(ga.get(k) or gb.get(k))[0].get("where"), a=ga.get(k, []), b=gb.get(k, []), targets=()))
+            for i in ga.get(k, []):
+                if i["kind"] == "pitch" and i["verdict"] == "right":
+                    rg = _host_of(i, x["unset"]["written"], k)
+                    marks[(pub, "right pitch")] += 1
+                    marks[(pub, "right, printed sign bound")] += bool(rg and rg in signed)
+                    marks[(pub, "right, far head")] += bool(rg and rg in far)
+    out = dict(name=name, env=env, by_publisher={pub: three_numbers(r) for pub, r in sorted(rows.items())},
+               controls={"%s: %s" % k: v for k, v in sorted(marks.items())})
+    _wjson(bd / "runs" / ("controls-" + time.strftime("%Y%m%d-%H%M%S")) / "summary.json", out)
+    return out
+
+
+def check_reference(name: str, read: str, log=print) -> dict:
+    """Is the page-in-context reference what the WHOLE read writes? The whole saved read re-decided in one child (only where it fits: a
+    three-page Brahms read peaked at 7.1 GB), every written note and rest of the truth pages compared by glyph key, and his items scored on
+    both. A difference is printed, never folded into the reference."""
+    bd = book_dir(name)
+    man = load_manifest(name)
+    info = man["reads"][read]
+    ref = _rjson(bd / "ref" / (read + ".json.gz"))
+    r = run_child(dict(op="whole", whole=True, read=read, gathered=info["gathered"], plate=info["plate"], pages=info["pages"], work=str(bd / "work")), log=log)
+    pg = set(info["pages"])
+    a = {k: v for k, v in ref["written"].items() if place(k)[1][:1] and place(k)[1][0] in pg}
+    b = {k: v for k, v in r["written"].items() if place(k)[1][:1] and place(k)[1][0] in pg}
+    if not a and not b:
+        raise EmptyComparison("no written note on the truth pages on either side")
+    d = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+    ia = {(i["page"], i["system"], i["staff"], i["cell"], i["kind"], i["sub"]): (i["verdict"], i.get("got")) for i in ref["items"]}
+    ib = {(i["page"], i["system"], i["staff"], i["cell"], i["kind"], i["sub"]): (i["verdict"], i.get("got")) for i in r["items"]}
+    di = sorted(k for k in set(ia) | set(ib) if ia.get(k) != ib.get(k))
+    bars = sorted({tuple(place(k)[1][:4]) for k in d} | {k[:4] for k in di})
+    out = dict(read=read, written_reference=len(a), written_whole=len(b), written_differ=len(d), items_differ=len(di), bars_differ=len(bars),
+               examples=[(k, a.get(k), b.get(k)) for k in d[:10]], item_examples=[(list(k), ia.get(k), ib.get(k)) for k in di[:10]],
+               bars=[list(x) for x in bars], seconds=r["seconds"], peak_rss_mb=r["peak_rss_mb"])
+    info["check_reference"] = {k: v for k, v in out.items() if k not in ("examples", "item_examples")}
+    _wjson(bd / "manifest.json", man)
+    return out
+
+
+def cut_fixture(name: str, ids: Sequence[str], out: pathlib.Path) -> dict:
+    """A test fixture: the union of the named cases' slices (real saved rows) with each case's whole-read expectation and where it came from.
+    Re-cut it with `case_book fixture` when the tree the expectation was made on has moved (the test says so when it fails)."""
+    bd = book_dir(name)
+    man = load_manifest(name)
+    by = {c["id"]: c for c in man["cases"]}
+    cs = [by[i] for i in ids]
+    reads = {c["read"] for c in cs}
+    if len(reads) != 1:
+        raise SystemExit("a fixture holds cases of one read, got %s" % sorted(reads))
+    rd = reads.pop()
+    info = man["reads"][rd]
+    want: Set[str] = set()
+    for c in cs:
+        want.update(_rjson(bd / c["slice"]["file"]))
+    rec = _load_gathered(info["gathered"])
+    sl = select(rec, want)
+    fx = dict(what="ROADMAP 2.676 case-book fixture: real saved GATHER rows (the union of these cases' slices), cut from %s" % info["gathered"],
+              read=rd, plate=info["plate"], gather_commit=info["gather_commit"], expectation_tree=man["tree"], book=name,
+              cases={c["id"]: dict(key=c["key"], where=c["where"], page_decided=c["page_decided"], expected_header=c["expected_header"],
+                                   slice=c["slice"]) for c in cs},
+              record=sl)
+    _wjson(out, fx)
+    return dict(rows=len(want), bytes=out.stat().st_size)
+
+
+# ───────────────────────────── 14. printing ─────────────────────────────
+
+def print_numbers(s: dict, log=print, lists: int = 20) -> None:
+    for pub, n in sorted((s.get("by_publisher") or {}).items()):
+        log("  %-10s reads %d | changes right %d | invents %d | other items moved %d   (%d bars, %d items unset / %d on)" % (
+            pub, n["reads"], n["changes_right"], n["invents"], n["other_moved"], n["cases"], n["items_unset"], n["items_on"]))
+    for pub, n in sorted((s.get("by_publisher") or {}).items()):
+        for what in ("changes_right", "invents", "reads", "other_moved"):
+            for l in (n["lists"].get(what) or [])[:lists]:
+                log("    %s %s: %s" % (pub, what, l))
+    if "no_effect" in s:
+        log("  %s" % ("NO EFFECT: no written note or rest of any bar changed" if s["no_effect"] else
+                      "%d bars changed (pictures in runs/%s/)" % (s["changed_bars"], s.get("stamp"))))
+
+
+def counts(man: dict) -> Dict[str, Any]:
+    out = collections.Counter()
+    for c in man["cases"]:
+        st = (c.get("admission") or {}).get("status")
+        for d in c["drawers"]:
+            out[(c["publisher"], d, c["role"], st)] += 1
+    for c in man["refused_at_build"]:
+        for d in c["drawers"]:
+            out[(c["publisher"], d, c["role"], "refused at build")] += 1
+    return {" / ".join(map(str, k)): v for k, v in sorted(out.items())}
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "_child":
+        return _child(argv[1])
+    ap = argparse.ArgumentParser(prog="case_book", description=__doc__.split("\n\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    b = sub.add_parser("build")
+    b.add_argument("--name", default=DEFAULT_NAME)
+    b.add_argument("--read", action="append", help="DIR/NAME of a saved read (NAME.gathered.json); default the four 12-25 truth reads")
+    a = sub.add_parser("admit")
+    a.add_argument("--name", default=DEFAULT_NAME)
+    a.add_argument("--controls", type=int, default=4, help="control bars tried per page and mark (default 4)")
+    a.add_argument("--level", default="book", choices=LEVELS)
+    a.add_argument("--case", action="append")
+    r = sub.add_parser("run")
+    r.add_argument("--name", default=DEFAULT_NAME)
+    r.add_argument("--cause", choices=sorted(CAUSES))
+    r.add_argument("--drawer", choices=DRAWERS)
+    r.add_argument("--case", action="append", default=[])
+    r.add_argument("--env", action="append", default=[], help="NAME=VALUE for the ON arm (repeatable)")
+    r.add_argument("--plant", help="SUBJECT:QUANTITY[:DELTA] moved in the ON arm (a control: it must show a change)")
+    r.add_argument("--controls-whole", action="store_true", help="every control from the saved reads whole (the quarter-hour pass)")
+    s = sub.add_parser("stale")
+    s.add_argument("--name", default=DEFAULT_NAME)
+    li = sub.add_parser("list")
+    li.add_argument("--name", default=DEFAULT_NAME)
+    li.add_argument("--refused", action="store_true")
+    cr = sub.add_parser("check-reference")
+    cr.add_argument("--name", default=DEFAULT_NAME)
+    cr.add_argument("--read", action="append", required=True)
+    fx = sub.add_parser("fixture")
+    fx.add_argument("--name", default=DEFAULT_NAME)
+    fx.add_argument("--case", action="append", required=True)
+    fx.add_argument("--out", required=True)
+    o = ap.parse_args(argv)
+    if o.cmd == "check-reference":
+        bad = 0
+        for rd in o.read:
+            x = check_reference(o.name, rd)
+            print("%s: the page-in-context reference vs the whole read: written %d / %d, %d differ; his items differ %d; bars %d; %.0fs, peak %d MB" % (
+                rd, x["written_reference"], x["written_whole"], x["written_differ"], x["items_differ"], x["bars_differ"], x["seconds"], x["peak_rss_mb"]))
+            for e in x["examples"][:6] + x["item_examples"][:6]:
+                print("   ", e)
+            bad += bool(x["written_differ"] or x["items_differ"])
+        return 1 if bad else 0
+    if o.cmd == "fixture":
+        print(cut_fixture(o.name, o.case, pathlib.Path(o.out)))
+        return 0
+    if o.cmd == "build":
+        reads = [pathlib.Path(x) for x in (o.read or [str(FRESH_1225 / n) for n in DEFAULT_READS])]
+        man = build(o.name, reads)
+        print("built %s: %d cases, %d refused at build, %.1f MB at %s" % (o.name, len(man["cases"]), len(man["refused_at_build"]),
+                                                                        man["size_bytes"] / 1e6, book_dir(o.name)))
+        for k, v in counts(man).items():
+            print("  %-60s %d" % (k, v))
+        return 0
+    if o.cmd == "admit":
+        man = admit(o.name, o.controls, o.level, o.case)
+        for k, v in counts(man).items():
+            print("  %-60s %d" % (k, v))
+        rs = collections.Counter((c["admission"] or {}).get("reason") for c in man["cases"] if (c.get("admission") or {}).get("status") == "refused")
+        for k, v in rs.most_common():
+            print("  refused: %-50s %d" % (k, v))
+        return 0
+    if o.cmd == "stale":
+        man = load_manifest(o.name)
+        any_stale = False
+        for rd, info in man["reads"].items():
+            st = stale_lines(info["gather_commit"])
+            any_stale = any_stale or bool(st)
+            print("%s gathered on %s: %s" % (rd, (info["gather_commit"] or "?")[:10], "no GATHER reader landed since" if not st else "%d GATHER commits since" % len(st)))
+            for l in st:
+                print("   " + l)
+        # a control that can fail: a book whose gather lacks a landed GATHER reader exits 1 (STALE), never a quiet 0
+        print("STALE: this book's cases lack the GATHER readers above; rebuild from a newer gather before trusting a count" if any_stale
+              else "FRESH: no GATHER commit since any read's gather")
+        return 1 if any_stale else 0
+    if o.cmd == "list":
+        man = load_manifest(o.name)
+        for c in man["cases"] + (man["refused_at_build"] if o.refused else []):
+            adm = c.get("admission") or {}
+            if o.refused and adm.get("status") == "admitted":
+                continue
+            print("%-28s %-9s %-7s %-24s %-24s %s %s" % (c["id"], c["publisher"], c["role"], ",".join(x["code"] for x in c["causes"]) or ",".join(c["controls"]),
+                                                     c["where"], adm.get("status") or c.get("reason"), adm.get("reason") or ""))
+        return 0
+    if o.cmd == "run":
+        env = parse_env(o.env)
+        if o.controls_whole:
+            s = run_controls_whole(o.name, env)
+            print_numbers(s)
+            for k, v in s["controls"].items():
+                print("  controls %-40s %d" % (k, v))
+            return 0
+        man = load_manifest(o.name)
+        cases = choose(man, o.cause, o.drawer, o.case)
+        ps = None
+        if o.plant:
+            parts = o.plant.split(":")
+            ps = dict(subject=parts[0], quantity=parts[1], delta=int(parts[2]) if len(parts) > 2 else 1)
+            cases = [c for c in (cases or [x for x in man["cases"] if (x.get("admission") or {}).get("status") == "admitted"])
+                     if in_bar(ps["subject"], tuple(c["key"]))]
+        print("case book %s: %d cases (%s)" % (o.name, len(cases), o.cause or o.drawer or ("plant " + o.plant if o.plant else "listed")))
+        s = run(o.name, cases, env, ps)
+        print_numbers(s)
+        if ps and s["no_effect"]:
+            print("  THE PLANT MOVED %s and changed nothing written: a field no decider reads -- NOT a pass" % o.plant)
+            return 1
+        return 0
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
