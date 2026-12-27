@@ -9240,3 +9240,58 @@ REPLAY: reads 3 (Oboes 48 G5, Clarinet 154 A4, Horn 234 D5), changes 0 right, in
 
 **NOT RUN.** A pipeline replay; Novello. **NOT VERIFIED.** The probe's one-stem / two-stem call; the 4 right "no box left" chords
 staying right is inferred; Brahms on the older gather.
+
+## PROBE DF, ROUND 13 (ROADMAP 2.673; filed 2026-12-26 18:06) -- THE LEDGER COUNT ON FAR CHORD HEADS: TWO TOUCHING HEADS ON ONE STEM ARE A THIRD (287 OF 287), AND WHERE THE READERS' PLACES ARE NOT A THIRD APART THE NOTE IS LOST (8 OF 8); THE LEDGER LINES' OWN SPACING IS DEAD
+
+Read-only, Opus, STAGED, nothing built. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DF-r13/` (`meas.py`, `measall.py`, `m1all.json`, `rule1.py`, `single.py`, `m2.py`,
+`tile_bassoon209.png`). The manager looked at the Bassoon 209 tile (a hollow third, both heads on one side of the stem, touching) and
+found the convention already ruled; no count was recounted.
+
+**THE CONVENTION IS ALREADY SEAN'S (the probe did not find it and proposed asking).** docs/page-facts.md, 2026-12-23: "When two heads
+on one stem stand straight above one another and touch, are they always a third apart, so that if one is on a ledger line the other
+must be on the next line?" -- "I think so. I can't imagine. 4th touching" (DECISIONS 2026-12-23, for the far-head FINDER, 2.631 round
+3; never to place a head that does not touch its neighbour). That ruling already lets a touching neighbour say which line a far head is
+on, so the rule below does not need a fresh word of his on the 10-27 line ("far-head position uses the ledger lines only"); it is not
+put to him again. A caution from 12-14 stands beside it: five fourths on pocket Litolff p3 (Bassoons 52-55, 79) whose ink meets
+THROUGH THE STAFF LINE between them -- the probe's measure takes line rows out first; those five are the control any build must pass.
+
+**CAUSE (the probe's).** Most lost far chord heads are not a ledger-counting fault to mend head by head: where two heads on one stem
+touch, their ink is one blot and the per-head count stands on the wrong line, while the chord carries a plain fact no reader asks.
+
+**PROCESS LESSON.** The DISTANCE between the two heads is the natural check and fails on Litolff (hand-ruled ledger lines: 36 of 316
+right chords flagged at any workable tolerance, whichever spacing is the unit); the ARRANGEMENT is a yes-or-no fact that needs no
+units. And the control before the rule again: the first head finder was fooled by stems and stray ink.
+
+**The arrangement, read from the chord's own ink (stems and line rows taken out; the boxes only say where to look).** Heads either
+side of the stem = a second; touching on one side with no white between = a third; white between = a fourth or wider (on Litolff
+white does NOT separate a third from a fourth -- a ledger line between two heads in spaces leaves white too). Touching stacks, both
+ways: Litolff beyond the staff 61 of 61 thirds in his truth, the readers wrote something else on 6, all lost; Litolff inside 153 of
+153, 1 (Horn 234), lost; Brahms beyond 25 of 25, 1 (Bassoon 62), lost; Brahms inside 48 of 48, 0. No right chord among the 287 is
+written as anything but a third.
+
+**The rule (X = 4).** Two heads on one stem that touch, one directly above the other, are a third -- never a second, never a fourth.
+Where the readers' two places are not a third apart, the head whose place is DECIDED is read first and the other sits a third beyond
+it, written blue. Never when both heads were decided by their own ledger lines (then both are blue, each carrying both places); never
+heads either side of the stem or with white between; never when neither is decided; never on a head not written. Dry run FROM THE
+RECORD ROWS AND THE PROBE'S INK MEASURE, NO REPLAY: reads 4 to his note (Flutes 55 C6, Bassoon 209 D-flat 4, Flute 229 B5; Brahms
+Bassoon 62 D-flat 4); flags 4 more blue (Flutes 45, Flutes 54, Flute 288, Horn 234 -- newly marks 1 wrong head, turns 2 right heads
+blue); changes 0 right pitches; invents 0. Side, touching, chord width: ink; where to look: box; decided or open: the record's
+verdicts. A chord-level ink fact filed on the page-wide pass after the heads are read ([3.4]), feeding EVALUATE before
+`consequences.restate_pitch`. Owner: page-facts section 3, the 12-23 line. The thresholds are the probe's, set on these pages: [4.7]
+-- may only narrow until another publisher confirms; Novello NOT run.
+NOT REACHED: Flutes 46, Viola 293 (the heads could not be split); Flutes 50, 52 (white seen between); Flutes 18 (a fourth against a
+third); Flute 250, Bassoon 298 (the readers' interval already agrees with the ink); the octaves (Trumpets 48, Horn 104, 169, Trumpet
+288) and Flute 168.
+
+**When the ledger reader is silent (rule 8 checked).** Far chord heads, Litolff 15 right / 18 lost. Lost: 8 written BLUE with the
+abstention on them (`OMR_FARHEAD_UNREAD_GUESSED`, 2.248 round 3; `export.far_unread_guess_of`), 3 plain, 7 not written. Rule 8 holds
+for every unread far head whose box lies beyond the first space; the 3 plain ones (Oboe 102, Trumpet 288, Viola 293) have a box in
+the first space, so the in-staff reader writes them -- round 11's staff-edge group. His note is among the candidates on only 2 of
+the 8 blue heads: both candidates come off one raster. Single far heads: ledger right 419 right / 6 lost; wrong 0 / 4; silent 5 / 4.
+
+**The ledger lines' own spacing: DEAD.** All 15 wrong far heads have gaps that fit either way; the 15 "count does not fit" refusals
+fail on a rung too close or a gap far too wide, not at the limit; re-sizing from the page's own ledger lines turns one silent head
+into a WRONG read and changes nothing else; Brahms and Novello: nothing.
+
+**NOT RUN.** A pipeline replay; Novello for the arrangement; `claim_readout ink`. **NOT VERIFIED.** The measure is unstable on
+Flutes 52 and Viola 293; Bassoon 62's mate being decided; Brahms on the 12-25 gather.
