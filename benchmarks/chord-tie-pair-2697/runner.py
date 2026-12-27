@@ -18,19 +18,11 @@ def ink(rec, tag, p, need=None):
     return dict(name="ink %s.p%d" % (tag, p), cmd=["python3", str(S / "ink_page.py"), rec, str(p), str(S / "ink" / ("%s.p%d.json" % (tag, p)))], env={}, switch=None, lock=True, need=need)
 jobs = []
 LIT = [("f013", 3), ("f0259", 9), ("f0259", 2), ("f078", 7), ("f078", 8), ("f0259", 5), ("f013", 1)]
-for r, p in LIT:
-    for arm in ("unset", "both"): jobs.append(page(r, p, arm))
 for r, p in LIT: jobs.append(ink("%s/%s.gathered.json" % (F, r), r, p))
-jobs.append(dict(name="cut the fresh Brahms night record, pages 0 1 4", cmd=["python3", str(S / "mk_brn.py"), NIGHT, str(S / "brn.gathered.json")], env={}, switch=None, lock=True, need=None))
-for p in (1, 4): jobs.append(ink(NIGHT, "brn", p, need=S / "brn.gathered.json"))
+jobs.append(dict(name="stream Brahms pages 0 1 4 out of the fresh night record", cmd=["python3", str(S / "mk_brn.py"), NIGHT, str(S / "brn.gathered.json")], env={}, switch=None, lock=True, need=None))
+for p in (1, 4): jobs.append(ink(str(S / "brn.gathered.json"), "brn", p, need=S / "brn.gathered.json"))
 for p in (1, 4):
     for arm in ("unset", "both", "one", "two"): jobs.append(page("brn", p, arm))
-for r, p in LIT:
-    for arm in ("one", "two"): jobs.append(page(r, p, arm))
-for p in (4, 5, 8):
-    for arm in ("unset", "both"): jobs.append(page("nov", p, arm))
-jobs.append(page("br014", 4, "both", out="runs")); jobs.append(page("br014", 4, "unset", out="runs"))
-jobs.append(page("br014", 1, "unset", out="runs_base", root=str(S / "base"), dump=False))
 def say(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 # the queue this replaces: wait for its last page job to end (it prints DRIVE DONE)
@@ -65,5 +57,5 @@ while jobs:
         jobs.remove(j); ran = True
         break
     if not ran:
-        time.sleep(30)
+        time.sleep(10)
 say("RUNNER DONE")
