@@ -350,3 +350,14 @@ three crescendos in this bar -- under the Oboe, between Clarinet and Bassoon,
 and under the Bassoon -- so the Bassoon keeps its own (tile 142). The start
 at beat 1 is OURS, read from the print to match the other two. Truth rebuilt;
 one marks line moved.
+
+## 2026-12-27 -- Litolff bars 83 and 228 carry "Vcl." and "Basso."
+
+Sean, shown full-size Litolff p3 bar 83 and p7 bar 228 (Viola, Cello, Bass):
+*"Yes, both"* for each -- "Vcl." on the Cello staff and "Basso." on the Bass
+staff (DECISIONS 2026-12-27 12:13 and 12:14). The pocket printing (p4 bar 83,
+p8 bar 228) prints the same two words in the same places (checked on both
+prints), so the gap was in the pocket truth and the carry copied it. Later
+answers: p4 tile 113 adds `Vcl.@0`; p8 tile 209 adds `Vcl.@0` and tile 224
+`Basso@0` (spelled as the existing bar-83 `Basso@0`, tile 312, which already
+had it). Truth rebuilt and re-carried; three marks lines moved per printing.
