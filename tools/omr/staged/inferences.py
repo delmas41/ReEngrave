@@ -23,7 +23,7 @@ rather than one with a branch, because:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
 from .infer import (UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
@@ -2170,6 +2170,12 @@ def _lone_event_guesses(log: Log, cell: Subject, props: List[Proposal], kept: Li
 #: guessed from the bar.
 TWO_LENGTHS_LONGER_REASON = "bar_fills_with_the_longer"
 TWO_LENGTHS_STEMLESS_REASON = "bar_settles_stemless_black_head"
+#: ROADMAP 2.686 (a) (flag `OMR_BAR_FILLS_WITH_EITHER`, default OFF): whichever of the note's two lengths fills the bar, in blue.
+TWO_LENGTHS_EITHER_REASON = "bar_fills_with_either"
+#: 2.686 (a), guard two's ink test: a stem is a vertical stroke of at least this many of its own cell's staff spaces (`Q.STROKE` `length_spaces`,
+#: the stroke's own ink). OURS, a cut: the two refused boxes it serves measure 3.7 and 4.3 (Brahms Timpani 8, Violin II 12); a quarter rest's
+#: whole height is about 3 spaces, and a rest's zig-zag is read as several strokes, none of them one long vertical.
+EITHER_STEM_MIN_SPACES = 2.5
 
 
 def _real_refusal_in_bar(log: Log, cell: Subject) -> Optional[str]:
@@ -2187,6 +2193,133 @@ def _real_refusal_in_bar(log: Log, cell: Subject) -> Optional[str]:
                 continue
             return pre + reason
     return None
+
+
+def _cell_strokes(log: Log, cell: Subject) -> Dict[int, Any]:
+    """2.686 (a): this cell's `Q.STROKE` rows by stroke ordinal (the cell's own ink, GATHER)."""
+    from .record import STROKE_GLYPH_BASE, Scope
+    out: Dict[int, Any] = {}
+    for r in log.rows(Q.STROKE, cell, scope=Scope.SELF_AND_DESCENDANTS):
+        g = r.subject.glyph
+        if g is not None and g >= STROKE_GLYPH_BASE:
+            out[int(g) - STROKE_GLYPH_BASE] = r
+    return out
+
+
+def _box_strokes(log: Log, glyph: Subject) -> Tuple[int, ...]:
+    """2.686 (a): the cell strokes a box claims (`Q.GLYPH_STROKES`, ink shares of the box's own ink)."""
+    rows = log.rows(Q.GLYPH_STROKES, glyph)
+    return tuple(int(k) for k in ((rows[-1].value or ()) if rows else ()))
+
+
+def _refused_box_is_a_stem(log: Log, cell: Subject, glyph: Subject, head_strokes: Set[int], strokes: Dict[int, Any]) -> bool:
+    """2.686 (a), guard two asked its real question: is the refused box's ink a note's STEM (with what hangs on it), so the box took no time?
+    Read from the INK, never the box: the box's own claimed strokes hold one vertical stroke at least `EITHER_STEM_MIN_SPACES` long that TOUCHES a
+    head's round ink (a `blob` stroke a note of this bar claims), and every other stroke of the box touches that vertical (a flag or beam piece on
+    the stem) and is no head's ink. Brahms Timpani 8: the quarter-rest box is the stem of the note before (stroke into a head); Brahms Violin II 12:
+    three rest boxes on the narrowed note's own stem and flag. NEVER: a box with no stroke of its own, a box holding a head's ink, a short stroke."""
+    own = _box_strokes(log, glyph)
+    if not own or any(k in head_strokes for k in own):
+        return False
+
+    def touches(k):
+        r = strokes.get(k)
+        return {int(t[0]) for t in ((r.detail or {}).get("touches") or ()) if isinstance(t, (list, tuple)) and t} if r is not None else set()
+
+    stems = []
+    for k in own:
+        r = strokes.get(k)
+        if r is None or r.value != "vertical":
+            continue
+        if float((r.detail or {}).get("length_spaces") or 0.0) < EITHER_STEM_MIN_SPACES:
+            continue
+        if any(t in head_strokes and strokes.get(t) is not None and strokes[t].value == "blob" for t in touches(k)):
+            stems.append(k)
+    if not stems:
+        return False
+    return all(k in stems or (touches(k) & set(stems)) for k in own)
+
+
+def _ink_runs_past_the_crop(log: Log, cell: Subject, glyph: Subject) -> bool:
+    """2.686 (a), guard two: a box refused as cut by the bar's crop (`rest_clipped_by_crop`) whose every ink component (`Q.GLYPH_STROKES`
+    `page_ink`, page pixels) runs out past this bar's own rectangle (`Q.CELL_BOX`) at the top or the bottom: the mark is the neighbour staff's ink
+    the crop cut, read in that staff's own bar (family_precision's own docstring), not a mark of this bar. Ink, never the box: the box's edge is
+    what the refusal measured; this asks where the ink itself goes. NEVER a box with no ink, nor one whose ink stays inside the bar."""
+    from .record import Scope
+    rows = log.rows(Q.GLYPH_STROKES, glyph)
+    comps = [c for c in (((rows[-1].detail or {}).get("page_ink") or ()) if rows else ()) if isinstance(c, (list, tuple)) and len(c) >= 7]
+    cb = log.rows(Q.CELL_BOX, cell, scope=Scope.SELF_AND_ANCESTORS)
+    box = cb[-1].value if cb else None
+    if not comps or not (isinstance(box, (list, tuple)) and len(box) == 4):
+        return False
+    y0, y1 = float(box[1]), float(box[3])
+    return all(float(c[4]) < y0 or float(c[6]) > y1 for c in comps)
+
+
+def _refusal_left_in_bar(log: Log, cell: Subject, *, either: bool = False) -> Optional[str]:
+    """`_real_refusal_in_bar`, and under 2.686 (a) (`either`) a refused box whose own ink is a note's stem (`_refused_box_is_a_stem`) is no
+    unread mark: it took no time."""
+    if not either:
+        return _real_refusal_in_bar(log, cell)
+    from .export import _NOT_A_GAP_REASONS
+    from .red_bar_reasons import _is_piece
+    from .consequences import _is_rest, _left_the_bar, _standing
+    head_strokes: Optional[Set[int]] = None
+    strokes: Optional[Dict[int, Any]] = None
+    for q, pre in ((Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, "not_a_notehead:"), (Q.REST_IS_NOT_A_REST, "not_a_rest:")):
+        for v in _standing(log, cell, q):
+            if v.outcome is not Outcome.DECIDED or v.value is not True or _left_the_bar(log, v.subject) is None:
+                continue
+            reason = str(v.reason)
+            if pre + reason in _NOT_A_GAP_REASONS or _is_piece(reason) or reason.startswith("owned_by"):
+                continue
+            if head_strokes is None:
+                head_strokes = set()
+                for d in _standing(log, cell, Q.DURATION):
+                    if _left_the_bar(log, d.subject) is None and not _is_rest(d):
+                        head_strokes.update(_box_strokes(log, d.subject))
+                strokes = _cell_strokes(log, cell)
+            if _refused_box_is_a_stem(log, cell, v.subject, head_strokes, strokes or {}):
+                continue
+            if reason == "rest_clipped_by_crop" and _ink_runs_past_the_crop(log, cell, v.subject):
+                continue
+            return pre + reason
+    return None
+
+
+def _printed_segment_in_force(meter: Verdict, cell: Subject) -> bool:
+    """2.686 (a), guard `meter_not_from_the_print` asked its real question for a bar AFTER a printed change in its system: the change in force at
+    this bar was itself read off the print (page fact: a meter change is printed on every staff at one bar and HOLDS until the printed return).
+    True where the segment in force is corroborated, read on at least two staves, and no bar contradicts it. NEVER for the bars before the
+    change (the 2.597 path serves those) or a segment the bars outweigh."""
+    if meter is None or meter.outcome is not Outcome.DECIDED or cell.cell is None:
+        return False
+    segs = (meter.value or {}).get("segments") or ()
+    if len(segs) < 2 or int(cell.cell) < int(segs[1].get("from_cell") or 0):
+        return False
+    seg = [s for s in segs if int(s.get("from_cell") or 0) <= int(cell.cell)][-1]
+    return (seg.get("corroborated") is True and not int(seg.get("bars_contradict") or 0)
+            and len(seg.get("staves_reading_it") or ()) >= 2)
+
+
+def _one_voice_but_for_this_note(log: Log, cell: Subject) -> bool:
+    """2.686 (a), guard `not_one_voice` asked its real question: the voices reader abstained ONLY because the narrowed note's own line cannot be
+    summed (`no_voice_convention_fits` with the merged sum unknown and exactly one stream unknown), and the other line alone does NOT fill the
+    bar -- so it is no voice of its own and the bar is one line. The caller then needs the whole line (every other event plus the chosen length)
+    to fill the bar exactly: the voices reader's own `one_voice_sums` rule. NEVER where the reader decided two voices, nor where the other line
+    fills the bar by itself (two full voices fit), nor where the merged sum was known."""
+    from .adjudicators.rhythm import VOICE_SUM_EPSILON_QUARTERS
+    v = log.verdict(Q.VOICES, cell.at(Kind.CELL))
+    if v is None or v.outcome is not Outcome.ABSTAINED or v.reason != "no_voice_convention_fits":
+        return False
+    d = v.detail or {}
+    if d.get("merged_quarters") is not None or d.get("target_quarters") is None:
+        return False
+    sq = list(d.get("stream_quarters") or ())
+    if len(sq) != 2 or sum(1 for x in sq if x is None) != 1:
+        return False
+    known = [float(x) for x in sq if x is not None][0]
+    return known < float(d["target_quarters"]) - VOICE_SUM_EPSILON_QUARTERS
 
 
 def _is_guessed_length(log: Log, v: Verdict) -> bool:
@@ -2230,7 +2363,7 @@ def _lengths_differ_by_a_dot(per: Sequence[Dict[Any, List[Any]]], shorter: Any, 
     return any(int(b[shorter][0].get("dots") or 0) != int(b[longer][0].get("dots") or 0) for b in per)
 
 
-def two_lengths_decline(log: Log, cell: Subject) -> Tuple[Optional[str], Optional[Dict[str, Any]]]:
+def two_lengths_decline(log: Log, cell: Subject, *, either: bool = False) -> Tuple[Optional[str], Optional[Dict[str, Any]]]:
     """ROADMAP 2.597 (`OMR_BAR_FILLS_WITH_THE_LONGER`, `OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD`, both default OFF). `(None, plan)` where this staff's bar may
     settle ONE note of two lengths from the bar, else `(why, plan-or-None)`. THE RULE, as a musician says it: where every other note and rest in the bar is
     read, and one note could be one of two lengths, and the longer of the two fills the bar exactly, write the longer, in blue. Never where anything else
@@ -2243,7 +2376,13 @@ def two_lengths_decline(log: Log, cell: Subject) -> Tuple[Optional[str], Optiona
     `no_meter_in_force`, `tuplet_in_bar`; its `a_glyph_outside_every_event` is `more_than_one_note_unread` here. Not applicable: `not_one_event` and
     `a_rest_in_the_bar` (a bar of several events and rests is this rule's very case), `event_not_wholly_narrowed` (here the OTHER notes are decided).
     Added: one voice (as 2.359), every other length DECIDED and not itself a guess, no abstained element, no refused box that was a mark of its own, no
-    dot that differs between the two lengths."""
+    dot that differs between the two lengths.
+
+    `either=True` is ROADMAP 2.686 (a) (`OMR_BAR_FILLS_WITH_EITHER`): three guards ask their real question instead of tripping on the note's own
+    doubt -- a refused box whose own ink is a note's stem took no time (`_refused_box_is_a_stem`); a bar after a printed change in its system is
+    under that printed change (`_printed_segment_in_force`); a bar the voices reader left open only because this note's line cannot be summed is
+    one line when the other line alone does not fill it (`_one_voice_but_for_this_note`, the whole line must then fill). The dot guard keeps only
+    its dotted direction: the bar may choose the plain length, never add a dot (`the_bar_would_add_a_dot`). `either=False` is 2.597 unchanged."""
     from .consequences import (_bar_beats_at, _bar_has_tuplet, _is_rest, _left_the_bar, _on_one_stem, _standing)
     from . import one_note as _one
     from .bar_length import bar_length
@@ -2252,7 +2391,7 @@ def two_lengths_decline(log: Log, cell: Subject) -> Tuple[Optional[str], Optiona
         return "empty_bar", None
     if any(v.outcome not in (Outcome.DECIDED, Outcome.NARROWED) for v in standing):
         return "something_else_in_the_bar_unread", None
-    if _real_refusal_in_bar(log, cell) is not None:
+    if _refusal_left_in_bar(log, cell, either=either) is not None:
         return "a_box_of_the_bar_was_refused", None
     narrowed = [v for v in standing if v.outcome is Outcome.NARROWED]
     if not narrowed:
@@ -2278,15 +2417,18 @@ def two_lengths_decline(log: Log, cell: Subject) -> Tuple[Optional[str], Optiona
     meter = log.verdict(Q.METER, cell.at(Kind.SYSTEM))
     if meter is None or meter.outcome is not Outcome.DECIDED:
         return "meter_not_decided", None
-    if _printed_meter_roots(log, meter, cell) is None:
+    if _printed_meter_roots(log, meter, cell) is None and not (either and _printed_segment_in_force(meter, cell)):
         return "meter_not_from_the_print", None
     expected = _bar_beats_at(meter, cell)
     if expected is None:
         return "no_meter_in_force", None
     if bar_has_tuplet(log, cell) or _bar_has_tuplet(log, cell, standing):
         return "tuplet_in_bar", None
+    one_line = False
     if not _one.one_voice(log, cell):
-        return "not_one_voice", None
+        if not (either and _one_voice_but_for_this_note(log, cell)):
+            return "not_one_voice", None
+        one_line = True             # the reader's own one-line sum, with the chosen length: checked by `fills` below
     per = []
     for m in narrowed:
         by: Dict[Any, List[Any]] = {}
@@ -2300,7 +2442,8 @@ def two_lengths_decline(log: Log, cell: Subject) -> Tuple[Optional[str], Optiona
     if len(lengths) != 2 or any(len(v) != 1 for b in per for v in b.values()):
         return "not_exactly_two_lengths", None
     shorter, longer = lengths
-    if _lengths_differ_by_a_dot(per, shorter, longer):
+    by_dot = _lengths_differ_by_a_dot(per, shorter, longer)
+    if by_dot and not either:
         return "the_two_lengths_differ_by_a_dot", None
     rest = bar_length(log, cell, others)
     if rest.unknown or not rest.known:
@@ -2310,8 +2453,14 @@ def two_lengths_decline(log: Log, cell: Subject) -> Tuple[Optional[str], Optiona
     fills = "longer" if got + longer == target else "shorter" if got + shorter == target else None
     plan = {"members": narrowed, "shorter": float(shorter), "longer": float(longer), "fills": fills,
             "stemless": _stemless_black_head(log, narrowed), "expected_beats": float(target), "others": others}
+    if either:
+        plan.update(one_line_mended=one_line, differ_by_a_dot=bool(by_dot))
     if fills is None:
         return "neither_length_fills_the_bar", plan
+    if either and by_dot:
+        chosen, other = (longer, shorter) if fills == "longer" else (shorter, longer)
+        if any(int(b[chosen][0].get("dots") or 0) > int(b[other][0].get("dots") or 0) for b in per):
+            return "the_bar_would_add_a_dot", plan
     return None, plan
 
 
@@ -2319,10 +2468,80 @@ def _two_length_guesses(log: Log, cell: Subject, props: List[Proposal]) -> List[
     """ROADMAP 2.597: the note of two lengths a bar of read notes settles, as a GUESSED proposal (the harness carries both candidates forward and
     writes it blue). Switch one (`OMR_BAR_FILLS_WITH_THE_LONGER`): the longer, where it fills. Switch two (`OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD`): for a
     black head with no stem found, quarter or eighth, whichever fills. A note another rule of this stage already settled is not taken twice."""
-    from .consequences import _standing, bar_fills_with_the_longer_enabled, bar_settles_stemless_black_head_enabled
+    from .consequences import (_standing, bar_fills_with_either_enabled, bar_fills_with_the_longer_enabled,
+                               bar_settles_stemless_black_head_enabled)
     one, two = bar_fills_with_the_longer_enabled(), bar_settles_stemless_black_head_enabled()
-    if not (one or two):
+    out = _two_length_guesses_2597(log, cell, props, one, two) if (one or two) else []
+    if out or not bar_fills_with_either_enabled():
+        return out
+    return _either_length_guesses(log, cell, props)
+
+
+def _either_length_guesses(log: Log, cell: Subject, props: List[Proposal]) -> List[Proposal]:
+    """ROADMAP 2.686 (a) (`OMR_BAR_FILLS_WITH_EITHER`, default OFF; Sean 2026-12-26 "Whichever fills only Blue"). THE RULE, as a musician says
+    it: where every other note and rest of the bar is read, the bar is one line, the meter is printed, and one note's own marks leave it exactly
+    two lengths, it takes whichever of the two fills the bar, in blue, both lengths kept. NEVER a third length (only the note's own two
+    candidates); never where a read chord-mate stands on its stem (`event_mixes_decided_and_narrowed`); never where a witness rests on this very
+    note (`_missed_dot_basis`'s cycle check); never a dot the bar alone would add; never a read note moved. Runs only where 2.597's two switches
+    proposed nothing; their behaviour is untouched."""
+    from .consequences import _standing
+    why, plan = two_lengths_decline(log, cell, either=True)
+    if why is not None:
         return []
+    standing = list(_standing(log, cell, Q.DURATION))
+    why_b, basis = _either_basis(log, cell, plan["members"], standing)
+    if why_b is not None:
+        return []
+    have = {p.subject for p in props}
+    chosen = plan[plan["fills"]]
+    out = []
+    for m in plan["members"]:
+        if m.subject in have:
+            continue
+        cand = [c.value for c in m.candidates if isinstance(c.value, dict) and _frac(c.value.get("beats")) == _frac(chosen)]
+        if len(cand) != 1:
+            return []
+        out.append(Proposal(
+            subject=m.subject, value=cand[0], reason=TWO_LENGTHS_EITHER_REASON, basis=basis, witnesses=(),
+            detail={"expected_beats": plan["expected_beats"], "two_lengths": [plan["shorter"], plan["longer"]], "fills": plan["fills"],
+                    "one_line_mended": bool(plan.get("one_line_mended")), "differ_by_a_dot": bool(plan.get("differ_by_a_dot")),
+                    "reads_meter": True}))
+    return out
+
+
+def _either_basis(log: Log, cell: Subject, marked: Sequence[Verdict], standing: Sequence[Verdict]) -> Tuple[Optional[str], Tuple[str, ...]]:
+    """2.686 (a): `_missed_dot_basis`'s rule (the cycle check: no witness may rest on the marked note), with two differences. For a bar after a
+    printed change (the mended meter guard) the printed roots are the meter verdict's own printed readings (`Q.METER_TEMPLATE` / `Q.METER_GLYPH` /
+    `Q.METER_OCR` it used), never the meter verdict itself; none of them -> declines `meter_not_from_the_print`. An ABSTAINED voices verdict is
+    left out of the basis (it witnesses nothing)."""
+    meter = log.verdict(Q.METER, cell.at(Kind.SYSTEM))
+    if meter is None:
+        return "meter_not_decided", ()
+    roots = _printed_meter_roots(log, meter, cell)
+    if roots is None:
+        roots = tuple(r for r in meter.used if log.row(r) is not None
+                      and log.row(r).quantity in (Q.METER_TEMPLATE, Q.METER_GLYPH, Q.METER_OCR))
+    if not roots:
+        return "meter_not_from_the_print", ()
+    grouping = log.verdict(Q.EVENT, cell)
+    voices = log.verdict(Q.VOICES, cell)
+    # a voices reader that ABSTAINED (the mended one-line guard) is no witness the guess rests on: the line's own sum is, and that is the
+    # bar's other notes below. A DECIDED voices verdict stays in the basis, as 2.597's.
+    if voices is not None and voices.outcome is not Outcome.DECIDED:
+        voices = None
+    mine = {m.id for m in marked}
+    basis = list(roots) + [grouping.id] + ([voices.id] if voices is not None else []) + [v.id for v in standing if v.id not in mine]
+    reach = set()
+    for rid in basis:
+        reach |= log.closure(rid)
+    if mine & reach:
+        return "a_witness_rests_on_the_marked_note", ()
+    return None, tuple(dict.fromkeys(basis))
+
+
+def _two_length_guesses_2597(log: Log, cell: Subject, props: List[Proposal], one: bool, two: bool) -> List[Proposal]:
+    """2.597's two switches, exactly as before 2.686 (moved out of `_two_length_guesses` unchanged)."""
+    from .consequences import _standing
     why, plan = two_lengths_decline(log, cell)
     if why is not None:
         return []
@@ -2475,7 +2694,9 @@ def _missed_dot_guesses(log: Log, cell: Subject) -> List[Proposal]:
     reads=(Q.METER, Q.EVENT, Q.DURATION, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST,
            Q.VOICES,        # ROADMAP 2.359 (OFF): the missed-dot bar is one voice
-           Q.HEAD_STEM),    # ROADMAP 2.597 (OFF): a black head the stem reader found no stem for
+           Q.HEAD_STEM,     # ROADMAP 2.597 (OFF): a black head the stem reader found no stem for
+           Q.GLYPH_STROKES, Q.STROKE,   # ROADMAP 2.686 (a) (OFF): a refused box whose own ink is a note's stem,
+           Q.CELL_BOX),                 # or the neighbour's ink the crop cut
     scope=Kind.CELL,
     sideways=False,
     switch=NARROWED_BAR_SWITCH,

@@ -798,6 +798,21 @@ def bar_settles_stemless_black_head_enabled() -> bool:
     return os.environ.get(BAR_SETTLES_STEMLESS_BLACK_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: ROADMAP 2.686 (a), default OFF (built OFF; Sean 2026-12-26, asked "When every other note in a bar is certain and one note is narrowed to two
+#: lengths, may it take whichever length fills the bar, kept blue?": *"Whichever fills only Blue"*). THE RULE, as a musician says it: where every
+#: other note and rest of the bar is read, the bar is one voice, the meter is printed, and one note's own marks leave it exactly two lengths, the
+#: note takes whichever of the two fills the bar, in blue, both lengths kept. Never a third length; never where a read chord-mate stands on its
+#: stem; never where a witness rests on this very note; never a dot the bar alone would add; never move a read note. Three of 2.597's guards ask
+#: their real question here instead of tripping on the note's own doubt (`inferences.two_lengths_decline(either=True)`). Reason
+#: `bar_fills_with_either`. Allow-list. 2.597's two switches behave exactly as before.
+BAR_FILLS_WITH_EITHER_ENV = "OMR_BAR_FILLS_WITH_EITHER"
+
+
+def bar_fills_with_either_enabled() -> bool:
+    import os
+    return os.environ.get(BAR_FILLS_WITH_EITHER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 #: ROADMAP 2.168, default ON (Sean 2026-10-18, DECISIONS: the bar MARKS, never moves, a decided note it disagrees with). Where
 #: `reconcile_duration` (meter known, a bar holding NO narrowed note) would have moved a DECIDED note -- one unique landing, the
 #: move 2.162's block now declines -- the note keeps its value and is written GUESSED (blue) carrying the bar's alternative as a
