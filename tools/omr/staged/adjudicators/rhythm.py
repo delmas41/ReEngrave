@@ -10728,9 +10728,15 @@ def owned_by_another_staff(ev: Evidence, sub) -> bool:
     """ROADMAP 2.306 r3 (flag `OMR_PAGE_STEMS`, default OFF): this head is a copy whose owner is ANOTHER staff -- the `Q.GLYPH_OWNER` verdict EXPORT already
     honours (`is_relocated_copy`, the same test that drops the copy from the file). One owner per head; the ledger lines name the owner (2.216 B). Such a
     head takes no part in THIS staff's chord or voice split: its stem direction is not read by the divisi guard (`adjudicate_event`) or the voice
-    streams (`adjudicate_voices`). With the flag off: False (today's behaviour)."""
+    streams (`adjudicate_voices`). With the flag off: False (today's behaviour).
+
+    ROADMAP 2.687 round 4 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): the same never rides move 2. There every head on a page stem has its
+    stem, and so a direction, read from the stem's ink -- a head of the staff below standing in this staff's bar on its ledger lines included
+    (Litolff p1 Flutes 40/41: the oboe's head, its stem down, split the flutes' bar into two voices and the second flute's whole rest was not
+    sized to the bar)."""
     from .. import page_stems as _PS
-    if not _PS.enabled():
+    from .. import note_stems as _NST
+    if not (_PS.enabled() or _NST.join_enabled()):
         return False
     v = ev.verdict(Q.GLYPH_OWNER, subject=sub)
     if v is None or v.outcome != "decided":
