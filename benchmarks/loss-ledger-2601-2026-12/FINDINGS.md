@@ -9975,3 +9975,42 @@ staff lines, the head or a stem). No count was recounted.
   too), and a natural's tail read as its own part.
 - NOT RUN: any pipeline stage; Brahms page 0; Novello. NOT VERIFIED: results with the pipeline's own note heights; his
   "printed" marks may be incomplete; inputs are the 12-25 gather's boxes.
+
+## LANE 2.694, ROUND 1 (filed 2026-12-26 22:04) -- ONE DYNAMIC READ ONCE FROM ITS OWN INK, FRONT END ONLY: 12 LOST DYNAMICS READ PLAIN AND 0 RIGHT MADE WRONG, BUT 64 RIGHT ONES GO BLUE AND 5 RED -- IT DOES NOT PASS AS IT STANDS; AND THE GAP RULE NEEDS ONE MORE WORD FROM SEAN
+
+Fable, isolated worktree, 54 minutes; STAGED; nothing wired, no switch, no call site. Branch `lane-2.694` head `28890d9f7`
+(the manager checked: three files, `tools/omr/staged/dynamic_mark.py` 927 lines, its test file and its judged crops).
+Tables: `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2694/dry-run-final.txt` (the manager read its summary block and the gap-rule rows; no count was recounted),
+`rows.final.pkl`, sheets `nov_sheet.png`, `inv8.png`.
+- CAUSE (the lane's): every dynamics reader so far keeps the BOX as its unit -- one printed letter arrives as one to five boxes
+  and each reader joins boxes by overlap or distance. PROCESS LESSON (the lane's): the tree outranked the brief -- the study's
+  Proposal 1 had ALREADY landed as 2.665 (`dynamic_page_read.py`, ON), so the brief's baseline was pre-2.665 (the manager's
+  miss); and five changes in one run lost 95 right marks -- one change per run after that.
+- THE MARK: which ink is one mark, the stroke count, f or p, letter size, the bowl at the head (refuses `tr`, `d`, notes),
+  m or s by width, what stands beside it, the staff above and below: INK. Where to look: box. s or r, and the z after an f:
+  the box names it, never plain against the ink. Sizes are each page's own clear letters.
+- DRY RUN, BOTH WAYS (Litolff 12-26 night | Brahms the stale 12-25 gather with 2.665 on; the three carried doubts scored on
+  his 12-26 answers): right today 322 | 98 -> right plain 267 | 79, blue with his among the candidates 46 | 18, red 5 | 0,
+  nothing 4 | 1, wrong plain 0 | 0. Lost today 19 | 12 -> right 6 | 6, blue with his 5 | 2, blue without 2 | 0, red 2 | 0,
+  nothing 4 | 4. Plain where he has none 0 | 3 (Brahms Flute 13 `p`, which he called a p on 12-15; Clarinet 13 `p` and Horn 66
+  `f`, gap dynamics). Blue where he has none 4 | 6. Two real dynamics wrongly refused: Litolff page 5 Trumpet 168 `f` (cut by
+  a slur), page 8 Flute 268 `f` (run into "Adagio.").
+- THE [6.8] LINES: (1) a dynamic whose ink several boxes point at: 420 right today, 31 lost. (2) A dynamic is a short group
+  of bold slanted letters standing by itself under its staff, read once and whole, its f's and p's counted by their strokes at
+  this page's own letter size; never a letter of a line of type, never ink without a bowl or of the wrong size, never plain
+  where ink and box disagree. (3) Reads 12 plain and 7 blue with his, changes 0 right to wrong, invents 0 plain on Litolff and
+  3 on Brahms -- and sends 64 right to blue, 5 to red, 2 to nothing: NOT PASSED. Lane size 12.
+- THE GAP RULE (Sean 12-26, "it belongs to the top voice of the measure below"), counted both ways with voices taken from his
+  truth: Litolff has 274 dynamics in a gap, 19 over a bar of two or more voices -- his truth keeps 3 on the staff above only
+  (page 8 Flute over Oboe 260 `p`, page 9 Oboe over Clarinet 276 `f`, Clarinet over Bassoon 282 `sf`) and has 16 on BOTH
+  staves (15 of those where the staff below has its own dynamic under it). Brahms: 100 in a gap, 12 over two or more voices --
+  below 2 (his two ruled tiles), above 2, both 8. As worded the rule would move 19 on Litolff and agree with none: it needs
+  its condition (see DECISIONS, Brahms Bassoon 13: the dynamic at the part's own entering note).
+- THIRD PUBLISHER (Novello, the lane's look, not his): page 8, 20 plain, all right, one `mf` now blue; page 4 nothing plain.
+- ROUND-2 DESIGN (not built): one row per mark on the page-wide pass after the word reader; ADJUDICATE takes the voices of the
+  bar below from stems and rests; the gap rule sits at `adjudicators/text.py` `_staff_it_is_printed_below`. Would retire
+  `_letter_order_key`, `_drop_union_boxes`, `_has_a_twin_on`, `same_ink_letters`, `_same_ink_groups`, `_identity_of_ink` and
+  `dynamic_page_read.py` (by grep, not line by line). Next measurement: stroke weight (separates Litolff type from dynamics,
+  overlaps on Brahms).
+- NOT RUN: the whole fast tier; any pipeline read. NOT VERIFIED: bar and staff placement is the lane's harness, not the
+  pipeline's; voices come from his truth, not from stems; Litolff page 9's clear p size.
