@@ -9627,3 +9627,58 @@ Brahms Contrabass 78 (a slur as a second hook), Flute 11. When the tip does coun
 would keep it; by area it is 0.28 of the page's dot and flat, not round.
 **NOT RUN / NOT VERIFIED.** Any stage re-run or export; `claim_readout`; the Novello image measures; every Brahms number stands on
 the 12-25 gather.
+
+## LANE 2.685, THE FAR-CHORD STEM WALK (filed 2026-12-26 20:13) -- BUILT OFF ON BRANCH `lane-2.685` 95dcdfa3d: 8 WRITTEN NOTES NOW RIGHT ON THE PIPELINE'S OWN SAVED ROWS (7 OF THE PROBE'S 8 AND VIOLA 295), 0 RIGHT CHANGED, 0 INVENTED; FLUTES 55 NOT REACHED
+
+Opus building lane, STAGED, switch `OMR_FAR_CHORD_STEM_WALK` built OFF; not landed, whole fast tier NOT run. The manager checked the
+branch head and its file list (18 files; new module `far_chord_stem_walk.py` 777 lines, new test file and its real-page cuts), read
+`/private/tmp/claude-501/s/939606582134/scratchpad/lane-2685/replay_pages3.out` (nine fires on 12 pages, every one "now right": Litolff Flutes 45, 46, 51, 52, Bassoon 209, Flute 229,
+Flute 288, Viola 295; Brahms Bassoon 62; Novello pages 4, 5, 8 fire 0) and opened his truth file for each bar named (Flutes 45, 46,
+52, 55, 288 C6+E-flat 6; Flutes 51 D6+F6 then C6+E-flat 6; Bassoon 209 D-flat 4+F4; Flute 229 B natural 5+D6; Viola 295 D3+F3 twice,
+C3+E-flat 3 twice). Nothing else was recounted.
+
+**CAUSE (the lane's).** The probe counted reach on Sean's chords -- two written heads, two places. The pipeline sees boxes, and they
+differ in three ways: one ink mark boxed twice (Flutes 45: two boxes on its lower head, one a line or space high; EXPORT folds them
+into one written note); a box named "whole" on a stemmed chord (Flute 288); a column grouping that pulled in a box of another note
+far below. The first run through the stages therefore changed nothing. Mended: written heads come from the page's own mark groups
+(boxes on one ink are one head, placed where the box that speaks for the group is placed) and are matched to the walk's heads in
+order down the page, only where there are exactly two of each.
+**PROCESS LESSON.** Replay a probe's rule on the pipeline's own saved GATHER rows before any stage run: the replay is cheap and showed
+every gap the stage run showed.
+
+**The rule (a musician's words).** Where two written heads on one stem stand beyond the staff: follow the stem from the staff's edge
+line, through a lean or a break of up to one head's height at the heads; count the lines the stem crosses to each head; read whether
+a line leaves each head at its middle or its edge. If that puts the heads a third apart and agrees with the readers on one head and
+not the other, the other head takes the walk's place, written blue with both places carried. Never past the heads when carrying the
+stem over a gap; never the leaning follower where a straight stem is found; never to add or drop a head; never for a head inside the
+staff; never any interval but a third; never where the walk agrees with neither head or is silent on either; never where a stray twin
+box disagrees but the box that speaks for its head agrees. Value changed: the place of a far head (page-facts section 3, 2026-10-27
+and 2026-12-23). INK: the stem, the lines crossing it, the edge line, each head's middle and place, line thickness, head height (the
+page's own heads, 2.616). BOX: only where to look, which head a box is, and the head kind used to pick the size.
+
+**Stages.** GATHER: `far_chord_stem_walk.py`, one call after the page-wide pass, files `Q.FAR_CHORD_STEM_WALK` per box or a silence
+with its reason; decides nothing. ADJUDICATE: `position.adjudicate_notehead_position` -- new `_walk_contests` returns NARROWED, the
+walk's place first, the ledger's second (same raster: they count once); the old body kept as `_base_ruling`. EVALUATE: new
+`consequences._far_chord_walk_pitch` -- touching heads: the third FOLLOWS (his 12-23 ruling), written at the walk's place, blue; heads
+apart: left NARROWED. INFER: new rule `far_chord_third_by_stem_walk` picks the walk's candidate where the heads stand apart (merely
+best, labelled; ONE bar, Flutes 52). EXPORT: `far_chord_walk_guess_of` writes it blue.
+
+**Numbers (the lane's RAN).** Captures against the probe's controls: stroke count right Litolff 378 of 401, Brahms 139 of 140; on a
+line / in a space Litolff 378 right / 1 wrong / 22 silent, Brahms 138 / 0 / 2. Replay on the saved rows, 12 pages: 9 fires, 8 written
+notes now right (Flutes 51's box is not written, so the file does not change there), right changed 0, invented 0, all blue. Through
+the stages, one page, unset against ON: Litolff p1 Flutes 45 D6 -> C6 and 46 B-flat 5 -> C6, nothing else among 809 written notes; p2
+Flutes 52 B-flat 5 -> C6 (INFER), nothing else among 673. Bassoon 209, Flute 229, Flute 288, Viola 295 and Brahms 62 on rows only.
+NOT REACHED: Flutes 55 -- the file writes three heads on two (an extra D6 box) and the rule will not drop a head: its own loss, on the
+ledger as "one head boxed twice, both written". Controls: Novello pages 4, 5, 8 no move; the full-size Bassoon fourths bars 52-55 and
+79 silent on rows, 52-55 unchanged in the p2 stage run (no pocket page opened). Tests: 19 new on 17 real judged columns; with the
+registry and neighbouring files 180 passed unset and 180 ON. Unset arm byte-identical on p1 against the base tree. `staged.check` with
+the switch ON: TOTAL 257 -- one new line, this lane's quantity filed only by code that is off by default; reach 0 unaccounted;
+flow_map current; docindex clean. The case book was not used (its slices carry no rows of a new GATHER reader).
+
+**The lane's two questions, and the manager's reading (OURS).** (1) Heads on one stem that do not touch (Flutes 52): the rule fires
+only where the stem's own count measures a third and agrees with one written head; it is written blue with both places -- that is
+what GUESSED is for ([4.1]); not put to Sean unless the final read shows a wrong one. (2) CONVENTION ASSUMED: where one notehead is
+boxed twice and the boxes disagree, the box the page-wide pass chose to speak for that ink counts. WHAT WOULD FALSIFY IT: a twin where
+the other box was right. NOT CONFIRMED -- lanes 2.687 and 2.688 own that question.
+**NOT VERIFIED.** The whole fast tier; five of the eight notes through the stages; the thresholds on a third publisher with truth.
+FINAL READ (after the Brahms re-gather): full-size Litolff 1, 2, 7, 9, Brahms 4, Novello 8 as the control.
