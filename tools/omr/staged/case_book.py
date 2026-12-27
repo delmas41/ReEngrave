@@ -1503,6 +1503,149 @@ def counts(man: dict) -> Dict[str, Any]:
     return {" / ".join(map(str, k)): v for k, v in sorted(out.items())}
 
 
+# ───────────────────────────── 15. a book from one night's records (ROADMAP 2.700) ─────────────────────────────
+
+#: The night's two whole-movement records: (document, truth publisher's edition). A record is `<doc>-mvt1-whole-<tag>.record.json`.
+NIGHT_DOCS = ("beethoven5-litolff-fullsize", "brahms1-breitkopf")
+#: One answered bar per publisher to try with NO switch set: a book that cannot say NO EFFECT is not trusted.
+PROOF_CASES_PER_READ = 2
+
+
+def record_provenance(path: pathlib.Path) -> dict:
+    """The `provenance` object at the END of a saved record (commit, settings.args.pdf, dpi), read without loading the record."""
+    size = path.stat().st_size
+    with open(path, "rb") as fh:
+        fh.seek(max(0, size - 200000))
+        tail = fh.read().decode("utf8", "ignore")
+    i = tail.rfind('"provenance"')
+    if i < 0:
+        raise ValueError("%s: no provenance at the end of the record" % path)
+    return json.JSONDecoder().raw_decode(tail[i:].split(":", 1)[1].lstrip())[0]
+
+
+def cut_night_read(record: pathlib.Path, pages: Sequence[int], out: pathlib.Path, log=print) -> dict:
+    """Cut a saved whole-movement record into ONE saved GATHER read for the book: every row of each of `pages` and the header of every
+    system of every page (`keeps(.., "page")`), closed over the ids those rows name, GATHER rows only (verdicts dropped), streamed so the
+    whole record (1-3 GB) is never loaded. Written as `{"record", "provenance"}` to `out` (the shape `build` reads)."""
+    from .judged import iter_array
+    prov = record_provenance(record)
+    keep = [keeps((p, 0, 0, 0), "page") for p in pages]
+    pool: Dict[str, dict] = {}
+    fmt = None
+    m = re.search(rb'"format"\s*:\s*(\d+)', open(record, "rb").read(4096))
+    if m:
+        fmt = int(m.group(1))
+
+    def scan(want: Optional[Set[str]]) -> int:
+        n = 0
+        for kind in ("observations", "abstentions"):
+            for r in iter_array(record, kind):
+                if (want is None and any(k(r["subject"]) for k in keep)) or (want is not None and r["id"] in want):
+                    pool[r["id"]] = r
+                    n += 1
+        return n
+
+    seeds = scan(None)
+    for _ in range(8):
+        want: Set[str] = set()
+        for r in pool.values():
+            want.update(_IDRE.findall(json.dumps([r.get("value"), r.get("detail"), r.get("basis")], default=str)))
+        want -= set(pool)
+        if not want or scan(want) == 0:
+            break
+    rows = sorted(pool.values(), key=lambda r: _row_no(r["id"]))
+    rec = as_record(rows, fmt)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".part")
+    tmp.write_text(json.dumps({"record": rec, "provenance": prov}, default=str))
+    os.replace(tmp, out)
+    log("  cut %s: pages %s, %d seed rows, %d rows with closure -> %s" % (record.name, list(pages), seeds, len(rows), out))
+    return dict(rows=len(rows), seed=seeds, commit=prov.get("commit"))
+
+
+def prove_book(name: str, jobs: int = 2, log=print) -> dict:
+    """The two proofs a new book must pass before anyone trusts it. (1) NOT STALE: no GATHER commit since any read's gather. (2) NO EFFECT:
+    with no switch set, the unset arm against itself changes nothing written, on admitted cases of every read. Returns
+    {ok, stale, no_effect, cases, problems}; never raises for a failed proof (the caller logs and exits non-zero)."""
+    man = load_manifest(name)
+    problems: List[str] = []
+    stale: Dict[str, List[str]] = {rd: stale_lines(info["gather_commit"]) for rd, info in man["reads"].items()}
+    for rd, st in stale.items():
+        if st:
+            problems.append("STALE: read %s lacks %d GATHER commits (%s)" % (rd, len(st), st[0][:80]))
+    admitted = [c for c in man["cases"] if (c.get("admission") or {}).get("status") == "admitted"]
+    picked: List[dict] = []
+    for rd in sorted(man["reads"]):
+        wrong = [c for c in admitted if c["read"] == rd and c["role"] == "wrong"]
+        picked += (wrong or [c for c in admitted if c["read"] == rd])[:PROOF_CASES_PER_READ]
+    effect: Optional[dict] = None
+    if not picked:
+        problems.append("no admitted case to prove NO EFFECT on")
+    else:
+        try:
+            s = run(name, picked, {}, arms=[("none", {})], jobs=jobs, log=log)
+            blk = s["arms"][0]
+            effect = dict(no_effect=bool(blk["no_effect"]), changed_bars=blk["changed_bars"], stamp=s["stamp"], cases=len(picked))
+            if not blk["no_effect"] or blk["changed_bars"]:
+                problems.append("no switch set but %s bars changed (arm 'none' is not NO EFFECT)" % blk["changed_bars"])
+        except Exception as e:      # noqa: BLE001 -- a proof that cannot run is a failed proof, said with its reason
+            problems.append("the NO EFFECT run failed: %s: %s" % (type(e).__name__, e))
+    return dict(ok=not problems, stale={k: len(v) for k, v in stale.items()}, no_effect=effect, cases=len(picked), problems=problems)
+
+
+def build_night(tag: str, name: Optional[str] = None, records_dir: Optional[pathlib.Path] = None, jobs: int = 2, controls: int = 4,
+                log=print) -> dict:
+    """ROADMAP 2.700: a new book version from one night's two whole-movement records, proved. The version is named after the night
+    (`name` defaults to `tag`) and is NEVER an existing one: an existing version is not touched, and a build that fails is moved to
+    `<name>.failed-<time>` (kept for looking; no lane reads it) so the previous version stays the one in use. Steps: cut each record to
+    a saved read of the truth pages (`cut_night_read`), `build`, `admit`, `prove_book`; a small `night-summary.json` in the book says
+    what was done. Returns the summary; `summary["ok"]` False means it failed (the CLI exits 1). Holds the heavy work to this process."""
+    from . import bar_truth as BT
+    name = name or tag
+    bd = book_dir(name)
+    t0 = time.time()
+    if bd.exists():
+        raise SystemExit("case book %s exists already (%s): a version is never rebuilt in place; name a new one with --name" % (name, bd))
+    rdir = pathlib.Path(records_dir) if records_dir else LIB / "_shared-records"
+    recs = [(d, rdir / ("%s-mvt1-whole-%s.record.json" % (d, tag))) for d in NIGHT_DOCS]
+    missing = [str(p) for _, p in recs if not p.exists()]
+    if missing:
+        raise SystemExit("no record for night %s: %s" % (tag, ", ".join(missing)))
+    summary: Dict[str, Any] = dict(tag=tag, name=name, started=time.strftime("%Y-%m-%d %H:%M"), tree=_git("rev-parse", "HEAD"), ok=False, reads={})
+    try:
+        reads: List[pathlib.Path] = []
+        for d, rec in recs:
+            prov = record_provenance(rec)
+            pdf = pathlib.Path(((prov.get("settings") or {}).get("args") or {}).get("pdf") or "")
+            edition = (re.search(r"(imslp\d+)", pdf.name) or [None, None])[1]
+            tdir = BT.TRUTH_DIR / (edition or "?")
+            pages = sorted(int(f.stem) for f in tdir.glob("*.json")) if tdir.exists() else []
+            if not pages:
+                raise RuntimeError("no truth page for %s (%s)" % (d, edition))
+            nm = d.split("-")[0] + "-" + tag
+            gdir = bd / "gathered"
+            info = cut_night_read(rec, pages, gdir / (nm + ".gathered.json"), log=log)
+            summary["reads"][nm] = dict(record=str(rec), edition=edition, pages=pages, **info)
+            reads.append(gdir / nm)
+        man = build(name, reads, log=log)
+        man = admit(name, controls, jobs=jobs, log=log)
+        summary["counts"] = counts(man)
+        proof = prove_book(name, jobs=jobs, log=log)
+        summary["proof"] = proof
+        summary["ok"] = bool(proof["ok"])
+    except (Exception, SystemExit) as e:      # noqa: BLE001 -- anything: the version is parked and the reason kept
+        summary["error"] = "%s: %s" % (type(e).__name__, e)
+        log("FAILED: %s" % summary["error"])
+    summary["wall_seconds"] = round(time.time() - t0, 1)
+    if bd.exists():
+        _wjson(bd / "night-summary.json", summary)
+        if not summary["ok"]:
+            parked = bd.with_name("%s.failed-%s" % (name, time.strftime("%Y%m%d-%H%M%S")))
+            os.rename(bd, parked)
+            summary["parked"] = str(parked)
+    return summary
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "_child":
@@ -1537,6 +1680,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     cr = sub.add_parser("check-reference")
     cr.add_argument("--name", default=DEFAULT_NAME)
     cr.add_argument("--read", action="append", required=True)
+    bn = sub.add_parser("build-night")
+    bn.add_argument("--tag", required=True, help="the night's tag, e.g. 20261226-night (records <doc>-mvt1-whole-<tag>.record.json)")
+    bn.add_argument("--name", help="the new version's name (default: the tag); an existing version is never rebuilt")
+    bn.add_argument("--records-dir", help="where the records are (default library/_shared-records)")
+    bn.add_argument("--jobs", type=int, default=2)
     fx = sub.add_parser("fixture")
     fx.add_argument("--name", default=DEFAULT_NAME)
     fx.add_argument("--case", action="append", required=True)
@@ -1552,6 +1700,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 print("   ", e)
             bad += bool(x["written_differ"] or x["items_differ"])
         return 1 if bad else 0
+    if o.cmd == "build-night":
+        sm = build_night(o.tag, o.name, o.records_dir, o.jobs)
+        pr = sm.get("proof") or {}
+        print("%s case book %s from night %s: %s; %s; %.0f s" % ("OK" if sm["ok"] else "FAILED", sm["name"], sm["tag"], sm.get("counts") or sm.get("error"),
+                                                            "; ".join(pr.get("problems") or []) or "not stale, no switch = NO EFFECT", sm["wall_seconds"]))
+        if sm.get("parked"):
+            print("  parked at %s (the previous version is untouched)" % sm["parked"])
+        return 0 if sm["ok"] else 1
     if o.cmd == "fixture":
         print(cut_fixture(o.name, o.case, pathlib.Path(o.out)))
         return 0
