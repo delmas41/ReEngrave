@@ -4017,6 +4017,8 @@ class _PageTipRow:
 def _page_stems(ev: Evidence):
     """ROADMAP 2.687 round 4: the head's move-2 ruling and its page stems (`note_stems.page_stems_of_head`): the head's `Q.NOTE_STEM_AT` row and the
     page's `Q.NOTE_STEM` rows of the stems it names -- the stem read once on the page from its ink."""
+    if not _NST.join_enabled():
+        return None, []
     got, pairs = _NST.page_stems_of_head(ev.rows(Q.NOTE_STEM_AT), ev.refusals(Q.NOTE_STEM_AT),
                                          # read off the log by the stems' numbers: only the rows THIS head stands on enter the basis
                                          ev.log.rows(Q.NOTE_STEM, ev.subject.at(Kind.PAGE)))

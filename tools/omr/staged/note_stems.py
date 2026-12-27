@@ -380,7 +380,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
         # piece of ink) keeps the flag's or the beam's ink for that mark: round 3 claimed the whole stroke, and "claimed twice" rose (Brahms page 1,
         # 48,905 px of flag ink).
         log.observe(psub, Q.CLAIMED_AREA, int(sid), reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, owner=OWNER, unit=UNIT, standing="READ", source=SOURCE,
-                    how="ink_touches_a_head", page_strokes=named, held_by_earlier=held, heads=[h["key"] for h in hs], stem_box=box, within=_own_column(s))
+                    how="ink_touches_a_head", page_strokes=named, held_by_earlier=held, heads=[h["key"] for h in hs], stem_box=box, within=_own_column(s, n.tip, n.free))
         summary["claims"] += 1
         summary["claim_strokes"] += len(named)
         summary["claim_strokes_held_by_earlier"] = summary.get("claim_strokes_held_by_earlier", 0) + len(held)
@@ -482,15 +482,23 @@ def head_stem_ruling(row: Optional[Dict[str, Any]], abstained: bool) -> Dict[str
     return dict(outcome="narrowed", reason="two_stems_touch_the_head", stems=joins, **more)
 
 
-def _own_column(s: Any) -> List[int]:
+def _own_column(s: Any, tip: Optional[Dict[str, Any]] = None, free: Optional[str] = None) -> List[int]:
     """ROUND 4 change 4: the stem's OWN column, page px [x0, y0, x1, y1] (x1/y1 exclusive): its line's usual left and right edges (the median over
-    its rows, so the rows where a flag or a beam leaves the stem do not widen it) along its whole run."""
+    its rows, so the rows where a flag or a beam leaves the stem do not widen it), from the heads to where the first band hangs at its free end.
+    The rows where a flag or a beam leaves the stem are that mark's ink as much as the stem's: the stem does not claim them (a later reader marks
+    or takes them; never two claims on one stroke of ink)."""
     xa = np.asarray(s.xa, float)
     xb = np.asarray(s.xb, float)
     ok = xa >= 0
     if not ok.any():
         return [0, int(s.y0), 0, int(s.y1) + 1]
-    return [int(np.floor(np.median(xa[ok]))), int(s.y0), int(np.ceil(np.median(xb[ok]))) + 1, int(s.y1) + 1]
+    y0, y1 = int(s.y0), int(s.y1) + 1
+    bands = [b for side in ("left", "right") for b in ((tip or {}).get(side) or ()) if isinstance(b.get("rows"), (list, tuple))]
+    if bands and free == "top":
+        y0 = max(y0, min(y1, max(int(b["rows"][1]) + 1 for b in bands)))
+    elif bands and free == "bottom":
+        y1 = min(y1, max(y0, min(int(b["rows"][0]) for b in bands)))
+    return [int(np.floor(np.median(xa[ok]))), y0, int(np.ceil(np.median(xb[ok]))) + 1, y1]
 
 
 def page_stems_of_head(at_rows: Sequence[Any], refused: Sequence[Any], page_rows: Any) -> Tuple[Optional[Dict[str, Any]], List[Tuple[Dict[str, Any], Optional[Any]]]]:

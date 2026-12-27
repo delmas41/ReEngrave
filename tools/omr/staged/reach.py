@@ -79,12 +79,6 @@ from .record import Q
 #: gap must LEAVE the list or the list stops describing the pipeline and starts
 #: describing its history.
 KNOWN_GAPS: Dict[str, str] = {
-    # ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, built OFF).
-    Q.NOTE_STEM: (
-        "PRODUCER ONLY UNTIL MOVE 3 -- ROADMAP 2.687: the stem's own row (where its ink stands, its heads, its free end, what hangs there) is filed "
-        "once per stem on the page's subject; ADJUDICATE reads its per-box sibling `Q.NOTE_STEM_AT` (moves 2 and 4). The row's `tip` is the reading "
-        "the length reader takes in move 3 (not wired: the tip reader is front-end only this round), and lane 2.685's stem walk is to start from its "
-        "`stem_box` (the patch is written, not applied)."),
     # ROADMAP 2.260a M2: the page stroke map is a FACT filed beside the cell strokes; its first reader is M3 (claim translation) / M4 (one beam reader).
     Q.BARLINE_COLUMN_FIT: (
         "PRODUCER ONLY BY DESIGN -- ROADMAP 2.260a M1: the tilted barline column (slope, intercept) is a fact; its first reader is M2's carve "
