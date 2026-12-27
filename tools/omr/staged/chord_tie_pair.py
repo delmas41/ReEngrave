@@ -98,13 +98,14 @@ def _dist_box(x: float, y: float, b: Sequence[float]) -> float:
     return math.hypot(dx, dy)
 
 
-def printed_heads(heads: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def printed_heads(heads: Sequence[Dict[str, Any]], share: float = 0.25) -> List[Dict[str, Any]]:
     """PURE. One entry per PRINTED head from the staff's read head boxes (`{key, group, ink: [extents], place, box_cy, note}`): boxes of one group
     (a head boxed twice, the head claim's members) are one head. A box with NO ink of its own is no printed head and is left out (a box drawn on
     ledger lines between two real heads holds only the ledger lines' ink). Each: `{keys, ink, x0, y0, x1, y1, cx, cy, place, note}` -- `cy` the
     middle of the head's own ink; where two heads are ONE piece of ink (a second printed touching), that ink's height is shared out between them,
     the higher first (by their read line or space, else by where their boxes look). `place` the one line or space its boxes agree on (None where
-    none or two); `note` its stem by ink (`stem:<id>`) or None. Nothing here is measured against the staff."""
+    none or two); `note` its stem by ink (`stem:<id>`) or None. Nothing here is measured against the staff. `share`: how much of the narrower
+    two inks must overlap across to lie one over the other (the binder's own column share, `tie_or_slur_by_ink.COLUMN_OVERLAP_SHARE`)."""
     out: List[Dict[str, Any]] = []
     seen: Dict[str, Dict[str, Any]] = {}
     for h in sorted(heads, key=lambda h: str(h["key"])):
@@ -136,6 +137,24 @@ def printed_heads(heads: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
                      "cy": (y0 + y1) / 2.0, "place": next(iter(p["places"])) if len(p["places"]) == 1 else None,
                      "note": next(iter(p["notes"])) if len(p["notes"]) == 1 else None,
                      "_box": (sum(p["box"]) / len(p["box"])) if p["box"] else None})
+    # ONE hollow head boxed as two halves: two boxes on one stem that read the SAME line or space and whose inks lie one over the other (they
+    # overlap across by more than `share` of the narrower, and up and down) are one printed head. Never two heads side by side (a unison)
+    merged = True
+    while merged:
+        merged = False
+        for a in done:
+            b = next((b for b in done if b is not a and a["note"] and a["note"] == b["note"] and a["place"] is not None and a["place"] == b["place"]
+                      and min(a["x1"], b["x1"]) - max(a["x0"], b["x0"]) > share * max(min(a["x1"] - a["x0"], b["x1"] - b["x0"]), 1e-6)
+                      and min(a["y1"], b["y1"]) - max(a["y0"], b["y0"]) > 0), None)
+            if b is None:
+                continue
+            a["keys"] = tuple(sorted(set(a["keys"]) | set(b["keys"])))
+            a["ink"] = a["ink"] + [x for x in b["ink"] if x not in a["ink"]]
+            a["x0"], a["y0"], a["x1"], a["y1"] = min(a["x0"], b["x0"]), min(a["y0"], b["y0"]), max(a["x1"], b["x1"]), max(a["y1"], b["y1"])
+            a["cx"], a["cy"] = (a["x0"] + a["x1"]) / 2.0, (a["y0"] + a["y1"]) / 2.0
+            done.remove(b)
+            merged = True
+            break
     # boxes on the very SAME ink: one head boxed twice where both read one line or space (or, where one reads none, their boxes look at one
     # height -- BOX, within a sixth of the ink's height: half of how far apart the two heads of a second printed in one piece stand)
     same: Dict[Tuple[float, float, float, float], List[Dict[str, Any]]] = {}
@@ -471,7 +490,7 @@ class _PageInk:
             bb = S["boxes"][k]
             hs.append({"key": k, "group": S["group"].get(k, (k,)), "ink": ink, "place": S["places"].get(k), "note": self.note_of.get(k),
                        "box_cy": (bb[1] + bb[3]) / 2.0})
-        return printed_heads(hs)
+        return printed_heads(hs, self.consts["share"])
 
     def curves(self) -> List[Dict[str, Any]]:
         """Every run of the binding that is one traced curve of one staff -- written or refused -- with its ink's own two ends, its tips and side."""
