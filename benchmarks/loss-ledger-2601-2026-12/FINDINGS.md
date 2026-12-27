@@ -10651,3 +10651,26 @@ THE MANAGER: `crops/4_br_p4_Bassoon74_sf_molds_read_fmf.png` looked at -- Brahms
 - ROUND 2 (read-only, Sean 12-24 "don't give up too quickly"): whole-dynamic and joined-pair molds (ff, sf, sfz, fz, mf, pp, cresc.,
   dim. as whole shapes, as Sean said: "We will always know what an FF looks like, or what crescendo looks like") collected from every
   page of each movement; larger shapes (wedges, joined pairs, words) claimed before the dot mold; leave-one-out first.
+
+## LANE 2.694, ROUND 4 (filed 2026-12-27 14:42) -- THE THREE ROUND-3 CAUSES FIXED; LITOLFF 7 PAGES PASS (0 RIGHT->WRONG, 0 RIGHT->GONE, 9 TO RIGHT); BRAHMS FAILS THE GATE (7 RIGHT->WRONG + 1 RIGHT->GONE ON a3d8dbf56); A NEW WORD-LETTER RULE CLEARS 3 IN A DRY RUN ONLY; ROUND 5 READS BRAHMS FOR REAL
+
+Opus; branch `lane-2.694-r4` f8387a9de (pushed; checked by the manager); switch `OMR_ONE_DYNAMIC_READ_WHOLE` OFF. Scored files
+`/private/tmp/claude-501/s/939606582134/scratchpad/lane-2694r4/SUMMARY.txt`, `SUMMARY_b.txt`, `truth/cmp.bra.p1.json`, `cmp.bra.p4.json`
+(the manager read SUMMARY_b: the moves below are its lines).
+- CAUSE: round 3's three were real and are fixed -- (a) a refused mark went back to the box rules, which wrote f plain (Horn 84 was
+  the c of "cresc.", Trumpets 249/251 were tr); (b) the first choice did not follow the ink's letter count; (c) a real f before
+  "Adagio." was refused as a letter of the word. PROCESS LESSON: round 3's dry run predicted one Brahms move (Horn 66); the real arm
+  moved 12 and not Horn 66 -- neither round's dry run reproduces the Brahms page; only a real page read caught it.
+- LITOLFF 7 pages, real arms: unset->ON 0 right->wrong, 0 right->gone, 9 to right (Horn 84, Violin 166, Clarinet 233 pp, Trumpets
+  249/251, Flute 268 f, Trumpet 296 ff, Basso p, Cello & Bass 18 blue->plain). The bar-truth scorer prints "plain"; the files carry
+  dynamics blue.
+- BRAHMS p1/p4, real arms on a3d8dbf56 (before the word-letter rule): right->wrong Violin 11 fp and p, Violin 20 pp, Trumpet 68 f->fp,
+  Timpani 60 pp, Violin 78 f->fz, Timpani 78 mf->sf; right->gone Violin 21 pp; Contrabass 72 fixed on the final code. The new rule (a
+  mark wholly inside one word the word reader READ is that word's letter; never when the text is a dynamic or holds a space) clears
+  Violin 11 twice and Timpani 60 in a DRY RUN, 0 moves on Litolff/Novello -- NOT a real arm.
+- LEFTOVERS BY CAUSE (5): (1) a pp cut by the barline placed by its ink centre (bar 20, not 21; 1 wrong + 1 gone); (2) Trumpet 68 a
+  ledgered head beside the f read as p; (3) Violin 78 a z BOX inside the f's own ink makes fz first ([4.9]: the z must be read from
+  ink, not from a box); (4) Timpani 78 a shattered m whose last leg runs into the f read sf; (5) Horn 66 extra f in both arms.
+- Novello p8: one change, f -> ff; the print shows ff (the lane's look). Tests: lane 81 passed; registry/flag/dynamic/wiring 470 ON
+  and 470 unset; staged.check 254 both, every open count as round 3; p1 unset file byte-identical to main.
+- NOT RUN: Brahms and Novello on the final code; Litolff with the new rule. No tiles (no question arose).
