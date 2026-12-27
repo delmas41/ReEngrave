@@ -10187,3 +10187,45 @@ the split of the 71 were NOT recounted; no crop was opened.
   choice; a two-signs guard) and the same two size tests at the source in GATHER (needs a gather).
 - NOT RUN: the fast tier, any gather or page read, lane_report; the short-uprights rule on the whole drawer; Bassoons 50-55
   following over ties in a written file. STALE: case book v1 is the 12-25 gathers.
+
+## LANE 2.686, ROUND 1 (filed 2026-12-26 23:39) -- NOTE LENGTHS: THREE RULES BUILT OFF -- THE BAR CHOOSES BETWEEN TWO LENGTHS (BLUE), TWO FLAG BOXES ON ONE STROKE ARE ONE FLAG, A DOT'S TAIL IS NOT A SECOND DOT; 10 BARS MOVE TO RIGHT ON THE CASE BOOK, 0 RIGHT LOST
+
+Opus, isolated worktree, four and a half hours; STAGED. Branch `lane-2.686` head `5fd1f386a`; switches
+`OMR_BAR_FILLS_WITH_EITHER` (INFER, `inferences.py`), `OMR_ONE_FLAG_ONE_STROKE` (ADJUDICATE, `adjudicate_duration`),
+`OMR_DOT_TAIL_IS_NOT_A_DOT` (ADJUDICATE, `rhythm._attached_dots`), all built OFF. CHECKED BY THE MANAGER: the branch head;
+`lane-2686/chunks.log` -- every arm "changes right 0"; the moved items read line by line for the all-three Brahms arm
+(Timpani 8, Violin II 12, Cello 78, Viola 63) and rule (a)'s Litolff arm (Violin 156, 168, 152, Cello 273, and the one
+"invents": Violin 168 A4 written A-flat 4); `bytes.log` ends BYTESDONE; `check_on.log` TOTAL 256. Nothing else recounted.
+- CAUSE (the lane's): each target bar was a note left narrowed between two lengths for one of three reasons -- guards that
+  asked the wrong question ("a box was refused" meant any box at all; "not one voice" also fired when the voices reader gave
+  up only because this note's own line could not be summed); flag BOXES counted instead of ink (two boxes on one stroke
+  counted as two flags); a dot's tail counted as a second dot. The fixes connect existing facts. PROCESS LESSON (the lane's):
+  its scratch traces called the rules directly and never went through the harness's check of each rule's declared inputs and
+  reason words; the first whole book run errored for that reason.
+- (a) THE BAR CHOOSES (owner: CLAUDE.md [4.3] second exception, Sean 2026-12-26 "Whichever fills only Blue"): where every
+  other note of the bar is settled, one voice, the meter printed, and the note's own marks leave exactly two lengths, write
+  whichever fills the bar, blue, carrying both. NEVER a third length; never against a settled chord-mate on its stem; never
+  on a verdict itself built from this note's length; never moving a settled note; never where neither fills; never adding a
+  dot nobody printed. INK: the stem test (a refused box's own upright, touching a head's ink) and the crop test. Reads 6 of
+  the 8 expected: Brahms Timpani 8, Cello 78; Litolff Violin I 156, 168, 152, Cello 273; 0 right lost. UNCOVERED, for the
+  ledger by its own cause: Violin I 168 beat 0 is now written A-flat 4 for his A 4 -- the length is right, the flat was
+  already decided in the unset arm by `apply_printed_accidental` from a natural read as a flat (lane 2.690's bowl rule reads
+  this very note). Not reached: Horns 59 (meter carry not corroborated in the saved read), Litolff Bassoon 110.
+- (b) ONE FLAG, ONE STROKE: two flag boxes on one stroke of ink are one flag; where the stem's tip cannot be counted, a flag
+  no longer along its stem than the page's own one-hook flags is one hook, blue, the sixteenth carried beside it. NEVER a
+  level from the class name; never a sixteenth from length alone. Owner: Sean 2026-10-09 "Count the hooks and if you can't
+  count use the fact that there is a hook to help later deduction". Reads Brahms Violin II 12 F4 and Oboe 9 G5, B4 (and
+  removes 3 wrongly written extras); 0 right lost. No real two-hook flag was found to measure the other side, so it only
+  ever writes blue. It is the fallback of 2.687's hook count per stem: ONE reader in the end.
+- (c) A DOT'S TAIL: one round of dot ink is one dot, however many boxes cover it (owner: Sean 2026-12-08). Brahms Viola 63
+  wrong -> right (1.75 -> 1.5, E4 restored, slur mended); 20 twin-dot and stacked-dot controls unchanged. Probe DL's Litolff
+  Bassoons 52 and Horn 88 are NOT read: each is a lone speck with no stroke of its own (2.663 rule C, not built here).
+- TESTS: its own 15 + 14 (real fixtures, slow) pass unset and ON; the unset arm is byte-identical on six slices;
+  `staged.check` 256 with all three ON. WITH (a) ON, SIX TESTS OF `test_staged_bar_two_lengths_2_597.py` FAIL: each asserts
+  the old never (never the shorter length, never a stemmed note), which his 12-26 ruling widened. The manager's ruling: the
+  2.597 file keeps those six with (a) explicitly unset, and gains the ON-arm twins asserting blue with both lengths carried
+  -- sent back to the lane as a small fix before it is "ready".
+- THE LANE'S QUESTION ("can one curl a little longer than usual be a sixteenth?") IS ANSWERED BY HIS 2026-10-09 RULING ABOVE
+  (count the hooks; where they cannot be counted, pass the hook on and let the bar help): held as his answer, no tile.
+- NOT RUN: the fast tier, any page read. STALE: case book v1 (12-25 gathers). A final read should cover Brahms pages 1, 4,
+  Litolff pages 5, 8, 9 and one control.
