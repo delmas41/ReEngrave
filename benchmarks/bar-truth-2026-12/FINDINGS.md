@@ -297,3 +297,22 @@ between the staves is the Clarinets'. Recorded as a later answer on pocket p2 ti
 (marks `cresc.@0 p@0` -> `cresc.@0`), rebuilt and re-carried; only that marks line moved
 in each printing. His 12-12 "Tile 27 is correct" was given on a pocket tile where the
 shared `p cresc.` sat between the two staves.
+
+## 2026-12-26 late -- Litolff page 9 / full-size page 8 Timpani bar 249 has no `pp`
+
+Sean, on a large tile of Trumpets and Timpani bars 247-250 (full-size print), asked whether
+the Timpani have a `pp` in bar 249: "Ff". OURS (the manager's, put back to him): no `pp`;
+the Timpani are still `ff` from bar 248, nothing printed under 249. Recorded as a later
+answer on pocket p9 tile 60 (marks `fermata@0 pp@0 tr@0` -> `fermata@0 tr@0`), rebuilt and
+re-carried; only that marks line moved in each printing. The `pp` had come from our 12-17
+fill and was not in his words on tile 60 ("just the low E, and then above it is a small
+TR"): a mark our sheet drew that he did not mention was taken as his.
+
+## 2026-12-26 late -- Litolff page 4 / full-size page 3 Clarinet bar 102 is `ff`
+
+Sean, on a large tile of Clarinets and Bassoons bars 101-103 (full-size print, the dynamic
+under the Clarinet staff boxed), asked `ff` or `f`: "Ff" (DECISIONS dd8f6153d). Recorded as
+a later answer on pocket p4 tile 176 (marks `f@0 slur-stop@1.5` -> `ff@0 slur-stop@1.5`),
+rebuilt and re-carried; only that marks line moved in each printing. With Bassoons 18 and
+Timpani 249 this closes the three carried dynamics doubts; all three were marks on our
+sheet that his "correct" or note-only answers let stand.

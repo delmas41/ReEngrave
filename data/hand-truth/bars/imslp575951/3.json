@@ -9785,7 +9785,7 @@
     }
    },
    "events": "C5+C6/8 Bn4+Bn5/8 C5+C6/8 B4+B5/8",
-   "marks": "f@0 slur-stop@1.5",
+   "marks": "ff@0 slur-stop@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -9800,9 +9800,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-05 542ba8976",
+    "sheets": "large tile of Clarinets and Bassoons bars 101-103, full-size print page 3 (manager session; DECISIONS 2026-12-26 dd8f6153d)",
     "n": 176,
-    "said": "176. So the second eighth notes should both be B flats in octaves, only with a natural sign. So B naturals in octaves. The third should be the same as the first notes, which are the C octaves, and the fourth should be the B naturals again."
+    "said": "Shown a large tile of Clarinets and Bassoons bars 101-103 on the full-size print, a thin red box round the dynamic under the Clarinet staff, and asked whether the boxed dynamic is ff or f -- Sean: \"Ff\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it. His 12-16 notes on tile 176 stand."
    }
   },
   {
