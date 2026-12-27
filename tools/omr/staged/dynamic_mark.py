@@ -156,6 +156,8 @@ SMALL_OPEN_FILL, BLOB_MAX_SPACES, BLOB_REACH_SPACES = 0.7, 0.8, 0.3
 SMALL_UPRIGHT_SHARE = 0.75
 #: an m cut in two by a line is told from a cut s by its legs: this many separate runs of ink across one row
 M_LEGS = 3
+#: a p standing free of other ink with its bowl at its head is a p, though a box named it f
+INK_P_WITH_ITS_BOWL_OVER_A_BOX = True
 #: a piece against the letters (within this many staff spaces) that touches ink taken out was cut from them by it
 CUT_BY_A_LIFTED_LINE_IS_ITS_OWN = True
 CUT_GAP_SPACES = 0.15
@@ -689,6 +691,11 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
         if top == "?":
             doubts.append("a_stroke_no_box_names")
         elif top != t:
+            if (INK_P_WITH_ITS_BOWL_OVER_A_BOX and t == "p" and top == "f" and not has_f
+                    and (out.get("head_heavy") or 0) >= P_HEAD_HEAVY and not any(c["touches"] for c in carriers)):
+                # round 2: a p standing free of all other ink, its bowl at its head and a p's reach, is a p whatever a box took it
+                # for: the box only said where to look (Sean 2026-12-16, "boxes identify; the ink is read")
+                continue
             doubts.append("ink_says_%s_boxes_say_%s" % (t, top))
     # a small letter BEFORE the strokes (s, m, r) and AFTER an f (z). INK says a small letter stands there: a piece of ink of its
     # own, or -- joined to a lone f -- 2.644's reader of the ink at the f's foot (it sees an m as well as an s), or ink low and
@@ -1065,3 +1072,40 @@ def _ink_beside_it_not_read(r: Dict[str, Any], word: List[Dict[str, Any]], bodie
         cands = ([whole] if whole in DYNAMIC_WORDS else []) + [w for w in r["candidates"] if w != whole]
         r.update(level=GUESSED, why="ink_beside_it_that_a_box_names_is_not_read", spelling=cands[0], candidates=cands,
                  unread_beside=add)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# whose is a dynamic printed in the gap between two staves (round 2; pure, no call site yet)
+# ─────────────────────────────────────────────────────────────────────────────
+
+#: a LEVEL is carried by a part until it changes; an accent (sf, sfz, fz, rf, fp) belongs to the one note it strikes
+LEVELS = frozenset({"p", "pp", "ppp", "pppp", "mp", "mf", "f", "ff", "fff", "ffff"})
+
+
+def gap_owner(spelling: Optional[str], voices_below_differ: bool, below_top_comes_in: bool, above_comes_in: bool,
+              above_carries: Optional[str]) -> Dict[str, Any]:
+    """Whose is a dynamic printed in the gap between two staves. In a musician's words: it is the staff ABOVE's -- it sits under
+    the staff it belongs to -- unless ALL of these hold, and then the TOP VOICE of the staff below may have it:
+      (1) it is a level, not an accent                       OURS: "you only add one if it changes" speaks of levels; an accent
+                                                             is printed at every note it strikes
+      (2) the bar below holds two voices (two layers of      page-facts, Sean 2026-12-15 "Dynamics always are under the staff
+          different rhythm)                                  unless there are multiple voices"; 2026-12-26 "it belongs to the top
+                                                             voice of the measure below"
+      (3) that top voice has a note BEGINNING at the mark,   page-facts, Sean 2026-12-26 (Brahms p1 bar 13: "D is oboe. A is
+          after rests (a part coming in)                     clarinets. And C and B are bassoons.")
+      (4) the staff above has no part coming in there        the same
+      (5) the staff above already carries that same level    page-facts, Sean 2026-12-26 "there's no reason to restate the same
+                                                             dynamic marking. You only add one if it changes." -- HEDGED
+                                                             ("generally"): a prior
+    Where they hold the owner is NARROWED -- {the staff below's top voice, the staff above} -- for INFER to choose and label blue;
+    it is never DECIDED here. NEVER plain on the staff below; never by distance; never for an accent; never where any of the five is
+    unknown (an unknown counts as not holding). Inputs are the page's own readings: voices, onsets and rests of the two bars; the
+    level the upper part carries (its own marks before this one, else its part's last dynamic). Pure.
+    Dry run 2026-12-27 (12-26 night, his 9 truth pages): moves 1 (Brahms p4 Horn 66 f, his: lower staff), 0 of 263 Litolff gap marks,
+    0 of his answers made wrong; without (1) 13 Litolff sf would move wrongly; (5) keeps Litolff p8 Bassoon 268 f (the Bassoons carry p)."""
+    held = (spelling in LEVELS and voices_below_differ and below_top_comes_in and not above_comes_in
+            and above_carries is not None and above_carries == spelling)
+    if not held:
+        return {"owner": "above", "narrowed": False, "candidates": ["above"]}
+    return {"owner": None, "narrowed": True, "candidates": ["below_top_voice", "above"],
+            "why": "a_part_comes_in_below_and_the_staff_above_already_carries_it"}

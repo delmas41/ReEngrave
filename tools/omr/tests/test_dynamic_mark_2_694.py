@@ -183,3 +183,69 @@ def test_without_the_ink_beside_rule_the_third_publishers_mf_is_a_plain_f(monkey
     monkeypatch.setattr(DM, "SMALL_BEFORE", ())
     m = focus("nov_mf_OUR_LOOK")
     assert (m["level"], m["spelling"]) == (DM.READ, "f")
+
+
+# ── round 2: whose is a dynamic in the gap between two staves (the pure rule; facts as the 12-26 night's written file read them) ──
+def test_gap_dynamic_goes_to_the_part_coming_in_below_where_the_part_above_already_has_it():
+    """Brahms p4 Horn bar 66 `f` between the two horn staves; Sean gave it to the lower staff (DECISIONS 2026-12-26). Our file: the
+    lower horns' bar holds two voices of different rhythm, its top voice comes in after rests at the f; the upper horns play on and
+    carry f already. Narrowed for INFER, never decided."""
+    r = DM.gap_owner("f", True, True, False, "f")
+    assert r["narrowed"] and r["candidates"] == ["below_top_voice", "above"]
+
+
+def test_gap_dynamic_stays_above_where_it_is_a_change_for_the_part_above():
+    """Litolff p8 Bassoon / Trumpet bar 268 `f` (his: the Bassoons'): the four other conditions hold, but the Bassoons carry p, so
+    the f is a change for them. The control fails: had they carried f, it would move."""
+    assert DM.gap_owner("f", True, True, False, "p")["owner"] == "above"
+    assert DM.gap_owner("f", True, True, False, "f")["narrowed"]
+
+
+def test_an_accent_in_the_gap_never_moves():
+    """Litolff p1 Clarinets / Bassoons bar 41 `sf` (his: the Clarinets'): an accent is printed at every note it strikes; it is
+    never "already carried". Without this never, 13 Litolff sf moved wrongly in the dry run."""
+    assert DM.gap_owner("sf", True, True, False, "sf")["owner"] == "above"
+
+
+def test_an_unknown_never_moves_it():
+    assert DM.gap_owner("p", True, True, False, None)["owner"] == "above"
+
+
+# ── round 2: each change on its real crop, and each control failing with the change off ───────────────────────────────────────────
+_Z2 = np.load(os.path.join(os.path.dirname(__file__), "data_dynamic_mark_2_694_r2.npz"), allow_pickle=False)
+META2 = json.loads(str(_Z2["meta"]))
+
+
+def focus2(name):
+    m = META2[name]
+    staves = {tuple(int(v) for v in k.split("/")): v for k, v in m["staves"].items()}
+    got = [q for q in DM.page_marks(_Z2[name] < DLI.INK_BELOW, m["letters"], m["texts"], staves, m["sizes"])["marks"]
+           if abs(q["ink_bbox"][0] - m["focus"][0]) < 3 and abs(q["ink_bbox"][1] - m["focus"][1]) < 3]
+    assert len(got) == 1, name
+    return got[0]
+
+
+@pytest.mark.parametrize("name, switch, plain", [
+    ("fs_f_foot_blob", "SMALL_LETTER_FROM_INK", "f"),            # the f's foot printed apart is the f's, not the s of sf
+    ("fs_pp_free_box_fp", "INK_P_WITH_ITS_BOWL_OVER_A_BOX", "pp"),  # a free p with its bowl is a p, whatever a box said
+    ("bra_f_cut_by_line", "CUT_BY_A_LIFTED_LINE_IS_ITS_OWN", "f"),  # its hook cut off by a staff line is still the f's
+])
+def test_round2_change_reads_his_dynamic_plain_and_its_control_fails(name, switch, plain, monkeypatch):
+    m = focus2(name)
+    assert (m["level"], m["spelling"]) == (DM.READ, plain), META2[name]["his"]
+    monkeypatch.setattr(DM, switch, False)
+    assert focus2(name)["level"] != DM.READ
+
+
+def test_round2_a_p_whose_bowl_a_note_cuts_is_blue_not_red(monkeypatch):
+    """Litolff p1 Clarinets bar 18, his p: the bowl runs into the note above; the boxes say p. Blue p, never plain."""
+    m = focus2("fs_p_cut_bowl")
+    assert (m["level"], m["spelling"]) == (DM.GUESSED, "p")
+    monkeypatch.setattr(DM, "SPOILED_SHAPE_CARRIES_ITS_BOXES", False)
+    assert focus2("fs_p_cut_bowl")["level"] == DM.UNREAD
+
+
+def test_round2_third_publisher_the_z_keeps_sfz_from_plain():
+    """Novello p8 (third publisher; sfz by OUR look, NOT judged by Sean). The z stands where the f's crossbar reaches over it; a
+    round-2 try that took ink inside the f's reach as the f's own wrote it `sf` plain and was removed. Never plain."""
+    assert focus2("nov_sfz_OUR_LOOK")["level"] != DM.READ
