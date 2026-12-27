@@ -12537,7 +12537,7 @@ def _head_steps(rec: Record, sub: str) -> List[int]:
     return out
 
 
-def _letter_octave_of(rec: Record, sub: str) -> Optional[str]:
+def _refused_head_written_name(rec: Record, sub: str) -> Optional[str]:
     """2.684 (b): a written head's pitch as letter and octave (`'Bb4'` -> `'B4'`), from its `Q.PITCH` verdict; None without one."""
     v = rec.value(Q.PITCH, sub)
     if not isinstance(v, str) or len(v) < 2 or v[0] not in "ABCDEFG" or not v[-1].isdigit():
@@ -12586,7 +12586,7 @@ def _refused_head_stays_silent(rec: Record, sub: str, ctx: Dict[str, Any]) -> Op
             continue                                    # not in its column
         if abs((w[1] + w[3]) / 2.0 - cy) <= REFUSED_HEAD_SAME_PLACE_SPACES * sp:
             return "a_written_note_at_its_own_place"
-        if wsub.split("/")[1:4] == staff and (steps & set(wsteps) or (names and _letter_octave_of(rec, wsub) in names)):
+        if wsub.split("/")[1:4] == staff and (steps & set(wsteps) or (names and _refused_head_written_name(rec, wsub) in names)):
             return "a_written_note_on_its_own_step"
         lo, hi = max(w[1], ext[1]), min(w[3], ext[3])
         if hi > lo:
