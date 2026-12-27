@@ -8492,6 +8492,9 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
     from .. import tie_or_slur_by_ink as _TSI
     if _TSI.enabled():
         _ties_and_slurs_judged_by_ink(ev, page, out, items)          # ROADMAP 2.637 (built OFF): the LAST step -- every written run judged by its ink
+    from .. import chord_tie_pair as _CTP
+    if _CTP.enabled():
+        _CTP.read_chords(ev, page, out, items)          # ROADMAP 2.697 (built OFF), after every other rule: a chord's two ties read as a pair
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)
     n_a = sum(1 for e in out if e["status"] == PB.ABSTAINED)
     if not any(e["witnesses"] or e.get("unwitnessed") for e in out):

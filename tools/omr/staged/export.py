@@ -939,20 +939,46 @@ def _held_chord_tie_pairs(rec: "Record") -> List[Tuple[Tuple[str, str], Dict[str
     for (the record names no tie pair at all, so ties are paired the old way; the page pass is off; the two notes are not written at one pitch --
     never a pitch changed by the tie carry). `_arc_reading` adds the written ones to the file's ties; `_arc_follows_guess_index` makes them blue."""
     from . import held_chord_ties as _hct
-    if not _hct.enabled():
+    from . import chord_tie_pair as _ctp
+    # ROADMAP 2.697 (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, built OFF; no entry carries `rule` with it off): an entry of rule ONE (one tied note on a
+    # stem ties its partner) is read as 2.672's own -- written only where its two notes are written at one pitch, on whichever boxes of the two
+    # printed heads the file wrote (`start_keys` / `stop_keys`); an entry marked `run_written` names a run the page binding itself wrote as a tie
+    # (`chord_pair_tie`), so it is never refused for a pitch here: the guess goes wherever that run is written (never a guessed tie left plain)
+    on = {None: _hct.enabled(), _ctp.RULE_ONE: _ctp.one_enabled(), _ctp.RULE_TWO: _ctp.two_enabled()}
+    if not any(on.values()):
         return []
     standing = [v for v in rec.verdicts_of(Q.HELD_CHORD_TIE) if rec.verdict(Q.HELD_CHORD_TIE, v["subject"]) is v]
     if not standing:
         return []
     has_pairs = any(rec.verdict(Q.TIE_PAIR, v["subject"]) is v for v in rec.verdicts_of(Q.TIE_PAIR))
     out: List[Tuple[Tuple[str, str], Dict[str, Any], str]] = []
+    decided: Optional[set] = None
     for v in standing:
         for e in (v.get("detail") or {}).get("ties") or ():
             pair = _hct.entry_pair(e)
-            if pair is None:
+            if pair is None or not on.get(e.get("rule")):
                 continue
+            if e.get("run_written"):
+                # ROADMAP 2.697, NEVER A DECIDED TIE MADE A GUESS: where a standing `Q.TIE_PAIR` whose curve was bound at both ends
+                # (`paired_by_page_binding`, the one reason EXPORT keeps) already names these very two notes, the tie was written plain before this
+                # rule and stays plain -- the run the pair rule wrote only says the same thing again (Litolff p3 Flute 102 Bb5, Bassoon 90-91 C4,
+                # p9 Flute 292-293 D6 went from plain to blue without this). Asked here because EVALUATE restates the pairing after ADJUDICATE.
+                if decided is None:
+                    decided = {(str(t["value"]["start"]), str(t["value"]["stop"])) for t in rec.verdicts_of(Q.TIE_PAIR)
+                               if rec.verdict(Q.TIE_PAIR, t["subject"]) is t and t.get("reason") == "paired_by_page_binding"
+                               and str(getattr(t.get("outcome"), "value", t.get("outcome"))) == "decided"
+                               and isinstance(t.get("value"), dict) and t["value"].get("start") and t["value"].get("stop")}
+                if (str(pair[0]), str(pair[1])) in decided:
+                    continue
             p0, p1 = rec.value(Q.PITCH, pair[0]), rec.value(Q.PITCH, pair[1])
+            if e.get("rule") and not e.get("run_written") and (p0 is None or p0 != p1):
+                for a_ in e.get("start_keys") or ():
+                    for b_ in e.get("stop_keys") or ():
+                        pa_, pb_ = rec.value(Q.PITCH, a_), rec.value(Q.PITCH, b_)
+                        if pa_ is not None and pa_ == pb_ and (p0 is None or p0 != p1):
+                            pair, p0, p1 = (str(a_), str(b_)), pa_, pb_
             why = ("held_chord_tie_page_pass_off" if not _page_arc_bind.write_enabled() else
+                   "" if e.get("run_written") else
                    "held_chord_tie_no_record_pairing" if not has_pairs else
                    "held_chord_tie_pitches_differ" if (p0 is None or p0 != p1) else "")
             out.append((tuple(pair), e, why))
