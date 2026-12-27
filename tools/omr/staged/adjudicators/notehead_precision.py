@@ -2318,8 +2318,9 @@ def _two_heads_a_step_apart(a, b, spacing: float) -> bool:
 #   * `stem_end_ink_disagrees` -- the box's ink read `too_wide` / `too_tall` where the ink is two hollow heads joined (a second
 #     either side of the stem: p1 Oboes 48, his G5; a third: p5 Clarinet 154, his A4), or one hollow head with its own ledger
 #     line through it (p3 Horn 87, his C4);
-#   * `stacked_head_duplicate` / `notehead_is_a_duplicate_box` -- two boxes called one head by their rectangles where the stem
-#     walk read two heads (p7 Horn 234, his D5);
+#   * `stacked_head_duplicate` -- two boxes called one head by their rectangles where the stem walk read two heads (p7 Horn 234,
+#     his D5). `notehead_is_a_duplicate_box` (two rectangles nearly on top of one another) is NOT changed: tried on the slices, it
+#     read no note of his and turned a right plain note blue (Brahms p4 Horn 69);
 #   * `tremolo_slash_crosses_stem` -- "ink on both sides of the stem" where the "stem" is the dark column through the middle of
 #     two touching black heads, no longer than the heads themselves (p2 Flutes 51, his E-flat 6; p3 Oboe 95, his A-flat 5).
 # THE MEASURE, as a musician says it: a head is refused as a note only on the ink of that ONE head. Its own note's other ink is
@@ -2329,7 +2330,7 @@ def _two_heads_a_step_apart(a, b, spacing: float) -> bool:
 #     one head is the two of them: the stem-end box is kept, GUESSED (blue).
 #   * Where the ink is too WIDE and the stem-end ledger reader (2.604) counted this head's own ledger line printed at it, and
 #     nothing in the ink is wider than that line, the width is the ledger line: kept, GUESSED (blue).
-#   * Two boxes the walk read on two DIFFERENT heads of one stem are never one head boxed twice.
+#   * Two boxes the walk read on two DIFFERENT heads of one stem are never one head stacked twice (`stacked_head_duplicate`).
 #   * A "stem" as thick as a third of a space and no longer than about three spaces, with the head's ink on both sides of it, is
 #     the heads' own ink: nothing crosses it, so the slash test has nothing to say -- the head goes on GUESSED (blue).
 # NEVER: a box whose ink holds another mark's ink or no head ink (`holds_another_marks_ink`, `no_head_ink` stay refusals); a head
@@ -3024,11 +3025,6 @@ def _notehead_duplicate_box_refusal(ev: Evidence, this_row,
             continue
         if not _same_mark_centres(this_val, other_val, spacing_canonical):
             continue
-        if refusal_measures_one_heads_ink_enabled():
-            two = _walk_read_two_heads(ev, subj)
-            if two is not None:                    # ROADMAP 2.688: the stem walk read these two boxes on two different heads
-                detail.setdefault("walk_read_two_heads", []).append(two)
-                continue
         # ⚠️ ROADMAP 2.73 -- SHAPE BEFORE SCORE. Two same-class boxes on one
         # mark: the more head-shaped (a whole head against half a ring) is the
         # keeper whatever the detector's confidence; within `HEAD_SHAPE_MARGIN`

@@ -193,7 +193,8 @@ class TheCrossedStem(unittest.TestCase):
 
 
 class TwoBoxesTwoHeads(unittest.TestCase):
-    """`stacked_head_duplicate` / `notehead_is_a_duplicate_box`: two boxes the stem walk read on two different heads."""
+    """`stacked_head_duplicate`: two boxes the stem walk read on two different heads (the walk's own answer, asked of the real rows;
+    the Brahms pair is his two notes too, and is refused by `notehead_is_a_duplicate_box`, which this lane leaves as it is)."""
 
     def test_the_walk_read_his_two_notes(self):
         for plate, g, other, his in TWO_HEADS:
