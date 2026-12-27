@@ -6063,6 +6063,12 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
                                 two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
                                 straight_arms=_hairpin_reach.straight_arms_enabled(),   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
                                 reach_iso_without_points=_hairpin_reach.reach_isolated_without_point_marks_enabled())   # ROADMAP 2.589 (flag OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS, ON)
+        # ROADMAP 2.698 (switch OMR_HAIRPIN_READ_BY_TWO_STROKES, built OFF): a hairpin is two thin straight lines meeting at a point, read
+        # from its strokes, so one touched by a slur, a beam, a stem, a barline or the next hairpin is still read. OFF the call is unchanged.
+        from . import hairpin_strokes as _hairpin_strokes
+        _two_strokes_mode = _hairpin_strokes.mode()
+        if _two_strokes_mode:
+            found = _hairpin_strokes.merge(found, _hairpin_strokes.read_page(page_ink, blanked, staff_rows), _two_strokes_mode)
     except Exception as exc:                                  # noqa: BLE001
         for st_key in sorted(bands):
             log.abstain(Subject.from_key(st_key), Q.WEDGE_BOX,
@@ -6127,7 +6133,8 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
                     open_spaces=float(h.open_spaces),
                     outline_rms_spaces=float(h.outline_rms_spaces),
                     page_staff_index=int(h.staff_index),
-                    **({"reach": True} if reach_on else {}))
+                    **({"reach": True} if reach_on else {}),
+                    **_hairpin_strokes.row_detail(h))      # ROADMAP 2.698: {} for a piece-of-ink read (OFF: always {})
 
     for page_st, (key, _band) in sorted(by_page_index.items()):
         if per_staff.get(page_st):
