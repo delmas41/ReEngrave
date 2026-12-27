@@ -384,6 +384,9 @@ STAGE_OF_FILE = {
     # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
     # (after the page-wide pass); its `tie` is a pure function ADJUDICATE's `adjudicate_sign_before_note` calls.
     "sign_before_note_ink.py": "GATHER",
+    # ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, built OFF): files `Q.FAR_CHORD_STEM_WALK` from its hook line in `gather.gather()` (after the
+    # page-wide pass); its `rule` is a pure function ADJUDICATE's `adjudicate_notehead_position` calls.
+    "far_chord_stem_walk.py": "GATHER",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
     "not_a_note_first.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.

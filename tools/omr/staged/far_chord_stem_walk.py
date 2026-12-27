@@ -655,7 +655,7 @@ def gather_far_chord_stem_walk(log: Any, page: int, rgb: Any, staves: Dict[Tuple
         sub = R.Subject.from_key(k)
         v = value_of(d)
         if v == NO_PLACE:
-            log.abstain(sub, Q.FAR_CHORD_STEM_WALK, reader=READERS.FAR_CHORD_STEM_WALK, frame=FRAME_PAGE, reason=ABSTAIN.CANNOT_TELL, **d)
+            log.abstain(sub, Q.FAR_CHORD_STEM_WALK, reader=READERS.FAR_CHORD_STEM_WALK, frame=FRAME_PAGE, reason=ABSTAIN.FAR_CHORD_WALK_SILENT, **d)
         else:
             log.observe(sub, Q.FAR_CHORD_STEM_WALK, v, reader=READERS.FAR_CHORD_STEM_WALK, frame=FRAME_PAGE, **d)
     if progress:

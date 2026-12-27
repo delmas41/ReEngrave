@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (UNREAD_CARRY_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -2655,3 +2655,50 @@ def carry_clef_past_unread_mark(log: Log, staff: Subject) -> List[Proposal]:
                                     "unread_mark": d.get("unread_mark"), "position": d.get("position")}))
     return out
 
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 11 -- a far chord's third by the walk along its stem (ROADMAP 2.685)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.FAR_CHORD_THIRD_BY_STEM_WALK,
+    switch=FAR_CHORD_STEM_WALK_SWITCH,
+    target=Q.PITCH,
+    reads=(Q.PITCH, Q.NOTEHEAD_POSITION, Q.FAR_CHORD_STEM_WALK),
+    scope=Kind.STAFF,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED pitch -- one `restate_pitch` filed where the walk along a far chord's stem contested this head's place and "
+        "the two heads do not touch -- to the pitch at the walk's place, which is the first of that verdict's OWN two candidates (the other "
+        "is the pitch at the readers' place), and nothing else. It never acts where the heads touch (there the third follows and EVALUATE "
+        "wrote it), never overturns a DECIDED pitch, never moves a head the walk did not contest, never reads `support`."),
+    why_witnesses_are_independent=(
+        "It counts no witnesses: the walk and the ledger count come off one raster and count once. The choice rests on a prior -- two heads "
+        "on one stem a third apart is the common chord, and the walk's count crosses the same ledger lines the reader counts at the head, "
+        "read at the bare stem where no head ink covers them. A stroke across the stem that is not a ledger line (a slur, a beam) would fool "
+        "it, which is why the verdict is labelled (blue in the file) and carries the readers' pitch beside it."),
+)
+def far_chord_third_by_stem_walk(log: Log, staff: Subject) -> List[Proposal]:
+    """The walk's pitch for a far chord head the walk contested where the two heads do not touch, as a labelled guess.
+
+    ROADMAP 2.685. Which stage, and why: where the heads are one blot of touching ink they are a third (Sean 2026-12-23) and EVALUATE writes
+    it; where they stand apart a third is merely the likelier chord -- nothing forbids a fourth or a second there -- so it is INFER's,
+    labelled, bounded to EVALUATE's own two candidates."""
+    from . import far_chord_stem_walk as _FW
+    out: List[Proposal] = []
+    for v in log.verdicts(Q.PITCH, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is not Outcome.NARROWED or v.reason != _FW.NARROWED_PITCH_REASON:
+            continue
+        cur = log.verdict(Q.PITCH, v.subject)
+        if cur is None or cur.id != v.id:
+            continue
+        cands = list(v.candidates or ())
+        if len(cands) != 2:
+            continue
+        d = dict(v.detail or {})
+        out.append(Proposal(subject=v.subject, value=cands[0].value, reason=_FW.THIRD_GUESS_REASON, basis=tuple(v.basis or ()), witnesses=(),
+                            detail={"walk_place": d.get("walk_place"), "readers_place": d.get("readers_place"),
+                                    "agreed_head_place": d.get("agreed_head_place"), "touching": False,
+                                    "candidate_sources": list(_FW.SOURCES)}))
+    return out

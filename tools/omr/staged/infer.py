@@ -270,6 +270,15 @@ def _unread_carry_enabled() -> bool:
 UNREAD_CARRY_SWITCH = Switch("OMR_CLEF_UNREAD_CARRY", _unread_carry_enabled)
 
 
+def _far_chord_stem_walk_enabled() -> bool:
+    """ROADMAP 2.685: `OMR_FAR_CHORD_STEM_WALK` (built OFF), read where it is defined, `far_chord_stem_walk.enabled`."""
+    from . import far_chord_stem_walk as _FW
+    return _FW.enabled()
+
+
+FAR_CHORD_STEM_WALK_SWITCH = Switch("OMR_FAR_CHORD_STEM_WALK", _far_chord_stem_walk_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -358,6 +367,10 @@ class Inference(str, Enum):
     #: was READ last before the mark ("a clef holds until a clef that was READ replaces it"); the other candidates are the pitches under the
     #: mark's family's clefs. Written GUESSED (blue); the unread mark is still counted and marked.
     CARRY_CLEF_PAST_UNREAD_MARK = "carry_clef_past_unread_mark"
+    #: ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF). Two heads on one stem beyond the staff that do not touch, the walk along
+    #: the stem putting them a third apart and agreeing with the readers on the other head: the contested head's pitch NARROWED between the
+    #: walk's place and the readers', collapsed to the walk's. Written GUESSED (blue), both pitches carried.
+    FAR_CHORD_THIRD_BY_STEM_WALK = "far_chord_third_by_stem_walk"
 
 
 #: The only prior states an inference may speak into.

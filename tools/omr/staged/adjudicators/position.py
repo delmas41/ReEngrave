@@ -36,12 +36,15 @@ OWN_INK_FIRST_LEDGER = "off_staff_by_the_notes_own_ink"
 @decision(
     quantity=Q.NOTEHEAD_POSITION,
     scope=Kind.GLYPH,
-    wants=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK),
+    # ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF): the walk along a far chord's stem, and -- for the column's other boxes --
+    # whether each is a head at all and the place the readers give it (read only with the switch on)
+    wants=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK, Q.FAR_CHORD_STEM_WALK, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
+           Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK),
     # ROADMAP 2.635 (A): a head the box put in the first space whose own ink puts it on ledger 1 is in the domain by its fact row (filed
     # only ON, and only for that answer); unset, no such row exists and the domain is exactly today's
     subjects_from=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK),
     reasons=("ledger_position", "off_staff_by_the_notes_own_ink", ABSTAIN.LEDGER_NOT_READ, ABSTAIN.NO_PAGE_SHAPE,
-             ABSTAIN.NO_STAFF_GEOMETRY, ABSTAIN.NO_MASK),
+             ABSTAIN.NO_STAFF_GEOMETRY, ABSTAIN.NO_MASK, "far_chord_stem_walk_contests"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK),
 )
@@ -52,7 +55,24 @@ def adjudicate_notehead_position(ev: Evidence) -> Ruling:
     short line runs through its head and shows past it, in the first space when no such line is there -- read from the note's own ink
     (`Q.OFF_STAFF_BY_OWN_INK`, GATHER), never from the middle of its box. Where that reading speaks, the place follows it (a first-space
     note is no longer left to the ledger count's refusal; a ledger-1 note the box put in the first space is placed on its line); where it
-    is silent or absent, the code below runs exactly as it always has."""
+    is silent or absent, the code below runs exactly as it always has.
+
+    ROADMAP 2.685, only with `OMR_FAR_CHORD_STEM_WALK` on: the walk along the chord's stem (`Q.FAR_CHORD_STEM_WALK`) is heard as a second
+    witness beside the ledger count (`far_chord_stem_walk.rule`: two written heads on one stem beyond the staff, the walk putting them a
+    third apart and agreeing with the readers on the other head only). Where it contests this head the verdict is NARROWED -- the walk's
+    place first, the readers' place beside it -- and EVALUATE / INFER write it GUESSED (blue). The two witnesses come off one raster and
+    count once ([4.7]); where they agree, or the walk is silent, the ruling below stands untouched (rule 8)."""
+    base = _base_ruling(ev)
+    from .. import far_chord_stem_walk as _FW
+    if _FW.enabled():
+        walked = _walk_contests(ev, base)
+        if walked is not None:
+            return walked
+    return base
+
+
+def _base_ruling(ev: Evidence) -> Ruling:
+    """the far head's place as the ledger count (and 2.635 A's own-ink read at the staff's edge) gives it -- the ruling before ROADMAP 2.685"""
     own = _own_ink_first_ledger(ev)
     if own is not None:
         return own
@@ -107,6 +127,59 @@ def _own_ink_first_ledger(ev: Evidence) -> Optional[Ruling]:
                   detail=dict(geometry_position=geo, agrees_with_geometry=(None if geo is None else int(geo) == int(pos)),
                               own_ink=row.value, own_ink_how=d.get("how"), ledger_count_position=led_pos,
                               ledger_reason=led_why))
+
+
+def _readers_place(ev: Evidence, sub: Any) -> Optional[int]:
+    """ROADMAP 2.685: the place the readers give a box of the column today, from GATHER rows (the box's own row read the way `restate_pitch`
+    reads it): 2.635 A's own-ink place at the staff's edge where it speaks, else the ledger count, else -- where neither reads -- the box's
+    shared place row (`head_place_ink.place_rows`: its ink place where filed). None where nothing places it."""
+    from ...annotate.ledger_grid import off_staff_by_own_ink_enabled
+    from .. import head_place_ink as _HPI
+    if off_staff_by_own_ink_enabled():
+        own = ev.rows(Q.OFF_STAFF_BY_OWN_INK, subject=sub)
+        if own and (own[-1].detail or {}).get("position") is not None and own[-1].value in ("ledger_1", "first_space"):
+            return int((own[-1].detail or {})["position"])
+    led = ev.rows(Q.FAR_HEAD_LEDGER_POSITION, subject=sub)
+    if led:
+        return int(round(float(led[-1].value)))
+    rows = _HPI.place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=sub), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=sub))
+    if not rows:
+        return None
+    return int(round(float(rows[-1].value)))
+
+
+def _walk_contests(ev: Evidence, base: Ruling) -> Optional[Ruling]:
+    """ROADMAP 2.685: the NARROWED ruling where the stem walk contests this head's place (`far_chord_stem_walk.rule`), else None (the base
+    ruling stands). The column's boxes refused as heads (`Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` decided True) are not written heads and are left
+    out; the base ruling's own place stands for this box where it decided one."""
+    from ..record import Candidate, Outcome, Subject
+    from .. import far_chord_stem_walk as _FW
+    rows = ev.rows(Q.FAR_CHORD_STEM_WALK)
+    if not rows:
+        return None
+    row = rows[-1]
+    d = dict(row.detail or {})
+    if d.get("why") or int(row.value) == _FW.NO_PLACE and not d.get("heads"):
+        return None
+    me = row.subject.to_key()
+    readers: Dict[str, Optional[int]] = {}
+    for k in d.get("unit") or [me]:
+        sub = row.subject if k == me else Subject.from_key(str(k))
+        v = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=sub)
+        if v is not None and v.outcome == Outcome.DECIDED and v.value is True:
+            continue
+        readers[str(k)] = _readers_place(ev, sub)
+    if me in readers and base.value is not None:
+        readers[me] = int(base.value)
+    got = _FW.rule(me, d, readers)
+    if got is None:
+        return None
+    return Ruling.narrow(
+        (Candidate(int(got["walk"]), 2.0), Candidate(int(got["readers"]), 1.0)),
+        "far_chord_stem_walk_contests", used=(row.id,) + tuple(base.used or ()),
+        walk_place=int(got["walk"]), readers_place=int(got["readers"]), agreed_head_place=int(got["partner_place"]),
+        touching=bool(got["touching"]), ledger_ruling=base.reason, stem_how=(d.get("stem") or {}).get("how"),
+        candidate_sources=list(_FW.SOURCES))
 
 
 #: ROADMAP 2.614 reasons
