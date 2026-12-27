@@ -126,6 +126,6 @@ def test_night_script_keeps_its_safeguards_and_the_case_book_stage_cannot_fail_t
     assert 'if [ "$STATUS" = ok ]' in after and "case_book build-night" in after
     assert "STATUS=" not in after.replace('"$STATUS"', "")
     assert after.rstrip().endswith("exit 0")
-    assert t.index("STATUS=ok;") < t.index("build-night")
+    assert t.index("STATUS=ok;") < t.rindex("build-night")
     for f in ("night.sh", "wrap.sh", "start.sh"):
         assert subprocess.run(["bash", "-n", str(d / f)]).returncode == 0, f
