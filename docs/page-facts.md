@@ -358,6 +358,10 @@ machine-readable form.
   is not itself a test of its owner. OURS, not confirmed: "already carries" works differently for an accent, which strikes one
   note and is printed again at every note it strikes, so an `sf` is never "the same dynamic already shown"; lane 2.694 measures
   the 13 Litolff gap `sf` his truth keeps on the staff above against these tests before any rule moves one.
+- **A dynamic printed across a barline belongs to the bar after it, where its note starts** (Sean, 2026-12-27, shown Brahms p1, Timpani down to Viola, the 1st Violins'
+  pp printed mostly before the barline under the end of bar 20 while the 2nd Violins, Violas and Timpani print theirs after it, and asked whether it belongs to
+  bar 21 or the end of bar 20: *"Bar 21"*; SCOPE: this case, Breitkopf). NEVER placed by the middle of its ink alone. OURS, not confirmed: the general rule --
+  a dynamic that straddles a barline goes with the first note after it, the more so where the other staves print the same marking there.
   **A dynamic is printed only where it changes or a part comes in; the same dynamic is not restated for a part that has it**
   (Sean, 2026-12-26, asked whether a dynamic between two staves goes to whichever part comes in at that spot:
   *"It depends on if a part comes in and whether or not that same dynamic has already shown up before. If a flute has come in earlier in 3 bars before it has a dynamic marking, and then 2 oboes come in different parts, and there's 2 Ps there, I would generally think that it is because that it belongs to they both belong to the oboes, because there's no reason to restate the same dynamic marking. You only add one if it changes."*;
