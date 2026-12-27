@@ -136,8 +136,8 @@ heads are read (`docs/plan-2026-10-28-page-claim-order.md`). `[3.4]`
   with no flag and no beam seen. Two exceptions, both written GUESSED (blue):
   a bar holding ONE event under a known meter may take the value that fills
   it; and where every other note in the bar is DECIDED and one note is
-  narrowed to exactly two values, the bar may choose the LONGER when it fills
-  the bar. A DECIDED note is never moved by the bar. `[4.3]`
+  narrowed to exactly two values, the bar may choose whichever of the two
+  fills it. A DECIDED note is never moved by the bar. `[4.3]`
 - **The written value comes from the shape; a tuplet exists only where its
   marking is seen.** A bar that adds up only under an unmarked tuplet
   confirms nothing. `[4.4]`
