@@ -317,16 +317,22 @@ machine-readable form.
   under the staff unless there are multiple voices in the measure - then
   there is more freedom around that rule"*; SCOPE: general, instrumental
   staves). This narrows "dynamic words keep the upper staff" above: it holds
-  wherever the bar has ONE voice. OURS, one level up, not put to him: where a
-  staff's bar holds two voices, a dynamic printed ABOVE that staff may be its
-  upper voice's; in the gap between two staves, a dynamic is the upper
-  staff's when the lower staff's bar has one voice, and where the lower
-  staff's bar has two voices BOTH readings fit -- that is a boundary, to be
-  narrowed and marked, never decided by distance. BUILT ALREADY for the gap
+  wherever the bar has ONE voice.
+  **Where the bar below a dynamic holds more than one voice, the dynamic is the TOP voice's of that bar** (Sean,
+  2026-12-26, shown Brahms p1 bar 22 and p4 bar 66 -- a `pp` and an `f` printed in the gap between the two horn staves,
+  each of which he had given to the LOWER horn staff -- and asked what makes the `f` the lower staff's, the note it
+  enters on or the nearer staff: *"Dynamics can be above when there are multiple voices in the bar. In these cases it
+  belongs to the top voice of the measure below the dynamic"*; SCOPE: general, instrumental staves; it replaces OUR
+  earlier "both readings fit" for the gap). So: in the gap between two staves a dynamic is the UPPER staff's when the
+  bar of the staff below holds one voice, and the TOP VOICE's of the staff below when that bar holds more than one;
+  never decided by distance. OURS, not confirmed: "more than one voice" is read from the bar itself (two stem
+  directions, or one player's rests beside the other's notes -- his p4 bar 66 has a second voice that only rests);
+  two players on one stem are one voice. OURS, told to him and not answered: in p1 bar 22 the staff above also RESTS,
+  and a resting staff has no dynamic. BUILT ALREADY for the gap
   (ROADMAP 2.68, 2026-10-09, *"It sits below the staff it belongs to"*; counted
   again by 2.558 on 2026-12-16: STAGED `adjudicate_dynamic` writes all 239 gap
   dynamics on the saved pages on the staff they are printed under, by position,
-  never by distance). NOT built: the two-voice boundary. OPEN, not put to him:
+  never by distance). NOT built: the two-voice rule above (ROADMAP 2.694). OPEN, not put to him:
   a dynamic under a staff that RESTS in that bar while the staff below plays
   (3 on those pages; written on the resting staff today).
   **Dynamics are printed up and down a system at one place** (Sean, 2026-12-16, on reading the manager's list
