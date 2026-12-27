@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (UNREAD_CARRY_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (UNREAD_CARRY_SWITCH, SIGNED_SPELLING_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -2655,3 +2655,49 @@ def carry_clef_past_unread_mark(log: Log, staff: Subject) -> List[Proposal]:
                                     "unread_mark": d.get("unread_mark"), "position": d.get("position")}))
     return out
 
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 11 -- a note with a sign read before it shows the sign's spelling (ROADMAP 2.669 rule 1)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.CHOOSE_SIGNED_SPELLING,
+    switch=SIGNED_SPELLING_SWITCH,
+    target=Q.ACCIDENTAL,
+    reads=(Q.ACCIDENTAL, Q.SIGN_BY_ITS_INK, Q.SIGN_BEFORE_NOTE),
+    scope=Kind.STAFF,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED alteration -- one `respell_accidental` left open because a sign read by its own ink stands before the note "
+        "(or before an earlier note of its bar at the same letter and octave) -- to the sign's alteration, which is one of that verdict's two "
+        "OWN candidates (the other is the key's), and nothing else. It never overturns a DECIDED alteration (a printed sign's carry supersedes "
+        "the narrowing first), never moves a head, never reads `support`, and never acts on a narrowing of any other reason."),
+    why_witnesses_are_independent=(
+        "It counts no witnesses: the evidence is the sign's own ink, read before this note (2.638 / 2.653), which the key's spelling does not "
+        "contradict -- the key says what holds where no sign stands. It is one signal and is labelled a guess (blue in the file); the key's "
+        "spelling is carried beside it."),
+)
+def choose_signed_spelling(log: Log, staff: Subject) -> List[Proposal]:
+    """The sign's spelling, for a note EVALUATE left open between it and the key's.
+
+    ROADMAP 2.669 rule 1 (Sean 2026-12-26: *"With the signs"*). Which stage, and why: a sign stands before the note and its own ink was read, but
+    not surely enough to write it plain; the key's spelling no longer follows. That the sign is the note's is the BEST answer, not a forced one,
+    so it is INFER's, labelled (blue), bounded to EVALUATE's two candidates (`signed_spelling` for the rule and its nevers)."""
+    from . import signed_spelling as _SS
+    out: List[Proposal] = []
+    for v in log.verdicts(Q.ACCIDENTAL, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is not Outcome.NARROWED or v.decider != "respell_accidental" or v.reason not in _SS.REASONS:
+            continue
+        cur = log.verdict(Q.ACCIDENTAL, v.subject)
+        if cur is None or cur.id != v.id:
+            continue                    # a printed sign's carry, or another rule, already settled this note
+        d = dict(v.detail or {})
+        signed = d.get("signed_alteration")
+        if not any(str(c.value) == str(signed) for c in (v.candidates or ())):
+            continue
+        out.append(Proposal(subject=v.subject, value=signed, reason=_SS.INFER_REASON, basis=tuple(v.basis or ()), witnesses=(),
+                            detail={"printed": bool(d.get("printed")), "key_alteration": d.get("key_alteration"), "signed_kind": d.get("signed_kind"),
+                                    "sign_before": d.get("sign_before"), "open_reason": v.reason, "read_from": "ink"}))
+    return out

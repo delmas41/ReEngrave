@@ -270,6 +270,15 @@ def _unread_carry_enabled() -> bool:
 UNREAD_CARRY_SWITCH = Switch("OMR_CLEF_UNREAD_CARRY", _unread_carry_enabled)
 
 
+def _signed_spelling_enabled() -> bool:
+    """ROADMAP 2.669 rule 1: `OMR_SIGNED_SPELLING_FIRST` (built OFF, an allow-list), read where it is defined, `signed_spelling.enabled`."""
+    from . import signed_spelling as _SS
+    return _SS.enabled()
+
+
+SIGNED_SPELLING_SWITCH = Switch("OMR_SIGNED_SPELLING_FIRST", _signed_spelling_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -358,6 +367,11 @@ class Inference(str, Enum):
     #: was READ last before the mark ("a clef holds until a clef that was READ replaces it"); the other candidates are the pitches under the
     #: mark's family's clefs. Written GUESSED (blue); the unread mark is still counted and marked.
     CARRY_CLEF_PAST_UNREAD_MARK = "carry_clef_past_unread_mark"
+
+    #: ROADMAP 2.669 rule 1 (Sean 2026-12-26 "With the signs"). An alteration EVALUATE left NARROWED between the key's spelling and a sign read
+    #: by its own ink before the note (and the later notes of its bar that follow it), collapsed to the sign's -- one of the two it kept.
+    #: Written GUESSED (blue), both spellings carried, the signed one first.
+    CHOOSE_SIGNED_SPELLING = "choose_signed_spelling"
 
 
 #: The only prior states an inference may speak into.

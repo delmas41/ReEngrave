@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import head_extent as _head_extent
 from ..annotate import ledger_sides as _ledger_sides
 from . import half_note_heads_along_stem as _hns_undecided
+from . import signed_spelling as _SS                  # ROADMAP 2.669 rule 1 (switch OMR_SIGNED_SPELLING_FIRST, built OFF)
 from . import record as R
 from .evaluate import Consequence, rule
 from .record import Candidate, Kind, Log, Outcome, Q, Scope, Subject, Verdict
@@ -2214,6 +2215,7 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
         return set(sharps[:f] if f > 0 else list(reversed(sharps))[:abs(f)]), ("#" if f > 0 else "b")
 
     out: List[Verdict] = []
+    open_plan = _signed_spelling_plan(log, subject)   # ROADMAP 2.669 rule 1 (`OMR_SIGNED_SPELLING_FIRST`, built OFF): {} switched off
     for pitch in log.verdicts(Q.PITCH, subject,
                               scope=Scope.SELF_AND_DESCENDANTS):
         if pitch.outcome is not Outcome.DECIDED or not isinstance(pitch.value, str):
@@ -2260,11 +2262,74 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
         if change_row is None and pitch.decider == UNREAD_CARRY_INFER_DECIDER_NAME and _key_printed_unread_before(log, subject, pitch.subject):
             # (2.380: where the key printed here WAS read -- `change_row` -- it is the key in force and is applied)
             continue        # ROADMAP 2.374 r3: the header's key is not the key in force after a key printed here that nobody read
+        opened = open_plan.get(pitch.subject.to_key())
+        if opened is not None and opened["alteration"] != accidental:
+            # ROADMAP 2.669 rule 1: a sign read by its own ink stands before this note (or before an earlier note of the bar at its letter and
+            # octave) and was left open -- the key's spelling no longer FOLLOWS, two answers fit, so EVALUATE goes silent: NARROWED between
+            # the key's alteration and the sign's; INFER chooses (`inferences.choose_signed_spelling`), labelled.
+            basis = (pitch.id, key.id) + ((change_row,) if change_row else ()) + tuple(opened["sources"])
+            out.append(log.record(Verdict(
+                id=log._next_id("vrd"), subject=pitch.subject, quantity=Q.ACCIDENTAL, outcome=Outcome.NARROWED, value=None,
+                decider="respell_accidental", reason=opened["reason"], considered=basis, basis=basis,
+                candidates=(Candidate(accidental, 1.0), Candidate(opened["alteration"], 1.0)),
+                detail={"key_alteration": accidental, "key_reason": reason, "signed_alteration": opened["alteration"],
+                        "signed_kind": opened["kind"], "sign_before": opened["sign_note"], "printed": opened["printed"],
+                        "read_from": "ink", "rule": _SS.RULE_WORDS})))
+            continue
         out.append(_verdict(
             log, pitch.subject, Q.ACCIDENTAL, accidental,
             decider="respell_accidental", reason=reason,
             basis=(pitch.id, key.id) + ((change_row,) if change_row else ())))
     return out
+
+
+def _signed_spelling_plan(log: Log, staff: Subject) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.669 rule 1 (switch `OMR_SIGNED_SPELLING_FIRST`, built OFF: {} switched off). {note key: {alteration, kind, sources, reason,
+    sign_note, printed}} -- the notes of this staff whose key spelling no longer follows: the note a sign read by its own ink stands before and
+    was left open (`signed_spelling.open_signs_on_staff`, INK), and the later notes of its bar at its letter and octave with no sign of their own,
+    up to the next sign of the bar at that letter and octave. The bar's order is each note's box x (order only, as `apply_printed_accidental`).
+    Never a note another staff's contest took; never past a written or another open sign at that letter and octave."""
+    opened = _SS.open_signs_on_staff(log, staff)
+    if not opened:
+        return {}
+    staff_key = staff.to_key()
+    signed = set()                                   # notes with a sign of their own written (box owner, plain ink read)
+    for v in log.verdicts(Q.ACCIDENTAL_OWNER, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is Outcome.DECIDED and isinstance(v.value, str):
+            signed.add(v.value)
+    for v in log.verdicts(Q.SIGN_BEFORE_NOTE, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is Outcome.DECIDED and log.verdict(Q.SIGN_BEFORE_NOTE, v.subject) is v:
+            signed.add(v.subject.to_key())
+    cells: Dict[str, List[Tuple[float, str, Tuple[str, int]]]] = {}
+    for pitch in _standing(log, staff, Q.PITCH):
+        if pitch.outcome is not Outcome.DECIDED:
+            continue
+        lo = _letter_octave(pitch.value)
+        cell = pitch.subject.at(Kind.CELL)
+        if lo is None or cell is None:
+            continue
+        moved = log.verdict(Q.GLYPH_OWNER, pitch.subject)
+        if moved is not None and isinstance(moved.value, str) and moved.value != staff_key:
+            continue
+        x = None
+        for row in log.rows(Q.GLYPH_BOX, pitch.subject):
+            if isinstance(row.value, (list, tuple)) and len(row.value) >= 5:
+                x = float(row.value[1])
+        if x is None:
+            continue
+        cells.setdefault(cell.to_key(), []).append((x, pitch.subject.to_key(), lo))
+    plan: Dict[str, Dict[str, Any]] = {}
+    for notes in cells.values():
+        governing: Dict[Tuple[str, int], Optional[Dict[str, Any]]] = {}
+        for _x, key, lo in sorted(notes):
+            if key in opened:
+                governing[lo] = dict(opened[key], sign_note=key)
+                plan[key] = dict(governing[lo], reason=_SS.OPEN_REASON, printed=True)
+            elif key in signed:
+                governing[lo] = None
+            elif governing.get(lo) is not None:
+                plan[key] = dict(governing[lo], reason=_SS.FOLLOWS_REASON, printed=False)
+    return plan
 
 
 def _key_changes_of(log: Log, staff: Subject) -> List[Dict[str, Any]]:
