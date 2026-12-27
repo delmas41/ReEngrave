@@ -154,6 +154,14 @@ SMALL_LETTER_FROM_INK = True
 SMALL_OPEN_FILL, BLOB_MAX_SPACES, BLOB_REACH_SPACES = 0.7, 0.8, 0.3
 #: an upright stem: a column of the small letter's own ink this share of its height (an r's stem; an s's spine slants)
 SMALL_UPRIGHT_SHARE = 0.75
+#: a piece against the letters (within this many staff spaces) that touches ink taken out was cut from them by it
+CUT_BY_A_LIFTED_LINE_IS_ITS_OWN = True
+CUT_GAP_SPACES = 0.15
+#: a p whose bowl other ink cuts (a note's head run into it, a staff line lifted through it), the size of this page's p and named
+#: p by its boxes, is carried blue
+SPOILED_SHAPE_CARRIES_ITS_BOXES = True
+#: ... also for ink run into a note or a word (measured: it carried one f of a cello ff run into "Basso." -- left OFF)
+RUNS_INTO_OTHER_INK_CARRIES_ITS_BOXES = False
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -554,6 +562,14 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
     def done(level: str, why: Optional[str], spelling: Optional[str] = None, candidates: Sequence[str] = ()) -> Dict[str, Any]:
         out.update(level=level, why=why, spelling=spelling, candidates=list(candidates))
         return out
+    def spoiled(why: str) -> Dict[str, Any]:
+        """round 2: where the ink touches ink taken out (a note, a line lifted through it) the shape is spoiled, not unread: the
+        boxes' spelling is carried blue where the ink has a stroke for each letter (`_carry_boxes`)."""
+        if SPOILED_SHAPE_CARRIES_ITS_BOXES and any(c["touches"] for c in carriers):
+            _carry_boxes(out, [L for c in carriers for L in c["by"]], len(st), sp, why + "_other_ink_spoils_it")
+            if out.get("level") == GUESSED:
+                return out
+        return done(UNREAD, why)
     st = [(float(x + wx0), t, mx) for x, t, mx in S["strokes"]]
     carriers = [c for c in word if any(c["x0"] - 0.2 * sp <= x <= c["x1"] + 0.2 * sp for x, _t, _m in st)]
     rest = sorted((c for c in word if not any(c is k for k in carriers)), key=lambda c: c["x0"])
@@ -605,6 +621,10 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
         # round 2: a letter that runs on stands BESIDE the letters, never inside their own ink's reach (a piece of the f cut off
         # by the stem taken out, a crossbar end): ink
         run_on = [c for c in run_on if c["x0"] >= cx1 - INSIDE_SLACK_SPACES * sp or c["x1"] <= cx0 + INSIDE_SLACK_SPACES * sp]
+    if CUT_BY_A_LIFTED_LINE_IS_ITS_OWN:
+        # round 2: a piece against the letters (closer than a lifted line is thick) that touches ink taken out -- a staff line
+        # lifted through the letter, a stem -- was cut from the letter by that ink: the letter's own, never a letter running on
+        run_on = [c for c in run_on if not (c["touches"] and max(c["x0"] - cx1, cx0 - c["x1"]) <= CUT_GAP_SPACES * sp)]
     out["run_on_pieces"] = len(run_on)
     out["run_on_in_text"] = len([c for c in run_on if c["texts"]])
     if len([c for c in mid if not c["strokes"]]) >= 2:
@@ -633,6 +653,8 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
                 out["boxes_say"] = word_f
                 return done(GUESSED, "strokes_short_for_an_f_and_no_bowl_of_a_p", word_f, [word_f])
             if says and not out["run_on_pieces"]:
+                if says.most_common(1)[0][0] == "p" and P_LO * hp <= ch <= P_HI * hp:
+                    return spoiled("no_bowl_at_its_head_and_too_short_for_an_f")
                 return done(UNREAD, "no_bowl_at_its_head_and_too_short_for_an_f")
             return done(REFUSED, "its_bowl_is_not_at_its_head")
     # sizes: the ink that carries the strokes, against the page's own letters
@@ -882,12 +904,44 @@ def page_marks(ink: np.ndarray, letters: Sequence[Dict[str, Any]], texts: Sequen
                      "spelling": None, "candidates": [], "ink_bbox": [float(c["x0"]), float(c["y0"]), float(c["x1"]), float(c["y1"])],
                      "pieces": [[c["x0"], c["y0"], c["x1"], c["y1"], c["area"]]], "pointed_by": sorted({L["key"] for L in c["by"] if L.get("key")}),
                      "texts": [], "beside": {"left": None, "right": None}, "n_pieces": 1, "height_spaces": round(c["h"] / sp, 2)}
+                if runs_in and SPOILED_SHAPE_CARRIES_ITS_BOXES and RUNS_INTO_OTHER_INK_CARRIES_ITS_BOXES:
+                    x, y = c["x0"] - rect[0], c["y0"] - rect[1]
+                    S = strokes(lab[y:y + c["h"], x:x + c["w"]] == c["k"], sp, hf, hp)
+                    _carry_boxes(r, c["by"], len(S["strokes"]), sp, "its_ink_runs_into_other_ink_its_boxes_spell_it")
                 _place(r, staves)
                 marks.append(r)
     marks.sort(key=lambda m: (m["ink_bbox"][1], m["ink_bbox"][0]))
     if ON_STAFF_PLAIN_WHEN_WHOLE:
         _two_alike_at_one_place(marks, staves, sp)
     return base
+
+
+def boxes_spelling(by: Sequence[Dict[str, Any]], sp: float) -> str:
+    """What the detector's boxes spell, letter by letter: boxes whose centres stand within half a staff space are ONE letter (the
+    same ink boxed by two crops), named by their weighted vote; read left to right. BOX only. Pure."""
+    groups: List[List[Dict[str, Any]]] = []
+    for L in sorted((L for L in by if L.get("letter") in ("f", "p") + SMALL_LETTERS), key=lambda L: (L["bbox"][0] + L["bbox"][2]) / 2):
+        cx = (L["bbox"][0] + L["bbox"][2]) / 2
+        if groups and cx - np.mean([(g["bbox"][0] + g["bbox"][2]) / 2 for g in groups[-1]]) <= 0.5 * sp:
+            groups[-1].append(L)
+        else:
+            groups.append([L])
+    out = ""
+    for g in groups:
+        v: collections.Counter = collections.Counter()
+        for L in g:
+            v[L["letter"]] += 0.5 + float(L.get("score") or 0.0)
+        out += v.most_common(1)[0][0]
+    return out
+
+
+def _carry_boxes(r: Dict[str, Any], by: Sequence[Dict[str, Any]], n_strokes: int, sp: float, why: str) -> None:
+    """Ink a box named whose shape other ink spoils (a note, a word, a line run into it): where the boxes spell a dynamic and the
+    ink carries exactly one long stroke for each of its f's and p's, that spelling is carried, GUESSED -- never plain, never where the ink
+    shows more or fewer strokes than the spelling has. In place."""
+    word = boxes_spelling(by, sp)
+    if word in DYNAMIC_WORDS and n_strokes == sum(1 for t in word if t in "fp"):
+        r.update(level=GUESSED, why=why, spelling=word, candidates=[word], boxes_say=word)
 
 
 def _two_alike_at_one_place(marks: List[Dict[str, Any]], staves: Dict[Tuple[int, int], Sequence[float]], sp: float) -> None:

@@ -42,12 +42,18 @@ def live(name):
     return [q for q in marks(name) if q["level"] in (DM.READ, DM.GUESSED)]
 
 
+#: ROUND 2 (2026-12-27): readings that moved, each toward his truth, by one change counted alone both ways in the dry run
+#: (`fs_sf_on_staff`: his sf; the s named by its ink, the mark on the lines read whole -> plain)
+ROUND2 = {("fs_sf_on_staff", 0): (DM.READ, "sf", None, ["sf"])}
+
+
 @pytest.mark.parametrize("name", sorted(META))
 def test_every_crop_reads_as_its_page_did(name):
     """The dry run's reading of each place, pinned: level, spelling, candidates, why."""
-    for want in META[name]["marks"]:
+    for i, want in enumerate(META[name]["marks"]):
         got = at(name, want)
-        assert (got["level"], got["spelling"], got["why"], got["candidates"]) == (want["level"], want["spelling"], want["why"], want["candidates"]), (name, META[name]["his"])
+        expect = ROUND2.get((name, i), (want["level"], want["spelling"], want["why"], want["candidates"]))
+        assert (got["level"], got["spelling"], got["why"], got["candidates"]) == expect, (name, META[name]["his"])
 
 
 # ── group I: ink that is not a dynamic, boxed as one ───────────────────────────────────────────────────────────────────────────────
@@ -129,10 +135,17 @@ def test_a_p_before_cresc_stays_a_p():
     assert (m["level"], m["spelling"]) == (DM.READ, "p") and m["beside"]["right"]["in_text"]
 
 
-def test_a_dynamic_on_the_staff_lines_is_never_plain():
-    """Litolff p1 Flutes bar 41 (group III, not this lane's to read): the lines were lifted through it."""
+def test_a_dynamic_on_the_staff_lines_read_whole_is_plain(monkeypatch):
+    """Litolff p1 Flutes bar 41, his sf, printed on the staff lines. ROUND 2: a mark on the lines whose letters are read whole is
+    plain like any other (11 of his right dynamics went blue for it alone and none wrong); its s is named by its own ink (narrow,
+    no upright stem). The control fails: with either change off the mark is not plain."""
     m = focus("fs_sf_on_staff")
-    assert m["on_staff"] and m["level"] != DM.READ and "sf" in m["candidates"]
+    assert m["on_staff"] and (m["level"], m["spelling"]) == (DM.READ, "sf")
+    monkeypatch.setattr(DM, "ON_STAFF_PLAIN_WHEN_WHOLE", False)
+    assert focus("fs_sf_on_staff")["level"] == DM.GUESSED
+    monkeypatch.setattr(DM, "ON_STAFF_PLAIN_WHEN_WHOLE", True)
+    monkeypatch.setattr(DM, "SMALL_LETTER_FROM_INK", False)
+    assert focus("fs_sf_on_staff")["level"] == DM.GUESSED
 
 
 def test_third_publisher_an_m_no_reader_takes_keeps_the_f_from_plain():
