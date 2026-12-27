@@ -581,6 +581,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.241. The claim-order check beside the capture readout: reads the same claims and asks whether the earliest READ layer
     # owns each piece of ink; files no row, names no quantity, decides nothing.
     "claim_order.py",
+    # ROADMAP 2.679. The note journey: every note of Sean's answered bars followed through every stage of a SAVED read (its record's rows, its written
+    # file, the bar-truth scorer's items, the loss ledger's matching); files no row, names no quantity it writes, decides nothing, changes no exported byte.
+    "note_journey.py",
     # ROADMAP 2.378 stage 3. The bench: replays ONE saved page under a claim order (a fresh process per order) and compares the written file, Sean's judged marks and the
     # stroke owner's page settle between two orders; files no row, names no quantity, decides nothing, changes no default.
     "claim_order_bench.py",
