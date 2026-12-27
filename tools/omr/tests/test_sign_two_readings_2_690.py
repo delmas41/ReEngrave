@@ -35,19 +35,20 @@ def _name(c):
     return "%s p%s %s bar %s (his %s)" % (c["plate"], c["page"], c["instrument"], c["bar"], c["his"])
 
 
-class TestSwitchIsBuiltOff(unittest.TestCase):
-    def test_unset_empty_and_typos_are_off(self):
-        for val in (None, "", "0", "off", "yess", "ON!"):
+class TestSwitchIsOnByDefault(unittest.TestCase):
+    def test_on_unset_empty_and_typos_off_only_by_the_deny_list(self):
+        """Landing run 11 (2026-12-27): ON by default; only 0/false/no/off turn it off."""
+        for val in (None, "", "1", "yess", "ON!"):
             e = {k: v for k, v in os.environ.items() if k != ST.ENV}
             if val is not None:
                 e[ST.ENV] = val
             with mock.patch.dict(os.environ, e, clear=True):
-                self.assertFalse(ST.enabled(), val)
-                self.assertFalse(I.SIGN_TWO_READINGS_SWITCH(), val)
-        for val in ("1", "true", "yes", "on", "ON"):
-            with mock.patch.dict(os.environ, {ST.ENV: val}):
                 self.assertTrue(ST.enabled(), val)
                 self.assertTrue(I.SIGN_TWO_READINGS_SWITCH(), val)
+        for val in ("0", "false", "no", "off"):
+            with mock.patch.dict(os.environ, {ST.ENV: val}):
+                self.assertFalse(ST.enabled(), val)
+                self.assertFalse(I.SIGN_TWO_READINGS_SWITCH(), val)
 
 
 class TestOnHisAnsweredNotes(unittest.TestCase):
@@ -140,18 +141,19 @@ BOWLS = DATA["bowl_cases"]
 class TestRule2AFlatsBowlIsSmall(unittest.TestCase):
     """`OMR_FLAT_BOWL_TOO_TALL` (built OFF): EVALUATE `narrow_flat_bowl_too_tall`, INFER `choose_flat_bowl_too_tall`."""
 
-    def test_the_switch_is_built_off_and_is_its_own(self):
-        for val in (None, "", "0", "off", "yess"):
-            e = {k: v for k, v in os.environ.items() if k not in (ST.ENV, ST.TALL_ENV)}
+    def test_the_switch_is_on_by_default_and_is_its_own(self):
+        """Landing run 11 (2026-12-27): ON by default (deny-list), and it turns on nothing but itself."""
+        base = {k: v for k, v in os.environ.items() if k not in (ST.ENV, ST.TALL_ENV)}
+        for val in (None, "", "1", "yess"):
+            e = dict(base, **{ST.ENV: "0"})
             if val is not None:
                 e[ST.TALL_ENV] = val
             with mock.patch.dict(os.environ, e, clear=True):
-                self.assertFalse(ST.tall_bowl_enabled() or I.FLAT_BOWL_TOO_TALL_SWITCH() or ST.enabled(), val)
-        with mock.patch.dict(os.environ, {ST.TALL_ENV: "1"}):
-            self.assertTrue(ST.tall_bowl_enabled() and I.FLAT_BOWL_TOO_TALL_SWITCH())
-        e = {k: v for k, v in os.environ.items() if k not in (ST.ENV, ST.TALL_ENV)}
-        with mock.patch.dict(os.environ, {**e, ST.ENV: "1"}, clear=True):
-            self.assertFalse(ST.tall_bowl_enabled())
+                self.assertTrue(ST.tall_bowl_enabled() and I.FLAT_BOWL_TOO_TALL_SWITCH(), val)
+                self.assertFalse(ST.enabled(), val)
+        for val in ("0", "off", "no", "false"):
+            with mock.patch.dict(os.environ, dict(base, **{ST.TALL_ENV: val, ST.ENV: "1"}), clear=True):
+                self.assertFalse(ST.tall_bowl_enabled() or I.FLAT_BOWL_TOO_TALL_SWITCH(), val)
 
     def test_every_flat_of_his_is_left_alone_on_both_publishers(self):
         right = [c for c in BOWLS if c["strokes"] == "strokes right"]
@@ -228,19 +230,19 @@ UPRIGHTS = DATA["upright_cases"]
 class TestRule3ASharpsUprightsAreTall(unittest.TestCase):
     """`OMR_SHARP_UPRIGHTS_TOO_SHORT` (built OFF): EVALUATE `narrow_sharp_uprights_too_short`, INFER `choose_sharp_uprights_too_short`."""
 
-    def test_the_switch_is_built_off_and_is_its_own(self):
+    def test_the_switch_is_on_by_default_and_is_its_own(self):
+        """Landing run 11 (2026-12-27): ON by default (deny-list), and it turns on nothing but itself."""
         base = {k: v for k, v in os.environ.items() if k not in (ST.ENV, ST.TALL_ENV, ST.SHORT_ENV)}
-        for val in (None, "", "0", "off", "yess"):
-            e = dict(base)
+        for val in (None, "", "1", "yess"):
+            e = dict(base, **{ST.ENV: "0", ST.TALL_ENV: "0"})
             if val is not None:
                 e[ST.SHORT_ENV] = val
             with mock.patch.dict(os.environ, e, clear=True):
+                self.assertTrue(ST.short_uprights_enabled() and I.SHARP_UPRIGHTS_TOO_SHORT_SWITCH(), val)
+                self.assertFalse(ST.enabled() or ST.tall_bowl_enabled(), val)
+        for val in ("0", "off", "no", "false"):
+            with mock.patch.dict(os.environ, {**base, ST.SHORT_ENV: val, ST.ENV: "1", ST.TALL_ENV: "1"}, clear=True):
                 self.assertFalse(ST.short_uprights_enabled() or I.SHARP_UPRIGHTS_TOO_SHORT_SWITCH(), val)
-        with mock.patch.dict(os.environ, {**base, ST.SHORT_ENV: "1"}, clear=True):
-            self.assertTrue(ST.short_uprights_enabled() and I.SHARP_UPRIGHTS_TOO_SHORT_SWITCH())
-            self.assertFalse(ST.enabled() or ST.tall_bowl_enabled())
-        with mock.patch.dict(os.environ, {**base, ST.ENV: "1", ST.TALL_ENV: "1"}, clear=True):
-            self.assertFalse(ST.short_uprights_enabled())
 
     def test_every_sharp_of_his_is_left_alone_on_both_publishers(self):
         right = [c for c in UPRIGHTS if c["strokes"] == "strokes right"]

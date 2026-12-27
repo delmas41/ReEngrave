@@ -12,11 +12,11 @@ from tools.omr.staged import export
 
 FLAG = export.EVERY_GUESS_ENV
 _NAMES = ("guess_of", "claim_guess_of", "one_ink_guess_of", "head_ink_guess_of", "far_unread_guess_of", "stacked_upper_guess_of", "unread_carry_guess_of", "no_stem_guess_of",
+          "far_chord_walk_guess_of",   # 2.685's reader (ON since landing run 11, 2026-12-27), in `_guess_fields`' own order: stubbed the same way
           "arc_follows_guess_of",   # 2.593 r7's reader (ON since 2026-12-19): stubbed like the others, so the stub record is never read
           "other_staff_sign_guess_of", "signed_spelling_guess_of", "sign_two_readings_guess_of",   # 2.669 rules 1-2 and 2.690 rule 1 readers (built OFF; file nothing unset): stubbed the same way
           "sign_by_its_ink_guess_of",   # 2.638's reader (built OFF; files nothing unset): stubbed the same way
-          "sign_before_note_guess_of",  # 2.653's reader (built OFF; files nothing unset): stubbed the same way
-          "far_chord_walk_guess_of")    # 2.685's reader (ON since landing run 11, 2026-12-27): stubbed the same way
+          "sign_before_note_guess_of")  # 2.653's reader (built OFF; files nothing unset): stubbed the same way
 
 
 def _g(rule, quantity="duration"):

@@ -21,8 +21,22 @@ SWITCHES = (SS.ENV, OS.ENV, SH.ENV)
 
 
 class TestSwitchesAreBuiltOff(unittest.TestCase):
-    def test_unset_empty_and_typos_are_off(self):
-        for env, fn in ((SS.ENV, SS.enabled), (OS.ENV, OS.enabled), (SH.ENV, SH.enabled)):
+    def test_rules_1_and_2_are_on_unset_and_off_only_by_the_deny_list(self):
+        """Landing run 11 (2026-12-27): rules 1 and 2 land ON by default; only 0/false/no/off turn one off."""
+        for env, fn in ((SS.ENV, SS.enabled), (OS.ENV, OS.enabled)):
+            for val in (None, "", "1", "yess", "ON!"):
+                e = {k: v for k, v in os.environ.items() if k not in SWITCHES}
+                if val is not None:
+                    e[env] = val
+                with mock.patch.dict(os.environ, e, clear=True):
+                    self.assertTrue(fn(), (env, val))
+            for val in ("0", "off", "no", "false"):
+                with mock.patch.dict(os.environ, {env: val}):
+                    self.assertFalse(fn(), (env, val))
+
+    def test_rule_3_stays_off_unset_empty_and_typos(self):
+        """Rule 3 (`OMR_SIGN_HEIGHT_FROM_INK`) stays OFF (the manager's ruling): an allow-list."""
+        for env, fn in ((SH.ENV, SH.enabled),):
             for val in (None, "", "0", "off", "yess", "ON!"):
                 e = {k: v for k, v in os.environ.items() if k not in SWITCHES}
                 if val is not None:
@@ -38,10 +52,13 @@ class TestSwitchesAreBuiltOff(unittest.TestCase):
             self.assertTrue(I.SIGNED_SPELLING_SWITCH() and I.OTHER_STAFF_SIGN_SWITCH())
         e = {k: v for k, v in os.environ.items() if k not in SWITCHES}
         with mock.patch.dict(os.environ, e, clear=True):
+            self.assertTrue(I.SIGNED_SPELLING_SWITCH() and I.OTHER_STAFF_SIGN_SWITCH())      # ON by default since landing run 11
+        with mock.patch.dict(os.environ, dict(e, **{SS.ENV: "0", OS.ENV: "0"}), clear=True):
             self.assertFalse(I.SIGNED_SPELLING_SWITCH() or I.OTHER_STAFF_SIGN_SWITCH())
 
     def test_switched_off_the_plans_are_empty(self):
         e = {k: v for k, v in os.environ.items() if k not in SWITCHES}
+        e.update({SS.ENV: "0", OS.ENV: "0"})       # landing run 11: OFF is the switch set off, not unset
         with mock.patch.dict(os.environ, e, clear=True):
             self.assertEqual(SS.open_signs_on_staff(None, None), {})
             self.assertEqual(OS.system_plan(None, None), {})

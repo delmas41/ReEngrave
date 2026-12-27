@@ -18,7 +18,9 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import pathlib
+from unittest import mock
 
 import pytest
 
@@ -40,16 +42,26 @@ def _load(p: pathlib.Path) -> dict:
 _CACHE: dict = {}
 
 
-def _outcome(fx: dict, cid: str, level: str = "book", plant=None) -> dict:
-    """The bar's outcome when its slice at `level` (cut from the fixture's real rows) is re-decided by the real stages."""
-    k = (fx["read"], cid, level, json.dumps(plant))
+#: the switches landing run 11 (2026-12-27) turned ON by default; the fixtures' expectations were cut with them OFF (unset then)
+LANDED_RUN_11 = ("OMR_KEY_ON_INFERRED_PITCH", "OMR_REFUSED_HEAD_LEAVES_A_MARK", "OMR_FAR_CHORD_STEM_WALK", "OMR_REFUSAL_MEASURES_ONE_HEADS_INK",
+                 "OMR_BAR_FILLS_WITH_EITHER", "OMR_ONE_FLAG_ONE_STROKE", "OMR_DOT_TAIL_IS_NOT_A_DOT", "OMR_SIGNED_SPELLING_FIRST",
+                 "OMR_OTHER_STAFF_SIGN", "OMR_SIGN_TWO_READINGS", "OMR_FLAT_BOWL_TOO_TALL", "OMR_SHARP_UPRIGHTS_TOO_SHORT",
+                 "OMR_CHORD_TWO_TIES_READ_AS_A_PAIR")
+OFF_RUN_11 = {k: "0" for k in LANDED_RUN_11}
+
+
+def _outcome(fx: dict, cid: str, level: str = "book", plant=None, env=None) -> dict:
+    """The bar's outcome when its slice at `level` (cut from the fixture's real rows) is re-decided by the real stages (`env`: switches set
+    for the decision, e.g. `OFF_RUN_11`)."""
+    k = (fx["read"], cid, level, json.dumps(plant), json.dumps(env, sort_keys=True))
     if k not in _CACHE:
         key = tuple(fx["cases"][cid]["key"])
         sl, _info = CB.slice_rows(fx["record"], key, level)
         moved = None
         if plant:
             sl, moved = CB.plant(sl, *plant)
-        j, xml, _ = CB.decide(sl)
+        with mock.patch.dict(os.environ, env or {}):
+            j, xml, _ = CB.decide(sl)
         _CACHE[k] = (CB.bar_outcome(j, xml, key), moved)
     return _CACHE[k]
 
@@ -80,11 +92,23 @@ def test_clarinets_18_alone_tells_a_false_story(lit):
 
 
 def test_clarinets_18_proper_slice_reproduces_the_page(lit):
+    """With landing run 11's switches OFF (the tree the expectation was cut on), the slice reproduces the page exactly."""
     exp = lit["cases"][CLARINETS_18]
-    got, _ = _outcome(lit, CLARINETS_18, "book")
+    got, _ = _outcome(lit, CLARINETS_18, "book", env=OFF_RUN_11)
     d = CB.compare(exp["page_decided"], got)
     assert not d, _stale(lit, CLARINETS_18, d)
     assert got["header"] == exp["expected_header"]
+
+
+def test_clarinets_18_with_the_landed_defaults_only_2669_rule_2_moves(lit):
+    """Landing run 11: with the defaults as landed the bar moves only where 2.669 rule 2 (`OMR_OTHER_STAFF_SIGN`) borrows the bassoons'
+    sign: his two C-sharp 4s (proof run 12-27: Clarinets bar 18 beats 0.5 and 1, wrong -> right, blue)."""
+    exp = lit["cases"][CLARINETS_18]
+    got, _ = _outcome(lit, CLARINETS_18, "book")
+    d = CB.compare(exp["page_decided"], got)
+    assert d, "the landed defaults must move this bar (2.669 rule 2 reads it)"
+    for x in d:
+        assert ("'C4'" in x and "'C14'" in x) or "choose_other_staff_sign" in x or "narrow_by_another_staffs_sign" in x, x
 
 
 # ───────────── the planted fault: the field the decider reads changes the written pitch; a field nothing reads is "no effect" ─────────────

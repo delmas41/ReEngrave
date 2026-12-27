@@ -84,9 +84,10 @@ EITHER = consequences.BAR_FILLS_WITH_EITHER_ENV
 
 
 def _either_unset(fn):
+    """The OFF arm. Since landing run 11 (2026-12-27) `OMR_BAR_FILLS_WITH_EITHER` is ON by default, so 2.597's never is held with the
+    switch set explicitly OFF (before, with it unset)."""
     def run(*a, **kw):
-        with mock.patch.dict(os.environ, {}, clear=False):
-            os.environ.pop(EITHER, None)
+        with mock.patch.dict(os.environ, {EITHER: "0"}, clear=False):
             return fn(*a, **kw)
     run.__name__, run.__doc__ = fn.__name__, fn.__doc__
     return run

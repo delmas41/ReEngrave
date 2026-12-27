@@ -41,13 +41,14 @@ def _one(case, **kw):
 # ----------------------------------------------------------------------------------------------------------------------------------------
 # the switch
 
-def test_switch_is_off_unset_and_an_allow_list(monkeypatch):
+def test_switch_is_on_unset_and_a_deny_list(monkeypatch):
+    """Landing run 11 (2026-12-27): both rules ON by default; only 0/false/no/off turn both off; `one` / `two` keep one rule alone."""
     monkeypatch.delenv(C.ENV, raising=False)
-    assert not C.enabled() and not C.one_enabled() and not C.two_enabled()
-    for v in ("", "0", "false", "no", "off", "2", "both", "maybe"):
+    assert C.enabled() and C.one_enabled() and C.two_enabled()
+    for v in ("0", "false", "no", "off", " OFF "):
         monkeypatch.setenv(C.ENV, v)
         assert not C.enabled(), v
-    for v in ("1", "true", "yes", "on", " ON "):
+    for v in ("", "1", "true", "yes", "on", " ON ", "2", "both", "maybe"):
         monkeypatch.setenv(C.ENV, v)
         assert C.one_enabled() and C.two_enabled(), v
     monkeypatch.setenv(C.ENV, "one")
@@ -304,10 +305,13 @@ def test_export_reads_each_rule_only_with_its_switch(monkeypatch):
     from tools.omr.staged import export as E
     pitches = {"a": "C5", "b": "C5", "c": None, "c2": "D6", "d": "D6", "e": "F5", "f": "G5"}
     monkeypatch.setenv(H.ENV, "0")
-    monkeypatch.delenv(C.ENV, raising=False)
+    monkeypatch.setenv(C.ENV, "0")                  # landing run 11: ours is ON by default, so OFF is the switch set off
     assert E._held_chord_tie_pairs(_Rec(_hct(), pitches)) == []                                     # both switches off: nothing
     monkeypatch.setenv(H.ENV, "1")
-    assert [k for k, _e, _w in E._held_chord_tie_pairs(_Rec(_hct(), pitches))] == [("a", "b")]      # ours unset: 2.672's entries only
+    assert [k for k, _e, _w in E._held_chord_tie_pairs(_Rec(_hct(), pitches))] == [("a", "b")]      # ours off: 2.672's entries only
+    monkeypatch.delenv(C.ENV, raising=False)
+    got = E._held_chord_tie_pairs(_Rec(_hct(), pitches))                                            # ours unset = ON: both rules
+    assert [(k, w) for k, _e, w in got] == [(("a", "b"), ""), (("c2", "d"), ""), (("e", "f"), "")]
     monkeypatch.setenv(C.ENV, "one")
     assert [k for k, _e, _w in E._held_chord_tie_pairs(_Rec(_hct(), pitches))] == [("a", "b"), ("c2", "d")]
     monkeypatch.setenv(C.ENV, "two")

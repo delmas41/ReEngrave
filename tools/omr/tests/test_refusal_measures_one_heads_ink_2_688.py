@@ -25,7 +25,7 @@ from tools.omr.staged.record import Kind, Q, Scope, Subject
 FIX = pathlib.Path(__file__).resolve().parent / "data_refusal_one_heads_ink_2_688.json.gz"
 _D = {}
 ON = {NP.REFUSAL_ONE_HEADS_INK_ENV: "1"}
-OFF = {NP.REFUSAL_ONE_HEADS_INK_ENV: ""}
+OFF = {NP.REFUSAL_ONE_HEADS_INK_ENV: "0"}     # landing run 11 (2026-12-27): ON by default; "today's" arm is the switch set OFF
 
 #: (plate, box, the ink reader's word, his note) -- stem-end boxes refused `stem_end_ink_disagrees` today, each a real note of his
 STEM_END_LOST = [("litolff", "glyph/1/1/1/14/8", "too_wide", "Oboes 48 G5: a second, a hollow head either side of the stem"),
@@ -89,15 +89,17 @@ def _head_ink(ev):
 
 
 class TheSwitch(unittest.TestCase):
-    def test_built_off(self):
+    def test_on_by_default_a_deny_list(self):
+        """Landing run 11 (2026-12-27): ON by default; only 0/false/no/off turn it off; unset, empty and a typo are ON."""
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(NP.REFUSAL_ONE_HEADS_INK_ENV, None)
-            self.assertFalse(NP.refusal_measures_one_heads_ink_enabled())
-        for v in ("", "0", "false", "no", "off"):
-            with mock.patch.dict(os.environ, {NP.REFUSAL_ONE_HEADS_INK_ENV: v}):
-                self.assertFalse(NP.refusal_measures_one_heads_ink_enabled())
-        with mock.patch.dict(os.environ, ON):
             self.assertTrue(NP.refusal_measures_one_heads_ink_enabled())
+        for v in ("0", "false", "no", "off"):
+            with mock.patch.dict(os.environ, {NP.REFUSAL_ONE_HEADS_INK_ENV: v}):
+                self.assertFalse(NP.refusal_measures_one_heads_ink_enabled(), v)
+        for v in ("", "1", "yes please"):
+            with mock.patch.dict(os.environ, {NP.REFUSAL_ONE_HEADS_INK_ENV: v}):
+                self.assertTrue(NP.refusal_measures_one_heads_ink_enabled(), v)
 
     def test_the_fixture_holds_the_cases_it_names(self):
         for plate, g, word, _his in STEM_END_LOST + [r + ("",) for r in STEM_END_RIGHT]:

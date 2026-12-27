@@ -68,17 +68,24 @@ def _filed(case, env, by_staff=False):
     return counts, marked
 
 
+#: landing run 11 (2026-12-27): the switch is ON by default; "today's" arm is the switch set explicitly OFF
+OFF = {E.REFUSED_HEAD_LEAVES_A_MARK_ENV: "0"}
+
+
 class TestRefusedHeadLeavesAMark(unittest.TestCase):
     def setUp(self):
         os.environ.pop(E.REFUSED_HEAD_LEAVES_A_MARK_ENV, None)
 
-    def test_switch_is_off_by_default(self):
-        self.assertFalse(E.refused_head_leaves_a_mark_enabled())
+    def test_switch_is_on_by_default_and_an_explicit_off_works(self):
+        self.assertTrue(E.refused_head_leaves_a_mark_enabled())       # landing run 11: ON by default (deny-list)
+        for off in ("0", "false", "no", "off"):
+            with mock.patch.dict(os.environ, {E.REFUSED_HEAD_LEAVES_A_MARK_ENV: off}):
+                self.assertFalse(E.refused_head_leaves_a_mark_enabled(), off)
 
     def test_unset_marks_no_refused_head(self):
         """The control must be able to fail: unset, none of the four lost heads Sean names is marked (today's file)."""
         for c in _cases():
-            _counts, marked = _filed(c, {})
+            _counts, marked = _filed(c, OFF)
             self.assertNotIn(c["sub"], marked, c["what"])
 
     def test_on_marks_his_lost_heads_and_nothing_else(self):
@@ -108,7 +115,7 @@ class TestRefusedHeadLeavesAMark(unittest.TestCase):
         self.assertEqual(len(cases), 3)
         for c in cases:
             own = "staff/" + "/".join(c["sub"].split("/")[1:4])
-            _counts, unset = _filed(c, {}, by_staff=True)
+            _counts, unset = _filed(c, OFF, by_staff=True)
             self.assertEqual(unset.get(c["sub"]), own, c["what"])         # today: the bar of the staff that drew the box
             _counts, on = _filed(c, ON, by_staff=True)
             self.assertEqual(on.get(c["sub"]), c["mark_on"], c["what"])

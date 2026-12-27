@@ -149,8 +149,9 @@ class TestTheRule(unittest.TestCase):
 
 
 class TestTheSwitch(unittest.TestCase):
-    def test_built_off_an_allow_list(self):
-        for v, want in ((None, False), ("", False), ("0", False), ("yes please", False), ("1", True), ("on", True)):
+    def test_on_by_default_a_deny_list(self):
+        """Landing run 11 (2026-12-27): ON by default; only 0/false/no/off turn it off (a typo leaves it ON)."""
+        for v, want in ((None, True), ("", True), ("0", False), ("off", False), ("no", False), ("yes please", True), ("1", True), ("on", True)):
             env = {} if v is None else {FW.ENV: v}
             with mock.patch.dict(os.environ, env, clear=False):
                 if v is None:
@@ -183,9 +184,7 @@ def gathered(name):
 
 def decide(log, g, on):
     spec = adjudicate.REGISTRY[Q.NOTEHEAD_POSITION]
-    with mock.patch.dict(os.environ, {FW.ENV: "1"} if on else {}):
-        if not on:
-            os.environ.pop(FW.ENV, None)
+    with mock.patch.dict(os.environ, {FW.ENV: "1" if on else "0"}):     # landing run 11: "today's" arm is the switch set OFF
         return adjudicate.adjudicate_one(log, spec, g)
 
 

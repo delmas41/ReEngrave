@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **731 rule exits** are sorted (709 declared reasons on 70 decisions, less 70 positive exits and 70 stubs, plus 41 EVALUATE/INFER/post-pass rules and 121 guard modules): **201 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **183 OTHER** (D), **225 UNSURE** (U).
+1. **731 rule exits** are sorted (709 declared reasons on 70 decisions, less 70 positive exits and 70 stubs, plus 41 EVALUATE/INFER/post-pass rules and 121 guard modules): **205 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **189 OTHER** (D), **215 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **225 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **215 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -328,11 +328,11 @@ What a settled fact FORCES (EVALUATE), what is merely MOST LIKELY and written bl
 | EVALUATE | move_glyph | C | the loser of a cross-staff contest is dropped and the pitch restated on the winner | `consequences.move_glyph` (glyph_owner -> pitch) | 3,938 / 15,737 | 2,052 / 4,411 | page-facts s3 (a resolved contest drops the loser) | retires with 2.205 (no contest if each stroke has one owner) |
 | EVALUATE | respell_accidental | A | a pitch's letter is respelled by the key in force | `consequences.respell_accidental` (key_signature -> accidental) | 3,780 / 8,130 | 2,070 / 2,286 | page-facts s2 | kept |
 | EVALUATE | apply_printed_accidental | A | a printed accidental alters its note and later same-step notes in the bar | `consequences.apply_printed_accidental` (accidental_owner -> accidental) | 727 / 4,238 | 363 / 1,389 | page-facts s3 | kept |
-| EVALUATE | narrow_by_another_staffs_sign | U | NOT YET CLASSIFIED | `consequences.narrow_by_another_staffs_sign` (onset_column -> accidental) | 0 / 0 | 0 / 0 | - | open |
+| EVALUATE | narrow_by_another_staffs_sign | A | a note with no sign of its own that other players print a sign on at the same sounding note is left open between the two spellings | `consequences.narrow_by_another_staffs_sign` (onset_column -> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.669 rule 2; Sean 2026-12-26 (doubling rule, blue only) | landed 12-27 (OMR_OTHER_STAFF_SIGN, default ON) |
 | EVALUATE | apply_sign_read_before_its_note | A | a sign read plain from the page's own ink before a note that had none alters that note and the later same-step notes in the bar | `consequences.apply_sign_read_before_its_note` (sign_before_note -> accidental) | 0 / 0 | 0 / 0 | Sean 2026-12-24 (2.653 r2, 'Yes build it') | kept |
-| EVALUATE | narrow_sign_two_readings | U | NOT YET CLASSIFIED | `consequences.narrow_sign_two_readings` (sign_before_note -> accidental) | 0 / 0 | 0 / 0 | - | open |
-| EVALUATE | narrow_flat_bowl_too_tall | U | NOT YET CLASSIFIED | `consequences.narrow_flat_bowl_too_tall` (accidental_owner -> accidental) | 0 / 0 | 0 / 0 | - | open |
-| EVALUATE | narrow_sharp_uprights_too_short | U | NOT YET CLASSIFIED | `consequences.narrow_sharp_uprights_too_short` (accidental_owner -> accidental) | 0 / 0 | 0 / 0 | - | open |
+| EVALUATE | narrow_sign_two_readings | A | one printed sign whose strokes and whole shape name two different signs is left open between them | `consequences.narrow_sign_two_readings` (sign_before_note -> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 1 | landed 12-27 (OMR_SIGN_TWO_READINGS, default ON) |
+| EVALUATE | narrow_flat_bowl_too_tall | A | a flat read on one upright with a bowl far taller than a flat's is left open between a flat and the detector's other sign | `consequences.narrow_flat_bowl_too_tall` (accidental_owner -> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 2 | landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON) |
+| EVALUATE | narrow_sharp_uprights_too_short | A | a sharp read on two level uprights no taller than a natural's is left open between a sharp and the detector's other sign | `consequences.narrow_sharp_uprights_too_short` (accidental_owner -> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 3 | landed 12-27 (OMR_SHARP_UPRIGHTS_TOO_SHORT, default ON) |
 | EVALUATE | name_part | D:lookup | a staff takes its name from its part | `consequences.name_part` (instrument -> part_name) | 203 / 684 | 102 / 195 | page-facts s4 | kept |
 | EVALUATE | carry_part_transposition | A | a part plays in the key its printed name says, until the page prints another; the octave of an unmarked horn in C or B by its range | `consequences.carry_part_transposition` (transposition_named -> part_transposition) | 0 / 0 | 0 / 0 | Sean 2026-12-25 (2.671; books round 2, Adler) | built OFF |
 | EVALUATE | join_parts | D:lookup | which staves are one part (declared stub) | `consequences.join_parts` (part_partition -> part_name) | 0 / 0 | 0 / 0 | ROADMAP identity | stub |
@@ -348,12 +348,12 @@ What a settled fact FORCES (EVALUATE), what is merely MOST LIKELY and written bl
 | INFER | collapse_narrowed_by_bar | D:infer | the bar chooses among a narrowed note's own candidates when every other note is decided and the bar fills | `inferences.collapse_narrowed_by_bar` (-> duration) | 38 / 52 | 9 / 1 | Sean 2026-10-17 (the two exceptions, CLAUDE s4) | kept |
 | INFER | collapse_dynamic_by_ink | D:infer | a dynamic with one unread letter takes the completion the ink supports | `inferences.collapse_dynamic_by_ink` (-> dynamic) | 0 / 0 | 0 / 0 | no Sean ruling found; code docstring only | kept |
 | INFER | carry_clef_past_unread_mark | D:infer | a clef holds until a clef that was READ replaces it: a head after an unread clef-shaped mark is a labelled guess, never plain, never silence | `inferences.carry_clef_past_unread_mark` (-> pitch) | 0 / 0 | 0 / 0 | Sean 2026-11-30 (no-pitch sheet); ROADMAP 2.374 b, flag ON 2026-12-01 | kept |
-| INFER | far_chord_third_by_stem_walk | U | NOT YET CLASSIFIED | `inferences.far_chord_third_by_stem_walk` (-> pitch) | 0 / 0 | 0 / 0 | - | open |
-| INFER | choose_signed_spelling | U | NOT YET CLASSIFIED | `inferences.choose_signed_spelling` (-> accidental) | 0 / 0 | 0 / 0 | - | open |
-| INFER | choose_other_staff_sign | U | NOT YET CLASSIFIED | `inferences.choose_other_staff_sign` (-> accidental) | 0 / 0 | 0 / 0 | - | open |
-| INFER | choose_sign_two_readings | U | NOT YET CLASSIFIED | `inferences.choose_sign_two_readings` (-> accidental) | 0 / 0 | 0 / 0 | - | open |
-| INFER | choose_flat_bowl_too_tall | U | NOT YET CLASSIFIED | `inferences.choose_flat_bowl_too_tall` (-> accidental) | 0 / 0 | 0 / 0 | - | open |
-| INFER | choose_sharp_uprights_too_short | U | NOT YET CLASSIFIED | `inferences.choose_sharp_uprights_too_short` (-> accidental) | 0 / 0 | 0 / 0 | - | open |
+| INFER | far_chord_third_by_stem_walk | D:infer | a far chord head the stem walk placed a third from its mate, where the two heads do not touch, takes the walk's pitch (blue) | `inferences.far_chord_third_by_stem_walk` (-> pitch) | 0 / 0 | 0 / 0 | ROADMAP 2.685; Sean 2026-12-23 (touching heads on one stem are a third) | landed 12-27 (OMR_FAR_CHORD_STEM_WALK, default ON) |
+| INFER | choose_signed_spelling | D:infer | a sign read before its note, not surely enough to write plain, gives the spelling shown first (blue) | `inferences.choose_signed_spelling` (-> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.669 rule 1; Sean 2026-12-26 ("With the signs") | landed 12-27 (OMR_SIGNED_SPELLING_FIRST, default ON) |
+| INFER | choose_other_staff_sign | D:infer | the other players' printed sign on the note they sound with this one gives its spelling (blue) | `inferences.choose_other_staff_sign` (-> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.669 rule 2; Sean 2026-12-26 (doubling rule, blue only) | landed 12-27 (OMR_OTHER_STAFF_SIGN, default ON) |
+| INFER | choose_sign_two_readings | D:infer | the sign two other readings share, of a sign its readers name two ways (blue) | `inferences.choose_sign_two_readings` (-> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 1 | landed 12-27 (OMR_SIGN_TWO_READINGS, default ON) |
+| INFER | choose_flat_bowl_too_tall | D:infer | the detector's sign for a flat whose bowl is taller than a flat's (blue) | `inferences.choose_flat_bowl_too_tall` (-> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 2 | landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON) |
+| INFER | choose_sharp_uprights_too_short | D:infer | the detector's sign for a sharp whose uprights are shorter than a sharp's (blue) | `inferences.choose_sharp_uprights_too_short` (-> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 3 | landed 12-27 (OMR_SHARP_UPRIGHTS_TOO_SHORT, default ON) |
 | ADJUDICATE post-pass | reconcile_group_owners | C | one printed mark boxed twice has ONE owner: the copy in the owner's cell decides | `adjudicate.run -> reconcile_group_owners` | 6 / 12 | 0 / 7 | ROADMAP 2.58b (flag OMR_MARK_GROUPS) | retires with 2.205 |
 | ADJUDICATE post-pass | reconcile_articulation_twins | C | one printed articulation, two owners: the loser is dropped, never relocated | `adjudicate.run -> reconcile_articulation_twins` | 0 / 9 | 0 / 3 | Sean 2026-10-11 (2.12m) | retires with 2.205 |
 | ADJUDICATE post-pass | reconcile_dot_owners | C | a dot's owner is its note's owner | `adjudicate.run -> reconcile_dot_owners` | 0 / 356 | 0 / 95 | ROADMAP 2.59 (flag OFF) | retires with 2.205 |
@@ -529,16 +529,6 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **NOT YET CLASSIFIED** (`adjudicate_stroke_owner`: `strokes_owned`, `some_strokes_contested`, `no_claimant`, `no_strokes`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_group_symbol`: `bracket_by_part`, `part_not_a_kind_we_give`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_dynamic`: `read_once_from_the_page`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
-- **narrow_by_another_staffs_sign** (EVALUATE): not classified.
-- **narrow_sign_two_readings** (EVALUATE): not classified.
-- **narrow_flat_bowl_too_tall** (EVALUATE): not classified.
-- **narrow_sharp_uprights_too_short** (EVALUATE): not classified.
-- **far_chord_third_by_stem_walk** (INFER): not classified.
-- **choose_signed_spelling** (INFER): not classified.
-- **choose_other_staff_sign** (INFER): not classified.
-- **choose_sign_two_readings** (INFER): not classified.
-- **choose_flat_bowl_too_tall** (INFER): not classified.
-- **choose_sharp_uprights_too_short** (INFER): not classified.
 - **`accidental_family.py`**: not classified.
 - **`arc_claim.py`**: not classified.
 - **`barline_ink.py`**: not classified.

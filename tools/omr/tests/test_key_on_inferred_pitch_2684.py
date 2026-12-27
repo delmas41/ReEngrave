@@ -22,7 +22,8 @@ from tools.omr.staged.record import Log, Subject
 
 FIX = pathlib.Path(__file__).resolve().parent / "fixtures" / "key_on_inferred_pitch_2684.json.gz"
 ON = {C.KEY_ON_INFERRED_PITCH_ENV: "1", "OMR_UNREAD_CARRY_ACCIDENTAL": "1"}
-UNSET = {"OMR_UNREAD_CARRY_ACCIDENTAL": "1"}
+#: landing run 11 (2026-12-27): the switch is ON by default; "today's" arm is the switch set explicitly OFF
+UNSET = {C.KEY_ON_INFERRED_PITCH_ENV: "0", "OMR_UNREAD_CARRY_ACCIDENTAL": "1"}
 
 
 def _fx():
@@ -42,8 +43,11 @@ class TestKeyOnInferredPitch(unittest.TestCase):
     def setUp(self):
         os.environ.pop(C.KEY_ON_INFERRED_PITCH_ENV, None)
 
-    def test_switch_is_off_by_default(self):
-        self.assertFalse(C.key_on_inferred_pitch_enabled())
+    def test_switch_is_on_by_default_and_an_explicit_off_works(self):
+        self.assertTrue(C.key_on_inferred_pitch_enabled())            # landing run 11: ON by default (deny-list)
+        for off in ("0", "false", "no", "off"):
+            with mock.patch.dict(os.environ, {C.KEY_ON_INFERRED_PITCH_ENV: off}):
+                self.assertFalse(C.key_on_inferred_pitch_enabled(), off)
 
     def test_unset_the_signs_below_the_staff_stop_the_key(self):
         """The control must be able to fail: today the guard fires for every head INFER pitched in bar 111 (its flats are lost)."""

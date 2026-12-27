@@ -61,17 +61,18 @@ def _meter(seg_value):
 class TestTheSwitches(unittest.TestCase):
     """Each switch is OFF unset, ON only on the allow-list -- built OFF."""
 
-    def test_each_switch_is_off_unset_and_on_only_by_the_allow_list(self):
+    def test_each_switch_is_on_unset_and_off_only_by_the_deny_list(self):
+        """Landing run 11 (2026-12-27): all three ON by default; only 0/false/no/off turn one off; unset, empty and a typo are ON."""
         for env, fn in ((consequences.BAR_FILLS_WITH_EITHER_ENV, consequences.bar_fills_with_either_enabled),
                         (rhythm.ONE_FLAG_ONE_STROKE_ENV, rhythm.one_flag_one_stroke_enabled),
                         (rhythm.DOT_TAIL_ENV, rhythm.dot_tail_is_not_a_dot_enabled)):
             with mock.patch.dict(os.environ, {}, clear=False):
                 os.environ.pop(env, None)
-                self.assertFalse(fn(), env)
-            for v in ("1", "true", "yes", "on"):
+                self.assertTrue(fn(), env)
+            for v in ("1", "true", "yes", "on", "", "2"):
                 with mock.patch.dict(os.environ, {env: v}):
                     self.assertTrue(fn(), (env, v))
-            for v in ("0", "", "off", "no", "2"):
+            for v in ("0", "off", "no", "false"):
                 with mock.patch.dict(os.environ, {env: v}):
                     self.assertFalse(fn(), (env, v))
 
@@ -173,12 +174,12 @@ class TestRefusedBoxGuardReadsTheInk(unittest.TestCase):
 
 
 class TestUnsetIsUnchanged(unittest.TestCase):
-    """With the switch unset, `two_lengths_decline` is 2.597's (`either=False`), and `_two_length_guesses` never reaches the new rule."""
+    """With the switch OFF (unset before landing run 11), `two_lengths_decline` is 2.597's (`either=False`), and `_two_length_guesses` never reaches the new rule."""
 
-    def test_either_rule_not_called_unset(self):
-        with mock.patch.dict(os.environ, {}, clear=False):
-            for e in (consequences.BAR_FILLS_WITH_EITHER_ENV, consequences.BAR_FILLS_WITH_THE_LONGER_ENV,
-                      consequences.BAR_SETTLES_STEMLESS_BLACK_HEAD_ENV):
+    def test_either_rule_not_called_switched_off(self):
+        """Landing run 11: `OMR_BAR_FILLS_WITH_EITHER` is ON by default, so the old unset arm is the switch set OFF (2.597's two stay unset)."""
+        with mock.patch.dict(os.environ, {consequences.BAR_FILLS_WITH_EITHER_ENV: "0"}, clear=False):
+            for e in (consequences.BAR_FILLS_WITH_THE_LONGER_ENV, consequences.BAR_SETTLES_STEMLESS_BLACK_HEAD_ENV):
                 os.environ.pop(e, None)
             with mock.patch.object(I, "_either_length_guesses", side_effect=AssertionError("reached")):
                 self.assertEqual(I._two_length_guesses(None, _cell(1, 0, 0, 0), []), [])
