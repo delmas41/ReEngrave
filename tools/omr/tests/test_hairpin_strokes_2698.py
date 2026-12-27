@@ -157,6 +157,38 @@ class TestRound2EachRuleReadsItsCase(unittest.TestCase):
             self.assertEqual(kinds("novello_p4_metronome"), ["crescendo"])
 
 
+class TestTheRetiredPassesCasesStillHold(unittest.TestCase):
+    """The one-piece reader's passes are retired when the switch is ON; the real-pixel cases that taught them (2.366's capture,
+    `data/hairpin_two_arms_2_366.npz`) are replayed on the strokes reader."""
+
+    def _read(self, name):
+        from tools.omr.tests import test_beam_held_2_366 as T
+        ink, blanked, m = T._reader()[name]
+        x0 = m["crop"][0]
+        return sorted((h.staff_index, h.kind, h.x + x0, h.x + h.width + x0) for h in HS.read_page(ink, blanked, m["staves"]))
+
+    def test_seans_beam_on_the_staff_line_is_not_a_hairpin(self):
+        # Litolff p13 sys1 staff10 bars 1-2, his tiles 19/24 "a beam": the one-piece reader without OMR_HAIRPIN_TWO_ARMS filed a diminuendo
+        self.assertEqual(self._read("litolff_p13"), [])
+
+    def test_the_p19_hairpins_he_judged_are_read_at_the_same_places(self):
+        from tools.omr.tests import test_beam_held_2_366 as T
+        for name in ("brahms_p19_staves_11_12", "brahms_p19_staves_2_3"):
+            old = sorted((st, k, x0, x1) for st, k, x0, _y0, x1, _y1 in T._read(name, True)[0])
+            new = self._read(name)
+            # the one place the old reader reads and this one does not: Brahms p19 staff 3 at x 5337, a short wedge glued to a slur whose
+            # own arms are under three spaces (the ACCENT floor, Sean 2026-12-26; 2.589's FINDINGS call it "an accent glued to a slur")
+            old = [o for o in old if not (o[0] == 3 and abs(o[2] - 5337) < 30)]
+            # and the one place this reader reads and the old one does not: staff 3 at x 4625, a diminuendo whose point a barline and a
+            # stem cross (the lane's look at the pixels; the same hairpin is read on staff 2 and on staves 11 and 12 at that x)
+            new = [n for n in new if not (n[0] == 3 and abs(n[2] - 4625) < 30)]
+            self.assertEqual(len(new), len(old), name)
+            for (s0, k0, a0, b0), (s1, k1, a1, b1) in zip(sorted(old, key=lambda t: (t[0], t[2])), sorted(new, key=lambda t: (t[0], t[2]))):
+                self.assertEqual((s0, k0), (s1, k1), name)
+                self.assertLessEqual(abs(a0 - a1), 10, name)
+                self.assertLessEqual(abs(b0 - b1), 10, name)
+
+
 class TestStemAtBothEndsIsRefusedAndFiled(unittest.TestCase):
     def test_refused_reads_are_handed_back_not_dropped(self):
         raw, bl, staves, _m = CASES["bassoon_bar8_long_cresc"]
