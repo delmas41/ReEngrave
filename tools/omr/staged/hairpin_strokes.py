@@ -34,9 +34,43 @@ ENV = "OMR_HAIRPIN_READ_BY_TWO_STROKES"
 READER = "stroke_pairs"
 
 
+def mode() -> str:
+    """Built OFF: an ALLOW-list. "1"/"true"/"yes"/"on"/"add" -> "add" (a hairpin read by its strokes where the piece-of-ink reader read
+    none at that place); "alone" -> "alone" (the strokes reader is the only reader: the measure of whether it can stand alone, Sean
+    2026-11-13 "no old reader beside the new one"). Anything else -> "" (OFF), so a typo never switches a record onto an unpriced change."""
+    v = os.environ.get(ENV, "").strip().lower()
+    if v in ("1", "true", "yes", "on", "add"):
+        return "add"
+    if v == "alone":
+        return "alone"
+    return ""
+
+
 def enabled() -> bool:
-    """Built OFF: an ALLOW-list (1/true/yes/on), so a typo never switches a record onto an unpriced GATHER change."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return bool(mode())
+
+
+def merge(found: Sequence[object], strokes_found: Sequence[StrokeHairpin], how: str) -> List[object]:
+    """`add`: every piece-of-ink read is kept as it was, and a strokes read is added only where no piece-of-ink read of the same staff
+    shares its area (one hairpin per place). `alone`: the strokes reads only."""
+    if how == "alone":
+        return list(strokes_found)
+    out = list(found)
+    for s in strokes_found:
+        sb = (s.x, s.y, s.x + s.width, s.y + s.height)
+        if any(getattr(h, "staff_index", None) == s.staff_index and overlaps(sb, (h.x, h.y, h.x + h.width, h.y + h.height)) for h in found):
+            continue
+        out.append(s)
+    return out
+
+
+def row_detail(h: object) -> Dict[str, object]:
+    """What a strokes read adds to its `Q.WEDGE_BOX` row: its two arms (page pixels, upper first), its point and its length -- all ink.
+    Empty for a piece-of-ink read, so the OFF record is byte-identical."""
+    if not isinstance(h, StrokeHairpin):
+        return {}
+    return {"read_by": READER, "arms_page": [[round(a, 6), round(b, 3)] for a, b in h.arms], "apex_x_page": round(h.apex_x, 2),
+            "length_spaces": round(h.length_spaces, 3)}
 
 
 #: an arm's ink is THIN: a column run thicker than this is other ink (lane 2.377 `ARMS_THIN_SP`)
