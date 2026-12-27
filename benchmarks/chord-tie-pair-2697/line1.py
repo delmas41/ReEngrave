@@ -2,7 +2,7 @@
 THE SITUATION: two curves between two neighbouring two-note chords, one over the top notes and one under the bottom notes -- every pair of curves
 rule TWO's own reader (`chord_tie_pair.pair_reading`, asked by the page binding) finds standing so. For each: what his bar truth says of the chord's
 two ties, whether the saved read (switch unset) had them right, and whether the ink of BOTH curves is claimed once as an arc on the page ledger.
-usage: line1.py TAG...      (TAG = read.pN, e.g. f013.p3; needs runs/TAG.{unset,both}.json, runs/TAG.both.pairs.json, ink/TAG.json)"""
+usage: line1.py TAG...      (TAG = read.pN, e.g. f013.p3; needs runs_final/TAG.{unset,both}.json, runs/TAG.both.pairs.json, ink/TAG.json)"""
 import sys, json, collections, pathlib
 ROOT = "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-ae2cfa10eb66d0e71"
 sys.path.insert(0, ROOT)
@@ -12,8 +12,8 @@ STANDS = (None, "a_note_moves_or_the_curve_tilts", "a_curve_is_read_a_slur", "a_
           "second_note_prints_its_own_sign", "both_already_ties")
 tot = collections.Counter(); rows = []
 for tag in sys.argv[1:]:
-    U = json.load(open(S / "runs" / (tag + ".unset.json"))); B = json.load(open(S / "runs" / (tag + ".both.json")))
-    P = json.load(open(S / "runs" / (tag + ".both.pairs.json"))); INK = json.load(open(S / "ink" / (tag + ".json")))["curves"]
+    U = json.load(open(S / "runs_final" / (tag + ".unset.json"))); B = json.load(open(S / "runs_final" / (tag + ".both.json")))
+    P = json.load(open(S / "runs_final" / (tag + ".both.pairs.json"))); INK = json.load(open(S / "ink" / (tag + ".json")))["curves"]
     key = lambda i: (i["page"], i["system"], i["staff"], i["cell"])
     ties_u = collections.defaultdict(list); ties_b = collections.defaultdict(list)
     for X, d in ((U, ties_u), (B, ties_b)):
