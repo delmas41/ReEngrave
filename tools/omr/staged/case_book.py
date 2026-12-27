@@ -3,6 +3,7 @@
     python3 -m tools.omr.staged.case_book build  [--name NAME] [--read DIR/NAME ...]      # make the book from saved reads + his bar truth
     python3 -m tools.omr.staged.case_book admit  [--name NAME] [--controls N]             # keep only the cases whose slice says what the page says
     python3 -m tools.omr.staged.case_book run    [--name NAME] (--cause C02c | --drawer accidentals | --case ID ...) [--env OMR_X=1 ...]
+    python3 -m tools.omr.staged.case_book run    [--name NAME] --drawer accidentals --arm a:OMR_A=1 --arm all:OMR_A=1,OMR_B=1 [--jobs 4]
     python3 -m tools.omr.staged.case_book run    [--name NAME] --controls-whole [--env OMR_X=1 ...]   # every control, from the saved reads whole
     python3 -m tools.omr.staged.case_book stale  [--name NAME]                            # the GATHER readers landed since each gather
     python3 -m tools.omr.staged.case_book check-reference --read f078                     # the page-in-context reference vs the whole read (where it fits)
@@ -49,6 +50,15 @@ right (must be 0, listed by bar); invents = a wrong writing ON has that unset ha
 One line per publisher, and a picture of every bar that changed with a thin box at each changed mark's own size. A plant or a switch that
 changes no written mark is reported as NO EFFECT, never as a pass.
 
+SIDE BY SIDE AND SEVERAL ARMS (2.676 extension; Sean: *"Or a casebook that can handle multiple inputs"* -- *"Yes add it"*). The time of a
+run goes to DECIDING each bar's slice (20-50 s a bar on one core: the slice carries every system's header of every page), not to loading
+the saved read (about 1 s); a child grows to 1.5 GB (Litolff) - 3.5 GB (Brahms) over a batch. `--jobs N` runs N children at once, each a
+chunk of one read's cases under one arm, after a memory guard (`fit_jobs`: the book's largest measured child peak for those reads against
+available memory); results are joined by case and arm, so the summary does not depend on N or on which child finished first. `--arm
+NAME:OMR_A=1,OMR_B=1` (repeatable): the unset arm decided once, one block per named arm in the order given. A plant goes into every arm but
+the unset one (as it went into the one ON arm). Run folders carry the pid; `build` / `admit` / `check-reference` write the manifest under
+the book's lock (`book_lock`), and every manifest write is atomic.
+
 WHAT IT CANNOT SHOW: a new or changed GATHER reader (a GATHER reader is not run; version 2), anything the detector never boxed, bars outside
 the slice, pages with no truth, whole-movement carries beyond the read's pages, other publishers. One page read per lane stays the proof.
 
@@ -70,6 +80,7 @@ import resource
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import xml.etree.ElementTree as ET
 from fractions import Fraction
@@ -359,7 +370,8 @@ def score_bar(xml: str, observations: Sequence[dict], plate: str, page: int, his
     from . import bar_truth as BT
     boxes = [o for o in observations if o.get("quantity") == "glyph_box" and place(o.get("subject"))[1][:1] == (page,)]
     work.mkdir(parents=True, exist_ok=True)
-    rec = work / ("score.%d.%d.%d.%d.json" % tuple(key))
+    # the pid in the name: `work/` is shared by every run on the book (two arms of one case, or two lanes, score the same key at once)
+    rec = work / ("score.%d.%d.%d.%d.%d.json" % (tuple(key) + (os.getpid(),)))
     rec.write_text(json.dumps({"observations": boxes}, default=str))
     try:
         res = BT.score_file(xml, plate, [page], truth={(plate, page): his_bars}, record=rec)
@@ -497,12 +509,92 @@ def book_dir(name: str) -> pathlib.Path:
 
 
 def _wjson(path: pathlib.Path, obj: Any) -> None:
+    """Written to a file of its own beside `path` and moved into place: a reader (another lane's `run`) never sees half a manifest."""
     path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(".%s.%d.tmp" % (path.name, os.getpid()))
     if path.suffix == ".gz":
-        with gzip.open(path, "wt") as fh:
+        with gzip.open(tmp, "wt") as fh:
             json.dump(obj, fh, default=str)
     else:
-        path.write_text(json.dumps(obj, indent=1, default=str))
+        tmp.write_text(json.dumps(obj, indent=1, default=str))
+    os.replace(tmp, path)
+
+
+#: The lock `build`, `admit` and `check-reference` hold while they read, change and write the book's manifest (a directory: `mkdir` is
+#: atomic). Its owner (pid, command, time) is written inside. A lock is released by its owner only; one whose owner is gone is REPORTED
+#: with its age and owner, never removed by this tool.
+LOCK_NAME = ".manifest.lock"
+
+
+class BookLocked(SystemExit):
+    """Another process holds (or held, and left) the book's manifest lock."""
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+class book_lock:
+    """`with book_lock(bd, "admit"):` -- the manifest is this process's until the block ends (released in a finally)."""
+
+    def __init__(self, bd: pathlib.Path, what: str):
+        self.path, self.what = pathlib.Path(bd) / LOCK_NAME, what
+
+    def __enter__(self) -> "book_lock":
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            self.path.mkdir()
+        except FileExistsError:
+            raise BookLocked(self.held_message()) from None
+        (self.path / "owner.json").write_text(json.dumps(dict(pid=os.getpid(), what=self.what, since=time.time(),
+                                                               since_text=time.strftime("%Y-%m-%d %H:%M:%S"), argv=sys.argv)))
+        return self
+
+    def __exit__(self, *exc: Any) -> None:
+        try:
+            own = json.loads((self.path / "owner.json").read_text())
+        except (OSError, ValueError):
+            own = {}
+        if own.get("pid") == os.getpid():       # only ever our own lock
+            (self.path / "owner.json").unlink()
+            self.path.rmdir()
+
+    def held_message(self) -> str:
+        try:
+            own = json.loads((self.path / "owner.json").read_text())
+        except (OSError, ValueError):
+            own = {}
+        pid = own.get("pid")
+        age = time.time() - (own.get("since") or self.path.stat().st_mtime)
+        alive = isinstance(pid, int) and _pid_alive(pid)
+        who = "pid %s (%s, %s), taken %s ago at %s" % (pid, own.get("what") or "owner unknown", "RUNNING" if alive else "NOT RUNNING",
+                                                         "%dh%02dm%02ds" % (age // 3600, age % 3600 // 60, age % 60), own.get("since_text") or "?")
+        if alive:
+            return ("case book: %s cannot start -- the book's manifest is locked by %s. Two writers would clobber the index: wait for it to "
+                    "finish and start again. (lock: %s)" % (self.what, who, self.path))
+        return ("case book: %s cannot start -- a STALE lock: %s. This tool never removes a lock; check that nothing writes the book, then "
+                "remove it yourself: rm %s/owner.json && rmdir %s" % (self.what, who, self.path, self.path))
+
+
+def new_run_dir(parent: pathlib.Path, prefix: str = "") -> Tuple[str, pathlib.Path]:
+    """A run folder of its own: the time (sortable) and this process's pid, made with `mkdir` so two runs started in the same second by
+    two lanes never share one."""
+    base = prefix + time.strftime("%Y%m%d-%H%M%S") + "-p%d" % os.getpid()
+    parent.mkdir(parents=True, exist_ok=True)
+    for n in range(100):
+        stamp = base if n == 0 else "%s.%d" % (base, n)
+        try:
+            (parent / stamp).mkdir()
+            return stamp, parent / stamp
+        except FileExistsError:
+            continue
+    raise RuntimeError("no free run folder under %s" % parent)
 
 
 def _rjson(path: pathlib.Path) -> Any:
@@ -540,13 +632,19 @@ def run_child(job: dict, env: Optional[Dict[str, str]] = None, log=print) -> dic
         t = time.time()
         proc = subprocess.Popen([sys.executable, "-u", "-m", "tools.omr.staged.case_book", "_child", str(jp)], cwd=str(ROOT), env=_clean_env(env or {}),
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        tail: List[str] = []
-        for line in proc.stdout:
-            line = line.rstrip()
-            tail = (tail + [line])[-40:]
-            if line.startswith("[case_book]"):
-                log("    " + line[len("[case_book] "):])
-        rc = proc.wait()
+        with _LIVE_LOCK:
+            _LIVE[proc.pid] = proc
+        try:
+            tail: List[str] = []
+            for line in proc.stdout:
+                line = line.rstrip()
+                tail = (tail + [line])[-40:]
+                if line.startswith("[case_book]"):
+                    log("    " + line[len("[case_book] "):])
+            rc = proc.wait()
+        finally:
+            with _LIVE_LOCK:
+                _LIVE.pop(proc.pid, None)
         if rc != 0 or not op.exists():
             raise RuntimeError("case_book child %s exited %s:\n%s" % (job.get("op"), rc, "\n".join(tail)))
         res = json.loads(op.read_text())
@@ -571,6 +669,137 @@ def run_batched(job: dict, env: Optional[Dict[str, str]] = None, log=print, batc
         out["seconds"] = round(out["seconds"] + r["seconds"], 1)
         out["peak_rss_mb"] = max(out["peak_rss_mb"], r["peak_rss_mb"])
         out["children"] += 1
+    return out
+
+
+#: The children this process started and has not yet reaped, by pid: on a failure in one worker the others are stopped BY PID (never
+#: by name: other lanes run the same command).
+_LIVE: Dict[int, subprocess.Popen] = {}
+_LIVE_LOCK = threading.Lock()
+
+#: A worker's memory when the book has measured none for these reads: the largest peak measured so far (Brahms, a batch of 19, 3.5 GB).
+JOB_MB_DEFAULT = 3800
+#: Memory kept free beside the workers (the machine's other jobs, the parent itself).
+RESERVE_MB = 2048
+
+
+def measured_job_mb(bd: pathlib.Path, man: dict, reads: Iterable[str]) -> Tuple[int, str]:
+    """The largest peak a child of this book measured for any of `reads`: each run's `summary.json` (`peak_rss_mb`, by arm/read) and each
+    read's admission peak in the manifest. (MB, where it came from); `JOB_MB_DEFAULT` when nothing was measured."""
+    reads = set(reads)
+    best, src = 0, ""
+    for rd in reads:
+        v = (man.get("reads", {}).get(rd) or {}).get("admit_peak_rss_mb")
+        if isinstance(v, (int, float)) and v > best:
+            best, src = int(v), "the admission of %s" % rd
+    for p in sorted((bd / "runs").glob("*/summary.json")) if (bd / "runs").exists() else ():
+        try:
+            pk = json.loads(p.read_text()).get("peak_rss_mb") or {}
+        except (OSError, ValueError):
+            continue
+        for k, v in pk.items():
+            if k.split("/")[-1] in reads and isinstance(v, (int, float)) and v > best:
+                best, src = int(v), "run %s (%s)" % (p.parent.name, k)
+    if not best:
+        return JOB_MB_DEFAULT, "nothing measured for these reads: the default %d MB" % JOB_MB_DEFAULT
+    return best, src
+
+
+def available_mb() -> int:
+    """Memory the system can give without swapping (`psutil.virtual_memory().available`: free + inactive pages on macOS); -1 unknown."""
+    try:
+        import psutil
+        return int(psutil.virtual_memory().available // 1048576)
+    except Exception:       # noqa: BLE001 -- a measurement
+        return -1
+
+
+def fit_jobs(jobs: int, job_mb: int, why: str, log=print, avail: Optional[int] = None) -> int:
+    """The memory guard: no more workers than (available memory - `RESERVE_MB`) / a worker's measured peak; at least one. Says what it
+    measured, and says it plainly when it lowers the number asked for."""
+    avail = available_mb() if avail is None else avail
+    if avail < 0:
+        log("memory guard: available memory unknown (no psutil); --jobs %d kept as asked" % jobs)
+        return jobs
+    fit = max(1, (avail - RESERVE_MB) // max(1, job_mb))
+    log("memory guard: available %d MB (psutil virtual_memory().available), %d MB kept free; a worker peaks at about %d MB (%s): room for %d"
+        % (avail, RESERVE_MB, job_mb, why, fit))
+    if jobs > fit:
+        log("memory guard: --jobs %d LOWERED to %d -- %d workers at %d MB would not fit in %d MB" % (jobs, fit, jobs, job_mb, avail - RESERVE_MB))
+        return int(fit)
+    return jobs
+
+
+def run_units(units: Sequence[dict], jobs: Optional[int], log=print) -> Dict[Any, dict]:
+    """Run each unit (`job`, `env`, `key`, `label`) in a child of its own: one after another when `jobs` is None or 1, else on `jobs`
+    worker threads each driving one child at a time, the longest units first (`cost`). Results by `key`: nothing depends on which
+    finished first. One failure stops the other children (by pid) and is raised."""
+    out: Dict[Any, dict] = {}
+    if not jobs or jobs <= 1:
+        for u in units:
+            out[u["key"]] = run_child(u["job"], env=u["env"], log=log)
+        return out
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    order = sorted(units, key=lambda u: -float(u.get("cost") or 0))
+    lock = threading.Lock()
+
+    def one(u: dict) -> dict:
+        lab = u.get("label") or str(u["key"])
+
+        def say(s: str) -> None:
+            with lock:
+                log("  [%s]%s" % (lab, s))
+        return run_child(u["job"], env=u["env"], log=say)
+
+    with ThreadPoolExecutor(max_workers=jobs) as ex:
+        futs = {ex.submit(one, u): u for u in order}
+        try:
+            for f in as_completed(futs):
+                out[futs[f]["key"]] = f.result()
+        except BaseException:
+            for f in futs:
+                f.cancel()
+            with _LIVE_LOCK:
+                live = list(_LIVE.items())
+            for pid, p in live:
+                log("stopping worker child pid %d" % pid)
+                p.terminate()
+            raise
+    return out
+
+
+def plan_units(op: str, man: dict, bd: pathlib.Path, arms: Sequence[Tuple[str, Dict[str, str]]], cases: Sequence[dict], jobs: Optional[int],
+               case_job) -> List[dict]:
+    """The units of a run or an admission: per arm, per read (sorted), the read's cases in chunks. Serial (`jobs` None): chunks of `BATCH`,
+    arm after arm -- today's order exactly. With `jobs`: each read's cases cut so the arms together fill the workers, never more than
+    `BATCH` a chunk (a child grows about 50-95 MB a case). `case_job(arm, c)` makes one case's entry."""
+    units = []
+    per_arm = max(1, (jobs or 1) // max(1, len(arms)))
+    for arm, env in arms:
+        for rd in sorted({c["read"] for c in cases}):
+            cs = [c for c in cases if c["read"] == rd]
+            size = BATCH if not jobs else min(BATCH, max(1, -(-len(cs) // per_arm)))
+            info = man["reads"][rd]
+            for i in range(0, len(cs), size):
+                part = cs[i:i + size]
+                units.append(dict(key=(arm, rd, i), arm=arm, read=rd, env=env, label="%s/%s#%d" % (arm, rd, i // size),
+                                  cost=sum(float((c.get("slice") or {}).get("rows") or 1) for c in part),
+                                  job=dict(op=op, read=rd, gathered=info["gathered"], plate=info["plate"], work=str(bd / "work"),
+                                           cases=[case_job(arm, c) for c in part])))
+    return units
+
+
+def gather_units(units: Sequence[dict], results: Dict[Any, dict]) -> Dict[str, dict]:
+    """{arm: {cases: {id: result}, peak_rss_mb: {read: MB}, seconds: {read: s}, children: n}} -- joined by key, in the units' own order."""
+    out: Dict[str, dict] = {}
+    for u in units:
+        r = results[u["key"]]
+        a = out.setdefault(u["arm"], dict(cases={}, peak_rss_mb={}, seconds={}, children=0))
+        for x in r["cases"]:
+            a["cases"][x["id"]] = x
+        a["peak_rss_mb"][u["read"]] = max(a["peak_rss_mb"].get(u["read"], 0), r["peak_rss_mb"])
+        a["seconds"][u["read"]] = round(a["seconds"].get(u["read"], 0.0) + r["seconds"], 1)
+        a["children"] += 1
     return out
 
 
@@ -769,7 +998,14 @@ def _host_of(item: dict, wr: Dict[str, list], key: Tuple[int, int, int, int]) ->
 
 def build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
     """Make the book: per read, the same-tree reference (child), then one case per answered bar of the drawers' wrong marks and of the
-    controls, its slice ids, picture and expectations. Nothing is admitted here."""
+    controls, its slice ids, picture and expectations. Nothing is admitted here. Holds the book's lock throughout."""
+    bd = book_dir(name)
+    bd.mkdir(parents=True, exist_ok=True)
+    with book_lock(bd, "build"):
+        return _build(name, reads, log)
+
+
+def _build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
     from . import bar_truth as BT
     bd = book_dir(name)
     bd.mkdir(parents=True, exist_ok=True)
@@ -898,10 +1134,18 @@ def build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
 
 # ───────────────────────────── 12. admit ─────────────────────────────
 
-def admit(name: str, controls_per_page: int = 4, level: str = "book", only: Optional[Sequence[str]] = None, log=print) -> dict:
+def admit(name: str, controls_per_page: int = 4, level: str = "book", only: Optional[Sequence[str]] = None, log=print,
+          jobs: Optional[int] = None) -> dict:
     """Run every wrong case's slice (and up to `controls_per_page` control bars per page and mark) and keep the ones that reproduce the
-    page's bar. Writes each case's `admission` into the manifest."""
+    page's bar. Writes each case's `admission` into the manifest, holding the book's lock from the first read of the manifest to the
+    last write (two admissions at once would each write back the manifest it read, and the second would undo the first)."""
     bd = book_dir(name)
+    load_manifest(name)         # a missing book says so before any lock is taken
+    with book_lock(bd, "admit"):
+        return _admit(name, bd, controls_per_page, level, only, log, jobs)
+
+
+def _admit(name: str, bd: pathlib.Path, controls_per_page: int, level: str, only: Optional[Sequence[str]], log, jobs: Optional[int]) -> dict:
     man = load_manifest(name)
     pick: Dict[str, List[dict]] = collections.defaultdict(list)
     taken = collections.Counter()
@@ -915,12 +1159,28 @@ def admit(name: str, controls_per_page: int = 4, level: str = "book", only: Opti
             taken[k] += 1
         pick[c["read"]].append(c)
     by = {c["id"]: c for c in man["cases"]}
+    if jobs and jobs > 1:
+        # the same workers as `run`: every read's cases in chunks, all reads at once; the manifest is written read by read, in pick order
+        allc = [c for cs in pick.values() for c in cs]
+        jobs = fit_jobs(jobs, *measured_job_mb(bd, man, pick), log=log)
+        units = plan_units("admit", man, bd, [("admit", {})], allc, jobs,
+                           lambda arm, c: dict(id=c["id"], key=c["key"], ids_file=None if level != "book" else str(bd / c["slice"]["file"]), level=level))
+        for rd, cs in pick.items():
+            log("admit %s: %d cases" % (rd, len(cs)))
+        g = gather_units(units, run_units(units, jobs, log=log)).get("admit") or dict(cases={}, peak_rss_mb={}, seconds={})
+        done = {rd: dict(cases=[g["cases"][c["id"]] for c in cs], peak_rss_mb=g["peak_rss_mb"].get(rd), seconds=g["seconds"].get(rd))
+                for rd, cs in pick.items()}
+    else:
+        done = None
     for rd, cs in pick.items():
         info = man["reads"][rd]
-        log("admit %s: %d cases" % (rd, len(cs)))
-        job = dict(op="admit", read=rd, gathered=info["gathered"], plate=info["plate"], work=str(bd / "work"),
-                   cases=[dict(id=c["id"], key=c["key"], ids_file=None if level != "book" else str(bd / c["slice"]["file"]), level=level) for c in cs])
-        res = run_batched(job, log=log)
+        if done is not None:
+            res = done[rd]
+        else:
+            log("admit %s: %d cases" % (rd, len(cs)))
+            job = dict(op="admit", read=rd, gathered=info["gathered"], plate=info["plate"], work=str(bd / "work"),
+                       cases=[dict(id=c["id"], key=c["key"], ids_file=None if level != "book" else str(bd / c["slice"]["file"]), level=level) for c in cs])
+            res = run_batched(job, log=log)
         for r in res["cases"]:
             c = by[r["id"]]
             adm = dict(level=level, seconds=r.get("seconds"), rss_mb=r.get("rss_mb"), tree=_git("rev-parse", "HEAD"))
@@ -959,6 +1219,24 @@ def parse_env(pairs: Sequence[str]) -> Dict[str, str]:
     return out
 
 
+def parse_arms(specs: Sequence[str]) -> List[Tuple[str, Dict[str, str]]]:
+    """`["a:OMR_A=1", "all:OMR_A=1,OMR_B=1", "none:"]` -> [(name, env)] in the order given. An arm with no switch (`none:`) is the
+    unset arm again: a control that must print NO EFFECT."""
+    out = []
+    for sp in specs:
+        if ":" not in sp:
+            raise SystemExit("--arm wants NAME:OMR_A=1,OMR_B=1 (or NAME: for no switch), got %r" % sp)
+        nm, rest = sp.split(":", 1)
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", nm):
+            raise SystemExit("--arm name %r: letters, digits, _ . - only (it names a folder of pictures)" % nm)
+        env = parse_env([x for x in rest.split(",") if x.strip()])
+        bad = [k for k in env if not k.startswith("OMR_")]
+        if bad:
+            raise SystemExit("--arm %s: only OMR_ switches are set in an arm, got %s" % (nm, ", ".join(bad)))
+        out.append((nm, env))
+    return out
+
+
 def choose(man: dict, cause: Optional[str] = None, drawer: Optional[str] = None, ids: Sequence[str] = (), with_controls: bool = True) -> List[dict]:
     """The admitted cases a run tries: those of the cause / drawer / ids, and the admitted controls of the same drawer."""
     adm = [c for c in man["cases"] if (c.get("admission") or {}).get("status") == "admitted"]
@@ -974,12 +1252,23 @@ def choose(man: dict, cause: Optional[str] = None, drawer: Optional[str] = None,
 
 
 def run(name: str, cases: Sequence[dict], env: Dict[str, str], plant_spec: Optional[dict] = None, unset_env: Optional[Dict[str, str]] = None,
-        log=print) -> dict:
-    """Unset against ON on the chosen cases: the three numbers per publisher, the lists, a picture of every changed bar."""
+        log=print, arms: Optional[Sequence[Tuple[str, Dict[str, str]]]] = None, jobs: Optional[int] = None) -> dict:
+    """Unset against ON on the chosen cases: the three numbers per publisher, the lists, a picture of every changed bar.
+
+    `arms` (from `--arm NAME:OMR_A=1,OMR_B=1`, in the order given): SEVERAL arms in one run -- the unset arm is decided ONCE per bar and
+    every named arm is compared with it; `summary["arms"]` holds one block per arm, in order. Without `arms` the run is today's: one arm
+    "on" with `env`, the summary's numbers at its top level.
+    `jobs`: that many worker children at once (each takes a chunk of one read's cases and one arm), after the memory guard; the summary is
+    assembled by case and arm, in the cases' own order, so it is the same whatever `jobs` is (only stamps and timings differ).
+    The plant (`plant_spec`) goes into every arm but the unset one, as it went into the one ON arm."""
     bd = book_dir(name)
     man = load_manifest(name)
-    stamp = time.strftime("%Y%m%d-%H%M%S")
-    out_dir = bd / "runs" / stamp
+    multi = arms is not None
+    named = list(arms) if multi else [("on", env)]
+    if multi and (not named or any(n == "unset" for n, _ in named) or len({n for n, _ in named}) != len(named)):
+        raise SystemExit("--arm: give each arm a name of its own, never 'unset' (the unset arm is always run, once)")
+    every = [("unset", unset_env or {})] + named
+    stamp, out_dir = new_run_dir(bd / "runs")
     for rd in sorted({c["read"] for c in cases}):
         st = stale_lines(man["reads"][rd]["gather_commit"])
         log("STALE %s (gathered on %s): %s" % (rd, (man["reads"][rd]["gather_commit"] or "?")[:10],
@@ -988,51 +1277,90 @@ def run(name: str, cases: Sequence[dict], env: Dict[str, str], plant_spec: Optio
             log("    " + l)
     if not cases:
         raise EmptyComparison("no admitted case was chosen: the run would compare nothing")
-    arms = {}
-    for arm, e in (("unset", unset_env or {}), ("on", env)):
-        res = {}
-        for rd in sorted({c["read"] for c in cases}):
-            info = man["reads"][rd]
-            cs = [c for c in cases if c["read"] == rd]
-            jcs = []
-            for c in cs:
-                jc = dict(id=c["id"], key=c["key"], ids_file=str(bd / c["slice"]["file"]))
-                if plant_spec and arm == "on" and (plant_spec.get("case") in (None, c["id"])):
-                    jc["plant"] = plant_spec
-                jcs.append(jc)
-            log("arm %s %s: %d cases%s" % (arm, rd, len(cs), (" with " + " ".join("%s=%s" % kv for kv in e.items())) if e else " (every OMR_ switch unset)"))
-            r = run_batched(dict(op="arm", read=rd, gathered=info["gathered"], plate=info["plate"], cases=jcs, work=str(bd / "work")), env=e, log=log)
-            for x in r["cases"]:
-                res[x["id"]] = x
-            arms.setdefault("peak_rss_mb", {})["%s/%s" % (arm, rd)] = r["peak_rss_mb"]
-            arms.setdefault("seconds", {})["%s/%s" % (arm, rd)] = r["seconds"]
-        arms[arm] = res
+    if jobs is not None and jobs > 1:
+        jobs = fit_jobs(jobs, *measured_job_mb(bd, man, {c["read"] for c in cases}), log=log)
+
+    def case_job(arm: str, c: dict) -> dict:
+        jc = dict(id=c["id"], key=c["key"], ids_file=str(bd / c["slice"]["file"]))
+        if plant_spec and arm != "unset" and (plant_spec.get("case") in (None, c["id"])):
+            jc["plant"] = plant_spec
+        return jc
+
+    def say_arm(arm: str, e: Dict[str, str], rd: str, n: int) -> None:
+        log("arm %s %s: %d cases%s" % (arm, rd, n, (" with " + " ".join("%s=%s" % kv for kv in e.items())) if e else " (every OMR_ switch unset)"))
+
+    t_wall = time.time()
+    res: Dict[str, Dict[str, dict]] = {}
+    peak: Dict[str, int] = {}
+    secs: Dict[str, float] = {}
+    if not jobs or jobs <= 1:
+        for arm, e in every:                     # today's order: arm after arm, read after read, batches of BATCH
+            res[arm] = {}
+            for rd in sorted({c["read"] for c in cases}):
+                info = man["reads"][rd]
+                cs = [c for c in cases if c["read"] == rd]
+                say_arm(arm, e, rd, len(cs))
+                r = run_batched(dict(op="arm", read=rd, gathered=info["gathered"], plate=info["plate"], cases=[case_job(arm, c) for c in cs],
+                                     work=str(bd / "work")), env=e, log=log)
+                for x in r["cases"]:
+                    res[arm][x["id"]] = x
+                peak["%s/%s" % (arm, rd)] = r["peak_rss_mb"]
+                secs["%s/%s" % (arm, rd)] = r["seconds"]
+    else:
+        for arm, e in every:
+            for rd in sorted({c["read"] for c in cases}):
+                say_arm(arm, e, rd, sum(1 for c in cases if c["read"] == rd))
+        units = plan_units("arm", man, bd, every, cases, jobs, case_job)
+        log("%d workers over %d children (%s)" % (jobs, len(units), ", ".join("%s %d" % (u["label"], len(u["job"]["cases"])) for u in units)))
+        g = gather_units(units, run_units(units, jobs, log=log))
+        for arm, _e in every:                    # the keys in today's order, whatever finished first
+            res[arm] = (g.get(arm) or {}).get("cases") or {}
+            for rd in sorted({c["read"] for c in cases}):
+                peak["%s/%s" % (arm, rd)] = g[arm]["peak_rss_mb"][rd]
+                secs["%s/%s" % (arm, rd)] = g[arm]["seconds"][rd]
+    blocks = [_arm_block(man, cases, res["unset"], res[arm], arm, out_dir / arm if multi else out_dir, log) for arm, _e in named]
+    for blk, (arm, e) in zip(blocks, named):
+        blk.update(arm=arm, env=e)
+    if multi:
+        summary = dict(name=name, stamp=stamp, plant=plant_spec, cases=len(cases),
+                       arms=[dict(arm=b_["arm"], env=b_["env"], by_publisher=b_["by_publisher"], all=b_["all"], changed_bars=b_["changed_bars"],
+                                  no_effect=b_["no_effect"], changed=b_["changed"]) for b_ in blocks],
+                       peak_rss_mb=peak, seconds=secs)
+    else:
+        b_ = blocks[0]
+        summary = dict(name=name, stamp=stamp, env=env, plant=plant_spec, cases=len(cases), by_publisher=b_["by_publisher"], changed_bars=b_["changed_bars"],
+                       peak_rss_mb=peak, seconds=secs, all=b_["all"], no_effect=b_["no_effect"], changed=b_["changed"])
+    if jobs is not None:
+        summary.update(jobs=jobs, wall_seconds=round(time.time() - t_wall, 1))
+    _wjson(out_dir / "summary.json", summary)
+    return summary
+
+
+def _arm_block(man: dict, cases: Sequence[dict], unset: Dict[str, dict], on: Dict[str, dict], arm: str, pic_dir: pathlib.Path, log=print) -> dict:
+    """One arm against the unset arm: the three numbers per publisher and over all, the changed bars (by case order) and their pictures."""
     pairs, changed = collections.defaultdict(list), []
     for c in cases:
-        a, b = arms["unset"].get(c["id"]) or {}, arms["on"].get(c["id"]) or {}
+        a, b = unset.get(c["id"]) or {}, on.get(c["id"]) or {}
         if a.get("error") or b.get("error"):
-            log("  %s: ERROR unset %s / on %s" % (c["id"], a.get("error"), b.get("error")))
+            log("  %s: ERROR unset %s / %s %s" % (c["id"], a.get("error"), arm, b.get("error")))
             continue
         pairs[c["publisher"]].append(dict(case=c["id"], where=c["where"], a=a["items"], b=b["items"], targets=c["targets"]))
         wa, wb = a["outcome"]["written"], b["outcome"]["written"]
         moved = sorted(k for k in set(wa) | set(wb) if wa.get(k) != wb.get(k))
         if moved:
             changed.append((c, moved, b.get("boxes") or a.get("boxes") or {}))
-    summary = dict(name=name, stamp=stamp, env=env, plant=plant_spec, cases=len(cases), by_publisher={}, changed_bars=len(changed),
-                   peak_rss_mb=arms.get("peak_rss_mb"), seconds=arms.get("seconds"))
-    all_rows = [r for v in pairs.values() for r in v]
-    summary["all"] = three_numbers(all_rows)
+    blk: Dict[str, Any] = dict(by_publisher={}, changed_bars=len(changed))
+    blk["all"] = three_numbers([r for v in pairs.values() for r in v])
     for pub, rows in sorted(pairs.items()):
-        summary["by_publisher"][pub] = three_numbers(rows)
+        blk["by_publisher"][pub] = three_numbers(rows)
     for c, moved, boxes in changed:
         info = man["reads"][c["read"]]
         his = _his_box(c)
         if his and pathlib.Path(info["pdf"]).exists():
-            picture(pathlib.Path(info["pdf"]), c["key"][0], his, out_dir / (c["id"] + ".png"), info["dpi"], marks=[boxes[k] for k in moved if boxes.get(k)])
-    summary["no_effect"] = not changed
-    summary["changed"] = [dict(case=c["id"], where=c["where"], moved=moved) for c, moved, _ in changed]
-    _wjson(out_dir / "summary.json", summary)
-    return summary
+            picture(pathlib.Path(info["pdf"]), c["key"][0], his, pic_dir / (c["id"] + ".png"), info["dpi"], marks=[boxes[k] for k in moved if boxes.get(k)])
+    blk["no_effect"] = not changed
+    blk["changed"] = [dict(case=c["id"], where=c["where"], moved=moved) for c, moved, _ in changed]
+    return blk
 
 
 def _his_box(c: dict) -> Optional[list]:
@@ -1087,7 +1415,8 @@ def run_controls_whole(name: str, env: Dict[str, str], log=print) -> dict:
                     marks[(pub, "right, far head")] += bool(rg and rg in far)
     out = dict(name=name, env=env, by_publisher={pub: three_numbers(r) for pub, r in sorted(rows.items())},
                controls={"%s: %s" % k: v for k, v in sorted(marks.items())})
-    _wjson(bd / "runs" / ("controls-" + time.strftime("%Y%m%d-%H%M%S")) / "summary.json", out)
+    _stamp, cdir = new_run_dir(bd / "runs", "controls-")
+    _wjson(cdir / "summary.json", out)
     return out
 
 
@@ -1113,8 +1442,11 @@ def check_reference(name: str, read: str, log=print) -> dict:
     out = dict(read=read, written_reference=len(a), written_whole=len(b), written_differ=len(d), items_differ=len(di), bars_differ=len(bars),
                examples=[(k, a.get(k), b.get(k)) for k in d[:10]], item_examples=[(list(k), ia.get(k), ib.get(k)) for k in di[:10]],
                bars=[list(x) for x in bars], seconds=r["seconds"], peak_rss_mb=r["peak_rss_mb"])
-    info["check_reference"] = {k: v for k, v in out.items() if k not in ("examples", "item_examples")}
-    _wjson(bd / "manifest.json", man)
+    # the manifest is read again under the book's lock and only this read's line changed (the whole-read decide ran unlocked)
+    with book_lock(bd, "check-reference"):
+        man = load_manifest(name)
+        man["reads"][read]["check_reference"] = {k: v for k, v in out.items() if k not in ("examples", "item_examples")}
+        _wjson(bd / "manifest.json", man)
     return out
 
 
@@ -1185,6 +1517,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     a.add_argument("--controls", type=int, default=4, help="control bars tried per page and mark (default 4)")
     a.add_argument("--level", default="book", choices=LEVELS)
     a.add_argument("--case", action="append")
+    a.add_argument("--jobs", type=int, help="worker children at once (memory guard may lower it); default one after another, as before")
     r = sub.add_parser("run")
     r.add_argument("--name", default=DEFAULT_NAME)
     r.add_argument("--cause", choices=sorted(CAUSES))
@@ -1193,6 +1526,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     r.add_argument("--env", action="append", default=[], help="NAME=VALUE for the ON arm (repeatable)")
     r.add_argument("--plant", help="SUBJECT:QUANTITY[:DELTA] moved in the ON arm (a control: it must show a change)")
     r.add_argument("--controls-whole", action="store_true", help="every control from the saved reads whole (the quarter-hour pass)")
+    r.add_argument("--arm", action="append", default=[], metavar="NAME:OMR_A=1,OMR_B=1",
+                   help="a named arm (repeatable): the unset arm is decided once and every named arm compared with it, one block each")
+    r.add_argument("--jobs", type=int, help="worker children at once (memory guard may lower it); default one after another, as before")
     s = sub.add_parser("stale")
     s.add_argument("--name", default=DEFAULT_NAME)
     li = sub.add_parser("list")
@@ -1228,7 +1564,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print("  %-60s %d" % (k, v))
         return 0
     if o.cmd == "admit":
-        man = admit(o.name, o.controls, o.level, o.case)
+        man = admit(o.name, o.controls, o.level, o.case, jobs=o.jobs)
         for k, v in counts(man).items():
             print("  %-60s %d" % (k, v))
         rs = collections.Counter((c["admission"] or {}).get("reason") for c in man["cases"] if (c.get("admission") or {}).get("status") == "refused")
@@ -1259,6 +1595,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 0
     if o.cmd == "run":
         env = parse_env(o.env)
+        arms = parse_arms(o.arm) if o.arm else None
+        if arms is not None and o.env:
+            raise SystemExit("--env makes ONE arm (as before); with --arm name every arm with its own switches: give one or the other")
+        if (arms is not None or o.jobs) and o.controls_whole:
+            raise SystemExit("--arm and --jobs are not for --controls-whole (each page there is a whole read in one child)")
         if o.controls_whole:
             s = run_controls_whole(o.name, env)
             print_numbers(s)
@@ -1279,12 +1620,21 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             if len(reads) > 1:
                 raise SystemExit("the plant's subject %s is a bar of %d reads (%s): name the case with --case" % (ps["subject"], len(reads), ", ".join(reads)))
         print("case book %s: %d cases (%s)" % (o.name, len(cases), o.cause or o.drawer or ("plant " + o.plant if o.plant else "listed")))
-        s = run(o.name, cases, env, ps)
-        print_numbers(s)
-        if ps and s["no_effect"]:
-            print("  THE PLANT MOVED %s and changed nothing written: a field no decider reads -- NOT a pass" % o.plant)
-            return 1
-        return 0
+        s = run(o.name, cases, env, ps, arms=arms, jobs=o.jobs)
+        if arms is None:
+            print_numbers(s)
+            if ps and s["no_effect"]:
+                print("  THE PLANT MOVED %s and changed nothing written: a field no decider reads -- NOT a pass" % o.plant)
+                return 1
+            return 0
+        rc = 0
+        for blk in s["arms"]:
+            print("ARM %s (%s) against unset:" % (blk["arm"], " ".join("%s=%s" % kv for kv in blk["env"].items()) or "no switch: every OMR_ switch unset"))
+            print_numbers(dict(blk, stamp="%s/%s" % (s["stamp"], blk["arm"])))
+            if ps and blk["no_effect"]:
+                print("  THE PLANT MOVED %s and changed nothing written in arm %s: a field no decider reads -- NOT a pass" % (o.plant, blk["arm"]))
+                rc = 1
+        return rc
     return 2
 
 
