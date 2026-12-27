@@ -9871,3 +9871,42 @@ third apart touching into one column of black on one stem, four with a tie besid
 - CONTROLS (the probe's): notes equal the table's 3,829; chords 853 + 293 equal Probe DF round 12's count. NOT VERIFIED: the
   table pairs by pitch at the nearest beat (a lost chord note can take its partner's pairing; upper and lower can swap);
   a "seen" blue tie or slur counts as lost; Brahms is two pages on a stale gather; Brahms page 5 not counted.
+
+## PROBE DN (ROADMAP 2.693; filed 2026-12-26 20:59) -- WHY A LITOLFF CHORD NOTE IS LOST THREE TIMES AS OFTEN AS A BRAHMS ONE: THE MANAGER'S GUESS (TOUCHING HEADS) IS REFUTED AND NO ONE MEASURE OF THE INK CARRIES THE GAP -- A PLAIN CHORD IS READ ON BOTH PLATES; THE GAP IS THE SIGN BEFORE A CHORD NOTE (53 OF THE 97 LOST), AND HOLLOW CHORDS THE BRAHMS PAGES BARELY PRINT
+
+Fable, read-only, seventeen minutes; STAGED. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DN/` (`tables_truth.txt`, `tables_ink.txt`, `tables_signs.txt`,
+`tables_signink.txt`; sheets `sheet_lit_lost_vs_br_right.png`, `signs_lit_chord_lost_27.png`, `signs_right_naturals_3x9.png`).
+The manager read `tables_truth.txt` and `tables_signs.txt` and looked at the sheet of all 27 lost printed signs on Litolff chords
+(nearly all show TWO signs packed before a two-note chord, running into each other, the staff lines and the heads). The study's
+set is chords of exactly two notes (830 Litolff, 287 Brahms), so 97 lost notes against Probe DM's 113.
+- THE ANSWER (the study's): touching heads do not carry the gap (Litolff heads touching 6.9% lost, apart 4.8%; Brahms 1.9% and
+  1.7%; black thirds touch on 137 of 153 Litolff chords and on 74 of 74 Brahms). No single ink measure does.
+  PROCESS LESSON (the study's): compare like with like before measuring ink -- "ties on chords 19% against 5%" compared
+  half-note ties with black-note ties (342 of 344 Litolff chord ties are on half notes, 40 of 42 Brahms ones on black notes).
+  PROCESS LESSON (the manager's): a second guess of the day refuted by a count that took minutes; no lane was built on either.
+- THE LADDER, chord notes lost / of, Litolff | Brahms: all 97 / 1,660 = 5.8% | 10 / 574 = 1.7%; a PLAIN chord (black, on the
+  staff, no sign, no tie) 3 / 408 = 0.7% | 0 / 133; a sign printed, carried or held in the chord 53 / 322 = 16.5% | 6 / 275 =
+  2.2%; hollow, no sign 23 / 487 = 4.7% | 1 / 12; black, no sign, a note beyond the staff 18 / 443 = 4.1% | 3 / 145 = 2.1%.
+- SIGNS: a printed sign on a chord note is lost at 16.9% on Litolff whatever its kind (natural 17%, sharp 15%, flat 13%)
+  against 3.3% on Brahms; neither the white between sign and head, nor the sign's ink being one piece with other ink, nor the
+  chord's two signs being one piece separates lost from right. Nearest thing, in the record and not in the ink: where a sign box
+  is tied to his note and names his kind, Litolff chords lose 5 / 137 and Brahms 2 / 150; without that, 25 / 31 and 3 / 5 --
+  which places the cause in GATHER (the sign's own box and height; its kind) for about 46 of the 97. All 21 carried or held
+  sign losses hang on a lost source note.
+- THE READERS BEHIND THE 27 LOST PRINTED SIGNS (the study's, read from the note table): no box tied to his note 23 signs --
+  the detector's box, `gather_accidental_positions` (height from the box centre), `adjudicate_accidental_owner` (box); tied but
+  another kind named 8 -- `sign_own_ink` wrong on 5 (Bassoons 49, 52; Oboe 170, 300; Clarinet 221), the detector's class or a
+  twin box on 3. Passed on by `apply_printed_accidental` 11, `respell_accidental` 7, `restate_pitch` 7.
+- TIES: 24 of 27 Litolff chord ties are lost where the note itself is lost; 42 of 317 are lost on a RIGHT hollow chord note --
+  unexplained, the largest thing left. Hollow thirds with a note beyond the staff read at the wrong height: Litolff 12 of
+  114 (lane 2.685); the Brahms pages print none, so that lane's Brahms control cannot fail there.
+- WHAT IT MEANS FOR THE LANES (the study's): no one reader replaces the patches. Lanes 2.669 and 2.690 sit DOWNSTREAM of the
+  sign cause and can reach about 6 of these signs (where an ink reader already names his sign), not the 11 no reader names;
+  2.685 owns the 12 hollow far thirds; 2.688 six refusals; 2.686 / Probe DL five shared-stem lengths; 2.687's join is not
+  needed for touching heads; 2.684 untouched.
+- NEXT MEASUREMENT (round 2, running): on the chord signs with no right box, fit the page's own sign shapes at the two notes'
+  heights, both ways on all 323 chord signs of both plates.
+- NOT RUN: any dry run; the twenty-and-twenty trace (no carrier to trace); Probe CG, the head-counter rounds and Trace DE not
+  read. NOT VERIFIED: Brahms is two pages on the 12-25 gather; pairing is by pitch at the nearest beat; the touch and
+  sign-piece measures were checked by eye on three sheets only; lines set aside with `gather.erase_staff_lines` at local lines,
+  not the per-cell eraser.
