@@ -10781,10 +10781,12 @@ def _stems_on(head_box, stems):
     # only for quantities actually queried -- so it cannot be told from one
     # that is read and always present. `inventory --check` fails on it.
     wants=(Q.STEM, Q.GLYPH_BOX, Q.BEAM_STROKE, Q.STROKE, Q.STROKE_OWNER, Q.PAGE_STEM,
-           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),            # 2.386 r7 (`OMR_STEM_GROUP_BY_INK` on only): a box already refused as a head joins no stem's group
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,             # 2.386 r7 (`OMR_STEM_GROUP_BY_INK` on only): a box already refused as a head joins no stem's group
+           Q.NOTE_STEM_AT, Q.NOTE_STEM),             # 2.687 round 4 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): the head's page stem and its free end
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("stem_projection", "beam_mate", "no_stem", "stems_disagree",
-             "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads", "stem_has_no_head"),
+             "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads", "stem_has_no_head",
+             "note_stem_free_end", "note_stem_has_no_free_end", "no_one_note_stem"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_stem_direction(ev: Evidence) -> Ruling:
@@ -10823,6 +10825,23 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
         return Ruling.abstain("no_evidence")
 
     cell = ev.subject.at(Kind.CELL)
+    if _NST.join_enabled():
+        # ROADMAP 2.687 round 4, change 2 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`): THE DIRECTION IS THE PAGE STEM'S, READ ONCE FROM ITS INK, AND EVERY HEAD
+        # ON THAT STEM TAKES IT -- the way its free end runs from the heads (up / down).  Never by a box ([4.10]); never a direction for a head whose
+        # stem is only narrowed or that two stems touch (the page has no ONE stem for it); a stem with heads at both ends has no free end: abstain.
+        got, pst = _NST.page_stems_of_head(ev)
+        if got is not None:
+            if got.get("outcome") != "decided" or not pst:
+                if got.get("outcome") == "abstained":
+                    return Ruling.abstain("no_stem", used=(box[-1].id,), note_stems=got.get("reason"))
+                return Ruling.abstain("no_one_note_stem", used=(box[-1].id,), note_stems=got.get("reason"))
+            j, prow = pst[0]
+            free = ((prow.detail or {}).get("free") if prow is not None else None)
+            if free not in ("top", "bottom"):
+                return Ruling.abstain("note_stem_has_no_free_end", used=(box[-1].id,) + ((prow.id,) if prow is not None else ()),
+                                      note_stem=j.get("stem"))
+            return Ruling(value="up" if free == "top" else "down", reason="note_stem_free_end", used=(box[-1].id, prow.id),
+                          detail={"note_stem": j.get("stem"), "free": free, "side": j.get("side"), "by": j.get("by")})
     stems = ev.rows(Q.STEM, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
 
     # ROADMAP 2.306 r5 (flag `OMR_PAGE_STEMS`): where the page read this head's stem, its direction IS the page's answer (the engraving side the
