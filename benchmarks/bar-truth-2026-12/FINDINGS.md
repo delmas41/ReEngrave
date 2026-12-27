@@ -256,3 +256,34 @@ Sean has seen the sheets in `out/print/2448-bar-truth/carry-fullsize/`.
   worst is 0.63).
 - Sean's three p4 corrections are in (full p3): Bassoon 89 Cb, Violins/Viola 106 Eb, Horn 94 D tied.
 - Not carried: his judged tiles and the labelled pages.
+
+## 2026-12-26 -- two Flute slips on Litolff page 4 / full-size page 3, corrected by Sean
+
+Sean, shown the Flute staff of the full-size print page 3 with both heads boxed
+(`out/print/2673-r9/flute_p3_bars_101_111.png`, Probe DF round 9) and asked whether
+bar 101's top note is D and bar 111's last eighth is B-flat: "Yes, both" (DECISIONS
+2026-12-26 16:17). Both rows were answered "good" on the pocket sheets of 12-16
+(batch-04, tiles 145 and 155), so the slip was in his 12-16 look at the pocket tile,
+not in the carry. Recorded as later answers on the pocket rows (a later answer on a
+place replaces the earlier one), pocket page 4 rebuilt, full-size page 3 re-carried:
+bar 101 `Bb5+D6/4 r/4`, bar 111 `Eb6/8 Bb5/8*3 || Eb6/8 Bb5/8*3`. Nothing else in
+either file moved. Lesson: a pocket tile answered "good" can still be wrong where two
+heads sit a third apart high on the staff; the full-size print settles it.
+
+## 2026-12-26 evening -- Oboe 273 and Violin I 35 corrected on the full-size print
+
+Sean, shown the full-size print only (`out/print/2673-r11/oboe273_violin95.png`,
+`out/print/2683-r1/violinI_bar35.png`), asked "Do all three read as the print looks --
+E-flat and C; A-flat; a natural?": "C Eb. And Ab - violin B natural" (DECISIONS
+2026-12-26 18:08). Recorded as later answers on the pocket rows the full-size rows are
+carried from, pocket pages rebuilt, the full-size pages re-carried:
+- Oboe bar 273 (pocket p9 tile 134, full-size p8): `D5+F5/4 r/4` -> `C5+Eb5/4 r/4`
+  (the E-flat is the key's; no sign printed).
+- Violin I bar 35 (pocket p2 tile 174, full-size p1): `Bb4/8*3 D5/8` ->
+  `Bn4/8 B4/8*2 D5/8`. On 12-12 he could not read the cut-off sign on the pocket tile
+  and accepted our B-flat reading ("clean paper before the first note"); the full-size
+  print shows a natural squeezed against the barline. Lesson: the OURS reading he
+  accepted on a pocket crop was wrong where the print was too small to show the sign;
+  a sign he cannot read on the pocket score is asked again on the full-size print.
+- Violin bar 95 (full-size p3): no change; the truth already ends on `Ab5!`.
+Nothing else in the truth moved (four event lines, two per printing).

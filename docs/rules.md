@@ -170,8 +170,10 @@ step, after the heads are read (ROADMAP 2.223).
   written GUESSED (blue): a bar holding ONE event (one head, or one chord
   on one stem) under a known meter may take the value that fills it; and
   where every other note in the bar is DECIDED and one note is narrowed to
-  exactly two values, the bar may choose the LONGER when it fills the bar
-  (a black head with no stem joined, quarter or eighth: either, Sean 2026-12-09; ours, not built).
+  exactly two values, the bar may choose whichever of the two fills it
+  (Sean, 2026-12-26, asked "may that note take whichever length fills the bar, kept blue? Yes, whichever fills / Only the longer":
+  *"Whichever fills only Blue"*; until then, 2026-10-17, only the LONGER; a black head with no stem joined, quarter or eighth:
+  either, Sean 2026-12-09). Both values are the note's own, narrowed from its ink; the bar never brings a third. Not built: 2.597's switch allows only the longer.
   A DECIDED note is never moved by the bar.
 ### 4.4 The written value comes from the shape
 

@@ -80,8 +80,11 @@ def check_case(mod, name):
     elif name in ("litolff_clarinets_22", "litolff_bassoons_22", "litolff_horns_18", "litolff_horns_22", "litolff_violin_ii_50"):
         f += ["%s %s %s" % (i["kind"], i["sub"], i["verdict"]) for i in _clean(items)]
     elif name == "litolff_violin_i_35":                # a forward first: the head after it is the second beat, not the first
-        for sub, want in (("beat 0 Bb4", "unread"), ("beat 0.5 Bb4", "right"), ("beat 1 Bb4", "right"), ("beat 1.5 D5", "right")):
-            i = _one(items, "pitch", sub)
+        # Sean 2026-12-26 18:08 (DECISIONS): the three B's are B NATURAL, so the export's B-flats at 0.5 and 1 are wrong
+        # pitches now; the control is the TIME -- each head scored at its own beat, the forward's beat unread.
+        for kind, sub, want in (("pitch", "beat 0 B4", "unread"), ("pitch", "beat 0.5 B4", "wrong"), ("pitch", "beat 1 B4", "wrong"),
+                                ("pitch", "beat 1.5 D5", "right"), ("value", "beat 0.5 B4", "right"), ("value", "beat 1 B4", "right")):
+            i = _one(items, kind, sub)
             if not i or i["verdict"] != want:
                 f.append("pitch %s should be %s, is %s" % (sub, want, i and i["verdict"]))
     elif name == "brahms_bassoon_11":                  # extras in a bar marked red: marked, never hidden

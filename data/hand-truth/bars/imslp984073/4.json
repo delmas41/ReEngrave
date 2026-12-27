@@ -5899,7 +5899,7 @@
      2309.6
     ]
    },
-   "events": "Bb5+Eb6/4 r/4",
+   "events": "Bb5+D6/4 r/4",
    "marks": "",
    "note": null,
    "kinds_complete": [
@@ -5915,9 +5915,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-04 193a539ec",
+    "sheets": "Flute staff tile out/print/2673-r9/flute_p3_bars_101_111.png on the full-size print page 3 (manager session; DECISIONS 2026-12-26 16:17, commit 86b690a2e)",
     "n": 145,
-    "said": "145 is good."
+    "said": "On page 3, Flute, the carried answers say E-flat on top in bar 101 and C for the last eighth of bar 111. Are the boxed notes D (bar 101) and B-flat (bar 111)? -- Sean: \"Yes, both\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it."
    }
   },
   {
@@ -6249,9 +6249,9 @@
      2309.87
     ]
    },
-   "events": "Eb6/8 Bb5/8*2 C6/8 || Eb6/8 Bb5/8*2 C6/8",
+   "events": "Eb6/8 Bb5/8*3 || Eb6/8 Bb5/8*3",
    "marks": "",
-   "note": null,
+   "note": "unison, stems both ways (his 12-16 answer to 155 stands)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -6265,9 +6265,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-04 193a539ec",
+    "sheets": "Flute staff tile out/print/2673-r9/flute_p3_bars_101_111.png on the full-size print page 3 (manager session; DECISIONS 2026-12-26 16:17, commit 86b690a2e)",
     "n": 155,
-    "said": "155. All of those notes are unison, stems going in both directions."
+    "said": "On page 3, Flute, the carried answers say E-flat on top in bar 101 and C for the last eighth of bar 111. Are the boxed notes D (bar 101) and B-flat (bar 111)? -- Sean: \"Yes, both\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it."
    }
   },
   {
