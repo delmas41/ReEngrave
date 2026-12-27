@@ -10266,9 +10266,9 @@
      3247.6
     ]
    },
-   "events": "Bb4/8*3 D5/8",
+   "events": "Bn4/8 B4/8*2 D5/8",
    "marks": null,
-   "note": null,
+   "note": "the sign squeezed against the barline before the first note is a natural; it holds for the bar (replaces his 12-12 B-flat, given when the pocket tile showed no sign)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -10282,9 +10282,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
-    "sheets": "round2 bcbdba8c0",
+    "sheets": "print-only sheets out/print/2673-r11/oboe273_violin95.png and out/print/2683-r1/violinI_bar35.png on the full-size print (manager session; DECISIONS 2026-12-26 18:08)",
     "n": 174,
-    "said": "174, I can't read what's before the very first note. It looks like there may be a natural sign or something. It's kind of cut off, so I might need to see more of 174 to give you a good answer. But the notes written in are correct. ... [wider crop sent] For tile 174, it's very hard to see, and there's nothing distinguishable about it, but my brain knows that if there's something there, it has to be a natural sign. Making those 3 notes be naturals. Does that fit into what's happening musically, contextually around it? ... [shown: B-flat makes a B-flat seventh over the C going to E-flat in bar 36; the crop shows clean paper before the first note] Record it that way Bb"
+    "said": "Asked \"Do all three read as the print looks -- E-flat and C; A-flat; a natural?\" -- Sean: \"C Eb. And Ab - violin B natural\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it."
    }
   },
   {
