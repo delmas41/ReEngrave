@@ -101,6 +101,12 @@ TIP_FOLLOW_SHARE = 0.0
 #: a stroke that is two straight lines meeting at a corner (a `<` running into a `>`) may lend each line as an arm, only to a pair of
 #: hairpins of opposite kinds that share it (round 1: off until measured)
 MOUTH_TO_MOUTH = False
+#: a stroke cut into pieces that all lie on one line is one arm (round 1: off until measured)
+COLLINEAR_PIECES_ARE_ONE = False
+#: the point found by walking the ink out from the arms' narrow end (round 1: off until measured)
+POINT_BY_INK_WALK = False
+#: the point may lie as far past the arms' narrow end as the arms run together (round 1: off until measured)
+APEX_REACH_FROM_MERGE = False
 #: a stroke goes on across a gap of at most this (the prototype's GAP)
 GAP_SP = 0.3
 #: the two arms lie over one another for at least this
@@ -225,6 +231,16 @@ def straight_pieces(t: Dict[str, list], sp: float) -> List[Dict[str, float]]:
         rec(k, j)
 
     rec(0, len(xs))
+    if COLLINEAR_PIECES_ARE_ONE and len(out) > 1:
+        # a long arm on a scanned page bows a little and is cut into pieces that all lie on ONE line (each next piece within JOIN_DEG of the
+        # last and starting on its line within JOIN_OFF_SP): it is one arm, not the pieces of a curve
+        ps = sorted(out, key=lambda p: p["x0"])
+        one = all(abs(np.degrees(np.arctan(p["a"])) - np.degrees(np.arctan(q["a"]))) <= JOIN_DEG and
+                  abs((p["a"] * q["x0"] + p["b"]) - (q["a"] * q["x0"] + q["b"])) <= JOIN_OFF_SP * sp for p, q in zip(ps, ps[1:]))
+        if one:
+            k = (xs >= ps[0]["x0"]) & (xs <= ps[-1]["x1"])
+            a, b, rms, _res = _fit(xs[k], ys[k])
+            out = [{"x0": ps[0]["x0"], "x1": ps[-1]["x1"], "a": a, "b": b, "rms": max(p["rms"] for p in ps), "th": float(np.median(th[k]))}]
     for p in out:
         p["whole"] = (len(out) == 1) and (p["x1"] - p["x0"] + 1) >= WHOLE_STROKE_SHARE * span
     return out
@@ -308,37 +324,67 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
                 continue
             if length < WHOLE_MIN_SP * sp:
                 continue
-            if beyond > max(APEX_REACH_SP * sp, APEX_SHARE * length):
+            arm = (A["th"] + B["th"]) / 2.0
+            reach = max(APEX_REACH_SP * sp, APEX_SHARE * length)
+            if APEX_REACH_FROM_MERGE:
+                # near the point the two arms are closer than one arm's thickness and run together as ONE stroke: they are seen apart only
+                # from where they are a thickness apart, so the lines may meet that far (and half a space) beyond the arms' narrow end
+                reach = max(reach, arm / abs(opening) + 0.5 * sp)
+            if beyond > reach:
                 continue
             if min(A["x1"] - A["x0"], B["x1"] - B["x0"]) < 0.5 * length:
                 continue
-            arm = (A["th"] + B["th"]) / 2.0
             mouth = abs((sb * wide + B["b"]) - (st * wide + A["b"])) + arm
             if mouth < MOUTH_MIN_SP * sp:
                 continue
-            # ink at the point: from the narrow end to where the lines meet, the joined arms lie on the middle line
-            a_x, b_x = sorted((int(round(x_apex)), int(round(narrow))))
-            a_x, b_x = max(0, a_x), min(w - 1, b_x)
             r = int(arm) + 1
             mid_b = (A["b"] + B["b"]) / 2.0
-            if b_x - a_x >= 2:
-                on = 0
-                for x in range(a_x, b_x + 1):
+            if POINT_BY_INK_WALK:
+                # the point is where its ink ends: from the arms' narrow end, walk outward along the middle line while the ink goes on; the
+                # two lines must meet IN INK -- the walk reaches the column where the arms come within one arm's thickness of each other
+                step = -1 if cres else 1
+                x_meet = x_apex - step * (arm / abs(opening))          # where the two lines are one arm's thickness apart
+                tip, miss, x = int(round(narrow)), 0, int(round(narrow))
+                while 0 <= x + step < w and miss <= 2:
+                    x += step
                     yc = int(round(axis * x + mid_b))
-                    on += bool(0 <= yc < h and band[max(0, yc - r):min(h, yc + r + 1), x].any())
-                if on / float(b_x - a_x + 1) < POINT_INK_SHARE:
+                    if 0 <= yc < h and band[max(0, yc - r):min(h, yc + r + 1), x].any():
+                        miss, tip = 0, x
+                    else:
+                        miss += 1
+                if (tip - x_meet) * step < -1:                         # the ink stops before the lines meet: two lines not joined at a point
                     continue
-            # the point followed along the ink, never far past where the lines meet (ink that goes on is another mark's)
-            tip, step, miss, x = int(round(x_apex)), (-1 if cres else 1), 0, int(round(x_apex))
-            while 0 <= x + step < w and miss <= 2:
-                x += step
-                yc = int(round(axis * x + mid_b))
-                if 0 <= yc < h and band[max(0, yc - r):min(h, yc + r + 1), x].any():
-                    miss, tip = 0, x
-                else:
-                    miss += 1
-            if abs(tip - x_apex) > max(TIP_FOLLOW_SP * sp, TIP_FOLLOW_SHARE * length):
-                tip = int(round(x_apex))
+                if (tip - x_apex) * step > max(TIP_FOLLOW_SP * sp, TIP_FOLLOW_SHARE * length):
+                    tip = int(round(x_apex))                           # ink that goes on far past the point is another mark's
+            else:
+                # ink at the point: from the narrow end to where the lines meet, the joined arms lie on the middle line
+                x_from = x_apex
+                if APEX_REACH_FROM_MERGE:
+                    # ... from the narrow end to where the lines are one arm's thickness apart (nearer the point than that they are one stroke,
+                    # and a line fitted to a scanned arm that bows a little meets the other a little beyond the real point)
+                    x_meet = x_apex + (arm / abs(opening)) * (1 if cres else -1)
+                    if (narrow - x_meet) * (1 if cres else -1) > 0:
+                        x_from = x_meet
+                a_x, b_x = sorted((int(round(x_from)), int(round(narrow))))
+                a_x, b_x = max(0, a_x), min(w - 1, b_x)
+                if b_x - a_x >= 2:
+                    on = 0
+                    for x in range(a_x, b_x + 1):
+                        yc = int(round(axis * x + mid_b))
+                        on += bool(0 <= yc < h and band[max(0, yc - r):min(h, yc + r + 1), x].any())
+                    if on / float(b_x - a_x + 1) < POINT_INK_SHARE:
+                        continue
+                # the point followed along the ink, never far past where the lines meet (ink that goes on is another mark's)
+                tip, step, miss, x = int(round(x_from)), (-1 if cres else 1), 0, int(round(x_from))
+                while 0 <= x + step < w and miss <= 2:
+                    x += step
+                    yc = int(round(axis * x + mid_b))
+                    if 0 <= yc < h and band[max(0, yc - r):min(h, yc + r + 1), x].any():
+                        miss, tip = 0, x
+                    else:
+                        miss += 1
+                if abs(tip - x_apex) > max(TIP_FOLLOW_SP * sp, TIP_FOLLOW_SHARE * length):
+                    tip = int(round(x_apex))
             xa, xb = ((max(0, min(tip, int(narrow))), int(wide)) if cres else (int(wide), min(w - 1, max(tip, int(narrow)))))
             xx = np.array([xa, xb], float)
             y0 = float(np.min(st * xx + A["b"])) - arm / 2
