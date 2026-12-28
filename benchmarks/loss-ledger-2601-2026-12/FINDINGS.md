@@ -11006,3 +11006,18 @@ Opus, read-only (Sean: *"Retry now"*), scratch `/private/tmp/claude-501/s/939606
   Brahms a filled head 0.58 vs 0.85 (was 0.75 vs 0.76); Litolff a head with stem 0.69 vs 0.76. The 0.75 cut is ours: it may only narrow.
 - A LANE OPENS, X = 11, after 2.707 lands (without the meter claim the Brahms margin is zero again). TO THE LEDGER by cause: a head claiming
   the f of an ff on the staff lines; "piu f" misread as mf.
+
+## LANE 2.698, ROUND 3 (filed 2026-12-27 22:41) -- THE REAL GATHER READ FAILS ON BRAHMS p1: THE NEW HAIRPIN AT FLUTE BAR 8 TAKES THE BEAM'S INK, SO SIX BEAMED EIGHTHS ARE WRITTEN AS QUARTERS (9 RIGHT->WRONG, 5 RIGHT->GONE, ONE CAUSE); BRAHMS p4, LITOLFF p8 AND NOVELLO p8 CLEAN
+
+Real GATHER reads of branch `lane-2698-hairpin` 61c3297e4 (detached `hp2698r3/gathers.sh`), scored by the runner; crops
+`/private/tmp/claude-501/s/939606582134/scratchpad/runner/j2/taken.png`.
+- READ (right->wrong / right->gone / wrong->right / unwritten->right): Brahms p1 9/5/0/6; Brahms p4 0/0/0/0 (Clarinet 73 counted right);
+  Litolff p8 0/0/0/0. Brahms file (pages 0, 1, 4) red 11->12, blue 229->230; Litolff unchanged. Novello p8 unset byte-identical to main; ON
+  adds 3 hairpins.
+- CAUSE: at Brahms p1 Flute bar 8 the new crescendo claims the beam's ink (ON takes 8,702 beam and 1,202 arc pixels on p1); no beam row
+  differs, but the duration verdict drops from one beam level to none, so six beamed eighths are written as quarters. The fifth right->gone
+  is Viola bar 16 "cresc.". PROCESS LESSON: the front-end arms re-decided saved GATHER rows, so a reader that takes another reader's ink at
+  GATHER could not show there -- an ink-claiming change needs the claim map read on the bars it fires on (rules 6.12) before its page read.
+  Claim order [3.4]: a hairpin is claimed with the page-wide marks, but a beam's ink is never a hairpin's arm.
+- ROUND 4 STARTED: a hairpin arm never takes ink a beam reads (a straight stroke joining stems); front-end on the fired bars' claim map,
+  then one Brahms p1 read.
