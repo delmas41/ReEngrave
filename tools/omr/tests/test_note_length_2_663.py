@@ -145,8 +145,10 @@ def test_c_silent_without_a_head_size_or_a_reading():
     assert ADJ.is_a_speck(0, 30.75, None, 100.0, LITOLFF_HEAD) is None
 
 
-def test_c_switch_is_off_unset():
+def test_c_switch_is_on_unset_and_has_an_off():
     with mock.patch.dict(os.environ, {ADJ.SPECK_IS_NOT_A_DOT_ENV: ""}):
+        assert ADJ.speck_is_not_a_dot_enabled()
+    with mock.patch.dict(os.environ, {ADJ.SPECK_IS_NOT_A_DOT_ENV: "0"}):
         assert not ADJ.speck_is_not_a_dot_enabled()
         assert ADJ.dot_is_a_speck(None, SimpleNamespace(subject=None, value=None, detail={})) is None
 

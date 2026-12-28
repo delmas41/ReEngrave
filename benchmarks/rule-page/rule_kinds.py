@@ -347,6 +347,8 @@ RULES = [
     R(TEXT, "dynamic", "spelled,no_letters", "ok", "letters spelled into a dynamic", "-", "Sean 2026-10-13 (2.107 letters)", "-"),
     R(TEXT, "dynamic", "owned_elsewhere", "A", "a dynamic belongs to one staff band", "73% of letters stand in their staff's band, 24% in the band above: ownership is by the band", "dynamic ownership measurement (18 pages, 9 publishers)", "kept"),
     R(TEXT, "dynamic", "unspellable,no_page_frame,reader_unavailable", "D:honesty", "letters do not spell a word", "-", RULE8, "kept"),
+    R(TEXT, "dynamic_gap_owner", "every_gap_dynamic_stays_above", "A", "a dynamic between two staves stays with the staff above", "it sits under the staff it belongs to unless the bar below holds two voices and every other test points below; an unknown counts as not holding", "Sean 2026-10-09; 2026-12-26; 2026-12-27 (ROADMAP 2.694)", "ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE)"),
+    R(TEXT, "dynamic_gap_owner", "a_part_comes_in_below", "A", "a gap dynamic over a part coming in below is left open between the two staves", "two voices of different rhythm below, its top voice comes in at the mark after rests, nothing comes in above, no like mark of its own there, and the staff above already carries that level (an accent: strikes no note there)", "Sean 2026-12-26 (top voice of the measure below; you only add one if it changes); 2026-12-27 (an sf follows the same tests) (ROADMAP 2.694)", "ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE)"),
     R(TEXT, "dynamic_anchor", "anchored,some_marks_unanchored,no_marks", "A", "a dynamic starts on a note", "if on a note it starts there; between notes it affects the next", "Sean 2026-10-09", "kept"),
     R(TEXT, "direction", "in_lexicon,no_words", "ok", "direction word in the lexicon", "only words the lexicon names are accepted", "CLAUDE: lexicon gate load-bearing", "-"),
     R(TEXT, "direction", "held_back,reader_unavailable,out_of_scope,no_detections", "D:honesty", "word not accepted", "-", RULE8, "kept"),
@@ -416,6 +418,7 @@ STUB_REASON = "not_implemented"   # every decision carries a declared stub exit;
 EVALUATE_RULES = {
     "restate_pitch": (HEADS, "A", "a pitch follows from the clef and the staff position", "page-facts s2 (clef then position)", "kept"),
     "size_measure_rest": (RESTS, "A", "a lone whole rest is the bar, sized to the meter", "Sean 2026-10-12 (2.98, 12 of 12)", "kept"),
+    "no_dot_on_a_note_that_fills_the_bar": (RESTS, "A", "a note whose plain value fills the bar takes no augmentation dot", "Sean 2026-12-28 (2.713)", "kept"),
     "share_stem_value": (STEMS, "A", "every note on one stem shares its written value", S_ONESTEM, "kept"),
     "reconcile_chord_duration": (BEAMS, "A", "a narrowed chord member takes the value of the one decided member", S_ONESTEM, "kept"),
     "size_reinstated_rest": (RESTS, "A", "a narrow box proved an eighth rest is sized as one", "Sean 2026-10-11 (2.80b)", "kept"),
@@ -458,6 +461,7 @@ INFER_RULES = {
     "choose_other_staff_sign": (ACCS, "D:infer", "the other players' printed sign on the note they sound with this one gives its spelling (blue)", "ROADMAP 2.669 rule 2; Sean 2026-12-26 (doubling rule, blue only)", "landed 12-27 (OMR_OTHER_STAFF_SIGN, default ON)"),
     "choose_sign_two_readings": (ACCS, "D:infer", "the sign two other readings share, of a sign its readers name two ways (blue)", "ROADMAP 2.690 rule 1", "landed 12-27 (OMR_SIGN_TWO_READINGS, default ON)"),
     "choose_flat_bowl_too_tall": (ACCS, "D:infer", "the detector's sign for a flat whose bowl is taller than a flat's (blue)", "ROADMAP 2.690 rule 2", "landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON)"),
+    "gap_dynamic_to_the_part_coming_in": (TEXT, "D:infer", "a dynamic between two staves left open between them goes to the top voice of the bar below (blue, both owners carried)", "ROADMAP 2.694; Sean 2026-12-26 (\"it belongs to the top voice of the measure below\")", "ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE)"),
     "choose_sharp_uprights_too_short": (ACCS, "D:infer", "the detector's sign for a sharp whose uprights are shorter than a sharp's (blue)", "ROADMAP 2.690 rule 3", "landed 12-27 (OMR_SHARP_UPRIGHTS_TOO_SHORT, default ON)"),
 }
 
@@ -476,6 +480,7 @@ PASSES = {
 # guards.  name -> (family, kind, meaning, evidence, fate)
 # ======================================================================================================
 MODULES = {
+    "dynamic_mark.py": (TEXT, "A", "one printed dynamic read once, whole, from its own ink (which pieces are one mark, its f / p strokes at the page's own letter sizes, the small letter before an f, a word of type beside it), filed once per mark on the page-wide pass with its level and the staves of the gap it stands in; the gap rule as a pure function", "ROADMAP 2.694; Sean 2026-10-09, 2026-12-26, 2026-12-27", "ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE)"),
     "arc_open_end.py": (ARCS, "A", "an arc end the page binder leaves open is read from the arc's own line: its tip touching or standing over one note's ink (head, stem, beam), else its curve carried on to the first note it meets, written blue (pure helpers for `page_arcs.gather_page_arcs` and `page_arc_bind.closest_binder`)", "ROADMAP 2.608 (flag OMR_ARC_OPEN_END_FROM_ITS_LINE, ON)", "kept"),
     "arc_seen_not_joined.py": (ARCS, "A", "an arc line the page reader traced whose ink ends up in no arc of our file is drawn once as a blue dashed curve, its kind (tie or slur) left open, from the written note nearest one tip of its own ink to the written note nearest the other; never on one note, never where our file already joins those two notes, never on a word's or hairpin's ink (pure helpers for `export._draw_seen_not_joined`)", "ROADMAP 2.621 (flag OMR_ARC_SEEN_NOT_JOINED_DRAWN, ON)", "kept"),
     "traced_slur_at_beats.py": (ARCS, "A", "a curve the page reader traced that the binder wrote as no slur is written as a plain slur from the note at its left tip's beat to the note at its right tip's beat, each tip measured to the heads' own ink; never a tie's place, never a stroke that does not bend, never a piece of a longer curve, never twice on two beats (pure helpers for `export._traced_slurs_at_beats`)", "ROADMAP 2.709 (flag OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS, ON)", "kept"),

@@ -10,6 +10,18 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-28 -- Landing run 15: 2.713, two augmentation-dot rules ON by default
+
+ON by default now (deny-list; 0/false/no/off turns each off): `OMR_SPECK_IS_NOT_A_DOT` (2.663 rule C, STAGED ADJUDICATE, a speck is not an augmentation dot) and `OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT` (STAGED EVALUATE, Sean 2026-12-28). Known loss: Litolff p4 Horn `4/1/0/8` to `/10`, a blue guessed slur no longer written and a red unread slur one bar earlier (ledger FINDINGS "LANE 2.713"). Proof is the lane's; the landing measured nothing new.
+
+## 2026-12-28 -- Shared landing run 13b: 2.694 and 2.703 ON by default, 2.711 bug fix on main (2.687 held back)
+
+ON by default now (deny-list; 0/false/no/off turns each off): 2.694 `OMR_ONE_DYNAMIC_READ_WHOLE` (STAGED GATHER + ADJUDICATE + INFER, one dynamic read once from the page); 2.703 `OMR_ARC_SYSTEM_END_JOIN_BY_INK` (STAGED EXPORT, a tie or slur across a system end joined by ink). No switch: 2.711 (STAGED INFER chooses an open spelling filed by the bounded second EVALUATE). Merges e4647c79e, e643807c6, 6b1e8f747. 2.687 (ink joining) was in run 13 and moved two judged answers: dropped, back for another round. Gate (run 13b, 2.687 dropped): 836 tests passed (ink-rules, the three lanes' sets, flag/registry, docindex), staged.check 254 to 254, docindex 0/0/0, Brahms p0 judged replay 40 right / 2 wrong off and on, right->wrong 0, right->gone 0; whole fast tier not re-run (ran on run 13's tree). One replay gather of Brahms p0 (switches off).
+
+## 2026-12-28 -- 2.711 (branch `fix-2.711`, not landed): a 2.669 open spelling filed by the bounded second EVALUATE is chosen by INFER
+
+STAGED INFER (`infer.choose_after_bounded_evaluate`, `Rule.after_bounded_evaluate`), declared by `inferences.choose_signed_spelling` only; called from `pipeline.decide` right after `evaluate.run_over`. Cause: on full-size Litolff p10 the Fagotti key is filled by INFER (`fill_part_key`), so `respell_accidental` reaches the staff only in the bounded pass and 2.669 rule 1's narrowing arrived after INFER had run; EXPORT raised. Now the same rule chooses among the same two candidates, blue; nothing runs where the bounded pass filed no narrowing (every other page byte-identical). Test `test_signed_spelling_after_bounded_evaluate_2711.py` with fixture `accidental_spelling_2711_lit_p10.json.gz` (real rows of that bar).
+
 ## 2026-12-28 -- Shared landing run 12: 2.709 ON by default, 2.601 curve-hang fix and 2.676/2.700 case-book tooling on main
 
 ON by default now: 2.709 `OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS` (STAGED EXPORT; deny-list, 0/false/no/off turns it off) -- a traced curve the binder wrote as no slur is written as a plain slur from beat to beat. Checking tools only, no switch: ROADMAP 2.601 (the loss ledger judges a lost curve by its notes first, a slur by its beats; `loss_ledger.py`, `bar_truth.py`) and 2.676/2.700 (`case_book.py`, the night launcher in `tools/omr/night/`). Merges caefe0d3d, 1cd4e8075, 9ee18353e. No page read or gather in the landing.

@@ -20,7 +20,7 @@
     ]
    },
    "events": "C6+Ab6/4. C6+F#6/4.",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -38,7 +38,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 1,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -90,7 +91,7 @@
     ]
    },
    "events": "Bn5/4 r/8 F6/4.",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -108,7 +109,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 3,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -125,7 +127,7 @@
     ]
    },
    "events": "Ab5/4 r/8 Ab5+Cb6/4.~",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -143,7 +145,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 4,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -265,7 +268,7 @@
     ]
    },
    "events": "Bn5+D6/8 r/8 r/8 Db6/4.",
-   "marks": null,
+   "marks": "staccato@0 a2@1.5 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -283,7 +286,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 8,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -300,7 +304,7 @@
     ]
    },
    "events": "En5/4 r/8 Bb5/4.",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -318,7 +322,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 9,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -335,7 +340,7 @@
     ]
    },
    "events": "Db5/4 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -353,7 +358,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 10,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -370,7 +376,7 @@
     ]
    },
    "events": "Bb5+Gb6/4 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -388,7 +394,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 11,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -405,7 +412,7 @@
     ]
    },
    "events": "C5+Ab5/4. An4+An5/4.",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -423,7 +430,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 12,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -440,7 +448,7 @@
     ]
    },
    "events": "Bn4+D5/8 r/8 r/8 Ab5/4.",
-   "marks": null,
+   "marks": "staccato@0 a2@1.5 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -458,7 +466,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 13,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -475,7 +484,7 @@
     ]
    },
    "events": "Bn4/4 r/8 F5/4.",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -493,7 +502,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 14,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -510,7 +520,7 @@
     ]
    },
    "events": "Ab4/4 r/8 Ab4+Cb5/4.~",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -528,7 +538,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 15,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -650,7 +661,7 @@
     ]
    },
    "events": "Bn4+D5/8 r/8 r/8 Db5+Db6/4.",
-   "marks": null,
+   "marks": "staccatissimo@0 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -668,7 +679,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 19,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -685,7 +697,7 @@
     ]
    },
    "events": "En4+En5/4 r/8 Bb4+Bb5/4.",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -703,7 +715,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 20,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -720,7 +733,7 @@
     ]
    },
    "events": "Db4+Db5/4 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -738,7 +751,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 21,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -755,7 +769,7 @@
     ]
    },
    "events": "Bb4+Gb5/4 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -773,7 +787,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 22,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -790,7 +805,7 @@
     ]
    },
    "events": "D5+Bb5/4. D5+G#5/4.",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -808,7 +823,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 23,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -825,7 +841,7 @@
     ]
    },
    "events": "C#5+A5/8 r/8 r/8 Bb5/4.",
-   "marks": null,
+   "marks": "staccato@0 a2@1.5 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -843,7 +859,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 24,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -860,7 +877,7 @@
     ]
    },
    "events": "C#5/4 r/8 G5/4.",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -878,7 +895,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 25,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -895,7 +913,7 @@
     ]
    },
    "events": "Bb4/4 r/8 G4+Db5/4.~",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -913,7 +931,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 26,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -965,7 +984,7 @@
     ]
    },
    "events": "G4+Db5/4 Bb4+C5/8 En4+C#5/4.~",
-   "marks": null,
+   "marks": "slur-stop@1 staccato@1",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -983,7 +1002,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 28,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1000,7 +1020,7 @@
     ]
    },
    "events": "E4+C#5/4 A4+D5/8 G4+E5/4 F4+F5/8",
-   "marks": null,
+   "marks": "staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1018,7 +1038,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 29,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1035,7 +1056,7 @@
     ]
    },
    "events": "A4+E5/8 r/8 r/8 Eb5+Eb6/4.",
-   "marks": null,
+   "marks": "staccatissimo@0 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1053,7 +1074,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 30,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1070,7 +1092,7 @@
     ]
    },
    "events": "F#4+F#5/4 r/8 C5+C6/4.",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1088,7 +1110,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 31,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1105,7 +1128,7 @@
     ]
    },
    "events": "Eb4+Eb5/4 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1123,7 +1146,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 32,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1140,7 +1164,7 @@
     ]
    },
    "events": "C5+Eb5/4 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1158,7 +1182,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 33,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1175,7 +1200,7 @@
     ]
    },
    "events": "D3+D4/4.~ D3+D4/8. C3+C4/16 Bn2+Bn3/16 An2+An3/16",
-   "marks": null,
+   "marks": "slur-start@2.25 slur-stop@2.75",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1193,7 +1218,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 34,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1210,7 +1236,7 @@
     ]
    },
    "events": "G2+G3/8 r/8 r/8 Ab4/4.",
-   "marks": null,
+   "marks": "staccato@0 a2@1.5 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1228,7 +1254,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 35,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1245,7 +1272,7 @@
     ]
    },
    "events": "Bn3/4 r/8 F4/4.",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1263,7 +1290,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 36,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1280,7 +1308,7 @@
     ]
    },
    "events": "Ab3/4 r/8 Db3+Db4/4.",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1298,7 +1326,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 37,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1315,7 +1344,7 @@
     ]
    },
    "events": "Db2+Db3/4. Dn3+Dn4/4.",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1333,7 +1362,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 38,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1350,7 +1380,7 @@
     ]
    },
    "events": "Dn2+Dn3/4. F3+F4/4.",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1368,7 +1398,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 39,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1385,7 +1416,7 @@
     ]
    },
    "events": "F2+F3/4 Eb2+Eb3/8 D2+D3/4 C2+C3/8",
-   "marks": null,
+   "marks": "staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1403,7 +1434,8 @@
     "sheets": "batch-01 46c425fab",
     "n": 40,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   }
  ]
 }

@@ -290,9 +290,22 @@ def decide(log, *, progress: bool = False, after_adjudicate=None,
         # answering it is a second thing to keep in step.
         if progress:
             print("EVALUATE (bounded, over the inferred values)")
+        n_before = len(log.all_verdicts())
         with run_meter.stage("evaluate_bounded"):
             reevaluation_report = evaluate.run_over(
                 log, infer.inferred_verdicts(log), progress=progress)
+
+        # ⚠️ ROADMAP 2.711: A NARROWING THE BOUNDED PASS FILED IS STILL CHOSEN
+        # BY ITS OWN INFER RULE. A rule that declares `after_bounded_evaluate`
+        # (2.669's `choose_signed_spelling`: `respell_accidental` reaches a
+        # staff whose key INFER filled only here) is asked once more, over the
+        # narrowings `run_over` just filed and nothing else; EXPORT never
+        # argmaxes one and raised on Litolff p10 before this. One pass, no
+        # EVALUATE after it. Where nothing is to choose, nothing runs and the
+        # report is untouched (`log.all_verdicts()` keeps filing order).
+        inference_report = infer.choose_after_bounded_evaluate(
+            log, log.all_verdicts()[n_before:], inference_report,
+            progress=progress)
 
     return {"verdicts": verdicts, "agreement": agreement,
             "evaluation": report, "inference": inference_report,

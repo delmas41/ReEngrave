@@ -83,6 +83,9 @@ class Consequence(str, Enum):
     JOIN_PARTS = "join_parts"                # part boundaries settled
     NAME_PART = "name_part"                  # instrument settled
     SIZE_MEASURE_REST = "size_measure_rest"  # meter settled, over a silent bar
+    #: ROADMAP 2.713 (switch `OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT`, default ON). Sean 2026-12-28: a note that fills the bar by itself takes no
+    #: augmentation dot. Cause is the METER, which is decided after the durations it reads, so the dot is refused here and not where it was joined.
+    NO_DOT_ON_A_NOTE_THAT_FILLS_THE_BAR = "no_dot_on_a_note_that_fills_the_bar"
     #: ROADMAP 2.45. A rest refused on BOTH staves it was detected on
     #: (`rest_outside_its_staff`) is reinstated on the ONE staff whose bar is
     #: short exactly its own length, once every currently-refused glyph is

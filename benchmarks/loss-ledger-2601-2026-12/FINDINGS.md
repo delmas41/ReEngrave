@@ -11269,3 +11269,536 @@ NEXT: `$S/r5/replay3.sh` (queued; code `$S/r5/code-frozen` = edda31cdd): bra 5, 
 25, 18, 16, 21, 15; merge main; lit p10 both arms; the remaining Brahms pages and the Litolff ON arms on the final code.
 At the end delete `$S/r5/` code-frozen, main-tree, jr/keep.
 
+
+## LANE 2.703, ROUND 2 (filed 2026-12-28 02:30) -- THE INK JOIN ABSTAINS WHERE ANOTHER PART'S NOTE MAY STAND AFTER THE LEAVING NOTE: BRAHMS p1 CLARINET 14 RIGHT AGAIN, ALL 11 GAINS KEPT, NOTHING ELSE MOVED ON THE FIRED BARS; THE BRAHMS p1+2 READ ON IS BYTE-IDENTICAL TO UNSET
+
+Opus; branch `lane-2.703` (this commit; code 34ed3f1ba); STAGED EXPORT (`_edge_to_next_first_note(_by_ink)`, `_join_one_pair(_by_ink)`, `page_arc_bind.edge_to_first_note`);
+switch OFF. Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/l2703/r2/` (`ink14.py`, `cut.py`, `fired.sh`, `score_fired.py`, `read_bra12.sh`, `score_read.py`).
+- CAUSE: the Clarinets staff carries two parts. In bar 14 Clarinet II holds E-flat 4 (stem down, read from its own stem stroke) and ties it over
+  the system end; Clarinet I's E-flat 5 stands over it on its own stem (up), then C5 and C5 (stems up) follow. Round 1's ink join read "a head of
+  the staff whose ink starts after the leaving note's" as "the arc ends inside its system" (`edge_to_first_note_not_the_last_note`) and wrote
+  nothing; today's reading counts only the leaving note's voice and wrote Sean's tie. The ink chord and extents were right (E-flat 4 x 4953-4997;
+  C5s at 5051 and 5189, each its own stem); the rule asked a question the ink does not answer: whose note is it. PROCESS LESSON: "the last note of
+  the staff" is not "the last note of the part" on a shared wind staff; a never written for one player must name which notes it counts. And a dry
+  run that hands the rule a fresh `taken` cannot see an arc already joined: the r2 dry run passes the export's own `taken` (on all four cuts its ON
+  pass now equals the ON arm).
+- THE NEVER (musician's words): a note of the staff standing after the leaving note -- or between two notes of one pitch across the break -- says
+  the arc ends inside its system only if it is the same player's; on a staff two players share, one holds a tied note while the other moves on. The
+  ink join never refuses, nor turns a tie into a slur, on such a note: it abstains (`..._by_ink_abstains_another_part_after|between`), and
+  today's reading, which separates the notes by voice, answers. One rule at both join sites; not a case for one bar.
+- FIRED BARS ONLY ([6.12]): each fired join cut from its saved merged slice by the case book's `book` level (staff line, bar column, page rows,
+  every header) and re-decided unset and ON; the cut's unset reproduces the whole page's unset arcs on every fired note. Bar truth, unset -> ON:
+  Brahms p1 Clarinet 14 0 moves (his tie written both arms); Litolff p1 7 wrong->right, p2 1, p5 2; Brahms p4 1 (Flute 78), p5 0; right->wrong 0
+  on every cut. Unset byte-identical, round 1 tree vs round 2 tree (Litolff p1+2 cut).
+- TESTS: real-ink test `ClarinetsTwoPartsBar14` (fixture `system_end_join_two_parts_2_703_brahms_p1.json`, 144 rows of the 12-26 night's page
+  strokes, head claims and notehead boxes): fails on round 1 (nothing written), passes now. Symbol set (84 files, 1120 tests) unset and ON pass;
+  flow-map tests pass; `staged.check` 254 unset and ON. Judged replay (`judged score-file`, unset vs ON): right->wrong 0 and no other change on Litolff p1+2, p5+6, p7+8 and Brahms p1+2.
+- READ (Brahms p1+2 merged slice ON, second read slot, against the saved unset arm): the exported file is byte-identical to the unset arm (every join ON there now equals today's;
+  the abstain fired on Clarinet 14 alone); bar truth p1 46 wrong->wrong, 0 other moves; red 51, blue 438, notes not written 2329, all unchanged
+  (p2 has no bar truth). Peak 15 GB. The lane now stands at 11 wrong->right, 0 right->wrong on the saved pages.
+
+## LANE 2.707, ROUND 1 PAGE READS (filed 2026-12-28 03:54) -- HEADER METER NUMERALS AND INK-FOUND WORDS CLAIM THEIR INK: BRAHMS p1 +27 RIGHT, RIGHT->WRONG 0 ON EVERY PAGE
+
+Results of the detached batch `/private/tmp/claude-501/s/939606582134/scratchpad/l2707/run_rest2.sh` (SUMMARY.txt, JUDGED.txt, 12-28 00:26),
+branch `lane-2.707` ebb8a0b35, switches OFF. Unset -> ON, scored against his bar truth:
+- Litolff p1: 1 wrong->right (Horns 18, an extra E5 gone); red 16->16, blue 276->274. Litolff p3, p5: byte-identical.
+- Brahms p1: 15 wrong->right, 12 unwritten->right -- Horn bar 8 (the header meter numerals no longer read as notes and rests: C4/C5
+  pitches, values, ties and the slur now his) and Cello bar 16 (an echoed word's ink no longer taken as heads: three Ab2 eighths his);
+  red 49->47, blue 388->378. Each rule alone: meter numerals +18 (Horn 8), words echo +9 (Cello 16) -- they fire on different bars.
+- Brahms p4: byte-identical.
+- Judged replay (his judged answers) on all five pages: RIGHT->WRONG 0, right->marked 0, right->not written 0; Brahms p1 one
+  marked->right (rhythm-leftover tile 3, eighth A4).
+- NOT YET: Brahms p0 (his 42 judged answers there; landing run 13 showed a lane's proof pages can miss it). 2.710 round 2 runs it for
+  both lanes in one read.
+
+## LANE 2.698, THE ONE WORD IT LOSES (filed 2026-12-28 08:59) -- BRAHMS p1 VIOLA 16 "cresc.": THE WORDS READER FINDS NO LINE ONCE THE HAIRPIN ABOVE IT IS BLANKED; COUNTED AS A LOSS BY SEAN'S RULING
+
+- LOSS: 1 right -> gone, Brahms p1 Viola bar 16 "cresc." (STAGED, with `OMR_HAIRPIN_READ_BY_TWO_STROKES` ON).
+- FIRST CAUSE (lane 2.698 round 4, by its trace): the words reader's line finding, after an erase. The reader now rightly finds the `<>` above the
+  word; the text mask blanks both arms; the line finder then returns no line there, and only crop reads are left ("CTESC.", refused by the
+  lexicon). The word's own letters are untouched in both arms, so this is not hairpin ink taken from a word and no claim rule repairs it.
+- WHERE IT BELONGS: with the words whose ink is whole and whose line is never found, never under "hairpins". It may be one lane 2.710 (letter
+  molds, fill-only) can read back, since the ink is unclaimed and the bar then holds no word: checked when both are on one tree, not assumed.
+- Sean, asked land it and count the lost word or fix the word first: "Land it and count the loss word" (2026-12-28).
+
+## LANE 2.694, THREE DYNAMICS IT READS AND THE FILE DOES NOT WRITE (filed 2026-12-28 08:59, found by lane 2.710 round 2)
+
+- Litolff p5 Bassoon 146 p, Litolff p9 Flute 284 sf, Brahms p1 Oboe 9 p: 2.694's reader has a row covering the ink (Brahms Oboe 9: 1,689 of
+  1,765 ink pixels) and the file holds no dynamic there. Read, then lost after GATHER; the stage that drops them is not traced yet.
+
+## SHARED LANDING RUN 14 REFUSED LANE 2.707 (filed 2026-12-28 09:36) -- A REAL GATHER NEVER RAN THE LANE'S STEPS; ITS PAGE READS HAD CALLED THEM FROM A SCRIPT
+
+- CAUSE (checked by the manager on `origin/lane-2.707` d49dd44ce): `OMR_GATHER_LEDGER` is ON, so GATHER's page-wide pass runs through `page_pass.run_page_pass`. The lane
+  put `gather_text_meter_claims` and `gather_text_word_echo_claims` only on the old `else` call lines of `gather.py`; neither name is in `page_pass.py`. The lane's arms
+  (`l2707/arm2707.py`) called both functions directly on rebuilt logs.
+- WHAT IT MEANS FOR THE NUMBERS: "LANE 2.707, ROUND 1 PAGE READS" and "LAST CHECK" (Brahms p1 +27 right, Litolff p1 +1, right->wrong 0) say what the claims do when
+  called, not what a gather writes. Unproved until round 2's real gathers. The manager filed them as page reads without asking how the rows were made.
+- FAST TIER, once: 2 failed, 16,165 passed. Both failures are the lane's: the driver test (`test_page_pass_2_378_s6a`), and `staged.wiring` (three details of
+  `Q.CLAIMED_AREA` read by nothing: `echo_score`, `echo_staff`, `text_standing`). Nothing was pushed.
+- THE OTHER LANES: 2.698's reader is called inside the existing hairpin read and had one real gather (Brahms p0, p1). 2.710's fill is called outside the driver and has
+  had no real gather: it must prove one before its final read. 2.687 decides after GATHER.
+- PROCESS LESSON: a GATHER lane needs one real gather with default settings that files its rows, before any count from a slice or a script is called a page read.
+
+## LANE 2.712, ROUND 1 (filed 2026-12-28): STAVES THAT CARRY TWO PLAYERS -- A LONE NOTE ALWAYS HAS ITS REASON PRINTED; WHERE NONE WAS READ, LOOK AGAIN AT FOUR PLACES: READS 27 FIRST LOSSES (LITOLFF 14, BRAHMS 13), CHANGES 0 OF 324 RIGHT, INVENTS 0, ON CUT-OFFS SET ON THESE SAME PAGES
+
+STAGED. Read-only: no pipeline code, no gather, no re-decide. Research: `two-players-conventions-2026-12-28.md`. Scripts and crops:
+`/private/tmp/claude-501/s/939606582134/scratchpad/l2712/` (scratch, not kept). "Ours" = the lane's own look or measurement, never put to Sean.
+
+**CAUSE.** Each mark is judged alone. When a head is refused, boxed as something else or never boxed, or an "a 2" is not read, nothing asks whether BOTH PLAYERS ARE
+ACCOUNTED FOR at that beat. The file is then left with one player and no reason, or with three notes for two players, and nobody looks again.
+**PROCESS LESSON.** Six lanes put the two-player fact to work AFTER the heads were read, to decide how many lines to write, and it gained little, because in those bars a mark was
+already missing. The fact's use is earlier: it says where a mark is missing. And a mark that stands for a player (a second stem, a rest, "a 2") is evidence for the notes.
+
+### The size (both plates)
+
+First losses + what hangs on them, over all his marks (every kind). The 12-27 night's code (Litolff 1 2 3 5 7 8 9, Brahms 1 4), another lane's arm for Brahms 5, arm t2707 for
+Brahms 14 19 25. The fresh count of last night's code (`ledger-1228`) had written no page when this was filed: restate on it.
+
+| layout of the bar | Litolff | Brahms |
+|---|---|---|
+| one line (strings and solo staves) | 81+21 of 4,323 = 2.4% | 218+52 of 3,818 = 7.1% |
+| string chords | 26+20 of 620 = 7.4% | 42+16 of 1,356 = 4.3% |
+| WIND, two heads on one stem | 104+81 of 3,694 = 5.0% | 182+43 of 3,671 = 6.1% |
+| WIND, one plays, the other rests | 27+4 of 521 = 6.0% | 2+0 of 83 = 2.4% |
+| WIND, unison with a stem each way | 6+3 of 379 = 2.4% | 4+0 of 78 = 5.1% |
+| WIND, chord and unison in one bar | 4+2 of 70 = 8.6% | 21+9 of 152 = 19.7% |
+| WIND, divided | 3+0 of 74 = 4.1% | 31+19 of 390 = 12.8% |
+| WIND, one line | 4+1 of 71 = 7.0% | 48+8 of 845 = 6.6% |
+
+On Litolff a shared staff loses about twice what a single line does. On Brahms it does not, except in divided and mixed bars.
+By kind, same reads: NOTES Litolff 3.4% in wind chords against 0.9% on one line; Brahms 2.6% against 2.5%, divided 5.7%, mixed 6.6%. TIES in wind chords 62 of 332 (18.7%) and 26 of 186
+(14.0%). RESTS Litolff one-plays bars 6 of 134; Brahms divided 10 of 41. SLURS Brahms divided 9 of 15. DYNAMICS Litolff one-plays 8 of 27 (mostly `sf` read `f`), Brahms divided 4 of 16.
+STEMS are not a kind the truth or the ledger counts, so no stem loss is given.
+Shared-staff first losses: 443. The largest single kind is the Brahms staccato (88), not a two-player cause.
+
+### The lost marks by what they share
+
+Each followed to its first cause where a record exists (Brahms 14, 19 and 25 have a written file and no record; there the cause is only what GATHER's rows show).
+
+- **A. A PLAYER IS MISSING AT THE BEAT.** Second heads, Litolff: Horns 32 E5 (boxed as a natural), Bassoons 78 Ab3 (refused, `head_cut_piece`), Flute 109 Bb5 (boxed as a fermata),
+  Oboe 102 F5 (one box across two heads; Ab5 written G5), Bassoon 102 Ab4 (boxed as a dynamic f), Oboe 168 A5 (refused, `belongs_to_a_nearer_staff`), Trumpet 278 C5 (never boxed), Flute 230 C6 (written at another beat).
+  Brahms: Bassoon 89 G3 (refused, `stem_end_ink_disagrees`), Clarinet 352 C#5, Flute 490 C6, Flute 491 C6.
+  The other player's whole rest, Litolff: Flute 160 (never boxed), Flute 284 (refused, `rest_stands_where_no_rest_hangs`), Clarinet 277 (decided, not written).
+- **B. THREE NOTES FOR TWO PLAYERS.** Litolff Flutes 55, Flute 168, Flute 241, Horn 236, Oboe 298; Brahms Horn 8 (a slid bar). Our heads against his: B5 D6 E6 for C6 E6; A5 C6 F6 for A5 E6; A5 G6 A6 for A5 A6; D5 E5 F5 for D5 F5; E5 F5 A5 for F5 A5: a head too many beside or between his two.
+- **C. THE "a 2" IS NOT READ.** 13 first losses on Brahms (+1 hanging) and 1 on Litolff: Brahms p4 Flute 73, 75, Oboe 78; p5 Flute 84, 91, Oboe 79, Clarinet 85; p14 Flute 267; p19 Flute 358, Oboe 352, Clarinet 352, Bassoon 352; p25 Flute 473, Bassoon 473; Litolff p2 Horns 59.
+  Lane 2.710 already holds a picture of "a 2" (45 copies) and refuses it, `out_of_scope / part_name_or_tempo_word`: NOBODY OWNS IT. The six "1." are in his truth; the ledger has no row for them, so their loss is not counted.
+- **D. NOT CAUSED BY TWO PLAYERS, or owned:** ties and slurs (32 + 21 tie first losses: the binding left open; 2.697 landed, 2.702-2.709); rests DECIDED AND NOT WRITTEN with no reason filed (10 rows, 5 of them on one-player or string staves: an
+  EXPORT fault of its own, [4.2]); accidentals before chord notes (2.669, 2.690); `sf` read `f` (2.694); staccatos.
+
+**What did the reader know when it lost the mark?** In A and B everything needed: the staff's name, one head read, its one stem, no rest and no word filed for the bar. In most of A the missing mark had a box or ink at its very place, under another kind or a refusal.
+**Would knowing earlier have kept the mark?** Partly, and the control says where:
+- For a black or hollow head the INK decides nearly alone. Asked of every lone head on every staff, strings too, the picture of two heads is wrong on 1 of 3,650 heads where he has one note (Brahms p5 Contrabass 82, 0.033, a one-line staff the never excludes). The fact says where to look; it is not the evidence.
+- For "a 2" the fact is what makes it readable. Asked over EVERY head, false likenesses climb to 0.60, where the weakest true ones are. Asked only where a player is missing, the best false one is 0.44.
+- For three notes the fact alone says something is wrong.
+
+### The three lines [6.8]
+
+**(1) THE SITUATION, BOTH WAYS**, by our written files against his bars: a beat on a two-player wind staff where the file holds ONE head on ONE stem, no rest for the other player, or THREE notes.
+
+| | Litolff | Brahms |
+|---|---|---|
+| his second head missing (beats) | 10 | 7 |
+| his other player's rest missing | 3 | 3 |
+| no note of his at that beat (the bar has slid) | 5 | 5 |
+| three notes for two players | 5 | 1 |
+| nothing missing (right) | 23 | 301 |
+| one head with a stem EACH WAY: never asked, all right | 168 | 40 |
+
+In his truth a lone note with no printed reason stands 0 times in 304 (convention document, rule 1), three notes 0 times in 2,203 beats.
+His "a 2" is the reason standing over 27 of the bars asked; the reader had missed 14 or more of them.
+
+**(2) THE RULE, in a musician's words (OURS, not put to Sean).** *Two players share this staff, so at every note both must be accounted for. Where one head stands on one stem and nothing says why, look again, in order: along its stem for the partner's head; low in the
+bar for the other player's whole rest; over the note for "a 2". Where three notes stand on two players, two of them are one head. What is found is written blue. What is not found is left as it is.*
+**NEVER** on a head with a stem each way; never on strings, timpani, contrabassoon or any one-player staff; never on ink a dynamic holds; never where a "1." or "a 2" already read still holds, across a system break too; never once for the whole bar (Brahms changes inside 59 bars);
+never a note, rest or word the ink does not show: a lone note with nothing found is NOT made a chord and NOT made an "a 2".
+
+**(3) THE DRY RUN**, on every case of (1). Four looks, each against the plate's own pictures:
+
+| look | reads | right cases asked | changed | invents |
+|---|---|---|---|---|
+| two touching heads: the page's own single head laid twice a space apart, against one | Litolff 5 rows (Bassoons 78, Flute 109, Oboe 102 both notes, Bassoon 102), Brahms 0 | 324 | 0 | 0 |
+| a black head farther along the stem | Litolff 2 (Horns 32, Trumpet 278), Brahms 2 (Bassoon 89, Clarinet 352) | 324 | 0 | 0 |
+| the other player's whole rest | Litolff 2 (Flute 160, 284) | 324 | 0 | 0 |
+| three notes made two by the same picture | Litolff 4 rows (Flutes 55 two, Horn 236, Oboe 298) | 0 in his truth | 0 | 0 |
+| "a 2" over the lone head | Brahms 11, Litolff 1 | bars without his "a 2": 138 | 0 | 0 |
+| **X** | **Litolff 14, Brahms 13 = 27 first losses, 13 and 2 more hanging** | | **0** | **0** |
+
+Places come out as his in every case kept, but two need care by ledger lines: Flute 109 only when placed from the written D6 (the picture alone stands a step off), Trumpet 278 only when placed from the staff (counted from our C4 on its ledger line it comes out B4).
+DROPPED FROM THE COUNT: Brahms p14 Bassoon 277. The look finds the partner G3, but our note stands at beat 2 and his at 1.5, so the added note would be wrong too.
+READ AND LEFT: Oboe 168 (sharp and natural against the heads), Flute 230 (a second), Flute 168 (a fifth), Flute 241 (an octave, two equal boxes), Clarinet 277 (0.014 under the best false rest), Horn 78, Flutes 490 and 491 (Brahms, hollow), Oboe 79, Bassoon 352 and 473 ("a 2").
+In the bars that have slid (5 + 5 beats) one look fires, Litolff Bassoon 278: his truth has that chord printed in the bar, but at another beat, so it is neither a gain nor counted as an invention. A build must hold off in a bar that does not add up.
+
+**ROUNDS.** 1: one look along the stem failed on touching hollow heads (6 of 13 left). 2: the page's own picture of two heads passed on Litolff, but its cut did not carry to Brahms (midway on Litolff is 0.04; right Brahms heads reach 0.085). 3: the picture built from the page's own SINGLE head carries both ways.
+4: "a 2". A hollow picture built for Brahms brought nothing new there, so the round stopped.
+
+**HOW FAR TO TRUST IT.** Every cut-off was chosen after seeing these pages; there is no page held out. The gaps between the best false and the weakest true case, among the beats asked: two heads 0.011 to 0.030; "a 2" 0.44 to 0.60 (true ones also at 0.44 and 0.50, left unread; Litolff Horns 59 sits exactly on 0.60, read with the Brahms picture); whole rest -0.026 to 0.131, Litolff only.
+Per [4.7] such a number may only NARROW: everything found is GUESSED, written blue. X is 27 of 960 first losses (Litolff 14 of 306, Brahms 13 of 654): a small, clean lane, not the block.
+
+### What is proposed, and how it differs
+
+**One accounting step, "both players accounted for".** GATHER, last on the page-wide pass (heads, stems, rests and words read): files the four looks as rows, decides nothing. ADJUDICATE, where the staff's name is known: asks only the unaccounted beats and writes blue. The third note is struck there too. A lone note still unexplained is counted, not marked red (on Brahms the reason may stand on an earlier system).
+Case book: yes for the ADJUDICATE half, no for the looks (a GATHER reader).
+First half-day of a lane: the "a 2" (12 of the 27), by letting 2.710's own picture speak there instead of `out_of_scope`; agree the fence with 2.710 first.
+
+- 2.439, 2.519, 2.572 place or keep voices once the heads are read. This adds the missing mark before voices are counted and changes no voice rule.
+- 2.562 says a head on another staff's lines is no voice (takes away). 2.569 traced the second player lost in EXPORT; this acts before EXPORT.
+- 2.600 finds the other player's whole rest where NO box stands; both rests here were hidden behind a box or missed by its search.
+- 2.672 / 2.697 use the chord to tie; they need both heads there. This supplies the head.
+- Probe DH: most lost rests were read, then lost by voice or height. Those are not claimed here. DM and DN sized chords and signs. DT owns the arcs.
+- Probe DF, 2.614, 2.685 PLACE heads already boxed and never add one; `dyad_head_rescue` adds only what the detector itself boxed faintly.
+
+### Questions for Sean
+
+1. Brahms p4, Flute, bar 75 (the middle bar of the crop): the "a 2" stands over the second note, after the two-note chord. The truth has it on the first beat. Is it on the second note? `.../l2712/crops/q1_brahms_p4_flute75.png`
+2. Brahms p5, Flute, bars 87-91, the start of a system: single notes with one stem, nothing printed over them until the "a 2" in bar 91. On these pages a single note for two players always has a reason printed somewhere: two stems, a rest for the other player, or "1." / "a 2" still holding from before. Would you expect that of any old score, or do engravers leave it out? `.../l2712/crops/q2_brahms_p5_flute87.png`
+
+### Not checked
+
+- The fresh loss count; last night's written files for Litolff; whether 2.687, 2.698, 2.707 or 2.710 already mend any of the 27.
+- A third publisher (none has truth). Sean's judged tiles beyond the bar truth. No test was run.
+- Stems on the 208 heads with a stem each way were read by the probe, not looked at one by one. The four "one line" Litolff Flute bars and Bassoon 153 were looked at.
+- The "1.": no picture of it exists (it was never read), so its six places are not in the dry run.
+
+## THE LEDGER RECOUNTED BY CAUSE ON PLAIN MAIN (lane 2.707 OFF), filed 2026-12-28 10:19 -- NINE OF THIRTEEN PAGES: LITOLFF 198+97 (WAS 230+115), BRAHMS 1 85+27 (WAS 96+43), BRAHMS 14 19 25 229+79 (NEW)
+
+Read-only. Files: l2710r2/arms/*.unset.musicxml (main as of run 13b, every switch at default; written by l2710r2/arm.py, a script re-decide, not a real gather). Truth: origin/main (90ae1979c). Scratch: /private/tmp/claude-501/s/939606582134/scratchpad/ledger-1228/.
+NOT COUNTED: Litolff 2 and 8, Brahms 4 and 5 (the read lock never came; no re-decide of mine ran).
+Stage and reason labels are OLDER than the files: Litolff 1 3 5 7 9 and Brahms 1 use 12-27's own mini-records (run 11 unset arm); Brahms 14 19 25 use the 12-26 night record's verdicts. The sort into causes is ours (ledger-1224/cause.py), not checked on the print.
+
+THE SCORER DOES NOT READ <staccatissimo/> (bar_truth.py, the "Not read ... staccatissimo" comment), and main writes it for a wedge; his restored truth on Brahms 14/19/25 spells staccatissimo. Counted both ways; no tree code changed. "Corrected" = the same files with <staccatissimo> renamed <staccato> in a scratch copy.
+
+### Totals (first + hanging), 12-27 restricted to the same pages
+| pages | now | 12-27 |
+|---|---|---|
+| Litolff 1 3 5 7 9 | 198+97 | 230+115 |
+| Brahms 1 | 85+27 | 96+43 |
+| Brahms 14 19 25 (new to the count) | 229+79 corrected; 318+79 as the tool scores it | not counted then |
+Per page now: Litolff p1 41+12, p3 54+23, p5 41+30, p7 24+4, p9 38+28 (12-27: 40+10, 65+28, 51+37, 29+6, 45+34). Brahms p14 82+45, p19 29+4, p25 118+30 (tool: p19 38+4, p25 198+30).
+Truth change since 12-27 is about one row: 12-27's own files scored on today's truth give 306+160 (published 307+161) on all seven Litolff pages and 159+66 (160+66) on Brahms 1 and 4.
+
+### By first cause (first+hanging; in brackets 12-27 on the same pages; corrected staccato)
+| cause | Litolff | Brahms 1 | Brahms 14-25 | all first+hanging |
+|---|---|---|---|---|
+| C04 note length | 12+13 (14+15) | 4+4 (6+9) | 16+33 | 82 |
+| C01 head placed a step or more off | 21+19 (17+14) | 2+14 (2+14) | 10+5 | 71 |
+| C13 staccato | 13+0 (13+0) | 0+0 (0+0) | 57+0 | 70 |
+| C11 slur not joined / bound otherwise | 20+0 (27+0) | 19+0 (23+0) | 19+0 | 58 |
+| C10 tie not joined | 31+0 (36+0) | 9+0 (7+0) | 14+0 | 54 |
+| C06 head not written: other refusal / never boxed | 12+19 (13+20) | 0+0 (1+2) | 7+12 | 50 |
+| C14 words | 14+0 (14+0) | 6+0 (6+0) | 26+0 | 46 |
+| C08a rest lost or wrong | 11+9 (11+9) | 4+0 (4+0) | 6+12 | 42 |
+| C15 hairpin | 0+0 (0+0) | 14+0 (14+0) | 18+0 | 32 |
+| C05 head not written: its ink taken by another mark | 7+8 (7+8) | 1+3 (2+12) | 3+4 | 26 |
+| C08b whole-bar rest written at a later beat | 2+12 (2+12) | 1+5 (1+5) | 1+5 | 26 |
+| C07a extra note written | 10+6 (10+6) | 2+0 (2+0) | 6+0 | 24 |
+| C02a sign never read | 1+0 (8+13) | 1+0 (1+0) | 14+5 | 21 |
+| C12c dynamic written where none is printed | 0+0 (3+0) | 6+0 (8+0) | 10+0 | 16 |
+| C16 slash (lane 2.623 open) | 8+0 (8+0) | 1+0 (1+0) | 5+0 | 14 |
+| C07b extra rest written | 2+0 (2+0) | 2+0 (3+0) | 6+0 | 10 |
+| C02b sign read as another sign | 4+2 (7+4) | 1+1 (1+1) | 0+0 | 8 |
+| C02d accidental not carried through a tie | 3+5 (3+7) | 0+0 (0+0) | 0+0 | 8 |
+| C12b dynamic letters miscounted | 8+0 (8+0) | 0+0 (1+0) | 0+0 | 8 |
+| C09 note written at another beat | 0+0 (0+0) | 0+0 (0+0) | 4+3 | 7 |
+| C12d dynamic not read / not written | 1+0 (3+0) | 3+0 (4+0) | 3+0 | 7 |
+| C02c sign bound to another note / left open | 3+3 (9+6) | 0+0 (0+0) | 0+0 | 6 |
+| C12a sf: the s not read | 5+0 (6+0) | 0+0 (0+0) | 1+0 | 6 |
+| C13 grace | 0+0 (0+0) | 6+0 (6+0) | 0+0 | 6 |
+| C13 trill | 3+0 (3+0) | 3+0 (3+0) | 0+0 | 6 |
+| C17 clef (lane 2.624 landing) | 3+0 (2+0) | 0+0 (0+0) | 1+0 | 4 |
+| C03 second: outside head written as the next note | 2+1 (2+1) | 0+0 (0+0) | 0+0 | 3 |
+| C13 accent | 0+0 (0+0) | 0+0 (0+0) | 2+0 | 2 |
+| C13 fermata | 2+0 (2+0) | 0+0 (0+0) | 0+0 | 2 |
+
+### Cross-cut: bars where his truth has two voices ("||") -- corrected staccato; lost = HIS first losses, rate = lost/(lost+right)
+| pages | two voices | chord on one stem ("+", no "||") | one note line |
+|---|---|---|---|
+| Litolff 1 3 5 7 9 | 30/911 3.3% | 88/3244 2.7% | 50/3642 1.4% |
+| Brahms 1 | 28/409 6.8% | 5/288 1.7% | 35/1149 3.0% |
+| Brahms 14 19 25 | 19/211 9.0% | 92/1972 4.7% | 82/1939 4.2% |
+
+All nine pages: two-voice bars hold 77 of 429 first losses (18%) and 1454 of 13336 right marks (11%); rate 5.0% against 2.9% elsewhere.
+| kind | first losses in two-voice bars | right marks in two-voice bars |
+|---|---|---|
+| rest | 14 of 25 (56%) | 222 of 1815 (12%) |
+| dynamic | 12 of 21 (57%) | 55 of 403 (14%) |
+| slur | 12 of 50 (24%) | 15 of 190 (8%) |
+| tie | 9 of 51 (18%) | 80 of 562 (14%) |
+| note | 17 of 128 (13%) | 1024 of 9651 (11%) |
+| word | 5 of 38 (13%) | 15 of 133 (11%) |
+| hairpin | 2 of 32 | -- |
+| stem slash | 0 of 14 | -- |
+Notes go with CHORDS more than with two voices: chord bars hold 87 of 128 lost notes; rate 2.0% in chord bars, 0.5% on a single line. "Stem" is not a scored kind (only the stem slash). Small counts; Brahms 14-25 rests (1 of 7) do not repeat the Litolff and Brahms 1 pattern. Per page and per plate by kind: table_sc.txt (table.txt for the tool's own staccato).
+
+### Marks whose ink touches another mark's ink
+Not counted: no saved field says so. The glyph box's `one_ink` is two boxes on ONE ink, a different fact; no box overlap was used.
+
+### Ten largest groups sharing one first cause (size = first+hanging; examples)
+```
+TEN LARGEST GROUPS
+
+44 (first 18) | C04 note length | ADJUDICATE: decided to another value | adjudicate_duration | head_and_marks | lit 14 bra1 7 bra14-25 23
+    Litolff p1 Trumpets bar 44  beat 0 C5: his 1 ours 2 (hang 0)
+    Brahms p1 Flute bar 9  beat 1.5 Ab6: his 0.5 ours 1 (hang 4)
+    Brahms p14 Oboe bar 269  beat 0 D5: his 1 ours 1.5 (hang 0)
+
+26 (first 4) | C08b whole-bar rest written at a later beat | EXPORT: written at another beat or place | export | its rest box written at another beat | lit 14 bra1 6 bra14-25 6
+    Litolff p5 Clarinet bar 163  beat 0 rest: his a rest ours B4 (hang 6)
+    Brahms p1 Horn bar 8  beat 0 rest: his a rest ours  (hang 5)
+    Brahms p14 Bassoon bar 277  beat 1 rest: his a rest ours F3+D3 (hang 5)
+
+22 (first 22) | C10 tie not joined | ADJUDICATE: arc binding left open | adjudicate_page_arc_binding | system_edge | lit 14 bra1 2 bra14-25 6
+    Litolff p1 Flutes bar 48  beat 0 D6: his tied ours not tied (hang 0)
+    Brahms p1 Horn bar 22  beat 0 C5: his tied ours not tied (hang 0)
+    Brahms p14 Violin bar 281  beat 1.5 F5: his tied ours not tied (hang 0)
+
+20 (first 14) | C07a extra note written | ADJUDICATE: kept where nothing is printed | adjudicate_notehead_is_not_a_notehead | head box (detector) kept: notehead | lit 13 bra1 1 bra14-25 6
+    Litolff p1 Horns bar 18  beat 0 E5: his none ours E5 (hang 0)
+    Brahms p1 Violin bar 8  beat 4.5 F5: his none ours F5 (hang 0)
+    Brahms p14 Bassoon bar 277  beat 2.5 G3: his none ours G3 (hang 0)
+
+20 (first 4) | C04 note length | EVALUATE: changed by a rule | reconcile_duration | bar_disagrees_with_decided | lit 0 bra1 0 bra14-25 20
+    Brahms p25 Violin bar 473  beat 2 B5: his 0.5 ours 1 (hang 4)
+    Brahms p25 Cello bar 478  beat 0 Bb2: his 0.5 ours 1 (hang 8)
+
+18 (first 18) | C15 hairpin | cannot tell from the saved record | - | no detector box of its kind; its own reader's reads are not saved | lit 0 bra1 0 bra14-25 18
+    Brahms p14 Cello bar 269  hairpin-dim #0: his hairpin-dim ours  (hang 0)
+    Brahms p14 Violin bar 276  hairpin-dim #0: his hairpin-dim ours  (hang 0)
+
+16 (first 16) | C13 staccato | GATHER: never boxed | detector | no box of its kind | lit 0 bra1 0 bra14-25 16
+    Brahms p19 Flute bar 355  staccato #0: his staccato ours  (hang 0)
+    Brahms p19 Flute bar 358  staccato #0: his staccato ours  (hang 0)
+
+15 (first 6) | C06 head not written: other refusal / never boxed | ADJUDICATE: given to another staff | adjudicate_duration | owned_by_another_staff | lit 12 bra1 0 bra14-25 3
+    Litolff p3 Violin bar 95  beat 1.5 Ab5: his Ab5 ours  (hang 2)
+    Brahms p14 Bassoon bar 263  beat 1.5 F2: his F2 ours  (hang 2)
+    Litolff p3 Oboe bar 111  beat 1.5 Bb5: his Bb5 ours  (hang 1)
+
+15 (first 15) | C11 slur not joined / bound otherwise | cannot tell from the saved record | - | the slur's ends are not named | lit 6 bra1 5 bra14-25 4
+    Litolff p3 Clarinet bar 103  seen arc beat 0 -> bar 103 beat 1: his none ours seen arc bar 103 beat 0 -> bar 103 beat 1 (hang 0)
+    Brahms p1 Bassoon bar 11  slur beat 0.5 -> bar 11 beat 2 #2: his slur bar 11 beat 0.5 -> bar 11 beat 2 ours seen arc bar 11 beat 0.5 -> bar 11 beat 2 (hang 0)
+    Brahms p14 Horn bar 277  seen arc beat 1.5 -> bar 278 beat 0: his slur ours seen arc bar 277 beat 1.5 -> bar 278 beat 0 (hang 0)
+
+12 (first 12) | C14 words | cannot tell from the saved record | - | no detector class for a word | lit 0 bra1 0 bra14-25 12
+    Brahms p14 Flute bar 267  a2 #0: his a2 ours  (hang 0)
+    Brahms p14 Violin bar 273  sempre #0: his sempre ours  (hang 0)
+
+11 (first 2) | C08a rest lost or wrong | ADJUDICATE: left open | adjudicate_unboxed_ink_is_a_rest | in_the_header | lit 0 bra1 0 bra14-25 11
+    Brahms p14 Viola bar 273  beat 1 rest: his a rest ours B4+D5 (hang 9)
+    Brahms p25 Bassoon bar 485  beat 2.5 rest: his a rest ours  (hang 0)
+
+11 (first 11) | C13 staccato | after GATHER: boxed, then lost (cannot tell where) | detector | boxed articStaccatissimoAbove | lit 0 bra1 0 bra14-25 11
+    Brahms p19 Oboe bar 357  staccato #2: his staccato ours  (hang 0)
+    Brahms p19 Oboe bar 358  staccato #0: his staccato ours  (hang 0)
+
+10 (first 6) | C04 note length | EVALUATE: changed by a rule | share_stem_value | stem_value_follows | lit 7 bra1 0 bra14-25 3
+    Litolff p1 Trumpets bar 44  beat 0 C4: his 1 ours 2 (hang 1)
+    Brahms p14 Oboe bar 269  beat 0 B5: his 1 ours 1.5 (hang 2)
+    Litolff p3 Horn bar 88  beat 0 C5: his 2 ours 3 (hang 0)
+
+10 (first 10) | C14 words | GATHER: never boxed | surya | the text reader read nothing there: no_ink | lit 5 bra1 5 bra14-25 0
+    Litolff p3 Cello bar 83  vcl #0: his vcl ours  (hang 0)
+    Brahms p1 Oboe bar 13  1 #0: his 1 ours  (hang 0)
+    Litolff p5 Cello bar 145  vcl #0: his vcl ours  (hang 0)
+```
+(The script printed more than ten; the first ten are the ask, ties at 11 and 10 follow.)
+
+### Crops looked at (ledger-1228/crops/1-6.png)
+1-3 (Flute 357, Bassoon 357, Contrabassoon 472): the wedges are plainly printed -- and led to the scorer gap above.
+4-5 (p25 Violin 473, Cello 478): eighths are printed (a beamed pair; flagged eighths); main writes a quarter, blue. 20 rows share this `bar_disagrees_with_decided` group, stage label from the older night record.
+6 (p14 Viola 273): the eighth rest is printed, just before a mid-bar treble clef; main calls it "in_the_header".
+
+### Where 2.707 would matter (main against the t2707 files, paired by cell number; nine pages)
+```
+lit 1 not right: main 53 with 2.707 52 rows differing 1
+     Horns bar 18 | beat 0 E5 | his none | main E5 wrong | 2.707 None None
+lit 3 not right: main 77 with 2.707 77 rows differing 0
+lit 5 not right: main 64 with 2.707 64 rows differing 0
+lit 7 not right: main 28 with 2.707 28 rows differing 0
+lit 9 not right: main 66 with 2.707 66 rows differing 0
+bra 1 not right: main 112 with 2.707 85 rows differing 27
+     Horn bar 8 | beat 2 C4 | his none | main C4 wrong | 2.707 None None
+     Horn bar 8 | beat 5 C4 | his none | main C4 wrong | 2.707 None None
+     Horn bar 8 | beat 0.5 rest | his none | main rest wrong | 2.707 None None
+     Horn bar 8 | beat 2 rest | his none | main rest wrong | 2.707 None None
+     Horn bar 8 | beat 3.5 C5 | his none | main C5 wrong | 2.707 None None
+     Cello bar 16 | beat 3.5 Ab2 | his none | main Ab2 wrong | 2.707 None None
+     Cello bar 16 | beat 4 Ab2 | his none | main Ab2 wrong | 2.707 None None
+     Cello bar 16 | beat 4.5 Ab2 | his none | main Ab2 wrong | 2.707 None None
+     Horn bar 8 | beat 0 C4 | his C4 | main D5 wrong | 2.707 C4 right
+     Horn bar 8 | beat 3 C4 | his C4 | main  unread | 2.707 C4 right
+     Horn bar 8 | beat 2.5 C5 | his C5 | main  unread | 2.707 C5 right
+     Cello bar 16 | beat 1.5 Ab2 | his Ab2 | main D4 wrong | 2.707 Ab2 right
+     Cello bar 16 | beat 2 Ab2 | his Ab2 | main  unread | 2.707 Ab2 right
+     Cello bar 16 | beat 2.5 Ab2 | his Ab2 | main  unread | 2.707 Ab2 right
+     Horn bar 8 | beat 0 rest | his a rest | main  unread | 2.707 1.0 right
+     Horn bar 8 | beat 1 rest | his a rest | main  unread | 2.707 0.5 right
+     Horn bar 8 | beat 1.5 rest | his 1.0 | main 0.5 wrong | 2.707 1.0 right
+     Horn bar 8 | slur beat 2.5 -> bar 8 beat 4 | his slur bar 8 beat 2.5 -> bar 8 beat 4 | main slur bar 8 beat 3 -> bar 8 beat 4 wrong | 2.707 slur bar 8 beat 2.5 -> bar 8 beat 4 right
+     Horn bar 8 | beat 0 C4 | his tied | main  unread | 2.707 tied right
+     Horn bar 8 | beat 2.5 C5 | his tied | main  unread | 2.707 tied right
+     Horn bar 8 | beat 3 C5 | his not tied | main tied wrong | 2.707 None None
+     Horn bar 8 | beat 0 C4 | his 3 | main 2 wrong | 2.707 3 right
+     Horn bar 8 | beat 3 C4 | his 1.5 | main  unread | 2.707 1.5 right
+     Horn bar 8 | beat 2.5 C5 | his 0.5 | main  unread | 2.707 0.5 right
+     Cello bar 16 | beat 1.5 Ab2 | his 0.5 | main 2 wrong | 2.707 0.5 right
+     Cello bar 16 | beat 2 Ab2 | his 0.5 | main  unread | 2.707 0.5 right
+     Cello bar 16 | beat 2.5 Ab2 | his 0.5 | main  unread | 2.707 0.5 right
+bra 14 not right: main 127 with 2.707 127 rows differing 0
+bra 19 not right: main 42 with 2.707 42 rows differing 0
+bra 25 not right: main 228 with 2.707 228 rows differing 0
+```
+
+### THE SCORER FAULT, FIXED (manager, 2026-12-28)
+
+- FAULT: `bar_truth.py` read only `<staccato/>` in our file. EXPORT writes a wedge as `<staccatissimo/>` (2.131), and his truth, whose dot and wedge are one kind in the
+  scorer, spells most of the Brahms ones staccatissimo. So every wedge we wrote right was counted lost: 89 first losses on Brahms 14, 19 and 25. It stayed hidden until his marks
+  on those pages were restored (90ae1979c). No Litolff page has a written wedge.
+- FIX: both tags are a staccato, in the two places the file is read (`_carries`); an accent is unchanged. Two new tests, 51 in the file.
+- PROOF: on the nine files the fixed scorer finds a staccato at the same notes, bar by bar, as the old scorer does on copies with the tag renamed (0 bars differ), so the
+  "corrected" figures here are what the tool now gives. Brahms 1 (112 rows) and Litolff (same file, byte for byte) do not move. The three-page Brahms count was not run again as a whole: its
+  mini-records are gone from the scratch folder.
+- WHAT IT TOUCHES: any count of Brahms staccatos on p5, p14, p19 or p25 since 90ae1979c. A wedge a lane lost or gained was invisible to its right->wrong; open lanes re-score their saved files.
+
+## LANE 2.712, THE CAUSE CHECKED AGAIN (manager, filed 2026-12-28 10:51) -- THE TWO-PLAYER STAFF IS WHERE THE 27 STAND, NOT WHY THEY ARE LOST: MISREAD HEADS, TWO UNREAD RESTS AND TWELVE UNREAD "a 2"
+
+Sean asked for the check before anything is built. Fixed scorer, plain main, nine pages (Litolff 1 3 5 7 9, Brahms 1 14 19 25), his marks only, first losses. Read-only. Script: scratch `l2712/chk.py`, `chk2.py`.
+
+- **NOTES: the loss goes with the CHORD, not with two players.** Notes standing two or more at a beat: shared staves 54 of 1,952 (2.8%), one-player staves (string chords) 16 of 284 (5.6%). One note at a beat: 9 of 506 (1.8%) and 20 of 2,162 (0.9%).
+- **TIES:** shared 38 of 446 (8.5%), one-player 13 of 167 (7.8%): no difference.
+- **THE 27 OF ROUND 1, by first cause:** 13 heads (boxed as another mark, refused, one box over two heads, never boxed, or a head too many), 2 whole rests (never boxed; refused), 12 "a 2" (a word not read).
+  None is lost by how the two players are handled. This corrects round 1's CAUSE line: "nobody asks whether both players are accounted for" says how a miss could be NOTICED, not why it happens.
+- **RESTS are the one real difference:** bars with two voices 12 of 224 (5.4%), all other bars 13 of 1,616 (0.8%). 8 of the 12 were READ and then lost or moved when the file is written (EXPORT: Litolff Oboe 159, Clarinet 163 twice, 277; Brahms 1 Bassoon 13 three times,
+  Horn 8). None of these is in the 27, and the proposed check would not bring them back. Lane 2.687 round 5 holds an EXPORT fix nearby (a bar written as one voice whose notes are numbered as two): try it on these first. Small numbers.
+- **DYNAMICS** in two-voice bars, 12 of 63 lost (19%), others 2 to 3%: `sf`, `pp` and `p` letters misread or given to the next staff; a reading fault.
+- **WHAT FOLLOWS (OURS):** no two-player build. The heads go back to the ledger under their own causes; "a 2" is a word-reading job (2.710 holds its picture and refuses it as out of scope); the 8 rests are an EXPORT job.
+
+## PROBE 2.713 (filed 2026-12-28): WHY WE WRITE WRONG NOTE LENGTHS -- A SPECK READ AS A DOT IS THE LARGEST SINGLE CAUSE ON BOTH PUBLISHERS (28 OF 82), THE RULE FOR IT IS BUILT AND OFF, AND THE ONE ANSWER THAT KEPT IT OFF IS CONTRADICTED BY HIS OWN LATER ANSWER FOR THE SAME BAR
+
+Read-only, Opus, STAGED, nothing built, no code changed. Population: the 32 first losses and 50 hanging losses of "C04 note length" in `ledger-1228/causes.sc.json`
+(section "THE LEDGER RECOUNTED BY CAUSE ON PLAIN MAIN"). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/p2713/` (`chain.txt` every row's verdicts, `groups.py`, `both.py`, `fire.py`, `arms.py` and
+`arms/`, `bd.py`, `arms2.py`, crops `L0-L3.png`, `specks4.png`, `six.png`, `bd15.png`). Every look at a crop is OURS. Verdict chains: Litolff and Brahms 1 from the ledger's own
+mini-records; Brahms 14, 19, 25 from the 12-26 night record, because their mini-records are gone.
+
+**CAUSE.** Four of the 32 first readings are a tiny blot of dirt, or the broken end of a tie, that the detector boxed as an augmentation dot. `rhythm._attached_dots` joins it to the note by
+place, the stem rule copies the longer value to the chord-mate, and the rest of the bar is written late. The rule that refuses it exists (`OMR_SPECK_IS_NOT_A_DOT`, 2.663 rule C,
+`aug_dot_join.dot_is_a_speck`) and stands OFF for one reason only: it "broke" one judged tile, Brahms p14 `glyph/14/0/1/6/3`. That note is Oboe bar 269, one of the losses counted here.
+
+**PROCESS LESSON.** A judged answer that holds a rule back is to be set against his LATER answers for the same mark before the rule is shelved. The tile (2.180, 2026-10-20: "dot 4") shows one note
+and one rest; the bar answer (2026-12-27, tile 12 of `brahms-p14`: "good") covers the whole bar as a plain quarter, eighth rest, quarter rest, eighth rest. Page 14 was not answered as bars when 2.663
+and Probe DI ran, so neither could see it. Second: the ledger names a loss after the LAST rule that signed the verdict, so 20 losses stood under "EVALUATE: changed by a rule" though no value was changed there.
+
+**THE GROUPS, BY WHAT THE ROWS SHARE** (first + hanging; the value that went wrong; ink or box)
+
+| group | Litolff | Brahms | all |
+|---|---|---|---|
+| A. a speck read as a dot (dot from a BOX; its ink never sized) -- Horn 88, Viola 167; Oboe 269, Violin 263 | 3+6 | 4+15 | 28 |
+| B. a flag or beam printed plainly, the note written without it -- ten places, five first causes, below | 4+5 | 8+20 | 37 |
+| C. another mark counted as a flag, or one flag as two -- Flute 11, Bassoon 263 (a slur end, ink); Bassoon 357, Violin 476 (the 16th-flag BOX class on a plain eighth flag) | 0 | 5+2 | 7 |
+| D. a black head read hollow by a hair (ink), copied along the stem -- Trumpets 44, Bassoon 279 | 4+2 | 0 | 6 |
+| E. a right read overwritten by the stem-mate -- Bassoon 278 | 1+0 | 0 | 1 |
+| F. a dot not read -- Horn 22 (printed); Clarinet 352 (his dotted quarter, no dot on the print by our look) | 0 | 2+0 | 2 |
+| G. a stem not joined to the upper head of a second -- Flute 491 | 0 | 1+0 | 1 |
+
+Group B is larger but is not one situation: a stem broken by wear so that the flag hangs on a loose piece (Flute 9, Cello 485, Viola 296: 14); a flag's ink held by a false rest box on the same ink (Cello 478: 9);
+a flag joined to a slur or counted "one or two" (Viola 11, Cello 491: 3); a beam not counted at a steep or second stroke (Violin 473, Bassoon 351: 7); stems not joined to the heads
+(Viola 168, 228: 4). The size and place of the ink at the stem tip does not separate the lost from the right quarters (tried: `fl.py`, `brk.py`; a white gap in the stem stands on 81 right quarters by that measure, and it misses all three broken stems).
+
+**WHO OWNS WHAT.** Lane 2.687 round 5's saved ON files (`r5/jr/`) already write five of the 32 right: Litolff Viola 168, Viola 228, Bassoon 278 Ab4; Brahms p1 Flute 11, Viola 11. They are its. It leaves the four
+speck places as they are. It has no ON file for Brahms 14, 19 or 25: Flute 491 and Cello 485 may be its too, not checked.
+
+**DOES "bar_disagrees_with_decided" BREAK [4.3]? NO.** All four notes (Brahms p25 Violin 473, Cello 478, 485, 491) WERE decided, as quarters, by ADJUDICATE (`adjudicate_duration`: `head_and_marks` three times,
+`flag_ink_in_beamless_cell` for Cello 491). `reconcile_duration` (`consequences.py`, the `shadow` landing: "the bar never moves a DECIDED note") returns the same value (`value=kept`) and only marks the note blue with the bar's eighth
+as the candidate. The bar was right and was not obeyed. The loss is the flag or beam ADJUDICATE did not read. `flag_ink_in_beamless_cell` is the one to look at: a hook SEEN but counted "one or two" is written a
+quarter, the one length a hooked note cannot have.
+
+**GROUP A, THE THREE LINES OF [6.8].**
+(1) ONE SITUATION, BOTH WAYS, all 13 truth pages (Litolff 1 2 3 5 7 8 9, Brahms 1 4 5 14 19 25), by the reader's own function: a dot box standing at a note's dot place. His dotted notes with one: 910 (Brahms 909, Litolff 1),
+the smallest dot 0.279 of a notehead across, none called a speck. His plain notes written dotted from one: 8. Six are specks, 0.098 to 0.160 of a head (Litolff Violin I 50, Bassoons 52, Horn 88, Viola 167; Brahms Oboe 269,
+Violin 263). Two are not caught: Brahms p5 Contrabass 86 (0.211, just over the cut) and Oboe 83 (0.366, a blot of a dot's size).
+(2) THE RULE: an augmentation dot is a round blot about a third of a notehead across. A speck a fifth of a head or less is dirt, or the broken end of a tie, and lengthens nothing. Never a mark of a dot's size
+refused for being small; never on one reading of the ink alone (the page's and the bar crop's must both be a speck); never from the box's size; never where the page's own head size is not read. (OURS; he has not been asked for a size.)
+(3) DRY RUN, the real path, main's own code, the switch ON against unset, one bar at a time (`case_book` light slices, all five stages, his items scored in the bar): every one of the 41 bars of
+the 13 pages that hold a speck was run (24 Litolff, 17 Brahms, three of them unanswered). Reads 6 wrong dots; 31 of his marks come right, Litolff 16 (Horn 88 +2, Viola 167 +5, Violin I 50 +7, Bassoons 52 +2) and Brahms 15 (Oboe 269 +5, Violin 263 +10),
+and all six bars are then right in every mark. Changes 0 of the 194 marks that were right in those bars; invents 0. In 34 other bars nothing written moves; in Litolff Violin 152 a right quarter loses its blue. On the ledger's own four bars all 28 losses go, and three more in Oboe 269
+that the ledger files under other causes (a rest's length, two notes written where he has none): 22 marks come right and 9 wrong writings are gone.
+
+**THE JUDGED ANSWERS.** Brahms: every page holding a judged tile was put to the rule; ten judged marks stand in a bar that holds a speck. For nine the speck is not at the mark's dot place; eight of those nine were re-decided both ways and do not change (the ninth, Brahms 26, is a tie answer), among them his dotted quarter `glyph/21/0/2/4/11`. The tenth is the 2.180 tile above: the rule
+writes a plain quarter where the tile says dotted. By the letter that is one judged answer right->wrong; by his bar answer it is wrong->right. It is his to settle. Litolff: of 215 judged answers the full-size replay can place, none stands in a bar with a speck.
+
+**THE CUT-OFF [4.7].** The fifth of a head was set in 2.660/2.663 on Litolff pages and Brahms 1 and 4, before Brahms 14, 19 and 25 were answered; it was not moved for them, and on them it catches both specks and keeps every real dot. So Breitkopf confirms a cut found
+on Litolff specks. The ink between 0.21 and 0.28 of a head is empty of real dots on these pages; raising the cut to take Contrabass 86 would be a figure set on these pages and may only narrow. A third publisher was not read here (2.663's Novello read had the switch on with two others: three changes, each right by our look).
+
+**HOW THIS DIFFERS FROM WHAT WAS TRIED.** 2.663 round 1 built the rule and dropped it for the p14 tile. Probe DI round 1 found the specks on Litolff only ("Brahms 0"), used a measure of its own that calls the p14 mark no speck, and counted reach 4. New here: Breitkopf reach (4 first, 15 hanging, on pages answered since),
+the existing function unchanged rather than a new measure, its run through the stages in every bar where it fires, and the answer that contradicts the p14 tile. Probes AP, AQ and BV (12-21 to 12-23) stand: note length as a whole is still not one situation.
+
+**ROUND 2, GROUP B: A SMALLER RULE THAT SURVIVES, BRAHMS ONLY.** Situation: the bar is too long by exactly half of one decided quarter. On the 13 truth pages that is seven notes and one rest box: four are his eighths (all Brahms 25), three are his quarters (Brahms 5: Oboe 83, Viola 89, Cello 92). So on its own the bar is NOT enough. Across both movements (12-26 night records) it happens 11 more times: by our
+look five eighths and six quarters. What separates the two kinds is whether a flag or beam was SEEN at that stem but not counted (a hook counted "one or two", a scrap of ink at the tip "too short", a beam "in doubt", or a flag box on the stem): seen on 9 of 9 eighths, on 0 of 9 quarters.
+Rule: where the bar is too long by the half of one quarter, and a flag or beam was seen on that note's own stem that could not be counted, it is an eighth, written blue. Never where nothing was seen on the stem, however well the eighth would fill the bar. This keeps [4.3]: the page supports the eighth, the bar confirms it. The value would rest on ink except where only a
+flag BOX was seen (Cello 478, 485), where the lane must read the ink under it [4.9]. Dry run of the real path with the gate opened in a scratch script only (`arms2.py`), the four bars on today's main:
+25 of his marks come right (Cello 478 +10, Cello 485 +8, Cello 491 +4, Violin 473 +3), changes 0 of 30 right, invents 0; the four quarters are decided on today's main exactly as in the night record. The two Litolff cases are both quarters and stay. It touches the gates of `one_note.refusal` (2.165), so it is his to approve; nothing here is confirmed by a second publisher. No cut-off is set on these pages.
+
+**NOTED, NOT COUNTED.** On the four truth pages outside the ledger's nine, from lane 2.687's saved UNSET files (not plain main proven): wrong lengths Litolff 2: 3, all specks; Litolff 8: 0; Brahms 4: 3; Brahms 5: 10.
+
+**NOT RUN / NOT VERIFIED.** A page read or gather with the switch ON (saved 12-26 gathers were used; EXPORT-wide effects, such as a carry into the next bar, are not seen in one-bar slices); the four uncounted pages on plain main (read-slot 2 was held by lane 2.687 all along); the slurs and ties that
+hang across the mended bars' edges; the specks beside a dynamic or a repeat; Brahms 14-25 verdict chains on today's main beyond the bars re-decided here; whether Clarinet 352's dot is on the plate.
+
+## LANE 2.713 (filed 2026-12-28): TWO DOT RULES PROVED ON BARS -- THE SPECK RULE CHANGES 25 BARS AND NO RIGHT ANSWER; THE FULL-BAR RULE ADDS ONE BAR BEYOND IT
+
+STAGED. `OMR_SPECK_IS_NOT_A_DOT` (ADJUDICATE, 2.663 rule C, rule and cut-off unchanged) and `OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT` (new, default OFF, Sean 2026-12-28; acts
+in EVALUATE, `no_dot_on_a_note_that_fills_the_bar`, because the meter is decided after the length: the length is superseded, not refused at the join). Scripts and outputs:
+`/private/tmp/claude-501/s/939606582134/scratchpad/l2713/` (`barrep.py`, `report.txt`, `bykind.py`, `full.sh`, `score/`). Night GATHER of 12-26 (dynamics not re-read with 2.694), header pages cut to the light set, the same in both arms.
+
+**CAUSE.** A speck boxed as a dot is joined to a note or rest by place; its ink was never sized. **PROCESS LESSON.** A written-file compare that lists type and onset but not dots
+reports "nothing changed" on a bar where only a dot went; compare the note element.
+
+**HIS LATER ANSWER.** Brahms p14 `14/0/1/6/3`: "Dirt" (2026-12-28) now replaces "dot 4" (2026-10-20) for scoring (`judged.item_rows`, `scored_as`); the index changed in that one row.
+
+**BARS** (every bar either rule fires on, with the bar before and after; 131 windows). Census of refused boxes, all pages: Litolff 42, Brahms 93; a join or a lone-dot look asks about 36 and 84.
+
+| | Litolff speck | Litolff full-bar | Litolff both | Brahms speck / both | Brahms full-bar |
+|---|---|---|---|---|---|
+| bars changed in the written file | 13 | 6 | 14 | 12 | 0 |
+| his truth: wrong to right | 6 | 4 | 6 | 5 | 0 |
+| his truth: unwritten to right | 10 | 0 | 10 | 10 | 0 |
+| his truth: invented items gone | 5 | 0 | 5 | 7 | 0 |
+| right to wrong or gone, truth and judged | 0 | 0 | 0 | 0 | 0 |
+
+Judged moves: Brahms `2.180-review` tile_12 wrong to right (speck); Litolff `2418-question` 31 wrong to right on the verdict (full-bar; the written file was already scored right by place, `half.` to `half`).
+Both arms, by kind: Litolff 13 lengths, 5 onsets, 2 notes newly written (p4 `4/0/8/13`), 7 blue marks removed, 7 red measure marks removed; Brahms 15 lengths, 13 onsets, 8 blue removed, 10 red measure marks removed.
+A note that shortens moves the rest of its bar to the earlier beat in every case looked at.
+
+**ONE MOVE THAT LOOKS WORSE, either rule** (Litolff p4 Horn, `4/1/0/8` to `/10`, his answers reach none of it): the blue guessed slur from the A4 in cell 9 to cell 10 is no longer written; a red unread slur
+from cell 8 to cell 9 is. The print has lower arcs at both places.
+
+**FULL-BAR RULE, REACH IN WRITTEN NOTES:** 8 notes in 5 Litolff bars (`2/0/3/3`, `3/0/4/5`, `4/1/0/3`, `4/1/0/9`, `14/0/3/9`); beyond the speck rule 2 notes in 1 bar (`14/0/3/9`). Cello 292 (`9/1/10/4/0`) is a second box on one head,
+refused by `notehead_is_not_a_notehead` (`head_cut_piece`), so it was never written. Brahms: fires nowhere. Dotted notes whose plain value is longer than the bar were left, as ruled.
+
+**LOOK AT THE REFUSED MARKS OUTSIDE THE TRUTH PAGES (ours, not Sean's).** Litolff 18: none a printed dot. Brahms 74: no printed augmentation dot lost; 4 are cut edges of a printed dot whose own full box stays
+(`0/0/6/4/2`, `6/1/3/7/11`, `7/1/2/9/12`, `23/0/1/6/19`); one is the period of "espr.". Cannot tell: 0.
+
+**FULL PAGES** (final code, unset and both rules; `full.sh`, `score.py`, `predict.py`). All six match the bar replay note for note (nothing only on the page, nothing only in the replay).
+
+| page | red bars | blue marks | notes changed | moves |
+|---|---|---|---|---|
+| Litolff p2 | 4 to 2 | 122 to 122 | 6 | truth: 6 wrong to right, 6 unwritten to right (Violin I bar 50, Bassoons 52) |
+| Litolff p3 | 6 to 5 | 187 to 187 | 2 | truth: Horn 88 C4 and C5 wrong to right; 2 dots gone |
+| Litolff p9 | 6 to 6 | 190 to 190 | 0 | byte-identical |
+| Litolff p14 | 14 to 12 | 146 to 145 | 4 | `2418-question` 31 wrong to right; 3 dots, 1 blue mark, 2 red words gone |
+| Brahms p14 | 10 to 8 | 113 to 107 | 12 | truth: 12 wrong to right, 10 unwritten to right (Oboe 269, Violin 263); `2.180-review` tile_12 wrong to right |
+| Brahms p1 (control) | 6 to 6 | 92 to 92 | 0 | byte-identical; 310 answers, none moves |
+
+**UNSET IS UNCHANGED.** Litolff p3 unset from this lane is byte-identical to the same arm script on plain `origin/main`. The saved `l2710r2` p3 unset file differs only in what its arm was given (the full slice with every page's
+headers, and dynamics re-filed with the 2.694 reader); all 851 page-3 notes agree.
+
+**CHECKS.** Symbol tests with both switches on: 671 passed, 10 failed; the 10 are `test_note_length_rules_2_686_real.py`, which fail the same way on plain `origin/main`. Registry and flag tests: 100 passed on; unset, after `a483806bb`, the three files that had failed pass.
+`staged.check` unset and on: 254 open, the same per category as `origin/main`. Default-on tree with both patches: 124 passed, check 254. The whole fast tier was not run.
+
+**LANDED** 2026-12-28, landing run 15: both rules default ON (`default-on-both.patch`; 0/false/no/off turns one off). No page read or gather in the landing.
+
+**ON THE LOSS LEDGER, BY CAUSE.** A false dot gone re-times Litolff p4 Horn cells `4/1/0/8` to `/10`: the blue guessed slur from the A4 is no longer written and a red unread slur
+stands one bar earlier. The print has arcs at both places; no answer of Sean's reaches it.
+
+**MISREAD HEADS THE FULL-BAR RULE LEAVES ALONE** (dotted wholes in 6/8, plain value longer than the bar): Brahms `22/1/2/12/6`, `25/1/0/9/10`, `10/1/13/7/1`, `11/0/0/10/9`.
+The print of `25/1/0/9/10` shows a half-note chord with two real dots (our look).
+
+**NOT CHECKED.** The whole fast tier; full pages other than the six; ties and slurs across a page break; answers outside the replayed bars (the rules do not reach them); the refused marks against Sean's own eye.
