@@ -322,6 +322,15 @@ def _sharp_uprights_too_short_enabled() -> bool:
 SHARP_UPRIGHTS_TOO_SHORT_SWITCH = Switch("OMR_SHARP_UPRIGHTS_TOO_SHORT", _sharp_uprights_too_short_enabled)
 
 
+def _one_dynamic_read_whole_enabled() -> bool:
+    """ROADMAP 2.694: `OMR_ONE_DYNAMIC_READ_WHOLE` (built OFF, an allow-list), read where it is defined, `dynamic_mark.enabled`."""
+    from . import dynamic_mark as _DMK
+    return _DMK.enabled()
+
+
+ONE_DYNAMIC_READ_WHOLE_SWITCH = Switch("OMR_ONE_DYNAMIC_READ_WHOLE", _one_dynamic_read_whole_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -430,6 +439,9 @@ class Inference(str, Enum):
     #: ROADMAP 2.690 rule 3. An alteration EVALUATE left NARROWED between the sharp a boxed sign's strokes named on two level uprights
     #: shorter than a sharp's and the other sign the detector names, collapsed to the latter. Written GUESSED (blue), both spellings carried.
     CHOOSE_SHARP_UPRIGHTS_TOO_SHORT = "choose_sharp_uprights_too_short"
+    #: ROADMAP 2.694. A dynamic printed in the gap between two staves, which ADJUDICATE left NARROWED between the staff above and the top
+    #: voice of the bar below, given to the top voice of the bar below (Sean 2026-12-26). Written GUESSED (blue), both owners carried.
+    GAP_DYNAMIC_TO_THE_PART_COMING_IN = "gap_dynamic_to_the_part_coming_in"
 
 
 #: The only prior states an inference may speak into.

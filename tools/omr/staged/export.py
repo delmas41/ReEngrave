@@ -8157,6 +8157,7 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
     unmarked partial word, +15/+30 edits, refused) is a different thing: that
     wrote the agreed prefix PLAIN; this is never plain.
     """
+    moved = _gap_dynamics_moved(rec)          # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE): {} unless INFER chose a gap owner
     for key, run in runs.items():
         for cell_index in range(run.n_measures):
             sub = f"cell/{run.page}/{run.system}/{run.staff}/{cell_index}"
@@ -8196,6 +8197,9 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
             for text in words:
                 w = by_text.get(text) or {}
                 x = w.get("x_page")
+                if moved and w.get("page_read_row") in moved:
+                    moved[w["page_read_row"]]["word"] = dict(w, text=str(text))
+                    continue                  # ROADMAP 2.694: INFER gave this gap dynamic to the bar below's top voice; written there, blue
                 _file_dynamic_letters(rec, sub, [w], str(text), ", written blue: spelled from its own ink" if w.get("ink_guess") else "")
                 if w.get("ink_guess"):
                     # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK): a word spelled from the dynamic's own ink where the boxes
@@ -8206,9 +8210,52 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
                 cell.directions.append(
                     (float(x) if x is not None else 0.0, "dynamics", str(text)))
             cell.directions.sort()
+    if moved:
+        _write_gap_dynamics_moved(rec, runs, moved)
     _relocate_dynamics_to_their_notes(rec, runs)
     _place_direction_words(rec, runs)
     _place_markings(rec, runs)
+
+
+def _gap_dynamics_moved(rec: Record) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE): the gap dynamics INFER gave to the top voice of the bar BELOW
+    (`gap_dynamic_to_the_part_coming_in`), by page-read row id -> {"to": the bar below's subject, "verdict"}. Empty where no such verdict
+    stands (the switch off, or every gap dynamic kept above): nothing then changes."""
+    out: Dict[str, Dict[str, Any]] = {}
+    for v in rec.verdicts_of(Q.DYNAMIC_GAP_OWNER):
+        if rec.verdict(Q.DYNAMIC_GAP_OWNER, v["subject"]) is not v or not (v.get("decider") or "").startswith("infer:"):
+            continue
+        for rid in v.get("value") or ():
+            out[str(rid)] = {"to": v["subject"], "verdict": v}
+    return out
+
+
+def _write_gap_dynamics_moved(rec: Record, runs: Dict[str, "StaffRun"], moved: Dict[str, Dict[str, Any]]) -> None:
+    """ROADMAP 2.694: each gap dynamic INFER moved is written ONCE, on the bar below, GUESSED (blue), carrying both owners -- never plain,
+    never on both staves. A moved mark whose word the staff above did not write (its bar fell back to the per-bar rules) is not written
+    twice: it stays where ADJUDICATE put it."""
+    by_staff = {(r.page, r.system, r.staff): r for r in runs.values()}
+    for rid, m in moved.items():
+        w = m.get("word")
+        if not w:
+            continue
+        _k, page, system, staff, cell_index = str(m["to"]).split("/")
+        run = by_staff.get((int(page), int(system), int(staff)))
+        if run is None:
+            continue
+        v = m["verdict"]
+        guess = {"stage": "INFER", "rule": v["decider"][len("infer:"):], "quantity": Q.DYNAMIC_GAP_OWNER,
+                 "chosen": {"value": w["text"], "owner": "the top voice of the bar below"},
+                 "candidates": [{"value": w["text"], "owner": "the top voice of the bar below", "support": None},
+                                {"value": w["text"], "owner": "the staff above, under which it is printed", "support": None}],
+                 "why_guessed": "printed between two staves; both owners fit (Sean 2026-12-26: it belongs to the top voice of the measure below -- generally)"}
+        if w.get("ink_guess"):
+            guess["spelling"] = w["ink_guess"]
+        cell = run.cells.setdefault(int(cell_index), Cell(run.page, run.system, run.staff, int(cell_index)))
+        _file_dynamic_letters(rec, m["to"], [w], str(w["text"]), ", written blue: a gap dynamic given to the bar below's top voice")
+        cell.directions.append((float(w.get("x_page") or 0.0), "dynamics_guess", json.dumps(
+            {"text": str(w["text"]), "guess": guess}, sort_keys=True, ensure_ascii=False)))
+        cell.directions.sort()
 
 
 def _subject_of_row(rec: Record, row_id: Any) -> Optional[str]:

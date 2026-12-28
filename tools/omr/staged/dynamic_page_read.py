@@ -552,7 +552,11 @@ def bar_reading(page_rows: Sequence[Any], letter_rows: Sequence[Any], cell_key: 
                 return None
             continue
         if d.get("kind") == "dynamic" and d.get("owner") == cell_key:
-            words.append(dict(text=str(r.value), bbox=d.get("bbox_page_px"), boxes_say=d.get("boxes_say") or "", row=r.id,
-                              letters=its_own(list(d.get("letters") or ()), d.get("bbox_page_px"))))
+            wd = dict(text=str(r.value), bbox=d.get("bbox_page_px"), boxes_say=d.get("boxes_say") or "", row=r.id,
+                      letters=its_own(list(d.get("letters") or ()), d.get("bbox_page_px")))
+            if d.get("level") is not None:
+                # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE): the mark's own level, candidates and why (rows of `dynamic_mark.file_page`)
+                wd.update(level=d.get("level"), candidates=list(d.get("candidates") or ()), why=d.get("why"))
+            words.append(wd)
     words.sort(key=lambda w: (w["bbox"] or [0])[0])
     return words
