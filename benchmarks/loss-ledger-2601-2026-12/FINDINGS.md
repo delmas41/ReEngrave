@@ -10792,3 +10792,25 @@ Opus (fresh), read-only, scratch only `/private/tmp/claude-501/s/939606582134/sc
 - NOT A LANE YET (X = 13). FIRST, at the source: the meter numerals are not claimed on the claim map (a page-wide mark that should claim
   first, CLAUDE.md [3.4]; ROADMAP 2.639 all-ink-claimed), and an ff cut by staff lines is refused by the page reader. To the loss ledger: 16
   dynamics the reader misread, 7 unread dynamics the molds missed, words with no mold (pizz., arco, a2, sempre più, espr., pesante, ten.).
+
+## LANE 2.703, ROUND 1 (filed 2026-12-27 18:05) -- THE SYSTEM-END JOIN BY INK IS BUILT OFF: LITOLFF DRY RUN READS 7 OF 10 LOST, CHANGES 0 OF 10 RIGHT, INVENTS 0; BRAHMS, THE JUDGED REPLAY AND THE REAL READ WAIT FOR THE HEAVY LOCK
+
+Opus; branch `lane-2.703` 1c222fb33 (merged with main ab53b45fc; checked by the manager); STAGED ADJUDICATE/EXPORT; fenced
+`export._join_one_pair`, `page_arc_bind.edge_to_first_note`, `one_chord.is_second`. Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/l2703/`.
+- CAUSE: across a system end the two pieces of an arc were joined by box values -- GATHER's rounded staff places, box centres, voices
+  built from boxes. One F6 read places -9 and -8, so Flutes 48 became a slur; Violin 157's D6 sat 4.7 px left of its chord by box centre,
+  so the tie became a slur. PROCESS LESSON: a dry run's tree copy was deleted while an arm still ran from it (the p2+3 arm crashed); a tree
+  copy stays until its queue ends.
+- RULE ([6.8] line 2, also in the ROADMAP row): the piece leaving a system belongs to the note its own ink ends at; it goes on to that
+  instrument's first note on the next system and, of a chord there, to the note on the same line or space; a tie when the two notes are one
+  pitch with nothing of the staff between. NEVER a note not last in its system by its ink; never when the next first bar has no note or a
+  rest first; never two heads on that line or space; never a head with no place or no ink of its own; never tie or slur by the curve's side.
+- DRY RUN (each truth page re-decided with its next page, ON beside unset): reads 7 of 10 lost (Flutes D6, F6; Oboes F5, G5; Horns D5, E5
+  bar 48; Violin D5 bar 157), 10 of 10 right kept, invented 0, no other join differed on pp 1-3, 5, 7, 8. LEFT, upstream: Cello Eb3 p3 (no
+  first note of the part on p4: part join), Violin D6 p5 (piece not bound to a note), Violin I slur p2 (binder never reached the pieces).
+  Not run: p9+10 (an existing 2.669 error on a page-10 note), Brahms p1/p4, the p2->p3 boundary.
+- INK OR BOX: chord, last/first note of the staff, line or space now from ink; still box: pairing several pieces in one part by height,
+  and the rest-before check (refuses only); `is_second` voicing still reads the box.
+- Tests: symbol set unset and ON incl. 16 new; 2.271/2.305/2.595 pinned OFF; flag/registry/counter tests pass; staged.check ON 254. None of
+  Sean's nine judged full-size Litolff ties is at a system end. NEXT: Brahms dry run, then the real read (lit 1, 5 changed; lit 7 control;
+  unset byte check), after 2.694 and 2.698 have read.
