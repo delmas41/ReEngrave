@@ -11243,6 +11243,26 @@ FINAL-CODE REPLAY, FIRST TWO PAGES (code edda31cdd, main's fixed scorer): Brahms
   first form (tall box, little ink) was dropped: many tall boxes hold one real head. `note_ink._boxes_on_the_flag_at_a_stems_end`.
 The queue was stopped after p1 and starts again on this code: bra 1, 5, 4, lit 14, 7, 9.
 
+FINAL-CODE REPLAY, SIX PAGES (code 6f9501b44, unset vs ON, main's fixed scorer 3c8f4149b, `$S/r5/jr3/`; 15:18):
+| page | right->wrong | right->gone | wrong->right | unwritten or seen->right | other |
+|---|---|---|---|---|---|
+| Brahms 1 | 0 | 0 | 9 | 7 | |
+| Brahms 5 | 0 | 0 | 15 | 30 | |
+| Brahms 4 | 0 | 0 | 5 | 8 | Horn 78: a note not written before now written, value and staccato right, pitch C3 for his D3; Clarinet 71: his slur now written, with a spare blue arc beside it |
+| Litolff 7 | 0 | 0 | 0 | 2 | |
+| Litolff 9 | 0 | 0 | 4 | 4 | |
+Judged tiles moved: 0 on all six (Litolff 14 has tiles, no bar truth). Round 4's gains hold: Litolff p7 2, p9 8, Brahms p4 13. Flute 11 -> 12 and Bassoon
+14 -> 15 are right again; p5 Viola 88's wedge is written again (still twice, wedge and dot, as unset: one mark boxed in two staves, not this lane's).
+
+EIGHT PRINTED RESTS IN TWO-VOICE BARS (asked by the coordinator; for the ledger, nothing built). Evidence `$S/r5/jr3/*.watch.json`, crops looked at.
+- Brahms p1 Horn 8: written right with the switches ON (all three rests on their beats).
+- Brahms p1 Bassoon 13 (0.5, 1, 1.5): NOT lost in EXPORT. ADJUDICATE `rest_is_not_a_rest` refuses all three real eighth rests: the first and third
+  `rest_stroke_into_a_head` (each stands just above the lower player's D-flat), the second `rest_outside_its_staff` (the upper player's rests stand above
+  the staff). They never reach the writer. Same unset and ON.
+- Litolff p9 Clarinet 277 (0): NOT lost in EXPORT. ADJUDICATE refuses the second player's whole rest `rest_is_arc_ink`; it hangs under the BOTTOM line,
+  a solid block, no curve there on the crop. VOICES then reads one voice.
+- Litolff p5 Oboe 159, Clarinet 163: page queued.
+
 PROVED ON: crops of the real places (`test_note_stems_2687.py`, 34 places, each rule with a control that fails). NOT yet on a page read: F, G, I, J, K.
 
 NEXT: `$S/r5/replay3.sh` (queued; code `$S/r5/code-frozen` = edda31cdd): bra 5, 1, lit 14, 7, 9, bra 4 (losses and the 21 gains), then bra 14, 19,
