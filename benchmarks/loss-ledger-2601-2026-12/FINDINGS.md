@@ -11189,6 +11189,139 @@ branch `lane-2.707` ebb8a0b35, switches OFF. Unset -> ON, scored against his bar
 - Litolff p5 Bassoon 146 p, Litolff p9 Flute 284 sf, Brahms p1 Oboe 9 p: 2.694's reader has a row covering the ink (Brahms Oboe 9: 1,689 of
   1,765 ink pixels) and the file holds no dynamic there. Read, then lost after GATHER; the stage that drops them is not traced yet.
 
+## SHARED LANDING RUN 14 REFUSED LANE 2.707 (filed 2026-12-28 09:36) -- A REAL GATHER NEVER RAN THE LANE'S STEPS; ITS PAGE READS HAD CALLED THEM FROM A SCRIPT
+
+- CAUSE (checked by the manager on `origin/lane-2.707` d49dd44ce): `OMR_GATHER_LEDGER` is ON, so GATHER's page-wide pass runs through `page_pass.run_page_pass`. The lane
+  put `gather_text_meter_claims` and `gather_text_word_echo_claims` only on the old `else` call lines of `gather.py`; neither name is in `page_pass.py`. The lane's arms
+  (`l2707/arm2707.py`) called both functions directly on rebuilt logs.
+- WHAT IT MEANS FOR THE NUMBERS: "LANE 2.707, ROUND 1 PAGE READS" and "LAST CHECK" (Brahms p1 +27 right, Litolff p1 +1, right->wrong 0) say what the claims do when
+  called, not what a gather writes. Unproved until round 2's real gathers. The manager filed them as page reads without asking how the rows were made.
+- FAST TIER, once: 2 failed, 16,165 passed. Both failures are the lane's: the driver test (`test_page_pass_2_378_s6a`), and `staged.wiring` (three details of
+  `Q.CLAIMED_AREA` read by nothing: `echo_score`, `echo_staff`, `text_standing`). Nothing was pushed.
+- THE OTHER LANES: 2.698's reader is called inside the existing hairpin read and had one real gather (Brahms p0, p1). 2.710's fill is called outside the driver and has
+  had no real gather: it must prove one before its final read. 2.687 decides after GATHER.
+- PROCESS LESSON: a GATHER lane needs one real gather with default settings that files its rows, before any count from a slice or a script is called a page read.
+
+## LANE 2.712, ROUND 1 (filed 2026-12-28): STAVES THAT CARRY TWO PLAYERS -- A LONE NOTE ALWAYS HAS ITS REASON PRINTED; WHERE NONE WAS READ, LOOK AGAIN AT FOUR PLACES: READS 27 FIRST LOSSES (LITOLFF 14, BRAHMS 13), CHANGES 0 OF 324 RIGHT, INVENTS 0, ON CUT-OFFS SET ON THESE SAME PAGES
+
+STAGED. Read-only: no pipeline code, no gather, no re-decide. Research: `two-players-conventions-2026-12-28.md`. Scripts and crops:
+`/private/tmp/claude-501/s/939606582134/scratchpad/l2712/` (scratch, not kept). "Ours" = the lane's own look or measurement, never put to Sean.
+
+**CAUSE.** Each mark is judged alone. When a head is refused, boxed as something else or never boxed, or an "a 2" is not read, nothing asks whether BOTH PLAYERS ARE
+ACCOUNTED FOR at that beat. The file is then left with one player and no reason, or with three notes for two players, and nobody looks again.
+**PROCESS LESSON.** Six lanes put the two-player fact to work AFTER the heads were read, to decide how many lines to write, and it gained little, because in those bars a mark was
+already missing. The fact's use is earlier: it says where a mark is missing. And a mark that stands for a player (a second stem, a rest, "a 2") is evidence for the notes.
+
+### The size (both plates)
+
+First losses + what hangs on them, over all his marks (every kind). The 12-27 night's code (Litolff 1 2 3 5 7 8 9, Brahms 1 4), another lane's arm for Brahms 5, arm t2707 for
+Brahms 14 19 25. The fresh count of last night's code (`ledger-1228`) had written no page when this was filed: restate on it.
+
+| layout of the bar | Litolff | Brahms |
+|---|---|---|
+| one line (strings and solo staves) | 81+21 of 4,323 = 2.4% | 218+52 of 3,818 = 7.1% |
+| string chords | 26+20 of 620 = 7.4% | 42+16 of 1,356 = 4.3% |
+| WIND, two heads on one stem | 104+81 of 3,694 = 5.0% | 182+43 of 3,671 = 6.1% |
+| WIND, one plays, the other rests | 27+4 of 521 = 6.0% | 2+0 of 83 = 2.4% |
+| WIND, unison with a stem each way | 6+3 of 379 = 2.4% | 4+0 of 78 = 5.1% |
+| WIND, chord and unison in one bar | 4+2 of 70 = 8.6% | 21+9 of 152 = 19.7% |
+| WIND, divided | 3+0 of 74 = 4.1% | 31+19 of 390 = 12.8% |
+| WIND, one line | 4+1 of 71 = 7.0% | 48+8 of 845 = 6.6% |
+
+On Litolff a shared staff loses about twice what a single line does. On Brahms it does not, except in divided and mixed bars.
+By kind, same reads: NOTES Litolff 3.4% in wind chords against 0.9% on one line; Brahms 2.6% against 2.5%, divided 5.7%, mixed 6.6%. TIES in wind chords 62 of 332 (18.7%) and 26 of 186
+(14.0%). RESTS Litolff one-plays bars 6 of 134; Brahms divided 10 of 41. SLURS Brahms divided 9 of 15. DYNAMICS Litolff one-plays 8 of 27 (mostly `sf` read `f`), Brahms divided 4 of 16.
+STEMS are not a kind the truth or the ledger counts, so no stem loss is given.
+Shared-staff first losses: 443. The largest single kind is the Brahms staccato (88), not a two-player cause.
+
+### The lost marks by what they share
+
+Each followed to its first cause where a record exists (Brahms 14, 19 and 25 have a written file and no record; there the cause is only what GATHER's rows show).
+
+- **A. A PLAYER IS MISSING AT THE BEAT.** Second heads, Litolff: Horns 32 E5 (boxed as a natural), Bassoons 78 Ab3 (refused, `head_cut_piece`), Flute 109 Bb5 (boxed as a fermata),
+  Oboe 102 F5 (one box across two heads; Ab5 written G5), Bassoon 102 Ab4 (boxed as a dynamic f), Oboe 168 A5 (refused, `belongs_to_a_nearer_staff`), Trumpet 278 C5 (never boxed), Flute 230 C6 (written at another beat).
+  Brahms: Bassoon 89 G3 (refused, `stem_end_ink_disagrees`), Clarinet 352 C#5, Flute 490 C6, Flute 491 C6.
+  The other player's whole rest, Litolff: Flute 160 (never boxed), Flute 284 (refused, `rest_stands_where_no_rest_hangs`), Clarinet 277 (decided, not written).
+- **B. THREE NOTES FOR TWO PLAYERS.** Litolff Flutes 55, Flute 168, Flute 241, Horn 236, Oboe 298; Brahms Horn 8 (a slid bar). Our heads against his: B5 D6 E6 for C6 E6; A5 C6 F6 for A5 E6; A5 G6 A6 for A5 A6; D5 E5 F5 for D5 F5; E5 F5 A5 for F5 A5: a head too many beside or between his two.
+- **C. THE "a 2" IS NOT READ.** 13 first losses on Brahms (+1 hanging) and 1 on Litolff: Brahms p4 Flute 73, 75, Oboe 78; p5 Flute 84, 91, Oboe 79, Clarinet 85; p14 Flute 267; p19 Flute 358, Oboe 352, Clarinet 352, Bassoon 352; p25 Flute 473, Bassoon 473; Litolff p2 Horns 59.
+  Lane 2.710 already holds a picture of "a 2" (45 copies) and refuses it, `out_of_scope / part_name_or_tempo_word`: NOBODY OWNS IT. The six "1." are in his truth; the ledger has no row for them, so their loss is not counted.
+- **D. NOT CAUSED BY TWO PLAYERS, or owned:** ties and slurs (32 + 21 tie first losses: the binding left open; 2.697 landed, 2.702-2.709); rests DECIDED AND NOT WRITTEN with no reason filed (10 rows, 5 of them on one-player or string staves: an
+  EXPORT fault of its own, [4.2]); accidentals before chord notes (2.669, 2.690); `sf` read `f` (2.694); staccatos.
+
+**What did the reader know when it lost the mark?** In A and B everything needed: the staff's name, one head read, its one stem, no rest and no word filed for the bar. In most of A the missing mark had a box or ink at its very place, under another kind or a refusal.
+**Would knowing earlier have kept the mark?** Partly, and the control says where:
+- For a black or hollow head the INK decides nearly alone. Asked of every lone head on every staff, strings too, the picture of two heads is wrong on 1 of 3,650 heads where he has one note (Brahms p5 Contrabass 82, 0.033, a one-line staff the never excludes). The fact says where to look; it is not the evidence.
+- For "a 2" the fact is what makes it readable. Asked over EVERY head, false likenesses climb to 0.60, where the weakest true ones are. Asked only where a player is missing, the best false one is 0.44.
+- For three notes the fact alone says something is wrong.
+
+### The three lines [6.8]
+
+**(1) THE SITUATION, BOTH WAYS**, by our written files against his bars: a beat on a two-player wind staff where the file holds ONE head on ONE stem, no rest for the other player, or THREE notes.
+
+| | Litolff | Brahms |
+|---|---|---|
+| his second head missing (beats) | 10 | 7 |
+| his other player's rest missing | 3 | 3 |
+| no note of his at that beat (the bar has slid) | 5 | 5 |
+| three notes for two players | 5 | 1 |
+| nothing missing (right) | 23 | 301 |
+| one head with a stem EACH WAY: never asked, all right | 168 | 40 |
+
+In his truth a lone note with no printed reason stands 0 times in 304 (convention document, rule 1), three notes 0 times in 2,203 beats.
+His "a 2" is the reason standing over 27 of the bars asked; the reader had missed 14 or more of them.
+
+**(2) THE RULE, in a musician's words (OURS, not put to Sean).** *Two players share this staff, so at every note both must be accounted for. Where one head stands on one stem and nothing says why, look again, in order: along its stem for the partner's head; low in the
+bar for the other player's whole rest; over the note for "a 2". Where three notes stand on two players, two of them are one head. What is found is written blue. What is not found is left as it is.*
+**NEVER** on a head with a stem each way; never on strings, timpani, contrabassoon or any one-player staff; never on ink a dynamic holds; never where a "1." or "a 2" already read still holds, across a system break too; never once for the whole bar (Brahms changes inside 59 bars);
+never a note, rest or word the ink does not show: a lone note with nothing found is NOT made a chord and NOT made an "a 2".
+
+**(3) THE DRY RUN**, on every case of (1). Four looks, each against the plate's own pictures:
+
+| look | reads | right cases asked | changed | invents |
+|---|---|---|---|---|
+| two touching heads: the page's own single head laid twice a space apart, against one | Litolff 5 rows (Bassoons 78, Flute 109, Oboe 102 both notes, Bassoon 102), Brahms 0 | 324 | 0 | 0 |
+| a black head farther along the stem | Litolff 2 (Horns 32, Trumpet 278), Brahms 2 (Bassoon 89, Clarinet 352) | 324 | 0 | 0 |
+| the other player's whole rest | Litolff 2 (Flute 160, 284) | 324 | 0 | 0 |
+| three notes made two by the same picture | Litolff 4 rows (Flutes 55 two, Horn 236, Oboe 298) | 0 in his truth | 0 | 0 |
+| "a 2" over the lone head | Brahms 11, Litolff 1 | bars without his "a 2": 138 | 0 | 0 |
+| **X** | **Litolff 14, Brahms 13 = 27 first losses, 13 and 2 more hanging** | | **0** | **0** |
+
+Places come out as his in every case kept, but two need care by ledger lines: Flute 109 only when placed from the written D6 (the picture alone stands a step off), Trumpet 278 only when placed from the staff (counted from our C4 on its ledger line it comes out B4).
+DROPPED FROM THE COUNT: Brahms p14 Bassoon 277. The look finds the partner G3, but our note stands at beat 2 and his at 1.5, so the added note would be wrong too.
+READ AND LEFT: Oboe 168 (sharp and natural against the heads), Flute 230 (a second), Flute 168 (a fifth), Flute 241 (an octave, two equal boxes), Clarinet 277 (0.014 under the best false rest), Horn 78, Flutes 490 and 491 (Brahms, hollow), Oboe 79, Bassoon 352 and 473 ("a 2").
+In the bars that have slid (5 + 5 beats) one look fires, Litolff Bassoon 278: his truth has that chord printed in the bar, but at another beat, so it is neither a gain nor counted as an invention. A build must hold off in a bar that does not add up.
+
+**ROUNDS.** 1: one look along the stem failed on touching hollow heads (6 of 13 left). 2: the page's own picture of two heads passed on Litolff, but its cut did not carry to Brahms (midway on Litolff is 0.04; right Brahms heads reach 0.085). 3: the picture built from the page's own SINGLE head carries both ways.
+4: "a 2". A hollow picture built for Brahms brought nothing new there, so the round stopped.
+
+**HOW FAR TO TRUST IT.** Every cut-off was chosen after seeing these pages; there is no page held out. The gaps between the best false and the weakest true case, among the beats asked: two heads 0.011 to 0.030; "a 2" 0.44 to 0.60 (true ones also at 0.44 and 0.50, left unread; Litolff Horns 59 sits exactly on 0.60, read with the Brahms picture); whole rest -0.026 to 0.131, Litolff only.
+Per [4.7] such a number may only NARROW: everything found is GUESSED, written blue. X is 27 of 960 first losses (Litolff 14 of 306, Brahms 13 of 654): a small, clean lane, not the block.
+
+### What is proposed, and how it differs
+
+**One accounting step, "both players accounted for".** GATHER, last on the page-wide pass (heads, stems, rests and words read): files the four looks as rows, decides nothing. ADJUDICATE, where the staff's name is known: asks only the unaccounted beats and writes blue. The third note is struck there too. A lone note still unexplained is counted, not marked red (on Brahms the reason may stand on an earlier system).
+Case book: yes for the ADJUDICATE half, no for the looks (a GATHER reader).
+First half-day of a lane: the "a 2" (12 of the 27), by letting 2.710's own picture speak there instead of `out_of_scope`; agree the fence with 2.710 first.
+
+- 2.439, 2.519, 2.572 place or keep voices once the heads are read. This adds the missing mark before voices are counted and changes no voice rule.
+- 2.562 says a head on another staff's lines is no voice (takes away). 2.569 traced the second player lost in EXPORT; this acts before EXPORT.
+- 2.600 finds the other player's whole rest where NO box stands; both rests here were hidden behind a box or missed by its search.
+- 2.672 / 2.697 use the chord to tie; they need both heads there. This supplies the head.
+- Probe DH: most lost rests were read, then lost by voice or height. Those are not claimed here. DM and DN sized chords and signs. DT owns the arcs.
+- Probe DF, 2.614, 2.685 PLACE heads already boxed and never add one; `dyad_head_rescue` adds only what the detector itself boxed faintly.
+
+### Questions for Sean
+
+1. Brahms p4, Flute, bar 75 (the middle bar of the crop): the "a 2" stands over the second note, after the two-note chord. The truth has it on the first beat. Is it on the second note? `.../l2712/crops/q1_brahms_p4_flute75.png`
+2. Brahms p5, Flute, bars 87-91, the start of a system: single notes with one stem, nothing printed over them until the "a 2" in bar 91. On these pages a single note for two players always has a reason printed somewhere: two stems, a rest for the other player, or "1." / "a 2" still holding from before. Would you expect that of any old score, or do engravers leave it out? `.../l2712/crops/q2_brahms_p5_flute87.png`
+
+### Not checked
+
+- The fresh loss count; last night's written files for Litolff; whether 2.687, 2.698, 2.707 or 2.710 already mend any of the 27.
+- A third publisher (none has truth). Sean's judged tiles beyond the bar truth. No test was run.
+- Stems on the 208 heads with a stem each way were read by the probe, not looked at one by one. The four "one line" Litolff Flute bars and Bassoon 153 were looked at.
+- The "1.": no picture of it exists (it was never read), so its six places are not in the dry run.
+
 ## LANE 2.698, ROUND 4 (filed 2026-12-28) -- THE HAIRPIN CLAIM NEVER TAKES ANOTHER MARK'S INK: FLUTE 8'S EIGHTHS COME BACK, THE SIX GAINS STAY
 
 Opus, isolated worktree; branch `lane-2698-hairpin` (`OMR_HAIRPIN_READ_BY_TWO_STROKES`, OFF). Scratch
