@@ -532,7 +532,7 @@ def a2():
     """REAL pixels: Brahms' own "a 2" mold (the mean of its clean copies) and seven places of the 12-26 night pages. Printed, unread, Sean's truth names
     them: p5 Flute 91 (free ink), p19 Flute 358 (its "a" broken), p5 Oboe 79 (left of its note, over the key flats), p19 Bassoon 352 (the detector boxed
     the "2" as a double sharp). Printed, on ink a "p" letter box holds: p25 Bassoon 473. Not printed: p3 Flute system 0 bar index 3 (a natural and a hollow head) and
-    p15 "legato", the best wrong places of 43 pages (`a2fix.py` in the lane's scratch)."""
+    p26 "Allegro", among the best wrong places of 43 pages (`a2fix.py` in the lane's scratch)."""
     z = np.load(A2)
     return z, json.loads(bytes(z["meta"]).decode())
 
@@ -554,12 +554,25 @@ def test_a2_printed_over_a_note_is_read(a2, name):
     assert len(fits) == 1 and "stop" not in fits[0] and fits[0]["head"] == w["head"], fits
 
 
+def test_a2_belongs_to_the_note_under_it_or_right_of_it():
+    """Never to a note left of it, and to the note under it before one beside it (Brahms p5 Clarinet 85: the chord before it, then three sixteenths)."""
+    ink = np.zeros((300, 520), bool)
+    ink[60:100, 200:290] = True                                                             # a stand-in for the marking: the binding reads only its place
+    mold = np.zeros((60, 110), np.float32)
+    mold[10:50, 10:100] = 1.0
+    lines = [140.0 + 27.25 * i for i in range(5)]
+    hs = [dict(key=k, system=0, staff=0, cell=0, x=float(x), y=float(y)) for k, x, y in (("before", 150, 80), ("under", 238, 165), ("beside", 330, 152))]
+    none = np.zeros_like(ink)
+    assert [f["head"] for f in LM.player_marks(ink, none, none, {(0, 0): lines}, mold, hs)] == ["under"]
+    assert [f["head"] for f in LM.player_marks(ink, none, none, {(0, 0): lines}, mold, [hs[0], hs[2]])] == ["beside"]
+
+
 def test_a2_a_sign_box_does_not_hide_it_but_a_letter_claim_does(a2):
     assert [f.get("stop") for f in _a2(a2, "boxed_as_a_double_sharp", held="held")[0]] == ["ink_another_mark_holds"]     # the hold the other fills use
     assert [f.get("stop") for f in _a2(a2, "a_p_box_holds_it")[0]] == ["ink_another_mark_holds"]
 
 
-@pytest.mark.parametrize("name", ["not_printed_natural_and_head", "not_printed_legato"])
+@pytest.mark.parametrize("name", ["not_printed_natural_and_head", "not_printed_allegro"])
 def test_a2_never_where_the_ink_does_not_show_it(a2, name):
     assert _a2(a2, name)[0] == [] or all("stop" in f for f in _a2(a2, name)[0])
     assert _a2(a2, name, cut=0.40)[0], "the place is asked and fits best of all wrong places: a lower cut reads it"

@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 174 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 26 gaps; 443 flag predicates; 34 record calls this map cannot resolve.
+Today: 174 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 26 gaps; 445 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -358,7 +358,7 @@ The letters p, f, sf ... under a staff.
 A printed word in the music: legato, Allegro con brio.
 
 - **found from**: box, ink, record, text
-- **readers** (GATHER): `gather.py:gather_direction_words` [text] runs; `gather.py:_direction_cells_abstain` [record] runs; `gather.py:gather_page_claims` [record] runs; `gather.py:gather_text_word_echo_claims` [ink] OFF by default; `gather.py:gather_letter_mold_fills` [ink] OFF by default; `positions.py:gather_band_positions` [box direction_band_position] OFF by default
+- **readers** (GATHER): `gather.py:gather_direction_words` [text] runs; `gather.py:_direction_cells_abstain` [record] runs; `gather.py:gather_page_claims` [record] runs; `gather.py:gather_text_word_echo_claims` [ink] OFF by default; `gather.py:gather_letter_mold_fills` [ink] OFF by default; `gather.py:gather_letter_mold_players` [ink] OFF by default; `positions.py:gather_band_positions` [box direction_band_position] OFF by default
 - **claims**: `word` (stroke-owner tier 1 of 8, claim order 4 of 13 (word_dynamic)) OWNS its ink (a later box on it is refused); off by default: `gather.py:gather_text_word_echo_claims`; `text` (stroke-owner tier 6 of 8, claim order 4 of 13 (word_dynamic)) OWNS its ink (a later box on it is refused)
 - **hands on** (facts): `direction`, `direction_band_position` (NOT-IN-USE), `direction_word`, `dynamic_page_read`, `letter_mold_fill` (ONLY-BEHIND-AN-OFF-FLAG)
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
@@ -370,7 +370,7 @@ A printed word in the music: legato, Allegro con brio.
 - **read by EXPORT** (3): `export.py:_other_mark_boxes`, `export.py:_place_direction_words`, `export.py:to_musicxml`
 - **read by tools** (1): `seen_not_written.py:_unwritten_marks`
 - **written** (declared): `<words>`: plain, blue when GUESSED, red when UNREAD.
-- **flags on its readers' paths** (as the code resolves them today): `gather.direction_text_enabled()=ON`, `letter_molds.enabled()=OFF`, `page_pass.ledger_enabled()=ON`, `positions.positions_enabled()=OFF`, `text_marks_claim.enabled()=OFF`
+- **flags on its readers' paths** (as the code resolves them today): `gather.direction_text_enabled()=ON`, `letter_molds.enabled()=OFF`, `letter_molds.players_enabled()=OFF`, `page_pass.ledger_enabled()=ON`, `positions.positions_enabled()=OFF`, `text_marks_claim.enabled()=OFF`
 - **open gaps** (1):
   - OFF_FLAG: `letter_mold_fill` is filed only by code off by default, and nothing reads it
 
@@ -917,7 +917,7 @@ Which edition and movement this is; scanned or engraved.
 - `direction_word` read by EVALUATE: `consequences.py:_marking_words`, `consequences.py:_missed_rest_witness`
 - `direction_word` read by EXPORT: `export.py:_other_mark_boxes`
 - `direction_word` read by tools: `seen_not_written.py:_unwritten_marks`
-- `direction_word` read only OFF by default: `adjudicators/text.py:_copy_refused_by_ink`, `adjudicators/text.py:_letter_mold_words`, `adjudicators/text.py:_near_miss_words`, `gather.py:gather_letter_mold_page`, `gather.py:gather_text_word_echo_claims`
+- `direction_word` read only OFF by default: `adjudicators/text.py:_copy_refused_by_ink`, `adjudicators/text.py:_letter_mold_players`, `adjudicators/text.py:_letter_mold_words`, `adjudicators/text.py:_near_miss_words`, `gather.py:gather_letter_mold_page`, `gather.py:gather_text_word_echo_claims`
 - `direction_word` belongs to: `--mark word`
 
 ### `document_identity` (Q.DOCUMENT_IDENTITY) -- LIVE
@@ -1184,7 +1184,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_box` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `inferences.py:_events_with_x`, `inferences.py:_simultaneous_heads`
 - `glyph_box` read by EXPORT: `export.py:_attach_unplaced`, `export.py:_bar_has_other_head_or_rest_box`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:_detector_view_census`, `export.py:_file_dropped_heads`, `export.py:_head_own_extent`, `export.py:_head_touches_a_letter_or_whole_rest`, `export.py:_notehead_page_boxes`, `export.py:_other_mark_boxes`, `export.py:_page_own_heads`, `export.py:_page_own_hollow_census`, `export.py:_place_notes`, `export.py:_rest_box_is_the_found_rest_or_the_next_staffs`, `export.py:_rest_twin_in_bar`, `export.py:_settle_folded_pitches`, `export.py:_step_rule_heads`, `export.py:coverage`, `export_unison.py:arc_side`
 - `glyph_box` read by tools: `chord_tie_pair.py:_PageInk.staff_of`, `ink_owner.py:_mark_claims`, `not_dropped.py:_boxes_on_claim_ink`, `seen_not_written.py:_unwritten_marks`, `seen_not_written.py:file_marks`, `trace.py:empty_claims`, `trace.py:population_of`
-- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:_sign_height_of`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`, `export.py:_system_end_note_ink`, `gather.py:_lm_held`, `gather.py:gather_letter_mold_page`, `gather.py:gather_text_meter_claims`, `gather.py:gather_text_word_echo_claims`
+- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:_sign_height_of`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`, `export.py:_system_end_note_ink`, `gather.py:_lm_heads`, `gather.py:_lm_held`, `gather.py:gather_letter_mold_page`, `gather.py:gather_text_meter_claims`, `gather.py:gather_text_word_echo_claims`
 - `glyph_box` belongs to: `--mark notehead`, `--mark arc`, `--mark hairpin`, `--mark dynamic`, `--mark box`
 
 ### `glyph_conf` (Q.GLYPH_CONF) -- LIVE
@@ -1257,7 +1257,7 @@ Which edition and movement this is; scanned or engraved.
 - `head_ink` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stroke_owner`
 - `head_ink` read by ADJUDICATE: `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/notehead_precision.py:_stem_end_box_ink_disagrees`, `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`, `adjudicators/rhythm.py:_head_ink`, `adjudicators/rhythm.py:_head_oval`, `adjudicators/rhythm.py:_slit_in_a_head_wide_oval`, `adjudicators/rhythm.py:_staccato_heads`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:_white_inside_the_head`, `adjudicators/stroke_owner.py:_false_heads`
 - `head_ink` read by EXPORT: `export.py:_head_own_extent`, `export.py:_ink_x_of_heads`, `export.py:_not_a_head_owned_elsewhere`, `export.py:_refused_head_context`
-- `head_ink` read only OFF by default: `adjudicators/aug_dot_join.py:_page_head_height`, `adjudicators/rhythm.py:_speck_head_height`
+- `head_ink` read only OFF by default: `adjudicators/aug_dot_join.py:_page_head_height`, `adjudicators/rhythm.py:_speck_head_height`, `gather.py:_lm_heads`
 - `head_ink` belongs to: `--mark notehead`
 
 ### `head_ink_is_a_rest` (Q.HEAD_INK_IS_A_REST) -- LIVE
@@ -1305,6 +1305,7 @@ Which edition and movement this is; scanned or engraved.
 - `head_stem_reach` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_notehead_is_a_whole_rest`
 - `head_stem_reach` read by GATHER: `page_owner.py:stem_reading`
 - `head_stem_reach` read by ADJUDICATE: `adjudicators/ownership.py:_stem_owner`, `adjudicators/rhythm.py:_own_stem_side`, `adjudicators/rhythm.py:_second_only_evidence`, `adjudicators/rhythm.py:_whole_rest_ink_read`
+- `head_stem_reach` read only OFF by default: `gather.py:_lm_heads`
 - `head_stem_reach` belongs to: `--mark notehead`
 
 ### `held_chord_tie` (Q.HELD_CHORD_TIE) -- LIVE
@@ -1460,10 +1461,10 @@ Which edition and movement this is; scanned or engraved.
 
 ### `letter_mold_fill` (Q.LETTER_MOLD_FILL) -- ONLY-BEHIND-AN-OFF-FLAG
 
-- `letter_mold_fill` filed OFF by default: `gather.py:gather_letter_mold_fills` (after `if not LM.enabled() or state is None or (not state.pages): return` (True by default))
-- `letter_mold_fill` abstained by (not a producer): `gather.py:gather_letter_mold_fills`
+- `letter_mold_fill` filed OFF by default: `gather.py:gather_letter_mold_players` (after `if not LM.players_enabled() or state is None or (not state.pages): return` (True by default)); `gather.py:gather_letter_mold_fills` (after `if not LM.enabled() or state is None or (not state.pages): return` (True by default))
+- `letter_mold_fill` abstained by (not a producer): `gather.py:gather_letter_mold_fills`, `gather.py:gather_letter_mold_players`
 - `letter_mold_fill` declared in `wants` (not a read): `adjudicate_direction`
-- `letter_mold_fill` read only OFF by default: `adjudicators/text.py:_letter_mold_words`
+- `letter_mold_fill` read only OFF by default: `adjudicators/text.py:_letter_mold_players`, `adjudicators/text.py:_letter_mold_words`
 - `letter_mold_fill` belongs to: `--mark dynamic`, `--mark word`
 
 ### `margin_label` (Q.MARGIN_LABEL) -- LIVE
@@ -2369,7 +2370,7 @@ none
 
 ### PRODUCER ONLY BEHIND AN OFF FLAG: a fact filed only by code that does not run by default (6)
 
-- `letter_mold_fill` is filed only by code off by default, and nothing reads it -- at `gather.py:gather_letter_mold_fills (after `if not LM.enabled() or state is None or (not state.pages): return` (True by default))`
+- `letter_mold_fill` is filed only by code off by default, and nothing reads it -- at `gather.py:gather_letter_mold_fills (after `if not LM.enabled() or state is None or (not state.pages): return` (True by default))`, `gather.py:gather_letter_mold_players (after `if not LM.players_enabled() or state is None or (not state.pages): return` (True by default))`
 - `meter_glyph_position` is filed only by code off by default, and nothing reads it -- at `positions.py:gather_meter_positions (called only from positions.py:gather_family_positions where after `if not positions_enabled(): return` (True by default))`
 - `page_beam` is filed only by code off by default, and nothing reads it -- at `page_beams.py:gather_page_beam_views (called only from page_beams.py:gather_page_beams where after `if not enabled(): return` (True by default))`, `page_beams.py:gather_page_beams (after `if not enabled(): return` (True by default))`
 - `page_beam_tip` is filed only by code off by default, and nothing reads it -- at `page_beams.py:gather_page_beams (after `if not enabled(): return` (True by default))`

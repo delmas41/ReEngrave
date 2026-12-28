@@ -959,8 +959,11 @@ def player_marks(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, staves: D
             if any(min(b["box"][2], o["box"][2]) > max(b["box"][0], o["box"][0]) and min(b["box"][3], o["box"][3]) > max(b["box"][1], o["box"][1]) for o in kept):
                 continue
             kept.append(b)
-            cx = (b["box"][0] + b["box"][2]) / 2.0
-            own = min(hs, key=lambda h: (max(b["box"][0] - h["x"], h["x"] - b["box"][2], 0.0), abs(h["x"] - cx)))
+            # its note: over it or left of it, never right of it -- so the nearest head that does not stand left of the marking,
+            # a note under it before one beside it (distance sideways counts twice)
+            bx = b["box"]
+            right = [h for h in hs if h["x"] >= bx[0] - PLAYERS_EDGE * sp] or hs
+            own = min(right, key=lambda h: math.hypot(2 * max(bx[0] - h["x"], h["x"] - bx[2], 0.0), max(bx[1] - h["y"], h["y"] - bx[3], 0.0)))
             b.update(system=k[0], staff=k[1], cell=own["cell"], head=own["key"], head_x=float(own["x"]), sp=sp)
             if b["inread"] > READ_MAX:
                 b["stop"] = "over_a_reading"
