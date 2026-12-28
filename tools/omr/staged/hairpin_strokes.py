@@ -5,18 +5,19 @@
 THE RULE, AS A MUSICIAN SAYS IT. A hairpin is two thin straight lines that meet at a point and open to one side, under its staff. It is
 still a hairpin when a slur, a beam, a stem, a barline or the next hairpin touches it. Its kind is the side it opens to; its ends are the
 point and the ends of its arms, read from the ink.
-ROUND 2 (to stand alone): near the point the two arms run together as ONE stroke -- on a long thin hairpin for many spaces -- so the lines
-meet in ink when the ink walked from the arms reaches where the lines are one arm's thickness apart, and each arm need be seen apart only
-for half of where the arms stand apart (when nearer the point they are seen joined, a thin stroke); a stem or barline crossing that joined
-stroke is set aside, not paper; a crescendo and a diminuendo printed mouth to mouth both stand, and both arms of each may be bent strokes
-(each bend stands only when its other side is the other kind's arm); an arm's end hooking into a barline is cut off, not the arm; one line
-is an arm of ONE hairpin -- of two reads sharing an arm, the more level one; an arm joined across a gap is a hypothesis, its two strokes are
-offered beside it.
-NEVER: a curve (each arm is straight from end to end, so a straight-looking stretch cut from a slur is not an arm); never two lines that
-do not meet in ink at a point; never one stroke alone; never anything shorter than three spaces (the accent floor that exists, Sean
-2026-12-26 Brahms p4 bar 68 "Accent"); never a line with a stem at both ends (a beam, `hairpin_detection.stem_joins`). Round 2's nevers:
-never a point made of a notehead or a figure (the joined arms are thin); never a level line of more than two joined pieces offered as two
-arms (a staff line); never one line the arm of two overlapping hairpins.
+ROUND 5 (each cause once, `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` "LANE 2.698, ROUND 5"). The hairpin is SEEN from its mouth to its
+point: at three quarters of its columns each arm's line has its own thin ink, or -- where the lines run together -- one stroke no thicker than
+both; the ink reaches the point. What lies over the lines (a stem, a barline, a blot, a note's or letter's box taken away before this reader
+looks) is neither ink nor paper, and an arm's own ink taken away with such a box is given back to it. A hairpin may tilt with the music: its two
+arms are judged by each other. Two hairpins printed mouth to mouth or point to point both stand, their arms bent strokes or not. Of two readings
+that want the same ink, the one more of whose length is seen stands, so the kind comes from the hairpin's own two arms.
+NEVER: one stroke of ink is never both arms; never a curve (an arm that bends more than a third of its own thickness and a hundredth of its
+length, measured on the whole line it goes on into, is a slur or a tie), so two facing slurs or straight cuts of them are never a hairpin; never
+two lines that both go on past the mouth bending and still parting (crossing slurs); never two lines drawn with different pens, with no paper
+between them at the mouth, or where one runs on past the point (a staff line); never two lines whose ink does not reach the point; never a line
+with a stem at both ends (a beam, `hairpin_detection.stem_joins`: refused and filed); never anything whose lines run under three spaces (the
+accent floor, Sean 2026-12-26 Brahms p4 bar 68 "Accent") -- such a wedge no accent box holds is handed on as seen and stays a red mark
+(`short`), never written as a hairpin or an accent and never dropped.
 
 WHOSE RULING OWNS EACH VALUE. Kind and shape: Sean 2026-11-27, "a specific symbol with thinner ink that forms a v shape on its side"; 11-27
 "Beams are thicker and are a single stroke". Length: 11-02 "Those short wedges are hairpins". Staff: 10-31 / 11-02, a hairpin is always
@@ -30,7 +31,10 @@ barline near the mouth cannot be cut by any of them. Here the arms are followed 
 strokes, each stroke is cut into its straight stretches, and two straight stretches whose lines meet at a point with ink there are a hairpin.
 
 Every number is in staff spaces and is taken from code that exists, named beside it. They were set while looking at Brahms page 1 (the
-2.661 study's prototype `hx_pairs.py`): under CLAUDE.md [4.7] a rule resting on them may only NARROW until another publisher confirms them.
+2.661 study's prototype `hx_pairs.py`), round 5's on the 43 pages of the night (Brahms 1, Litolff's Beethoven 5), and held on Novello p4/p5.
+CONVENTION (Sean's words above; page-facts "Accent or hairpin by length"): a hairpin's arms are straight and thin and meet at a point, a slur
+bends. NOT CONFIRMED: that the shares and tolerances below hold for another publisher (CLAUDE.md [4.7]). WHAT WOULD FALSIFY IT: a printed
+hairpin whose scanned arms bend past BOW_SHARE_OF_PEN and BOW_SHARE_OF_LENGTH, or two slurs that pass every never.
 """
 from __future__ import annotations
 
@@ -75,64 +79,26 @@ STRAIGHT_MAX_OFF_SP = 0.12
 PIECE_MIN_SP = 1.5
 #: the open end is at least this wide (`hairpin_detection.MIN_OPEN_SPACES`)
 MOUTH_MIN_SP = 0.5
-#: the accent floor: a hairpin is at least three spaces long (`hairpin_detection.STRAIGHT_ARMS_MIN_W_SP`; Sean 12-26 "Accent")
+#: the accent floor: a hairpin is at least three spaces long, point to mouth, in its ink (`hairpin_detection.STRAIGHT_ARMS_MIN_W_SP`; Sean
+#: 12-26 "Accent"); a shorter wedge is looked at against the page's accents (`short_wedges`)
 WHOLE_MIN_SP = 3.0
-#: the hairpin's middle line is near level (lane 2.377 `ARMS_MAX_AXIS_DEG`)
-AXIS_MAX_DEG = 8.0
-#: the lines meet within this of the arms' narrow end, or within APEX_SHARE of the length
-APEX_REACH_SP = 1.5
-APEX_SHARE = 0.4
-#: ... and an arm may reach back past where the lines meet by at most this (on a long hairpin the two arms run together into one stroke near
-#: the point, so the line fitted to the joined upper arm meets the lower one a little inside the point)
-APEX_BACK_SP = 0.5
-APEX_BACK_SHARE = 0.15                  # round 1: Brahms p1 right re-read 49 -> 53, Novello p4/p5 looked at, 0 new reads that are not hairpins
-#: the point is followed along the middle line's ink at most this far past where the lines meet (further, the ink is another mark's);
-#: on a long thin hairpin the two arms run together for longer before the point
-TIP_FOLLOW_SP = 2.0
-TIP_FOLLOW_SHARE = 0.4                  # round 1: Flute bar 8 point 1128 -> 1004 (printed 1004), Cello bar 70 (p4) +5.3 -> 0 sp
 #: a stroke that is two straight lines meeting at a corner (a `<` running into a `>`) may lend each line as an arm, only to a pair of
 #: hairpins of opposite kinds that share it (round 1: on -- the `<>` of Brahms bar 11; without the pair rule it invents two, a slur over an accent and a slur under "arco")
 MOUTH_TO_MOUTH = True
 #: a stroke cut into pieces that all lie on one line is one arm (round 1: on -- the 30-space crescendos of Brahms bar 8)
 COLLINEAR_PIECES_ARE_ONE = True
-#: the point found by walking the ink out from the arms' narrow end (round 1: OFF -- it read a tie's end and an arm as a crescendo, Brahms p4)
-POINT_BY_INK_WALK = False
-#: the point may lie as far past the arms' narrow end as the arms run together (round 1: on -- Brahms p1 right re-read 54 -> 57)
-APEX_REACH_FROM_MERGE = True
-#: ... and the point's ink is walked across a gap of at most this (a barline or stem set aside; `hairpin_detection.REACH_REJOIN_SPACES`)
-POINT_GAP_SP = 0.5
-#: the lines may meet any distance past the arms when the ink runs on unbroken to within this of where they meet (round 2: on -- Novello p4
-#: piece reads re-read 19 -> 21 of 20 places, Brahms p1 right 57 -> 58, Litolff 0 inventions)
-POINT_INK_MEETS_SP = 1.0
-#: ROUND 2 (the replacement path). The two lines meet IN INK when the ink walked from the arms' narrow end reaches a column where the two
-#: lines are no further apart than one arm's thickness -- however far past the arms that is: on a long thin hairpin the arms run together
-#: for many spaces before the point (Brahms p1 Bassoon 8, Horn 8). Scale-free: the test is the arms' own thickness, not a count of spaces.
-POINT_MEETS_BY_THICKNESS = True
-#: ... and when the arms' narrow end is itself already where the lines are one thickness apart, the arms' own ink is the point's ink
-#: (Brahms p1 Cello 12: an upper arm running on to the point)
-POINT_IN_ARM_INK = True
-#: each arm is seen apart for at least half of the stretch where the two arms stand apart (from where they are one thickness apart to the
-#: mouth), not half the whole length: where they run together they are one stroke, seen as the point's ink
-ARMS_HALF_OF_APART = True
 #: a crescendo and a diminuendo printed mouth to mouth (or point to point) share the column where they meet: two hairpins, both kept, when
 #: they share at most this much of the shorter one's width (Brahms p1 Flute 11, Viola 16)
 SHARED_END_MAX_SHARE = 0.25
 #: both arms of a hairpin may be corner lines (a `<>` printed as two bent strokes, Brahms p1 Bassoon 11): each corner line stands only
 #: when its stroke's other side is an arm of the other kind's hairpin (the pair rule, for every corner line)
 CORNER_BOTH_ARMS = True
-#: ... or the share of inked columns counts a column where a stem or barline was set aside (a vertical stroke crossing the joined arms) as
-#: ink, never as paper (Brahms p1 Cello 17)
-POINT_VERTICAL_SET_ASIDE = True
+#: ... and the two hairpins that share a corner stroke stand side by side (round 5)
+CORNERS_SIDE_BY_SIDE = True
 #: a stroke whose worst column is at its very end (an arm's end hooking into a barline, a stem or a blot) loses that end, not its middle:
 #: the straight stretch is kept whole (Brahms p1 Bassoon 15)
 TRIM_END_HOOKS = True
 HOOK_SP = 0.3
-#: one straight line is an arm of ONE hairpin: of two reads that share an arm and overlap, the one whose arms end together at its mouth,
-#: else the one lying more level along the staff (its middle line nearer level), is the hairpin; the other paired that arm with a slur's
-#: end or another mark's line (Brahms p1 Bassoon 11, Violin 11; Novello p4 a long rising line)
-SHARED_ARM_MORE_LEVEL = True
-#: ... first the one whose two arms END TOGETHER at its mouth, when the two reads differ in that by more than this
-MOUTH_TIE_SP = 0.5
 #: an arm going on behind other ink is a HYPOTHESIS: the two strokes a join was made from are offered too, beside the joined arm (a joined
 #: point stroke is not an upper arm: Novello p5) -- only for a join of at most this many strokes (0 = not offered; a long level line of
 #: many pieces is a staff line or a beam, never two arms' worth of hairpin)
@@ -153,8 +119,74 @@ JOINABLE_SP = 1.0
 JOIN_GAP_SP = 4.0
 JOIN_DEG = 1.0
 JOIN_OFF_SP = 0.12
-#: the ink at the point covers this share of the columns between the narrow end and where the lines meet
-POINT_INK_SHARE = 0.8
+#: ... two short pieces of one arm point a little differently from the scan's wander alone: their tilts may differ by this much rise over the
+#: shorter one's length (round 5, Brahms p5 Bassoon 82; JOIN_DEG alone asks a two-space piece to be truer than a pixel)
+JOIN_SHORT_OFF_SP = 0.06
+
+# ── ROUND 5 (the causes and the figures: `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`, "LANE 2.698, ROUND 5") ───────────────────────────
+#: A stroke is ONE arm, never both: two lines read from the same stroke of ink are never the two arms of one hairpin.
+ONE_STROKE_ONE_ARM = True
+#: Both arms are drawn with ONE pen: the thinner is never under half the thicker (a staff line's one-pixel remnant is not an arm).
+SAME_PEN_SHARE = 0.5
+#: At the mouth there is paper between the arms, at least one pen stroke wide (a row of ledger lines and a level line have none).
+MOUTH_PAPER = True
+#: A hairpin is SEEN from its mouth to its point: at this share of its columns each arm's line has its own thin ink, or the two run together as
+#: one stroke no thicker than both. (`seen_whole`)
+WHOLE_SHARE = 0.75
+#: ... an arm's ink is on its line within this
+WHOLE_OFF_SP = 0.12
+#: ... a stem or barline set aside, ink taken away before this reader looks (a note's or an accidental's box) and a blot covering the lines are
+#: neither ink nor paper: they are not counted either way
+SEE_THROUGH_ERASED = True
+#: ... and an arm's own ink taken away with a letter's or a note's box is given back to it (Litolff p2 Horns 62: the boxes of `f` and `p` had cut
+#: a three-space diminuendo to two)
+GIVE_BACK = True
+#: ... a stub this long is left standing long enough to carry it
+STUB_SP = 0.5
+PIECE_GIVEN_BACK_MIN_SP = 1.2
+COVERED_IS_HIDDEN = True
+#: ... and the ink reaches the point: the last column seen is where the two lines are one pen stroke apart, or nearer the point, give or take this
+TIP_MEET_SP = 0.5
+#: ... across a gap of at most this
+POINT_GAP_SP = 0.5
+#: the point is followed along the arms' ink at most this far past where the lines cross (further, the ink is another mark's)
+TIP_FOLLOW_SP = 2.0
+TIP_FOLLOW_SHARE = 0.4
+#: The two arms are judged by each other, never by level ground: a hairpin may tilt with the music. Only the page's own limit stays: steeper than
+#: this the pair is not a line under a staff (the steepest printed one on the 43 pages lies at 10 degrees).
+AXIS_MAX_DEG = 20.0
+#: An arm is STRAIGHT, a slur or tie BENDS: ink that bends more than a third of its own thickness and a hundredth of its length is a curve,
+#: measured on the arm with every stroke its own line goes on into (`_bends`, `goes_on`).
+BOW_SHARE_OF_PEN = 0.35
+BOW_SHARE_OF_LENGTH = 0.01
+#: an arm goes on into the next stroke when that starts on its line within ON_OFF_SP, turns by at most ON_DEG and begins within ON_GAP_SP
+ON_DEG = 3.0
+ON_OFF_SP = 0.1
+ON_GAP_SP = 1.0
+#: The two arms END TOGETHER at the mouth: where one goes straight on past it and the other does not, by more than this, they are two marks' lines.
+ON_MISMATCH_SP = 1.5
+#: Past a hairpin's mouth there is nothing of its own: where BOTH lines go on past it, bending and still parting, they are two slurs crossing.
+CURVES_ON = True
+CURVE_DEG = 12.0
+CURVE_OFF_SP = 0.25
+#: Of two readings that want the same ink, the one MORE of whose length is seen stands (by WHOLE_SHARE: every unseen space costs three seen ones);
+#: so the kind comes from the hairpin's own two arms, never from one arm and a slur beside it (Brahms p21 staff 1).
+SEEN_WINS = True
+#: An arm ENDS at the point: a line that runs on past it by more than this is another mark's (a staff line; a scanned arm bows, so its fitted line
+#: may cross the other's a little inside the point).
+ARM_PAST_POINT_SP = 0.5
+ARM_PAST_POINT_SHARE = 0.4
+#: The length asked of a hairpin is where its lines run, mouth to their crossing, not where the ink walked on to: an accent whose point touches a
+#: slur is still two spaces long (Brahms p5).
+FLOOR_BY_LINES = True
+#: A SHORT WEDGE (`short_wedges`): two arms meeting at a point under the three-space floor, from this length up. It is an accent no reader boxed
+#: (a boxed accent's ink is taken away before this reader looks) or a hairpin shorter than any we can tell from one; it is never read, it is
+#: handed on to stay a red mark. Never taller than an accent (the accents of the 43 pages open 1.0 to 1.3 spaces), and never one whose ink
+#: another mark already holds (the rim of a half note's box beside its ledger line: 12% of its ink or more taken, the printed wedges none).
+SHORT_MIN_SP = 1.5
+SHORT_ARM_MIN_SP = 1.0
+SHORT_OPEN_MAX_SP = 1.5
+SHORT_TAKEN_MAX_SHARE = 0.1
 
 
 @dataclass(frozen=True)
@@ -241,7 +273,7 @@ def _fit(xs: np.ndarray, ys: np.ndarray) -> Tuple[float, float, float, np.ndarra
     return float(a), float(b), float(np.sqrt((res ** 2).mean())), res
 
 
-def straight_pieces(t: Dict[str, list], sp: float) -> List[Dict[str, float]]:
+def straight_pieces(t: Dict[str, list], sp: float, shortest: float = 0.0) -> List[Dict[str, float]]:
     """A stroke cut into its STRAIGHT stretches: a slur breaks into short pieces of changing tilt; an arm stays one piece (WHOLE)."""
     xs = np.asarray(t["x"], float)
     ys = np.asarray(t["y"], float)
@@ -250,7 +282,7 @@ def straight_pieces(t: Dict[str, list], sp: float) -> List[Dict[str, float]]:
     span = xs[-1] - xs[0] + 1
 
     def rec(i: int, j: int) -> None:
-        if xs[j - 1] - xs[i] + 1 < JOINABLE_SP * sp or j - i < 6:
+        if xs[j - 1] - xs[i] + 1 < (shortest or JOINABLE_SP) * sp or j - i < 6:
             return
         a, b, rms, res = _fit(xs[i:j], ys[i:j])
         if rms <= STRAIGHT_RMS_SP * sp and res.max() <= STRAIGHT_MAX_OFF_SP * sp:
@@ -300,19 +332,22 @@ def join_arms(segs: Sequence[Dict[str, float]], sp: float) -> List[Dict[str, flo
             for j, q in enumerate(segs):
                 if i == j or q["x0"] <= p["x1"] or q["x0"] - p["x1"] > JOIN_GAP_SP * sp:
                     continue
-                if abs(np.degrees(np.arctan(p["a"])) - np.degrees(np.arctan(q["a"]))) > JOIN_DEG:
+                if abs(np.degrees(np.arctan(p["a"])) - np.degrees(np.arctan(q["a"]))) > max(
+                        JOIN_DEG, float(np.degrees(np.arctan(JOIN_SHORT_OFF_SP * sp / max(1.0, min(p["x1"] - p["x0"], q["x1"] - q["x0"])))))):
                     continue
                 xm = (p["x1"] + q["x0"]) / 2.0
                 if abs((p["a"] * xm + p["b"]) - (q["a"] * xm + q["b"])) > JOIN_OFF_SP * sp:
                     continue
                 xs = np.array([p["x0"], p["x1"], q["x0"], q["x1"]], float)
                 ys = np.array([p["a"] * p["x0"] + p["b"], p["a"] * p["x1"] + p["b"], q["a"] * q["x0"] + q["b"], q["a"] * q["x1"] + q["b"]])
-                a, b = np.polyfit(xs, ys, 1)
+                px, py = np.concatenate([p["pts"][0], q["pts"][0]]), np.concatenate([p["pts"][1], q["pts"][1]])
+                a, b = np.polyfit(px, py, 1)          # the arm's line through all its ink, never through its pieces' four ends
                 if np.abs(ys - (a * xs + b)).max() > JOIN_OFF_SP * sp:
                     continue
                 segs = [s for k, s in enumerate(segs) if k not in (i, j)] + [
                     {"x0": p["x0"], "x1": q["x1"], "a": float(a), "b": float(b), "rms": max(p["rms"], q["rms"]), "th": (p["th"] + q["th"]) / 2,
-                     "whole": True, "joined": True, "parts": p.get("parts", [p]) + q.get("parts", [q])}]
+                     "whole": True, "joined": True, "ink": p["ink"] + q["ink"],
+                     "pts": (px, py), "parts": p.get("parts", [p]) + q.get("parts", [q])}]
                 changed = True
                 break
             if changed:
@@ -328,209 +363,312 @@ def join_arms(segs: Sequence[Dict[str, float]], sp: float) -> List[Dict[str, flo
     return segs
 
 
-def _joined_share(band: np.ndarray, a: float, b: float, x_from: float, x_to: float, arm: float) -> float:
-    """the share of the columns from x_from to x_to where the ink on the line (a, b) is ONE thin stroke: ink within an arm's thickness of
-    the line, and no more than two arms' thickness of ink within two arms of it (the two arms joined, never a notehead or a figure)."""
-    h, w = band.shape
-    x0, x1 = sorted((int(round(x_from)), int(round(x_to))))
-    x0, x1 = max(0, x0), min(w - 1, x1)
-    if x1 - x0 < 2:
-        return 1.0
-    r, r2 = int(arm) + 1, int(2 * arm) + 2
-    on = 0
-    for x in range(x0, x1 + 1):
+def bow(xs: np.ndarray, ys: np.ndarray) -> float:
+    """How far a stroke bends off straight, in pixels with its sense: the height of the parabola fitted to its ink over its own length."""
+    if len(xs) < 5:
+        return 0.0
+    m, half = (xs[0] + xs[-1]) / 2.0, (xs[-1] - xs[0]) / 2.0
+    return float(np.polyfit(xs - m, ys, 2)[0] * half * half)
+
+
+def _bends(xs, ys, pen: float) -> bool:
+    """A slur's or tie's ink, never a hairpin's arm: it bends by more than about a third of its own thickness AND a hundredth of its length."""
+    h = abs(bow(xs, ys))
+    return h > BOW_SHARE_OF_PEN * pen and h > BOW_SHARE_OF_LENGTH * (xs[-1] - xs[0])
+
+
+def _hidden_columns(hidden, a, b, x0, x1):
+    """How many columns of a line's gap lie on a stem or barline set aside, or on ink taken away before this reader sees the page."""
+    h, w = hidden.shape
+    n = 0
+    for x in range(max(0, x0), min(w, x1 + 1)):
         y = int(round(a * x + b))
-        if 0 <= y < h and band[max(0, y - r):min(h, y + r + 1), x].any():
-            on += int((band[max(0, y - r2):min(h, y + r2 + 1), x] > 0).sum()) <= 2 * arm + 2
-    return on / float(x1 - x0 + 1)
+        n += bool(0 <= y < h and hidden[max(0, y - 2):y + 3, x].any())
+    return n
 
 
-def read_band(band: np.ndarray, sp: float, vertical: Optional[np.ndarray] = None) -> List[Dict[str, float]]:
-    """The hairpins of ONE staff's band (band pixels). Two straight arms, one over the other, whose lines meet at a point just past their
-    narrow end, opening to both sides of a near-level middle line, with ink at the point, are a hairpin; its kind is the side it opens to;
-    its point is followed along the ink; its mouth is the arms' wide end. One hairpin per place: the longest of the finds that share
-    columns and rows."""
+def goes_on(ink_strokes, arm, right: bool, sp: float, hidden=None, deg=None, off=None):
+    """The strokes an arm's own line goes on into past one of its ends: (how far it goes on, its ink with theirs)."""
+    d = 1 if right else -1
+    deg, off = deg or ON_DEG, off or ON_OFF_SP
+    used, px, py = set(arm["ink"]), arm["pts"][0], arm["pts"][1]
+    end0 = end = arm["x1"] if right else arm["x0"]
+    a, b = arm["a"], arm["b"]
+    while True:
+        best = None
+        for n, t in enumerate(ink_strokes):
+            if n in used:
+                continue
+            x_near, y_near = (t["x"][0], t["y"][0]) if right else (t["x"][-1], t["y"][-1])
+            gap = (x_near - end) * d
+            if hidden is not None and 1 < gap < 6 * sp:
+                gap -= _hidden_columns(hidden, a, b, int(min(end, x_near)), int(max(end, x_near)))
+            if gap < -0.3 * sp or gap > ON_GAP_SP * sp or abs(y_near - (a * x_near + b)) > off * sp or len(t["x"]) < 0.5 * sp:
+                continue
+            k = max(4, min(len(t["x"]), int(3 * sp)))
+            qx, qy = (t["x"][:k], t["y"][:k]) if right else (t["x"][-k:], t["y"][-k:])
+            a2 = np.polyfit(np.asarray(qx, float), np.asarray(qy, float), 1)[0]
+            if abs(np.degrees(np.arctan(a2) - np.arctan(a))) > max(deg, np.degrees(np.arctan(0.06 * sp / k))):
+                continue
+            if best is None or gap < best[0]:
+                best = (gap, n)
+        if best is None:
+            return abs(end - end0), px, py
+        t = ink_strokes[best[1]]
+        used.add(best[1])
+        X, Y = np.asarray(t["x"], float), np.asarray(t["y"], float)
+        px, py = (np.concatenate([px, X]), np.concatenate([py, Y])) if right else (np.concatenate([X, px]), np.concatenate([Y, py]))
+        end = float(X[-1] if right else X[0])
+        a, b = np.polyfit(X, Y, 1)
+
+
+def seen_whole(runs, hidden, A, B, cres: bool, narrow: float, wide: float, x_apex: float, arm: float, sp: float, taken=None):
+    """ROUND 5. Walks the two lines column by column from the mouth to the point and past it, on the band's own ink, and says at which columns
+    BOTH arms are seen: a thin run on each line, or -- where the lines are that close -- one run holding both and no more."""
+    w = len(runs)
+    tol = max(1.5, WHOLE_OFF_SP * sp)
+    step = -1 if cres else 1
+    gap_ok = max(2, int(round(POINT_GAP_SP * sp)))
+    length = abs(wide - x_apex)
+    last = x_apex + step * max(TIP_FOLLOW_SP * sp, TIP_FOLLOW_SHARE * length)
+    x, tip, miss, seen = int(round(wide)), None, 0, []
+    x = min(max(x, 0), w - 1)
+    while 0 <= x < w and (x - last) * step <= 0:
+        past = (x - narrow) * step > 0
+        ya, yb = A["a"] * x + A["b"], B["a"] * x + B["b"]
+        if yb < ya:
+            ya = yb = (ya + yb) / 2.0
+        a = b = False
+        # ... and, as far as where the lines cross, the ink that was taken away there with a neighbour's box (past it, that is the neighbour's)
+        for (s, e) in runs[x] + (taken[x] if taken is not None and (x - x_apex) * step <= 0 else []):
+            c, t = (s + e - 1) / 2.0, e - s
+            if t <= 1.8 * arm + 1:
+                a = a or abs(c - ya) <= tol
+                b = b or abs(c - yb) <= tol
+            if s <= ya + tol and e - 1 >= yb - tol and s >= ya - arm / 2 - tol - 1 and e - 1 <= yb + arm / 2 + tol + 1:
+                a = b = True
+        cover = COVERED_IS_HIDDEN and not (a and b) and all(
+            on or any(s <= y - arm / 2 + 1 and e - 1 >= y + arm / 2 - 1 and e - s > 1.8 * arm + 1 for (s, e) in runs[x]) for on, y in ((a, ya), (b, yb)))
+        aside = cover or hidden is not None and not (a and b) and bool(
+            hidden[max(0, int(ya - arm)):max(1, int(yb + arm) + 1), max(0, x - 1):x + 2].any())
+        if aside:
+            seen.append((x, None))
+        else:
+            seen.append((x, a and b))
+            if a and b:
+                tip, miss = x, 0
+            elif past:
+                miss += 1
+                if miss > gap_ok:
+                    break
+        x += step
+    if tip is None:
+        return None
+    cols = [(q, v) for q, v in seen if (q - tip) * step <= 0 and v is not None]
+    if not cols:
+        return None
+    return {"tip": tip, "share": sum(v for _q, v in cols) / len(cols)}
+
+
+def _give_back(p: Dict[str, float], taken, sp: float) -> Dict[str, float]:
+    """An arm's own ink that was TAKEN AWAY with a neighbour's box (a letter's, a note's) before this reader looked is the arm's: from each end the
+    arm goes on through taken ink while a thin run lies on its line. `taken` is `_col_runs` of the page's ink where, and only where, some was
+    taken. Its line is then fitted to all its ink. A letter's or a head's own ink is not thin on that line, so the arm stops there."""
+    tol, gap_ok = max(1.5, WHOLE_OFF_SP * sp), 2
+    xs, ys = list(p["pts"][0]), list(p["pts"][1])
+    n0 = len(xs)
+    for step in (-1, 1):
+        x, miss, add = int(p["x0"] if step < 0 else p["x1"]), 0, []
+        while miss <= gap_ok:
+            x += step
+            if not 0 <= x < len(taken):
+                break
+            y = p["a"] * x + p["b"]
+            hit = [(s + e - 1) / 2.0 for (s, e) in taken[x] if e - s <= 1.8 * p["th"] + 1 and abs((s + e - 1) / 2.0 - y) <= tol]
+            if hit:
+                miss = 0
+                add.append((float(x), min(hit, key=lambda c: abs(c - y))))
+            else:
+                miss += 1
+        if step < 0:
+            xs, ys = [a[0] for a in add[::-1]] + xs, [a[1] for a in add[::-1]] + ys
+        else:
+            xs, ys = xs + [a[0] for a in add], ys + [a[1] for a in add]
+    if len(xs) == n0:
+        return p
+    a, b = np.polyfit(xs, ys, 1)
+    return dict(p, given=True, a=float(a), b=float(b), x0=xs[0], x1=xs[-1], pts=(np.asarray(xs), np.asarray(ys)))
+
+
+def _overlap(f, g) -> float:
+    """the columns two finds share, as a share of the shorter one's."""
+    return (min(f["x1"], g["x1"]) - max(f["x0"], g["x0"])) / max(1.0, float(min(f["x1"] - f["x0"], g["x1"] - g["x0"])))
+
+
+def _mouth_goes_on_as_curves(ink_strokes, A, B, cres: bool, wide: float, sp: float, hidden) -> bool:
+    """Both lines go on past the mouth, one of them bending, and are still parting there: two slurs that cross, never a hairpin. (The arms of a
+    `<>` go on past the crescendo's mouth too, but there they close again.)"""
+    turn = [goes_on(ink_strokes, P, cres, sp, hidden, CURVE_DEG, CURVE_OFF_SP) for P in (A, B)]
+    if min(t[0] for t in turn) <= 0.5 * sp or not any(_bends(t[1], t[2], P["th"]) for t, P in zip(turn, (A, B))):
+        return False
+    far = min(t[0] for t in turn)
+    away = [_line_past(t, wide, 1 if cres else -1, min(far, 2 * sp)) for t in turn]
+    return bool((away[1] - away[0]) * (1 if cres else -1) > 0)
+
+
+def _line_past(t, wide: float, step: int, far: float) -> float:
+    """the slope of a line's own ink just past the mouth, over the length both lines go on."""
+    d = (t[1] - wide) * step
+    k = (d > 0) & (d <= far + 1)
+    return float(np.polyfit(t[1][k], t[2][k], 1)[0]) if k.sum() >= 4 else 0.0
+
+
+def _arms(ink_strokes, sp: float, taken=None, arm_min: float = 0.0) -> Tuple[List[Dict[str, float]], bool]:
+    """Every straight line that may be an arm, with the strokes it is made of (`ink`) and their pixels' middles (`pts`)."""
     segs: List[Dict[str, float]] = []
     corners: List[Dict[str, float]] = []
-    for n, t in enumerate(strokes(band, sp)):
-        if t["x"][-1] - t["x"][0] + 1 >= JOINABLE_SP * sp:
-            ps = straight_pieces(t, sp)
-            segs += ps
-            if MOUTH_TO_MOUTH and len(ps) == 2:
-                a, b = sorted(ps, key=lambda p: p["x0"])
-                if min(a["x1"] - a["x0"], b["x1"] - b["x0"]) + 1 >= PIECE_MIN_SP * sp and np.sign(a["a"]) != np.sign(b["a"]):
-                    corners += [dict(a, corner=n, side=0), dict(b, corner=n, side=1)]
-    segs = [p for p in join_arms(segs, sp) if p["x1"] - p["x0"] + 1 >= PIECE_MIN_SP * sp] + corners
-    h, w = band.shape
+    for n, t in enumerate(ink_strokes):
+        long_enough = t["x"][-1] - t["x"][0] + 1 >= JOINABLE_SP * sp
+        if not long_enough and (taken is None or t["x"][-1] - t["x"][0] + 1 < STUB_SP * sp):
+            continue
+        ps = straight_pieces(t, sp, 0.0 if long_enough else STUB_SP)
+        x, y = np.asarray(t["x"], float), np.asarray(t["y"], float)
+        for p in ps:
+            k = (x >= p["x0"]) & (x <= p["x1"])
+            p["ink"], p["pts"] = (n,), (x[k], y[k])
+        if not long_enough:           # a stub is an arm only by the ink given back to it
+            segs += [q for q in (_give_back(p, taken, sp) for p in ps if p["whole"]) if q["x1"] - q["x0"] + 1 >= JOINABLE_SP * sp]
+            continue
+        segs += ps
+        if MOUTH_TO_MOUTH and len(ps) == 2:
+            a, b = sorted(ps, key=lambda p: p["x0"])
+            if min(a["x1"] - a["x0"], b["x1"] - b["x0"]) + 1 >= PIECE_MIN_SP * sp and np.sign(a["a"]) != np.sign(b["a"]):
+                corners += [dict(a, corner=n, side=0), dict(b, corner=n, side=1)]
+    segs = join_arms(segs, sp)
+    if taken is not None:
+        segs = [_give_back(p, taken, sp) for p in segs]
+    return [p for p in segs if p["x1"] - p["x0"] + 1 >= (arm_min or (PIECE_GIVEN_BACK_MIN_SP if p.get("given") else PIECE_MIN_SP)) * sp] + corners, bool(corners)
+
+
+def read_band(band: np.ndarray, sp: float, vertical: Optional[np.ndarray] = None, full: Optional[np.ndarray] = None,
+              all_finds: Optional[list] = None, short: bool = False) -> List[Dict[str, float]]:
+    """The hairpins of ONE staff's band (band pixels). Two straight arms, one over the other, that open from a point: both are seen in the ink
+    the whole way from the mouth to the point. The kind is the side they open to; the ends are the point and the mouth, from the ink. One
+    hairpin per place: of the finds that want the same ink, the one more of whose length is seen. `vertical` is the stems and barlines set
+    aside, `full` the page's ink before anything was taken away (the boxes of notes, accidentals and letters), verticals set aside;
+    `all_finds` receives every find before that contest. `short`: the same reading at an accent's size, only the wedges under the floor."""
+    overlap_min, whole_min = (SHORT_ARM_MIN_SP, SHORT_MIN_SP) if short else (OVERLAP_SP, WHOLE_MIN_SP)
+    hidden, taken = vertical, None
+    if full is not None and SEE_THROUGH_ERASED:
+        gone = np.where((full > 0) & (band == 0), 255, 0).astype(np.uint8)
+        hidden = gone if vertical is None else np.maximum(vertical, gone)
+        cols = (gone > 0).any(axis=0)
+        taken = [r if c else [] for r, c in zip(_col_runs(full), cols)]
+    ink_strokes = strokes(band, sp)
+    segs, any_corner = _arms(ink_strokes, sp, taken if GIVE_BACK else None, SHORT_ARM_MIN_SP if short else 0.0)
+    w = band.shape[1]
+    runs = _col_runs(band)
     finds: List[Dict[str, float]] = []
-    for i, A in enumerate(segs):
-        for j, B in enumerate(segs):
-            if i == j or ("corner" in A and "corner" in B and (not CORNER_BOTH_ARMS or A["corner"] == B["corner"])):
+    pairs = [(A, B) for i, A in enumerate(segs) for j, B in enumerate(segs) if i != j]
+    for A, B in pairs:                  # grows while it is walked: a pair whose arms both go straight on is offered again, longer
+        if "corner" in A and "corner" in B and (not CORNER_BOTH_ARMS or A["corner"] == B["corner"]):
+            continue
+        if ONE_STROKE_ONE_ARM and set(A["ink"]) & set(B["ink"]):
+            continue
+        if min(A["th"], B["th"]) < SAME_PEN_SHARE * max(A["th"], B["th"]):
+            continue
+        lo, hi = max(A["x0"], B["x0"]), min(A["x1"], B["x1"])
+        if hi - lo < overlap_min * sp:
+            continue
+        mid = (lo + hi) / 2.0
+        if not (A["a"] * mid + A["b"] < B["a"] * mid + B["b"]):          # A is the upper arm
+            continue
+        opening = B["a"] - A["a"]
+        if abs(opening) < 1e-4 or abs(np.degrees(np.arctan((A["a"] + B["a"]) / 2.0))) > AXIS_MAX_DEG:
+            continue
+        cres = opening > 0
+        toward = -1 if cres else 1                                       # the way from the mouth to the point
+        x_apex = (A["b"] - B["b"]) / opening
+        u0, u1 = min(A["x0"], B["x0"]), max(A["x1"], B["x1"])
+        narrow, wide = (u0, u1) if cres else (u1, u0)
+        if (x_apex - wide) * toward <= 0:                                # the lines cross outside the mouth: they do not open this way
+            continue
+        if (narrow - x_apex) * toward > max(ARM_PAST_POINT_SP * sp, ARM_PAST_POINT_SHARE * abs(wide - x_apex)):
+            continue                                                     # one line runs on past the point: not an arm
+        arm = (A["th"] + B["th"]) / 2.0
+        mouth = abs((B["a"] * wide + B["b"]) - (A["a"] * wide + A["b"])) + arm
+        if mouth < max(MOUTH_MIN_SP * sp, 2 * arm if MOUTH_PAPER else 0.0):
+            continue
+        seen = seen_whole(runs, hidden, A, B, cres, narrow, wide, x_apex, arm, sp, taken if GIVE_BACK else None)
+        if seen is None or seen["share"] < WHOLE_SHARE:
+            continue
+        tip = seen["tip"]
+        if (tip - (x_apex - toward * arm / abs(opening))) * toward < -TIP_MEET_SP * sp:      # the ink stops before the lines meet
+            continue
+        on, back = ([goes_on(ink_strokes, P, right, sp, hidden) for P in (A, B)] for right in (cres, not cres))
+        if any(_bends(P["pts"][0], P["pts"][1], P["th"]) for P in (A, B)) or \
+                any(_bends(o[1], o[2], P["th"]) for o, P in zip(on + back, (A, B, A, B))):
+            continue
+        if CURVES_ON and _mouth_goes_on_as_curves(ink_strokes, A, B, cres, wide, sp, hidden):
+            continue
+        longest, shortest = max(on[0][0], on[1][0]), min(on[0][0], on[1][0])
+        if longest > 0.5 * sp and not (A.get("ext") or B.get("ext")):
+            ends = [(P["x1"] if cres else -P["x0"]) + o[0] for P, o in zip((A, B), on)]
+            if shortest <= 0.5 * sp and abs(ends[0] - ends[1]) > ON_MISMATCH_SP * sp:
                 continue
-            lo, hi = max(A["x0"], B["x0"]), min(A["x1"], B["x1"])
-            if hi - lo < OVERLAP_SP * sp:
-                continue
-            mid = (lo + hi) / 2.0
-            if not (A["a"] * mid + A["b"] < B["a"] * mid + B["b"]):          # A is the upper arm
-                continue
-            opening = B["a"] - A["a"]
-            if abs(opening) < 1e-4:
-                continue
-            st, sb = A["a"], B["a"]
-            axis = (st + sb) / 2.0
-            if abs(np.degrees(np.arctan(axis))) > AXIS_MAX_DEG:
-                continue
-            if not (np.sign(sb) != np.sign(st) or min(abs(sb), abs(st)) < 0.25 * abs(opening)):
-                continue
-            x_apex = (A["b"] - B["b"]) / opening
-            cres = opening > 0
-            u0, u1 = min(A["x0"], B["x0"]), max(A["x1"], B["x1"])
-            narrow, wide = (u0, u1) if cres else (u1, u0)
-            beyond = (narrow - x_apex) if cres else (x_apex - narrow)
-            length = abs(wide - x_apex)
-            if beyond < -max(APEX_BACK_SP * sp, APEX_BACK_SHARE * length):      # an arm reaching back past the point: only along the point's own ink
-                continue
-            if length < WHOLE_MIN_SP * sp:
-                continue
-            arm = (A["th"] + B["th"]) / 2.0
-            reach = max(APEX_REACH_SP * sp, APEX_SHARE * length)
-            if APEX_REACH_FROM_MERGE:
-                # near the point the two arms are closer than one arm's thickness and run together as ONE stroke: they are seen apart only
-                # from where they are a thickness apart, so the lines may meet that far (and half a space) beyond the arms' narrow end
-                reach = max(reach, arm / abs(opening) + 0.5 * sp)
-            if beyond > reach and POINT_INK_MEETS_SP > 0:
-                # ... or further, when the ink between the arms runs on unbroken from their narrow end to within POINT_INK_MEETS_SP of where
-                # the lines meet (a long thin hairpin whose arms run together for several spaces: Novello)
-                _r, _mb, _st = int((A["th"] + B["th"]) / 2.0) + 1, (A["b"] + B["b"]) / 2.0, (-1 if cres else 1)
-                _gap, _miss, _x, _end = max(2, int(round(POINT_GAP_SP * sp))), 0, int(round(narrow)), int(round(narrow))
-                while 0 <= _x + _st < w and _miss <= _gap:
-                    _x += _st
-                    _yc = int(round(axis * _x + _mb))
-                    if 0 <= _yc < h and band[max(0, _yc - _r):min(h, _yc + _r + 1), _x].any():
-                        _miss, _end = 0, _x
-                    else:
-                        _miss += 1
-                if abs(_end - x_apex) <= POINT_INK_MEETS_SP * sp:
-                    reach = beyond
-                elif POINT_MEETS_BY_THICKNESS and (_end - (x_apex + (arm / abs(opening)) * (1 if cres else -1))) * _st >= 0:
-                    reach = beyond          # the ink runs on from the arms to where the two lines are one arm's thickness apart
-            if beyond > reach:
-                continue
-            apart = length
-            if ARMS_HALF_OF_APART:
-                # ... only where, nearer the point than that, the two arms ARE seen joined: a thin stroke on the middle line over the half of
-                # that stretch nearest the arms (a notehead or a figure there is not the joined arms)
-                _xm = x_apex + (arm / abs(opening)) * (1 if cres else -1)
-                if _joined_share(band, (A["a"] + B["a"]) / 2.0, (A["b"] + B["b"]) / 2.0, _xm, (_xm + x_apex) / 2.0, arm) >= POINT_INK_SHARE:
-                    apart = min(length, max(0.0, abs(wide - x_apex) - arm / abs(opening)))
-            if min(A["x1"] - A["x0"], B["x1"] - B["x0"]) < 0.5 * apart:
-                continue
-            mouth = abs((sb * wide + B["b"]) - (st * wide + A["b"])) + arm
-            if mouth < MOUTH_MIN_SP * sp:
-                continue
-            r = int(arm) + 1
-            mid_b = (A["b"] + B["b"]) / 2.0
-            if POINT_BY_INK_WALK:
-                # the point is where its ink ends: from the arms' narrow end, walk outward along the middle line while the ink goes on; the
-                # two lines must meet IN INK -- the walk reaches the column where the arms come within one arm's thickness of each other
-                step = -1 if cres else 1
-                x_meet = x_apex - step * (arm / abs(opening))          # where the two lines are one arm's thickness apart
-                tip, miss, x = int(round(narrow)), 0, int(round(narrow))
-                while 0 <= x + step < w and miss <= 2:
-                    x += step
-                    yc = int(round(axis * x + mid_b))
-                    if 0 <= yc < h and band[max(0, yc - r):min(h, yc + r + 1), x].any():
-                        miss, tip = 0, x
-                    else:
-                        miss += 1
-                if (tip - x_meet) * step < -1:                         # the ink stops before the lines meet: two lines not joined at a point
-                    continue
-                if (tip - x_apex) * step > max(TIP_FOLLOW_SP * sp, TIP_FOLLOW_SHARE * length):
-                    tip = int(round(x_apex))                           # ink that goes on far past the point is another mark's
-            else:
-                # ink at the point: from the narrow end to where the lines meet, the joined arms lie on the middle line
-                x_from = x_apex
-                if APEX_REACH_FROM_MERGE:
-                    # ... from the narrow end to where the lines are one arm's thickness apart (nearer the point than that they are one stroke,
-                    # and a line fitted to a scanned arm that bows a little meets the other a little beyond the real point)
-                    x_meet = x_apex + (arm / abs(opening)) * (1 if cres else -1)
-                    if (narrow - x_meet) * (1 if cres else -1) > 0:
-                        x_from = x_meet
-                    elif POINT_IN_ARM_INK:
-                        x_from = narrow             # the arms' own ink already reaches where the lines are one thickness apart
-                a_x, b_x = sorted((int(round(x_from)), int(round(narrow))))
-                a_x, b_x = max(0, a_x), min(w - 1, b_x)
-                if b_x - a_x >= 2:
-                    on = 0
-                    for x in range(a_x, b_x + 1):
-                        yc = int(round(axis * x + mid_b))
-                        _here = bool(0 <= yc < h and band[max(0, yc - r):min(h, yc + r + 1), x].any())
-                        on += bool(_here or (0 <= yc < h and POINT_VERTICAL_SET_ASIDE and vertical is not None and
-                                             vertical[max(0, yc - r):min(h, yc + r + 1), x].any()))
-                    if on / float(b_x - a_x + 1) < POINT_INK_SHARE:
-                        continue
-                # the point followed along the ink, never far past where the lines meet (ink that goes on is another mark's)
-                x_start = narrow if APEX_REACH_FROM_MERGE else x_apex     # the point is the end of the ink walked from the arms, never paper
-                tip, step, miss, x = int(round(x_start)), (-1 if cres else 1), 0, int(round(x_start))
-                gap_ok = max(2, int(round(POINT_GAP_SP * sp))) if APEX_REACH_FROM_MERGE else 2    # a stem or barline set aside leaves a gap
-                while 0 <= x + step < w and miss <= gap_ok:
-                    x += step
-                    yc = int(round(axis * x + mid_b))
-                    if 0 <= yc < h and band[max(0, yc - r):min(h, yc + r + 1), x].any():
-                        miss, tip = 0, x
-                    else:
-                        miss += 1
-                if abs(tip - x_apex) > max(TIP_FOLLOW_SP * sp, TIP_FOLLOW_SHARE * length):
-                    tip = int(round(x_apex))
-            xa, xb = ((max(0, min(tip, int(narrow))), int(wide)) if cres else (int(wide), min(w - 1, max(tip, int(narrow)))))
-            xx = np.array([xa, xb], float)
-            y0 = float(np.min(st * xx + A["b"])) - arm / 2
-            y1 = float(np.max(sb * xx + B["b"])) + arm / 2
-            finds.append({"kind": "crescendo" if cres else "diminuendo", "x0": xa, "x1": xb, "y0": int(y0), "y1": int(np.ceil(y1)),
-                          "open": mouth / sp, "len": length / sp, "rms": max(A["rms"], B["rms"]),
-                          "arms": ((A["a"], A["b"]), (B["a"], B["b"])), "apex": float(x_apex),
-                          "corner": next(((P["corner"], P["side"]) for P in (A, B) if "corner" in P), None),
-                          "corners": [(P["corner"], P["side"]) for P in (A, B) if "corner" in P],
-                          "mouth_ends": abs((A["x1"] - B["x1"]) if cres else (A["x0"] - B["x0"]))})
-    if corners:
-        # a corner arm stands only when the stroke's OTHER side is the arm of a hairpin of the other kind: a crescendo and a diminuendo
-        # printed mouth to mouth (or point to point) share that stroke; a slur's bend never makes two hairpins of opposite kinds
-        have = {(c, f["kind"]) for f in finds for c in f["corners"]}
-        finds = [f for f in finds if all(((c[0], 1 - c[1]), "diminuendo" if f["kind"] == "crescendo" else "crescendo") in have
-                                         for c in f["corners"])]
-    if SHARED_ARM_MORE_LEVEL:
-        def _better(f, g):
-            # the read whose two arms end together at its mouth (an arm of the other ran on past it: another mark's line); where both
-            # end within MOUTH_TIE_SP of together, the one lying more level along the staff
-            if abs(f["mouth_ends"] - g["mouth_ends"]) > MOUTH_TIE_SP * sp:
-                return f["mouth_ends"] < g["mouth_ends"]
-            return abs(f["arms"][0][0] + f["arms"][1][0]) <= abs(g["arms"][0][0] + g["arms"][1][0])
-        drop = set()
-        for i, f in enumerate(finds):
-            for j, g in enumerate(finds):
-                if j <= i or not (set(f["arms"]) & set(g["arms"])):
-                    continue
-                ov = min(f["x1"], g["x1"]) - max(f["x0"], g["x0"])
-                if ov <= SHARED_END_MAX_SHARE * min(f["x1"] - f["x0"], g["x1"] - g["x0"]):
-                    continue
-                drop.add(j if _better(f, g) else i)
-        finds = [f for k, f in enumerate(finds) if k not in drop]
-    finds.sort(key=lambda f: -(f["x1"] - f["x0"]))
+            longer = []
+            for P, o in zip((A, B), on):
+                a2, b2 = np.polyfit(o[1], o[2], 1)
+                longer.append(dict(P, a=float(a2), b=float(b2), pts=(o[1], o[2]), x0=float(o[1].min()), x1=float(o[1].max()), ext=True))
+            pairs.append((longer[0], longer[1]))
+        xa, xb = (max(0, min(tip, int(narrow))), int(wide)) if cres else (int(wide), min(w - 1, max(tip, int(narrow))))
+        if min(float(xb - xa), abs(wide - x_apex) if FLOOR_BY_LINES else 9e9) < whole_min * sp:
+            continue
+        xx = np.array([xa, xb], float)
+        finds.append({"kind": "crescendo" if cres else "diminuendo", "x0": xa, "x1": xb,
+                      "y0": int(float(np.min(A["a"] * xx + A["b"])) - arm / 2), "y1": int(np.ceil(float(np.max(B["a"] * xx + B["b"])) + arm / 2)),
+                      "open": mouth / sp, "len": abs(wide - x_apex) / sp, "rms": max(A["rms"], B["rms"]),
+                      "arms": ((A["a"], A["b"]), (B["a"], B["b"])), "apex": float(x_apex), "seen": seen, "lines": (A, B),
+                      "corners": [(P["corner"], P["side"]) for P in (A, B) if "corner" in P]})
+    if any_corner:
+        # a corner arm stands only when the stroke's OTHER side is the arm of a hairpin of the other kind STANDING BESIDE this one: a crescendo
+        # and a diminuendo printed mouth to mouth (or point to point) share that stroke; a slur's bend never makes two hairpins of opposite
+        # kinds, and two readings over the same columns are not two hairpins (Brahms p19 staff 1: a slur's top)
+        def beside(f, c):
+            return any(g["kind"] != f["kind"] and (c[0], 1 - c[1]) in g["corners"] and (not CORNERS_SIDE_BY_SIDE or _overlap(f, g) <= SHARED_END_MAX_SHARE)
+                       for g in finds)
+        finds = [f for f in finds if all(beside(f, c) for c in f["corners"])]
+    if all_finds is not None:
+        all_finds.extend(finds)
+    finds.sort(key=lambda f: -(f["x1"] - f["x0"]) * ((f["seen"]["share"] - WHOLE_SHARE) if SEEN_WINS else 1.0))
     out: List[Dict[str, float]] = []
     for f in finds:
         if not any(min(o["x1"], f["x1"]) > max(o["x0"], f["x0"]) and min(o["y1"], f["y1"]) > max(o["y0"], f["y0"]) - 0.3 * sp and
-                   not (o["kind"] != f["kind"] and min(o["x1"], f["x1"]) - max(o["x0"], f["x0"]) <=
-                        SHARED_END_MAX_SHARE * min(o["x1"] - o["x0"], f["x1"] - f["x0"])) for o in out):
+                   not (o["kind"] != f["kind"] and _overlap(o, f) <= SHARED_END_MAX_SHARE) for o in out):
             out.append(f)
+    if short:
+        out = [f for f in out if f["len"] < WHOLE_MIN_SP and f["open"] <= SHORT_OPEN_MAX_SP and _taken_share(band, full, f, sp) < SHORT_TAKEN_MAX_SHARE]
     return out
 
 
+def _taken_share(band: np.ndarray, full: Optional[np.ndarray], f: Dict[str, float], sp: float) -> float:
+    """How much of the ink of a wedge's own length was taken away with another mark's box before this reader looked."""
+    if full is None:
+        return 0.0
+    n = int(f["len"] * sp)
+    a, b = (max(f["x0"], f["x1"] - n), f["x1"] + 1) if f["kind"] == "crescendo" else (f["x0"], min(f["x1"], f["x0"] + n) + 1)
+    y0, y1 = max(0, f["y0"]), f["y1"] + 1
+    whole = full[y0:y1, a:b] > 0
+    return float((whole & (band[y0:y1, a:b] == 0)).sum()) / max(1, int(whole.sum()))
+
+
 def read_page(page_ink: np.ndarray, blanked: np.ndarray, staves: Sequence[Dict[str, float]],
-              refused: Optional[list] = None) -> List[StrokeHairpin]:
+              refused: Optional[list] = None, short: Optional[list] = None) -> List[StrokeHairpin]:
     """Every staff's band (`hairpin_detection._band_bounds`, the reader's own), on the blanked ink with vertical strokes of
     `REACH_VERTICAL_SPACES` or more set aside (stems and barlines cross an arm; they are not part of it). `page_ink` is ink-non-zero.
     A find with a stem at both ends is a beam (`stem_joins`), never a hairpin: it is put in `refused` as `(read, left stem, right stem)` (the
-    old reader's not-a-beam refusal, which gather files), never dropped silently (CLAUDE.md [4.2])."""
+    old reader's not-a-beam refusal, which gather files), never dropped silently (CLAUDE.md [4.2]). `short` receives the wedges under the length
+    floor (SHORT_MIN_SP): an accent or a hairpin, never read as either, handed on so each stays a red mark."""
     import cv2
     from .. import hairpin_detection as HD
     if not staves:
@@ -546,6 +684,7 @@ def read_page(page_ink: np.ndarray, blanked: np.ndarray, staves: Sequence[Dict[s
         ink = cv2.subtract(blanked, cv2.dilate(vert, hk))
     else:
         ink = cv2.subtract(blanked, vert)
+    full = cv2.subtract(page_ink, cv2.dilate(vert, hk) if VERTICAL_EDGE_PX > 0 else vert)
     ordered = sorted(staves, key=lambda s: s["bottom"])
     out: List[StrokeHairpin] = []
     for i, s in enumerate(ordered):
@@ -553,13 +692,21 @@ def read_page(page_ink: np.ndarray, blanked: np.ndarray, staves: Sequence[Dict[s
         sp = float(s["spacing"])
         if bot - top < 4:
             continue
-        for f in read_band(ink[top:bot, :], sp, vert[top:bot, :]):
-            jl, jr = HD.stem_joins(page_ink, f["x0"], top + f["y0"], f["x1"] - f["x0"] + 1, f["y1"] - f["y0"] + 1, sp)
+
+        def page_read(f, top=top, s=s):
             (ua, ub), (la, lb) = f["arms"]
-            h = (StrokeHairpin(staff_index=int(s["index"]), kind=str(f["kind"]), x=int(f["x0"]), y=int(top + f["y0"]),
-                                     width=int(f["x1"] - f["x0"] + 1), height=int(f["y1"] - f["y0"] + 1), open_spaces=float(f["open"]),
-                                     outline_rms_spaces=float(f["rms"]), arms=((float(ua), float(ub + top)), (float(la), float(lb + top))),
-                                     apex_x=float(f["apex"]), length_spaces=float(f["len"])))
+            return StrokeHairpin(staff_index=int(s["index"]), kind=str(f["kind"]), x=int(f["x0"]), y=int(top + f["y0"]),
+                                 width=int(f["x1"] - f["x0"] + 1), height=int(f["y1"] - f["y0"] + 1), open_spaces=float(f["open"]),
+                                 outline_rms_spaces=float(f["rms"]), arms=((float(ua), float(ub + top)), (float(la), float(lb + top))),
+                                 apex_x=float(f["apex"]), length_spaces=float(f["len"]))
+        band = (ink[top:bot, :], sp, vert[top:bot, :], full[top:bot, :])
+        found = read_band(*band)
+        if short is not None:
+            short += [page_read(f) for f in read_band(*band, short=True) if not any(
+                overlaps((f["x0"], f["y0"], f["x1"], f["y1"]), (g["x0"], g["y0"], g["x1"], g["y1"])) for g in found)]
+        for f in found:
+            jl, jr = HD.stem_joins(page_ink, f["x0"], top + f["y0"], f["x1"] - f["x0"] + 1, f["y1"] - f["y0"] + 1, sp)
+            h = page_read(f)
             if jl >= HD.STEM_JOIN_MIN_SPACES and jr >= HD.STEM_JOIN_MIN_SPACES:
                 if refused is not None:
                     refused.append((h, jl, jr))

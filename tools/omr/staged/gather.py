@@ -6064,8 +6064,14 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
         # OMR_HAIRPIN_TWO_ARMS, OMR_HAIRPIN_STRAIGHT_ARMS, OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS) and none of its refusals is filed;
         # the strokes reader files its own (a find with a stem at both ends, as the old not-a-beam refusal). OFF the call is unchanged.
         from . import hairpin_strokes as _hairpin_strokes
+        _short_ids: set = set()
         if _hairpin_strokes.enabled():
-            found = _hairpin_strokes.read_page(page_ink, blanked, staff_rows, refused=_beam_refused)
+            _short_wedges: list = []
+            found = _hairpin_strokes.read_page(page_ink, blanked, staff_rows, refused=_beam_refused, short=_short_wedges)
+            # an accent or a very short hairpin, never read as either: filed as seen (no ink claimed, no `reach`), its anchor abstains
+            # `one_note_wedge` and the page keeps its red mark (CLAUDE.md [4.2])
+            _short_ids = {id(h) for h in _short_wedges}
+            found = found + _short_wedges
         else:
             found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
                                     no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
@@ -6136,7 +6142,7 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
                     open_spaces=float(h.open_spaces),
                     outline_rms_spaces=float(h.outline_rms_spaces),
                     page_staff_index=int(h.staff_index),
-                    **({"reach": True} if reach_on else {}),
+                    **({"under_the_floor": True} if id(h) in _short_ids else {"reach": True} if reach_on else {}),
                     **_hairpin_strokes.row_detail(h))      # ROADMAP 2.698: {} for a piece-of-ink read (OFF: always {})
 
     for page_st, (key, _band) in sorted(by_page_index.items()):

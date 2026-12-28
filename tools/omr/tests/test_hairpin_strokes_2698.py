@@ -53,6 +53,7 @@ def _load(path=DATA):
 
 CASES = _load()
 CASES.update(_load(DATA_R2))
+CASES.update(_load(pathlib.Path(__file__).with_name("data_hairpin_strokes_2698_r5.npz")))
 
 
 def strokes(name):
@@ -123,17 +124,18 @@ class TestRound2EachRuleReadsItsCase(unittest.TestCase):
     """Each hairpin his truth has that today's reader reads right and the round-1 strokes reader alone missed; with the rule that reads it
     taken away, the case fails again (the control)."""
     CASES = [
-        # (fixture, what is printed in x order, the rule, its OFF value, what the reader gives without it)
-        ("bassoon_bar8_long_cresc", ["crescendo"], "POINT_MEETS_BY_THICKNESS", False, []),
-        ("horn_bar8_cresc", ["crescendo"], "ARMS_HALF_OF_APART", False, []),
-        ("cello_bar12_cresc", ["crescendo"], "POINT_IN_ARM_INK", False, ["diminuendo"]),
-        ("flute_bar11_cresc_dim", ["crescendo", "diminuendo"], "SHARED_END_MAX_SHARE", 0.0, ["diminuendo"]),
+        # (fixture, what is printed in x order, the rule, its OFF value, what the reader gives without it). Round 5 replaced round 2's rules for
+        # the point and the joined arms with one (`seen_whole`); the cases stand, and where no ONE rule carries a case its control is None
+        ("bassoon_bar8_long_cresc", ["crescendo"], None, None, None),
+        ("horn_bar8_cresc", ["crescendo"], None, None, None),
+        ("cello_bar12_cresc", ["crescendo"], None, None, None),
+        ("flute_bar11_cresc_dim", ["crescendo", "diminuendo"], "SHARED_END_MAX_SHARE", 0.0, []),
         ("bassoon_bar11_three", ["crescendo", "diminuendo", "crescendo"], "CORNER_BOTH_ARMS", False, ["crescendo"]),
-        ("cello_bar17_cresc", ["crescendo"], "POINT_VERTICAL_SET_ASIDE", False, []),
+        ("cello_bar17_cresc", ["crescendo"], None, None, None),
         ("bassoon_bar15_cresc", ["crescendo"], "TRIM_END_HOOKS", False, []),
-        ("violin_bar11_cresc", ["crescendo"], "SHARED_ARM_MORE_LEVEL", False, ["diminuendo"]),
-        ("novello_p4_long_line", ["diminuendo"], "SHARED_ARM_MORE_LEVEL", False, ["crescendo"]),
-        ("novello_p5_across_barline", ["crescendo"], "KEEP_JOIN_PARTS_MAX", 0, []),
+        ("violin_bar11_cresc", ["crescendo"], None, None, None),
+        ("novello_p4_long_line", ["diminuendo"], "SEEN_WINS", False, ["crescendo"]),
+        ("novello_p5_across_barline", ["crescendo"], None, None, None),
     ]
 
     def test_each_case_is_read_with_its_kinds(self):
@@ -142,6 +144,8 @@ class TestRound2EachRuleReadsItsCase(unittest.TestCase):
 
     def test_control_each_case_fails_without_its_rule(self):
         for name, _want, knob, off, without in self.CASES:
+            if knob is None:
+                continue
             with mock.patch.object(HS, knob, off):
                 self.assertEqual(kinds(name), without, (name, knob))
 
@@ -165,10 +169,66 @@ class TestRound2EachRuleReadsItsCase(unittest.TestCase):
             ((_k, x1_off),) = ends()
         self.assertGreaterEqual(x1_off, 1477)
 
-    def test_a_metronome_mark_is_not_a_hairpin_and_the_joined_arms_test_is_what_says_so(self):
+    def test_a_metronome_mark_is_not_a_hairpin_because_its_lines_are_not_seen_to_the_point(self):
         self.assertEqual(kinds("novello_p4_metronome"), [])
-        with mock.patch.object(HS, "_joined_share", lambda *a, **k: 1.0):     # control: a notehead and a stem gap taken as the joined arms
+        with mock.patch.object(HS, "WHOLE_SHARE", 0.0):     # control: a notehead and a stem gap taken for the arms' ink
             self.assertEqual(kinds("novello_p4_metronome"), ["crescendo"])
+
+
+class TestRound5EachCause(unittest.TestCase):
+    """The hairpins the pre-landing check found lost, invented or turned round, each from its own page ink. `ROUND4` is what the code before
+    this round gave on the same pixels (19da0654b), so every case is one that failed."""
+    CASES = [
+        # (fixture, what is printed, what round 4 gave, the rule that carries it alone or None, its OFF value, what comes without it)
+        ("bassoon_bar82_cresc", ["crescendo"], [], "WHOLE_SHARE", 0.95, []),            # his truth; the arms run together near the point
+        ("clarinet_bar82_cresc", ["crescendo"], ["diminuendo"], None, None, None),      # his truth
+        ("oboe_bar90_facing_slurs", [], ["diminuendo"], None, None, None),              # his truth: no hairpin
+        ("horns_bar62_dim", ["diminuendo"], [], "GIVE_BACK", False, []),                # Sean: "the hairpin is a decrescendo"
+        ("oboe_bar359_dim", ["diminuendo"], [], "SEE_THROUGH_ERASED", False, []),       # his truth
+        ("p2_facing_slurs", [], ["crescendo"], "BOW_SHARE_OF_PEN", 99, ["crescendo"]),  # the rest: our look, not Sean's
+        ("litolff_p14_crossing_slurs", [], ["diminuendo", "crescendo"], "CURVES_ON", False, ["diminuendo"]),
+        ("p26_tilted_cresc", ["crescendo"], [], "AXIS_MAX_DEG", 6, []),
+        ("p6_tilted_dim", ["diminuendo"], [], None, None, None),
+        ("p21_cresc_under_a_slur", ["crescendo"], ["diminuendo"], None, None, None),
+        ("p1_staff11_bar11", ["diminuendo", "crescendo", "diminuendo"], ["diminuendo", "crescendo", "diminuendo"], None, None, None),
+        ("litolff_p3_staff_line", [], [], "ARM_PAST_POINT_SHARE", 99, ["crescendo"]),   # opened by GIVE_BACK, closed by its own rule
+        ("half_note_and_ledger", [], [], None, None, None),
+    ]
+
+    def test_each_case_is_read_as_printed(self):
+        for name, want, *_ in self.CASES:
+            self.assertEqual(kinds(name), want, name)
+
+    def test_control_each_case_fails_without_its_rule(self):
+        for name, _want, _r4, knob, off, without in self.CASES:
+            if knob is None:
+                continue
+            with mock.patch.object(HS, knob, off):
+                self.assertEqual(kinds(name), without, (name, knob))
+
+    def test_horns_62_ends_are_its_own_ink_not_the_letters_boxes(self):
+        m = CASES["horns_bar62_dim"][3]
+        (h,) = strokes("horns_bar62_dim")
+        self.assertLessEqual(abs(m["page_xy"][0] + h.x - 4490), 3)
+        self.assertGreaterEqual(h.length_spaces, HS.WHOLE_MIN_SP)
+
+    def _short(self, name):
+        raw, bl, staves, _m = CASES[name]
+        out = []
+        HS.read_page(raw, bl, staves, short=out)
+        return [h for h in out if h.staff_index == 0]
+
+    def test_an_unboxed_accent_is_never_read_and_never_dropped(self):
+        # Brahms p5: two spaces long, its point on a slur; measured by the walked ink it would be over the floor
+        self.assertEqual(kinds("p5_accent_unboxed"), [])
+        (h,) = self._short("p5_accent_unboxed")
+        self.assertLess(h.length_spaces, 2.2)
+        self.assertGreater(h.width / float(CASES["p5_accent_unboxed"][2][0]["spacing"]), HS.WHOLE_MIN_SP)
+
+    def test_a_half_notes_rim_is_not_handed_on_as_a_wedge(self):
+        self.assertEqual(self._short("half_note_and_ledger"), [])
+        with mock.patch.object(HS, "SHORT_TAKEN_MAX_SHARE", 9):        # control
+            self.assertEqual(len(self._short("half_note_and_ledger")), 1)
 
 
 class TestTheRetiredPassesCasesStillHold(unittest.TestCase):

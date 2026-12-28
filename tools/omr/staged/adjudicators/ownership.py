@@ -6660,6 +6660,10 @@ def adjudicate_wedge_anchor(ev: Evidence) -> Ruling:
                               note=("this reader files a cell-frame box; "
                                     "comparing it to a page-frame notehead "
                                     "is the Q.ONSET_COLUMN frame error"))
+    if wedge.detail.get("under_the_floor"):
+        # ROADMAP 2.698 round 5 (switch OMR_HAIRPIN_READ_BY_TWO_STROKES): a wedge under the three-space floor that no accent box holds -- an accent
+        # or a hairpin ("Hairpins can be one note in length also", page-facts). Neither is written, whichever notes its tips stand at.
+        return Ruling.abstain("one_note_wedge", candidates=["hairpin", "accent"], kind=str(wedge.value), reader=wedge.reader)
     # ⚠️ CORNERS, NOT WIDTH. `bbox_page_px` is `[x0, y0, x1, y1]` and the
     # legacy `segments` are `[x, y, w, h]`; both conventions live in this repo
     # and confusing them does not raise -- it silently reads a 140px hairpin
