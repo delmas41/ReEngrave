@@ -160,7 +160,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -178,7 +178,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 212,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -195,7 +196,7 @@
     ]
    },
    "events": "An5/4.~ A5/8. Bn5/16 C6/16 D6/16",
-   "marks": null,
+   "marks": "ff@0 a2@0 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -213,7 +214,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 5,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -230,7 +232,7 @@
     ]
    },
    "events": "C6/4.~ C6/8. D6/16 Eb6/16 F6/16",
-   "marks": null,
+   "marks": "slur-stop@0 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -248,7 +250,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 6,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -265,7 +268,7 @@
     ]
    },
    "events": "Eb6/4.~ Eb6/8. F6/16 G6/16 Ab6/16",
-   "marks": null,
+   "marks": "slur-stop@0 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -283,7 +286,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 7,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -335,7 +339,7 @@
     ]
    },
    "events": "Eb5/4 r/8 Gb5/4.~",
-   "marks": null,
+   "marks": "slur-stop@0 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -353,7 +357,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 9,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -370,7 +375,7 @@
     ]
    },
    "events": "Gb5/4. F5/4.",
-   "marks": null,
+   "marks": "slur-through@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -388,7 +393,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 10,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -405,7 +411,7 @@
     ]
    },
    "events": "Eb5/4 r/8 An4/4 C5/8",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-cresc@1.5 slur-start@1.5 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -423,7 +429,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 11,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -440,7 +447,7 @@
     ]
    },
    "events": "An5/4 C5/8 An4/4 C5/8",
-   "marks": null,
+   "marks": "hairpin-cresc-cont@0 hairpin-stop@2.5 slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -458,7 +465,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 12,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -475,7 +483,7 @@
     ]
    },
    "events": "An4+An5/4.~ A4+A5/8. Bn4+Bn5/16 C5+C6/16 D5+D6/16",
-   "marks": null,
+   "marks": "ff@0 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -493,7 +501,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 13,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -510,7 +519,7 @@
     ]
    },
    "events": "C5+C6/4.~ C5+C6/8. D5/16 Eb5/16 F5/16",
-   "marks": null,
+   "marks": "slur-stop@0 a2@2.25 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -528,7 +537,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 14,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -545,7 +555,7 @@
     ]
    },
    "events": "Eb5/4.~ Eb5/8. F5/16 G5/16 Ab5/16",
-   "marks": null,
+   "marks": "slur-stop@0 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -563,7 +573,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 15,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -615,7 +626,7 @@
     ]
    },
    "events": "F4+F5/4 r/8 Ab4+Ab5/4.~",
-   "marks": null,
+   "marks": "slur-stop@0 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -633,7 +644,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 17,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -650,7 +662,7 @@
     ]
    },
    "events": "Ab4+Ab5/4. G4+G5/4.",
-   "marks": null,
+   "marks": "slur-through@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -668,7 +680,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 18,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -685,7 +698,7 @@
     ]
    },
    "events": "F4+F5/4 r/8 Bn3+Bn4/4 D4+D5/8",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-cresc@1.5 slur-start@1.5 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -703,7 +716,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 19,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -720,7 +734,7 @@
     ]
    },
    "events": "Bn4+Bn5/4 D4+D5/8 Bn3+Bn4/4 D4+D5/8",
-   "marks": null,
+   "marks": "hairpin-cresc-cont@0 hairpin-stop@2.5 slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -738,7 +752,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 20,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -755,7 +770,7 @@
     ]
    },
    "events": "Bn4+Bn5/4.~ B4+B5/8. C#5+C#6/16 D5+D6/16 E5+E6/16",
-   "marks": null,
+   "marks": "ff@0 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -773,7 +788,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 21,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -790,7 +806,7 @@
     ]
    },
    "events": "D5+D6/4.~ D5+D6/8. E5/16 Fn5/16 G5/16",
-   "marks": null,
+   "marks": "slur-stop@0 a2@2.25 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -808,7 +824,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 22,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -825,7 +842,7 @@
     ]
    },
    "events": "F5/4.~ F5/8. G5/16 A5/16 Bb5/16",
-   "marks": null,
+   "marks": "slur-stop@0 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -843,7 +860,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 23,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -895,7 +913,7 @@
     ]
    },
    "events": "Eb4/4 r/8 Ab3+Gb4/4.~",
-   "marks": null,
+   "marks": "clef-tenor@1.5 slur-stop@0 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -913,7 +931,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 25,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -965,7 +984,7 @@
     ]
    },
    "events": "Eb4/4 r/8 An2+An3/4 C3+C4/8",
-   "marks": null,
+   "marks": "slur-stop@0 hairpin-cresc@1.5 slur-start@1.5 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -983,7 +1002,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 27,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1000,7 +1020,7 @@
     ]
    },
    "events": "An3+An4/4 C3+C4/8 An2+An3/4 C3+C4/8",
-   "marks": null,
+   "marks": "hairpin-cresc-cont@0 hairpin-stop@2.5 slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1018,7 +1038,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 28,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1035,7 +1056,7 @@
     ]
    },
    "events": "An3+An4/4.~ A3+A4/8. Bn3/16 C4/16 D4/16",
-   "marks": null,
+   "marks": "ff@0 a2@2.25 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1053,7 +1074,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 29,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1070,7 +1092,7 @@
     ]
    },
    "events": "C4/4.~ C4/8. D4/16 Eb4/16 F4/16",
-   "marks": null,
+   "marks": "slur-stop@0 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1088,7 +1110,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 30,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1105,7 +1128,7 @@
     ]
    },
    "events": "Eb4/4.~ Eb4/8. F3+F4/16 G3+G4/16 Ab3+Ab4/16",
-   "marks": null,
+   "marks": "slur-stop@0 slur-start@2.25",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1123,7 +1146,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 31,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1140,7 +1164,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1158,7 +1182,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 213,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1175,7 +1200,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1193,7 +1218,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 214,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1210,7 +1236,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1228,7 +1254,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 215,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1245,7 +1272,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1263,7 +1290,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 216,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1280,7 +1308,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1298,7 +1326,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 217,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1315,7 +1344,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1333,7 +1362,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 218,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1350,7 +1380,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1368,7 +1398,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 219,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1385,7 +1416,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1403,7 +1434,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 220,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1420,7 +1452,7 @@
     ]
    },
    "events": "r/4 C4+C5/8*4",
-   "marks": null,
+   "marks": "mf@1",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1438,7 +1470,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 32,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1455,7 +1488,7 @@
     ]
    },
    "events": "C4+C5/8 r/8*2 r/4 C4+C5/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1473,7 +1506,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 33,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1490,7 +1524,7 @@
     ]
    },
    "events": "C4+C5/8*4 r/8 C4+C5/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1508,7 +1542,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 34,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1525,7 +1560,7 @@
     ]
    },
    "events": "C4+C5/8*4 r/8 C4+C5/8",
-   "marks": null,
+   "marks": "cresc.@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1543,7 +1578,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 35,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1560,7 +1596,7 @@
     ]
    },
    "events": "C4+C5/8*4 r/8 C4+C5/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1578,7 +1614,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 36,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1595,7 +1632,7 @@
     ]
    },
    "events": "C4+C5/8 r/8*2 C4+C5/4.~",
-   "marks": null,
+   "marks": "f@1.5 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1613,7 +1650,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 37,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1630,7 +1668,7 @@
     ]
    },
    "events": "C4+C5/8 r/8*2 C4+C5/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1648,7 +1686,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 38,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1665,7 +1704,7 @@
     ]
    },
    "events": "C4+C5/4 C4+C5/8 C4+C5/4 C4+C5/8",
-   "marks": null,
+   "marks": "staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1683,7 +1722,8 @@
     "sheets": "batch-01 cfd761493",
     "n": 39,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1700,7 +1740,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1718,7 +1758,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 221,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1735,7 +1776,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1753,7 +1794,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 222,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1770,7 +1812,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1788,7 +1830,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 223,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1805,7 +1848,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1823,7 +1866,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 224,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1840,7 +1884,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1858,7 +1902,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 225,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1875,7 +1920,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1893,7 +1938,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 226,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1910,7 +1956,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1928,7 +1974,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 227,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1945,7 +1992,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1963,7 +2010,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 228,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2015,7 +2063,7 @@
     ]
    },
    "events": "C4+C5/8 r/8*2 r/4 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2033,7 +2081,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 41,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2050,7 +2099,7 @@
     ]
    },
    "events": "r/4 C4+C5/8*2 r/8*2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2068,7 +2117,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 42,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2085,7 +2135,7 @@
     ]
    },
    "events": "r/4 C4+C5/8*2 r/8*2",
-   "marks": null,
+   "marks": "cresc.@1",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2103,7 +2153,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 43,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2120,7 +2171,7 @@
     ]
    },
    "events": "r/4 C4+C5/8*2 r/8 C4+C5/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2138,7 +2189,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 44,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2155,7 +2207,7 @@
     ]
    },
    "events": "C4+C5/8 r/8*2 C4+C5/4.~",
-   "marks": null,
+   "marks": "f@1.5 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2173,7 +2225,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 45,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2190,7 +2243,7 @@
     ]
    },
    "events": "C4+C5/8 r/8*2 C4+C5/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2208,7 +2261,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 46,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2225,7 +2279,7 @@
     ]
    },
    "events": "C4+C5/8 r/8 C4+C5/8 C4+C5/4 C4+C5/8",
-   "marks": null,
+   "marks": "staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2243,7 +2297,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 47,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2260,7 +2315,7 @@
     ]
    },
    "events": "C3/8*4 r/8*2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2278,7 +2333,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 48,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2295,7 +2351,7 @@
     ]
    },
    "events": "r/4 C3/8*4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2313,7 +2369,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 49,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2330,7 +2387,7 @@
     ]
    },
    "events": "C3/8 r/8*2 r/4 C3/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2348,7 +2405,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 50,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2365,7 +2423,7 @@
     ]
    },
    "events": "C3/8*4 r/8 C3/8",
-   "marks": null,
+   "marks": "cresc.@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2383,7 +2441,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 51,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2400,7 +2459,7 @@
     ]
    },
    "events": "C3/8*4 r/8 C3/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2418,7 +2477,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 52,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2435,7 +2495,7 @@
     ]
    },
    "events": "C3/8 r/8*2 C3/4.",
-   "marks": null,
+   "marks": "f@1.5 tr@1.5 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2453,7 +2513,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 53,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2470,7 +2531,7 @@
     ]
    },
    "events": "C3/8 r/8*2 C3/4.",
-   "marks": null,
+   "marks": "tr@1.5 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2488,7 +2549,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 54,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2505,7 +2567,7 @@
     ]
    },
    "events": "C3/8 r/8 C3/8 C3/4 C3/8",
-   "marks": null,
+   "marks": "staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2523,7 +2585,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 55,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2540,7 +2603,7 @@
     ]
    },
    "events": "C6/4.~ C6/4 Ab5/8",
-   "marks": null,
+   "marks": "slur-start@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2558,7 +2621,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 56,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2575,7 +2639,7 @@
     ]
    },
    "events": "C5/4 Ab5/8 C6/4.~",
-   "marks": null,
+   "marks": "slur-stop@1",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2593,7 +2657,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 57,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2610,7 +2675,7 @@
     ]
    },
    "events": "C6/4 Ab5/8 C5/4 Ab5/8",
-   "marks": null,
+   "marks": "slur-start@1 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2628,7 +2693,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 58,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2645,7 +2711,7 @@
     ]
    },
    "events": "C6/4 Ab5/8 C5/4 An5/8",
-   "marks": null,
+   "marks": "slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5 hairpin-cresc@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2663,7 +2729,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 59,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2680,7 +2747,7 @@
     ]
    },
    "events": "C6/4 A5/8 C5/4 A5/8",
-   "marks": null,
+   "marks": "slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5 hairpin-cresc-cont@0 hairpin-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2698,7 +2765,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 60,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2715,7 +2783,7 @@
     ]
    },
    "events": "C6/4 r/8 A6/4.~",
-   "marks": null,
+   "marks": "staccato@0 ff@1.5 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2733,7 +2801,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 61,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2785,7 +2854,7 @@
     ]
    },
    "events": "Ab6/8 r/8 G6/8 Eb6/4 C6/8",
-   "marks": null,
+   "marks": "staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2803,7 +2872,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 63,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2820,7 +2890,7 @@
     ]
    },
    "events": "C5/4.~ C5/4 Ab4/8",
-   "marks": null,
+   "marks": "slur-start@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2838,7 +2908,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 64,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2855,7 +2926,7 @@
     ]
    },
    "events": "C4/4 Ab4/8 C5/4.~",
-   "marks": null,
+   "marks": "slur-stop@1",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2873,7 +2944,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 65,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2890,7 +2962,7 @@
     ]
    },
    "events": "C5/4 Ab4/8 C4/4 Ab4/8",
-   "marks": null,
+   "marks": "slur-start@1 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2908,7 +2980,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 66,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2925,7 +2998,7 @@
     ]
    },
    "events": "C5/4 Ab4/8 C4/4 An4/8",
-   "marks": null,
+   "marks": "slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5 hairpin-cresc@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2943,7 +3016,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 67,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2960,7 +3034,7 @@
     ]
    },
    "events": "C5/4 A4/8 C4/4 A4/8",
-   "marks": null,
+   "marks": "slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5 hairpin-cresc-cont@0 hairpin-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2978,7 +3052,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 68,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2995,7 +3070,7 @@
     ]
    },
    "events": "C5/4 r/8 En4+C5~+An5~/4.",
-   "marks": null,
+   "marks": "staccato@0 ff@1.5 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3013,7 +3088,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 69,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3030,7 +3106,7 @@
     ]
    },
    "events": "C5+A5/4. C5+Ab5/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3048,7 +3124,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 70,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3065,7 +3142,7 @@
     ]
    },
    "events": "C5+Ab5/8 r/8 G5/8 Eb5/4 C5/8",
-   "marks": null,
+   "marks": "staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3083,7 +3160,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 71,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3100,7 +3178,7 @@
     ]
    },
    "events": "F4/4. Fb4/4.",
-   "marks": null,
+   "marks": "slur-start@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3118,7 +3196,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 72,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3135,7 +3214,7 @@
     ]
    },
    "events": "Eb4/4 r/8 Gb4/4.~",
-   "marks": null,
+   "marks": "slur-stop@0 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3153,7 +3232,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 73,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3170,7 +3250,7 @@
     ]
    },
    "events": "Gb4/4. F4/4.",
-   "marks": null,
+   "marks": "slur-through@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3188,7 +3268,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 74,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3275,7 +3356,7 @@
     ]
    },
    "events": "Eb3/8 r/8*2 En3/4.",
-   "marks": null,
+   "marks": "staccato@0 ff@1.5 accent@1.5 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3293,7 +3374,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 77,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3310,7 +3392,7 @@
     ]
    },
    "events": "F3/8 r/8*2 F3/4.",
-   "marks": null,
+   "marks": "accent@1.5 slur-start@1.5 slur-stop@0 staccato@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3328,7 +3410,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 78,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3345,7 +3428,7 @@
     ]
    },
    "events": "F#3/8 r/8 G3/8 C4/4 Eb4/8",
-   "marks": null,
+   "marks": "slur-stop@0 staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3363,7 +3446,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 79,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3380,7 +3464,7 @@
     ]
    },
    "events": "Ab3/4.~ Ab3/4 C3/8",
-   "marks": null,
+   "marks": "slur-start@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3398,7 +3482,8 @@
     "sheets": "batch-02 cfd761493",
     "n": 80,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3415,7 +3500,7 @@
     ]
    },
    "events": "Ab2/4 C3/8 Ab3/4.~",
-   "marks": null,
+   "marks": "slur-stop@1",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3433,7 +3518,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 81,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3450,7 +3536,7 @@
     ]
    },
    "events": "Ab3/4 C3/8 Ab2/4 C3/8",
-   "marks": null,
+   "marks": "slur-start@1 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3468,7 +3554,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 82,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3555,7 +3642,7 @@
     ]
    },
    "events": "Eb3/8 r/8*2 En3/4.",
-   "marks": null,
+   "marks": "staccato@0 ff@1.5 accent@1.5 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3573,7 +3660,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 85,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3590,7 +3678,7 @@
     ]
    },
    "events": "F3/8 r/8*2 F3/4.",
-   "marks": null,
+   "marks": "accent@1.5 slur-start@1.5 slur-stop@0 staccato@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3608,7 +3696,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 86,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3660,7 +3749,7 @@
     ]
    },
    "events": "Ab3/4.~ Ab3/4 C3/8",
-   "marks": null,
+   "marks": "slur-start@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3678,7 +3767,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 88,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3695,7 +3785,7 @@
     ]
    },
    "events": "Ab2/4 C3/8 Ab3/4.~",
-   "marks": null,
+   "marks": "slur-stop@1",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3713,7 +3803,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 89,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3730,7 +3821,7 @@
     ]
    },
    "events": "Ab3/4 C3/8 Ab2/4 C3/8",
-   "marks": null,
+   "marks": "slur-start@1 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3748,7 +3839,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 90,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3835,7 +3927,7 @@
     ]
    },
    "events": "Eb3/8 r/8*2 En3/4.",
-   "marks": null,
+   "marks": "staccato@0 ff@1.5 accent@1.5 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3853,7 +3945,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 93,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3870,7 +3963,7 @@
     ]
    },
    "events": "F3/8 r/8*2 F3/4.",
-   "marks": null,
+   "marks": "accent@1.5 slur-start@1.5 slur-stop@0 staccato@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3888,7 +3981,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 94,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3905,7 +3999,7 @@
     ]
    },
    "events": "F#3/8 r/8 G3/8 C4/4 Eb4/8",
-   "marks": null,
+   "marks": "slur-stop@0 staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3923,7 +4017,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 95,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3940,7 +4035,7 @@
     ]
    },
    "events": "G6/4 Eb6/8 C6/4 Ab5/8",
-   "marks": null,
+   "marks": "staccato@0 staccato@1 staccato@1.5 staccato@2.5 slur-stop@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3958,7 +4053,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 96,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3975,7 +4071,7 @@
     ]
    },
    "events": "G5/8 r/8*2 r/4 r/8",
-   "marks": null,
+   "marks": "staccato@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3993,7 +4089,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 97,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4010,7 +4107,7 @@
     ]
    },
    "events": "r/4 r/8 G5+G6/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4028,7 +4125,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 98,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4045,7 +4143,7 @@
     ]
    },
    "events": "Ab5+Ab6/8 r/8*2 G5+G6/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4063,7 +4161,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 99,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4080,7 +4179,7 @@
     ]
    },
    "events": "G5+G6/4 r/8 Bb5/8 r/8*2",
-   "marks": null,
+   "marks": "a2@1.5 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4098,7 +4197,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 100,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4115,7 +4215,7 @@
     ]
    },
    "events": "C6/8 r/8*2 Bb5/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4133,7 +4233,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 101,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4150,7 +4251,7 @@
     ]
    },
    "events": "Bb5/4 r/8 D6/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4168,7 +4269,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 102,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4185,7 +4287,7 @@
     ]
    },
    "events": "Eb6/8 r/8*2 D6/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4203,7 +4305,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 103,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4220,7 +4323,7 @@
     ]
    },
    "events": "F6/8 r/8*2 Eb6/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4238,7 +4341,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 104,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4255,7 +4359,7 @@
     ]
    },
    "events": "Bb5+Bb6/8 r/8*2 An5+An6/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4273,7 +4377,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 105,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4290,7 +4395,7 @@
     ]
    },
    "events": "G5/4 Eb5/8 C5/4 Ab4/8",
-   "marks": null,
+   "marks": "staccato@0 staccato@1 staccato@1.5 staccato@2.5 slur-stop@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4308,7 +4413,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 106,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4325,7 +4431,7 @@
     ]
    },
    "events": "G4/8 r/8*2 r/4 r/8",
-   "marks": null,
+   "marks": "staccato@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4343,7 +4449,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 107,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4360,7 +4467,7 @@
     ]
    },
    "events": "r/4 r/8 G4+G5/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4378,7 +4485,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 108,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4395,7 +4503,7 @@
     ]
    },
    "events": "Ab4+Ab5/8 r/8*2 G4+G5/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4413,7 +4521,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 109,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4430,7 +4539,7 @@
     ]
    },
    "events": "G4+G5/4 r/8 Bb4+Bb5/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4448,7 +4557,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 110,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4465,7 +4575,7 @@
     ]
    },
    "events": "C5+C6/8 r/8*2 Bb4+Bb5/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4483,7 +4593,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 111,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4500,7 +4611,7 @@
     ]
    },
    "events": "Bb4+Bb5/4 r/8 D5/8 r/8*2",
-   "marks": null,
+   "marks": "a2@1.5 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4518,7 +4629,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 112,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4535,7 +4647,7 @@
     ]
    },
    "events": "Eb5/8 r/8*2 D5/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4553,7 +4665,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 113,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4570,7 +4683,7 @@
     ]
    },
    "events": "F5/8 r/8*2 Eb5/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4588,7 +4701,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 114,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4605,7 +4719,7 @@
     ]
    },
    "events": "Bb4+Bb5/8 r/8*2 An4+An5/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4623,7 +4737,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 115,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4640,7 +4755,7 @@
     ]
    },
    "events": "A5/4 F5/8 D5/4 Bb4/8",
-   "marks": null,
+   "marks": "staccato@0 staccato@1 staccato@1.5 staccato@2.5 slur-stop@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4658,7 +4773,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 116,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4675,7 +4791,7 @@
     ]
    },
    "events": "A4/8 r/8*2 r/4 r/8",
-   "marks": null,
+   "marks": "staccato@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4693,7 +4809,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 117,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4710,7 +4827,7 @@
     ]
    },
    "events": "r/4 r/8 A4+A5/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4728,7 +4845,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 118,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4745,7 +4863,7 @@
     ]
    },
    "events": "Bb4+Bb5/8 r/8*2 A4+A5/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4763,7 +4881,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 119,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4780,7 +4899,7 @@
     ]
    },
    "events": "A4+A5/4 r/8 C5/8 r/8*2",
-   "marks": null,
+   "marks": "a2@1.5 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4798,7 +4917,8 @@
     "sheets": "batch-03 cfd761493",
     "n": 120,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4815,7 +4935,7 @@
     ]
    },
    "events": "D5/8 r/8*2 C5/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4833,7 +4953,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 121,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4850,7 +4971,7 @@
     ]
    },
    "events": "C5/4 r/8 E5/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4868,7 +4989,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 122,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4885,7 +5007,7 @@
     ]
    },
    "events": "F5/8 r/8*2 E5/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4903,7 +5025,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 123,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4920,7 +5043,7 @@
     ]
    },
    "events": "G5/8 r/8*2 F5/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4938,7 +5061,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 124,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4955,7 +5079,7 @@
     ]
    },
    "events": "C5+C6/8 r/8*2 Bn4+Bn5/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4973,7 +5097,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 125,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4990,7 +5115,7 @@
     ]
    },
    "events": "G3+G4/4 Eb3+Eb4/8 C3+C4/4 Ab2+Ab3/8",
-   "marks": null,
+   "marks": "clef-bass@1 staccato@0 staccato@1 staccato@1.5 staccato@2.5 slur-stop@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5008,7 +5133,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 126,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5025,7 +5151,7 @@
     ]
    },
    "events": "G2+G3/8 r/8*2 r/4 r/8",
-   "marks": null,
+   "marks": "staccato@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5043,7 +5169,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 127,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5060,7 +5187,7 @@
     ]
    },
    "events": "r/4 r/8 G3+G4/8 r/8*2",
-   "marks": null,
+   "marks": "clef-tenor@1.5 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5078,7 +5205,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 128,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5095,7 +5223,7 @@
     ]
    },
    "events": "Ab3+Ab4/8 r/8*2 G3+G4/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5113,7 +5241,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 129,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5130,7 +5259,7 @@
     ]
    },
    "events": "G3+G4/4 r/8 Bb3/8 r/8*2",
-   "marks": null,
+   "marks": "a2@1.5 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5148,7 +5277,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 130,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5165,7 +5295,7 @@
     ]
    },
    "events": "C4/8 r/8*2 Bb3/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5183,7 +5313,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 131,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5200,7 +5331,7 @@
     ]
    },
    "events": "Bb3/4 r/8 D4/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5218,7 +5349,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 132,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5235,7 +5367,7 @@
     ]
    },
    "events": "Eb4/8 r/8*2 D4/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5253,7 +5385,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 133,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5270,7 +5403,7 @@
     ]
    },
    "events": "F4/8 r/8*2 Eb4/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5288,7 +5421,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 134,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5305,7 +5439,7 @@
     ]
    },
    "events": "Bb3/8 r/8*2 An3/8 r/8*2",
-   "marks": null,
+   "marks": "clef-bass@2.5 staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5323,7 +5457,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 135,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5340,7 +5475,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5358,7 +5493,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 229,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5375,7 +5511,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5393,7 +5529,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 230,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5410,7 +5547,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5428,7 +5565,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 231,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5445,7 +5583,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5463,7 +5601,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 232,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5480,7 +5619,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5498,7 +5637,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 233,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5515,7 +5655,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5533,7 +5673,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 234,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5550,7 +5691,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5568,7 +5709,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 235,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5585,7 +5727,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5603,7 +5745,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 236,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5620,7 +5763,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5638,7 +5781,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 237,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5655,7 +5799,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5673,7 +5817,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 238,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5725,7 +5870,7 @@
     ]
    },
    "events": "G3+G4/8 r/8*2 G3+G4/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5743,7 +5888,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 137,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5760,7 +5906,7 @@
     ]
    },
    "events": "C4+C5/8 r/8*2 G3+G4/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5778,7 +5924,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 138,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5795,7 +5942,7 @@
     ]
    },
    "events": "G3+G4/4 r/8 G3+G4/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5813,7 +5960,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 139,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5970,7 +6118,7 @@
     ]
    },
    "events": "G4+D5/4 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5988,7 +6136,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 144,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6005,7 +6154,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6023,7 +6172,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 239,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6040,7 +6190,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6058,7 +6208,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 240,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6075,7 +6226,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6093,7 +6244,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 241,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6110,7 +6262,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6128,7 +6280,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 242,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6145,7 +6298,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6163,7 +6316,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 243,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6180,7 +6334,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6198,7 +6352,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 244,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6215,7 +6370,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6233,7 +6388,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 245,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6250,7 +6406,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6268,7 +6424,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 246,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6285,7 +6442,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6303,7 +6460,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 247,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6320,7 +6478,7 @@
     ]
    },
    "events": "r/4 r/8 C4+C5/4.~",
-   "marks": null,
+   "marks": "f@1.5 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6338,7 +6496,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 145,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6355,7 +6514,7 @@
     ]
    },
    "events": "C4+C5/4 r/8 C4+C5/4 r/8",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6373,7 +6532,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 146,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6425,7 +6585,7 @@
     ]
    },
    "events": "G3+G4/8 r/8*2 r/4 r/8",
-   "marks": null,
+   "marks": "staccato@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6443,7 +6603,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 148,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6460,7 +6621,7 @@
     ]
    },
    "events": "r/4 r/8 G4/4.~",
-   "marks": null,
+   "marks": "a2@1.5 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6478,7 +6639,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 149,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6495,7 +6657,7 @@
     ]
    },
    "events": "G4/4 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6513,7 +6675,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 150,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6530,7 +6693,7 @@
     ]
    },
    "events": "r/4 r/8 Bb4/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6548,7 +6711,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 151,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6565,7 +6729,7 @@
     ]
    },
    "events": "Bb4/4 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6583,7 +6747,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 152,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6600,7 +6765,7 @@
     ]
    },
    "events": "r/4 r/8 D5/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6618,7 +6783,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 153,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6635,7 +6801,7 @@
     ]
    },
    "events": "D5/4 r/8 G4+D5/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6653,7 +6819,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 154,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6670,7 +6837,7 @@
     ]
    },
    "events": "G4+D5/4 r/8 Eb4+Eb5/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6688,7 +6855,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 155,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6705,7 +6873,7 @@
     ]
    },
    "events": "Eb4+Eb5/4 r/8 Eb4+Eb5/4 r/8",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6723,7 +6891,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 156,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6740,7 +6909,7 @@
     ]
    },
    "events": "C3/4 C3/8 C3/4 C3/8",
-   "marks": null,
+   "marks": "staccato@0 staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6758,7 +6927,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 157,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6775,7 +6945,7 @@
     ]
    },
    "events": "G2/8 r/8*2 G2/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6793,7 +6963,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 158,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6810,7 +6981,7 @@
     ]
    },
    "events": "C3/8 r/8*2 G2/4.",
-   "marks": null,
+   "marks": "staccatissimo@0 tr@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6828,7 +6999,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 159,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6845,7 +7017,7 @@
     ]
    },
    "events": "G2/8 r/8*2 G2/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@0 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6863,7 +7035,8 @@
     "sheets": "batch-04 cfd761493",
     "n": 160,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6880,7 +7053,7 @@
     ]
    },
    "events": "C3/8 r/8*2 r/4 r/8",
-   "marks": null,
+   "marks": "staccatissimo@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6898,7 +7071,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 161,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6915,7 +7089,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6933,7 +7107,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 248,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6950,7 +7125,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6968,7 +7143,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 249,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6985,7 +7161,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7003,7 +7179,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 250,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7020,7 +7197,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7038,7 +7215,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 251,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7055,7 +7233,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7073,7 +7251,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 252,
     "said": "212 through 252 are all good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7090,7 +7269,7 @@
     ]
    },
    "events": "G5/4 Eb5/8 C5/4 Ab4/8",
-   "marks": null,
+   "marks": "staccato@0 staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7108,7 +7287,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 162,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7125,7 +7305,7 @@
     ]
    },
    "events": "G4/8 r/8*2 G3+D4+Bn4/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7143,7 +7323,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 163,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7160,7 +7341,7 @@
     ]
    },
    "events": "G3+Eb4+C5/8 r/8*2 Bn3+G4~+D5~/4.",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7178,7 +7359,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 164,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7195,7 +7377,7 @@
     ]
    },
    "events": "G4+D5/4 r/8 Bn3+G4+D5/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7213,7 +7395,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 165,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7265,7 +7448,7 @@
     ]
    },
    "events": "Bb4+F5/4 r/8 D4+Bb4+F5/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7283,7 +7466,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 167,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7370,7 +7554,7 @@
     ]
    },
    "events": "D5+Bb5/4 r/8 Eb5+Eb6/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7388,7 +7572,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 170,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7440,7 +7625,7 @@
     ]
    },
    "events": "G4/4 Eb5/8 C5/4 Ab4/8",
-   "marks": null,
+   "marks": "staccato@0 staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7458,7 +7643,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 172,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7475,7 +7661,7 @@
     ]
    },
    "events": "G4/8 r/8*2 G3+D4+Bn4/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7493,7 +7679,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 173,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7545,7 +7732,7 @@
     ]
    },
    "events": "D4+B4/4 r/8 G3+D4+Bn4/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7563,7 +7750,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 175,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7615,7 +7803,7 @@
     ]
    },
    "events": "F4+D5/4 r/8 F4+D5/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7633,7 +7821,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 177,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7755,7 +7944,7 @@
     ]
    },
    "events": "Bb4+Eb5/4 r/8 Bb4+Gb5/4 r/8",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7773,7 +7962,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 181,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7790,7 +7980,7 @@
     ]
    },
    "events": "G4/4 Eb4/8 C4/4 Ab3/8",
-   "marks": null,
+   "marks": "staccato@0 staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7808,7 +7998,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 182,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7825,7 +8016,7 @@
     ]
    },
    "events": "G3/8 r/8*2 G3+D4+Bn4/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7843,7 +8034,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 183,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7895,7 +8087,7 @@
     ]
    },
    "events": "D4+B4/4 r/8 G3+D4+G4/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7913,7 +8105,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 185,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7930,7 +8123,7 @@
     ]
    },
    "events": "Eb4+G4/8 r/8*2 D4+Bb4/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7948,7 +8141,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 186,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7965,7 +8159,7 @@
     ]
    },
    "events": "D4+Bb4/4 r/8 D4+Bb4/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7983,7 +8177,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 187,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8000,7 +8195,7 @@
     ]
    },
    "events": "G4+Bb4/8 r/8*2 F#4+D5/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8018,7 +8213,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 188,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8035,7 +8231,7 @@
     ]
    },
    "events": "F#4+D5/4 r/8 D4+D5/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8053,7 +8249,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 189,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8070,7 +8267,7 @@
     ]
    },
    "events": "D4+D5/4 r/8 Eb4+Bb4/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8088,7 +8285,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 190,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8105,7 +8303,7 @@
     ]
    },
    "events": "Eb4+Bb4/4 r/8 Eb4+Eb5/4 r/8",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8123,7 +8321,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 191,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8140,7 +8339,7 @@
     ]
    },
    "events": "G4/4 Eb4/8 C4/4 Ab3/8",
-   "marks": null,
+   "marks": "staccato@0 staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8158,7 +8357,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 192,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8175,7 +8375,7 @@
     ]
    },
    "events": "G3/8 r/8*2 G2/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8193,7 +8393,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 193,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8210,7 +8411,7 @@
     ]
    },
    "events": "C3/8 r/8*2 G2/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8228,7 +8429,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 194,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8245,7 +8447,7 @@
     ]
    },
    "events": "G2/4 r/8 G2/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8263,7 +8465,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 195,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8280,7 +8483,7 @@
     ]
    },
    "events": "C3/8 r/8*2 Bb2/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8298,7 +8501,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 196,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8315,7 +8519,7 @@
     ]
    },
    "events": "Bb2/4 r/8 Bb2/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8333,7 +8537,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 197,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8350,7 +8555,7 @@
     ]
    },
    "events": "Eb3/8 r/8*2 D3/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8368,7 +8573,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 198,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8385,7 +8591,7 @@
     ]
    },
    "events": "D3/4 r/8 G3/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8403,7 +8609,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 199,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8420,7 +8627,7 @@
     ]
    },
    "events": "G3/4 r/8 Gb3/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8438,7 +8645,8 @@
     "sheets": "batch-05 cfd761493",
     "n": 200,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8455,7 +8663,7 @@
     ]
    },
    "events": "Gb3/4 r/8 F3/4 r/8",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8473,7 +8681,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 201,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8490,7 +8699,7 @@
     ]
    },
    "events": "G4/4 Eb4/8 C4/4 Ab3/8",
-   "marks": null,
+   "marks": "staccato@0 staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8508,7 +8717,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 202,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8525,7 +8735,7 @@
     ]
    },
    "events": "G3/8 r/8*2 G2/8 r/8*2",
-   "marks": null,
+   "marks": "staccato@0 staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8543,7 +8753,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 203,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8560,7 +8771,7 @@
     ]
    },
    "events": "C3/8 r/8*2 G2/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8578,7 +8789,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 204,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8595,7 +8807,7 @@
     ]
    },
    "events": "G2/4 r/8 G2/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8613,7 +8825,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 205,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8630,7 +8843,7 @@
     ]
    },
    "events": "C3/8 r/8*2 Bb2/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8648,7 +8861,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 206,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8665,7 +8879,7 @@
     ]
    },
    "events": "Bb2/4 r/8 Bb2/8 r/8*2",
-   "marks": null,
+   "marks": "staccatissimo@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8683,7 +8897,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 207,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8700,7 +8915,7 @@
     ]
    },
    "events": "Eb3/8 r/8*2 D3/4.~",
-   "marks": null,
+   "marks": "staccatissimo@0 accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8718,7 +8933,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 208,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8735,7 +8951,7 @@
     ]
    },
    "events": "D3/4 r/8 G3/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8753,7 +8969,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 209,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8770,7 +8987,7 @@
     ]
    },
    "events": "G3/4 r/8 Gb3/4.~",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8788,7 +9005,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 210,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8805,7 +9023,7 @@
     ]
    },
    "events": "Gb3/4 r/8 F3/4 r/8",
-   "marks": null,
+   "marks": "accent@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8823,7 +9041,8 @@
     "sheets": "batch-06 cfd761493",
     "n": 211,
     "said": "good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   }
  ]
 }
