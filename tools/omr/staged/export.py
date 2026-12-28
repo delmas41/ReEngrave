@@ -6387,6 +6387,8 @@ def _across_system_spans(rec: Record, part: Sequence[StaffRun], measures, breaks
     candidates is not written (`arc_across_systems_ambiguous`). A TIE only where the two notes are written at one pitch AND one rounded staff position
     (page-facts: same pitch is read from position) and no note of the voice follows the first in its run or precedes the second in its own; anything
     else is a slur. A note that already starts or ends a span of the part, or two notes in two voices, is counted and not written."""
+    if _page_arc_bind.system_end_join_by_ink_enabled():
+        _system_end_note_ink(rec)          # ROADMAP 2.703: the record's note ink, once, for the joins below
     index: Dict[str, Tuple[int, Dict[str, Any]]] = {}
     for m_idx, m in enumerate(measures):
         for det in m["detections"] or ():
@@ -6490,6 +6492,12 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
     the next run of its part ends at that run's first note of its voice. `(slur_span, None)` -- the arc drawn with its kind unread (dashed, the words) --
     `(None, tie_span)`, or `(None, None)` with the refusal counted (`edge_to_first_note_<why>`). Every value: the notes are the record's written heads
     (their boxes name them), their places the place reader's (`positions`, read from the head's ink), the part the instrument."""
+    by_ink = _page_arc_bind.system_end_join_by_ink_enabled()
+    if by_ink:
+        got = _edge_to_next_first_note_by_ink(c, ma, r, index, voice_of, taken, measures, first_m, last_m, counters, held=held)
+        if got is not _INK_JOIN_ABSTAINS:
+            return got
+        by_ink = False          # ROADMAP 2.703 r2: the ink join abstains (another part's note may stand after the leaving note) -- today's reading answers
     def cnt(why):
         counters["edge_to_first_note_" + why] += 1
         return None, None
@@ -6526,7 +6534,7 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
     if not ((pb_ == pa_ and sb_ == sa_ + 1) or (pb_ == pa_ + 1 and sb_ == 0)):
         return cnt("partner_page_not_in_record")
     item = lambda d: {"key": str(d.get("glyph")), "pos": positions.get(str(d.get("glyph"))), "pitch": d.get("pitch")}          # noqa: E731
-    dec = _page_arc_bind.edge_to_first_note(item(first), [item(d) for d in leave_chord], [item(d) for d in next_chord])
+    dec = _page_arc_bind.edge_to_first_note(item(first), [item(d) for d in leave_chord], [item(d) for d in next_chord], by_ink=by_ink)
     if "refused" in dec:
         return cnt(dec["refused"])
     last = next(d for d in next_chord if str(d.get("glyph")) == dec["to"])
@@ -6551,10 +6559,270 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
     return span, None
 
 
+#: ROADMAP 2.703 r2: returned by the ink join where it ABSTAINS -- a note of the staff stands after the leaving note (or between the two notes) and the
+#: ink does not read whose it is: on a staff two players share, one holds a tied note while the other moves on (Brahms p1 Clarinets bar 14: Clarinet II's
+#: E-flat, stem down, held and tied over the system end while Clarinet I's two notes, stems up, follow it). The ink join then neither refuses nor turns a
+#: tie into a slur; today's reading, which separates the notes by voice, answers. Counted `..._by_ink_abstains_another_part_*`.
+_INK_JOIN_ABSTAINS = ("abstains",)
+
+#: ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): the record's note ink for the join across a system end, set by `_across_system_spans`
+#: once per record (`_system_end_note_ink`); `{"rec": id, "ink": {glyph key: {"note", "x"}}}`.
+_SYSTEM_END_INK: Dict[str, Any] = {"rec": None, "ink": None}
+
+
+def _system_end_note_ink(rec: Record) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.703: per notehead glyph key, `{"note": (page, note id), "x": (x0, x1) | None}` -- the NOTE is the heads one stem's ink touches
+    (`arc_open_end.notes_of_page`, the construction ADJUDICATE's `ownership._open_end_notes` uses: the head claims' own strokes and the notehead boxes
+    no claim holds; the box is where to look, the ink decides), `x` the page-x extent of the head's OWN ink strokes (`Q.PAGE_STROKE` the head owns),
+    None where the head has no ink of its own. Memoised per record."""
+    if rec is None:
+        _SYSTEM_END_INK["rec"], _SYSTEM_END_INK["ink"] = None, {}
+        return {}
+    if _SYSTEM_END_INK["rec"] == id(rec) and _SYSTEM_END_INK["ink"] is not None:
+        return _SYSTEM_END_INK["ink"]
+    from . import arc_open_end as _aoe
+    pages: Dict[int, Dict[str, Any]] = collections.defaultdict(lambda: {"heads": [], "strokes": {}, "gbox": {}})
+    for o in rec.obs_of(Q.CLAIMED_AREA):
+        sub = str(o.get("subject") or "")
+        dd = o.get("detail") or {}
+        if not sub.startswith("page/") or dd.get("standing", "READ") != "READ":
+            continue
+        if dd.get("owner") == "head" and dd.get("page_strokes") and dd.get("members"):
+            pages[int(sub.split("/")[1])]["heads"].append({"strokes": [int(v) for v in dd["page_strokes"]], "members": [str(k) for k in dd["members"]],
+                                                             "rep": dd.get("rep"), "box": dd.get("oval")})
+    for o in rec.obs_of(Q.PAGE_STROKE):
+        sub = str(o.get("subject") or "")
+        dd = o.get("detail") or {}
+        if not sub.startswith("page/") or dd.get("ordinal") is None or not dd.get("bbox_page_px"):
+            continue
+        pages[int(sub.split("/")[1])]["strokes"][int(dd["ordinal"])] = {
+            "kind": o.get("value"), "box": [float(v) for v in dd["bbox_page_px"]], "touches": dd.get("touches") or (),
+            "thickness": float(dd.get("thickness_spaces") or 0.0), "component": dd.get("component")}
+    for o in rec.obs_of(Q.GLYPH_BOX):
+        dd = o.get("detail") or {}
+        bb = dd.get("bbox_page_px")
+        sub = str(o.get("subject") or "")
+        if dd.get("category") == "notehead" and bb and len(bb) == 4 and sub.startswith("glyph/"):
+            pages[int(sub.split("/")[1])]["gbox"][sub] = [float(v) for v in bb]
+    out: Dict[str, Dict[str, Any]] = {}
+    for pg, P in pages.items():
+        heads, gbox = P["heads"], P["gbox"]
+        claimed = {k for h in heads for k in h["members"]}
+        for h in heads:
+            bs = [bb for bb in [h.get("box")] + [gbox.get(k) for k in h["members"]] if bb]
+            h["box"] = [min(x[0] for x in bs), min(x[1] for x in bs), max(x[2] for x in bs), max(x[3] for x in bs)] if bs else None
+        heads = [h for h in heads if h["box"]]
+        for k, bb in sorted(gbox.items()):
+            if k not in claimed:
+                heads.append({"strokes": [], "members": [k], "rep": k, "box": bb})
+        if not P["strokes"] or not heads:
+            continue
+        notes = _aoe.notes_of_page(P["strokes"], heads)
+        ext: Dict[int, List[float]] = {}
+        for o_, who in notes["owner"].items():
+            s_ = P["strokes"].get(o_)
+            if s_ is None:
+                continue
+            for i in who:
+                b_ = s_["box"]
+                ext[i] = [b_[0], b_[2]] if i not in ext else [min(ext[i][0], b_[0]), max(ext[i][1], b_[2])]
+        for i, h in enumerate(notes["heads"]):
+            nid = notes["note_of_head"].get(i)
+            for k in h.get("members") or ():
+                out.setdefault(str(k), {"note": (pg, nid), "x": tuple(ext[i]) if i in ext else None})
+    _SYSTEM_END_INK["rec"], _SYSTEM_END_INK["ink"] = id(rec), out
+    return out
+
+
+def _system_end_run_heads(measures, first_m, last_m, rr) -> List[Tuple[int, Dict[str, Any]]]:
+    """ROADMAP 2.703: `(bar, detection)` for every written head of run `rr` of the part (a unison's second box is not a second head)."""
+    return [(m, d) for m in range(first_m[rr], last_m[rr] + 1) for d in (measures[m]["detections"] or ())
+            if d.get("category") == "notehead" and not d.get("unison_twin") and d.get("glyph")]
+
+
+def _system_end_note_of(ink: Dict[str, Dict[str, Any]], d: Dict[str, Any]) -> Tuple[Any, Optional[Tuple[float, float]]]:
+    """ROADMAP 2.703: `(note, (x0, x1))` of a written head by its ink: its page note (the heads on its stem), its own ink's extent along the line.
+    A head the ink map does not hold is its own note with no extent."""
+    e = ink.get(str(d.get("glyph")))
+    if e is None or e.get("note") is None:
+        return ("box", str(d.get("glyph"))), None
+    return e["note"], e.get("x")
+
+
+def _system_end_chord(ink, heads, d) -> Tuple[List[Dict[str, Any]], Optional[Tuple[float, float]], bool]:
+    """ROADMAP 2.703: the heads of `heads` on `d`'s note by ink (its chord), their ink's extent along the line, and whether every one has ink."""
+    nd, _x = _system_end_note_of(ink, d)
+    chord = [h for _m, h in heads if _system_end_note_of(ink, h)[0] == nd] or [d]
+    xs = [_system_end_note_of(ink, h)[1] for h in chord]
+    have = [x for x in xs if x is not None]
+    ext = (min(x[0] for x in have), max(x[1] for x in have)) if have else None
+    return chord, ext, len(have) == len(xs)
+
+
+def _system_end_others(ink, heads, chord) -> Tuple[List[Tuple[float, float]], List[float]]:
+    """ROADMAP 2.703: the ink extents of the run's heads that are NOT of `chord`, and the box centres (page x) of such heads with no ink of their own
+    (a box says only where to look: a decision that would rest on such a head is refused by the caller, never answered from the box)."""
+    ids = {id(h) for h in chord}
+    xs, unread = [], []
+    for _m, h in heads:
+        if id(h) in ids:
+            continue
+        x = _system_end_note_of(ink, h)[1]
+        if x is not None:
+            xs.append(x)
+        elif _head_x_centre(h) is not None:
+            unread.append(_head_x_centre(h))
+    return xs, unread
+
+
+def _edge_to_next_first_note_by_ink(c, ma, r, index, voice_of, taken, measures, first_m, last_m, counters,
+                                    held: Optional[set] = None) -> Tuple[Optional[tuple], Optional[tuple]]:
+    """ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF; the rule at `page_arc_bind.edge_to_first_note_by_ink`): `_edge_to_next_first_note`
+    with every value read from ink -- the leaving note's chord is the heads on its stem, "the last note of its staff" and "the first note of the next
+    system" are read from the heads' own ink strokes along the line, the line or space from the place each head's pitch was written at. Same returns and
+    refusals as `_edge_to_next_first_note` (`edge_to_first_note_<why>`), plus `ink_unread_*` where a head the decision rests on has no ink of its own."""
+    def cnt(why):
+        counters["edge_to_first_note_" + why] += 1
+        return None, None
+    if (r + 1) not in first_m:
+        return cnt("no_next_system")
+    ink = _SYSTEM_END_INK["ink"] or {}
+    first = index[c["head"]][1]
+    here = _system_end_run_heads(measures, first_m, last_m, r)
+    if not any(h is first for _m, h in here):
+        here = here + [(index[c["head"]][0], first)]
+    leave_chord, ext_a, all_ink = _system_end_chord(ink, here, first)
+    if ext_a is None or not all_ink:
+        return cnt("ink_unread_leaving_note")
+    others, unread = _system_end_others(ink, here, leave_chord)
+    if any(x0 > ext_a[1] for x0, _x1 in others):
+        # a note of the staff stands after the leaving note: the arc ends inside its system only if that note is the same player's, which the ink
+        # join does not read (two players on one staff: one holds, the other moves on) -- it abstains, and today's reading (by voice) answers (r2)
+        counters["edge_to_first_note_by_ink_abstains_another_part_after"] += 1
+        return _INK_JOIN_ABSTAINS
+    if any(cx > ext_a[1] for cx in unread):
+        return cnt("ink_unread_after_the_leaving_note")
+    nxt = _system_end_run_heads(measures, first_m, last_m, r + 1)
+    with_x = [(m, d, _system_end_note_of(ink, d)[1]) for m, d in nxt]
+    with_x = [t for t in with_x if t[2] is not None]
+    if not with_x:
+        return cnt("no_first_note")
+    m0, d0, x0 = min(with_x, key=lambda t: (t[2][0], t[0]))
+    if any(_system_end_note_of(ink, d)[1] is None and (_head_x_centre(d) or 1e18) < x0[1] for _m, d in nxt):
+        return cnt("ink_unread_before_the_first_note")
+    chord0, ext0, _all = _system_end_chord(ink, [(m, d) for m, d, _x in with_x], d0)
+    ids0 = {id(h) for h in chord0}
+    # another voice's head at the first note's moment: its own ink overlaps the first note's along the line
+    next_chord = chord0 + [d for _m, d, x in with_x if id(d) not in ids0 and x[0] <= ext0[1] and x[1] >= ext0[0]]
+    bars = {m for m, d, _x in with_x if any(d is h for h in next_chord)}
+    if bars != {first_m[r + 1]}:
+        return cnt("first_note_not_in_first_bar")          # NEVER: the next system's first bar holds no note of the staff
+    # a rest before the first note in that bar (its box says where it is; the rest is a never, it answers nothing)
+    if any(str(d.get("category") or "").startswith("rest") and (d.get("bbox_page") or None) and float(d["bbox_page"][0]) + float(d["bbox_page"][2]) < ext0[0]
+           for d in (measures[first_m[r + 1]]["detections"] or ())):
+        return cnt("rest_before_first_note")
+    try:
+        pa_, sa_ = (int(v_) for v_ in str(first.get("glyph")).split("/")[1:3])
+        pb_, sb_ = (int(v_) for v_ in str(next_chord[0].get("glyph")).split("/")[1:3])
+    except (TypeError, ValueError):
+        return cnt("place_unknown")
+    if not ((pb_ == pa_ and sb_ == sa_ + 1) or (pb_ == pa_ + 1 and sb_ == 0)):
+        return cnt("partner_page_not_in_record")
+    item = lambda d: {"key": str(d.get("glyph")), "pitch": d.get("pitch")}          # noqa: E731
+    dec = _page_arc_bind.edge_to_first_note_by_ink(item(first), [item(d) for d in leave_chord], [item(d) for d in next_chord])
+    if "refused" in dec:
+        return cnt(dec["refused"])
+    last = next(d for d in next_chord if str(d.get("glyph")) == dec["to"])
+    if held and dec["to"] in held:
+        return cnt("pickup_unpaired_there")          # NEVER: answer a pair the join across the break could not tell (r10)
+    if id(first) in taken or id(last) in taken:
+        return cnt("end_already_spanned")
+    if dec["kind"] != "tie" and not _slur_in_one_voice(voice_of, first, last):
+        return cnt("two_voices")          # an arc drawn as a slur is paired within one voice (a tie is not: it joins two heads at one place)
+    taken.add(id(first)); taken.add(id(last))
+    span = ((ma, _head_x_centre(first)), (first_m[r + 1], _head_x_centre(last)), first, last)
+    if dec["kind"] == "tie":
+        counters["edge_to_first_note_tie"] += 1
+        counters["edge_to_first_note_tie_by_ink"] += 1
+        counters["tie_spans_across_systems"] += 1
+        return None, span
+    first.setdefault("unread_kind_arc_to", []).append(id(last))
+    if ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+        first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)
+    counters["edge_to_first_note_unread_kind_drawn"] += 1
+    counters["slur_spans_across_systems"] += 1
+    return span, None
+
+
+def _join_one_pair_by_ink(a, ma, b, mb, r, index, voice_of, taken, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:
+    """ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): `_join_one_pair` with every value read from ink. The two notes are the binder's (each
+    piece's end, read from its own tip); "nothing of the staff after the first note in its system, nothing before the second in its own" is read from
+    the heads' own ink strokes along the line, a chord being the heads on one stem's ink (a second's two heads included); one place is the line or space
+    each head's pitch was written at. A tie needs no common voice (it joins two heads at one place); a slur keeps the one-voice rule (MusicXML pairs a
+    slur within a voice). A head the decision rests on with no ink of its own: nothing written, counted `arc_across_systems_ink_unread`."""
+    first, last = index[a["head"]][1], index[b["head"]][1]
+    if first is last:
+        counters["arc_across_systems_two_voices"] += 1
+        return None, None
+    if id(first) in taken or id(last) in taken:
+        counters["arc_across_systems_end_already_spanned"] += 1
+        return None, None
+    xa, xz = _head_x_centre(first), _head_x_centre(last)
+    if xa is None or xz is None:
+        counters["arc_across_systems_head_x_unknown"] += 1
+        return None, None
+    ink = _SYSTEM_END_INK["ink"] or {}
+    here = _system_end_run_heads(measures, first_m, last_m, r)
+    there = _system_end_run_heads(measures, first_m, last_m, r + 1)
+    if not any(h is first for _m, h in here):
+        here = here + [(ma, first)]
+    if not any(h is last for _m, h in there):
+        there = there + [(mb, last)]
+    ca, ea, oka = _system_end_chord(ink, here, first)
+    cz, ez, okz = _system_end_chord(ink, there, last)
+    if ea is None or ez is None or not oka or not okz:
+        counters["arc_across_systems_ink_unread"] += 1
+        return None, None
+    oa, ua = _system_end_others(ink, here, ca)
+    oz, uz = _system_end_others(ink, there, cz)
+    after = any(x0 > ea[1] for x0, _x1 in oa)
+    before = any(x1 < ez[0] for _x0, x1 in oz)
+    pa, pz = _page_arc_bind.line_or_space_of(first.get("pitch")), _page_arc_bind.line_or_space_of(last.get("pitch"))
+    one_place = pa is not None and pa == pz
+    if (after or before) and one_place and first.get("pitch") == last.get("pitch"):
+        # one pitch at one place with a note of the staff between: a tie only if that note is another player's, which the ink join does not read --
+        # it abstains, and today's reading (by voice) answers (r2; the same never as `_edge_to_next_first_note_by_ink`'s note after the leaving note)
+        counters["arc_across_systems_by_ink_abstains_another_part_between"] += 1
+        return _INK_JOIN_ABSTAINS
+    if one_place and not after and not before and (any(cx > ea[1] for cx in ua) or any(cx < ez[0] for cx in uz)):
+        counters["arc_across_systems_ink_unread"] += 1          # a head with no ink beside the two: whether they are neighbours is not read
+        return None, None
+    is_tie = not after and not before and one_place and first.get("pitch") == last.get("pitch")
+    if not is_tie and not _slur_in_one_voice(voice_of, first, last):
+        counters["arc_across_systems_two_voices"] += 1
+        return None, None
+    span = ((ma, xa), (mb, xz), first, last)
+    taken.add(id(first)); taken.add(id(last))
+    if is_tie:
+        counters["tie_spans_across_systems"] += 1
+        counters["tie_spans_across_systems_by_ink"] += 1
+        return None, span
+    from . import half_note_heads_along_stem as _HN
+    if _HN.enabled() and not after and not before and one_place and first.get("pitch") and last.get("pitch"):
+        # ROADMAP 2.614: two neighbouring notes at ONE place whose written pitches differ -- drawn with its kind unread, never a plain slur
+        first.setdefault("unread_kind_arc_to", []).append(id(last))
+        if ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+            first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)
+        counters["arc_across_systems_one_place_two_alterations_unread"] += 1
+    counters["slur_spans_across_systems"] += 1
+    return span, None
+
+
 def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:
     """ROADMAP 2.271 step 3's body for ONE right-edge piece `a` (bar `ma`) and left-edge piece `b` (bar `mb`) across the break after run `r`, unchanged
     (moved out of `_across_system_spans` by 2.358 (iii) so several pairs of one part can each be joined): `(slur_span, None)`, `(None, tie_span)` or
-    `(None, None)` with the refusal counted."""
+    `(None, None)` with the refusal counted. ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): ON, `_join_one_pair_by_ink` reads every value
+    from ink (after the partner-page check below, which is the record's, not a reading)."""
     if str(a.get("curve", "")).startswith("page_arc/") or str(b.get("curve", "")).startswith("page_arc/"):
         # ROADMAP 2.305 r4: the next RUN of the part is not always the next SYSTEM of the page: a record that holds pages 0 and 11 only puts page 11's first
         # system right after page 0's last (2305 r4 measured: a slur written from Brahms p0 to p11). The two halves must stand on physically consecutive
@@ -6564,6 +6832,10 @@ def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures,
         if not ((pb_ == pa_ and sb_ == sa_ + 1) or (pb_ == pa_ + 1 and sb_ == 0)):
             counters["arc_across_systems_partner_page_not_in_record"] += 1
             return None, None
+    if _page_arc_bind.system_end_join_by_ink_enabled():
+        got = _join_one_pair_by_ink(a, ma, b, mb, r, index, voice_of, taken, measures, first_m, last_m, counters)
+        if got is not _INK_JOIN_ABSTAINS:
+            return got
     first, last = index[a["head"]][1], index[b["head"]][1]
     if first is last or not _slur_in_one_voice(voice_of, first, last):
         counters["arc_across_systems_two_voices"] += 1

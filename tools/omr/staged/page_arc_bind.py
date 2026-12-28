@@ -260,12 +260,18 @@ def edge_to_next_first_note_enabled() -> bool:
     return os.environ.get(ENV_EDGE_TO_NEXT_FIRST_NOTE, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
-def edge_to_first_note(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, Any]], next_chord: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+def edge_to_first_note(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, Any]], next_chord: Sequence[Dict[str, Any]],
+                       by_ink: Optional[bool] = None) -> Dict[str, Any]:
     """ROADMAP 2.595 r4 (the rule above): which first note of the next system a leaving arc ends at, and its kind. Each note is
     `{"key", "pos", "pitch"}` (`pos`: the head's rounded staff place, read from its ink by the place reader; `pitch`: the written pitch).
     `leave_chord`: the notes of the leaving note's chord (itself included); `next_chord`: the first notes of the same voice on the next system.
     Returns `{"to": key, "kind": "tie"}` (one pitch at one place), `{"to": key, "kind": "unread"}` (two pitches: drawn, its kind unread) or
-    `{"refused": why}`."""
+    `{"refused": why}`.
+
+    ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): ON, the places are the heads' own (`edge_to_first_note_by_ink`), never `pos`;
+    `by_ink=False` is today's rule whatever the switch (the export's ink join abstained, r2)."""
+    if system_end_join_by_ink_enabled() if by_ink is None else by_ink:
+        return edge_to_first_note_by_ink(leave, leave_chord, next_chord)
     if not next_chord:
         return {"refused": "no_first_note"}
     if any(n.get("pos") is None for n in list(leave_chord) + list(next_chord)):
@@ -286,6 +292,72 @@ def edge_to_first_note(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, An
         tgt = same[0]
     one = tgt["pos"] == leave["pos"] and _one_pitch_across_a_break(leave.get("pitch"), tgt.get("pitch"))
     return {"to": tgt["key"], "kind": "tie" if one else "unread"}
+
+
+# ── ROADMAP 2.703: A TIE OR SLUR BROKEN ACROSS A SYSTEM END IS JOINED BY ITS INK ──────────────────────────────────────────────────────────────────────
+#
+# Page facts (docs/page-facts.md): an arc across a system break is ONE arc in two pieces (Sean 2026-11-13, "Correct"); an arc ends at the notes standing
+# where its ink ends; a tie joins exactly two adjacent notes of the same pitch, same pitch read from POSITION measured locally at each head; of a chord,
+# the note on the same line or space (ours, 2026-12-25). THE RULE, as a musician says it: the piece leaving a system belongs to the note its own ink
+# ends at; it goes on to the same instrument's FIRST note on the next system -- of a chord there, the note on the same line or space as the note it
+# left -- and it is a tie when the two notes are on that same line or space at the same pitch and nothing of that staff stands between them.
+# NEVER: a next system whose first note is not in its first bar, or has a rest before it; two heads of the first chord on that line or space; a place
+# no reader read (a head with no pitch); tie or slur by the side the curve is on. ABSTAINS (r2, today's reading answers): a note of the staff standing
+# after the leaving note, or between the two notes of one pitch -- whether it is the same player's the ink does not read (on a staff two players share,
+# one holds a tied note while the other moves on: Brahms p1 Clarinets 14); the ink join never refuses, nor turns a tie into a slur, on such a note.
+# INK OR BOX, per value: the note each piece ends at -- the ADJUDICATE binder's, from the piece's own tip (2.608, unchanged here); the note's chord --
+# the heads one stem's ink touches (`arc_open_end.notes_of_page`: a second's two heads on one stem are one note), never box centres; first / last of
+# the staff -- the heads' own ink strokes along the line (`Q.PAGE_STROKE` owned by the head), never box centres; the line or space -- the place the
+# head's pitch was written from (`consequences.restate_pitch` reads the head's ink place, `head_place_ink`), never GATHER's box-rounded
+# `notehead_staff_position`. A head with no ink of its own stands where nothing is read: a join that would rest on it is refused, counted.
+ENV_SYSTEM_END_JOIN_BY_INK = "OMR_ARC_SYSTEM_END_JOIN_BY_INK"
+
+
+def system_end_join_by_ink_enabled() -> bool:
+    """`OMR_ARC_SYSTEM_END_JOIN_BY_INK` (ROADMAP 2.703), built OFF: on only for 1/true/yes/on (allow-list)."""
+    return os.environ.get(ENV_SYSTEM_END_JOIN_BY_INK, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+_STEP_LETTERS = "CDEFGAB"
+
+
+def line_or_space_of(pitch: Optional[str]) -> Optional[int]:
+    """ROADMAP 2.703: the line or space a written pitch stands on, as one number that rises a step per line or space (C4 = 28), read off the pitch
+    the head was written at (letter and octave: the alteration does not move a head). None for no pitch or one that is not a letter, accidental
+    and octave."""
+    p = str(pitch or "")
+    if len(p) < 2 or p[0] not in _STEP_LETTERS or not p[-1].isdigit():
+        return None
+    return int(p[-1]) * 7 + _STEP_LETTERS.index(p[0])
+
+
+def edge_to_first_note_by_ink(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, Any]], next_chord: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """ROADMAP 2.703 (the rule above): which head of the next system's first chord a leaving piece ends at, and its kind. Each note is
+    `{"key", "pitch"}`; `leave_chord` the heads of the leaving note's chord by ink (itself included), `next_chord` the heads of the first chord of the
+    same instrument on the next system, by ink. The head on the SAME line or space as the leaving note is the end: one pitch (or the accidental
+    printed again at the new system) a tie, else drawn with its kind unread. None on that line or space: a first chord of one head, or of as many
+    heads as the leaving chord (then by rank, top to bottom), is the end with its kind unread. Returns `{"to", "kind"}` or `{"refused": why}`."""
+    if not next_chord:
+        return {"refused": "no_first_note"}
+    if str(leave.get("key")) not in {str(n.get("key")) for n in leave_chord}:
+        return {"refused": "not_in_its_chord"}
+    place = {str(n["key"]): line_or_space_of(n.get("pitch")) for n in list(leave_chord) + list(next_chord)}
+    if any(v is None for v in place.values()):
+        return {"refused": "place_unread"}
+    mine = place[str(leave["key"])]
+    same = [n for n in next_chord if place[str(n["key"])] == mine]
+    if len(same) > 1:
+        return {"refused": "two_heads_on_its_line_or_space"}          # NEVER: choose between two heads at one place (two voices in unison)
+    if same:
+        tgt = same[0]
+        return {"to": tgt["key"], "kind": "tie" if _one_pitch_across_a_break(leave.get("pitch"), tgt.get("pitch")) else "unread"}
+    if len(next_chord) == 1:
+        return {"to": next_chord[0]["key"], "kind": "unread"}
+    if len(leave_chord) == len(next_chord):
+        a = sorted(leave_chord, key=lambda n: (-place[str(n["key"])], str(n["key"])))
+        b = sorted(next_chord, key=lambda n: (-place[str(n["key"])], str(n["key"])))
+        return {"to": b[[str(n["key"]) for n in a].index(str(leave["key"]))]["key"], "kind": "unread"}
+    return {"refused": "chord_member_by_place_unclear"}
 
 
 def _one_pitch_across_a_break(a: Optional[str], b: Optional[str]) -> bool:

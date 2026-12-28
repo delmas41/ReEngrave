@@ -11132,3 +11132,30 @@ SCORE.c6.txt, truth/cmp.bra4.c6f.txt).
   Question for Sean (queued): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
 - BEFORE LANDING: 56 synthetic tests of the old box join (which move 2 retires) fail ON -- retire or rewrite them; staged.check 256 vs
   main 254 (two flow-map marks a built-OFF reader carries).
+
+## LANE 2.703, ROUND 2 (filed 2026-12-28 02:30) -- THE INK JOIN ABSTAINS WHERE ANOTHER PART'S NOTE MAY STAND AFTER THE LEAVING NOTE: BRAHMS p1 CLARINET 14 RIGHT AGAIN, ALL 11 GAINS KEPT, NOTHING ELSE MOVED ON THE FIRED BARS; THE BRAHMS p1+2 READ ON IS BYTE-IDENTICAL TO UNSET
+
+Opus; branch `lane-2.703` (this commit; code 34ed3f1ba); STAGED EXPORT (`_edge_to_next_first_note(_by_ink)`, `_join_one_pair(_by_ink)`, `page_arc_bind.edge_to_first_note`);
+switch OFF. Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/l2703/r2/` (`ink14.py`, `cut.py`, `fired.sh`, `score_fired.py`, `read_bra12.sh`, `score_read.py`).
+- CAUSE: the Clarinets staff carries two parts. In bar 14 Clarinet II holds E-flat 4 (stem down, read from its own stem stroke) and ties it over
+  the system end; Clarinet I's E-flat 5 stands over it on its own stem (up), then C5 and C5 (stems up) follow. Round 1's ink join read "a head of
+  the staff whose ink starts after the leaving note's" as "the arc ends inside its system" (`edge_to_first_note_not_the_last_note`) and wrote
+  nothing; today's reading counts only the leaving note's voice and wrote Sean's tie. The ink chord and extents were right (E-flat 4 x 4953-4997;
+  C5s at 5051 and 5189, each its own stem); the rule asked a question the ink does not answer: whose note is it. PROCESS LESSON: "the last note of
+  the staff" is not "the last note of the part" on a shared wind staff; a never written for one player must name which notes it counts. And a dry
+  run that hands the rule a fresh `taken` cannot see an arc already joined: the r2 dry run passes the export's own `taken` (on all four cuts its ON
+  pass now equals the ON arm).
+- THE NEVER (musician's words): a note of the staff standing after the leaving note -- or between two notes of one pitch across the break -- says
+  the arc ends inside its system only if it is the same player's; on a staff two players share, one holds a tied note while the other moves on. The
+  ink join never refuses, nor turns a tie into a slur, on such a note: it abstains (`..._by_ink_abstains_another_part_after|between`), and
+  today's reading, which separates the notes by voice, answers. One rule at both join sites; not a case for one bar.
+- FIRED BARS ONLY ([6.12]): each fired join cut from its saved merged slice by the case book's `book` level (staff line, bar column, page rows,
+  every header) and re-decided unset and ON; the cut's unset reproduces the whole page's unset arcs on every fired note. Bar truth, unset -> ON:
+  Brahms p1 Clarinet 14 0 moves (his tie written both arms); Litolff p1 7 wrong->right, p2 1, p5 2; Brahms p4 1 (Flute 78), p5 0; right->wrong 0
+  on every cut. Unset byte-identical, round 1 tree vs round 2 tree (Litolff p1+2 cut).
+- TESTS: real-ink test `ClarinetsTwoPartsBar14` (fixture `system_end_join_two_parts_2_703_brahms_p1.json`, 144 rows of the 12-26 night's page
+  strokes, head claims and notehead boxes): fails on round 1 (nothing written), passes now. Symbol set (84 files, 1120 tests) unset and ON pass;
+  flow-map tests pass; `staged.check` 254 unset and ON. Judged replay (`judged score-file`, unset vs ON): right->wrong 0 and no other change on Litolff p1+2, p5+6, p7+8 and Brahms p1+2.
+- READ (Brahms p1+2 merged slice ON, second read slot, against the saved unset arm): the exported file is byte-identical to the unset arm (every join ON there now equals today's;
+  the abstain fired on Clarinet 14 alone); bar truth p1 46 wrong->wrong, 0 other moves; red 51, blue 438, notes not written 2329, all unchanged
+  (p2 has no bar truth). Peak 15 GB. The lane now stands at 11 wrong->right, 0 right->wrong on the saved pages.
