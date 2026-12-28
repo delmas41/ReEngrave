@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 172 LIVE, 10 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 27 gaps; 442 flag predicates; 33 record calls this map cannot resolve.
+Today: 172 LIVE, 10 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 27 gaps; 443 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -2060,7 +2060,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `stem_direction` decided by: ADJUDICATE `adjudicators/rhythm.py:adjudicate_stem_direction`
 - `stem_direction` declared in `wants` (not a read): `adjudicate_articulation_owner`, `adjudicate_duration`, `adjudicate_event`, `adjudicate_head_stem`, `adjudicate_held_chord_tie`, `adjudicate_stem_value`, `adjudicate_voices`
-- `stem_direction` read by ADJUDICATE: `adjudicators/held_chord_ties.py:_Page.ink_join`, `adjudicators/ownership.py:adjudicate_articulation_owner.both_ways`, `adjudicators/ownership.py:adjudicate_articulation_owner.neighbour_or.stem`, `adjudicators/ownership.py:adjudicate_articulation_owner.stem_of`, `adjudicators/rhythm.py:_flag_direction`, `adjudicators/rhythm.py:_own_stem_side`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_voices._shim`, `adjudicators/stem_value.py:_head_stem_by_ink`, `adjudicators/stem_value.py:_member_of`, `adjudicators/stem_value.py:adjudicate_head_stem`
+- `stem_direction` read by ADJUDICATE: `adjudicators/held_chord_ties.py:_Page.ink_join`, `adjudicators/ownership.py:adjudicate_articulation_owner.both_ways`, `adjudicators/ownership.py:adjudicate_articulation_owner.neighbour_or.stem`, `adjudicators/ownership.py:adjudicate_articulation_owner.stem_of`, `adjudicators/rhythm.py:_flag_direction`, `adjudicators/rhythm.py:_own_stem_side`, `adjudicators/rhythm.py:_second_evidence`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_voices._shim`, `adjudicators/stem_value.py:_head_stem_by_ink`, `adjudicators/stem_value.py:_member_of`, `adjudicators/stem_value.py:adjudicate_head_stem`
 - `stem_direction` read by EVALUATE: `consequences.py:_voice_count`
 - `stem_direction` read by EXPORT: `export.py:_stem_facts_of`
 - `stem_direction` belongs to: `--mark stem`

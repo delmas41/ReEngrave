@@ -4977,6 +4977,11 @@ ARTIC_STEM_TIP_MAX_GAP_SPACES = 1.0
 ARTIC_STEM_TIP_MAX_DX_HEAD_WIDTHS = 1.0
 
 
+def _note_stems_join() -> bool:
+    from .. import note_stems as _NST_          # read at call time: `note_stems` is imported by the readers this module serves
+    return _NST_.join_enabled()
+
+
 def _long_chord_stem_tip(ev: Evidence, head, direction: str, heads, *,
                          mx: float, y0: float, y1: float, my: float,
                          nh_width: float, cell):
@@ -5357,6 +5362,13 @@ def adjudicate_articulation_owner(ev: Evidence) -> Ruling:
         rows.append((gap, dx, h, side, sd, tv,
                      "ok" if suffix_side == required else "against"))
 
+    if _note_stems_join() and rows:
+        # ROADMAP 2.687 round 5 (built OFF): A HEAD WHOSE STEM IS UNREAD, FARTHER FROM THE MARK THAN A NEAREST HEAD WHOSE STEM IS READ, DOES NOT SILENCE
+        # IT -- the mark at the tip of a chord's stem is asked of that chord (2.12m).  Brahms page 5, Violin II bar 89: his accent at the stem's tip was
+        # silenced by a "head" box on an augmentation dot four heads away.  NEVER an unread head nearer than, or about as near as, the nearest.
+        near0 = min(rows, key=lambda r: r[0])
+        if near0[6] == "against" and not any(r[6] == "ok" for r in rows):
+            rows = [r for r in rows if r[6] != "unread" or r[0] <= near0[0] + ARTIC_TIE_HEAD_HEIGHTS * nh_height]
     live = sorted((r for r in rows if r[6] != "against"), key=lambda r: r[0])
     if not live:
         g, _dx, h, _s, sd, tv, _st = min(rows, key=lambda r: r[0])

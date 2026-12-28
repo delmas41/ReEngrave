@@ -865,6 +865,7 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
                     if o in by_head.get(k_, ()):
                         by_head[k_].remove(o)
     on_a_beam = _boxes_on_the_beam_at_a_stems_end(page, notes, by_head, spans)
+    no_head = _boxes_with_less_than_half_a_head(page, notes, by_head, spans, heads)
     # A BEAM IS TOLD BY ITS THICKNESS AGAINST THE PAGE'S OWN BEAMS (round 2): once every tip is read, the page's beam thickness is the middle one
     # of the beams found; a band half as thick again as that is no single beam (two beams with no paper between, a letter, a head) and
     # the tip is read again knowing it.  Fewer than `PAGE_BEAMS_MIN` beams on the page: no page size, the staff-space cut alone stands.
@@ -877,7 +878,7 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
     loose = [h["key"] for h in heads if not by_head.get(h["key"])]
     orphans = [s.id for s in page.strokes if not s.heads and not s.held]
     return {"notes": notes, "head": {k_: v_ for k_, v_ in by_head.items() if v_}, "loose": loose, "orphans": orphans, "boxes": boxes_on_notes(page, notes, boxes),
-            "crowded": set_aside, "not_stems": dict(page.not_stems), "on_a_beam": on_a_beam}
+            "crowded": set_aside, "not_stems": dict(page.not_stems), "on_a_beam": on_a_beam, "no_head": no_head}
 
 
 def _join_across_a_hair(page: Page, heads: Sequence[Dict[str, Any]], by_head: Dict[str, List[int]]) -> None:
@@ -1024,6 +1025,76 @@ def _boxes_on_the_beam_at_a_stems_end(page: Page, notes: List["Note"], by_head: 
             spans[s.id] = (top, bot)
             break
     return out
+
+
+#: a box beside another head of its stem holds a head only if it holds at least half the ink of the page's usual filled head.  Nine pages, both
+#: publishers: every real head 0.6 or more; the two below, 0.22 and 0.27, are no heads -- half is the boundary a musician would name.
+HALF_A_HEAD = 0.5
+USUAL_HEAD_MIN = 20
+#: two boxes whose middles stand closer than this are one head boxed twice or cut in slices (`head_cut_piece` owns those), not two heads
+TWO_HEADS_APART_SP = 0.7
+
+
+def _own_ink(page: Page, s: Stroke, box: Sequence[float], sp: float) -> float:
+    """The ink inside the box off the stem's own columns and off the rows a staff or ledger line fills, in square spaces."""
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    n = 0
+    for y in range(max(0, y0), min(page.ink.shape[0] - 1, y1) + 1):
+        if page.ink[y, max(0, int(x0 - 1.5 * sp)):int(x1 + 1.5 * sp)].mean() > 0.9:
+            continue
+        a, b = s.cols(min(max(y, s.y0), s.y1))
+        row = page.ink[y, max(0, x0):x1 + 1].copy()
+        row[max(0, int(a) - x0):max(0, int(b) - x0 + 1)] = False
+        n += int(row.sum())
+    return n / (sp * sp)
+
+
+def _boxes_with_less_than_half_a_head(page: Page, notes: List["Note"], by_head: Dict[str, List[int]], spans: Dict[int, Tuple[float, float]],
+                                      heads: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """ROUND 5 -- A BOX BESIDE ANOTHER HEAD OF THE STEM THAT HOLDS LESS THAN HALF A HEAD OF INK HOLDS NO HEAD.  Brahms page 5, Violin bar 94: a "head"
+    box at the foot of the Bb4, on the stem, a staff line and a tie's start, was written an extra G4.  The page's own filled heads, alone on their
+    stems, give the usual ink.  Such a box is taken off the stem (kept with its name and its measure, [4.2]).  NEVER the stem's only head; never a
+    hollow head's box, and never a box on a stem that has a hollow head (Litolff page 9, the third half note of a chord, boxed as a
+    filled one, holds half a filled head's ink: a printed note); never a slice of the head beside it (their middles
+    closer than two heads' can be: `head_cut_piece` owns those); never a box standing apart from every other head (a small head alone is a cue or a grace note: cannot tell); never on a
+    page with too few heads to know its usual one."""
+    black = {h["key"] for h in heads if "Black" in str(h.get("cls"))}
+    space = lambda n_, h_: page.space_at(page.strokes[n_.stroke].xc, (h_["box"][1] + h_["box"][3]) / 2.0)
+    alone = [_own_ink(page, page.strokes[n_.stroke], n_.heads[0]["box"], space(n_, n_.heads[0])) for n_ in notes
+             if len(n_.heads) == 1 and n_.heads[0]["key"] in black]
+    out: Dict[str, Dict[str, Any]] = {}
+    if len(alone) < USUAL_HEAD_MIN:
+        return out
+    usual = float(np.median(alone))
+    for n_ in notes:
+        if any(h["key"] not in black for h in n_.heads):
+            continue                    # a hollow head on the stem: its mates are hollow too, whatever the box is called, and hold less ink
+        s = page.strokes[n_.stroke]
+        for h in list(n_.heads):
+            if h["key"] not in black:
+                continue
+            slack, y0, y1 = page.line_thick, h["box"][1], h["box"][3]
+            by = [o for o in n_.heads if o is not h and o["side"] == h["side"] and min(y1, o["box"][3]) - max(y0, o["box"][1]) >= -slack
+                  and _iou(o["box"], h["box"]) < SAME_HEAD_IOU]
+            if not by or min(abs(o["box"][1] + o["box"][3] - y0 - y1) / 2.0 for o in by) < TWO_HEADS_APART_SP * space(n_, h):
+                continue
+            share = _own_ink(page, s, h["box"], space(n_, h)) / usual if usual else 1.0
+            if share >= HALF_A_HEAD:
+                continue
+            n_.heads = [o for o in n_.heads if o is not h]
+            by_head[h["key"]] = [x for x in by_head.get(h["key"], ()) if x != s.id]
+            if not by_head[h["key"]]:
+                del by_head[h["key"]]
+            out[h["key"]] = {"why": "less_than_half_a_heads_ink", "stroke": s.id, "heads_ink": round(share, 2), "beside": [o["key"] for o in by]}
+            top, bot = min(o["box"][1] for o in n_.heads), max(o["box"][3] for o in n_.heads)
+            free = _free_end(page, s, n_.heads)
+            if free != n_.free:
+                foot = max(n_.heads, key=lambda o: o["box"][3]) if free == "top" else min(n_.heads, key=lambda o: o["box"][1])
+                n_.free = free
+                n_.convention_ok = (foot["side"] == "left") if free == "top" else (foot["side"] == "right") if free == "bottom" else None
+                n_.tip = read_tip(page, s, free, top, bot) if free in ("top", "bottom") else n_.tip
+            spans[s.id] = (top, bot)
+    return {k_: v_ for k_, v_ in out.items() if not by_head.get(k_)}
 
 
 def _ink_rows_beside(page: Page, s: Stroke, side: str, y_top: float, y_bot: float, width: float, sp: float) -> Optional[int]:

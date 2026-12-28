@@ -54,7 +54,7 @@ DUPLICATE_FATES = frozenset({
 #: refusals that say the ink is something else (the adjudicator named what); `claimed_by:*` is any earlier layer's claim
 NON_NOTE_FATES = frozenset({
     "not_a_notehead:on_a_rest", "not_a_notehead:is_a_rest_shape", "ink_is_a_whole_rest", "not_a_notehead:is_a_beam_piece",
-    "not_a_notehead:is_the_beam_at_a_stems_end",
+    "not_a_notehead:is_the_beam_at_a_stems_end", "not_a_notehead:less_than_half_a_heads_ink",
     "not_a_notehead:is_an_arc_tail", "not_a_notehead:tremolo_slash_crosses_stem", "not_a_notehead:on_a_dynamic_letter"})
 #: ROADMAP 2.360: the two refusals that are MIXED (a real head, or ink that is something else): they are non-note ONLY where the record shows the ink is a dot
 #: the file attaches to a written note, or a rest the file writes (`note_census` `dot_boxes` / `rest_boxes`); otherwise they stay candidate-lost causes
@@ -93,7 +93,7 @@ def non_note_kind(fate: Optional[str]) -> str:
     if f.startswith("not_a_notehead:claimed_by:"):
         return f.split(":", 2)[2]
     return {"not_a_notehead:on_a_rest": "rest", "not_a_notehead:is_a_rest_shape": "rest", "ink_is_a_whole_rest": "rest",
-            "not_a_notehead:is_a_beam_piece": "beam", "not_a_notehead:is_the_beam_at_a_stems_end": "beam", "not_a_notehead:is_an_arc_tail": "arc",
+            "not_a_notehead:is_a_beam_piece": "beam", "not_a_notehead:is_the_beam_at_a_stems_end": "beam", "not_a_notehead:less_than_half_a_heads_ink": "stem", "not_a_notehead:is_an_arc_tail": "arc",
             "not_a_notehead:tremolo_slash_crosses_stem": "tremolo", "not_a_notehead:on_a_dynamic_letter": "dynamic_letter"}.get(f, f)
 
 

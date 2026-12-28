@@ -12707,6 +12707,7 @@ _NOT_A_GAP_REASONS = frozenset({
     "not_a_notehead:is_a_meter_digit", "not_a_rest:rest_is_a_meter_digit",
     "not_a_notehead:is_a_clef", "not_a_notehead:is_a_dot",
     "not_a_notehead:is_a_beam_piece", "not_a_notehead:on_a_barline",
+    "not_a_notehead:less_than_half_a_heads_ink",
     "not_a_notehead:is_the_beam_at_a_stems_end",      # ROADMAP 2.687 round 5: the beam's ink at a stem's end, not a head
     "not_a_notehead:is_a_rest_twin", "not_a_notehead:is_a_rest_shape",
     "not_a_rest:rest_is_a_barline",
@@ -12922,7 +12923,7 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 REFUSED_HEAD_LEAVES_A_MARK_ENV = "OMR_REFUSED_HEAD_LEAVES_A_MARK"
 #: refusals whose ink another reader of another kind read and claims -- never a note's mark
 _REFUSED_HEAD_OTHER_INK = tuple("not_a_notehead:" + r for r in (
-    "claimed_by", "on_a_dynamic_letter", "on_a_read_meter", "is_an_arc_tail", "is_a_beam_piece", "is_the_beam_at_a_stems_end", "is_a_dot", "is_a_meter_digit",
+    "claimed_by", "on_a_dynamic_letter", "on_a_read_meter", "is_an_arc_tail", "is_a_beam_piece", "is_the_beam_at_a_stems_end", "less_than_half_a_heads_ink", "is_a_dot", "is_a_meter_digit",
     "is_a_time_signature_digit", "is_a_rest_shape", "is_a_rest_twin", "stem_end_ink_claimed",
     # the refusal itself says the head is ANOTHER staff's: a mark here would stand in the wrong part (its owner's drop is 2.351's path)
     "belongs_to_a_nearer_staff"))

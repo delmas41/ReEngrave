@@ -21,7 +21,7 @@ staves = {'staff/' + '/'.join(g.split('/')[1:4]) for g in glyphs}
 rows = []
 for o in obs:
     s, q, d = o['subject'], o['quantity'], o.get('detail') or {}
-    keep = (s in glyphs and q in ('glyph_box', 'notehead_class', 'rest')) or (s in cells and q in ('cell_box', 'cell_staff_space', 'stem')) \
+    keep = (s in glyphs and q in ('glyph_box', 'notehead_class', 'rest', 'articulation_mark', 'notehead_staff_position')) or (s in cells and q in ('cell_box', 'cell_staff_space', 'stem')) \
         or (s in staves and q == 'staff_lines') \
         or (s == 'page/%d' % page and q == 'page_stroke' and meets(d.get('bbox_page_px'))) \
         or (s.startswith('page/%d' % page) and q == 'claimed_area' and isinstance(o.get('value'), list) and meets(o['value']))

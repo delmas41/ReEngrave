@@ -793,3 +793,55 @@ def test_two_stems_in_one_line_are_two_events(cases, monkeypatch):
         return len(voicing.group_chords_in_measure(dets, chord_x_tolerance=1.0, merge_seconds_on_one_stem=True))
     assert grouped(names) == 2
     assert grouped({k: "obs:1" for k in names}) == 1
+
+
+def test_a_box_with_less_than_half_a_heads_ink_beside_another_head_is_no_head(cases, monkeypatch):
+    """Brahms page 5, Violin bar 94: a "head" box at the foot of the Bb4, on the stem, a staff line and a tie's start (0.22 of a filled head's ink),
+    was written an extra G4.  Taken off the stem and refused under its own name.  CONTROL (the step taken away): it rides the chord's stem.
+    (The page's usual head needs 20 lone heads; a crop has few, so the floor is lowered here.)"""
+    from tools.omr.staged import note_ink as NI
+    from tools.omr.staged.adjudicators import notehead_precision as NP
+    monkeypatch.setattr(NI, "USUAL_HEAD_MIN", 1)
+    case, box = cases["brahms_p5_violin_94_box_with_no_head"], "glyph/5/1/10/7/18"
+    log, summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+    row, refused = _at(log, box)
+    assert row is None and refused[-1].detail["no_head"]["heads_ink"] < NI.HALF_A_HEAD and summary["boxes_with_no_head"] == 1
+    A._ensure_decisions()
+    judge = lambda k: A.adjudicate_one(log, A.REGISTRY[Q.NOTEHEAD_IS_NOT_A_NOTEHEAD], Subject.from_key(k))
+    v = judge(box)
+    assert (v.outcome, v.value, v.reason) == (Outcome.DECIDED, True, NP.HALF_A_HEAD_REASON)
+    for k in ("glyph/5/1/10/7/2", "glyph/5/1/10/7/8", "glyph/5/1/10/7/10"):          # the chord's printed heads
+        assert _at(log, k)[0] is not None and judge(k).reason != NP.HALF_A_HEAD_REASON
+    monkeypatch.setattr(NI, "_boxes_with_less_than_half_a_head", lambda *a, **k: {})
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+    assert _at(log, box)[0] is not None
+
+
+def test_a_hollow_head_the_detector_called_black_is_never_refused_for_its_ink(cases, monkeypatch):
+    """THE NEVER: Litolff page 9, the third half note of a chord, its box called black, holds half a filled head's ink; a stem with a hollow head is
+    outside the rule.  CONTROL: with its mates called black too, the rule would take this printed note."""
+    from tools.omr.staged import note_ink as NI
+    monkeypatch.setattr(NI, "USUAL_HEAD_MIN", 1)
+    case, key = cases["litolff_p9_hollow_head_called_black"], "glyph/9/1/2/10/14"
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+    assert _at(log, key)[0] is not None
+    real = NI._boxes_with_less_than_half_a_head
+    monkeypatch.setattr(NI, "_boxes_with_less_than_half_a_head",
+                        lambda page, notes, by_head, spans, heads: real(page, notes, by_head, spans, [dict(h, cls="noteheadBlackOnLine") for h in heads]))
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+    assert _at(log, key)[0] is None
+
+
+def test_an_accent_at_a_chord_stems_tip_is_not_silenced_by_a_far_head_with_no_stem(cases, monkeypatch):
+    """Brahms page 5, Violin II bar 89: his accent stands at the tip of the chord's stem and is boxed in both staves.  A "head" box on an
+    augmentation dot, four heads away, has no stem read; it silenced the chord's copy and the accent went to Violin I.  CONTROL: with the lane's
+    clause off the chord's copy abstains `stem_direction_unread`."""
+    from tools.omr.staged.adjudicators import ownership as OW
+    case, mark = cases["brahms_p5_violin_89_accent"], Subject.from_key("glyph/5/1/10/2/13")
+    for clause, want in ((True, ("decided", "stem_tip_of_long_chord", "glyph/5/1/10/2/4")), (False, ("abstained", "stem_direction_unread", None))):
+        log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+        if not clause:
+            monkeypatch.setattr(OW, "_note_stems_join", lambda: False)
+        A.run(log)
+        v = log.verdict(Q.ARTICULATION_OWNER, mark)
+        assert (v.outcome.value, v.reason, v.value) == want

@@ -34,7 +34,7 @@ def enabled() -> bool:
 
 #: ROADMAP 2.386 r8: the `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` reasons that say the box's ink is NOT a head's (the end of a beam, a fragment cut by the crop). A refusal that says
 #: the ink IS a head's but another box already carries it (`stacked_head_duplicate`, `same_side_second`, `head_cut_piece`) is not in the list.
-NOT_HEAD_INK_REASONS = frozenset({"is_a_beam_piece", "clipped_fragment", "is_the_beam_at_a_stems_end"})      # 2.687 r5: the beam's ink at a stem's end
+NOT_HEAD_INK_REASONS = frozenset({"is_a_beam_piece", "clipped_fragment", "is_the_beam_at_a_stems_end", "less_than_half_a_heads_ink"})      # 2.687 r5: the beam's ink at a stem's end
 
 
 #: ROADMAP 2.386 r9: the refusals that say "another box already holds this same head". Such a box is left out of a stem's group only where the head it duplicates stands in the
