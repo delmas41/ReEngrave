@@ -11261,12 +11261,39 @@ EIGHT PRINTED RESTS IN TWO-VOICE BARS (asked by the coordinator; for the ledger,
   the staff). They never reach the writer. Same unset and ON.
 - Litolff p9 Clarinet 277 (0): NOT lost in EXPORT. ADJUDICATE refuses the second player's whole rest `rest_is_arc_ink`; it hangs under the BOTTOM line,
   a solid block, no curve there on the crop. VOICES then reads one voice.
-- Litolff p5 Oboe 159, Clarinet 163: page queued.
+- Litolff p5 Oboe 159: the eighth rest at 0.5 is refused in ADJUDICATE, `rest_is_not_a_rest` / `rest_stroke_into_a_head` (glyph 5/1/1/1/3).
+- Litolff p5 Clarinet 163: the opening eighth rest was never boxed (GATHER: 9 boxes in the bar, no eighth rest among them); its whole rest (5/1/2/5/7) is
+  kept as a rest, and `_voice_split` puts it in BOTH voices (`wind_notes_together_are_voices`): the only one of the eight with a fault past ADJUDICATE.
 
 PROVED ON: crops of the real places (`test_note_stems_2687.py`, 34 places, each rule with a control that fails). NOT yet on a page read: F, G, I, J, K.
 
-NEXT: `$S/r5/replay3.sh` (queued; code `$S/r5/code-frozen` = edda31cdd): bra 5, 1, lit 14, 7, 9, bra 4 (losses and the 21 gains), then bra 14, 19,
-25, 18, 16, 21, 15; merge main; lit p10 both arms; the remaining Brahms pages and the Litolff ON arms on the final code.
+STATE 12-28 15:45 (a fresh agent can finish from here; `$S` = /private/tmp/claude-501/s/939606582134/scratchpad):
+- LITOLFF p5, final code: right->wrong 0, right->gone 0, unwritten->right 2, tiles moved 0 (`$S/r5/jr3/TRUTH.txt`, `MOVES.txt`).
+- BRAHMS p0, final code, unset vs ON (`$S/r5/p0fin/`): tiles moved 0. Run 13's two refusals are both right. 2.78 tile 5: `judged.bra.p0.on.json`, "right"
+  (the G a decided 16th; E, F, G all written; the box on the beam refused `is_the_beam_at_a_stems_end`). 2.87 stem-finder tile 10 is not in the judged
+  scorer's list, so it is read off `bra.p0.on.mini-record.json`: Viola 3's F4 on the up stem, D-flat on the down stem, both decided, written in two voices.
+- MAIN MERGED (8465781be: both dot rules ON since run 15). The page reads above and below are on 6f9501b44, before the merge.
+- HORN 78's PITCH (Brahms p4 1/5/8, beat 0; his "D3+D4"). Unset lost the low head: it stands in the trumpets' cell and nothing gave it to the horns. ON, its
+  stem does. It is written C3 because the ledger reader counts four lines and places it hanging UNDER the fourth (`far_head_owner_ledger` 17, "in the
+  space beyond ledger 4"); its spacing alone says one step higher (`geometry_position` 16 = D3). OUR LOOK at the page: the fourth line does run along the
+  head's TOP, and the upper head has the first line through its middle (C4, though the file has it D4, blue). So the ink looks like C3 + C4, and his
+  answer was "good" to a sheet that showed D3+D4. NOT CONFIRMED: a question for him (one large tile), not a fault this lane made or can settle.
+- CLARINET 71's SPARE BLUE ARC: it is the BASSOONS' slur (page arc run 303916, x 1812-2143, y 4744-4773), which runs just under the clarinets' own.
+  The bassoons' staff has it, right, in both arms; the clarinets' staff holds the same curve a second time with "ends not joined". Unset showed both
+  curves as red "arc: tie or slur unread"; ON the clarinets' own slur is joined and the bassoons' stays behind, blue. Cause: one curve between two staves
+  owned by both (arc owner). For the loss ledger; not this lane's functions.
+- AGAINST 2.698 (hairpins, `lane-2698-hairpin` adccde787): NO function is changed by both. Both change three files, in different functions: `gather.py` (theirs
+  `gather_wedge_boxes`, `gather_hairpin_claim`; ours one call at the end of `gather`), `ownership.py` (`adjudicate_wedge_anchor`; ours
+  `adjudicate_articulation_owner`, `_note_stems_join`), `reach.py` (table rows). The strokes agree: the hairpin claims in the page-wide pass, the stems
+  after it, and a stroke claimed earlier is only marked by ours (`held_by_earlier`). 2.698 refuses a stroke with another mark's long ink off its arms, so a stroke
+  that is stem and hairpin at once is left to the stem, which claims only its own column (`within`). On eight pages no stem's stroke was held by a
+  hairpin (held: accidental, rest, meter, key, clef). NOT TESTED: both switches ON in one fresh gather (a saved gather cannot show it).
+
+QUEUE (cut by the coordinator 15:20), code-frozen = 6f9501b44: `q6.sh` Brahms 14, 19, 25 whole, then `q7.sh` Brahms 15, 16, 21, 18 CUT (`cut_cols.py`: the bars
+holding a judged answer the switches can change, one bar each side, on every staff of the system; p18 needs all of its bars), `cutarms/MOVES.txt`; Litolff 1 whole.
+Judged answers that cannot be reached there: 18 of 54, because the scorer has no comparison for them (14 are answers about a whole bar, one a meter, one an
+owner, two free text): 2.134 tiles 2, 6, 8, 11, 14; 2.136 tiles 2, 4, 8, 10, 12; 2.137 tile 6; 2.12f tile 1; 2.166 tile 8; 2.97 tiles 4, 7; 2.97-3 tiles 4, 6; 2.98
+tile 10. Litolff 10 has no judged answer on it, so nothing was replayed.
 At the end delete `$S/r5/` code-frozen, main-tree, jr/keep.
 
 
