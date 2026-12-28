@@ -1,4 +1,4 @@
-"""ROADMAP 2.694 -- ONE DYNAMIC, READ ONCE, WHOLE, FROM THE PAGE: THE MARK (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, built OFF, round 4).
+"""ROADMAP 2.694 -- ONE DYNAMIC, READ ONCE, WHOLE, FROM THE PAGE: THE MARK (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, ON since landing run 13, round 4).
 
 PATH: STAGED. Round 3 wires it behind ONE switch, built OFF:
   GATHER      `file_page`, called from `gather.gather_page_claims` (the page-wide pass, after the word reader) IN PLACE OF lane 2.665's
@@ -80,9 +80,9 @@ SWITCH = "OMR_ONE_DYNAMIC_READ_WHOLE"
 
 
 def enabled() -> bool:
-    """`OMR_ONE_DYNAMIC_READ_WHOLE` (ROADMAP 2.694), built OFF: ON only when set to 1, true, yes or on; unset and empty are OFF."""
+    """`OMR_ONE_DYNAMIC_READ_WHOLE` (ROADMAP 2.694), default ON, landed 2026-12-28 (landing run 13): ON unless set to 0, false, no or off."""
     import os
-    return os.environ.get(SWITCH, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(SWITCH, "").strip().lower() not in ("0", "false", "no", "off")
 
 DYNAMIC_WORDS = frozenset({"p", "pp", "ppp", "pppp", "f", "ff", "fff", "ffff", "mp", "mf", "sf", "sfz", "fp", "rf", "rfz", "sfp", "fz"})
 SMALL_LETTERS = ("s", "z", "m", "r")

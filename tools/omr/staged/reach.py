@@ -381,7 +381,7 @@ STAGE_OF_FILE = {
     # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, default ON, landed 2026-12-26): files `Q.DYNAMIC_PAGE_READ` from `gather.gather_page_claims` (the page-wide pass);
     # its `bar_reading` is a pure function ADJUDICATE's `adjudicate_dynamic` calls.
     "dynamic_page_read.py": "GATHER",
-    # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, built OFF): files `Q.DYNAMIC_PAGE_READ` from `gather.gather_page_claims` in place of 2.665's reader;
+    # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): files `Q.DYNAMIC_PAGE_READ` from `gather.gather_page_claims` in place of 2.665's reader;
     # its `gap_owner` is a pure function ADJUDICATE's `adjudicate_dynamic_gap_owner` calls.
     "dynamic_mark.py": "GATHER",
     # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`

@@ -323,7 +323,7 @@ SHARP_UPRIGHTS_TOO_SHORT_SWITCH = Switch("OMR_SHARP_UPRIGHTS_TOO_SHORT", _sharp_
 
 
 def _one_dynamic_read_whole_enabled() -> bool:
-    """ROADMAP 2.694: `OMR_ONE_DYNAMIC_READ_WHOLE` (built OFF, an allow-list), read where it is defined, `dynamic_mark.enabled`."""
+    """ROADMAP 2.694: `OMR_ONE_DYNAMIC_READ_WHOLE` (ON since landing run 13, a deny-list), read where it is defined, `dynamic_mark.enabled`."""
     from . import dynamic_mark as _DMK
     return _DMK.enabled()
 

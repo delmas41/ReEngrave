@@ -268,7 +268,7 @@ def edge_to_first_note(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, An
     Returns `{"to": key, "kind": "tie"}` (one pitch at one place), `{"to": key, "kind": "unread"}` (two pitches: drawn, its kind unread) or
     `{"refused": why}`.
 
-    ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): ON, the places are the heads' own (`edge_to_first_note_by_ink`), never `pos`;
+    ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, ON since landing run 13): ON, the places are the heads' own (`edge_to_first_note_by_ink`), never `pos`;
     `by_ink=False` is today's rule whatever the switch (the export's ink join abstained, r2)."""
     if system_end_join_by_ink_enabled() if by_ink is None else by_ink:
         return edge_to_first_note_by_ink(leave, leave_chord, next_chord)
@@ -314,8 +314,8 @@ ENV_SYSTEM_END_JOIN_BY_INK = "OMR_ARC_SYSTEM_END_JOIN_BY_INK"
 
 
 def system_end_join_by_ink_enabled() -> bool:
-    """`OMR_ARC_SYSTEM_END_JOIN_BY_INK` (ROADMAP 2.703), built OFF: on only for 1/true/yes/on (allow-list)."""
-    return os.environ.get(ENV_SYSTEM_END_JOIN_BY_INK, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_SYSTEM_END_JOIN_BY_INK` (ROADMAP 2.703), default ON, landed 2026-12-28 (landing run 13): ON unless set to 0, false, no or off."""
+    return os.environ.get(ENV_SYSTEM_END_JOIN_BY_INK, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 _STEP_LETTERS = "CDEFGAB"

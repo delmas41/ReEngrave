@@ -1,8 +1,8 @@
-"""ROADMAP 2.703 (STAGED EXPORT, `OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): a tie or slur broken across a system end is joined by its INK -- the
+"""ROADMAP 2.703 (STAGED EXPORT, `OMR_ARC_SYSTEM_END_JOIN_BY_INK`, ON since landing run 13): a tie or slur broken across a system end is joined by its INK -- the
 chord is the heads on one stem's ink, "the last note of its system" and "the first of the next" are read from the heads' own ink strokes along the line,
 one place is the line or space each pitch was written at. The scenes are the Probe DT / Trace DP cases (benchmarks/loss-ledger-2601-2026-12/FINDINGS.md):
 Litolff full-size p1 bar 48 Flutes F6 -> F6 (box places -9/-8, a slur written: Sean's truth is a tie); p5 bar 157 Violin D5 with D6 of its own chord 4.7 px
-to its left by box centre (a slur written: a tie); and the nevers. Each scene fails on the box path (switch unset) where it says so."""
+to its left by box centre (a slur written: a tie); and the nevers. Each scene fails on the box path (switch 0) where it says so."""
 import collections
 import json
 import os
@@ -25,8 +25,7 @@ class _Switch:
 
     def __enter__(self):
         self.was = os.environ.pop(ENV, None)
-        if self.on:
-            os.environ[ENV] = "1"
+        os.environ[ENV] = "1" if self.on else "0"
 
     def __exit__(self, *a):
         os.environ.pop(ENV, None)
@@ -109,10 +108,10 @@ class TheRuleInPlaces(unittest.TestCase):
                                                                                 {"key": "b3", "pitch": "A4"}])
         self.assertEqual(got, {"refused": "chord_member_by_place_unclear"})
 
-    def test_the_switch_is_an_allow_list_built_off(self):
+    def test_the_switch_is_a_deny_list_on_by_default(self):
         with _Switch(False):
             self.assertFalse(PB.system_end_join_by_ink_enabled())
-        for v, on in (("1", True), ("on", True), ("0", False), ("", False), ("no", False)):
+        for v, on in (("1", True), ("on", True), ("0", False), ("", True), ("no", False)):
             os.environ[ENV] = v
             try:
                 self.assertIs(PB.system_end_join_by_ink_enabled(), on, v)

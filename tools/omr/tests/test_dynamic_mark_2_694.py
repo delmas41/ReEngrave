@@ -271,10 +271,10 @@ def test_round2_third_publisher_the_z_keeps_sfz_from_plain():
     assert focus2("nov_sfz_OUR_LOOK")["level"] != DM.READ
 
 
-# ── round 3: the wiring behind OMR_ONE_DYNAMIC_READ_WHOLE (built OFF) ────────────────────────────────────────────────────────────────
+# ── round 3: the wiring behind OMR_ONE_DYNAMIC_READ_WHOLE (ON since landing run 13) ────────────────────────────────────────────────────────────────
 def test_switch_truth_table(monkeypatch):
-    """Built OFF: unset and empty are OFF; only 1/true/yes/on turn it ON."""
-    for v, on in ((None, False), ("", False), ("0", False), ("off", False), ("1", True), ("true", True), ("on", True)):
+    """ON since landing run 13: unset and empty are ON; only 0/false/no/off turn it off."""
+    for v, on in ((None, True), ("", True), ("0", False), ("off", False), ("1", True), ("true", True), ("on", True)):
         if v is None:
             monkeypatch.delenv(DM.SWITCH, raising=False)
         else:

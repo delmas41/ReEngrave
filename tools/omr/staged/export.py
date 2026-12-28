@@ -6565,7 +6565,7 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
 #: tie into a slur; today's reading, which separates the notes by voice, answers. Counted `..._by_ink_abstains_another_part_*`.
 _INK_JOIN_ABSTAINS = ("abstains",)
 
-#: ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): the record's note ink for the join across a system end, set by `_across_system_spans`
+#: ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, ON since landing run 13): the record's note ink for the join across a system end, set by `_across_system_spans`
 #: once per record (`_system_end_note_ink`); `{"rec": id, "ink": {glyph key: {"note", "x"}}}`.
 _SYSTEM_END_INK: Dict[str, Any] = {"rec": None, "ink": None}
 
@@ -6677,7 +6677,7 @@ def _system_end_others(ink, heads, chord) -> Tuple[List[Tuple[float, float]], Li
 
 def _edge_to_next_first_note_by_ink(c, ma, r, index, voice_of, taken, measures, first_m, last_m, counters,
                                     held: Optional[set] = None) -> Tuple[Optional[tuple], Optional[tuple]]:
-    """ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF; the rule at `page_arc_bind.edge_to_first_note_by_ink`): `_edge_to_next_first_note`
+    """ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, ON since landing run 13; the rule at `page_arc_bind.edge_to_first_note_by_ink`): `_edge_to_next_first_note`
     with every value read from ink -- the leaving note's chord is the heads on its stem, "the last note of its staff" and "the first note of the next
     system" are read from the heads' own ink strokes along the line, the line or space from the place each head's pitch was written at. Same returns and
     refusals as `_edge_to_next_first_note` (`edge_to_first_note_<why>`), plus `ink_unread_*` where a head the decision rests on has no ink of its own."""
@@ -6755,7 +6755,7 @@ def _edge_to_next_first_note_by_ink(c, ma, r, index, voice_of, taken, measures, 
 
 
 def _join_one_pair_by_ink(a, ma, b, mb, r, index, voice_of, taken, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:
-    """ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): `_join_one_pair` with every value read from ink. The two notes are the binder's (each
+    """ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, ON since landing run 13): `_join_one_pair` with every value read from ink. The two notes are the binder's (each
     piece's end, read from its own tip); "nothing of the staff after the first note in its system, nothing before the second in its own" is read from
     the heads' own ink strokes along the line, a chord being the heads on one stem's ink (a second's two heads included); one place is the line or space
     each head's pitch was written at. A tie needs no common voice (it joins two heads at one place); a slur keeps the one-voice rule (MusicXML pairs a
@@ -6821,7 +6821,7 @@ def _join_one_pair_by_ink(a, ma, b, mb, r, index, voice_of, taken, measures, fir
 def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:
     """ROADMAP 2.271 step 3's body for ONE right-edge piece `a` (bar `ma`) and left-edge piece `b` (bar `mb`) across the break after run `r`, unchanged
     (moved out of `_across_system_spans` by 2.358 (iii) so several pairs of one part can each be joined): `(slur_span, None)`, `(None, tie_span)` or
-    `(None, None)` with the refusal counted. ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): ON, `_join_one_pair_by_ink` reads every value
+    `(None, None)` with the refusal counted. ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, ON since landing run 13): ON, `_join_one_pair_by_ink` reads every value
     from ink (after the partner-page check below, which is the record's, not a reading)."""
     if str(a.get("curve", "")).startswith("page_arc/") or str(b.get("curve", "")).startswith("page_arc/"):
         # ROADMAP 2.305 r4: the next RUN of the part is not always the next SYSTEM of the page: a record that holds pages 0 and 11 only puts page 11's first

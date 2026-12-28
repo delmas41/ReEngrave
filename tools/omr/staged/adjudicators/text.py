@@ -753,7 +753,7 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
     # READ; a word only the page's ink spells is GUESSED (blue, both candidates).
     from .. import dynamic_page_read as _dpr
     from .. import dynamic_mark as _dmk
-    # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, built OFF): the rows are `dynamic_mark`'s in place of 2.665's, the same connection
+    # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): the rows are `dynamic_mark`'s in place of 2.665's, the same connection
     if (_dpr.enabled() or _dmk.enabled()) and not _BOXES_ONLY.get():
         page_rows = (list(ev.rows(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system))
                      + list(ev.refusals(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system)))
@@ -2405,7 +2405,7 @@ def adjudicate_printed_bar_number(ev: Evidence) -> Ruling:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, built OFF): whose is a dynamic printed in the gap between two staves
+# ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): whose is a dynamic printed in the gap between two staves
 # ─────────────────────────────────────────────────────────────────────────────
 
 #: a note stands AT a gap dynamic where its centre is within this many staff spaces of the mark's ink centre (the 2.694 dry run's; a

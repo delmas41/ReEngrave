@@ -480,7 +480,7 @@ class Q(_Vocab):
     #: a word, no dynamic); an abstention (kind `silent`, `why`) where the ink cannot be read. detail `letters` = the glyph keys of every
     #: letter box of its place (every crop). Read only by `adjudicate_dynamic` with the switch ON. Decides nothing.
     DYNAMIC_PAGE_READ = "dynamic_page_read"
-    #: ROADMAP 2.694 (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, built OFF): a dynamic printed in the GAP between two staves, filed on the bar of the
+    #: ROADMAP 2.694 (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, ON since landing run 13): a dynamic printed in the GAP between two staves, filed on the bar of the
     #: staff BELOW at the mark's ink centre (`dynamic_mark.file_page`, GATHER, the page-wide pass) -- value the spelling; detail the page-read
     #: row it is (`page_read_row`), the bar above it belongs to by where it is printed (`owner`), its ink box. Decides nothing; it is the
     #: domain of `adjudicate_dynamic_gap_owner`.
@@ -3338,7 +3338,7 @@ class READERS(_Vocab):
     DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
     #: ROADMAP 2.665: a dynamic read once from the page's own ink (`dynamic_page_read`), every crop's letter boxes only saying where to look
     DYNAMIC_PAGE_READ = "dynamic_page_read"
-    #: ROADMAP 2.694 (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, built OFF): ONE printed dynamic read once, whole, from its own ink (`dynamic_mark`):
+    #: ROADMAP 2.694 (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, ON since landing run 13): ONE printed dynamic read once, whole, from its own ink (`dynamic_mark`):
     #: which pieces of ink are one mark, its f / p strokes, its level and candidates, the staves of the gap it stands in -- the letter boxes only
     #: say where to look. Files `Q.DYNAMIC_PAGE_READ` in place of 2.665's reader when the switch is on
     DYNAMIC_MARK = "dynamic_mark"

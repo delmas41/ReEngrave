@@ -18268,7 +18268,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         page_reads_of_key: Dict[str, List[Dict[str, Any]]] = {}
         page_reads_claimed: set = set()
         if _DMK.enabled() or _DPR.enabled():
-            # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, built OFF): each mark read once, whole, from its own ink (`dynamic_mark.file_page`), IN PLACE OF
+            # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): each mark read once, whole, from its own ink (`dynamic_mark.file_page`), IN PLACE OF
             # 2.665's reader -- the same rows, the same claims below; never the two readers side by side.
             _filer = _DMK.file_page if _DMK.enabled() else _DPR.file_page
             for i_, rd_ in enumerate(_filer(log, p, _DPR.gray_of(pws))):

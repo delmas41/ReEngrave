@@ -33,11 +33,13 @@ from tools.omr.staged.record import Log, Outcome, Q, Subject, Verdict
 @pytest.fixture
 def on(monkeypatch):
     monkeypatch.setenv(H.ENV, "1")
+    monkeypatch.setenv("OMR_ARC_SYSTEM_END_JOIN_BY_INK", "0")       # 2.703: these scenes carry box places, no note ink
 
 
 @pytest.fixture
 def off(monkeypatch):
     monkeypatch.setenv(H.ENV, "0")
+    monkeypatch.setenv("OMR_ARC_SYSTEM_END_JOIN_BY_INK", "0")
 
 
 # ── (a1) p8 Horn 251-252: the binder's own evidence for the run (litB record, `Q.PAGE_ARC_BINDING` kind_evidence) ──────────────────────

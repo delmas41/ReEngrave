@@ -8,15 +8,17 @@ from tools.omr.staged import arc_claim, export as E
 
 
 # ROADMAP 2.703: these scenes test the join from the record's places and boxes; with `OMR_ARC_SYSTEM_END_JOIN_BY_INK` ON the join reads the page's
-# note ink, which they do not carry (its own tests: test_arc_system_end_join_by_ink_2_703.py) -- pinned to the switch's default, OFF.
+# note ink, which they do not carry (its own tests: test_arc_system_end_join_by_ink_2_703.py) -- pinned to the box join, switch 0.
 _PIN_2703 = {}
 
 
 def setUpModule():
-    _PIN_2703["v"] = os.environ.pop("OMR_ARC_SYSTEM_END_JOIN_BY_INK", None)
+    _PIN_2703["v"] = os.environ.get("OMR_ARC_SYSTEM_END_JOIN_BY_INK")
+    os.environ["OMR_ARC_SYSTEM_END_JOIN_BY_INK"] = "0"
 
 
 def tearDownModule():
+    os.environ.pop("OMR_ARC_SYSTEM_END_JOIN_BY_INK", None)
     if _PIN_2703.get("v") is not None:
         os.environ["OMR_ARC_SYSTEM_END_JOIN_BY_INK"] = _PIN_2703["v"]
 
