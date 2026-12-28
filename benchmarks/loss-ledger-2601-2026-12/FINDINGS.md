@@ -10908,3 +10908,19 @@ Same agent; scratch `probe-dv/` (`dv2.py`, `du_back.py`, `crops-r2/`); empty che
   never moved.
 - CLOSED (a round with nothing new to build). The ties lost are caused upstream by PITCH: chord members a line or space off, and a carried
   accidental lost on the tied note -- on the ledger under heads a line or space off and the tie's carry (Sean 10-30), not under joining.
+
+## THE LEDGER'S CURVE ROWS CHECKED (filed 2026-12-27 18:57) -- THE LEDGER ALREADY HUNG TIES ON THEIR WRONG NOTES; THE PITCH-KEYED MISTAKE WAS THE PROBES' OWN; FIX ADDS NEXT-PAGE STOP NOTES AND SLURS BY BEAT
+
+Sonnet tooling agent; branch `ledger-arc-hang` a57b67f8e (main merged); `loss_ledger.hang_ties_on_stop_notes`, `hung_how`; `bar_truth.score_slurs`
+(beats only; `_end_on_another_note` removed), `bar_truth.name_first_losses` (a slur hangs only where no note is written at an end).
+- CAUSE: the manager's brief was mostly wrong -- the ledger already hung ties on a lost start or stop note (Flutes 50, Bassoons 52-54, Clarinet
+  296-298 already hanging). Left: a tie's stop note on the next page's read was invisible to the scorer; slurs were marked wrong for a pitch
+  under an end (against Sean's 12-27 page fact). LESSON (the manager's): Probe DT's own beat-and-pitch match, not the ledger, produced the
+  "notes never written"; a probe that sizes curve losses starts from the ledger's first losses.
+- BEFORE -> AFTER (first losses / hanging): Litolff ties 40/32 -> 39/33, slurs 50/12 -> 50/10 (2 lost -> right), all first losses 307 -> 306;
+  Brahms unchanged (ties 11/7, slurs 29/5, 160). Truth items unchanged. Litolff ties hanging by cause: pitch decided wrong 20, accidental not
+  carried 5, never boxed 4, refused 2, other 2. Checked rows: Bassoons 48 B2 tie hangs on B#2 next bar; Bassoons 81 slur (Eb written Ebb) and
+  Viola 65 slur now right; Violin 101 slur its own loss; Flutes 50 F6 tie was already hanging.
+- Tests: 203 ledger and bar-truth tests pass; staged.check ok; the next-page tie and wrong-pitch slur tests fail on the old code.
+- THE CURVE LOSSES STAND: ties 39 + 11 and slurs 50 + 29 first losses are real curve losses (some ties end at a page edge). To land with the
+  next shared landing (tooling, no reader change).
