@@ -10961,3 +10961,26 @@ Sized from the ledger's slur first losses on `ledger-arc-hang` (slurs by beat), 
   wrongly-ended slur beside the new right one). His judged arc tiles not replayed.
 - A LANE OPENS, X = 23. Questions: plain or blue (asked of Sean 12-27); the 8 Litolff extra slurs where the beat level sees two
   neighbouring notes of one pitch (likely ties written as slurs) -- a separate cause, to the ledger.
+
+## LANE 2.707, ROUND 1 (filed 2026-12-27 19:35) -- TEXT MARKS CLAIM THEIR OWN INK: BUILT OFF; LITOLFF DRY RUN CLEAN (+1 RIGHT); BRAHMS, WHERE BOTH CORE CASES LIVE, WAITS FOR THE LOCK. HALF OF PROBE DW'S "UNCLAIMED" WERE BLIND SPOTS OF THE CLAIM READOUT, NOT OF THE REGISTER
+
+Opus; branch `lane-2.707` ebb8a0b35 (checked by the manager); switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`; new `text_marks_claim.py`
+(`gather_text_meter_claims`, `gather_text_word_echo_claims`, `_tmc_staves`, `_tmc_line_thickness`) + three call lines in `gather.gather`.
+- CAUSE: of Probe DW's four letters written as notes, two were real register gaps. Brahms p1 9/8: the key object counted the numerals as a
+  fourth key piece (a sharp after three flats), too few staves were left to find the numeral column, and the meter object also wants
+  detector time-signature boxes (none) -- the Horn's 9 became a half note D5. Brahms p1 Cello "cresc.": the OCR word list refused it; it is
+  found only by its ink (echo of the Viola's "Cresc."), and nothing claimed that ink in GATHER -- its "e" became D4. NOT register gaps:
+  Litolff p3 Violin 102 ff holds its box at 0.95 and is narrowed only because another note's stem ends on the f's hook (stem joining by box,
+  lane 2.687); the "o" of arco is already claimed by the READ arco claim. PROCESS LESSON: `claim_readout ink`, the map the probes counted
+  from, does not read a word's letter strokes or a dynamic's letter runs -- half of DW's "unclaimed" were the readout's blind spots, not the
+  register ADJUDICATE uses.
+- RULES (ink; the two-thirds cut and letter size are ours, may only narrow): (1) a header time signature two thirds of the staves read alike
+  claims each staff's stacked numeral pair in one column -- never a pair outside the column, never a head a stem touches, never ink an
+  earlier header claim holds; (2) a word found again by its ink claims its letters, its text stays blue -- never a piece bigger than a
+  letter, never one mostly outside the echo's box, never where a READ word claims the place.
+- DRY RUN SO FAR: Litolff p1 1 wrong->right (Horns 18 extra E5 gone), 0 right->wrong, 0 right->gone, blue 276->274; p5 byte-identical; p2,
+  3, 7, 8, 9 no rows ON; judged replay p1, p5 right->wrong 0. WAITING (detached `l2707/run_rest2.sh`, after the hairpin gathers): Brahms p1,
+  p4 unset/ON, Litolff p3 control, Brahms p1 each rule alone -> `l2707/SUMMARY.txt`, `JUDGED.txt`.
+- Tests: new `test_text_marks_claim_2707.py` (both fail unset); symbol set 307 unset and ON; staged.check 257 both; flag/registry pass.
+- LEFTOVERS by cause: the key object reads a meter numeral as a key piece; a stem joined to a head by box (2.687); no rehearsal-letter
+  reader; no word reader for "ten."; the claim readout's blind spots (letter strokes, letter runs).
