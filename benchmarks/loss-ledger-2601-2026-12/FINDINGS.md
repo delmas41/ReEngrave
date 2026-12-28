@@ -10767,3 +10767,28 @@ Opus; branch `lane-2698-hairpin` 61c3297e4 (checked by the manager); GATHER page
   conflict for the manager/Sean); Violin I 16 first dim (arm branches into a slur); Violin 8, Viola 11 lost.
 - Tests: symbol set passes unset and ON; staged.check ON 254. NOT RUN: a real GATHER read, the unset byte check after a real gather,
   claim_readout before/after, Litolff and Novello arms. ROUND 3: the real page read.
+
+## PROBE DS (ROADMAP 2.701), ROUND 3 (filed 2026-12-27 17:24) -- FILL-ONLY WHOLE-SHAPE MOLDS: READS 13 (8 DYNAMICS, 5 WORDS), CHANGES 0 RIGHT, INVENTS 1 ON NINE PAGES; NOT A LANE YET -- THE INVENTION AND THE ZERO MARGIN COME FROM CLAIM-MAP GAPS (METER NUMERALS UNCLAIMED, AN ff CUT BY STAFF LINES)
+
+Opus (fresh), read-only, scratch only `/private/tmp/claude-501/s/939606582134/scratchpad/probe-ds-r3/` (`dry3.py`, `crops3.py`, `r2inv.py`,
+`crops_final/`, `crops_u40_stopped/`, `crops_r2inv/`, montages); no branch. Counts are the probe's.
+- CAUSE: fill-only alone made inventions WORSE (Litolff 10 -> 51): scanning the space above each staff, a filled head with its stem fits the
+  p mold. Round 2's "a shape brings ink of its own" (>= 40% unclaimed) was too weak; three quarters of the shape's ink claimed by no other
+  mark stops every head, tremolo slash and meter numeral but one; a word already written in the bar is never written twice. PROCESS
+  LESSON: two of round 2's 12 "inventions" were real printed dynamics (Litolff Flutes 18-19 "p cresc. f") on bars whose marks he never
+  answered -- an invention scan must skip unanswered bars.
+- COUNTS (unclaimed share >= 0.75): Litolff dynamics 19 lost (13 written as something else, left alone by design; 6 with nothing written):
+  4 of the 6 read right (Bassoon 146 p; Flute 283, 284, 286 sf), right changed 0/322, invented 1; Litolff words 5 of 19 right (two Vcl.
+  printed above the cello staff would go to the staff above), 0 invented, 3 duplicate cresc. stopped; Brahms dynamics 12 lost (9 with
+  nothing written): 4 right (Oboe 9 p; the f of "più f" at Flute, Oboe, Contrabass 63), right changed 0/98, invented 0; Brahms words 0 of 10.
+- THE ONE INVENTION: Litolff p3 Bassoon 102, a real ff across the staff lines read sf (the page reader had refused it). Stopped by the cut:
+  51 Litolff heads with stems as p/pp, tremolo slashes, a sharp; Brahms 9/8 meter numerals as p. THE CUT IS A MEASUREMENT ([4.7]: may only
+  narrow): real fills sit >= 0.76, the Brahms meter "8" at 0.75, the wrong sf at 0.80.
+- [6.8] LINE 1: ink the reader wrote nothing for -- dynamics Litolff 6/19 lost vs 0/322 right, Brahms 9/12 vs 0/98; words Litolff 19/20 vs
+  0/75, Brahms 10/10 vs 0/47. LINE 2: "where the reader wrote nothing, a dynamic or word is read whole from its own ink in this score's own
+  type, if the score has three clean copies of that shape and three quarters of its ink belongs to no other mark; never over a reading the
+  reader made, never a second copy of a word in the bar, never a shape with fewer than three copies, never a dot." LINE 3: reads 13,
+  changes 0, invents 1.
+- NOT A LANE YET (X = 13). FIRST, at the source: the meter numerals are not claimed on the claim map (a page-wide mark that should claim
+  first, CLAUDE.md [3.4]; ROADMAP 2.639 all-ink-claimed), and an ff cut by staff lines is refused by the page reader. To the loss ledger: 16
+  dynamics the reader misread, 7 unread dynamics the molds missed, words with no mold (pizz., arco, a2, sempre più, espr., pesante, ten.).
