@@ -67,7 +67,7 @@ from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
 from . import head_place_ink as _hpi_words
 from . import arc_seen_not_joined as _arc_seen     # ROADMAP 2.621 (ON): an arc we see is drawn blue where we cannot join it
-from . import traced_slur_at_beats as _tsb       # ROADMAP 2.709 (OFF): a traced slur the binder left unwritten or open is written at its beats
+from . import traced_slur_at_beats as _tsb       # ROADMAP 2.709 (ON): a traced slur the binder left unwritten or open is written at its beats
 from . import not_dropped as _not_dropped        # ROADMAP 2.594: the switches (default ON since 2026-12-17) of 'nothing we had in hand is dropped without a trace'
 # ⚠️ Imported as a bare module name, not through the dotted module path:
 # `wiring.details` matches a detail key by bare substring, and a dot followed
@@ -6199,7 +6199,7 @@ def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of:
     `_anchored_slur_spans`). A curve is written ONCE (`written` holds its key across parts); two heads in two voices are counted, never
     written (MusicXML pairs a slur within a voice).
 
-    ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, OFF; `beat` empty or None: nothing below changes): `beat` holds the curves
+    ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, ON; `beat` empty or None: nothing below changes): `beat` holds the curves
     `_traced_slurs_at_beats` decided at their beats, for the part `part_i`. They are written AFTER every curve the binder bound (they only fill),
     each on the first pair of its beats' notes in one voice, nearest its tips first; NEVER where the file already writes a slur from one beat to
     the other (box spans and the binder's, by the file's notes), never in two voices. A kind-unread curve refused here goes back to its red arc."""
@@ -6733,7 +6733,7 @@ def _seen_line_in_file(run: Dict[str, Any], marks: Dict[str, Dict[str, bool]], r
 def _traced_slurs_at_beats(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_plan: Dict[str, Any], bound_slurs: Dict[str, Dict[str, Any]],
                            dropped: Dict[str, int], counters: Dict[str, int],
                            report: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Dict[str, Any]]:
-    """ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default OFF; the rule, its nevers and ink-or-box per value are
+    """ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default ON; the rule, its nevers and ink-or-box per value are
     `traced_slur_at_beats`'). STAGED EXPORT, before the parts' arcs are paired: every traced page-arc run the binder left unwritten, or bound
     with its kind unread, is decided at its BEATS -- the written beat its own left tip stands at and the one its right tip stands at, on the
     run's own staff -- and returned `{page_arc/<row>: {start, stop, pieces, part, beat, was}}` for `_page_bound_slur_spans` to write AFTER the
@@ -7162,7 +7162,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                 across_positions[str(v["subject"])] = place
     seen_slur_spans: Dict[int, List[Tuple[int, Any, Any]]] = {}       # ROADMAP 2.621: each part's numbered slurs, (number, from, to)
     seen_voice_maps: Dict[int, Dict[int, int]] = {}
-    # ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default OFF): the traced runs the binder left unwritten or open, decided at their beats;
+    # ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default ON): the traced runs the binder left unwritten or open, decided at their beats;
     # written by `_page_bound_slur_spans` after the binder's slurs (fill only)
     beat_slurs: Dict[str, Dict[str, Any]] = {}
     if pa_plan is not None and _tsb.enabled():

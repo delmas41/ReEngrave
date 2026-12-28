@@ -1,8 +1,8 @@
 """ROADMAP 2.709 -- A TRACED SLUR THE BINDER LEFT UNWRITTEN OR OPEN IS WRITTEN AT ITS BEATS. PATH: STAGED, EXPORT only.
 PURE helpers (numpy only, no pipeline import); the one caller is `export._traced_slurs_at_beats`, run by `export._pair_arcs` before the
 parts' arcs are paired (the writer, `export._page_bound_slur_spans`, then writes each decided curve after every slur the binder bound).
-Switch `OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default OFF (allow-list: only 1/true/yes/on turns it on); unset, the file is byte for byte
-what it was before 2.709.
+Switch `OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default ON, landed 2026-12-28 (landing run 12; deny-list: 0/false/no/off turns it off);
+off, the file is byte for byte what it was before 2.709.
 
 THE CAUSE (Probe DX, ROADMAP 2.708; `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` "PROBE DX"): about a third of the slurs we lose are
 curves the page reader TRACED whose ends the binder could not put on one head -- two head columns at the tip, a chord, a pitch conflict
@@ -92,8 +92,8 @@ NO_PAIR_IN_ONE_VOICE = "no_pair_of_notes_in_one_voice"
 
 
 def enabled() -> bool:
-    """`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS` (ROADMAP 2.709), default OFF: only 1/true/yes/on enables (allow-list)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS` (ROADMAP 2.709), default ON, landed 2026-12-28 (landing run 12): ON unless set to 0, false, no or off."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 # ───────────────────────────── which runs ─────────────────────────────

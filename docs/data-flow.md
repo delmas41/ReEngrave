@@ -299,7 +299,7 @@ A curve over notes: the nearer of stacked arcs is the tie.
 - **read by GATHER** (4): `gather.py:gather_far_head_ledger_positions`, `gather.py:gather_page_claims`, `page_arcs.py:rows_of`, `page_owner.py:_file_page_owners`
 - **read by ADJUDICATE** (12): `adjudicators/family_precision.py:_arc_ink_refusal`, `adjudicators/family_precision.py:_traced_tie`, `adjudicators/held_chord_ties.py:_ties_the_file_writes`, `adjudicators/notehead_precision.py:_arc_tail_refusal`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_flank_search`, `adjudicators/ownership.py:_joins_not_at_a_barline`, `adjudicators/ownership.py:_page_binding` +4 more
 - **read by EVALUATE** (3): `consequences.py:settle_arc_by_sounding`, `rule settle_arc_by_sounding`, `rule settle_page_arc_by_sounding`
-- **read by EXPORT** (10): `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_count_arcs_kind_from_box`, `export.py:_draw_seen_not_joined`, `export.py:_found_head_stem_mates`, `export.py:_held_chord_tie_pairs`, `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs` +2 more
+- **read by EXPORT** (11): `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_count_arcs_kind_from_box`, `export.py:_draw_seen_not_joined`, `export.py:_found_head_stem_mates`, `export.py:_held_chord_tie_pairs`, `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs` +3 more
 - **read by tools** (1): `head_place_ink.py:arc_claimed`
 - **written** (declared): `<slur>` / `<tied>` on the two written heads.
 - **flags on its readers' paths** (as the code resolves them today): `box_kind.enabled()=ON`, `page_pass.early_enabled()=ON`, `page_pass.ledger_enabled()=ON`
@@ -575,7 +575,7 @@ Every stroke on the page, before it is any mark; who owns each stroke.
 - **read by ADJUDICATE** (52): `adjudicators/accidental_twin_ink.py:_page_ink`, `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`, `adjudicators/beam_piece_ink.py:refusal`, `adjudicators/claim_final.py:entry`, `adjudicators/family_precision.py:_cell_owner_verdict`, `adjudicators/family_precision.py:_ink_owner_gate`, `adjudicators/family_precision.py:_rest_flag_page_strokes`, `adjudicators/family_precision.py:_rest_is_the_flag_of_a_stem` +44 more
 - **read by EVALUATE** (1): `consequences.py:_missed_rest_witness`
 - **read by INFER** (4): `infer rule collapse_narrowed_by_bar`, `inferences.py:_box_strokes`, `inferences.py:_cell_strokes`, `inferences.py:_ink_runs_past_the_crop`
-- **read by EXPORT** (4): `export.py:_draw_seen_not_joined`, `export.py:_rest_block_strokes`, `export.py:_stroke_owner_census`, `export.py:_unattached_dot_fate`
+- **read by EXPORT** (5): `export.py:_draw_seen_not_joined`, `export.py:_rest_block_strokes`, `export.py:_stroke_owner_census`, `export.py:_traced_slurs_at_beats`, `export.py:_unattached_dot_fate`
 - **read by tools** (7): `ink_owner.py:_mark_claims`, `ink_owner.py:ask`, `ink_owner.py:head_read_sets_aside`, `ink_owner.py:stems_standing_on_the_head`, `not_dropped.py:_page_strokes_of`, `trace.py:empty_claims`, `trace.py:funnel`
 - **written** (declared): nothing of its own: it decides which mark each stroke belongs to.
 - **flags on its readers' paths** (as the code resolves them today): `hairpin_reach.enabled()=ON`, `header_ink.enabled()=ON`, `page_claim_names.enabled()=OFF`, `page_claim_names.rests_enabled()=ON`, `page_pass.ledger_enabled()=ON`, `page_strokes.claims_on()=ON`
@@ -849,9 +849,9 @@ Which edition and movement this is; scanned or engraved.
 - `claimed_area` read by ADJUDICATE: `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`, `adjudicators/claimed_by.py:consult`, `adjudicators/clef.py:_pagewide_terms`, `adjudicators/family_precision.py:_ink_owner_gate`, `adjudicators/family_precision.py:_key_slot_refusal`, `adjudicators/family_precision.py:_rest_on_an_accidentals_ink`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:own_sign_marks`, `adjudicators/identity.py:_clef_read_at`, `adjudicators/key_slots.py:meter_rows_outside_key_slots`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/ownership.py:_header_right`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_open_end_notes`, `adjudicators/ownership.py:_ties_and_slurs_judged_by_ink`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/rest_search.py:_page_blocks`, `adjudicators/rhythm.py:_missed_dot_page`, `adjudicators/rhythm.py:_page_ink`, `adjudicators/rhythm.py:_staccato_claims`, `adjudicators/rhythm.py:_staccato_note_strokes`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/stroke_owner.py:_arc_claims`, `adjudicators/stroke_owner.py:_areas`, `adjudicators/stroke_owner.py:_hairpin_claims`, `adjudicators/stroke_owner.py:_hairpin_claims_folded`, `adjudicators/stroke_owner.py:_layer_claims`, `adjudicators/stroke_owner.py:_page_head_claims`, `adjudicators/tremolo_binding.py:adjudicate_tremolo_binding`
 - `claimed_area` read by EVALUATE: `consequences.py:_clef_candidates`, `consequences.py:_clef_changes`
 - `claimed_area` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule collapse_slot_index_to_family_block`, `inferences.py:_clef_read_on`
-- `claimed_area` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_clef_changes_by_bar`, `export.py:_clef_mid_bars`, `export.py:_draw_seen_not_joined`
+- `claimed_area` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_clef_changes_by_bar`, `export.py:_clef_mid_bars`, `export.py:_draw_seen_not_joined`, `export.py:_traced_slurs_at_beats`
 - `claimed_area` read by tools: `chord_tie_pair.py:_PageInk.__init__`, `ink_owner.py:ask`, `ink_owner.py:head_read_sets_aside`, `page_ledger.py:GatherLedger.absorb`
-- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `export.py:_traced_slurs_at_beats`, `gather.py:gather_key_object`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`
+- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `gather.py:gather_key_object`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`
 - `claimed_area` belongs to: `--mark clef`, `--mark key`, `--mark meter`, `--mark header`, `--mark notehead`, `--mark stem`, `--mark accidental`, `--mark arc`, `--mark hairpin`, `--mark word`, `--mark tremolo`, `--mark barline`, `--mark bracket`, `--mark ink`
 
 ### `clef` (Q.CLEF) -- LIVE
@@ -1719,8 +1719,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_arc` declared in `wants` (not a read): `adjudicate_page_arc_binding`
 - `page_arc` read by GATHER: `page_arcs.py:rows_of`
 - `page_arc` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_page_arc_binding`
-- `page_arc` read by EXPORT: `export.py:_draw_seen_not_joined`
-- `page_arc` read only OFF by default: `export.py:_traced_slurs_at_beats`
+- `page_arc` read by EXPORT: `export.py:_draw_seen_not_joined`, `export.py:_traced_slurs_at_beats`
 - `page_arc` belongs to: `--mark arc`
 
 ### `page_arc_binding` (Q.PAGE_ARC_BINDING) -- LIVE
@@ -1803,8 +1802,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_stroke` filed by: GATHER `page_strokes.py:gather_page_strokes`
 - `page_stroke` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_duration`, `adjudicate_empty_bar_whole_rest`, `adjudicate_page_arc_binding`, `adjudicate_rest_is_not_a_rest`, `adjudicate_tremolo_binding`
 - `page_stroke` read by ADJUDICATE: `adjudicators/family_precision.py:_rest_flag_page_strokes`, `adjudicators/ownership.py:_open_end_notes`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/rest_search.py:_page_blocks`, `adjudicators/rhythm.py:_missed_dot_page`, `adjudicators/rhythm.py:_page_ink`, `adjudicators/tremolo_binding.py:adjudicate_tremolo_binding`
-- `page_stroke` read by EXPORT: `export.py:_draw_seen_not_joined`
-- `page_stroke` read only OFF by default: `export.py:_traced_slurs_at_beats`
+- `page_stroke` read by EXPORT: `export.py:_draw_seen_not_joined`, `export.py:_traced_slurs_at_beats`
 - `page_stroke` belongs to: `--mark ink`
 
 ### `part_key` (Q.PART_KEY) -- LIVE

@@ -1,5 +1,5 @@
 """ROADMAP 2.709 (STAGED, EXPORT): a curve the page reader traced, which the binder wrote as no slur (or only as a red arc of open kind), is
-written as a slur from the note at its left tip's beat to the note at its right tip's beat (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, built OFF).
+written as a slur from the note at its left tip's beat to the note at its right tip's beat (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default ON since landing run 12).
 
 Every case is a REAL traced line of Probe DX's pages (Litolff full size `imslp984072` pp. 1-3, Brahms `imslp317803` pp. 1, 4): the line's own
 points and tips (`Q.PAGE_ARC`, the saved 2.708 slices), its binding run (`Q.PAGE_ARC_BINDING`, the probe's re-decided record), the written heads
@@ -70,15 +70,16 @@ class TheRule(unittest.TestCase):
             box = next(h["bbox_page"] for h in c["heads"] if h["glyph"] == g)
             self.assertLessEqual(b[g]["x1"] - b[g]["x0"], box[2] + 4, g)      # within its own place, never the merged stroke's 7 spaces
 
-    def test_the_switch_is_off_unless_set(self):
+    def test_the_switch_is_on_unless_set_off(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(T.ENV, None)
-            self.assertFalse(T.enabled())
-            for v in ("1", "true", "yes", "on"):
+            self.assertTrue(T.enabled())
+            for v in ("", "1", "true", "yes", "on"):
                 os.environ[T.ENV] = v
                 self.assertTrue(T.enabled())
-            os.environ[T.ENV] = "0"
-            self.assertFalse(T.enabled())
+            for v in ("0", "false", "no", "off"):
+                os.environ[T.ENV] = v
+                self.assertFalse(T.enabled())
             os.environ.pop(T.ENV, None)
 
 
