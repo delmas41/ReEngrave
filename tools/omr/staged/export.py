@@ -6222,6 +6222,11 @@ def _traced_slur_spans_at_beats(measures, bound: Dict[str, Dict[str, Any]], voic
             if key and det.get("category") == "notehead":
                 index.setdefault(str(key), (m_idx, det))
     pairs = {(a, b) for a, b in have} | {(id(s[2]), id(s[3])) for s in out}
+    # ROADMAP 2.709 r2: the slurs the OLD path wrote from a detector box are every slur this part already holds that is not a traced run's --
+    # the box merge's spans (`have`) AND the binder's spans of a bound arc BOX (`out` entries with no `slur_run_of` tag; a traced run's carries
+    # its row). Round 1 read only `have`, and Litolff p2 Violin I 81's old slur (81 b0 -> 82 b0) came through the binder from its witness box
+    # `glyph/2/1/3/16/3`: the curve was written twice. A traced run's slur is another curve's ink (`ON_A_WRITTEN_RUNS_INK` is that guard).
+    old = {(a, b) for a, b in have} | {(id(s[2]), id(s[3])) for s in out if id(s[3]) not in (s[2].get("slur_run_of") or {})}
     new: List[tuple] = []
     back: Dict[str, Dict[str, Any]] = {}
     for curve, c in sorted(beat.items()):
@@ -6230,7 +6235,7 @@ def _traced_slur_spans_at_beats(measures, bound: Dict[str, Dict[str, Any]], voic
         d = c["beat"]
         sb = {id(index[g][1]) for g in d["start_beat"] if g in index}
         tb = {id(index[g][1]) for g in d["stop_beat"] if g in index}
-        why = _tsb.refused_at_write(sb, tb, pairs, have, bool(d.get("kept_witness")))
+        why = _tsb.refused_at_write(sb, tb, pairs, old, bool(d.get("kept_witness")))
         if why is None:
             why = _tsb.NO_PAIR_IN_ONE_VOICE
             for ga in d["starts"]:

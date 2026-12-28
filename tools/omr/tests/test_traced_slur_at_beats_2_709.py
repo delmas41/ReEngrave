@@ -6,6 +6,7 @@ points and tips (`Q.PAGE_ARC`, the saved 2.708 slices), its binding run (`Q.PAGE
 of its staff as the exported file wrote them (part, bar, onset, pitch), each head's claimed page strokes and the page strokes inside its box
 (`fixtures/traced_slur_at_beats_2_709.json`): never a drawing of the case. What Sean's bar truth says of each is quoted beside it (Probe DX,
 benchmarks/loss-ledger-2601-2026-12/FINDINGS.md). Each never is run where it fails first (`test_each_never_can_fail`)."""
+import collections
 import json
 import os
 import pathlib
@@ -126,6 +127,35 @@ class TheNevers(unittest.TestCase):
         box_pairs = {(a, b) for a, b, colour in FIX[name]["file_slurs"] if colour is None}
         self.assertIn(("glyph/2/1/4/16/2", "glyph/2/1/4/17/1"), box_pairs)
         self.assertEqual(T.refused_at_write(set(d["start_beat"]), set(d["stop_beat"]), set(), box_pairs, True), T.ITS_BOX_ARC_IS_WRITTEN)
+
+    def test_the_export_never_writes_the_curve_beside_the_slur_the_binder_wrote_from_its_box(self):
+        # Round 2, the real export path (`export._page_bound_slur_spans`). Litolff p2 Violin I bar 81: the old slur (81 b0 -> 82 b0) is written by
+        # the BINDER from the run's own witness box `glyph/2/1/3/16/3` (a bound arc box: its ARC_KIND page binding, start 16/2, stop 17/1), not by
+        # the box merge -- round 1 checked only the box merge's spans, and the page read wrote the curve twice (his: one slur, 81 b0 -> 82 b1)
+        from tools.omr.staged import export as E
+        name = "boxarc_lit_p2_violin1_81"
+        c = FIX[name]
+        d = dict(_decide(name), kept_witness=True)          # its witness boxes were not replaced by a settled run: the box kept its arc
+        self.assertTrue(d["decided"], d)
+        self.assertIn("glyph/2/1/3/16/3", c["run"]["witnesses"])
+
+        def spans(bound):
+            bars = {}
+            for h in c["heads"]:
+                bars.setdefault(h["ev"][1], []).append(dict(glyph=h["glyph"], category="notehead", bbox_page=list(h["bbox_page"])))
+            measures = [dict(detections=bars[k]) for k in sorted(bars)]
+            dropped, counters = collections.Counter(), collections.Counter()
+            beat = {"page_arc/" + str(c["run"]["row"]): dict(start=d["starts"][0], stop=d["stops"][0], pieces=1, part=0, beat=d, was=None)}
+            out = E._page_bound_slur_spans(measures, dict(bound), {}, set(), set(), counters, beat=beat, part_i=0, dropped=dropped)
+            return [(s[2]["glyph"], s[3]["glyph"]) for s in out], dropped
+
+        box = {"glyph/2/1/3/16/3": dict(start="glyph/2/1/4/16/2", stop="glyph/2/1/4/17/1", pieces=2)}
+        got, dropped = spans(box)
+        self.assertEqual(got, [("glyph/2/1/4/16/2", "glyph/2/1/4/17/1")])          # the old slur alone: the curve once
+        self.assertEqual(dropped[T.COUNT_PREFIX + T.ITS_BOX_ARC_IS_WRITTEN], 1)
+        # it can fail: with no slur from its box in the file, the curve IS written at its beats (81 b0 -> 82 b1)
+        got, _ = spans({})
+        self.assertEqual(got, [("glyph/2/1/4/16/2", "glyph/2/1/4/17/2")])
 
     def test_a_tip_with_no_note_within_reach_is_refused(self):
         # Litolff p1 Horn bar 48: the right tip lands 6 spaces from any written note's ink
