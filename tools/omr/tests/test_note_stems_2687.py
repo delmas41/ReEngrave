@@ -235,9 +235,9 @@ def test_two_voices_a_third_apart_are_never_read_as_one_head_in_two_voices(cases
     """Two voices on one staff a third apart, the heads' ink run together (BREITKOPF: Brahms page 1, Bassoon bar 12 -- his E-flat 3 with the
     stem up, his C3 with the stem down).  Each head meets BOTH stems through the other head's ink; each stem's own line ends AT one head and
     a whole head short of the other.  Page fact (2026-10-10): one head with a stem up and a stem down is two voices -- both stems LEAVE that
-    head.  Here neither head has both stems leaving it, so neither is a unison: each stays NARROWED over its two stems (round 3: the round-2
-    rule that set the far stem aside and decided the other fires on Brahms alone and stays off, [4.7]).  Fails when either head is read
-    "one head, two voices" (the bar was written two notes too many), or when either is decided.
+    head.  Here neither head has both stems leaving it, so neither is a unison.  Round 3 left both NARROWED (its rule rested on a Brahms cut-off, [4.7]); round 5
+    decides them by Sean's convention (2026-11-14, "Always when it is 2 voices"): E-flat 3 the up stem, C3 the down stem, as he named them.
+    Fails when either head is read "one head, two voices" (the bar was written two notes too many), or takes the other's stem.
     BOTH WAYS: in Clarinet bar 8 the lower head of a chord on ONE stem keeps that stem though it ends a head short of it."""
     case = cases["brahms_p1_bassoon_12"]
     log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
@@ -247,7 +247,7 @@ def test_two_voices_a_third_apart_are_never_read_as_one_head_in_two_voices(cases
         row, _refused = _at(log, k)
         assert len(row.detail["joins"]) == 2 and min(j["reach"] for j in row.detail["joins"]) <= NS.A_HEAD_SHORT
         got = _ruling(log, k)
-        assert got["outcome"] == "narrowed" and got["reason"] == "two_stems_touch_the_head" and "set_aside" not in got, (k, got["reason"])
+        assert got["outcome"] == "decided" and got["reason"] == (NS.UPPER_VOICE if k == upper else NS.LOWER_VOICE) and "set_aside" not in got, (k, got["reason"])
         assert _head_stem(log, k).reason != "unison_two_voices"
     chord = cases["brahms_p1_clarinet_8"]
     log, _summary = _filed(chord, monkeypatch, NS.ENV, NS.ENV_JOIN)
@@ -585,20 +585,26 @@ def test_two_voices_a_third_apart_the_upper_head_takes_the_up_stem(cases, monkey
     assert NS.head_stem_ruling(old, abstained=False)["outcome"] == "narrowed"        # CONTROL: the round-4 rows cannot tell
 
 
-def test_the_voice_rule_never_decides_a_head_both_stems_run_through(cases, monkeypatch):
-    """THE NEVER, on real ink: Brahms page 1, Bassoon bar 12 (his E-flat 3 up, C3 down) -- each stem's ink touches BOTH heads, so neither stem is
-    one head's alone: a chord's stem and a voice's stem cannot be told, both heads stay narrowed (as round 3 left them).  And none of the other
-    real places of this file is decided by it."""
-    case = cases["brahms_p1_bassoon_12"]
-    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
-    for k in ("glyph/1/0/3/4/11", "glyph/1/0/3/4/12"):
-        assert _ruling(log, k)["reason"] == "two_stems_touch_the_head"
+def test_two_heads_whose_ink_runs_together_take_the_stem_whose_line_stops_at_them(cases, monkeypatch):
+    """Brahms page 1, Bassoon bar 12 (his E-flat 3 over C3) and Horn bar 8 (B4 over G4): the two heads' ink runs together, so each stem reaches BOTH
+    heads; but there are two uprights, the up stem's line stops at the upper head and the down stem's starts at the lower.  Upper head up, lower
+    head down (page fact 2026-11-14).  CONTROL (no line rows, as filed before): both stay narrowed.  THE NEVER, on real ink: Litolff page 1, one
+    head boxed twice with a stem each way (the lines pass each other) is not two heads; and no other place of this file is decided by the rule."""
+    pairs = {"brahms_p1_bassoon_12": ("glyph/1/0/3/4/11", "glyph/1/0/3/4/12"), "brahms_p1_horn_8_two_voices": ("glyph/1/0/6/0/11", "glyph/1/0/6/0/8")}
     for name, c in cases.items():
-        if name == "brahms_p0_viola_3_two_voices":
-            continue
         log, _summary = _filed(c, monkeypatch, NS.ENV, NS.ENV_JOIN)
-        for key in c["his"]:
-            assert _ruling(log, key)["reason"] not in (NS.UPPER_VOICE, NS.LOWER_VOICE), (name, key)
+        if name in pairs:
+            for k, why, way in zip(pairs[name], (NS.UPPER_VOICE, NS.LOWER_VOICE), ("up", "down")):
+                got = _ruling(log, k)
+                assert (got["outcome"], got["reason"]) == ("decided", why)
+                d = A.adjudicate_one(log, A.REGISTRY[Q.STEM_DIRECTION], Subject.from_key(k))
+                assert (d.outcome, d.value) == (Outcome.DECIDED, way)
+                row, _r = _at(log, k)
+                old = dict(row.detail, joins=[{a: b for a, b in j.items() if a != "line_rows"} for j in row.detail["joins"]])
+                assert NS.head_stem_ruling(old, abstained=False)["reason"] == "two_stems_touch_the_head"
+        elif name != "brahms_p0_viola_3_two_voices":
+            for key in {r["subject"] for r in c["rows"] if r["quantity"] == "glyph_box"}:
+                assert (_ruling(log, key) or {}).get("reason") not in (NS.UPPER_VOICE, NS.LOWER_VOICE), (name, key)
 
 
 def test_a_box_on_the_beam_at_a_stems_end_is_the_beams_ink(cases, monkeypatch):

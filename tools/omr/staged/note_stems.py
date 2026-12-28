@@ -371,7 +371,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
                           if o["key"] != h["key"] and NI._iou(o["box"], h["box"]) < NI.SAME_HEAD_IOU and NI._staff_of(o["key"]) == NI._staff_of(h["key"])]
             j = dict(stem=int(sid), side=h["side"], by=h["by"], rows=int(h["rows"]), cell_stem=rep, cell_stem_rows=rows, cell_stem_box=None if cbox is None else [round(float(v), 2) for v in cbox],
                      past_up=round(float(up_), 1), past_down=round(float(down_), 1), free=n.free, claimed_first_by=wholly, reach=round(reach, 2),
-                     head_cls=hd.get("cls"), head_rows=[int(ha), int(hb_)], stem_heads=stem_heads,
+                     head_cls=hd.get("cls"), head_rows=[int(ha), int(hb_)], stem_heads=stem_heads, line_rows=[int(s.y0), int(s.y1)], space_px=round(float(pg.space_at(s.xc, (ha + hb_) / 2.0)), 2),
                      **({"in_sign_box": in_sign} if in_sign else {}))
             per_head.setdefault(h["key"], []).append(j)
             hs.append(dict(key=h["key"], side=h["side"], by=h["by"], rows=int(h["rows"]), rows_px=[int(ha), int(hb_)]))
@@ -500,6 +500,10 @@ UPPER_VOICE = "the_upper_head_of_two_voices_takes_the_up_stem"
 LOWER_VOICE = "the_lower_head_of_two_voices_takes_the_down_stem"
 
 
+#: two heads a third apart stand one space apart (their middles); nine pages: 1.0-1.2 spaces for two heads, 0.4-0.8 for one head boxed twice
+A_THIRD_SP = 0.9
+
+
 def _voice_of_a_column(joins: Sequence[Dict[str, Any]], ways: Sequence[Optional[str]]) -> Optional[Tuple[Dict[str, Any], str]]:
     """ROUND 5 -- TWO VOICES IN ONE COLUMN: THE UPPER HEAD TAKES THE UP STEM, THE LOWER HEAD THE DOWN STEM (page fact, Sean 2026-11-14:
     *"Always when it is 2 voices"*; scope general).  Brahms page 0 (his stem-finder tile 10, 2026-10-11: *"Tile 10 has 2 notes a 3rd apart - 2
@@ -507,10 +511,10 @@ def _voice_of_a_column(joins: Sequence[Dict[str, Any]], ways: Sequence[Optional[
     own line leaves the LOWER head, reaches the upper head too -- through the lower head's ink.  Read on the ink: of the two stems at this head,
     one leaves it the way its side gives (up, the head on its left) and touches no other head of the column on the far side of this one; the
     other goes the other way and touches ANOTHER head of this staff beyond this one, and its own line does not run into this head's rows (it
-    meets this head only through that other head's ink).  Then this head is the upper (or lower) head of two voices and takes its own way's stem.
+    meets this head only through that other head's ink).  Then this head is the upper (or lower) head of two voices and takes its own way's stem.  Where the two inks run together so far that each stem reaches both heads, the
+    stems' own lines tell (below).
 
-    NEVER: one head with both stems' own lines leaving it (a unison, two voices on ONE head -- `unison_two_voices`); a stem that also reaches the
-    other head (the two heads on both stems: a chord; it stays narrowed); a stem taken that meets the head by a weaker sign than a touch; a row
+    NEVER: one head with both stems' own lines leaving it (a unison, two voices on ONE head -- `unison_two_voices`); one stem at both heads (a chord); a stem taken that meets the head by a weaker sign than a touch; a row
     filed before round 5 (no `stem_heads`: silent).  Returns (the join this head takes, the reason) or None."""
     if any(j.get("stem_heads") is None or j.get("head_rows") is None for j in joins):
         return None
@@ -522,6 +526,17 @@ def _voice_of_a_column(joins: Sequence[Dict[str, Any]], ways: Sequence[Optional[
 
     up = next(j for j, w in zip(joins, ways) if w == "up")
     down = next(j for j, w in zip(joins, ways) if w == "down")
+    if up["by"] in FOLLOWS and down["by"] in FOLLOWS and up.get("line_rows") and down.get("line_rows") and up.get("space_px"):
+        # THE TWO HEADS' INK RUNS TOGETHER, SO EACH STEM REACHES BOTH -- but there are two uprights, and each one's own line stops at its own head: the
+        # up stem's in the upper half of the upper head, the down stem's starts in the lower half of the lower head (Brahms page 1 Horn bar 8, B4 up
+        # over G4 down; Bassoon bar 12, his E-flat 3 up over C3 down).  A chord has ONE upright, running past its heads.  NEVER where the two lines
+        # pass each other (one head boxed twice, a unison: every Litolff case of the dry run), nor heads less than about a third apart, nor a
+        # column of three.
+        both = [o for o in up["stem_heads"] if any(o["key"] == q["key"] for q in down["stem_heads"])]
+        if len(both) == 1 and len(up["stem_heads"]) == len(down["stem_heads"]) == 1:
+            other = (float(both[0]["rows"][0]) + float(both[0]["rows"][1])) / 2.0
+            if abs(other - mid) >= A_THIRD_SP * float(up["space_px"]) and up["line_rows"][1] <= min(mid, other) and down["line_rows"][0] >= max(mid, other):
+                return (up, UPPER_VOICE) if mid < other else (down, LOWER_VOICE)
     if up["by"] in FOLLOWS and beyond(down, True) and not beyond(up, True) and (down.get("reach") is not None and down["reach"] <= 0):
         return up, UPPER_VOICE
     if down["by"] in FOLLOWS and beyond(up, False) and not beyond(down, False) and (up.get("reach") is not None and up["reach"] <= 0):

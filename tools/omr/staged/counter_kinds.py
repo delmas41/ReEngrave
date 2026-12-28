@@ -335,6 +335,7 @@ REASON_NOTES: Dict[str, Tuple[str, str]] = {
 # ROADMAP 2.452: counters a lane renamed or split AFTER the last night export, so no night report holds them yet. The registry test
 # accepts these as known until a night export carries them (then the entry is deleted); the old name stays labelled until then.
 AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
+    ("notes_not_written", "not_a_notehead:is_the_beam_at_a_stems_end"): "2.687 r5 (only with OMR_BOX_ON_A_STEM_IS_THE_STEMS on)",
     ("page_own_hollow_heads", "found"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("page_own_hollow_heads", "found_likeness_min"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("page_own_hollow_heads", "refused_by_why"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
