@@ -11036,6 +11036,38 @@ against the lane's own unset arms (arms `/private/tmp/claude-501/s/939606582134/
 - ROUND 2 STARTED: the duplicate never checked against every slur already written at export, and the words removal traced, on the fired
   bars; then Litolff p2 re-read.
 
+## LANE 2.709, ROUND 1 (filed 2026-12-27 21:10) -- TRACED SLUR WRITTEN AT ITS BEATS, BUILT OFF: FIRED BARS READ 17 RIGHT OF 18 WRITTEN, CHANGE 0 RIGHT, INVENT 0; THE PAGE READ WAITS FOR THE MANAGER
+
+STAGED EXPORT, `OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS` (allow-list, OFF), branch `lane-2.709`.
+
+**Cause.** A curve the page reader traced, which the binder left unwritten (an end unbound, a step conflict) or wrote only as a red arc of open kind,
+has two tips whose beats name its notes; nothing wrote it from them. **Process lesson.** The probe measured each tip to the heads' boxes'
+`Q.GLYPH_STROKES` ink, and a merged Litolff stroke seven spaces wide made a head look as wide as its neighbours (Violin bar 99 refused as "two
+beats equally near"); measured to each head's own ink (`page_stems.head_ink`) it reads. And Probe DX's two inventions were not straight strokes
+on this tree's defaults: they were the old box path's own slur for the same curve (Litolff p2 Violin I 81) and a piece of a longer curve (Brahms
+p1 Oboe 8). Neither cause was visible from the counts; both came from tracing the two cases.
+
+**Rule.** Where we traced a curve but wrote no slur, write a slur from the note at its left tip's beat to the note at its right tip's beat (ink:
+tips from the line's own points, the beat from each written head's own ink; a box only says where to look). Never two neighbouring notes of one
+pitch (a tie's place); never a stroke that does not bend (bend < 0.3 spaces); never a piece of a longer curve, never across a system; never where
+a slur already joins those two beats, or where the curve's box still witnesses an arc the old box path wrote; never moves a slur the binder wrote.
+
+**Fired bars only (rules 6.12)**, from the saved proof-run-1227 `base` arms (main's defaults) and slices; the slurs written into a copy of each
+saved file as the export does (red arc of its run and blue seen arc of its line taken off), scored by `bar_truth` (ledger-arc-hang, slurs by beat):
+18 written -- 13 blue seen arc -> right, 4 not written -> right, 1 not checked (Brahms p1 Violin bar 8 beat 3 -> 4.5, outside his answered
+slurs); right -> wrong 0, right -> gone 0, inventions 0. Refused at write: 10 already on those beats, 1 the old box arc (Violin I 81).
+Control: no right slur in or beside a fired bar moved. Sean's judged answers (`judged score-file`, base -> on, the three pages that change):
+right -> wrong 0.
+
+**Each never and cut-off measured on both sides** (taken away, the fired bars rescored): tie never stops 27 extra slurs + 4 ties lost, costs
+0; bend 0.3 stops 3 inventions (Litolff p3 Violin 101, Brahms p1 Violin 16 twice: a diminuendo's arms), costs 0; reach 1.25 stops 4 extra + 2
+wrong, costs 0; margin 0.3 stops 2 wrong, costs 1 right (Litolff p3 Violin 108); piece never stops 0 here (Oboe 8 is also the box-arc case),
+costs 1 right (Brahms p4 Clarinet 71); box-arc never stops 1 extra (Violin I 81), costs 0. The three cut-offs are ours, tuned on two plates
+[4.7]: they only narrow.
+
+**Not yet run:** the real export path ON on a re-decided record (the fired replay emulates `_traced_slurs_at_beats` and the seen pass's guards).
+The manager schedules the page read.
+
 ## LANE 2.703, FINAL READS (filed 2026-12-28 00:23) -- SYSTEM-END JOIN: 11 WRONG->RIGHT (LITOLFF p1 7, p2 1, p5 2, BRAHMS p4 1), ONE RIGHT->WRONG (BRAHMS p1 CLARINET 14 E-FLAT TIE); A BUG ON MAIN FOUND ON THE WAY
 
 Branch `lane-2.703` 1c222fb33, re-decides of the saved 12-26 slices in the second read slot (runner `/private/tmp/claude-501/s/939606582134/scratchpad/runner/j3/`).
@@ -11047,3 +11079,20 @@ Branch `lane-2.703` 1c222fb33, re-decides of the saved 12-26 slices in the secon
 - BUG ON MAIN (ROADMAP 2.711): Litolff p9+10 stops at EXPORT on clean main c5ff0b15e -- 2.669's open spelling at glyph/10/1/3/1/4
   (Fagotti, a half note with a natural before a bass-clef change) reached EXPORT unchosen.
 - ROUND 2: the rule that moves Clarinet 14 abstains there; front-end on that bar and the 11 gains, then Brahms p1 re-read.
+
+## LANE 2.694, ROUND 6 (filed 2026-12-28 01:06) -- THE TWO BRAHMS p4 CASES GO SILENT: THE REAL READ SHOWS RIGHT->WRONG 0; GATE MET, READY FOR THE NEXT SHARED LANDING
+
+Opus; branch `lane-2.694-r4` cdde04702, switch OFF; summary `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2694r6/SUMMARY6.txt`.
+- CAUSE: Trumpet 68 -- the note after the f lost its stem and ledger lines when they were lifted out; the slanted solid head left counted
+  as letter-shaped because "a notehead is solid" was measured as box fill (a tilted oval fills 0.61, under the 0.62 cut), and its upright
+  counted as a p (fp). Timpani 78 -- a staff line cuts the m's arches into legs and the last runs into the f; the m's width (34 px against
+  38) said s. PROCESS LESSON: a never must be measured the way the thing is shaped -- box fill misses a tilted head; width means nothing once
+  a line has cut the letter apart.
+- RULES (each makes the mark UNREAD, the bar decided as today): never add a letter from ink a notehead could own (unnamed ink that touched a
+  lifted stem or ledger line and is solid -- fills at least 0.8 of its outline and keeps a core when thinned; heads 0.87-0.95, unnamed
+  letters at most 0.74); never read an s against a box's m when a staff line cut the m into pieces and its last piece runs into the f.
+- FRONT END (saved slices): only Brahms p4 moves -- Trumpet 68 fp and Timpani 78 sf go silent, and Timpani 60 (a flat and a head read as
+  p; he has no dynamic there) goes silent. Brahms p1, Litolff p1, p3, p7, Novello p8 unchanged: round 5's gains hold.
+- REAL READ Brahms p4: right->wrong 0, right->gone 0, wrong->right 0; red 50->50, blue 388->359. Judged replay 0 moved (his judged
+  answers hold no dynamics). Tests 480 unset and ON; staged.check 254 both.
+- READY to land at the next shared landing (with round 5's gains: Litolff p1 and Brahms p1 +3 right, +2 unwritten->right).

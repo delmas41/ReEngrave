@@ -67,6 +67,7 @@ from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
 from . import head_place_ink as _hpi_words
 from . import arc_seen_not_joined as _arc_seen     # ROADMAP 2.621 (ON): an arc we see is drawn blue where we cannot join it
+from . import traced_slur_at_beats as _tsb       # ROADMAP 2.709 (ON): a traced slur the binder left unwritten or open is written at its beats
 from . import not_dropped as _not_dropped        # ROADMAP 2.594: the switches (default ON since 2026-12-17) of 'nothing we had in hand is dropped without a trace'
 # ⚠️ Imported as a bare module name, not through the dotted module path:
 # `wiring.details` matches a detail key by bare substring, and a dot followed
@@ -6191,10 +6192,83 @@ def _page_bound_slurs(rec: Record, pa_plan: Optional[Dict[str, Any]]) -> Dict[st
 
 
 def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of: Dict[int, int], have: set, written: set,
-                           counters: Dict[str, int], rec: Optional[Record] = None, halves: Optional[List[Dict[str, Any]]] = None) -> List[tuple]:
+                           counters: Dict[str, int], rec: Optional[Record] = None, halves: Optional[List[Dict[str, Any]]] = None,
+                           beat: Optional[Dict[str, Dict[str, Any]]] = None, part_i: Optional[int] = None,
+                           dropped: Optional[Dict[str, int]] = None) -> List[tuple]:
     """This part's slur spans for the page-bound curves whose two heads are both in the part (`_paired_spans`' shape, keyed by page x like
     `_anchored_slur_spans`). A curve is written ONCE (`written` holds its key across parts); two heads in two voices are counted, never
-    written (MusicXML pairs a slur within a voice)."""
+    written (MusicXML pairs a slur within a voice).
+
+    ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, ON; `beat` empty or None: nothing below changes): `beat` holds the curves
+    `_traced_slurs_at_beats` decided at their beats, for the part `part_i`. They are written AFTER every curve the binder bound (they only fill),
+    each on the first pair of its beats' notes in one voice, nearest its tips first; NEVER where the file already writes a slur from one beat to
+    the other (box spans and the binder's, by the file's notes), never in two voices. A kind-unread curve refused here goes back to its red arc."""
+    out = _page_bound_slur_spans_binder(measures, bound, voice_of, have, written, counters, rec=rec, halves=halves)
+    if beat and part_i is not None:
+        out = out + _traced_slur_spans_at_beats(measures, bound, voice_of, have, written, counters, out, beat, part_i, dropped, rec=rec,
+                                                halves=halves)
+    return out
+
+
+def _traced_slur_spans_at_beats(measures, bound: Dict[str, Dict[str, Any]], voice_of: Dict[int, int], have: set, written: set,
+                                counters: Dict[str, int], out: List[tuple], beat: Dict[str, Dict[str, Any]], part_i: int,
+                                dropped: Optional[Dict[str, int]], rec: Optional[Record] = None,
+                                halves: Optional[List[Dict[str, Any]]] = None) -> List[tuple]:
+    """ROADMAP 2.709: this part's spans for the curves decided at their beats (`_page_bound_slur_spans`' docstring states the rule)."""
+    index: Dict[str, Tuple[int, Dict[str, Any]]] = {}
+    for m_idx, m in enumerate(measures):
+        for det in m["detections"] or ():
+            key = det.get("glyph")
+            if key and det.get("category") == "notehead":
+                index.setdefault(str(key), (m_idx, det))
+    pairs = {(a, b) for a, b in have} | {(id(s[2]), id(s[3])) for s in out}
+    new: List[tuple] = []
+    back: Dict[str, Dict[str, Any]] = {}
+    for curve, c in sorted(beat.items()):
+        if c.get("part") != part_i or curve in written:
+            continue
+        d = c["beat"]
+        sb = {id(index[g][1]) for g in d["start_beat"] if g in index}
+        tb = {id(index[g][1]) for g in d["stop_beat"] if g in index}
+        why = _tsb.refused_at_write(sb, tb, pairs, have, bool(d.get("kept_witness")))
+        if why is None:
+            why = _tsb.NO_PAIR_IN_ONE_VOICE
+            for ga in d["starts"]:
+                if ga not in index:
+                    continue
+                for gb in d["stops"]:
+                    if gb not in index:
+                        continue
+                    (sm, first), (tm, last) = index[ga], index[gb]
+                    xa, xz = _head_x_centre(first), _head_x_centre(last)
+                    if xa is None or xz is None or not _slur_in_one_voice(voice_of, first, last):
+                        continue
+                    if (sm, xa) > (tm, xz):
+                        (sm, xa, first), (tm, xz, last) = (tm, xz, last), (sm, xa, first)
+                    new.append(((sm, xa), (tm, xz), first, last))
+                    pairs.add((id(first), id(last)))
+                    written.add(curve)
+                    first.setdefault("slur_run_of", {})[id(last)] = str(curve)[len("page_arc/"):]
+                    counters["traced_slur_at_beats_written"] += 1
+                    why = None
+                    break
+                if why is None:
+                    break
+        if why is not None:
+            if dropped is not None:
+                dropped[_tsb.COUNT_PREFIX + why] += 1
+            if c.get("was") is not None:
+                back[curve] = c["was"]                 # its red arc stands, written the binder's way below and in later parts
+    if back:
+        bound.update(back)
+        new = new + _page_bound_slur_spans_binder(measures, back, voice_of, have | pairs, written, counters, rec=rec, halves=halves)
+    return new
+
+
+def _page_bound_slur_spans_binder(measures, bound: Dict[str, Dict[str, Any]], voice_of: Dict[int, int], have: set, written: set,
+                                  counters: Dict[str, int], rec: Optional[Record] = None,
+                                  halves: Optional[List[Dict[str, Any]]] = None) -> List[tuple]:
+    """The page-bound curves the binder (and the detector's bound curves) joined: `_page_bound_slur_spans`' body before ROADMAP 2.709."""
     index: Dict[str, Tuple[int, Dict[str, Any]]] = {}
     for m_idx, m in enumerate(measures):
         for det in m["detections"] or ():
@@ -6656,10 +6730,136 @@ def _seen_line_in_file(run: Dict[str, Any], marks: Dict[str, Dict[str, bool]], r
     return False
 
 
+def _traced_slurs_at_beats(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_plan: Dict[str, Any], bound_slurs: Dict[str, Dict[str, Any]],
+                           dropped: Dict[str, int], counters: Dict[str, int],
+                           report: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default ON; the rule, its nevers and ink-or-box per value are
+    `traced_slur_at_beats`'). STAGED EXPORT, before the parts' arcs are paired: every traced page-arc run the binder left unwritten, or bound
+    with its kind unread, is decided at its BEATS -- the written beat its own left tip stands at and the one its right tip stands at, on the
+    run's own staff -- and returned `{page_arc/<row>: {start, stop, pieces, part, beat, was}}` for `_page_bound_slur_spans` to write AFTER the
+    binder's slurs, plain. A kind-unread run decided here leaves `bound_slurs` (its red arc) and keeps it in `was`: the writer gives it back where
+    it refuses. Each run not decided is counted in `dropped` by its reason; nothing else is touched (no note, voice, chord, length, accidental)."""
+    index = _arc_seen.ink_index(list(rec.obs_of(Q.PAGE_ARC)) + list(rec.obs_of(Q.PAGE_STROKE)))
+    claimed: Dict[str, List[int]] = {}
+    for o in rec.obs_of(Q.CLAIMED_AREA):
+        d = o.get("detail") or {}
+        if d.get("owner") == "head" and d.get("page_strokes"):
+            for g in d.get("members") or ():
+                claimed.setdefault(str(g), []).extend(int(s_) for s_ in d["page_strokes"])
+    staff_heads: Dict[Tuple[int, int, int], List[Dict[str, Any]]] = {}
+    for pi, part in enumerate(parts):
+        measures = _flatten_part(part)[0]
+        for m_idx, m in enumerate(measures):
+            dets = m["detections"] or []
+            if not any(d.get("category") == "notehead" for d in dets):
+                continue
+            for e_i, ev in enumerate(_group_chords(dets)):
+                for d in ev.get("noteheads") or ():
+                    g = d.get("glyph")
+                    if not g or d.get("unison_twin"):
+                        continue
+                    st = _arc_seen.staff_of_glyph(str(g))
+                    box = d.get("bbox_page")
+                    try:
+                        x, w = float(box[0]), float(box[2])
+                    except (TypeError, ValueError, IndexError):
+                        continue
+                    if st is None:
+                        continue
+                    staff_heads.setdefault(st, []).append(dict(glyph=str(g), ev=(pi, m_idx, e_i), cx=x + w / 2.0, w=w, box=(x, x + w),
+                                                               page_box=(x, float(box[1]), x + w, float(box[1]) + float(box[3])),
+                                                               ink=None, pitch=d.get("pitch"), part=pi))
+    # each written head's own ink, page by page (the box only says where to look)
+    by_page: Dict[int, Dict[str, Tuple[float, float, float, float]]] = {}
+    for st, hs in staff_heads.items():
+        by_page.setdefault(st[0], {}).update({h["glyph"]: h["page_box"] for h in hs})
+    own: Dict[str, Any] = {}
+    for page, boxes in by_page.items():
+        strokes = index["strokes"].get(page, {})
+        own.update(_tsb.own_ink_extents([dict(id=g, box=b, strokes=claimed.get(g, ())) for g, b in sorted(boxes.items())], strokes))
+    for hs in staff_heads.values():
+        for h in hs:
+            h["ink"] = own.get(h["glyph"])
+    beats_by_staff = {st: _tsb.beats_of(hs) for st, hs in staff_heads.items()}
+    runs: List[Dict[str, Any]] = []
+    keys = set()
+    for r_ in pa_plan["runs"]:
+        key = (r_.get("row"), r_.get("piece"))
+        if r_.get("row") is None or key in keys:
+            continue
+        keys.add(key)
+        runs.append(r_)
+    inks = {id(r_): _arc_seen.line_ink(index, r_) for r_ in runs}
+    written_lines = [(_tsb.home_staff(r_), inks[id(r_)]) for r_ in runs
+                     if r_.get("status") == _page_arc_bind.WRITTEN and not r_.get("kind_unread") and inks[id(r_)] is not None]
+    decisions: List[Dict[str, Any]] = []
+    for r_ in runs:
+        ik = inks[id(r_)]
+        home = _tsb.home_staff(r_)
+        if ik is None or _tsb.not_eligible(r_):
+            dec = _tsb.decide(r_, ik, None, sagitta_spaces=None, on_written_ink=False)
+        elif home is None:
+            dec = dict(row=str(r_.get("row")), decided=False, why=_tsb.NO_HOME_STAFF)
+        else:
+            on_written = any(h == home and _arc_seen.same_ink_share(ik, o) >= _arc_seen.SAME_INK_SHARE for h, o in written_lines)
+            line = index["lines"].get(str(r_.get("row"))) or {}
+            dec = _tsb.decide(r_, ik, beats_by_staff.get(home), sagitta_spaces=line.get("sagitta_spaces"), on_written_ink=on_written)
+        if dec.get("decided"):
+            # a detector box that witnesses this curve and keeps its own arc (no settled run replaced it): the old path may write this curve from it
+            dec["kept_witness"] = any(str(w) not in pa_plan["replaced"] for w in r_.get("witnesses") or ())
+        dec["run"] = r_
+        decisions.append(dec)
+    _tsb.choose(decisions)
+    out: Dict[str, Dict[str, Any]] = {}
+    for dec in decisions:
+        r_ = dec.pop("run")
+        if report is not None:
+            report.append({k: v for k, v in dec.items()})
+        if not dec["decided"]:
+            if dec["why"] not in (_tsb.WRITTEN_BY_THE_BINDER, _tsb.NO_ROW):
+                dropped[_tsb.COUNT_PREFIX + str(dec["why"])] += 1
+            continue
+        curve = "page_arc/%s" % r_["row"]
+        out[curve] = {"start": dec["starts"][0] if dec["starts"] else None, "stop": dec["stops"][0] if dec["stops"] else None, "pieces": 1,
+                      "part": dec["part"], "beat": dec, "was": bound_slurs.pop(curve, None) if r_.get("kind_unread") else None}
+        counters["traced_slur_at_beats_decided"] += 1
+    return out
+
+
+def _drop_open_words_of_written_runs(parts: Sequence[Sequence[StaffRun]], open_runs: Sequence[Dict[str, Any]], rows: set,
+                                     counters: Dict[str, int]) -> None:
+    """ROADMAP 2.709: an open run now written plain at its beats -- its own red words go (the slur stands for it); another open run's words at
+    that note stay. The same rule `_draw_seen_not_joined` applies to a run it draws blue."""
+    if not rows or not open_runs:
+        return
+    heads: Dict[str, List[Dict[str, Any]]] = {}
+    for part in parts:
+        for m in _flatten_part(part)[0]:
+            for d in m["detections"] or ():
+                if d.get("glyph") and d.get("category") == "notehead":
+                    heads.setdefault(str(d["glyph"]), []).append(d)
+    still: Dict[Tuple[str, str], int] = collections.Counter()
+    for r_ in open_runs:
+        if str(r_.get("row")) not in rows:
+            for g_, role_ in _not_dropped.open_run_notes(r_):
+                still[(str(g_), role_)] += 1
+    for r_ in open_runs:
+        if str(r_.get("row")) not in rows:
+            continue
+        for g_, role_ in _not_dropped.open_run_notes(r_):
+            if still[(str(g_), role_)]:
+                continue
+            for d in heads.get(str(g_), ()):
+                w_ = d.get("open_arc_words")
+                if w_ and (ARC_KIND_UNREAD_WORD, role_) in w_:
+                    w_.remove((ARC_KIND_UNREAD_WORD, role_))
+                    counters["traced_slur_at_beats_red_words_replaced_by_its_slur"] += 1
+
+
 def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_plan: Dict[str, Any],
                           slur_spans: Dict[int, List[Tuple[int, Any, Any]]], voice_maps: Dict[int, Dict[int, int]],
                           open_runs: Sequence[Dict[str, Any]], dropped: Dict[str, int], counters: Dict[str, int],
-                          tie_report: Optional[Dict[str, Any]] = None) -> None:
+                          tie_report: Optional[Dict[str, Any]] = None, beat_rows: Optional[set] = None) -> None:
     """ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON; the rule and its nevers are `arc_seen_not_joined`'s). STAGED EXPORT, after every part's
     arcs: each traced page-arc line the file draws in no arc is drawn ONCE as a blue dashed slur (`seen_slur_numbers`, written by `_dashed_seen_slurs`; the
     LilyPond twin in `lilypond._lily_event_marked`) with blue words on its first note (`seen_arc_words`, `_seen_arc_word_xml`), its kind open. Only
@@ -6709,7 +6909,8 @@ def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_p
             if not _seen_line_in_file(r_, marks, runs):
                 dropped[_arc_seen.COUNT_PREFIX + "line_has_no_points_in_the_record"] += 1
             continue
-        lines.append(dict(key=(r_.get("row"), r_.get("piece")), run=r_, page=home[0], home=home, ink=ik, in_file=_seen_line_in_file(r_, marks, runs)))
+        in_file = _seen_line_in_file(r_, marks, runs) or (beat_rows is not None and str(r_.get("row")) in beat_rows)     # 2.709: written at its beats
+        lines.append(dict(key=(r_.get("row"), r_.get("piece")), run=r_, page=home[0], home=home, ink=ik, in_file=in_file))
 
     def _x(d: Dict[str, Any]) -> float:
         x = _head_x_centre(d)
@@ -6838,7 +7039,7 @@ def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_p
 
 
 def _file_arcs(pa_plan: Optional[Dict[str, Any]], bound_slurs: Dict[Any, Dict[str, Any]], bound_written: set,
-               record_ties: Optional[Dict[str, Any]], pa_ties: Dict[Tuple[str, str], str]) -> None:
+               record_ties: Optional[Dict[str, Any]], pa_ties: Dict[Tuple[str, str], str], beat_rows: Optional[set] = None) -> None:
     """ROADMAP 2.656 r2: file what `_pair_arcs` did with every curve -- each slur the page bound (a curve of the page pass, `page_arc/<row>`, or
     an arc box), each tie pair the record names (under each box that names it and under its page curve), and each curve the page pass left
     open (its own reason, restated). Reads only what `_pair_arcs` already holds; changes nothing."""
@@ -6863,6 +7064,8 @@ def _file_arcs(pa_plan: Optional[Dict[str, Any]], bound_slurs: Dict[Any, Dict[st
             if r_.get("row") is None:
                 continue
             key = "page_arc/%s" % r_["row"]
+            if beat_rows and str(r_["row"]) in beat_rows:
+                continue                    # ROADMAP 2.709: written at its beats (filed GIVEN above)
             if r_.get("status") != "written":
                 _file(key, _ME.REFUSED, "page_arc_%s:%s" % (r_.get("status"), r_.get("why")), by)
             elif r_.get("kind_unread"):
@@ -6959,10 +7162,16 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                 across_positions[str(v["subject"])] = place
     seen_slur_spans: Dict[int, List[Tuple[int, Any, Any]]] = {}       # ROADMAP 2.621: each part's numbered slurs, (number, from, to)
     seen_voice_maps: Dict[int, Dict[int, int]] = {}
+    # ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default ON): the traced runs the binder left unwritten or open, decided at their beats;
+    # written by `_page_bound_slur_spans` after the binder's slurs (fill only)
+    beat_slurs: Dict[str, Dict[str, Any]] = {}
+    if pa_plan is not None and _tsb.enabled():
+        beat_slurs = _traced_slurs_at_beats(rec, parts, pa_plan, bound_slurs, dropped, counters,
+                                            report=tie_report.setdefault("traced_slur_at_beats", []) if tie_report is not None else None)
     for part_i, part in enumerate(parts):
         measures, per_measure_arcs, kinds, spacings, tops, breaks = \
             _flatten_part(part)
-        if not measures or not (any(per_measure_arcs) or bound_slurs or across_edges or pa_ties or unread_runs or open_runs):
+        if not measures or not (any(per_measure_arcs) or bound_slurs or beat_slurs or across_edges or pa_ties or unread_runs or open_runs):
             continue
         _register_unread_kind_runs(measures, unread_runs, halves)
         if open_runs:
@@ -7004,8 +7213,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         by_kind, merged = _arcs_by_kind(measures, per_measure_arcs, kinds,
                                         spacings, tops, breaks,
                                         groups_by_kind=groups_by_kind)
-        if bound_slurs and "slur" not in by_kind:
-            by_kind["slur"] = [[] for _ in measures]      # ROADMAP 2.223: a part whose only slurs are page-bound curves
+        if (bound_slurs or beat_slurs) and "slur" not in by_kind:
+            by_kind["slur"] = [[] for _ in measures]      # ROADMAP 2.223: a part whose only slurs are page-bound curves (2.709: or curves at their beats)
         if pa_ties and "tie" not in by_kind:
             by_kind["tie"] = [[] for _ in measures]       # ROADMAP 2.274 step 2: a part whose only ties are page-ink runs
         x_slurs: List[tuple] = []
@@ -7037,10 +7246,11 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                     spans = list(spans) + _anchored_slur_spans(
                         rec, measures, pools, spacings, tops, breaks, voice_of, x_probes, list(spans), dropped, counters)
                 n_spans += len(spans)
-                if kind == "slur" and bound_slurs:
-                    # ROADMAP 2.223: the page-bound curves, AFTER `n_spans` (they are not groups of the box merge above)
+                if kind == "slur" and (bound_slurs or beat_slurs):
+                    # ROADMAP 2.223: the page-bound curves, AFTER `n_spans` (they are not groups of the box merge above); 2.709: then the curves at their beats
                     spans = list(spans) + _page_bound_slur_spans(
-                        measures, bound_slurs, voice_of, {(id(s[2]), id(s[3])) for s in spans}, bound_written, counters, rec=rec, halves=halves)
+                        measures, bound_slurs, voice_of, {(id(s[2]), id(s[3])) for s in spans}, bound_written, counters, rec=rec, halves=halves,
+                        beat=beat_slurs, part_i=part_i, dropped=dropped)
             if x_slurs or x_ties:
                 spans = _with_across_system_joins(kind, spans, x_slurs, x_ties, counters)
             if kind == "slur":
@@ -7111,10 +7321,16 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         # READING shortfall and belongs in the record, not in the silence.
         if merged > n_spans:
             dropped["arc_binds_fewer_than_two_notes"] += merged - n_spans
+    beat_rows: Optional[set] = None
+    if beat_slurs:
+        # ROADMAP 2.709: a curve written at its beats -- and not given back to its red arc -- is in the file: the seen rule draws no blue curve for it,
+        # its open red words go, and a kind-unread run's words are not marked
+        beat_rows = {c[len("page_arc/"):] for c in beat_slurs if c in bound_written and c not in bound_slurs}
+        _drop_open_words_of_written_runs(parts, open_runs, beat_rows, counters)
     if pa_plan is not None and _arc_seen.enabled():
         # ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON): a traced arc line whose ink is in no arc of the file is drawn once, blue, its kind
         # open -- AFTER every part's arcs, so the file's own curves are known (the guard by notes) and no note, voice or chord is touched
-        _draw_seen_not_joined(rec, parts, pa_plan, seen_slur_spans, seen_voice_maps, open_runs, dropped, counters, tie_report)
+        _draw_seen_not_joined(rec, parts, pa_plan, seen_slur_spans, seen_voice_maps, open_runs, dropped, counters, tie_report, beat_rows=beat_rows)
     if across_edges:
         counters["arc_across_systems_edge_pieces"] = len(across_edges)
     for curve, c in bound_slurs.items():
@@ -7147,11 +7363,12 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     _unwritten = {("slur", c) for c in bound_slurs if c not in bound_written}
     if record_ties is not None:
         _unwritten |= {("tie", k) for k in record_ties["pairs"] if k not in record_ties["consumed"]}
-    _unwritten |= {("run", r_["row"]) for r_ in unread_runs}
+    _unwritten |= {("run", r_["row"]) for r_ in unread_runs if not (beat_rows and str(r_["row"]) in beat_rows)}
     _unwritten |= step_held
     _mark_half_written_arcs(_halves, _unwritten, rec, counters)
     if _FILED is not None:
-        _file_arcs(pa_plan, bound_slurs, bound_written, record_ties, pa_ties)
+        _file_arcs(pa_plan, dict(bound_slurs, **{c: v for c, v in beat_slurs.items() if c not in bound_slurs}) if beat_slurs else bound_slurs,
+                   bound_written, record_ties, pa_ties, beat_rows=beat_rows)
     if tie_report is not None:
         tie_report["tie_pairing"] = ("record" if record_ties is not None
                                      else "exporter")
@@ -14743,6 +14960,9 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     if "seen_not_joined" in tie_report:
         # ROADMAP 2.621 (switch ON only): every traced line the file drew in no arc, drawn blue or counted by its reason
         report["arc_lines_seen_not_joined"] = tie_report["seen_not_joined"]
+    if "traced_slur_at_beats" in tie_report:
+        # ROADMAP 2.709 (switch ON only): every traced run the rule judged at its beats, decided or not, with its reason
+        report["traced_slurs_at_beats"] = tie_report["traced_slur_at_beats"]
     report["arcs_not_written_total"] = sum(arcs_dropped.values())
     # ⚠️ A THIRD PARTITION, AND IT IS ASSERTED RATHER THAN HOPED FOR. Every
     # gathered articulation mark is either written onto a note or counted here
