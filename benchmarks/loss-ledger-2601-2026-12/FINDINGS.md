@@ -11035,3 +11035,15 @@ against the lane's own unset arms (arms `/private/tmp/claude-501/s/939606582134/
 - WORDS: ON removes 7, 7 and 6 words (none right->gone). An export-only slur change should move no word: cause unknown.
 - ROUND 2 STARTED: the duplicate never checked against every slur already written at export, and the words removal traced, on the fired
   bars; then Litolff p2 re-read.
+
+## LANE 2.703, FINAL READS (filed 2026-12-28 00:23) -- SYSTEM-END JOIN: 11 WRONG->RIGHT (LITOLFF p1 7, p2 1, p5 2, BRAHMS p4 1), ONE RIGHT->WRONG (BRAHMS p1 CLARINET 14 E-FLAT TIE); A BUG ON MAIN FOUND ON THE WAY
+
+Branch `lane-2.703` 1c222fb33, re-decides of the saved 12-26 slices in the second read slot (runner `/private/tmp/claude-501/s/939606582134/scratchpad/runner/j3/`).
+- PROCESS LESSON: per-page slices lack the next page's ink, so a tie across a page turn reads as lost (five false right->wrong on Litolff
+  p1 bar 48); a join across pages is read on merged page pairs (p1+2, p5+6, p7+8), as the dry run did.
+- READ, merged pairs (right->wrong / right->gone / wrong->right): Litolff p1 0/0/7, p2 0/0/1, p5 0/0/2, p7 0/0/0, p8 0/0/0; Brahms p1
+  1/0/0 (Clarinet 14 E-flat tie), p4 0/0/1, p5 0/0/0. Red and blue unchanged; Litolff p1 unset byte-identical to main.
+- The lane's dry run was optimistic: its ON pass ignored arcs already taken.
+- BUG ON MAIN (ROADMAP 2.711): Litolff p9+10 stops at EXPORT on clean main c5ff0b15e -- 2.669's open spelling at glyph/10/1/3/1/4
+  (Fagotti, a half note with a natural before a bass-clef change) reached EXPORT unchosen.
+- ROUND 2: the rule that moves Clarinet 14 abstains there; front-end on that bar and the 11 gains, then Brahms p1 re-read.
