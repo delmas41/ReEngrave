@@ -11558,3 +11558,65 @@ Opus, isolated worktree; branch `lane-2698-hairpin` (`OMR_HAIRPIN_READ_BY_TWO_ST
   same moves as the offline arm. Flute 8's claim is filed `arms_share_every_stroke_with_another_mark` (stroke 40, 21.6 sp off the
   arms). Judged answers: right -> wrong 0, right -> marked 0 (the 7 "other changes" are page-4 answers this read does not hold). Whole
   file red 11 -> 6 and the lost clef/key/meter/rests (page-less) are the base's page-4 movement start, not p1: not comparable.
+
+## LANE 2.698, PRE-LANDING CHECK (filed 2026-12-28) -- NOT READY: ON BRAHMS P5 THE SWITCH LOSES A CONFIRMED CRESCENDO AND WRITES A HAIRPIN SEAN SAYS IS NOT THERE
+
+(STAGED, `OMR_HAIRPIN_READ_BY_TWO_STROKES`, still OFF. No rule added, no reader code changed; the lane stopped here, as briefed.)
+
+**Cause and process lesson.** The rules were set on Brahms p1 and read on p0/p1 only. On the other pages printed hairpins tilt with the
+music, run long and thin, or stand between facing slurs. Lesson: replay a page-wide GATHER reader alone on every page (about 25 s a page)
+before its first full read; that replay found every fault below.
+
+**What decides it: Brahms p5, whole page re-decided, unset -> ON, same tree** (night 12-26 rows; scorer after 3c8f4149b, `_carries`):
+- right -> gone: Bassoon 82 crescendo (to 83). Sean: hairpin-cresc.
+- right -> wrong: Oboe 90, a diminuendo written. Sean: none there.
+- unwritten -> wrong: Clarinet 82, a diminuendo written. Sean: hairpin-cresc.
+- gains 0. Judged answers: no moves. Staccato: 182 same, 4 wrong -> wrong, no moves. Red bars 57 -> 57, blue 383 -> 383. Three red
+  "hairpin unread" marks go (they stood at accents, not hairpins).
+Sean's yes covers Brahms p1 Viola 16 "cresc." only; neither break is covered.
+
+**First causes** (`read_band` replayed line by line on the page's own ink):
+- Bassoon 82: refused by "each arm seen apart for half of where the arms stand apart" (`ARMS_HALF_OF_APART`). The arms run together for a
+  third of the hairpin; the lines fitted to the rest meet far left of the printed point, so the length asked for is too long.
+- Clarinet 82: a joined arm is paired with ONE OF ITS OWN PIECES (`KEEP_JOIN_PARTS_MAX` offers both), so one stroke is both arms, against
+  the rule's own never. The real crescendo is refused by the ink-at-the-point share.
+- Oboe 90: two slurs bending toward each other are cut into straight halves and pass the mouth-to-mouth corner rule.
+
+**Litolff p2, whole page re-decided:** the written file differs in one place. The red "hairpin unread" at Horns 62 goes and nothing
+replaces it; Sean confirmed a decrescendo there. The reader never offers it (2.1 spaces, under the 3-space floor) and files no refusal. The scorers call
+it wrong -> wrong; it is a seen mark dropped silently, against CLAUDE.md [4.2]. Truth and judged answers: no moves.
+
+**Every page of both movements, the hairpin read alone** (43 pages, merged tree; unset equals the night's rows except one refusal row on
+Brahms p18). Same 545, added 112, moved 17, removed 26. OUR look at a crop of each, not Sean's:
+- added 112: 96 printed hairpins, 16 not (slurs or ties): Brahms p2 x3, p5 x2, p11, p13, p14, p15, p18, p25 x2; Litolff p10, p14 x3.
+- removed 26: 14 PRINTED hairpins, 12 rightly gone (8 accents, 4 other ink).
+- moved 17: at least two turn a printed hairpin into the other kind from a slur (Brahms p21 Oboe staff cell 6, and system 1 staff 2
+  cell 9); two on p21 are cut short at a barline.
+- the 14 by first cause: tilted with the music 6 (p6 x2, p26 x4: the 8-degree or the near-level test); arms not apart for half 4
+  (p5, p7, p8, p19); an arm running past the computed point 2 (p13); ink at the point under 80%, 1 (p22); under three spaces 1 (Litolff p2).
+- p19 is a second confirmed loss in waiting: Oboe 359 diminuendo (Sean: hairpin-dim) is not read ON. A file saved by lane 2.710 on an
+  older tree writes it; p19 was not re-decided here.
+
+**Brahms p1 and p4, saved files re-scored with the fixed scorer:** as before. p1 real read (round 4 code): six hairpin gains, right -> gone 1
+(Viola 16 "cresc."), right -> wrong 0. p4 offline: one gain (Clarinet 73). Staccato: 14 (p1) and 191 (p4) same, no moves; those files
+hold no `<staccatissimo/>`, so the old fault hid nothing in them.
+
+**Whose ink changes hands.** Hairpin claims per page: strokes newly taken / let go p1 17/5, p2 60/0, p5 8/14, p14 19/3, p16 66/1, p19 31/7,
+p25 71/1, p26 64/6. Beams, slurs and word crops were replayed on Brahms p1 only: no beam or slur reading changes, one word crop is added
+under the Viola staff at bar 8.
+
+**The merge.** `gather.py` merged without conflict and the call order is main's: hairpins are read and claimed, then the header, then
+direction words, then 2.694's dynamics (`gather_page_claims`). [3.4]'s plan puts words and dynamics BEFORE hairpins; that difference is
+main's accepted gap and is unchanged (`claim_order.check()` empty). 2.707 is not on main (run 14 refused it) and is not merged.
+
+**Old reader.** ON replaces `detect_hairpins` in `gather_wedge_boxes`: none of its passes runs and none of its refusals is filed. At a
+landing that call and its STAGED passes stay only behind the OFF switch, to be removed after. `hairpin_reach` stays (the new reader's claims use
+it), `hairpin_detection` stays (frozen LEGACY, and the band, point-mark and stem-join helpers), and the detector's own boxes are still filed.
+
+**Tests.** Symbol, flag and registry set: ON 583 passed; unset 580 passed, 3 failed on the stale `docs/ink-rules.md`, which passes
+since it was regenerated (the whole unset set was not re-run). `staged.check` 254 open, both ways. After the scorer merge the bar-truth and
+ink-rules tests pass both ways.
+
+**Not checked.** No real read was made: Brahms p1 on the merged tree was not re-read. Truth and judged answers were scored after a
+re-decide on Litolff p2 and Brahms p5 only; p14, p19, p25 and the other changed pages were not re-decided. The p5 re-decide swaps in the hairpin
+rows and claims only, not beams, slurs or words. Words were not re-read (the OCR server gave no answer).
