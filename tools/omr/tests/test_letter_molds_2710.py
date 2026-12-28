@@ -304,3 +304,68 @@ def test_gather_files_the_fill_guessed_and_hands_the_dynamic_on(fx, monkeypatch)
     pr, = [r for r in log.all_rows() if getattr(r, "quantity", None) == Q.DYNAMIC_PAGE_READ]
     assert pr.reader == READERS.LETTER_MOLDS and pr.detail["letters"] == ["glyph/%d/%d/%d/%d/99" % (page, sy, stf, ce)]
     assert pr.detail["boxes_say"] == "f" and pr.detail["level"] == "guessed"   # one f box does not spell sf
+
+
+# ── ROUND 2: a fill is always GUESSED (its boxes are the same ink, [4.7]); and it reaches the file in a system with no letter box ──
+
+def test_r2_a_fill_stays_guessed_where_its_own_boxes_spell_it(fx, monkeypatch):
+    """Litolff p9 Flute bar 283 sf, real look: with an s box and an f box on its own ink the boxes spell sf. Round 1 wrote that READ (plain) -- the
+    same ink read twice, which [4.7] counts once (the case: Litolff p1 Flute bar 2 f, plain through its two f boxes). Round 2: GUESSED (blue)."""
+    from tools.omr.staged.record import READERS
+    monkeypatch.setenv(LM.ENV, "1")
+    w = _win(fx, "sf")
+    page = w["meta"]["page"]
+    st = LM.LetterMoldState()
+    st.copies = {"dyn:sf": [(c.astype(np.float32), (page, [0, 0, 1, 1], "sf")) for c in fx[0]["three_sf"]]}
+    st.pages = [LM.PageLook(page=page, shape=w["ink"].shape, ink_bits=LM.pack(w["ink"]), held_bits=LM.pack(w["held"]), read_bits=LM.pack(w["read"]),
+                            staves=w["staves"], cells=w["cells"], words_in_bar={}, dynamics_in_bar={})]
+    b = _local(w, w["meta"]["fill"])
+    (sy, stf, ce), = [k for k, v in w["cells"].items() if v[0] <= (b[0] + b[2]) / 2 < v[2] and k[1] == max(s for (_y, s) in w["staves"] if w["staves"][(_y, s)][0] < b[1])]
+    log = Log()
+    xm = (b[0] + b[2]) / 2
+    for i, (cls, x0, x1) in enumerate((("dynamicS", b[0], xm), ("dynamicF", xm, b[2]))):
+        log.observe(Subject.from_key("glyph/%d/%d/%d/%d/%d" % (page, sy, stf, ce, 90 + i)), Q.DYNAMIC_LETTER, cls, reader=READERS.DETECTOR, frame="page",
+                    bbox_page_px=[x0 + 2, b[1] + 5, x1 - 2, b[3] - 5])
+    assert G.gather_letter_mold_fills(log, st) == 1
+    pr, = [r for r in log.all_rows() if getattr(r, "quantity", None) == Q.DYNAMIC_PAGE_READ]
+    assert pr.detail["boxes_say"] == "sf"                       # the boxes spell it ...
+    assert pr.detail["level"] == "guessed"                      # ... and it is still one witness: blue
+
+
+BRAHMS_OBOE_9 = "cell/1/0/1/1"                          # Brahms p1 Oboe bar 9: his p, no detector letter box anywhere on the system
+OBOE_9_BOX = [2055.2, 974.9, 2126.7, 1039.6]            # the fitted p's own ink (lane 2.710 round 1 arm, bra p1)
+
+
+def _dyn_ev(*page_reads):
+    from tools.omr.staged import adjudicate, adjudicators  # noqa: F401
+    log = Log()
+    sysub = Subject.from_key("system/1/0")
+    for reader, owner, text in page_reads:
+        log.observe(sysub, Q.DYNAMIC_PAGE_READ, text, reader=reader, frame="page", kind="dynamic", letters=[], bbox_page_px=OBOE_9_BOX,
+                    owner=owner, staff=[0, 1], boxes_say="", level="guessed", candidates=[text], why="test")
+    cell = Subject.from_key(BRAHMS_OBOE_9)
+    return adjudicate.Evidence(log, cell, adjudicate.REGISTRY[Q.DYNAMIC])
+
+
+def test_r2_a_fill_in_a_system_with_no_letter_box_is_written_guessed(monkeypatch):
+    """Round 1: `adjudicate_dynamic` returned `no_letters` before it read the page-read rows, so the p the mold read at Brahms p1 Oboe 9 never
+    reached the file. Round 2 connects it: written as the page read's, GUESSED (an ink guess, blue)."""
+    from tools.omr.staged.adjudicators import text as T
+    from tools.omr.staged.record import READERS
+    monkeypatch.setenv(LM.ENV, "1")
+    r = T.adjudicate_dynamic(_dyn_ev((READERS.LETTER_MOLDS, BRAHMS_OBOE_9, "p")))
+    assert r.value == ["p"] and r.reason == "read_once_from_the_page"
+    w, = r.detail["words"]
+    assert w["ink_guess"]["candidates"] == [{"value": "p", "support": None, "from": "ink"}]
+    monkeypatch.delenv(LM.ENV)                                  # switch unset: today's answer
+    r = T.adjudicate_dynamic(_dyn_ev((READERS.LETTER_MOLDS, BRAHMS_OBOE_9, "p")))
+    assert r.value == [] and r.reason == "no_letters"
+
+
+def test_r2_the_connection_reads_only_the_molds_rows(monkeypatch):
+    """Never another reader's page-read row (2.665's or 2.694's rules stand), never a fill owned by another bar."""
+    from tools.omr.staged.adjudicators import text as T
+    from tools.omr.staged.record import READERS
+    monkeypatch.setenv(LM.ENV, "1")
+    assert T.adjudicate_dynamic(_dyn_ev((READERS.DYNAMIC_MARK, BRAHMS_OBOE_9, "p"))).reason == "no_letters"
+    assert T.adjudicate_dynamic(_dyn_ev((READERS.LETTER_MOLDS, "cell/1/0/1/5", "p"))).reason == "no_letters"

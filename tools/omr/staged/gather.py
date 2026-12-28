@@ -16728,7 +16728,7 @@ def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) ->
     clean copies in the pages of this gather call, never a dot) fitted to every bar of every staff of every page (`letter_molds.page_fills`), the
     bar's nevers applied (`letter_molds.apply_bar_nevers`). One `Q.LETTER_MOLD_FILL` row per fitted shape on its SYSTEM: observed (GUESSED) where every
     never holds, abstained with its `why` where one does not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row of reader `letter_molds` (covering the
-    detector letter boxes whose centre stands on its fitted ink; `adjudicate_dynamic` writes it as the page read's, GUESSED where no box spells it); a word is read at ADJUDICATE by
+    detector letter boxes whose centre stands on its fitted ink; `adjudicate_dynamic` writes it as the page read's, always GUESSED -- the boxes on its ink are the same ink read twice [4.7] -- and, r2, also in a system that holds no letter box); a word is read at ADJUDICATE by
     `adjudicators/text._letter_mold_words`. Claims nothing. PATH: STAGED GATHER, rows + the pages' looks. Returns the number of fills observed."""
     from . import letter_molds as LM
     if not LM.enabled() or state is None or not state.pages:
@@ -16772,10 +16772,11 @@ def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) ->
                 log.observe(ssub, Q.DYNAMIC_PAGE_READ, f["text"], reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, kind="dynamic",
                             letters=[k for k, _bb, _ch in mine], bbox_page_px=f["box"], owner=owner, staff=[f["system"], f["staff"]], boxes_say=say,
                             source=LM.SOURCE, free_share=f["U"], space_page_px=f["sp"],
-                            # carried in the shape 2.694's page-read rows use (`level`, `candidates`, `why`): READ only where the detector's own
-                            # letter boxes on the fitted ink spell it letter by letter (2.694's bar for READ), else GUESSED (blue). On a tree
-                            # without 2.694, 2.665's page-read ruling decides: READ where the bar's box rules also spell it, else blue
-                            level="read" if say == f["text"] else "guessed", candidates=[f["text"]],
+                            # carried in the shape 2.694's page-read rows use (`level`, `candidates`, `why`), so `adjudicate_dynamic` writes it by
+                            # the level alone. r2: ALWAYS GUESSED (blue). The detector's letter boxes on the fitted ink (`boxes_say`) and the bar's
+                            # box rules are readings of the SAME ink the mold read -- two readings of one ink count once [4.7] -- and no witness
+                            # from another source exists in GATHER; the fill is one witness on a cut tuned on two plates
+                            level="guessed", candidates=[f["text"]],
                             why="read whole from its own ink by this score's own mold (%s, free share %.2f)" % (f["key"], f["U"]))
             if progress:
                 print(f"  gather letter molds fill p{p} {owner} {f['text']!r} free {f['U']:.2f}")

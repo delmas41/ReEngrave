@@ -743,6 +743,13 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
         if blocked:
             return Ruling.abstain(ABSTAIN.READER_UNAVAILABLE,
                                   blocked_rows=len(blocked))
+        # ROADMAP 2.710 r2 (switch OMR_LETTER_MOLDS_FILL, built OFF): a system with no detector letter box may still hold a dynamic GATHER read
+        # whole from its own ink by this score's own mold (`gather.gather_letter_mold_fills`, a `Q.DYNAMIC_PAGE_READ` row of reader `letter_molds`).
+        # The page read speaks for the bar exactly as it does where letters were boxed (connect, never guess); with no fill owned by the bar, today's
+        # answer stands.
+        filled = _letter_mold_bar_reading(ev, system)
+        if filled:
+            return _ruling_from_the_page_read(filled, rows, None)
         return Ruling(value=[], reason="no_letters",
                       detail={"letters": 0, "scope": "system"})
 
@@ -1138,6 +1145,27 @@ def _a_word_holds_it(got: Sequence[Dict[str, Any]], ev: Evidence, system: Subjec
         if any(b[0] <= cx <= b[2] and b[1] <= cy <= b[3] and str(g.get("text")) in toks for b, toks in boxes):
             return True
     return False
+
+
+def _letter_mold_bar_reading(ev: Evidence, system: Subject) -> Optional[List[Dict[str, Any]]]:
+    """ROADMAP 2.710 r2 (switch `OMR_LETTER_MOLDS_FILL`, built OFF): the dynamics this score's own molds read in a bar of a system that holds NO
+    detector letter box (`dynamic_page_read.bar_reading` over the system's `letter_molds` page-read rows only, no letter rows), or None: switch
+    off, no fill owned by the bar, or a fill that is a token of a longer word the text reader read whole (`_a_word_holds_it`, held for Sean as
+    for every page read). Pure over the rows; NEVER reads another reader's page-read row, so 2.665's and 2.694's rules are untouched."""
+    from .. import letter_molds as _lm
+    from .. import dynamic_page_read as _dpr
+    from ..record import READERS as _READERS
+    if not _lm.enabled() or _BOXES_ONLY.get():
+        return None
+    page_rows = [r for r in (list(ev.rows(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system))
+                             + list(ev.refusals(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system)))
+                 if getattr(r, "reader", None) == _READERS.LETTER_MOLDS]
+    if not page_rows:
+        return None
+    got = _dpr.bar_reading(page_rows, [], ev.subject.at(Kind.CELL).to_key())
+    if not got or _a_word_holds_it(got, ev, system):
+        return None
+    return got
 
 
 def _boxes_spell(by_boxes: Optional[Ruling]) -> List[str]:
