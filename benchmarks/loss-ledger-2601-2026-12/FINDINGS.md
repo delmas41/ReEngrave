@@ -10890,3 +10890,21 @@ Opus (fresh; the first agent was stopped by the interrupt), read-only, scratch `
   staves); chord members at tie ends written at the wrong pitch (~15 Litolff, 2 Brahms) -- a tie joining two different pitches is a
   contradiction the page itself shows (11-03: a tie joins two notes of the same pitch), a place for EVALUATE to flag, not to choose; the
   unclaimed words and rehearsal box (with Probes DS, DW: the claim map).
+
+## PROBE DV (ROADMAP 2.705), ROUND 2 (filed 2026-12-27 18:43) -- FILL-ONLY, DEDUPLICATED, BOTH ENDS: LITTLE LEFT TO JOIN (X 3-5, 0 RIGHT CHANGED, 1 INVENTION OURS); CLOSED. THE LOST TIES ARE MOSTLY NOTES WRITTEN AT A WRONG PITCH -- A PITCH CAUSE, NOT A JOINING ONE
+
+Same agent; scratch `probe-dv/` (`dv2.py`, `du_back.py`, `crops-r2/`); empty checkpoint on `probe-dv`. Counts are the probe's.
+- CAUSE: deduplication removes 28 of round 1's 29 changes (each a second copy of a curve the file already had); 9 of 11 Litolff slur
+  "reads" already have a slur on those notes in the written file (loss elsewhere -- likely his second player's slur written as one).
+  LESSON: before calling a gap a joining loss, check the written file for a curve on those notes; match ties by PLACE, not pitch.
+  Probe DT's pitch-keyed match misgrouped: Litolff's 32 set-aside ties are ALL written notes at a wrong pitch; Brahms 12 = 6 wrong pitch +
+  6 no note at his beat.
+- LINE 3 (kept: note at the tip, tie by place, both-or-neither; reads/right changed/invents): Litolff ties 2/0/2, slurs 0/0/1; Brahms ties
+  1/0/0, slurs 0/0/0. The two Litolff tie "inventions" (p7 Violin 231, p9 Oboe 296) are real ties of his whose second note lost its carried
+  accidental -- by place Litolff ties read 4/0/0; the Litolff p3 slur is ours (a false curve in a dense chord). "Points at it" fails alone in
+  this arm (1 right changed Brahms, 3 inventions); "runs past" invents 7.
+- WRONG-PITCH TIES (41 lost): 19 on curves already written (left alone), 12 no curve found, 3 removed as duplicates, 4 written as ties --
+  2 differ only by accidental (stay: a tie carries its accidental), 2 differ by letter (Horn 103 G3-A3, Clarinet 158 C5-Bb4) are refused,
+  never moved.
+- CLOSED (a round with nothing new to build). The ties lost are caused upstream by PITCH: chord members a line or space off, and a carried
+  accidental lost on the tied note -- on the ledger under heads a line or space off and the tie's carry (Sean 10-30), not under joining.
