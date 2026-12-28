@@ -11196,3 +11196,22 @@ branch `lane-2.707` ebb8a0b35, switches OFF. Unset -> ON, scored against his bar
   marked->right (rhythm-leftover tile 3, eighth A4).
 - NOT YET: Brahms p0 (his 42 judged answers there; landing run 13 showed a lane's proof pages can miss it). 2.710 round 2 runs it for
   both lanes in one read.
+
+## LANE 2.707, LAST CHECK (filed 2026-12-28) -- MERGED WITH MAIN (2.694, 2.703, 2.711); BRAHMS p0 JUDGED REPLAY: 2.707 FILES NOTHING THERE, FILE BYTE-IDENTICAL, 0 MOVED; JUDGED RIGHT->WRONG 0 ON EVERY PAGE; STILL OFF
+
+Run inside lane 2.710's round 2 (ledger FINDINGS on branch `lane-2.710`, "LANE 2.710, ROUND 2 + LANE 2.707'S LAST CHECK"); scratch
+`/private/tmp/claude-501/s/939606582134/scratchpad/l2710r2/`. Merge: one conflict, this file (both appended; both kept).
+
+- WHERE IT FIRES on the merged tree (every page of both movements, the 12-26 night slices re-read; 2.665's page-read rows replaced by
+  2.694's reader): Litolff p1 (3 word-echo claims), p5 (1, holding no box), p10 (1); Brahms p1 (14 meter, 6 echo), echo only on p2, 4, 5,
+  6, 7, 8, 12, 14, 18, 19, 22, 25, 26; **nothing on Brahms p0** (meter 0, echo 0).
+- BRAHMS p0, his judged answers (`judged score-file`, unset -> 2.707 ON): the written file is byte-identical; 60 right / 0 wrong / 48 not
+  written / 3 marked in both -- 0 moved.
+- JUDGED REPLAY on every judged page (rules 6.12: only the bars a claim acts on): Litolff 2 judged answers stand in an acted bar (p1),
+  Brahms 0; read arms Litolff p1, 3, 5, 6, 7, 9, 10, 13, 14 and Brahms p0, p1, 14, 19, 25: RIGHT->WRONG 0, right->marked 0, right->not
+  written 0; Brahms p1 marked->right 1 (rhythm-leftover tile 3), as round 4.
+- FINAL READ by plate (slice re-decides, unset -> 2.707 ON): Litolff p1 wrong->right 1 (Horns 18, extra E5 gone), red 16->16, blue
+  266->264; Litolff p3, 5, 6, 7, 9, 10, 13, 14 byte-identical. Brahms p1 wrong->right 15 + unwritten->right 12 (Horn 8 meter numerals,
+  Cello 16 echo), red 49->47, blue 354->344; Brahms p0, 14, 19, 25 byte-identical. right->wrong 0, right->gone 0 everywhere.
+- TESTS: the lane's symbol set with 2.710's (91 files) 1229-1230 passed unset and ON; flag/registry tests 99 passed unset and ON;
+  `staged.check` 258 ON (main 254; +3 `staged.wiring` = the three echo-claim details named nowhere else, as round 1).
