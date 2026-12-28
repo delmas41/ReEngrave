@@ -486,8 +486,8 @@ def head_stem_ruling(row: Optional[Dict[str, Any]], abstained: bool) -> Dict[str
         # ONE HEAD WITH A STEM UP AND A STEM DOWN IS TWO VOICES (page fact, Sean 2026-10-10: "When one note has stems going up and down it is
         # always 2 voices") -- both stems leave THIS head: each stem's own line runs into this head's rows.  Round 3: where one of them ends a
         # head short of it (another head lies between: two voices a third apart whose heads' ink runs together, Brahms page 1 Bassoon bar
-        # 12, Clarinet bar 8) the head is NOT read as a unison -- it stays narrowed over the two stems, never written in both voices.  (The
-        # round-2 rule that set the far stem aside and decided the other fires on Brahms alone: it stays off, [4.7].)
+        # 12, Clarinet bar 8) the head is NOT read as a unison, never written in both voices; round 5: `_voice_of_a_column` gives it the
+        # stem whose own line stops at it, and only where that cannot be told does it stay narrowed over the two stems.
         both_leave = all(j.get("reach") is None or j["reach"] > A_HEAD_SHORT for j in joins)
         if sorted(w or "" for w in ways) == ["down", "up"]:
             mine = _voice_of_a_column(joins, ways)
