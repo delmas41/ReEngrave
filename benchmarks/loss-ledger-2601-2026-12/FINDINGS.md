@@ -11221,6 +11221,14 @@ p1 with A-E (before F, G, I): wrong->right 9, unwritten->right 6; right->wrong 4
   direction from a beam mate on the box join and has none on the ink join; as an unread head it silenced the accent of the chord whose stem tip it stands
   at. RULE: a head farther off with no stem read does not silence the nearest head, whose stem is. NEVER an unread head as near as the nearest.
   `ownership.adjudicate_articulation_owner`, edda31cdd.
+RE-SCORED 12-28 WITH MAIN'S FIXED SCORER (3c8f4149b: a written wedge is his staccato; before it a wedge lost or gained was invisible), saved arms,
+both sides, `$S/r5/score_wedge.py`, `*/truth-wedge/`. CONTROL: page 5 ON with its wedges stripped reads 27 staccatos right->gone. These ON arms are
+older code (p1, p5 before F, G, I, J, K; p4 and Litolff earlier still); the final code is scored when the queued replay ends.
+- Staccato moves on his bars, Brahms p1, p4, p5, Litolff p1, 2, 3, 5, 7, 8, 9: lost 0; gained 1 (Brahms p4 Horn 78, unwritten->right).
+- One wedge the scorer cannot show: Brahms p5 Viola 88, the B4. One printed wedge, boxed in both staves. Unset wrote it twice (wedge and dot); ON
+  writes the dot copy and leaves the wedge copy `artic_stem_direction_unread`, a red note. His staccato is right in both, the KIND is worse. On
+  the final code a crop of the bar gives the wedge its B4 in both arms; page 5's queued arm settles it.
+- Every other move is as counted before (p1 right->wrong 4, right->gone 4; p5 2 and 1).
 Not ours: Litolff p8 Flute 250 (3 items): unset wrote the second flute an eighth early, so a misread G6 stood on his G6 by chance; the misread
 pitches are the same in both arms. For the loss ledger.
 
