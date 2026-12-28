@@ -268,5 +268,23 @@ class TestTileKeyedAnswerLists(unittest.TestCase):
         self.assertNotEqual(cells["1"][0], "0.5, 0.5")
 
 
+class TestALaterAnswerThatCarriesAValueReplacesTheFirst(unittest.TestCase):
+    """ROADMAP 2.713: the two real galleries that hold `later_answers` (copied from `out/print`)."""
+
+    def _row(self, item, tile):
+        rows = J.item_rows(J.PRINT_DIR / item / "answers.json")
+        return [r for r in rows if r["tile"] == tile][0]
+
+    def test_the_later_value_is_scored_and_the_first_words_stay(self):
+        r = self._row("2.180-review", "tile_12")           # Brahms p14 Oboe 269: "dot 4", then "Dirt"
+        self.assertEqual((r["answer"], r["answer_kind"], r["value"]), ("dot 4", "duration", 1.0))
+        self.assertEqual(r["later_answers"][-1]["words"], "Dirt")
+
+    def test_later_words_with_no_value_change_nothing_NEGATIVE_CONTROL(self):
+        r = self._row("2.164-review", "10")
+        self.assertEqual((r["answer_kind"], r["value"]), ("not_a_note", "arc"))
+        self.assertTrue(r["later_answers"])
+
+
 if __name__ == "__main__":
     unittest.main()
