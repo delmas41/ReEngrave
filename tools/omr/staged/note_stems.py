@@ -548,6 +548,18 @@ def _own_column(s: Any, tip: Optional[Dict[str, Any]] = None, free: Optional[str
     return [int(np.floor(np.median(xa[ok]))), y0, int(np.ceil(np.median(xb[ok]))) + 1, y1]
 
 
+TWO_IN_LINE = "two_stems_in_one_line"
+
+
+def stem_name_of(stem: Optional[str], direction_reason: Optional[str], way: Optional[str]) -> Optional[str]:
+    """The stem a head stands on, as the chord groupings compare it. Two heads on one upright that is TWO stems in a line (the left, higher head's up
+    and the right, lower head's down) stand on two stems, so they are two voices and never the second of one chord -- in a chord's second the higher
+    head is on the RIGHT (Sean's words in `rhythm._join_ink_seconds`). NEVER any other head: its stem's name is the row's own."""
+    if stem and direction_reason == TWO_IN_LINE and way in ("up", "down"):
+        return "%s:%s" % (stem, way)
+    return stem
+
+
 def way_of_two_stems_in_line(page_heads: Sequence[Dict[str, Any]], key: str) -> Optional[str]:
     """ROUND 5 -- ONE UPRIGHT FREE AT BOTH ENDS, A HEAD ON ITS LEFT AND A HEAD ON ITS RIGHT, IS TWO VOICES' STEMS IN ONE LINE: the left head's stem goes
     up, the right head's goes down (page facts: stem up stands right of its head, stem down left; the upper of two voices takes the up stem).

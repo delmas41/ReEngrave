@@ -762,3 +762,28 @@ def test_a_bar_written_as_one_voice_is_numbered_as_one_voice(monkeypatch):
         if on:
             monkeypatch.setenv(NS.ENV_JOIN, on)
         assert EX._voice_of_notehead(rec, part).get(id(dets[-1]), 0) == last, (on, split)
+
+
+def test_two_stems_in_one_line_are_two_events(cases, monkeypatch):
+    """Brahms page 1, Flute bar 12, beat 1: Bb5 (up) and Ab5 (down) a step apart on one upright were one chord (2.300's second on one stem), so the
+    Ab5's tie crossed voices and was lost.  They are two events, in ADJUDICATE and in the export's own grouping.  CONTROL: with the stem named once,
+    as for any chord's second, they join."""
+    from tools.omr import voicing
+    log, _s = _filed(cases["brahms_p1_flute_12_line_of_two"], monkeypatch, NS.ENV, NS.ENV_JOIN)
+    A._ensure_decisions()
+    up, down = "glyph/1/0/0/4/21", "glyph/1/0/0/4/20"
+    for k in (up, down):
+        for q in (Q.HEAD_STEM, Q.STEM_DIRECTION):
+            A.adjudicate_one(log, A.REGISTRY[q], Subject.from_key(k))
+    vs = {k: (log.verdict(Q.HEAD_STEM, Subject.from_key(k)), log.verdict(Q.STEM_DIRECTION, Subject.from_key(k))) for k in (up, down)}
+    names = {k: NS.stem_name_of(h.value, d.reason, d.value) for k, (h, d) in vs.items()}
+    assert vs[up][0].value == vs[down][0].value and names[up] != names[down]
+    assert NS.stem_name_of("obs:1", "note_stem_free_end", "up") == "obs:1"
+    boxes = {k: log.rows(Q.GLYPH_BOX, Subject.from_key(k))[-1].value for k in (up, down)}
+
+    def grouped(name):
+        dets = [dict({"class": boxes[k][0], "category": "notehead", "bbox": [int(v) for v in boxes[k][1:5]], "pitch": "B5", "duration_beats": 0.5,
+                      "duration_type": "eighth", "dots": 0, "stem_id": name[k]}) for k in (up, down)]
+        return len(voicing.group_chords_in_measure(dets, chord_x_tolerance=1.0, merge_seconds_on_one_stem=True))
+    assert grouped(names) == 2
+    assert grouped({k: "obs:1" for k in names}) == 1

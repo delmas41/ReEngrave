@@ -2598,7 +2598,9 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
         out["stem_direction_read"] = d["value"]
     h = rec.verdict(Q.HEAD_STEM, sub)
     if h and h.get("outcome") == "decided" and h.get("value"):
-        out["stem_id"] = str(h["value"])
+        from . import note_stems as _NS_
+        dd = d if d and d.get("outcome") == "decided" else {}
+        out["stem_id"] = _NS_.stem_name_of(str(h["value"]), dd.get("reason"), dd.get("value"))      # ROADMAP 2.687 r5: two stems in one line
     elif h and _NSTEMS.join_enabled():
         # ROADMAP 2.687 round 4 change 3: a head narrowed to ONE stem (it meets the stem by a weaker sign, or beside a sign's leg) carries that one
         # stem; `_join_narrowed_heads_to_their_stem` writes it into its chord, GUESSED, only where a chord-mate is DECIDED on that stem.  The

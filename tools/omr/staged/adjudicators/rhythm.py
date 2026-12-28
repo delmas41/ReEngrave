@@ -7447,6 +7447,9 @@ def _second_evidence(ev: Evidence, head_ids) -> Dict[int, Any]:
                       staff=ev.subject.staff, cell=ev.subject.cell, glyph=g)
         hs = ev.verdict(Q.HEAD_STEM, subject=sub)
         sid = hs.value if (hs is not None and hs.outcome is Outcome.DECIDED) else None
+        way = ev.verdict(Q.STEM_DIRECTION, subject=sub)
+        if way is not None and way.outcome is Outcome.DECIDED:
+            sid = _NST.stem_name_of(sid, way.reason, way.value)         # ROADMAP 2.687 r5: two stems in one line are two stems
         out[g] = full[g] + (sid,)
     return out
 
