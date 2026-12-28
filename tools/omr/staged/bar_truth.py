@@ -373,6 +373,13 @@ def _seen_arc_drawn(sl: ET.Element) -> bool:
     return sl.get("line-type") == "dashed" and (sl.get("color") or "").upper() == BLUE.upper()
 
 
+def _carries(el: ET.Element, articulation: str) -> bool:
+    """Whether one written `<note>` carries the articulation. His truth has ONE kind for a dot and a wedge (`stacc...` is `staccato`, `canon`),
+    and the exporter writes a wedge as `<staccatissimo/>` (ROADMAP 2.131), so both tags are a staccato here; no other kind has a second tag."""
+    tags = ("staccato", "staccatissimo") if articulation == "staccato" else (articulation,)
+    return any(el.find("notations/articulations/" + t) is not None for t in tags)
+
+
 def accent_onsets_of(m: ET.Element, divisions: Optional[int] = None, articulation: str = "accent") -> List[float]:
     """(ROADMAP 2.617 r3: `articulation="staccato"` gives a staccato's onsets by the same code, never a second one.)
     ROADMAP 2.617 r2 (ACCENT ON ITS OWN NOTE). The onset (quarters, the SAME time frame as `slur_ends_of` and `written_events`) of every note
@@ -408,7 +415,7 @@ def accent_onsets_of(m: ET.Element, divisions: Optional[int] = None, articulatio
             continue
         q = 0.0 if (r is not None and r.get("measure") == "yes") else (_type_q(el.findtext("type") or "", len(el.findall("dot"))) or 0.0)
         on = last_on.get(v, vt.get(v, 0.0)) if (chord and r is None and v in last_on) else vt.get(v, 0.0)
-        if r is None and el.find("notations/articulations/" + articulation) is not None and round(on, 4) not in out:
+        if r is None and _carries(el, articulation) and round(on, 4) not in out:
             out.append(round(on, 4))
         if not chord or r is not None:
             last_on[v] = vt.get(v, 0.0)
@@ -703,7 +710,7 @@ def part_marks_timed(part: ET.Element) -> List[List[Tuple[str, Optional[float]]]
                         elif sl.get("type") == "stop":
                             ks.append(("slur-stop", round(on / div, 4)))
                             open_.discard(key[1])
-                if el.find("notations/articulations/staccato") is not None and on not in stacc:
+                if _carries(el, "staccato") and on not in stacc:
                     stacc.add(on)
                     ks.append(("staccato", round(on / div, 4)))
                 # ROADMAP 2.617 (ACCENT): a written `<accent/>` is the truth's `accent`, one per onset (a chord's members share one) -- the
@@ -712,7 +719,7 @@ def part_marks_timed(part: ET.Element) -> List[List[Tuple[str, Optional[float]]]
                     stacc.add(("accent", on))
                     ks.append(("accent", round(on / div, 4)))
                 # ROADMAP 2.507 round 3 (TRILL): a written `<trill-mark/>` is the truth's `tr`, one per onset (a chord's members share one).
-                # Not read, because Sean's truth has no kind for them: strong-accent, tenuto, staccatissimo, turn, inverted-turn, mordent
+                # Not read, because Sean's truth has no kind for them: strong-accent, tenuto, turn, inverted-turn, mordent
                 # (the other marks `_MXL_ARTICULATION` / `_MXL_ORNAMENT` write); `<tremolo>` is read as the slash.
                 if el.find("notations/ornaments/trill-mark") is not None and on not in trills:
                     trills.add(on)
