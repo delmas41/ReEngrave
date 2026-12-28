@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 174 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 441 flag predicates; 34 record calls this map cannot resolve.
+Today: 174 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 442 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -109,7 +109,7 @@ The two numbers (or C) that say how long a bar is.
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_meter` -> `meter`
 - **read by ADJUDICATE** (11): `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_meter_read_at_this_cell`, `adjudicators/rhythm.py:_adjacent_corroborated_cautionary`, `adjudicators/rhythm.py:_carry_meter`, `adjudicators/rhythm.py:_cut_sign_at_one_place`, `adjudicators/rhythm.py:_form_for_length`, `adjudicators/rhythm.py:_meter_changes`, `adjudicators/rhythm.py:_meter_in_force` +3 more
-- **read by EVALUATE** (4): `rule reconcile_chord_duration`, `rule reconcile_duration`, `rule reinstate_rest_between_staves`, `rule size_measure_rest`
+- **read by EVALUATE** (5): `rule no_dot_on_a_note_that_fills_the_bar`, `rule reconcile_chord_duration`, `rule reconcile_duration`, `rule reinstate_rest_between_staves`, `rule size_measure_rest`
 - **read by INFER** (8): `infer rule collapse_narrowed_by_bar`, `inferences.py:_either_basis`, `inferences.py:_missed_dot_basis`, `inferences.py:_missed_dot_guesses`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline`, `inferences.py:solve_bare_stem_bar`, `inferences.py:two_lengths_decline`
 - **read by EXPORT** (3): `export.py:_meter_return_marker`, `export.py:_meter_unread_marker`, `export.py:build`
 - **written** (declared): `<time>`; a change holds until the printed return.
@@ -745,6 +745,7 @@ Which edition and movement this is; scanned or engraved.
 - `aug_dot` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`
 - `aug_dot` read by ADJUDICATE: `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/rhythm.py:_attached_dots`, `adjudicators/rhythm.py:_dots_boxed_as_heads`, `adjudicators/rhythm.py:adjudicate_dot_role`
 - `aug_dot` read by EXPORT: `export.py:_place_dot_role_marks`, `export.py:_unattached_dot_fate`, `export.py:to_musicxml`
+- `aug_dot` read only OFF by default: `consequences.py:_dot_rows_used`
 - `aug_dot` belongs to: `--mark dot`
 
 ### `barline_column` (Q.BARLINE_COLUMN) -- LIVE
@@ -961,7 +962,7 @@ Which edition and movement this is; scanned or engraved.
 ### `duration` (Q.DURATION) -- LIVE
 
 - `duration` decided by: ADJUDICATE `adjudicators/rhythm.py:adjudicate_duration`
-- `duration` revised by: EVALUATE `size_measure_rest`, EVALUATE `share_stem_value`, EVALUATE `reconcile_chord_duration`, EVALUATE `size_reinstated_rest`, EVALUATE `size_unboxed_rest`, EVALUATE `size_head_ink_rest`, EVALUATE `reconcile_duration`
+- `duration` revised by: EVALUATE `no_dot_on_a_note_that_fills_the_bar`, EVALUATE `size_measure_rest`, EVALUATE `share_stem_value`, EVALUATE `reconcile_chord_duration`, EVALUATE `size_reinstated_rest`, EVALUATE `size_unboxed_rest`, EVALUATE `size_head_ink_rest`, EVALUATE `reconcile_duration`
 - `duration` collapsed by: INFER `collapse_duration_by_column`, INFER `collapse_duration_to_barline`, INFER `collapse_narrowed_by_bar`
 - `duration` declared in `wants` (not a read): `adjudicate_head_stem`, `adjudicate_meter`, `adjudicate_stem_value`, `adjudicate_unison_voices`, `adjudicate_voices`
 - `duration` read by ADJUDICATE: `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/rhythm.py:_bar_lengths_for`, `adjudicators/rhythm.py:_rest_own_voice_split`, `adjudicators/rhythm.py:_sum_beats`, `adjudicators/stem_value.py:_member_of`, `adjudicators/stem_value.py:_stem_of_a_second`, `adjudicators/unison_two.py:adjudicate_unison_voices`
@@ -969,7 +970,7 @@ Which edition and movement this is; scanned or engraved.
 - `duration` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_either_length_guesses`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_refusal_left_in_bar`, `inferences.py:_two_length_guesses_2597`, `inferences.py:_walk`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline`, `inferences.py:solve_bare_stem_bar`, `inferences.py:two_lengths_decline`
 - `duration` read by EXPORT: `export.py:_adjudicated_duration_detail`, `export.py:_own_voice_2257`, `export.py:_place_dot_role_marks`, `export.py:_place_notes`, `export.py:_resting_players_whole_bar`, `export.py:_unattached_dot_fate`, `export.py:guess_of`, `export.py:head_ink_guess_of`, `export.py:no_stem_guess_of`
 - `duration` read by tools: `red_bar_reasons.py:classify.verdict_of`
-- `duration` read only OFF by default: `consequences.py:_left_the_bar`
+- `duration` read only OFF by default: `consequences.py:_dot_rows_used`, `consequences.py:_left_the_bar`, `consequences.py:_no_dot_also_reads`, `consequences.py:no_dot_on_a_note_that_fills_the_bar`
 - `duration` belongs to: `--mark beam`, `--mark flag`
 
 ### `dynamic` (Q.DYNAMIC) -- LIVE
@@ -1498,7 +1499,7 @@ Which edition and movement this is; scanned or engraved.
 - `meter` decided by: ADJUDICATE `adjudicators/rhythm.py:adjudicate_meter`
 - `meter` declared in `wants` (not a read): `adjudicate_meter`, `adjudicate_voices`
 - `meter` read by ADJUDICATE: `adjudicators/rhythm.py:_adjacent_corroborated_cautionary`, `adjudicators/rhythm.py:_carry_meter`, `adjudicators/rhythm.py:_form_for_length`, `adjudicators/rhythm.py:_meter_in_force`
-- `meter` read by EVALUATE: `rule reconcile_chord_duration`, `rule reconcile_duration`, `rule reinstate_rest_between_staves`, `rule size_measure_rest`
+- `meter` read by EVALUATE: `rule no_dot_on_a_note_that_fills_the_bar`, `rule reconcile_chord_duration`, `rule reconcile_duration`, `rule reinstate_rest_between_staves`, `rule size_measure_rest`
 - `meter` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_either_basis`, `inferences.py:_missed_dot_basis`, `inferences.py:_missed_dot_guesses`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline`, `inferences.py:solve_bare_stem_bar`, `inferences.py:two_lengths_decline`
 - `meter` read by EXPORT: `export.py:_meter_return_marker`, `export.py:_meter_unread_marker`, `export.py:build`
 - `meter` belongs to: `--mark meter`
