@@ -4012,6 +4012,12 @@ class _PageTipRow:
         self.value = tc["hooks"] > 0
         self.detail = {"hooks": int(tc["hooks"]) if tc["hooks"] > 0 else None, "hooks_min": tc["hooks"] or None, "hooks_max": tc["hooks"] or None,
                        "page_stem_tip": tc.get("kind")}
+        if tc.get("kind") == "flag" and tc["hooks"] > 0 and not tc.get("runs_on"):
+            # ROUND 4 (Brahms page 4, Contrabass bar 77: a flagged eighth written a blue quarter): the page read a FLAG at the decided stem's free
+            # end -- a hook on the side away from the head, its hooks counted from its shape, the stem's line not running on past the end (a
+            # ledger line, a word). That is what the cell's 2.18c rows call a sure flag (`why` shaped, `witness` shape); held as unsure, the
+            # count read from the stem's own ink was overruled by nothing at all.
+            self.detail.update(why="shaped", witness="shape")
 
 
 def _page_stems(ev: Evidence):
@@ -4065,7 +4071,9 @@ def _stem_tip_flag_ink(ev: Evidence, cell, own_stems, side: Optional[str]
             # the only answer (the cell's tip rows are not a second source). An end the page could not tell is "no evidence" (None), never "bare";
             # 2.686 (b) (one flag, one stroke) is then the fallback, as everywhere.
             tc = page.get("count")
-            if tc is None:
+            if tc is None or tc.get("kind") == "beam":
+                # a band at the tip is a beam's reading, not a flag's: it says nothing about a hook (where the beam count was set aside --
+                # another mark's ink at the tip -- "no flag" would be "cannot tell" made an answer)
                 return None, ()
             return tc["hooks"] > 0, (_PageTipRow(tc),)
     if side not in ("up", "down") or not own_stems:
@@ -5776,6 +5784,13 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                     one_beam = {**one_beam, "state": "read", "certain": one_value["levels"], "possible": one_value["levels"],
                                 "one_head_one_value": one_value}
         page_tips = _page_stem_tips(ev)
+        if page_tips is not None and int(page_tips["levels"]) > 0 and _NST.tip_meets_claimed_ink(one_beam, list(page_tips.get("voices") or {})):
+            # ROUND 4 (Brahms page 4, Contrabass bar 78: a slur from the next note runs across this stem's free end; the stem reader took the
+            # slur's ink for a beam and the quarter was written an eighth). The page's beam reader, which reads ink an earlier page-wide mark
+            # claimed, found that mark's ink at this very tip (`claimed_ink_at_tip`): there the page's two readings of the one tip disagree and
+            # the page cannot tell -- it gives no count, and the cell's own count stands as it stood before the lane. Never a beam taken from
+            # another mark's ink; never "no beam" made of it either.
+            page_tips = None
         if page_tips is not None:
             # ROADMAP 2.687 round 4, change 1 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`): ONE READER PER STEM. Where the head's stem is decided from its ink and
             # the page read what hangs at its free end, that is the count -- beams here, the hooks through `_stem_tip_flag_ink`. The cell's own count

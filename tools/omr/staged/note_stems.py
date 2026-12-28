@@ -568,8 +568,21 @@ def tip_count(got: Optional[Dict[str, Any]], stems: Sequence[Tuple[Dict[str, Any
         side = {"top": "up", "bottom": "down"}.get((r.detail or {}).get("free"))
         if side:
             voices[side] = [a, a]
+    runs_on = max(int(((r.detail or {}).get("tip") or {}).get("line_runs_on") or 0) for _a, _b, _k, r in read)
     return dict(levels=lv, hooks=hk, kind=kind, rows=[x[3].id for x in read], stems=[int(j["stem"]) for j, _r2 in pick],
-                cannot_tell=len(pick) - len(read), voices=voices)
+                cannot_tell=len(pick) - len(read), voices=voices, runs_on=runs_on)
+
+
+def tip_meets_claimed_ink(cell_count: Optional[Dict[str, Any]], sides: Sequence[str]) -> bool:
+    """ROUND 4: did the page's BEAM reader find ink an earlier page-wide mark claimed (a slur, a hairpin, a word) at the tip of THIS stem --
+    the page's decided stem, by the way it runs from the head (`sides`: "up" / "down", `tip_count`'s `voices`)?  Read from the cell's count of
+    that stem (`beam_ink.join_count` keeps the page beam reading it set aside, `page_beam_cannot_tell`).  Only that reason, and only that stem:
+    a reading that is merely open or in doubt is not another mark's ink, and another stem's tip is not this one (Litolff p9 Viola bar 295: the
+    claimed ink stands at the down stem's tip; the head's stem goes up and its beam is real)."""
+    for st in (cell_count or {}).get("stems") or ():
+        if (st or {}).get("side") in set(sides or ()) and ((st or {}).get("page_beam_cannot_tell") or {}).get("why") == "claimed_ink_at_tip":
+            return True
+    return False
 
 
 def _hollow(join: Dict[str, Any]) -> bool:
