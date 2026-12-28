@@ -10814,3 +10814,26 @@ Opus; branch `lane-2.703` 1c222fb33 (merged with main ab53b45fc; checked by the 
 - Tests: symbol set unset and ON incl. 16 new; 2.271/2.305/2.595 pinned OFF; flag/registry/counter tests pass; staged.check ON 254. None of
   Sean's nine judged full-size Litolff ties is at a system end. NEXT: Brahms dry run, then the real read (lit 1, 5 changed; lit 7 control;
   unset byte check), after 2.694 and 2.698 have read.
+
+## PROBE DW (ROADMAP 2.706), ROUND 1 (filed 2026-12-27 18:33) -- LETTERS WRITTEN AS NOTES: 4 ON NINE PAGES (2 PER PUBLISHER), EVERY ONE A PAGE-WIDE TEXT MARK WHOSE INK WAS NEVER CLAIMED; THE FIX BELONGS AT THE CLAIM MAP, NOT THE HEAD READER; NO LANE YET
+
+Opus, read-only, scratch only `/private/tmp/claude-501/s/939606582134/scratchpad/probe-dw/` (`census.py`, `feat2.py`, `ledger.py`, `rules.py`,
+`crops.py`, crops in `final/`); no branch. Counts are the probe's, on run 11's merged "all" arms.
+- CAUSE: the head reader took ink no word, dynamic or meter reading had claimed. Brahms Horn 8: the 9 of 9/8 written as a half note D5
+  (meter read, numeral ink 83% unclaimed). Brahms Cello 16: the "e" of "cresc." written as a half note D4 (word read blue, its ink 100%
+  unclaimed; the bar also loses one pitch, 2 notes unread, 3 extras). Litolff p8 Timpani 252: the "e" of "ten." as D2 (word neither read
+  nor claimed; the page head reader claimed it). Litolff p3 Violin 102: the hook of the second f of "ff" touching a staff line taken as G4
+  (ff read right; its claim missed the hook). PROCESS LESSON: the claim map's stem marks are not a measure of a stem -- two right notes it
+  calls stemless (Brahms Flute 11, Litolff Flute 287) visibly have joined stems; a head-side rule must read the stem from ink.
+- [6.8] LINE 1: Litolff 2 letter notes vs 3,852 right (all 34 wrong/extra and 28 displaced extras cropped; the 28 are real heads); Brahms
+  2 vs 1,340. Separating features: Brahms -- no stem, a hole, >= 83% unclaimed; Litolff "e" -- claimed as a head, no stem, on a ledger place
+  with no ledger printed; ff hook -- 4% claimed by the dynamic. FAILED SEPARATORS: "ink a word or dynamic claimed >= 25%" hits 8 right
+  Litolff heads (Sean 12-02: touching ink is the note's).
+- LINE 2 (OURS): a hollow head is written only where a stem is joined to its ink or a reader claimed it as a head; ink no reader claimed,
+  with no stem and a hole, is marked red, never a note; never a filled head, never ink a head reader claimed, never a head with a stem.
+- LINE 3: Brahms removes 2, right removed 0/1,340, one blue note (Cello 16) becomes red; Litolff removes 0 of 2. The 75% cut is ours (may
+  only narrow); nearest right note Litolff Flute 287 C6 at 52%; without the hole condition 4 right Brahms Flute 11-12 notes are hit. A rough
+  ledger-rung test hit 94 right Litolff notes and was dropped.
+- NO LANE (X = 2; 4 with the claim map fixed). AT THE SOURCE, with Probe DS round 3: the page-wide pass must claim the meter numerals, a
+  dynamic's whole glyph across staff lines, and a read word's own ink (CLAUDE.md [3.4]; ROADMAP 2.639). Litolff "ten." needs a word reader
+  first -- to the loss ledger. Novello not looked at (no claim map).
