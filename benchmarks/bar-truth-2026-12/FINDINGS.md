@@ -395,3 +395,15 @@ differently. A sample checked by eye: every changed slur moved to the notehead s
 The sheets already drawn but not yet sent (Brahms p5 batches 04-06; p8, p12,
 p14, p19, p25) used the old drawing. Their saved read is gone, so they cannot
 be redrawn without a new page read.
+
+## 2026-12-27 -- Brahms p5 tiles 121-160 answered
+
+Sean answered batch 04: 34 good. Corrections are all unisons with stems both ways.
+Horn and Trumpet 87 (tiles 136, 147): the three notes after the opening chord.
+Horn 91-94 (tiles 140-143): the B-flat and D tied over the bar, with arcs above
+and below. He calls them "ties or arcs"; they join the same pitch, so OURS
+reads them as one tie per player. Also the D eighth in 92 and the D quarter
+that opens 94. They are written as a second voice with spacers before and
+after the unison, as on tiles 1, 24 and 26. Page 5 now has 160 of 252 bars
+judged. In a test drawing of these bars, Verovio shows one stem and one tie at
+each unison. That is a tile-drawing limit; the truth holds both players.
