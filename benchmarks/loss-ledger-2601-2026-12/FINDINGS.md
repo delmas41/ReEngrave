@@ -10624,3 +10624,34 @@ and Bassoon staves. Other counts are the lane's.
   pair rule; keep the unjoined strokes beside each join (alone that added Viola 15, reach 4, 0 invented). PARKED by the manager: reach
   3-4 on two plates is small beside the open cross-mark cause; the replacement path is on the loss ledger for when hairpins rank.
 - NOT RUN: any page gather or read; the hairpin's ink claim against beam and arc readers; whether ends meet his stops.
+
+## LANE 2.698, ROUND 4 (filed 2026-12-28) -- THE HAIRPIN CLAIM NEVER TAKES ANOTHER MARK'S INK: FLUTE 8'S EIGHTHS COME BACK, THE SIX GAINS STAY
+
+Opus, isolated worktree; branch `lane-2698-hairpin` (`OMR_HAIRPIN_READ_BY_TWO_STROKES`, OFF). Scratch
+`/private/tmp/claude-501/s/939606582134/scratchpad/hp2698r4/`. Counts are the lane's.
+- CAUSE: the hairpin claim (`arc_claim.claim_pixels_on`, STAGED) takes a cell stroke WHOLE once half its pixels lie along the arms. At
+  Brahms p1 Flute 8 the new crescendo's arms are ONE stroke with the third eighth group's beam and a long slur under it (stroke 40,
+  on-arm share 0.56); the hairpin took all of it, and 2.365 releases a beam stroke from every claimant except a hairpin trace, so the
+  beam level fell to 0 and six eighths were written quarters. The round-3 readout's "8,702 beam px taken" are NOT this beam: they are
+  hairpin arms at three other places the detector had boxed as beams (still held in round 4, correctly); Flute 8's beam was a refused
+  claim in unset, so no kind counted it. PROCESS LESSON: a pixel count by kind misses ink whose owner was refused -- trace the stroke
+  that carries the lost value, not the kind totals.
+- RULE: a hairpin's arm is a thin line opening from a point; a stroke is the hairpin's only when its ink lies along the arms. NEVER take
+  a stroke that also carries a piece off the arms half a space long or more (a beam, a slur, a word the arm touches): it is filed as a
+  crossing, marked, never taken. Read from the stroke's own ink (distance to the arm lines, the off-arm piece's length and thickness),
+  never a box. Measured on every claimed stroke of Brahms p1/p4, Litolff p8, Novello p8 (277): four carry an off-arm piece >= 0.75 sp
+  (Flute 8, Viola 15 slur, Clarinet 73 slurs x2); every other <= 0.25 sp (arm ends).
+- OFFLINE (round-3 ON record, claim rows re-made by the tree's code, rule off reproduces them row for row): Brahms p1 hairpin pixels
+  taken from a beam or arc reader: beam block at Flute 8 2,946 -> 0; arc 1,202 -> 1,087 (the remainder is the arms of Viola 15-16's
+  `<>` above "cresc.", not a slur -- crop arc_taken_r4.png). p4: beam 2,610 -> 0, arc 3,533 -> 0. Litolff p8, Novello p8 unchanged.
+  Re-adjudicated and exported vs round-3 unset: p1 right -> wrong 0 (was 9), right -> gone 1 (Viola 16 "cresc.", was 5), unwritten ->
+  right 6 (kept); p4 right -> wrong 1 (Clarinet 73 hairpin, printed; still a question for Sean -- the rule leaves the hairpin and
+  takes none of its slur ink). Judged values: right -> marked 0 (round 3: 1, Flute 8 eighth). Control: the unmodified ON record
+  re-adjudicates byte-identical to round 3's ON file.
+- VIOLA 16 "cresc." (its own cause, not the claim): ON reads a second hairpin (a dim mouth-to-mouth with the crescendo) above the word
+  and the OCR mask erases both arms; with that, surya's line reader returns no line for the word (unset: surya-lines "cresc"; ON:
+  only crop reads "CTESC." rejected by the lexicon). The letters are untouched in both arms (viola16.png). For the loss ledger:
+  first cause the word's line detection after an erase, not hairpin ink.
+- TESTS: 259 symbol tests unset and ON (hairpin, arc claim, page claims, registry, flags, staged.check); 5 new real-pixel tests (the
+  Flute 8 control is claimed without the rule and refused with it). `staged.check` 254 ON and unset. judged_claims Brahms 8 agree / 0
+  contradict both arms.
