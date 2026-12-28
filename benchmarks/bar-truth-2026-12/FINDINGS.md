@@ -407,3 +407,32 @@ that opens 94. They are written as a second voice with spacers before and
 after the unison, as on tiles 1, 24 and 26. Page 5 now has 160 of 252 bars
 judged. In a test drawing of these bars, Verovio shows one stem and one tie at
 each unison. That is a tile-drawing limit; the truth holds both players.
+
+## 2026-12-27 -- Brahms p5 tiles 161-200 answered; three-note chords tie only their top two
+
+Sean answered batch 05: 31 good. Most corrections are one figure. A three-note
+string chord tied over the bar ties only its top two notes, because the next
+bar's chord holds only those two (*"I only see ties on the top two notes"*).
+He corrected it at Violin I 93-94 (168, 169), Violin II 91, 93, 94 (176, 178,
+179) and Viola 89 (184). In 169 the "slur underneath" he saw was the tile's
+tie on the bottom D4. The same figure stood in four bars he passed as good:
+Violin I 89 and 91 (164, 166), Violin II 84 and 89 (69, 174). A tie joins two
+notes of one pitch, and each next bar lacks the bottom note, so those four are
+untied too, labelled OURS. A check over page 5 now finds no tie without a
+matching note in the next bar. Two other corrections: Violin I 96 (171) has no
+low B-flat under the second note's G-flat; Viola 89 (184) gains C5 in its first
+chord. He named that note twice ("missing a note", "a note on the second space
+above the staff"); OURS reads it as one note, matching Violin II. His note at 180,
+that incoming ties were both drawn above, came from the extra tied bottom note
+in the hidden chord before the bar. With the truth fixed they draw above and
+below. Page 5 now has 200 of 252 bars judged.
+Sean then gave the convention: *"Those are all string parts, where the
+instrument plays a triple stop, but it moves off of the low note and only
+holds the 2 high notes. This is something that a wind player or brass player
+could not do."* (DECISIONS 2026-12-27; it confirms the page fact of
+2026-11-21 on string chords).
+
+## 2026-12-27 -- Brahms p5 complete
+
+Sean answered batch 06 (tiles 201-252, the last of the page, sheets 23-24 rest
+bars): all good. Brahms p5 (bars 79-96) now has every bar judged, 252 of 252.
