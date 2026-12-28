@@ -18,9 +18,12 @@ confirmed by running this file against a clean `git archive` of the parent commi
 """
 from __future__ import annotations
 
+import os
 import unittest
+from unittest import mock
 
 from tools.omr.staged import adjudicate
+from tools.omr.staged import note_stems as NS
 from tools.omr.staged import adjudicators  # noqa: F401  (populates the registry)
 from tools.omr.staged import record as R
 from tools.omr.staged.adjudicators import stem_value as SV
@@ -52,6 +55,19 @@ def _dur(written, dots=0, levels=0, scale=1.0):
             "beam_levels": levels}
 
 
+def _ink_touches(log, g, *joins):
+    """ROADMAP 2.687: what GATHER's `note_stems` files for a head -- the stems whose INK touches it, or none. The scene declares
+    it; `(stem row, way)` with `way` "up" / "down" the way the stem runs from this head. Read only with
+    `OMR_HEAD_STEM_FROM_THE_NOTE_STEM` on; unset, the box join answers and these rows are not consulted."""
+    if not joins:
+        log.abstain(g, Q.NOTE_STEM_AT, reader=READERS.NOTE_STEM_INK, frame="page", reason=R.ABSTAIN.NO_STEM_INK_AT_THE_HEAD, role="head")
+        return
+    rows = [dict(stem=int(row.id.split(":")[-1]), side="right" if way == "down" else "left", by="touch", cell_stem=row.id,
+                 cell_stem_rows=[row.id], past_up=60.0 if way != "down" else 0.0, past_down=60.0 if way == "down" else 0.0, reach=1.0)
+            for row, way in joins]
+    log.observe(g, Q.NOTE_STEM_AT, [j["stem"] for j in rows], reader=READERS.NOTE_STEM_INK, frame="page", role="head", joins=rows)
+
+
 class Stem:
     """One cell holding one stem and the heads on it. `heads` are added with
     `head(...)`; `run()` runs the two decisions over every head."""
@@ -64,8 +80,9 @@ class Stem:
         self.heads = {}
 
     def head(self, gi, cls, y, *, decided=None, narrowed=None, abstain=False,
-             x=None, w=20, h=16, direction="same"):
-        """`decided=(written, dots, levels)`; `narrowed=[(written, dots,
+             x=None, w=20, h=16, direction="same", ink="own"):
+        """`ink`: the stems whose ink touches this head, `((row, way), ...)`; "own" is this cell's stem for a head placed on it
+        (`x` not given) and none for a head placed away. `decided=(written, dots, levels)`; `narrowed=[(written, dots,
         levels), ...]`. `x` defaults to a head whose RIGHT edge is flush with
         the stem (a stem up stands at the right of its head)."""
         g = R.glyph(0, 0, self.staff, 0, gi)
@@ -89,6 +106,9 @@ class Stem:
         if d:
             _v(self.log, g, Q.STEM_DIRECTION, Outcome.DECIDED, d,
                reason="stem_projection")
+        if ink == "own":
+            ink = ((self.row, d or "up"),) if x is None else ()
+        _ink_touches(self.log, g, *ink)
         self.heads[gi] = g
         return g
 
@@ -130,6 +150,13 @@ class _Case(unittest.TestCase):
 # ─────────────────────────────────────────────────────────────────────────────
 
 class TestTheJoin(_Case):
+    """THE OLD BOX JOIN's own behaviour (ROADMAP 2.687 move 2 retires it: flush, side, reach, fragment, duplicate rows). Pinned to
+    the old path; goes with the old code when the lane lands ON. Its musical outcomes: `TestTheInkJoin` below."""
+
+    def setUp(self):
+        p = mock.patch.dict(os.environ, {NS.ENV_JOIN: "0"})
+        p.start()
+        self.addCleanup(p.stop)
 
     def test_two_heads_of_one_chord_name_the_SAME_stem(self):
         """The positive control: nothing on the record said this before."""
@@ -260,6 +287,48 @@ class TestTheJoin(_Case):
     def test_a_REFUSED_head_still_gets_a_join(self):
         """Which stem a box touches is geometry; whether it is a head is
         another decision's question."""
+        s = Stem()
+        s.head(0, "noteheadBlack", 60, decided=(1.0, 0, 0))
+        s.refuse(0)
+        s.run()
+        self.assertEqual(s.join(0).value, s.row.id)
+
+
+class TestTheInkJoin(_Case):
+    """ROADMAP 2.687 move 2: the same outcomes through the ink join."""
+
+    def setUp(self):
+        p = mock.patch.dict(os.environ, {NS.ENV_JOIN: "1"})
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_two_heads_of_one_chord_name_the_SAME_stem(self):
+        s = Stem()
+        s.head(0, "noteheadHalfOnLine", 60, decided=(2.0, 0, 0))
+        s.head(1, "noteheadHalfInSpace", 30, decided=(2.0, 0, 0))
+        s.run()
+        j0, j1 = s.join(0), s.join(1)
+        self.assertIs(j0.outcome, Outcome.DECIDED)
+        self.assertEqual(j0.value, s.row.id)
+        self.assertEqual(j0.value, j1.value)
+        self.assertEqual(j0.reason, "stem_ink_touches_the_head")
+
+    def test_a_head_touching_no_stem_ABSTAINS(self):
+        s = Stem()
+        s.head(0, "noteheadWholeOnLine", 60, decided=(4.0, 0, 0), x=300)
+        s.run()
+        self.assertIs(s.join(0).outcome, Outcome.ABSTAINED)
+        self.assertEqual(s.join(0).reason, "no_stem_ink_touches_the_head")
+
+    def test_two_stems_touching_one_head_the_same_way_NARROW(self):
+        s = Stem()
+        other = _stem(s.log, x=82, y=0, w=4, h=80)
+        s.head(0, "noteheadBlack", 60, decided=(1.0, 0, 0), ink=((s.row, "up"), (other, "up")))
+        s.run()
+        self.assertIs(s.join(0).outcome, Outcome.NARROWED)
+        self.assertEqual(s.join(0).reason, "two_stems_touch_the_head")
+
+    def test_a_REFUSED_head_still_gets_a_join(self):
         s = Stem()
         s.head(0, "noteheadBlack", 60, decided=(1.0, 0, 0))
         s.refuse(0)
@@ -570,8 +639,8 @@ class TestWhereItCannotSay(_Case):
 
     def test_a_head_whose_join_is_NARROWED_has_an_ambiguous_stem(self):
         s = Stem(direction=None)
-        _stem(s.log, x=82, y=0, w=4, h=80)
-        s.head(0, "noteheadBlack", 60, decided=(1.0, 0, 0))
+        other = _stem(s.log, x=82, y=0, w=4, h=80)
+        s.head(0, "noteheadBlack", 60, decided=(1.0, 0, 0), ink=((s.row, "up"), (other, "up")))
         s.run()
         self.assertEqual(s.value(0).reason, "ambiguous_stem")
 
@@ -593,6 +662,7 @@ class TestTwoStemsDoNotMix(_Case):
                           reader=READERS.DETECTOR, frame="cell:0", score=0.9)
             _v(s.log, g, Q.DURATION, Outcome.DECIDED, _dur(0.5, 0, 1))
             _v(s.log, g, Q.STEM_DIRECTION, Outcome.DECIDED, "up")
+            _ink_touches(s.log, g, (other, "up"))
         s.run()
         self.assertEqual(s.join(0).value, s.row.id)
         self.assertEqual(s.log.verdict(Q.HEAD_STEM, g2).value, other.id)

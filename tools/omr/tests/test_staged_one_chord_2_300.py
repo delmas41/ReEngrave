@@ -23,6 +23,7 @@ import unittest
 from unittest import mock
 
 from tools.omr import voicing
+from tools.omr.staged import note_stems as NS
 from tools.omr.staged import export as E
 from tools.omr.staged import one_chord as OC
 from tools.omr.staged.review import rerun as RR
@@ -128,7 +129,18 @@ class TestSeansBars(unittest.TestCase):
     L = "litolff_p2_sean_bars.json"
     B = "brahms_sean_bars.json"
 
+    def _old_box_join(self):
+        """ROADMAP 2.687: these rows carry no ink reading of the stems (cut before `note_stems`), and the partner stem "of a second"
+        is the old box join's own inference, which the ink join retires. Pinned to the old path; goes with the old code. Tile 7
+        through the ink join is real ink in `test_note_stems_2687.py`."""
+        p = mock.patch.dict(os.environ, {NS.ENV_JOIN: "0"})
+        p.start()
+        self.addCleanup(p.stop)
+        _CACHE.clear()
+        self.addCleanup(_CACHE.clear)
+
     def test_tile_7_two_half_notes_a_second_apart_are_one_chord(self):
+        self._old_box_join()
         key = (2, 1, 4, 14)
         off = _replay(self.L, False)[key]
         on = _replay(self.L, True)[key]
@@ -139,6 +151,7 @@ class TestSeansBars(unittest.TestCase):
 
     def test_the_partner_head_is_written_blue_and_only_with_the_flag(self):
         """The partner's stem is inferred from the geometry of a second, so the head is GUESSED (CLAUDE.md §4); OFF writes none blue."""
+        self._old_box_join()
         _replay(self.L, False)
         _replay(self.L, True)
         blue = lambda xml: [m for m in re.findall(r"<note[^>]*>", xml) if "1F6FEB" in m.upper()]

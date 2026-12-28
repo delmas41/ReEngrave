@@ -397,6 +397,17 @@ def test_unset_the_head_stem_decision_does_not_read_the_stem_rows(cases, monkeyp
     assert n >= 4
 
 
+def test_two_heads_a_second_apart_on_one_stem_are_both_decided_on_that_stem(cases, monkeypatch):
+    """2.300 tile 7 (two half notes a second apart, one chord).  The old box join inferred the far head's stem from the geometry of
+    a second; its INK touches the one stem.  Fails when either head is not DECIDED on the same stem row, which the chord grouper
+    needs to write one chord."""
+    case = cases["litolff_p1_second_on_one_stem"]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    got = [_head_stem(log, key) for key in case["his"]]
+    assert [(v.outcome, v.reason) for v in got] == [(Outcome.DECIDED, "stem_ink_touches_the_head")] * 2
+    assert got[0].value == got[1].value
+
+
 # ---------------------------------------------------------------- move 4: a box whose ink is a note's stem
 
 #: REAL marks of the crops, each looked at on the page: quarter rests and a whole rest standing in their bars, signs standing before their notes

@@ -18,6 +18,7 @@ from tools.omr.staged.adjudicators import rhythm
 from tools.omr.staged.record import Log, Outcome, Q, READERS
 from tools.omr.tests.test_staged_duration import _staff_space
 from tools.omr.tests.test_staged_rhythm_leftovers import (_head, _ink_row, _real_stem, _stroke)
+from tools.omr.tests.test_staged_stem_value import _ink_touches
 from tools.omr.tests.stroke_map_fixture import file_strokes, strokes_from_boxes
 
 FLAG = rhythm.UNISON_BOTH_STEMS_ENV
@@ -35,9 +36,9 @@ def _unison(log, down_beams=2, up_beams=1, with_up_stem=True):
     `down_beams`; the ruler says DOWN only."""
     _staff_space(log, 100)
     g = _head(log, 0, (143, 523, 139, 124))
-    if with_up_stem:
-        _real_stem(log, (261, 351, 19, 311))      # up, at the right edge
-    _real_stem(log, (146, 560, 26, 413))          # down, at the left edge
+    up = _real_stem(log, (261, 351, 19, 311)) if with_up_stem else None      # up, at the right edge
+    down = _real_stem(log, (146, 560, 26, 413))          # down, at the left edge
+    _ink_touches(log, g, *([(up, "up")] if with_up_stem else []), (down, "down"))          # 2.687: both stems' ink touches the head
     _real_stem(log, (400, 351, 26, 311))
     _real_stem(log, (565, 566, 25, 394))
     ups = [(255, 343, 622, 64), (255, 290, 622, 40)][:up_beams]
