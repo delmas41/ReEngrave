@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-28 -- 2.711 (branch `fix-2.711`, not landed): a 2.669 open spelling filed by the bounded second EVALUATE is chosen by INFER
+
+STAGED INFER (`infer.choose_after_bounded_evaluate`, `Rule.after_bounded_evaluate`), declared by `inferences.choose_signed_spelling` only; called from `pipeline.decide` right after `evaluate.run_over`. Cause: on full-size Litolff p10 the Fagotti key is filled by INFER (`fill_part_key`), so `respell_accidental` reaches the staff only in the bounded pass and 2.669 rule 1's narrowing arrived after INFER had run; EXPORT raised. Now the same rule chooses among the same two candidates, blue; nothing runs where the bounded pass filed no narrowing (every other page byte-identical). Test `test_signed_spelling_after_bounded_evaluate_2711.py` with fixture `accidental_spelling_2711_lit_p10.json.gz` (real rows of that bar).
+
 ## 2026-12-28 -- Shared landing run 12: 2.709 ON by default, 2.601 curve-hang fix and 2.676/2.700 case-book tooling on main
 
 ON by default now: 2.709 `OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS` (STAGED EXPORT; deny-list, 0/false/no/off turns it off) -- a traced curve the binder wrote as no slur is written as a plain slur from beat to beat. Checking tools only, no switch: ROADMAP 2.601 (the loss ledger judges a lost curve by its notes first, a slur by its beats; `loss_ledger.py`, `bar_truth.py`) and 2.676/2.700 (`case_book.py`, the night launcher in `tools/omr/night/`). Merges caefe0d3d, 1cd4e8075, 9ee18353e. No page read or gather in the landing.
