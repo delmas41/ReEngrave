@@ -509,3 +509,7 @@ slur the top note, so the arcs sit below and above; the hairpins Sean missed in
 Horn I 486 and 488 (132, 134) and the ones he placed across Bassoon 488-489 and
 Violin II 486-487 and 488-489 are in the reading and on the print, and the old
 sheets drop a hairpin that starts where no note begins. Truth: 160 of 260.
+
+Batches 05-06 (tiles 161-260: Violin II 491, Viola, Cello and Contrabass
+482-491, then 69 whole-bar rests) answered 2026-12-27: all good. Brahms page 25
+is complete: 260 of 260 bars judged.
