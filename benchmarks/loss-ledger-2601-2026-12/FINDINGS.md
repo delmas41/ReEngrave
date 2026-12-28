@@ -11132,3 +11132,53 @@ SCORE.c6.txt, truth/cmp.bra4.c6f.txt).
   Question for Sean (queued): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
 - BEFORE LANDING: 56 synthetic tests of the old box join (which move 2 retires) fail ON -- retire or rewrite them; staged.check 256 vs
   main 254 (two flow-map marks a built-OFF reader carries).
+
+## LANE 2.687, ROUND 5 (filed 2026-12-28) -- THE TWO LOSSES LANDING RUN 13 FOUND: TWO VOICES A THIRD APART, AND A BOX ON THE BEAM AT A STEM'S END; THE 13 TESTS FIXED; JUDGED REPLAY ON EVERY JUDGED PAGE (CHECKPOINT: REPLAY RUNNING)
+
+Opus, isolated worktree; STAGED (GATHER `note_ink.assemble` / `note_stems.file_page`, ADJUDICATE `note_stems.head_stem_ruling`,
+`notehead_precision.adjudicate_notehead_is_not_a_notehead`); three switches still built OFF. Branch `lane-2.687` a716a9242 (merged
+origin/main first). Files `/private/tmp/claude-501/s/939606582134/scratchpad/r5/` (arms/, jr/ the judged replay, case cutter
+`benchmarks/loss-ledger-2601-2026-12/fixture_2687r5.py`).
+
+**CAUSE (both from the ink, both upstream of the decision that lost them).**
+- His stem-finder tile 10 (Brahms p0 Viola bar 3, *"2 notes a 3rd apart - 2 voices. The top one has a stem going up and the bottom has a stem
+  going down"*): the down stem's ink reaches the UPPER head through the lower head's ink (the touch walks a stroke through the wider ink it
+  meets), so the upper head met both stems and round 4's join could only narrow it (right -> marked). The up stem touches the upper head
+  alone. Nothing told the join which head each stem stands on.
+- His 2.78 tile 5 (Brahms p0 Cello bar 2, E F G sixteenths, the F *"16th"*): the detector drew a head box on the two beams where they leave
+  the F's stem foot. The ink join put that box on the F's stem as a second head, so the stem had heads at both ends: no free end, so its
+  tip (the two beams) was never read, the F narrowed and lost (right -> gone) and the box was written a quarter. Off, 2.209 excluded the box
+  by the stem's direction -- which on the ink join comes from the free end the box took away.
+
+**PROCESS LESSON.** Round 4 replayed Sean's judged answers only on its four proof pages. Rule 6.10(2) says replay each rule alone against
+ALL of his judged answers, on the bars it fires on, before any page read. That would have caught both (both are on Brahms p0, the page
+with his most tiles). Round 5 replays on every judged page of both publishers before its proof reads.
+
+**THE RULES, as a musician says them.**
+1. *Of two voices sharing a column a third apart, the upper head takes the up stem and the lower head the down stem* (page fact 2026-11-14,
+   general, "Always when it is 2 voices"; a confirmed convention, so it decides, [4.7]). Read from the ink: the up stem touches no head below
+   the upper head, the down stem stands on a head below it and runs no way past the upper head. NEVER where both stems' ink runs through
+   both heads (Brahms p1 Bassoon 12 stays narrowed: a chord's stem and a voice's stem cannot be told); never a unison (both stems leave one
+   head: two voices, as before); never by a weaker sign; never on rows filed before round 5 (they do not name a stem's other heads).
+   `note_stems._voice_of_a_column`, reasons `the_upper_head_of_two_voices_takes_the_up_stem` / `..._lower_..._down_stem`.
+2. *A box drawn on the beam where it leaves a stem's end is the beam's ink, not a head.* GATHER takes it off the stem when every row of it
+   lies inside the beams (one group: the paper between two beams no wider than a beam) that the next stem's tip reads running to THIS stem,
+   at the stem's end away from the way its own head gives it, on the run between the two stems; it is marked on the box's abstention
+   (`on_a_beam`), and move 4 (`OMR_BOX_ON_A_STEM_IS_THE_STEMS`) refuses it `is_the_beam_at_a_stems_end`, counted as beam ink ([4.2]).
+   NEVER the stem's only head; never a box on the side its stem's way gives its heads; never a box with a row outside the beams; never a band
+   read at no other stem's tip or one that does not reach this stem. `note_ink._boxes_on_the_beam_at_a_stems_end`.
+
+**REAL-INK TESTS** (two crops of Brahms p0 added to `fixtures/note_stems_2687.json.gz`, cut from the saved gather): each rule fires on his
+place and its control (the round-4 rows / the step taken away) fails; on the 21 earlier real places neither rule decides a head of his; the
+beam rule also takes two 0.6-space boxes on beams on Brahms p1 (Bassoon 8 and 12), not his heads.
+
+**THE 13 TESTS** (run 13's 12 failures + the claim-driver entry): the driver test accepts a claim `gather()` files after the page-wide pass
+(`page_pass.AFTER_THE_PASS`, pinned to `claim_order_replay.POST_PASS`); 2.306's "nothing changes" is asked with both switches off and the
+rule asked with move 2 alone on; 2.209 and 2.414 (b) declare the ink join's rows (same expectation; the pocket Litolff is not read again);
+2.414's control is asked on the box join, the ink join held to "never a half"; 2603r5 (B) files the real move-1 rows from Brahms p19's
+render (kept beside the record) and asks the voice split of the join it runs on; the INFER rule `head_takes_its_chord_mates_stem_value`
+(round 4) put on the rule page. No musical expectation weakened.
+
+**BRAHMS p0 (both losses' page), unset vs ON on this tree:** judged tile moves 0 (tile 5 right both ways; tile 10's two heads decided on the stems he named, Viola 3 and 5 written in two voices as printed); the F of Cello 2 written, no box quarter. staged.check 257 open ON and unset, every line the same.
+
+**CHECKPOINT 04:25:** the replay on every judged page (Litolff full-size 0-15, Brahms 1-26, unset vs ON, slices of the 12-26 night records) runs unattended: `$S/r5/run_judged.sh`, status `$S/r5/jr/STATUS.txt`, tile moves `$S/r5/jr/MOVES.txt` when it ends (ALLDONE). Then the four proof pages' gains (lit p2, p7, p9, bra p4) are read off the same arms.
