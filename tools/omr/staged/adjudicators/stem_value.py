@@ -459,7 +459,9 @@ def _page_stem_abstained(ev: Evidence, box_id: str) -> Optional[Ruling]:
              "stem_ink_touches_the_head", "stem_meets_the_head_by_a_weaker_sign", "two_stems_touch_the_head",
              "no_stem_ink_touches_the_head", "no_note_stem_row", "note_stem_has_no_cell_row",
              # round 3: a sign's leg set aside at the head -- the other upright kept as the one candidate, NARROWED until Novello confirms
-             "stem_beside_a_sign_leg_set_aside"),
+             "stem_beside_a_sign_leg_set_aside",
+             # round 5: two voices in one column -- the upper head takes the up stem, the lower the down stem (page fact, Sean 2026-11-14)
+             "the_upper_head_of_two_voices_takes_the_up_stem", "the_lower_head_of_two_voices_takes_the_down_stem"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.GLYPH_BOX, Q.STEM, Q.CELL_STAFF_SPACE, Q.STEM_DIRECTION,
                    Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
@@ -666,7 +668,11 @@ def _head_stem_from_the_note_stem(ev: Evidence, head: Tuple[float, ...], stems: 
         return Ruling.abstain("note_stem_has_no_cell_row", used=used, joins=[detail_of(j) for j in joins], **extra)
     used = used + tuple(sorted({i for j in joins for i in (j.get("cell_stem_rows") or ()) if i in by_id}))
     if got["outcome"] == "decided":
-        return Ruling(value=joins[0]["cell_stem"], reason="stem_ink_touches_the_head", used=used, detail=dict(detail_of(joins[0]), **extra))
+        if got.get("other_voice"):
+            # round 5: a head of two voices in one column takes its own way's stem; the other voice's stem, which reached it through the other head's ink, is kept beside it
+            extra["other_voice"] = [detail_of(j) for j in got["other_voice"]]
+        reason = got["reason"] if got["reason"] in (_NS.UPPER_VOICE, _NS.LOWER_VOICE) else "stem_ink_touches_the_head"
+        return Ruling(value=joins[0]["cell_stem"], reason=reason, used=used, detail=dict(detail_of(joins[0]), **extra))
     cands = tuple(Candidate(value=j["cell_stem"], support=1.0) for j in joins)
     if got["reason"] == "unison_two_voices":
         voices = dict(got["voices"])

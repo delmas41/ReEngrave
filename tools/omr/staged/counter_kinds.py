@@ -137,7 +137,7 @@ _s("notes_not_written", "reasons a note or rest box did not reach the file, ONE 
    not_a_notehead:claimed_by:whole_rest not_a_notehead:claimed_by:key_signature not_a_notehead:claimed_by:leading_column
    not_a_notehead:claimed_by:meter not_a_notehead:clipped_fragment not_a_notehead:claimed_by:barline not_a_rest:rest_has_a_stem
    duration_narrowed not_a_notehead:claimed_by:rest not_a_rest:rest_is_an_accidentals_ink not_a_notehead:on_a_dynamic_letter
-   not_a_rest:rest_clipped_by_crop not_a_rest:rest_outside_its_staff not_a_notehead:is_a_beam_piece not_a_notehead:claimed_by:accidental
+   not_a_rest:rest_clipped_by_crop not_a_rest:rest_outside_its_staff not_a_notehead:is_a_beam_piece not_a_notehead:is_the_beam_at_a_stems_end not_a_notehead:claimed_by:accidental
    not_a_notehead:claimed_by:page_claim unread:wide_box_unread not_a_rest:rest_on_a_dynamic_letter not_a_notehead:belongs_to_a_nearer_staff
    not_a_notehead:claimed_by:clef not_a_notehead:taller_than_a_head relocation_not_a_head_by_ink not_a_notehead:claimed_by:beam
    not_a_notehead:claimed_by:bracket not_a_notehead:tremolo_slash_crosses_stem not_a_notehead:is_an_arc_tail rest_duration_abstained

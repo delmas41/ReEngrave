@@ -868,6 +868,28 @@ def _dot_sized(box_row, spacing_canonical: float,
 # ─────────────────────────────────────────────────────────────────────────────
 
 BEAM_PIECE_REASON = "is_a_beam_piece"
+#: ROADMAP 2.687 round 5 (move 4): the reason a head box standing on the beam at a stem's end is refused under (`_box_on_the_beam_at_a_stems_end`).
+ON_A_BEAM_AT_A_STEMS_END_REASON = "is_the_beam_at_a_stems_end"
+
+
+def _box_on_the_beam_at_a_stems_end(ev: Evidence, detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.687 round 5 (move 4, switch `OMR_BOX_ON_A_STEM_IS_THE_STEMS`, the switch for a box drawn on a note's own ink): a head box that GATHER's
+    note stems took off a stem because it stands on the beam where the beam leaves that stem's end (`note_ink._boxes_on_the_beam_at_a_stems_end`: at the
+    stem's end, against the way the stem's own head gives it, every row inside the beams the next stem's tip reads running to this stem) is that beam's
+    ink, not a head -- refused, with the stem, the beam's rows and the stem the beam comes from on the verdict ([4.2]: the box keeps its name).
+    Brahms page 0, his 2.78 tile 5: the box on the two beams at the F sixteenth's stem foot was written a quarter. NEVER a box GATHER left on a stem;
+    None with the switch off or no such mark."""
+    from .. import note_stems as _NS
+    if not _NS.box_enabled():
+        return None
+    ab = ev.refusals(Q.NOTE_STEM_AT)
+    if not ab or ev.rows(Q.NOTE_STEM_AT):
+        return None
+    mark = (ab[-1].detail or {}).get("on_a_beam")
+    if not mark:
+        return None
+    detail.update(on_a_beam=mark)
+    return Ruling(value=True, reason=ON_A_BEAM_AT_A_STEMS_END_REASON, used=(ab[-1].id,), detail=detail)
 
 #: ROADMAP 2.108 -- no staff within `geometry.OFF_STAFF_REACH_SPACES`.
 OFF_STAFF_REASON = "off_staff_glyph"
@@ -4237,7 +4259,9 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
           # ROADMAP 2.626 (flag `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`): this page's own head size -- `_hollow_ring_kept`.
           Q.PAGE_SIZE,
           # ROADMAP 2.688 (switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, ON since landing run 11, 2026-12-27): the stem walk's heads -- `_walk_head_here`.
-          Q.HALF_NOTE_HEADS_ALONG_STEM),
+          Q.HALF_NOTE_HEADS_ALONG_STEM,
+          # ROADMAP 2.687 round 5 (move 4): GATHER's note stems' mark "this head box stands on the beam at a stem's end"
+          Q.NOTE_STEM_AT),
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=HUMAN_REFUSAL_REASONS + ("clipped_fragment",
                                      "too_narrow", "is_a_dot", "on_a_barline",
@@ -4254,6 +4278,7 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                                      TIMESIG_DIGIT_DUPLICATE_REASON,
                                      DYNAMIC_LETTER_REASON,
                                      BEAM_PIECE_REASON,
+                                     ON_A_BEAM_AT_A_STEMS_END_REASON,
                                      REST_TWIN_REASON,
                                      "on_a_read_meter", "on_a_rest", "inside_the_meter",
                                      "claimed_by:meter", "claimed_by:clef", "claimed_by:leading_column", "claimed_by:key_signature",
@@ -4582,6 +4607,11 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     beam_ink = _bpi.refusal(ev, box_row, spacing, detail)
     if beam_ink is not None:
         return beam_ink
+    # ROADMAP 2.687 round 5 (move 4, switch `OMR_BOX_ON_A_STEM_IS_THE_STEMS`; flag off: None): a head box GATHER's note stems read standing on the beam
+    # where it leaves a stem's end -- the beam's ink, not a head
+    on_beam = _box_on_the_beam_at_a_stems_end(ev, detail)
+    if on_beam is not None:
+        return on_beam
     # ROADMAP 2.404 (flag `OMR_HEAD_TWIN_OF_AN_ACCIDENTAL`, default ON; flag off: None): a head box on the very ink of a detector accidental box, whose own ink is not one head
     from . import accidental_twin_ink as _ati
     acc_twin = _ati.refusal(ev, box_row, spacing, detail)

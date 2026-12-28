@@ -860,6 +860,7 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
                 for k_ in mine:
                     if o in by_head.get(k_, ()):
                         by_head[k_].remove(o)
+    on_a_beam = _boxes_on_the_beam_at_a_stems_end(page, notes, by_head, spans)
     # A BEAM IS TOLD BY ITS THICKNESS AGAINST THE PAGE'S OWN BEAMS (round 2): once every tip is read, the page's beam thickness is the middle one
     # of the beams found; a band half as thick again as that is no single beam (two beams with no paper between, a letter, a head) and
     # the tip is read again knowing it.  Fewer than `PAGE_BEAMS_MIN` beams on the page: no page size, the staff-space cut alone stands.
@@ -872,7 +873,94 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
     loose = [h["key"] for h in heads if not by_head.get(h["key"])]
     orphans = [s.id for s in page.strokes if not s.heads and not s.held]
     return {"notes": notes, "head": {k_: v_ for k_, v_ in by_head.items() if v_}, "loose": loose, "orphans": orphans, "boxes": boxes_on_notes(page, notes, boxes),
-            "crowded": set_aside, "not_stems": dict(page.not_stems)}
+            "crowded": set_aside, "not_stems": dict(page.not_stems), "on_a_beam": on_a_beam}
+
+
+def _free_end(page: Page, s: Stroke, heads: Sequence[Dict[str, Any]]) -> Optional[str]:
+    """The end of the stroke no head stands at, read as `assemble` reads it: "top", "bottom", "both", or None."""
+    sp = page.space_at(s.xc, (s.y0 + s.y1) / 2.0)
+    top = min(h["box"][1] for h in heads)
+    bot = max(h["box"][3] for h in heads)
+    up, down = top - s.y0 >= PAST_HEAD_SP * sp, s.y1 - bot >= PAST_HEAD_SP * sp
+    return "both" if (up and down) else "top" if up else "bottom" if down else None
+
+
+def _boxes_on_the_beam_at_a_stems_end(page: Page, notes: List["Note"], by_head: Dict[str, List[int]],
+                                      spans: Dict[int, Tuple[float, float]]) -> Dict[str, Dict[str, Any]]:
+    """ROUND 5 -- A BOX ON THE BEAM AT A STEM'S END IS THE BEAM'S INK, NOT A HEAD.
+
+    A musician reads a note from its head along its stem to the other end, where the beam or the flag hangs: a stem has its head at one
+    end and is free at the other.  A detector box drawn on the beam where it leaves a stem (Brahms page 0, bar 9 of the second system's
+    upper staff, his 2.78 tile 5 / 2.206b tile 5: the printed E, F, G sixteenths, a "head" box on the two beams at the F's stem foot)
+    touches the stem's ink like a head, so the stem seemed to have heads at BOTH ends and no free end: its tip was never read, the F lost
+    its two beams and was dropped.  Read on the ink: the box stands at the stem's END, on the side against the way the stem's own head
+    gives it (a stem down holds its heads on its right, a stem up on its left), and every row of it lies inside the bands that the NEXT
+    stem's tip reads running across to THIS stem -- the beam itself.  Such a box is taken off the stem (filed in `on_a_beam`, with the beam
+    rows and the stem the beam comes from; the box keeps its name, [4.2]) and the stem's free end and tip are read again.
+
+    NEVER: a box with a row of its own outside the beam's bands (a head beside a beam stands above or below it); a box on the stem's only
+    head (the stem keeps what it has); a box on the side the stem's way gives its heads (a real head at the foot of a chord); a band read
+    at no other stem's tip, or one that does not reach this stem (a flag, a slur, a slash)."""
+    out: Dict[str, Dict[str, Any]] = {}
+    for n_ in notes:
+        if n_.free is not None or len(n_.heads) < 2:
+            continue
+        s = page.strokes[n_.stroke]
+        slack = page.line_thick
+        for end in ("bottom", "top"):
+            h = max(n_.heads, key=lambda h_: h_["box"][3]) if end == "bottom" else min(n_.heads, key=lambda h_: h_["box"][1])
+            rest = [o for o in n_.heads if o is not h and _iou(o["box"], h["box"]) < SAME_HEAD_IOU]
+            if not rest or any(o["key"] == h["key"] for o in rest):
+                continue
+            way = _free_end(page, s, rest)
+            if way != end:
+                continue                               # without this box the stem is not free at this end: the box is no stray at its tip
+            proper = "right" if end == "bottom" else "left"
+            if h["side"] == proper:
+                continue                               # a head on the side the stem's way gives its heads: a real head
+            hy0, hy1 = int(np.ceil(h["box"][1] + slack)), int(np.floor(h["box"][3] - slack))
+            if hy1 < hy0:
+                continue
+            hx = (h["box"][0] + h["box"][2]) / 2.0
+            beams, rows = set(), []
+            for m_ in notes:
+                if m_ is n_ or m_.free not in ("top", "bottom"):
+                    continue
+                xm = page.strokes[m_.stroke].xc
+                if not (min(xm, s.xc) <= hx <= max(xm, s.xc)):
+                    continue                           # the box does not stand on the run between the two stems
+                bands = sorted([int(b_["rows"][0]), int(b_["rows"][1])] for b_ in m_.tip.get("left", []) + m_.tip.get("right", [])
+                               if s.id in (b_.get("met") or ()) and b_.get("kind") in ("beam", "slab"))
+                if not bands:
+                    continue
+                # the beams of one group, top of the first to the foot of the last: the paper between two beams is no wider than a beam
+                grp = [list(bands[0])]
+                for a_, z_ in bands[1:]:
+                    if a_ - grp[-1][1] - 1 <= max(z_ - a_ + 1, grp[-1][1] - grp[-1][0] + 1):
+                        grp[-1][1] = max(grp[-1][1], z_)
+                    else:
+                        grp.append([a_, z_])
+                if any(a_ <= hy0 and hy1 <= z_ for a_, z_ in grp):
+                    beams.add(m_.stroke)
+                    rows.extend(bands)
+            if not beams:
+                continue
+            n_.heads = [o for o in n_.heads if o is not h]
+            if h["key"] in by_head and s.id in by_head[h["key"]]:
+                by_head[h["key"]].remove(s.id)
+                if not by_head[h["key"]]:
+                    del by_head[h["key"]]
+            out[h["key"]] = {"why": "a_box_on_the_beam_at_the_stems_end", "stroke": s.id, "beam_from": sorted(beams), "beam_rows": rows,
+                             "side": h["side"], "end": end}
+            top = min(o["box"][1] for o in n_.heads)
+            bot = max(o["box"][3] for o in n_.heads)
+            n_.free = _free_end(page, s, n_.heads)
+            foot = max(n_.heads, key=lambda o: o["box"][3]) if n_.free == "top" else min(n_.heads, key=lambda o: o["box"][1])
+            n_.convention_ok = (foot["side"] == "left") if n_.free == "top" else (foot["side"] == "right") if n_.free == "bottom" else None
+            n_.tip = read_tip(page, s, n_.free, top, bot) if n_.free in ("top", "bottom") else n_.tip
+            spans[s.id] = (top, bot)
+            break
+    return out
 
 
 def _ink_rows_beside(page: Page, s: Stroke, side: str, y_top: float, y_bot: float, width: float, sp: float) -> Optional[int]:

@@ -134,6 +134,11 @@ CALLS: Dict[str, Callable[[Ctx], Any]] = {
     "gather_page_arcs": lambda c: _m("page_arcs", "gather_page_arcs")(c.log, c.pws, c.cells, c.local, c.page_map, progress=c.progress),
 }
 
+#: ROADMAP 2.687 round 5: CLAIM readers `gather()` calls AFTER the page-wide pass, on either driver -- not steps of the pass: they claim after every
+#: one of its steps (the note stems after the heads are read and claimed, [3.4]). The claim-order replay re-runs them in that place
+#: (`claim_order_replay.POST_PASS`, which `gather()`'s call lines pin); `test_page_pass_2_378_s6a` asks every claim reader to be a pass step or one of these.
+AFTER_THE_PASS: Tuple[str, ...] = ("gather_note_stems",)
+
 #: FIND steps (read, claim nothing) and where each stands. "first" = the prelude, in this table's order (they read the raster and the detector's boxes, no claim row);
 #: ("before", step) = immediately before that step. A find is not in `CLAIM_ORDER`; its place is data HERE and `test_page_pass_2_378_s6a` pins it to `gather.gather()`'s call lines.
 FIND_PLACE: Dict[str, Any] = {

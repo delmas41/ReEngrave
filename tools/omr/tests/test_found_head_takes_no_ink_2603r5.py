@@ -121,8 +121,18 @@ def _rest_bar(monkeypatch, disarm: bool = False):
     monkeypatch.setenv(POH.ENV, "1")
     if disarm:
         monkeypatch.setattr(rhythm, "_PAGE_OWN_HOLLOW_SOURCE", "no_such_source")
-    rec = json.loads(gzip.decompress(REST.read_bytes()))["record"]
+    from tools.omr.staged import note_stems as NS
+    fx = json.loads(gzip.decompress(REST.read_bytes()))
+    rec = fx["record"]
     log, _ = RR.rebuild_gather(rec)
+    if NS.enabled():
+        # ROADMAP 2.687 round 5: with move 1 on, GATHER files the page's note stems here too -- the rows `note_stems.file_page` filed on this
+        # rebuilt log and the page's own 600 dpi render, kept beside the record (`note_stems_move_1`) and filed again in their order; unset,
+        # none are filed, as before
+        for o in fx["note_stems_move_1"]["observations"]:
+            got = log.observe(Subject.from_key(o["subject"]), o["quantity"], o["value"], reader=o["reader"], frame=o["frame"], score=o.get("score"),
+                              **(o.get("detail") or {}))
+            assert got.id == o["id"], (got.id, o["id"])
     RR.run_stages(log)
     res = {"record": log.to_json(), "summary": log.summary()}
     vs = {(v["subject"], v["quantity"]): v for v in res["record"]["verdicts"]}
@@ -138,7 +148,11 @@ def test_a_refused_found_head_takes_no_part_in_the_bars_events(monkeypatch):
     assert vs[("glyph/%s/16" % CELL, "notehead_is_not_a_notehead")]["reason"] == "claimed_by:rest"     # the candidate IS refused
     events = vs[("cell/" + CELL, "event")]["value"]["events"]
     assert not any(16 in e["glyphs"] for e in events)
-    assert vs[("cell/" + CELL, "voices")]["value"]["voices"] == [[4, 6, 15], [1, 4, 6, 8, 13]]   # as with the candidate gone
+    from tools.omr.staged import note_stems as NS
+    # as with the candidate gone: the box join splits the cell's streams by the box stems' directions (the second stream holds only shared
+    # rests and another staff's head, and is written as no voice); the ink join (2.687 move 2, the stems read from the page) leaves one
+    assert vs[("cell/" + CELL, "voices")]["value"]["voices"] == ([[1, 4, 6, 8, 13, 15]] if NS.enabled() and NS.join_enabled()
+                                                                 else [[4, 6, 15], [1, 4, 6, 8, 13]])
     assert "<backup>" not in bar and "<voice>2</voice>" not in bar      # one voice: two rests and the dotted F, as printed
     assert 'color="#1F6FEB"' not in bar
 
@@ -147,4 +161,9 @@ def test_CONTROL_with_the_rule_disarmed_the_refused_candidate_makes_a_phantom_vo
     vs, bar = _rest_bar(monkeypatch, disarm=True)
     events = vs[("cell/" + CELL, "event")]["value"]["events"]
     assert any(16 in e["glyphs"] for e in events)
+    from tools.omr.staged import note_stems as NS
+    if NS.enabled() and NS.join_enabled():
+        # ROADMAP 2.687: on the ink join the candidate's event splits no stream here (the stems read from the page leave one), so the phantom
+        # voice is not written either way -- the control is the event above
+        return
     assert "<backup>" in bar and "<voice>2</voice>" in bar

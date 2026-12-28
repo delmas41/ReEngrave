@@ -1576,8 +1576,8 @@ Which edition and movement this is; scanned or engraved.
 
 - `note_stem_at` filed OFF by default: `note_stems.py:file_page` (called only from note_stems.py:gather_note_stems where after `if not enabled(): return` (True by default))
 - `note_stem_at` abstained by (not a producer): `note_stems.py:file_page`
-- `note_stem_at` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_duration`, `adjudicate_head_stem`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_direction`
-- `note_stem_at` read only OFF by default: `adjudicators/family_precision.py:_box_on_a_note_stem`, `adjudicators/rhythm.py:_page_stems`, `adjudicators/stem_value.py:_head_stem_from_the_note_stem`
+- `note_stem_at` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_duration`, `adjudicate_head_stem`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_direction`
+- `note_stem_at` read only OFF by default: `adjudicators/family_precision.py:_box_on_a_note_stem`, `adjudicators/notehead_precision.py:_box_on_the_beam_at_a_stems_end`, `adjudicators/rhythm.py:_page_stems`, `adjudicators/stem_value.py:_head_stem_from_the_note_stem`
 - `note_stem_at` belongs to: `--mark stem`
 
 ### `notehead_class` (Q.NOTEHEAD_CLASS) -- LIVE

@@ -557,3 +557,97 @@ def test_a_head_met_by_a_weaker_sign_carries_its_one_stem_only_with_the_switch(m
     assert E._stem_facts_of(rec, sub)[E.NARROWED_STEM_KEY]["stem"] == "obs:9"
     rec.v[(Q.HEAD_STEM, sub)]["reason"] = "no_stem_ink_touches_the_head"
     assert E.NARROWED_STEM_KEY not in E._stem_facts_of(rec, sub)
+
+
+# ---------------------------------------------------------------- round 5: the two losses landing run 13's judged replay found (Brahms page 0)
+
+def test_two_voices_a_third_apart_the_upper_head_takes_the_up_stem(cases, monkeypatch):
+    """Brahms page 0, Viola bar 3 (his stem-finder tile 10, 2026-10-11: *"2 notes a 3rd apart - 2 voices. The top one has a stem going up and
+    the bottom has a stem going down"*; page fact 2026-11-14, general).  The down stem's ink reaches the UPPER head through the lower head's ink,
+    so the upper head meets both stems; round 4 left it NARROWED (right -> marked).  ON: the upper head is DECIDED on the up stem (the up stem
+    touches no head below it, the down stem stands on a head below it and runs no way past the upper head), the lower head on its own down
+    stem.  CONTROL (rows as round 4 filed them, without the other heads of each stem): narrowed again.  Fails on any of the three."""
+    case = cases["brahms_p0_viola_3_two_voices"]
+    upper, lower = "glyph/0/0/11/2/7", "glyph/0/0/11/2/4"
+    assert (case["his"][upper]["stem"], case["his"][lower]["stem"]) == ("up", "down")
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    up_row, _r = _at(log, upper)
+    assert len(up_row.detail["joins"]) == 2
+    got = _ruling(log, upper)
+    assert got["outcome"] == "decided" and got["reason"] == NS.UPPER_VOICE
+    way = {j["stem"]: ("up" if j["past_up"] > j["past_down"] else "down") for j in up_row.detail["joins"]}
+    assert way[got["stems"][0]["stem"]] == "up" and got["other_voice"][0]["stem"] != got["stems"][0]["stem"]
+    v = _head_stem(log, upper)
+    assert v.outcome is Outcome.DECIDED and v.reason == NS.UPPER_VOICE
+    low = _ruling(log, lower)
+    assert low["outcome"] == "decided" and low["stems"][0]["stem"] != got["stems"][0]["stem"]
+    old = dict(up_row.detail, joins=[{k: x for k, x in j.items() if k not in ("stem_heads", "head_rows")} for j in up_row.detail["joins"]])
+    assert NS.head_stem_ruling(old, abstained=False)["outcome"] == "narrowed"        # CONTROL: the round-4 rows cannot tell
+
+
+def test_the_voice_rule_never_decides_a_head_both_stems_run_through(cases, monkeypatch):
+    """THE NEVER, on real ink: Brahms page 1, Bassoon bar 12 (his E-flat 3 up, C3 down) -- each stem's ink touches BOTH heads, so neither stem is
+    one head's alone: a chord's stem and a voice's stem cannot be told, both heads stay narrowed (as round 3 left them).  And none of the other
+    real places of this file is decided by it."""
+    case = cases["brahms_p1_bassoon_12"]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    for k in ("glyph/1/0/3/4/11", "glyph/1/0/3/4/12"):
+        assert _ruling(log, k)["reason"] == "two_stems_touch_the_head"
+    for name, c in cases.items():
+        if name == "brahms_p0_viola_3_two_voices":
+            continue
+        log, _summary = _filed(c, monkeypatch, NS.ENV, NS.ENV_JOIN)
+        for key in c["his"]:
+            assert _ruling(log, key)["reason"] not in (NS.UPPER_VOICE, NS.LOWER_VOICE), (name, key)
+
+
+def test_a_box_on_the_beam_at_a_stems_end_is_the_beams_ink(cases, monkeypatch):
+    """Brahms page 0, Cello bar 2 (his 2.78 tile 5: E, F, G sixteenths; the F *"16th"*).  A head box drawn on the two beams where they leave the
+    F's stem foot made the stem one with heads at both ends: no free end, the beams never read, the F lost (right -> gone) and the box written a
+    quarter.  ON: GATHER takes the box off the stem (the beams the next stem's tip reads running to this stem cover every row of it, at the end
+    away from the F), marks it on the box's abstention, and the F's stem has its free end at the foot; move 4 refuses the box as the beam's ink.
+    CONTROL (the step taken away): the box stays on the stem and the stem has no free end.  Fails on any of these."""
+    from tools.omr.staged import note_ink as NI
+    from tools.omr.staged.adjudicators import notehead_precision as NP
+    case = cases["brahms_p0_cello_2_box_on_the_beam"]
+    f, box = "glyph/0/0/12/1/1", "glyph/0/0/12/1/15"
+    assert case["his"][f]["type"] == "16th"
+    log, summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+    row, refused = _at(log, box)
+    assert row is None and refused and refused[-1].detail["on_a_beam"]["why"] == "a_box_on_the_beam_at_the_stems_end"
+    assert summary["boxes_on_a_beam"] == 1
+    f_row, _r = _at(log, f)
+    stem = f_row.detail["joins"][0]["stem"]
+    page = Subject.from_key("page/%d" % case["page"])
+    nst = [r for r in log.rows(Q.NOTE_STEM, page) if r.value == stem]
+    assert nst and nst[-1].detail["free"] == "bottom"
+    A._ensure_decisions()
+    v = A.adjudicate_one(log, A.REGISTRY[Q.NOTEHEAD_IS_NOT_A_NOTEHEAD], Subject.from_key(box))
+    assert v.outcome is Outcome.DECIDED and v.value is True and v.reason == NP.ON_A_BEAM_AT_A_STEMS_END_REASON
+    for k in ("glyph/0/0/12/1/1", "glyph/0/0/12/1/2"):          # the real heads of the crop are not refused by it
+        assert A.adjudicate_one(log, A.REGISTRY[Q.NOTEHEAD_IS_NOT_A_NOTEHEAD], Subject.from_key(k)).reason != NP.ON_A_BEAM_AT_A_STEMS_END_REASON
+    monkeypatch.setattr(NI, "_boxes_on_the_beam_at_a_stems_end", lambda *a, **k: {})
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+    row, _r = _at(log, box)
+    assert row is not None                                                           # CONTROL: the box rides the F's stem
+    nst = [r for r in log.rows(Q.NOTE_STEM, page) if r.value == row.detail["joins"][0]["stem"]]
+    assert nst[-1].detail["free"] is None
+
+
+def test_a_box_on_a_beam_is_never_taken_from_a_real_head(cases, monkeypatch):
+    """THE NEVER, on every real place of this file: no head of Sean's is taken off its stem as a beam's ink (the two Breitkopf boxes it does
+    take on page 1, Bassoon bars 8 and 12, are not his heads: boxes 0.6 spaces tall on a beam)."""
+    for name, c in cases.items():
+        log, _summary = _filed(c, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+        for key in c["his"]:
+            _row, refused = _at(log, key)
+            assert not (refused and (refused[-1].detail or {}).get("on_a_beam")), (name, key)
+
+
+def test_unset_the_box_on_a_beam_is_not_refused(cases, monkeypatch):
+    """Move 4 unset: the mark stays on the record, and the head refusal never gives the reason."""
+    from tools.omr.staged.adjudicators import notehead_precision as NP
+    log, _summary = _filed(cases["brahms_p0_cello_2_box_on_the_beam"], monkeypatch, NS.ENV, NS.ENV_JOIN)
+    A._ensure_decisions()
+    v = A.adjudicate_one(log, A.REGISTRY[Q.NOTEHEAD_IS_NOT_A_NOTEHEAD], Subject.from_key("glyph/0/0/12/1/15"))
+    assert v.reason != NP.ON_A_BEAM_AT_A_STEMS_END_REASON

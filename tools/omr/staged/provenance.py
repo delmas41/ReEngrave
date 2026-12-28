@@ -115,6 +115,7 @@ HEAD_STEM_REASONS: Dict[str, str] = {
     # 2.687 (OMR_HEAD_STEM_FROM_THE_NOTE_STEM, built OFF): the page's one reading of its stems from their ink (`note_stems.head_stem_ruling`)
     "stem_ink_touches_the_head": INK, "stem_meets_the_head_by_a_weaker_sign": INK, "two_stems_touch_the_head": INK,
     "stem_beside_a_sign_leg_set_aside": INK, "no_stem_ink_touches_the_head": INK,
+    "the_upper_head_of_two_voices_takes_the_up_stem": INK, "the_lower_head_of_two_voices_takes_the_down_stem": INK,
 }
 OWNER_REASONS: Dict[str, str] = {
     # ownership.adjudicate_glyph_owner: `distance` is the box's distance to the staff band; the ledger tiers read the rungs' ink

@@ -309,6 +309,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
     from . import record as R
     from .record import Q, READERS, ABSTAIN
     from .gather import FRAME_PAGE
+    from . import note_ink as NI
     if raster is None and ink is None:
         return {}
     heads, boxes = boxes_from_log(log, page)
@@ -363,9 +364,13 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
             # head's edge, -1.0 = it ends one whole head away (the head meets it through another head's ink)
             ha, hb_ = hd["box"][1], hd["box"][3]
             reach = (min(float(hb_), float(s.y1)) - max(float(ha), float(s.y0))) / float(max(1.0, hb_ - ha))
+            # ROUND 5: the OTHER heads this stem's ink touches on this staff (the same head boxed twice is one head), each with its rows and how the
+            # inks meet -- what `head_stem_ruling` asks to tell two voices in one column from one chord (page fact, Sean 2026-11-14)
+            stem_heads = [dict(key=o["key"], rows=[int(o["box"][1]), int(o["box"][3])], by=o["by"]) for o in n.heads
+                          if o["key"] != h["key"] and NI._iou(o["box"], h["box"]) < NI.SAME_HEAD_IOU and NI._staff_of(o["key"]) == NI._staff_of(h["key"])]
             j = dict(stem=int(sid), side=h["side"], by=h["by"], rows=int(h["rows"]), cell_stem=rep, cell_stem_rows=rows, cell_stem_box=None if cbox is None else [round(float(v), 2) for v in cbox],
                      past_up=round(float(up_), 1), past_down=round(float(down_), 1), free=n.free, claimed_first_by=wholly, reach=round(reach, 2),
-                     head_cls=hd.get("cls"),
+                     head_cls=hd.get("cls"), head_rows=[int(ha), int(hb_)], stem_heads=stem_heads,
                      **({"in_sign_box": in_sign} if in_sign else {}))
             per_head.setdefault(h["key"], []).append(j)
             hs.append(dict(key=h["key"], side=h["side"], by=h["by"], rows=int(h["rows"])))
@@ -392,6 +397,9 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
         js = per_head.get(h["key"])
         crowd = res["crowded"].get(h["key"])
         extra = {"crowded": crowd} if crowd else {}
+        if h["key"] in res.get("on_a_beam", {}):
+            extra["on_a_beam"] = res["on_a_beam"][h["key"]]          # round 5: the box stands on a beam at a stem's end -- the beam's ink, kept with its name
+            summary["boxes_on_a_beam"] = summary.get("boxes_on_a_beam", 0) + 1
         if not js:
             log.abstain(sub, Q.NOTE_STEM_AT, reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, reason=ABSTAIN.NO_STEM_INK_AT_THE_HEAD, role="head", **extra)
             summary["heads_no_stem"] += 1
@@ -477,9 +485,47 @@ def head_stem_ruling(row: Optional[Dict[str, Any]], abstained: bool) -> Dict[str
         # 12, Clarinet bar 8) the head is NOT read as a unison -- it stays narrowed over the two stems, never written in both voices.  (The
         # round-2 rule that set the far stem aside and decided the other fires on Brahms alone: it stays off, [4.7].)
         both_leave = all(j.get("reach") is None or j["reach"] > A_HEAD_SHORT for j in joins)
+        if sorted(w or "" for w in ways) == ["down", "up"]:
+            mine = _voice_of_a_column(joins, ways)
+            if mine is not None:
+                return dict(outcome="decided", reason=mine[1], stems=[mine[0]], other_voice=[j for j in joins if j is not mine[0]], **more)
         if sorted(w or "" for w in ways) == ["down", "up"] and all(j["by"] in FOLLOWS for j in joins) and both_leave:
             return dict(outcome="narrowed", reason="unison_two_voices", stems=joins, voices={j["cell_stem"]: w for j, w in zip(joins, ways)}, **more)
     return dict(outcome="narrowed", reason="two_stems_touch_the_head", stems=joins, **more)
+
+
+#: Round 5: the two reasons a head of two voices in one column is DECIDED on its own voice's stem (`_voice_of_a_column`).
+UPPER_VOICE = "the_upper_head_of_two_voices_takes_the_up_stem"
+LOWER_VOICE = "the_lower_head_of_two_voices_takes_the_down_stem"
+
+
+def _voice_of_a_column(joins: Sequence[Dict[str, Any]], ways: Sequence[Optional[str]]) -> Optional[Tuple[Dict[str, Any], str]]:
+    """ROUND 5 -- TWO VOICES IN ONE COLUMN: THE UPPER HEAD TAKES THE UP STEM, THE LOWER HEAD THE DOWN STEM (page fact, Sean 2026-11-14:
+    *"Always when it is 2 voices"*; scope general).  Brahms page 0 (his stem-finder tile 10, 2026-10-11: *"Tile 10 has 2 notes a 3rd apart - 2
+    voices. The top one has a stem going up and the bottom has a stem going down"*): the two heads' ink runs together, so the down stem, whose
+    own line leaves the LOWER head, reaches the upper head too -- through the lower head's ink.  Read on the ink: of the two stems at this head,
+    one leaves it the way its side gives (up, the head on its left) and touches no other head of the column on the far side of this one; the
+    other goes the other way and touches ANOTHER head of this staff beyond this one, and its own line does not run into this head's rows (it
+    meets this head only through that other head's ink).  Then this head is the upper (or lower) head of two voices and takes its own way's stem.
+
+    NEVER: one head with both stems' own lines leaving it (a unison, two voices on ONE head -- `unison_two_voices`); a stem that also reaches the
+    other head (the two heads on both stems: a chord; it stays narrowed); a stem taken that meets the head by a weaker sign than a touch; a row
+    filed before round 5 (no `stem_heads`: silent).  Returns (the join this head takes, the reason) or None."""
+    if any(j.get("stem_heads") is None or j.get("head_rows") is None for j in joins):
+        return None
+    me = joins[0]["head_rows"]
+    mid = (float(me[0]) + float(me[1])) / 2.0
+
+    def beyond(j: Dict[str, Any], below: bool) -> bool:
+        return any(((float(o["rows"][0]) + float(o["rows"][1])) / 2.0 > mid) == below for o in j["stem_heads"])
+
+    up = next(j for j, w in zip(joins, ways) if w == "up")
+    down = next(j for j, w in zip(joins, ways) if w == "down")
+    if up["by"] in FOLLOWS and beyond(down, True) and not beyond(up, True) and (down.get("reach") is not None and down["reach"] <= 0):
+        return up, UPPER_VOICE
+    if down["by"] in FOLLOWS and beyond(up, False) and not beyond(down, False) and (up.get("reach") is not None and up["reach"] <= 0):
+        return down, LOWER_VOICE
+    return None
 
 
 def _own_column(s: Any, tip: Optional[Dict[str, Any]] = None, free: Optional[str] = None) -> List[int]:
