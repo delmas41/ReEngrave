@@ -161,14 +161,20 @@ def parse_case_id(cid: str) -> Tuple[str, Tuple[int, int, int, int]]:
 #: `page` is the REFERENCE: the case's whole page with the same headers of every other page (`book`'s carry) -- the whole read re-decided
 #: does not fit the machine for Brahms (a 3-page read peaked at 7.1 GB, 2026-12-26), so the reference is the page in context, and the
 #: build checks it against the whole read where the whole read fits (`check_reference`).
-LEVELS = ("bar", "cross", "book", "page")
+#: `light` (ROADMAP 2.700): `book` with the headers of only the pages the case needs -- its own page, the page where the meter was last read
+#: (`light_header_pages`), and the first one -- instead of the headers of EVERY page of the movement (a whole-movement read made `book`
+#: slices of 98k (Litolff) and 280k (Brahms) rows, 4-6x the three-page reads the book was first built from). A case whose light slice does
+#: not reach the header its reference reached is refused as "header not reached", never helped by an injected value.
+LEVELS = ("bar", "cross", "book", "light", "page")
 
 
-def keeps(key: Tuple[int, int, int, int], level: str):
-    """The predicate on a row's subject for one case's slice at `level` (before closure)."""
+def keeps(key: Tuple[int, int, int, int], level: str, header_pages: Optional[Iterable[int]] = None):
+    """The predicate on a row's subject for one case's slice at `level` (before closure). `light` keeps the headers of `header_pages` and
+    of the case's own page only."""
     P, S, ST, C = key
     if level not in LEVELS:
         raise ValueError("slice level %r (one of %s)" % (level, ", ".join(LEVELS)))
+    hp = set(header_pages or ()) | {P}
 
     def keep(sub: str) -> bool:
         k, n = place(sub)
@@ -176,7 +182,7 @@ def keeps(key: Tuple[int, int, int, int], level: str):
             return True
         if not n:
             return False
-        if level in ("book", "page"):          # every system's header on EVERY page of the read: its staff and system rows and its first bar
+        if level in ("book", "page") or (level == "light" and n[0] in hp):   # every system's header on every (light: each needed) page: its staff and system rows and its first bar
             if k in ("staff", "system"):
                 return True
             if k in ("glyph", "cell") and len(n) >= 4 and n[3] == 0:
@@ -223,14 +229,63 @@ def _row_no(row_id: str) -> int:
         return 0
 
 
-def slice_rows(rec: dict, key: Tuple[int, int, int, int], level: str = "book", by_id: Optional[Dict[str, dict]] = None) -> Tuple[dict, dict]:
-    """(the slice as a record, {seed, closure, rows}) for one case at `level`, cut from a saved GATHER record."""
+#: The staff rows that say a meter was read at the opening of a page (the template the meter is carried from).
+METER_QUANTITIES = ("meter_template", "meter_template_at_bar")
+
+
+def meter_pages(rec: dict) -> List[int]:
+    """The pages of a saved read where a staff row reads the meter template (ink-read rows of the page's opening systems)."""
+    return sorted({place(r["subject"])[1][0] for r in rec.get("observations", ()) if r["quantity"] in METER_QUANTITIES and r["subject"].startswith("staff/")
+                   and place(r["subject"])[1]})
+
+
+def light_header_pages(meter_at: Sequence[int], page: int) -> List[int]:
+    """The pages whose openings a `light` slice of a bar on `page` carries besides its own: the last page before it that reads a meter
+    template, and the first page that does (where the movement's meter was first printed)."""
+    before = [q for q in sorted(meter_at) if q < page]
+    return sorted(({before[-1], sorted(meter_at)[0]} if before else set()) - {page})
+
+
+def slice_hash(rows: Iterable[dict]) -> str:
+    """A hash of a slice's rows that does not depend on row ids (they are renumbered by every gather): each id named inside a row is
+    replaced by its row's (subject, quantity, reader, rank among the slice's rows of that triple)."""
+    import hashlib
+    rows = sorted(rows, key=lambda r: _row_no(r["id"]))
+    seen: collections.Counter = collections.Counter()
+    name: Dict[str, str] = {}
+    for r in rows:
+        t = (r.get("subject"), r.get("quantity"), r.get("reader"))
+        name[r["id"]] = "%s|%s|%s#%d" % (t + (seen[t],))
+        seen[t] += 1
+    h = hashlib.sha256()
+    for r in rows:
+        body = json.dumps({k: v for k, v in r.items() if k != "id"}, sort_keys=True, default=str)
+        h.update(_IDRE.sub(lambda m: "<%s>" % name.get(m.group(0), "outside"), body).encode())
+        h.update(b"\n")
+    return h.hexdigest()[:20]
+
+
+def case_hash(slice_rec: dict, truth_bar: dict) -> str:
+    """What decides whether a case can be carried to a newer gather: its slice's rows and his answers for the bar."""
+    import hashlib
+    rows = list(slice_rec.get("observations", ())) + list(slice_rec.get("abstentions", ()))
+    tb = {k: v for k, v in (truth_bar or {}).items() if k != "cell_box_page_px"}
+    return hashlib.sha256((slice_hash(rows) + json.dumps(tb, sort_keys=True, default=str)).encode()).hexdigest()[:20]
+
+
+def slice_rows(rec: dict, key: Tuple[int, int, int, int], level: str = "book", by_id: Optional[Dict[str, dict]] = None,
+               header_pages: Optional[Sequence[int]] = None) -> Tuple[dict, dict]:
+    """(the slice as a record, {seed, closure, rows}) for one case at `level`, cut from a saved GATHER record. `light`: the headers of
+    `header_pages` (default `light_header_pages` of this record) and of the case's page."""
     if by_id is None:
         by_id = rows_by_id(rec)
-    keep = keeps(key, level)
+    if level == "light" and header_pages is None:
+        header_pages = light_header_pages(meter_pages(rec), key[0])
+    keep = keeps(key, level, header_pages)
     seed = [r for r in rec.get("observations", ()) if keep(r["subject"])] + [r for r in rec.get("abstentions", ()) if keep(r["subject"])]
     rows, added = closure(seed, by_id)
-    return as_record(rows, rec.get("format")), dict(level=level, seed=len(seed), closure=added, rows=len(rows))
+    return as_record(rows, rec.get("format")), dict(level=level, seed=len(seed), closure=added, rows=len(rows),
+                                                    **(dict(header_pages=sorted(set(header_pages or ()) | {key[0]})) if level == "light" else {}))
 
 
 def rows_by_id(rec: dict) -> Dict[str, dict]:
@@ -346,6 +401,12 @@ def bar_outcome(j: dict, xml: str, key: Tuple[int, int, int, int], wr: Optional[
     return dict(written=w, verdicts=v, header=[json.loads(h) for h in hs])
 
 
+def _no_ids(v: Any) -> Any:
+    """`v` with every row id named inside it (`obs:031100`) made one token: a decide numbers the rows it logs by what the slice holds, so the
+    id of a row a verdict names (a shared stem) differs between a page and a slice with nothing else different (2.700, found on v2light)."""
+    return _IDRE.sub("<row>", json.dumps(v, sort_keys=True, default=str)) if v is not None else None
+
+
 def compare(a: dict, b: dict) -> List[str]:
     """The differences between two bar outcomes, as lines; `EmptyComparison` when both are empty (nothing written, nothing decided)."""
     if not (a.get("written") or a.get("verdicts")) and not (b.get("written") or b.get("verdicts")):
@@ -354,7 +415,7 @@ def compare(a: dict, b: dict) -> List[str]:
     for part in ("written", "verdicts"):
         x, y = a.get(part) or {}, b.get(part) or {}
         for k in sorted(set(x) | set(y)):
-            if x.get(k) != y.get(k):
+            if _no_ids(x.get(k)) != _no_ids(y.get(k)):
                 out.append("%s %s: %s -> %s" % (part, k, x.get(k), y.get(k)))
     if a.get("header") != b.get("header"):
         out.append("header: %s -> %s" % (a.get("header"), b.get("header")))
@@ -499,7 +560,11 @@ def stale_lines(commit: Optional[str]) -> List[str]:
 
 
 def truth_commit(path: pathlib.Path) -> str:
-    return _git("log", "-1", "--format=%H", "--", str(path.relative_to(ROOT)) if path.is_absolute() else str(path))
+    try:
+        rel = str(path.relative_to(ROOT)) if path.is_absolute() else str(path)
+    except ValueError:              # a truth directory outside the repository (a test's)
+        return ""
+    return _git("log", "-1", "--format=%H", "--", rel)
 
 
 # ───────────────────────────── 9. the book on disk ─────────────────────────────
@@ -996,16 +1061,33 @@ def _host_of(item: dict, wr: Dict[str, list], key: Tuple[int, int, int, int]) ->
     return cand[0] if len(cand) == 1 else None
 
 
-def build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
+def build(name: str, reads: Sequence[pathlib.Path], log=print, slice_level: str = "book", carry: Optional[dict] = None) -> dict:
     """Make the book: per read, the same-tree reference (child), then one case per answered bar of the drawers' wrong marks and of the
     controls, its slice ids, picture and expectations. Nothing is admitted here. Holds the book's lock throughout."""
     bd = book_dir(name)
     bd.mkdir(parents=True, exist_ok=True)
     with book_lock(bd, "build"):
-        return _build(name, reads, log)
+        return _build(name, reads, log, slice_level, carry)
 
 
-def _build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
+def _ref_of_page(old_ref: dict, p: int) -> dict:
+    """One page's share of an older book's reference file (everything keyed by place, filtered to page `p`)."""
+    def on(k: Any) -> bool:
+        n = place(k)[1] if isinstance(k, str) and "/" in k and not k[0].isdigit() else tuple(int(x) for x in str(k).split("/") if x.lstrip("-").isdigit())
+        return bool(n) and n[0] == p
+    out: Dict[str, Any] = {}
+    for k in ("outcomes", "written", "boxes", "our_to_his"):
+        out[k] = {a: b for a, b in (old_ref.get(k) or {}).items() if on(a)}
+    out["far"] = [x for x in old_ref.get("far") or [] if on(x)]
+    out["signed"] = [x for x in old_ref.get("signed") or [] if on(x)]
+    for k in ("ledger", "items", "cuts"):
+        out[k] = [x for x in old_ref.get(k) or [] if not isinstance(x, dict) or x.get("page") == p]
+    return out
+
+
+def _build(name: str, reads: Sequence[pathlib.Path], log=print, slice_level: str = "book", carry: Optional[dict] = None) -> dict:
+    """`carry` (ROADMAP 2.700, `update`): {"from": old book name, "old": its manifest, "report": {...}} -- a case whose slice rows and answers are
+    unchanged keeps its reference and admission as they are; only the pages holding a changed, added or re-answered bar are decided again."""
     from . import bar_truth as BT
     bd = book_dir(name)
     bd.mkdir(parents=True, exist_ok=True)
@@ -1020,7 +1102,9 @@ def _build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
                reference=("a same-tree re-decide of each truth page IN CONTEXT (every row of the page, and the staff/system rows and first bars "
                           "of every other page of the read: the carry the cases hold), made at build on the tree named here; the whole read does "
                           "not fit the machine for Brahms (7.1 GB). `check_reference` compares it with the whole read where that fits."),
-               right_wrong="never stored: scored from his truth (bar_truth.score_file) on every run")
+               right_wrong="never stored: scored from his truth (bar_truth.score_file) on every run", slice_level=slice_level, bars={})
+    if carry:
+        man["update"] = carry["report"]            # filled as the reads are gone through
     for rd in reads:
         nm = rd.name
         gathered = rd.parent / (nm + ".gathered.json")
@@ -1048,10 +1132,67 @@ def _build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
         info = dict(dir=str(rd.parent), gathered=str(gathered), plate=plate, edition=edition, publisher=PUBLISHER.get(plate, plate), pdf=str(pdf),
                     dpi=float(args.get("dpi") or 600), read_pages=read_pages, pages=pages, gather_commit=prov.get("commit"),
                     truth_commits={str(p): truth_commit(tdir / ("%d.json" % p)) for p in pages}, rows=len(rec["observations"]) + len(rec["abstentions"]))
-        log("  pages %s (truth %s), %d answered bars; reference: each truth page re-decided in context on %s ..." % (read_pages, pages, len(keys), tree[:10]))
+        by_id = rows_by_id(rec)
+        mp = meter_pages(rec)
+        tbar = {"%d/%d/%d/%d" % (p, b["place"]["system"], b["place"]["staff"], b["place"]["cell"]): b for (pl_, p), bars in truth.items() for b in bars}
+        man["bars"][nm] = {k: case_hash({}, b) for k, b in tbar.items()}          # his answer per bar: a changed answer is seen by the next update
+        # ---- THE CARRY (update): which old cases of this read are unchanged, which pages must be decided again
+        carried: Dict[str, dict] = {}
+        need_pages = set(pages)
+        if carry:
+            old = carry["old"]
+            old_cases = [c for c in old["cases"] if c["read"] == nm]
+            old_bars = (old.get("bars") or {}).get(nm) or {}
+            rpt = carry["report"].setdefault(nm, dict(carried=0, redone=0, added=0, dropped=0, pages_decided=[], pages_carried=[]))
+            changed_pages: Set[int] = set()
+            for c in old_cases:
+                k = "%d/%d/%d/%d" % tuple(c["key"])
+                if k not in tbar:
+                    rpt["dropped"] += 1
+                    continue
+                sl, sinfo = slice_rows(rec, tuple(c["key"]), slice_level, by_id, light_header_pages(mp, c["key"][0]) if slice_level == "light" else None)
+                h = case_hash(sl, tbar[k])
+                if (c.get("slice") or {}).get("case_hash") == h:
+                    ids = [r["id"] for r in sl["observations"]] + [r["id"] for r in sl["abstentions"]]
+                    _wjson(bd / "slices" / (c["id"] + ".ids.json.gz"), sorted(ids, key=_row_no))
+                    nc = json.loads(json.dumps(c))
+                    nc["slice"] = dict(sinfo, file="slices/%s.ids.json.gz" % c["id"], case_hash=h)
+                    nc["carried_from"] = carry["from"]
+                    nc["gather_commit"] = info["gather_commit"]               # the same rows, now from the newer gather
+                    nc["truth_commit"] = info["truth_commits"][str(c["key"][0])]
+                    carried[c["id"]] = nc
+                    rpt["carried"] += 1
+                else:
+                    changed_pages.add(c["key"][0])
+                    rpt["redone"] += 1
+            for k, h in man["bars"][nm].items():
+                if k not in old_bars or old_bars[k] != h:
+                    if k not in old_bars:
+                        rpt["added"] += 1
+                    changed_pages.add(int(k.split("/")[0]))
+            need_pages = set(pages) & changed_pages
+            rpt["dropped"] += sum(1 for k in old_bars if k not in tbar)
+            rpt["pages_decided"] = sorted(need_pages)
+            rpt["pages_carried"] = sorted(set(pages) - need_pages)
+        log("  pages %s (truth %s), %d answered bars; reference: pages %s re-decided in context on %s%s ..." % (
+            read_pages, pages, len(keys), sorted(need_pages), tree[:10], (", %d cases carried" % len(carried)) if carry else ""))
         (bd / "ref").mkdir(parents=True, exist_ok=True)
         ref: Dict[str, Any] = dict(outcomes={}, written={}, far=[], signed=[], boxes={}, ledger=[], items=[], our_to_his={}, cuts=[], pages={})
         for p in pages:
+            if p not in need_pages:                  # every case of this page is carried: its reference is the older book's, as it was
+                old_ref = _rjson(book_dir(carry["from"]) / "ref" / (nm + ".json.gz"))
+                r = _ref_of_page(old_ref, p)
+                for k in ("outcomes", "written", "boxes", "our_to_his"):
+                    ref[k].update(r[k])
+                for k in ("far", "signed", "ledger", "items", "cuts"):
+                    ref[k] += r[k]
+                ref["pages"][str(p)] = (old_ref.get("pages") or {}).get(str(p))
+                src = book_dir(carry["from"]) / "ref" / ("%s.p%d.musicxml.gz" % (nm, p))
+                if src.exists():
+                    import shutil
+                    shutil.copy2(src, bd / "ref" / src.name)
+                log("  reference p%d: carried from %s" % (p, carry["from"]))
+                continue
             r = run_child(dict(op="ref", read=nm, gathered=str(gathered), plate=plate, pages=[p], keys=[k for k in keys if k[0] == p],
                                work=str(bd / "work")), log=log)
             with gzip.open(bd / "ref" / ("%s.p%d.musicxml.gz" % (nm, p)), "wt") as fh:
@@ -1068,7 +1209,6 @@ def _build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
         _wjson(bd / "ref" / (nm + ".json.gz"), ref)
         man["reads"][nm] = info
         # the cases
-        by_id = rows_by_id(rec)
         signed, far = set(ref["signed"]), set(ref["far"])
         items_by_bar: Dict[tuple, List[dict]] = collections.defaultdict(list)
         for i in ref["items"]:
@@ -1082,6 +1222,11 @@ def _build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
                 pl = b["place"]
                 key = (p, pl["system"], pl["staff"], pl["cell"])
                 cid = case_id(nm, key)
+                if cid in carried:
+                    man["cases"].append(carried[cid])
+                    continue
+                if carry and p not in need_pages:
+                    continue                             # a carried page's bar that is no case stays no case
                 causes = []
                 for x in led_by_bar.get(key, []):
                     code = cause_of(x)
@@ -1111,10 +1256,10 @@ def _build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
                 oc = ref["outcomes"]["%d/%d/%d/%d" % key]
                 c["page_decided"] = oc
                 c["expected_header"] = oc["header"]
-                sl, sinfo = slice_rows(rec, key, "book", by_id)
+                sl, sinfo = slice_rows(rec, key, slice_level, by_id, light_header_pages(mp, p) if slice_level == "light" else None)
                 ids = [r["id"] for r in sl["observations"]] + [r["id"] for r in sl["abstentions"]]
                 _wjson(bd / "slices" / (cid + ".ids.json.gz"), sorted(ids, key=_row_no))
-                c["slice"] = dict(sinfo, file="slices/%s.ids.json.gz" % cid)
+                c["slice"] = dict(sinfo, file="slices/%s.ids.json.gz" % cid, case_hash=case_hash(sl, tbar["%d/%d/%d/%d" % key]))
                 box = pl.get("cell_box_page_px")
                 if box and pdf.exists():
                     try:
@@ -1134,7 +1279,7 @@ def _build(name: str, reads: Sequence[pathlib.Path], log=print) -> dict:
 
 # ───────────────────────────── 12. admit ─────────────────────────────
 
-def admit(name: str, controls_per_page: int = 4, level: str = "book", only: Optional[Sequence[str]] = None, log=print,
+def admit(name: str, controls_per_page: int = 4, level: Optional[str] = None, only: Optional[Sequence[str]] = None, log=print,
           jobs: Optional[int] = None) -> dict:
     """Run every wrong case's slice (and up to `controls_per_page` control bars per page and mark) and keep the ones that reproduce the
     page's bar. Writes each case's `admission` into the manifest, holding the book's lock from the first read of the manifest to the
@@ -1145,8 +1290,9 @@ def admit(name: str, controls_per_page: int = 4, level: str = "book", only: Opti
         return _admit(name, bd, controls_per_page, level, only, log, jobs)
 
 
-def _admit(name: str, bd: pathlib.Path, controls_per_page: int, level: str, only: Optional[Sequence[str]], log, jobs: Optional[int]) -> dict:
+def _admit(name: str, bd: pathlib.Path, controls_per_page: int, level: Optional[str], only: Optional[Sequence[str]], log, jobs: Optional[int]) -> dict:
     man = load_manifest(name)
+    level = level or man.get("slice_level") or "book"
     pick: Dict[str, List[dict]] = collections.defaultdict(list)
     taken = collections.Counter()
     for c in man["cases"]:
@@ -1164,7 +1310,7 @@ def _admit(name: str, bd: pathlib.Path, controls_per_page: int, level: str, only
         allc = [c for cs in pick.values() for c in cs]
         jobs = fit_jobs(jobs, *measured_job_mb(bd, man, pick), log=log)
         units = plan_units("admit", man, bd, [("admit", {})], allc, jobs,
-                           lambda arm, c: dict(id=c["id"], key=c["key"], ids_file=None if level != "book" else str(bd / c["slice"]["file"]), level=level))
+                           lambda arm, c: dict(id=c["id"], key=c["key"], ids_file=None if level not in ("book", "light") else str(bd / c["slice"]["file"]), level=level))
         for rd, cs in pick.items():
             log("admit %s: %d cases" % (rd, len(cs)))
         g = gather_units(units, run_units(units, jobs, log=log)).get("admit") or dict(cases={}, peak_rss_mb={}, seconds={})
@@ -1179,7 +1325,7 @@ def _admit(name: str, bd: pathlib.Path, controls_per_page: int, level: str, only
         else:
             log("admit %s: %d cases" % (rd, len(cs)))
             job = dict(op="admit", read=rd, gathered=info["gathered"], plate=info["plate"], work=str(bd / "work"),
-                       cases=[dict(id=c["id"], key=c["key"], ids_file=None if level != "book" else str(bd / c["slice"]["file"]), level=level) for c in cs])
+                       cases=[dict(id=c["id"], key=c["key"], ids_file=None if level not in ("book", "light") else str(bd / c["slice"]["file"]), level=level) for c in cs])
             res = run_batched(job, log=log)
         for r in res["cases"]:
             c = by[r["id"]]
@@ -1503,6 +1649,260 @@ def counts(man: dict) -> Dict[str, Any]:
     return {" / ".join(map(str, k)): v for k, v in sorted(out.items())}
 
 
+# ───────────────────────────── 15. a book from one night's records (ROADMAP 2.700) ─────────────────────────────
+
+#: The night's two whole-movement records: (document, truth publisher's edition). A record is `<doc>-mvt1-whole-<tag>.record.json`.
+NIGHT_DOCS = ("beethoven5-litolff-fullsize", "brahms1-breitkopf")
+#: One answered bar per publisher to try with NO switch set: a book that cannot say NO EFFECT is not trusted.
+PROOF_CASES_PER_READ = 2
+
+
+def record_provenance(path: pathlib.Path) -> dict:
+    """The `provenance` object at the END of a saved record (commit, settings.args.pdf, dpi), read without loading the record."""
+    size = path.stat().st_size
+    with open(path, "rb") as fh:
+        fh.seek(max(0, size - 200000))
+        tail = fh.read().decode("utf8", "ignore")
+    i = tail.rfind('"provenance"')
+    if i < 0:
+        raise ValueError("%s: no provenance at the end of the record" % path)
+    return json.JSONDecoder().raw_decode(tail[i:].split(":", 1)[1].lstrip())[0]
+
+
+def cut_night_read(record: pathlib.Path, pages: Sequence[int], out: pathlib.Path, log=print) -> dict:
+    """Cut a saved whole-movement record into ONE saved GATHER read for the book: every row of each of `pages` and the header of every
+    system of every page (`keeps(.., "page")`), closed over the ids those rows name, GATHER rows only (verdicts dropped), streamed so the
+    whole record (1-3 GB) is never loaded. Written as `{"record", "provenance"}` to `out` (the shape `build` reads)."""
+    from .judged import iter_array
+    prov = record_provenance(record)
+    keep = [keeps((p, 0, 0, 0), "page") for p in pages]
+    pool: Dict[str, dict] = {}
+    fmt = None
+    m = re.search(rb'"format"\s*:\s*(\d+)', open(record, "rb").read(4096))
+    if m:
+        fmt = int(m.group(1))
+
+    def scan(want: Optional[Set[str]]) -> int:
+        n = 0
+        for kind in ("observations", "abstentions"):
+            for r in iter_array(record, kind):
+                if (want is None and any(k(r["subject"]) for k in keep)) or (want is not None and r["id"] in want):
+                    pool[r["id"]] = r
+                    n += 1
+        return n
+
+    seeds = scan(None)
+    for _ in range(8):
+        want: Set[str] = set()
+        for r in pool.values():
+            want.update(_IDRE.findall(json.dumps([r.get("value"), r.get("detail"), r.get("basis")], default=str)))
+        want -= set(pool)
+        if not want or scan(want) == 0:
+            break
+    rows = sorted(pool.values(), key=lambda r: _row_no(r["id"]))
+    rec = as_record(rows, fmt)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".part")
+    tmp.write_text(json.dumps({"record": rec, "provenance": prov}, default=str))
+    os.replace(tmp, out)
+    log("  cut %s: pages %s, %d seed rows, %d rows with closure -> %s" % (record.name, list(pages), seeds, len(rows), out))
+    return dict(rows=len(rows), seed=seeds, commit=prov.get("commit"))
+
+
+def prove_book(name: str, jobs: int = 2, log=print) -> dict:
+    """The two proofs a new book must pass before anyone trusts it. (1) NOT STALE: no GATHER commit since any read's gather. (2) NO EFFECT:
+    with no switch set, the unset arm against itself changes nothing written, on admitted cases of every read. Returns
+    {ok, stale, no_effect, cases, problems}; never raises for a failed proof (the caller logs and exits non-zero)."""
+    man = load_manifest(name)
+    problems: List[str] = []
+    stale: Dict[str, List[str]] = {rd: stale_lines(info["gather_commit"]) for rd, info in man["reads"].items()}
+    for rd, st in stale.items():
+        if st:
+            problems.append("STALE: read %s lacks %d GATHER commits (%s)" % (rd, len(st), st[0][:80]))
+    admitted = [c for c in man["cases"] if (c.get("admission") or {}).get("status") == "admitted"]
+    picked: List[dict] = []
+    for rd in sorted(man["reads"]):
+        wrong = [c for c in admitted if c["read"] == rd and c["role"] == "wrong"]
+        picked += (wrong or [c for c in admitted if c["read"] == rd])[:PROOF_CASES_PER_READ]
+    effect: Optional[dict] = None
+    if not picked:
+        problems.append("no admitted case to prove NO EFFECT on")
+    else:
+        try:
+            s = run(name, picked, {}, arms=[("none", {})], jobs=jobs, log=log)
+            blk = s["arms"][0]
+            effect = dict(no_effect=bool(blk["no_effect"]), changed_bars=blk["changed_bars"], stamp=s["stamp"], cases=len(picked))
+            if not blk["no_effect"] or blk["changed_bars"]:
+                problems.append("no switch set but %s bars changed (arm 'none' is not NO EFFECT)" % blk["changed_bars"])
+        except Exception as e:      # noqa: BLE001 -- a proof that cannot run is a failed proof, said with its reason
+            problems.append("the NO EFFECT run failed: %s: %s" % (type(e).__name__, e))
+    return dict(ok=not problems, stale={k: len(v) for k, v in stale.items()}, no_effect=effect, cases=len(picked), problems=problems)
+
+
+def latest_light_book(exclude: str = "") -> Optional[str]:
+    """The newest earlier book an update can start from: a `light` book whose cases carry their `case_hash` and whose night summary says ok."""
+    root = pathlib.Path(os.environ.get("CASE_BOOK_ROOT") or BOOK_ROOT)
+    best: Tuple[str, str] = ("", "")
+    for d in root.glob("*/manifest.json"):
+        n = d.parent.name
+        if n == exclude or ".failed-" in n:
+            continue
+        try:
+            man = json.loads(d.read_text())
+            ns = json.loads((d.parent / "night-summary.json").read_text())
+        except (OSError, ValueError):
+            continue
+        if man.get("slice_level") == "light" and ns.get("ok") and man.get("cases") and all((c.get("slice") or {}).get("case_hash") for c in man["cases"]):
+            best = max(best, (man.get("built") or "", n))
+    return best[1] or None
+
+
+def relight(src: str, dst: str, limit_per_read: Optional[int] = None, log=print) -> dict:
+    """A `light` copy of book `src` under the name `dst`, without deciding any page again: each case's slice is cut again from the book's own
+    saved read at the light rule, its reference (`page_decided`, `expected_header`) kept as it was, its admission set to "not tried" (the
+    old one kept as `previous_admission`, for timings); `ref/`, pictures and the saved reads are copied. `limit_per_read` keeps that many
+    cases per read (the wrong ones first), for a measurement. Admit it, then `run` it, as any book."""
+    import shutil
+    from . import bar_truth as BT
+    sb, db = book_dir(src), book_dir(dst)
+    if db.exists():
+        raise SystemExit("case book %s exists already" % dst)
+    man = load_manifest(src)
+    db.mkdir(parents=True)
+    with book_lock(db, "relight"):
+        out = json.loads(json.dumps(man))
+        out.update(name=dst, slice_level="light", relight_of=src, built=time.strftime("%Y-%m-%d %H:%M"), cases=[], refused_at_build=man.get("refused_at_build") or [],
+                   bars={})
+        shutil.copytree(sb / "ref", db / "ref")
+        (db / "pictures").mkdir()
+        for rd, info in out["reads"].items():
+            g = pathlib.Path(info["gathered"])
+            (db / "gathered").mkdir(exist_ok=True)
+            shutil.copy2(g, db / "gathered" / g.name)
+            info["gathered"] = str(db / "gathered" / g.name)
+            rec = _load_gathered(info["gathered"])
+            by_id = rows_by_id(rec)
+            mp = meter_pages(rec)
+            truth = {k: v for k, v in BT.load_truth(info["plate"]).items() if k[1] in set(info["pages"])}
+            tbar = {"%d/%d/%d/%d" % (p, b["place"]["system"], b["place"]["staff"], b["place"]["cell"]): b for (_pl, p), bars in truth.items() for b in bars}
+            out["bars"][rd] = {k: case_hash({}, b) for k, b in tbar.items()}
+            mine = [c for c in man["cases"] if c["read"] == rd and "%d/%d/%d/%d" % tuple(c["key"]) in tbar]
+            mine.sort(key=lambda c: (c["role"] != "wrong", c["id"]))
+            for c in (mine[:limit_per_read] if limit_per_read else mine):
+                key = tuple(c["key"])
+                sl, sinfo = slice_rows(rec, key, "light", by_id, light_header_pages(mp, key[0]))
+                ids = [r["id"] for r in sl["observations"]] + [r["id"] for r in sl["abstentions"]]
+                _wjson(db / "slices" / (c["id"] + ".ids.json.gz"), sorted(ids, key=_row_no))
+                nc = json.loads(json.dumps(c))
+                nc["slice"] = dict(sinfo, file="slices/%s.ids.json.gz" % c["id"], case_hash=case_hash(sl, tbar["%d/%d/%d/%d" % key]),
+                                   rows_before=(c.get("slice") or {}).get("rows"))
+                nc["previous_admission"] = c.get("admission")
+                nc["admission"] = dict(status="not tried")
+                if c.get("picture") and (sb / c["picture"]).exists():
+                    shutil.copy2(sb / c["picture"], db / c["picture"])
+                out["cases"].append(nc)
+            del rec, by_id
+            gc.collect()
+            log("relight %s %s: %d cases" % (src, rd, sum(1 for c in out["cases"] if c["read"] == rd)))
+        out["size_bytes"] = du(db)
+        _wjson(db / "manifest.json", out)
+    return out
+
+
+def _night_make(tag: str, name: str, rdir: pathlib.Path, jobs: int, controls: int, from_name: Optional[str], log=print) -> dict:
+    """One attempt at a night's book: by `update` from `from_name`, or a full build. The book is `name`; a failure leaves it parked as
+    `<name>.failed-<time>` and the summary says why."""
+    from . import bar_truth as BT
+    bd = book_dir(name)
+    t0 = time.time()
+    recs = [(d, rdir / ("%s-mvt1-whole-%s.record.json" % (d, tag))) for d in NIGHT_DOCS]
+    summary: Dict[str, Any] = dict(tag=tag, name=name, started=time.strftime("%Y-%m-%d %H:%M"), tree=_git("rev-parse", "HEAD"), ok=False, reads={},
+                                   mode="update from %s" % from_name if from_name else "full build")
+    try:
+        old = load_manifest(from_name) if from_name else None
+        by_edition = {i["edition"]: rd for rd, i in (old or {}).get("reads", {}).items()}
+        reads: List[pathlib.Path] = []
+        for d, rec in recs:
+            prov = record_provenance(rec)
+            pdf = pathlib.Path(((prov.get("settings") or {}).get("args") or {}).get("pdf") or "")
+            edition = (re.search(r"(imslp\d+)", pdf.name) or [None, None])[1]
+            tdir = BT.TRUTH_DIR / (edition or "?")
+            pages = sorted(int(f.stem) for f in tdir.glob("*.json")) if tdir.exists() else []
+            if not pages:
+                raise RuntimeError("no truth page for %s (%s)" % (d, edition))
+            nm = by_edition.get(edition) or (("lit" if "litolff" in d else "bra") + re.sub(r"\D", "", tag)[-4:])
+            info = cut_night_read(rec, pages, bd / "gathered" / (nm + ".gathered.json"), log=log)
+            summary["reads"][nm] = dict(record=str(rec), edition=edition, pages=pages, **info)
+            reads.append(bd / "gathered" / nm)
+        carry = dict(**{"from": from_name}, old=old, report={}) if old else None
+        man = build(name, reads, log=log, slice_level="light", carry=carry)
+        fresh = None
+        if carry:
+            fresh = [c["id"] for c in man["cases"] if not c.get("carried_from")]
+            summary["update"] = carry["report"]
+        # admit what was not carried: every wrong case, and controls up to `controls` per page and mark counting the carried ones
+        taken = collections.Counter((c["read"], c["key"][0], tuple(sorted(c["controls"]))) for c in man["cases"] if c.get("carried_from") and c["role"] == "control")
+        only: List[str] = []
+        for c in man["cases"]:
+            if fresh is not None and c["id"] not in set(fresh):
+                continue
+            if c["role"] == "control":
+                k = (c["read"], c["key"][0], tuple(sorted(c["controls"])))
+                if taken[k] >= controls:
+                    continue
+                taken[k] += 1
+            only.append(c["id"])
+        man = admit(name, controls, jobs=jobs, log=log, only=only) if only else man
+        summary["admitted_now"] = len(only)
+        summary["counts"] = counts(man)
+        proof = prove_book(name, jobs=jobs, log=log)
+        summary["proof"] = proof
+        summary["ok"] = bool(proof["ok"])
+    except (Exception, SystemExit) as e:      # noqa: BLE001 -- anything: the version is parked and the reason kept
+        summary["error"] = "%s: %s" % (type(e).__name__, e)
+        log("FAILED: %s" % summary["error"])
+    summary["wall_seconds"] = round(time.time() - t0, 1)
+    if bd.exists():
+        _wjson(bd / "night-summary.json", summary)
+        if not summary["ok"]:
+            parked = bd.with_name("%s.failed-%s" % (name, time.strftime("%Y%m%d-%H%M%S")))
+            os.rename(bd, parked)
+            summary["parked"] = str(parked)
+    return summary
+
+
+def build_night_update(tag: str, name: str, records_dir: Optional[pathlib.Path], jobs: int, from_name: str) -> dict:
+    """`update --from OLD --tag T --name NEW`: an update with no fallback (the CLI's own command; `build-night` falls back to a full build)."""
+    rdir = pathlib.Path(records_dir) if records_dir else LIB / "_shared-records"
+    return _night_make(tag, name, rdir, jobs, 4, from_name)
+
+
+def build_night(tag: str, name: Optional[str] = None, records_dir: Optional[pathlib.Path] = None, jobs: int = 2, controls: int = 4,
+                log=print, from_name: Optional[str] = "auto") -> dict:
+    """ROADMAP 2.700: a new book version from one night's two whole-movement records, proved. The version is named after the night
+    (`name` defaults to `tag`) and is NEVER an existing one. With an earlier `light` book (`from_name`, default the newest proved one) it is an
+    UPDATE: unchanged cases are carried with their reference and admission, only changed, added and re-answered bars are decided and
+    admitted again; with none, or when the update fails (its attempt is parked and logged), a full build. A failed build is moved to
+    `<name>.failed-<time>`; the previous version is never touched. Writes `night-summary.json` in the book."""
+    name = name or tag
+    if book_dir(name).exists():
+        raise SystemExit("case book %s exists already (%s): a version is never rebuilt in place; name a new one with --name" % (name, book_dir(name)))
+    rdir = pathlib.Path(records_dir) if records_dir else LIB / "_shared-records"
+    missing = [str(rdir / ("%s-mvt1-whole-%s.record.json" % (d, tag))) for d in NIGHT_DOCS if not (rdir / ("%s-mvt1-whole-%s.record.json" % (d, tag))).exists()]
+    if missing:
+        raise SystemExit("no record for night %s: %s" % (tag, ", ".join(missing)))
+    src = latest_light_book(exclude=name) if from_name == "auto" else (from_name or None)
+    s = _night_make(tag, name, rdir, jobs, controls, src, log)
+    if not s["ok"] and src:
+        log("the update from %s failed (%s); a full build instead" % (src, s.get("error") or "; ".join((s.get("proof") or {}).get("problems") or [])))
+        failed = s
+        s = _night_make(tag, name, rdir, jobs, controls, None, log)
+        s["update_failed"] = dict(from_book=src, error=failed.get("error"), problems=(failed.get("proof") or {}).get("problems"), parked=failed.get("parked"))
+        if book_dir(name).exists() or s.get("parked"):
+            pass
+    return s
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "_child":
@@ -1515,7 +1915,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     a = sub.add_parser("admit")
     a.add_argument("--name", default=DEFAULT_NAME)
     a.add_argument("--controls", type=int, default=4, help="control bars tried per page and mark (default 4)")
-    a.add_argument("--level", default="book", choices=LEVELS)
+    a.add_argument("--level", default=None, choices=LEVELS, help="slice level (default: the book's own, from its manifest)")
     a.add_argument("--case", action="append")
     a.add_argument("--jobs", type=int, help="worker children at once (memory guard may lower it); default one after another, as before")
     r = sub.add_parser("run")
@@ -1537,6 +1937,22 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     cr = sub.add_parser("check-reference")
     cr.add_argument("--name", default=DEFAULT_NAME)
     cr.add_argument("--read", action="append", required=True)
+    bn = sub.add_parser("build-night")
+    bn.add_argument("--tag", required=True, help="the night's tag, e.g. 20261226-night (records <doc>-mvt1-whole-<tag>.record.json)")
+    bn.add_argument("--name", help="the new version's name (default: the tag); an existing version is never rebuilt")
+    bn.add_argument("--records-dir", help="where the records are (default library/_shared-records)")
+    bn.add_argument("--jobs", type=int, default=2)
+    bn.add_argument("--from", dest="from_book", default="auto", help="update from this earlier light book (default: the newest proved one; 'none' = a full build)")
+    up = sub.add_parser("update")
+    up.add_argument("--from", dest="from_book", required=True)
+    up.add_argument("--tag", required=True)
+    up.add_argument("--name", required=True)
+    up.add_argument("--records-dir")
+    up.add_argument("--jobs", type=int, default=2)
+    rl = sub.add_parser("relight")
+    rl.add_argument("--from", dest="from_book", required=True)
+    rl.add_argument("--name", required=True)
+    rl.add_argument("--limit-per-read", type=int)
     fx = sub.add_parser("fixture")
     fx.add_argument("--name", default=DEFAULT_NAME)
     fx.add_argument("--case", action="append", required=True)
@@ -1552,6 +1968,32 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 print("   ", e)
             bad += bool(x["written_differ"] or x["items_differ"])
         return 1 if bad else 0
+    if o.cmd == "relight":
+        man = relight(o.from_book, o.name, o.limit_per_read)
+        import statistics
+        for rd in man["reads"]:
+            rs = [(c["slice"].get("rows_before"), c["slice"]["rows"]) for c in man["cases"] if c["read"] == rd]
+            if rs:
+                print("%s: %d cases, median rows %s -> %d" % (rd, len(rs), statistics.median(x for x, _ in rs if x) if any(x for x, _ in rs) else "?",
+                                                           statistics.median(y for _, y in rs)))
+        return 0
+    if o.cmd in ("build-night", "update"):
+        if o.cmd == "update":
+            if book_dir(o.name).exists():
+                raise SystemExit("case book %s exists already" % o.name)
+            sm = build_night_update(o.tag, o.name, o.records_dir, o.jobs, o.from_book)
+        else:
+            sm = build_night(o.tag, o.name, o.records_dir, o.jobs, from_name=None if o.from_book == "none" else o.from_book)
+        pr = sm.get("proof") or {}
+        print("%s case book %s from night %s (%s): %s; %s; %.0f s" % ("OK" if sm["ok"] else "FAILED", sm["name"], sm["tag"], sm.get("mode"),
+                                                                    sm.get("counts") or sm.get("error"),
+                                                                    "; ".join(pr.get("problems") or []) or "not stale, no switch = NO EFFECT", sm["wall_seconds"]))
+        for rd, u in ((sm.get("update") or {}).items()):
+            print("  update %s: carried %d, redone %d, added %d, dropped %d; pages decided %s, carried %s" % (
+                rd, u["carried"], u["redone"], u["added"], u["dropped"], u["pages_decided"], u["pages_carried"]))
+        if sm.get("parked"):
+            print("  parked at %s (the previous version is untouched)" % sm["parked"])
+        return 0 if sm["ok"] else 1
     if o.cmd == "fixture":
         print(cut_fixture(o.name, o.case, pathlib.Path(o.out)))
         return 0
