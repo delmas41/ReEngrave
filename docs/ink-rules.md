@@ -320,7 +320,7 @@ What a settled fact FORCES (EVALUATE), what is merely MOST LIKELY and written bl
 | stage | rule | kind | plain meaning | code | fires L / B (10-22 whole) | fresh L / B (sample) | evidence | fate |
 |---|---|---|---|---|---|---|---|---|
 | EVALUATE | restate_pitch | A | a pitch follows from the clef and the staff position | `consequences.restate_pitch` (clef -> pitch) | 11,580 / 24,372 | 5,742 / 7,022 | page-facts s2 (clef then position) | kept |
-| EVALUATE | no_dot_on_a_note_that_fills_the_bar | A | a note whose plain value fills the bar takes no augmentation dot | `consequences.no_dot_on_a_note_that_fills_the_bar` (meter -> duration) | 0 / 0 | 0 / 0 | Sean 2026-12-28 (2.713, built OFF) | kept |
+| EVALUATE | no_dot_on_a_note_that_fills_the_bar | A | a note whose plain value fills the bar takes no augmentation dot | `consequences.no_dot_on_a_note_that_fills_the_bar` (meter -> duration) | 0 / 0 | 0 / 0 | Sean 2026-12-28 (2.713) | kept |
 | EVALUATE | size_measure_rest | A | a lone whole rest is the bar, sized to the meter | `consequences.size_measure_rest` (meter -> duration) | 1,168 / 1,398 | 679 / 422 | Sean 2026-10-12 (2.98, 12 of 12) | kept |
 | EVALUATE | share_stem_value | A | every note on one stem shares its written value | `consequences.share_stem_value` (stem_value -> duration) | 88 / 153 | 50 / 71 | Sean 2026-10-09, 2.78 (page-facts s1) | kept |
 | EVALUATE | reconcile_chord_duration | A | a narrowed chord member takes the value of the one decided member | `consequences.reconcile_chord_duration` (meter -> duration) | 49 / 183 | 21 / 61 | Sean 2026-10-09, 2.78 (page-facts s1) | kept |

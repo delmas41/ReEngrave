@@ -1,4 +1,4 @@
-"""ROADMAP 2.713 -- a note that fills the bar by itself takes no augmentation dot (`OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT`, default OFF;
+"""ROADMAP 2.713 -- a note that fills the bar by itself takes no augmentation dot (`OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT`, default ON;
 Sean 2026-12-28). STAGED, EVALUATE `consequences.no_dot_on_a_note_that_fills_the_bar`.
 
 Real ink: one-bar slices of the 2026-12-26 night GATHER (Litolff Cello bar 292 `glyph/9/1/10/4`, Litolff `glyph/14/0/3/9`, Brahms p25
@@ -34,7 +34,7 @@ def _bar(name, num, den, on=True, outcome=Outcome.DECIDED):
     meter = log.record(Verdict(id=log._next_id("vrd"), subject=system, quantity=Q.METER, outcome=outcome,
                                value={"numerator": num, "denominator": den} if outcome is Outcome.DECIDED else None,
                                decider="test", reason="the_page_reads_it", supersedes=old.id if old else None))
-    with mock.patch.dict(os.environ, {ENV: "1" if on else ""}):
+    with mock.patch.dict(os.environ, {ENV: "1" if on else "0"}):
         out = C.no_dot_on_a_note_that_fills_the_bar(log, cell, meter)
     return {v.subject.to_key(): v for v in out}, log, before
 
@@ -64,8 +64,10 @@ def test_never_where_the_plain_value_is_longer_than_the_bar_NEGATIVE_CONTROL():
     assert not got and before["glyph/25/1/0/9/10"].value["written"] == 6.0 and before["glyph/25/1/0/9/10"].value["dots"] == 1
 
 
-def test_abstains_without_a_decided_meter_and_is_off_unset():
+def test_abstains_without_a_decided_meter_and_has_an_off():
     assert not _bar("cello292", 2, 4, outcome=Outcome.ABSTAINED)[0]
     assert not _bar("cello292", 2, 4, on=False)[0]
     with mock.patch.dict(os.environ, {ENV: ""}):
+        assert C.no_dot_on_a_full_bar_note_enabled()
+    with mock.patch.dict(os.environ, {ENV: "0"}):
         assert not C.no_dot_on_a_full_bar_note_enabled()

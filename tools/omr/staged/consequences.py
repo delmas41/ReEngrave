@@ -584,15 +584,15 @@ def _is_rest(v: Verdict) -> bool:
                for c in (v.candidates or ()))
 
 
-#: ROADMAP 2.713, default OFF. Sean 2026-12-28: *"We should also create a rule that doesn't allow for an augmentation dot on any note when that note
-#: fills the bar by itself."* Allow-list: only `1/true/yes/on` turns it on.
+#: ROADMAP 2.713, default ON since 2026-12-28. Sean 2026-12-28: *"We should also create a rule that doesn't allow for an augmentation dot on any note when that note
+#: fills the bar by itself."* ON unless set to 0, false, no or off.
 NO_DOT_ON_A_FULL_BAR_NOTE_ENV = "OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT"
 NO_DOT_ON_A_FULL_BAR_NOTE_REASON = "note_that_fills_the_bar_takes_no_dot"
 
 
 def no_dot_on_a_full_bar_note_enabled() -> bool:
     import os
-    return os.environ.get(NO_DOT_ON_A_FULL_BAR_NOTE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(NO_DOT_ON_A_FULL_BAR_NOTE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _dot_rows_used(log: Log, v: Verdict) -> List[str]:

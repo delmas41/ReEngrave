@@ -11656,6 +11656,12 @@ headers, and dynamics re-filed with the 2.694 reader); all 851 page-3 notes agre
 **CHECKS.** Symbol tests with both switches on: 671 passed, 10 failed; the 10 are `test_note_length_rules_2_686_real.py`, which fail the same way on plain `origin/main`. Registry and flag tests: 100 passed on; unset, after `a483806bb`, the three files that had failed pass.
 `staged.check` unset and on: 254 open, the same per category as `origin/main`. Default-on tree with both patches: 124 passed, check 254. The whole fast tier was not run.
 
-**LANDING** (not landed). `default-on-speck.patch`, `default-on-fill.patch`, `default-on-both.patch` in the scratch folder; either rule can land alone.
+**LANDED** 2026-12-28, landing run 15: both rules default ON (`default-on-both.patch`; 0/false/no/off turns one off). No page read or gather in the landing.
+
+**ON THE LOSS LEDGER, BY CAUSE.** A false dot gone re-times Litolff p4 Horn cells `4/1/0/8` to `/10`: the blue guessed slur from the A4 is no longer written and a red unread slur
+stands one bar earlier. The print has arcs at both places; no answer of Sean's reaches it.
+
+**MISREAD HEADS THE FULL-BAR RULE LEAVES ALONE** (dotted wholes in 6/8, plain value longer than the bar): Brahms `22/1/2/12/6`, `25/1/0/9/10`, `10/1/13/7/1`, `11/0/0/10/9`.
+The print of `25/1/0/9/10` shows a half-note chord with two real dots (our look).
 
 **NOT CHECKED.** The whole fast tier; full pages other than the six; ties and slurs across a page break; answers outside the replayed bars (the rules do not reach them); the refused marks against Sean's own eye.
