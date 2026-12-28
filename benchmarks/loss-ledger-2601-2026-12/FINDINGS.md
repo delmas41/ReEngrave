@@ -11827,15 +11827,25 @@ the unset night pages re-decided on the same code.
   pages, unset too, and in none of a single page. The Horn 22 ties on p1 likewise need the next page in the job.
 
 **The other truth pages, re-decided from the night, unset -> ON**
-(Brahms 4, 14, 19, 25 and Litolff 8 still to run; Litolff 2: written file identical, Horns 62 stays red.)
+- **Brahms p14**, four right: Cello 269, Violin 276, Violin 279 (both violin staves), all diminuendos.
+- **Brahms p25**, ten right: the crescendo at 472 on Flute, Oboe, Clarinet, Bassoon, Contrabassoon and Horn; the diminuendo at 488 on Flute
+  and Oboe; Violin 479 and 483.
+- **Brahms p19**, five hairpins written that were not (Bassoon 359, Violin 352, 353, 358, 359), none in a bar
+  he has marked, so no truth move. One written diminuendo goes (Bassoon 361): it was an accent and a slur, and he has no hairpin there. Oboe
+  358 is now READ but not written: that whole bar is red "unread" in both arms.
+- **Litolff p2**: written file identical. Horns 62 is read at its full length and stays red; it cannot be written because its ink reaches
+  into the box of the "sf" before it (`inside_a_word`).
+- On all of these: right -> wrong 0, right -> gone 0, no judged answer moves, no red mark goes without a reading.
+- Brahms p4 and Litolff p8: still to run.
 
 **The short wedges against Sean's bars.** On p5 all 15 stand where he has an accent (own staff or the next one down), and so does p14 Horn
 265. None stands on a hairpin of his. p19 Bassoon 357 has no accent in his marks: red, not explained.
 
 **Whose ink changes hands** (strokes newly taken by a hairpin / let go): p1 19/1, p5 8/12, p14 19/3, p19 34/3, p25 77/1, p4 0/0.
 
-**Tests** (symbol, flag, registry and page-claim files): 588 passed unset, 588 passed ON; `staged.check` 254 open both ways. Not run: the
+**Tests** on main as of landing run 15 (symbol, flag, registry and page-claim files): 588 passed unset, 588 passed ON, 604 with the default
+flipped (the flow-map tests added); `staged.check` 254 open all three ways. Not run: the
 whole fast tier (the shared landing's).
 
-**Not checked.** The 43-page counts are our look; Sean has seen none of them. The words, slurs and beams near a hairpin were read again only
+**Not checked.** This lane together with 2.707 and 2.710, which are to land with it: every page above was read with both OFF. The 43-page counts are our look; Sean has seen none of them. The words, slurs and beams near a hairpin were read again only
 on p0, p1 and p5; on the other pages they are the night's.

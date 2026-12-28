@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 174 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 442 flag predicates; 34 record calls this map cannot resolve.
+Today: 174 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 445 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -329,7 +329,7 @@ The opening or closing wedge between staves (crescendo / diminuendo).
 - **read by EXPORT** (2): `export.py:_place_wedges`, `export.py:to_musicxml`
 - **read by tools** (2): `hairpin_reach.py:erase_entries`, `seen_not_written.py:_unwritten_marks`
 - **written** (declared): `<wedge>` on two written notes, where the anchor is decided.
-- **flags on its readers' paths** (as the code resolves them today): `gather.wedge_rescue_enabled()=ON`, `page_pass.early_enabled()=ON`, `positions.positions_enabled()=OFF`
+- **flags on its readers' paths** (as the code resolves them today): `gather.wedge_rescue_enabled()=ON`, `hairpin_strokes.claim_refuses_other_marks()=OFF`, `page_pass.early_enabled()=ON`, `positions.positions_enabled()=OFF`
 - **open gaps** (1):
   - OFF_FLAG: `wedge_band_position` is filed only by code off by default, and nothing reads it
 
