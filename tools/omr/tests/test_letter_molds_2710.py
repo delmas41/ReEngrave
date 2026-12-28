@@ -1,0 +1,306 @@
+"""ROADMAP 2.710 -- letter molds fill (switch `OMR_LETTER_MOLDS_FILL`, built OFF; `tools/omr/staged/letter_molds.py`, `gather.gather_letter_mold_page`
+/ `gather_letter_mold_fills`, `adjudicators/text._letter_mold_words`).
+
+Controls built from REAL page pixels (CLAUDE.md rule 7): Litolff imslp575951 (full size), the 12-26 night pages, cut to five windows with the page's
+own held ink and reading places, and molds built from this score's own clean copies (`data_letter_molds_2710.npz`, made by the lane's
+`make_fixture.py`):
+  sf    -- p9 Flute bar 283: the "sf" Sean's truth names, which the readers wrote nothing for (lost -> read right);
+  cresc -- p1 Violin I bar 34: the "cresc." Sean's truth names, lost (read right);
+  vcl   -- p5 the "Vcl." printed between two staves (a part name: never written as a word, page fact 2026-12-19);
+  head  -- p3 system 0 staff 1 bar 13: a head with its stem, which an earlier build read as a "p" before the detector's note boxes held their ink;
+  ffpart -- p3 Clarinet bar 94: a printed ff whose first f alone fits the f mold (a piece of a larger mark).
+Each rule and each never has a test that fails without it.
+"""
+import json
+import pathlib
+
+import numpy as np
+import pytest
+
+from tools.omr.staged import gather as G
+from tools.omr.staged import letter_molds as LM
+from tools.omr.staged.record import Log, Q, Subject
+
+DATA = pathlib.Path(__file__).with_name("data_letter_molds_2710.npz")
+
+
+@pytest.fixture(scope="module")
+def fx():
+    z = np.load(DATA)
+    meta = json.loads(bytes(z["meta"]).decode())
+    molds = {k: z["mold_" + k.replace(":", "_")].astype(np.float32) for k in meta["molds"]}
+    return z, meta, molds
+
+
+def _win(fx, name):
+    z, meta, _m = fx
+    w = meta["windows"][name]
+    H, W = w["shape"]
+    un = lambda a: np.unpackbits(a, count=H * W).reshape(H, W).astype(bool)
+    staves = {tuple(int(t) for t in k.split("/")): v for k, v in w["staves"].items()}
+    cells = {tuple(int(t) for t in k.split("/")): v for k, v in w["cells"].items()}
+    wib = {tuple(int(t) for t in k.split("/")): v for k, v in w["words_in_bar"].items()}
+    dib = {tuple(int(t) for t in k.split("/")): v for k, v in w["dynamics_in_bar"].items()}
+    return dict(ink=un(z["w_%s_ink" % name]), held=un(z["w_%s_held" % name]), read=un(z["w_%s_read" % name]), staves=staves, cells=cells,
+                wib=wib, dib=dib, meta=w)
+
+
+def _fills(fx, w, *, held=None, read=None, molds=None, u0=LM.FREE_SHARE_MIN):
+    return LM.page_fills(w["ink"], w["held"] if held is None else held, w["read"] if read is None else read, w["staves"], w["cells"],
+                         fx[2] if molds is None else molds, u0=u0)
+
+
+def _at(fills, box, kind=None):
+    def ov(b):
+        return min(b[2], box[2]) - max(b[0], box[0]) > 0 and min(b[3], box[3]) - max(b[1], box[1]) > 0
+    return [f for f in fills if ov(f["box"]) and (kind is None or f["kind"] == kind)]
+
+
+def _local(w, box):
+    ox, oy = w["meta"]["origin"]
+    return [box[0] - ox, box[1] - oy, box[2] - ox, box[3] - oy]
+
+
+# ── the switch ───────────────────────────────────────────────────────────────
+
+def test_switch_is_off_unset_and_allow_list(monkeypatch):
+    monkeypatch.delenv(LM.ENV, raising=False)
+    assert not LM.enabled()
+    for v in ("", "0", "no", "off", "ture"):
+        monkeypatch.setenv(LM.ENV, v)
+        assert not LM.enabled()
+    for v in ("1", "true", "yes", "on", "ON"):
+        monkeypatch.setenv(LM.ENV, v)
+        assert LM.enabled()
+
+
+def test_unset_gather_steps_file_nothing(monkeypatch):
+    monkeypatch.delenv(LM.ENV, raising=False)
+    log = Log()
+    st = LM.LetterMoldState()
+    assert G.gather_letter_mold_page(log, 0, np.zeros((50, 50), np.uint8), st) == 0
+    assert G.gather_letter_mold_fills(log, st) == 0
+    assert not list(log.all_rows())
+
+
+# ── the rule: read whole from its own ink, in this score's own type ─────────
+
+def test_lost_sf_is_read_whole_from_its_own_ink(fx):
+    w = _win(fx, "sf")
+    hit = _at(_fills(fx, w), _local(w, w["meta"]["fill"]), "dynamic")
+    assert [f["text"] for f in hit if "stop" not in f] == ["sf"]
+    f = hit[0]
+    assert f["U"] >= LM.FREE_SHARE_MIN and f["R"] >= LM.R_MIN and f["O"] <= LM.O_MAX
+
+
+def test_lost_cresc_is_read_whole_and_spelled_as_its_copies(fx):
+    w = _win(fx, "cresc")
+    hit = [f for f in _at(_fills(fx, w), _local(w, w["meta"]["fill"]), "word") if "stop" not in f]
+    assert [LM.fold(f["text"]) for f in hit] == ["cresc"]
+    assert fx[1]["molds"]["word:cresc"]["spelling"] == "cresc."       # written as the score's own copies were read, never made up
+
+
+def test_no_mold_of_its_shape_no_fill(fx):
+    """In this score's own type: with the sf mold taken away the same ink is read as nothing (or as another of the score's shapes, never sf)."""
+    w = _win(fx, "sf")
+    molds = {k: v for k, v in fx[2].items() if k != "dyn:sf"}
+    assert not [f for f in _at(_fills(fx, w, molds=molds), _local(w, w["meta"]["fill"]), "dynamic") if f["text"] == "sf" and "stop" not in f]
+
+
+# ── the cut: at least three quarters of its ink held by no claim ────────────
+
+def test_ink_held_by_a_claim_is_not_free(fx):
+    """Hold a third of the sf's ink (as a claim row would) and the fill falls under the cut -- the 0.75 cut refuses it."""
+    w = _win(fx, "sf")
+    b = [int(v) for v in _local(w, w["meta"]["fill"])]
+    held = w["held"].copy()
+    cut = b[0] + (b[2] - b[0]) // 3
+    held[b[1]:b[3], b[0]:cut] |= w["ink"][b[1]:b[3], b[0]:cut]
+    only_sf = {"dyn:sf": fx[2]["dyn:sf"]}
+    assert [f["text"] for f in _at(_fills(fx, w, molds=only_sf), b, "dynamic") if "stop" not in f] == ["sf"]
+    assert not [f for f in _at(_fills(fx, w, held=held, molds=only_sf), b, "dynamic") if "stop" not in f]
+
+
+def test_the_cut_only_narrows(fx):
+    """A lower cut reads at least what the 0.75 cut reads; the cut is ours and may only narrow."""
+    w = _win(fx, "sf")
+    hi = {(f["text"], tuple(f["box"])) for f in _fills(fx, w) if "stop" not in f}
+    lo = {(f["text"], tuple(f["box"])) for f in _fills(fx, w, u0=0.6) if "stop" not in f}
+    assert hi <= lo
+
+
+# ── the nevers ───────────────────────────────────────────────────────────────
+
+def test_never_over_a_reading(fx):
+    w = _win(fx, "sf")
+    b = [int(v) for v in _local(w, w["meta"]["fill"])]
+    read = w["read"].copy()
+    read[b[1]:b[3], b[0]:b[2]] = True                                  # the page reader read a dynamic at this place
+    assert [f["text"] for f in _at(_fills(fx, w), b, "dynamic") if "stop" not in f] == ["sf"]
+    assert not [f for f in _at(_fills(fx, w, read=read), b, "dynamic") if "stop" not in f]
+    part = w["read"].copy()                                             # a reading over half of it (a lower cut lets it be found): stopped, its why named
+    part[b[1]:b[3], b[0]:b[0] + (b[2] - b[0]) // 2] = True
+    stopped = [f for f in LM.page_fills(w["ink"], np.zeros_like(w["held"]), part, w["staves"], w["cells"], {"dyn:sf": fx[2]["dyn:sf"]}, u0=0.2)
+               if f["kind"] == "dynamic" and _at([f], b)]
+    assert stopped and all(f.get("stop") == "over_a_reading" for f in stopped)
+
+
+def test_never_a_second_copy_of_a_word_in_the_bar(fx):
+    w = _win(fx, "cresc")
+    fills = [f for f in _fills(fx, w) if f["kind"] == "word" and "stop" not in f]
+    k = (fills[0]["system"], fills[0]["staff"], fills[0]["cell"])
+    LM.apply_bar_nevers(fills, {k: ["cresc."]}, {})
+    assert fills[0]["stop"] == "second_copy_of_a_word_in_the_bar"
+    fills2 = [f for f in _fills(fx, w) if f["kind"] == "word" and "stop" not in f]
+    LM.apply_bar_nevers(fills2, {}, {})
+    assert "stop" not in fills2[0]
+
+
+def test_never_a_second_copy_of_a_dynamic_read_in_the_bar(fx):
+    w = _win(fx, "sf")
+    fills = [f for f in _at(_fills(fx, w), _local(w, w["meta"]["fill"]), "dynamic") if "stop" not in f]
+    k = (fills[0]["system"], fills[0]["staff"], fills[0]["cell"])
+    LM.apply_bar_nevers(fills, {}, {k: ["sf"]})
+    assert fills[0]["stop"] == "second_copy_of_a_dynamic_read_in_the_bar"
+
+
+def test_never_a_shape_with_fewer_than_three_clean_copies(fx):
+    three = [(c.astype(np.float32), (0, [0, 0, 1, 1], "sf")) for c in fx[0]["three_sf"]]
+    assert "dyn:sf" in LM.build_molds({"dyn:sf": three})
+    assert "dyn:sf" not in LM.build_molds({"dyn:sf": three[:2]})
+
+
+def test_never_a_dot(fx):
+    three = [(c.astype(np.float32), (0, [0, 0, 1, 1], ".")) for c in fx[0]["three_sf"]]
+    assert "dot" not in LM.build_molds({"dot": three})
+
+
+def test_never_a_piece_of_a_larger_mark(fx):
+    """Litolff p3 Clarinet bar 94: the f mold fits the first f of a printed ff whose second f stands free a letter's gap away -- a piece of a larger
+    mark, never filled. Without the never (BESIDE_MAX lifted) the piece is filled as "f"."""
+    w = _win(fx, "ffpart")
+    box = _local(w, w["meta"]["fill"])
+    only_f = {"dyn:f": fx[2]["dyn:f"]}
+    hit = [f for f in _at(_fills(fx, w, molds=only_f), box, "dynamic") if f["text"] == "f"]
+    assert hit and all(f.get("stop") == "part_of_a_larger_mark" for f in hit)
+    assert hit[0]["beside"] > LM.BESIDE_MAX
+    keep = LM.BESIDE_MAX
+    try:
+        LM.BESIDE_MAX = 10.0
+        assert [f["text"] for f in _at(_fills(fx, w, molds=only_f), box, "dynamic") if "stop" not in f] == ["f"]
+    finally:
+        LM.BESIDE_MAX = keep
+
+
+def test_a_whole_mark_alone_is_not_a_piece(fx):
+    """The lost sf of Litolff p9 Flute bar 283 has nothing letter-sized beside it."""
+    w = _win(fx, "sf")
+    hit = [f for f in _at(_fills(fx, w), _local(w, w["meta"]["fill"]), "dynamic") if "stop" not in f]
+    assert hit and hit[0]["beside"] <= LM.BESIDE_MAX
+
+
+def test_never_a_part_name(fx):
+    """The "Vcl." between two staves matches its mold (four clean copies) but a part name is never written as a word."""
+    w = _win(fx, "vcl")
+    hit = _at(_fills(fx, w), _local(w, w["meta"]["fill"]), "word")
+    assert hit and all(f.get("stop") == "part_name_or_tempo_word" for f in hit if LM.fold(f["text"]) == "vcl")
+
+
+def test_the_detectors_note_boxes_hold_their_ink(fx):
+    """GATHER `_lm_held`: the ink inside the detector's head, stem, beam, flag, rest, accidental ... boxes is held. Without that hold the head
+    with its stem on Litolff p3 reads as a "p"; with it, nothing is read there."""
+    w = _win(fx, "head")
+    log = Log()
+    for g in w["meta"]["glyph_boxes"]:
+        log.observe(Subject.from_key(g["subject"]), Q.GLYPH_BOX, g["value"], reader="detector", frame="page", category=g.get("category"),
+                    bbox_page_px=g["bbox_page_px"])
+    page = Subject.from_key(w["meta"]["glyph_boxes"][0]["subject"]).page
+    nb = G._lm_held(log, page, w["ink"], np.where(w["ink"], 0, 255).astype(np.uint8), w["staves"], w["cells"])
+    box = _local(w, w["meta"]["invented_at"])
+    H, W = w["meta"]["shape"]
+    before = np.unpackbits(fx[0]["w_head_held_without_note_boxes"], count=H * W).reshape(H, W).astype(bool)   # held as the build before the hold
+    without = _at(_fills(fx, w, held=before), box, "dynamic")
+    assert [f["text"] for f in without if "stop" not in f] == ["p"]           # the invention, without the hold
+    assert not [f for f in _at(_fills(fx, w, held=before | nb), box, "dynamic") if "stop" not in f]
+    assert not [f for f in _at(_fills(fx, w), box, "dynamic") if "stop" not in f]
+
+
+# ── ADJUDICATE: a filled word is written GUESSED, never over this staff's own reading ──
+
+CELL = "cell/1/0/2/34"                     # Litolff p1 Violin I bar 34, where the lost "cresc." was found (the "cresc" window)
+CRESC_BOX = [926.0, 5825.0, 1134.0, 5882.0]
+
+
+def _word_ev(*rows):
+    from tools.omr.staged import adjudicate, adjudicators  # noqa: F401
+    from tools.omr.staged.record import READERS
+    log = Log()
+    cell = Subject.from_key(CELL)
+    for value, sub, kw in rows:
+        if sub == "fill":
+            log.observe(cell, Q.LETTER_MOLD_FILL, value, reader=READERS.LETTER_MOLDS, frame="page", kind="word", owner=CELL, **kw)
+        else:
+            log.observe(Subject.from_key(sub), Q.DIRECTION_WORD, value, reader=READERS.SURYA, frame="page", **kw)
+    return adjudicate.Evidence(log, cell, adjudicate.REGISTRY[Q.DIRECTION])
+
+
+def test_adjudicate_writes_a_filled_word_guessed(monkeypatch):
+    from tools.omr.staged.adjudicators import text as T
+    monkeypatch.setenv(LM.ENV, "1")
+    out = T._letter_mold_words(_word_ev(("cresc.", "fill", dict(bbox_page_px=CRESC_BOX, free_share=0.95))), "staff/1/0/2", [])
+    assert [(g["text"], g["rule"]) for g in out] == [("cresc.", "letter_mold")]
+    assert out[0]["guess_candidates"] == [{"value": "cresc.", "support": 0.95}]          # one candidate, carried (written blue)
+    monkeypatch.delenv(LM.ENV)
+    assert T._letter_mold_words(_word_ev(("cresc.", "fill", dict(bbox_page_px=CRESC_BOX))), "staff/1/0/2", []) == []
+
+
+def test_adjudicate_never_a_second_copy_of_a_word_in_the_bar(monkeypatch):
+    from tools.omr.staged.adjudicators import text as T
+    monkeypatch.setenv(LM.ENV, "1")
+    ev = _word_ev(("cresc.", "fill", dict(bbox_page_px=CRESC_BOX)), ("cresc.", "glyph/1/0/2/34/9", dict(bbox_page_px=[1500.0, 5825.0, 1700.0, 5882.0])))
+    assert T._letter_mold_words(ev, "staff/1/0/2", []) == []
+    guessed = [{"text": "cresc.", "box": [1500.0, 5825.0, 1700.0, 5882.0]}]               # an echo already guessed it in this bar
+    assert T._letter_mold_words(_word_ev(("cresc.", "fill", dict(bbox_page_px=CRESC_BOX))), "staff/1/0/2", guessed) == []
+
+
+def test_adjudicate_never_pizz_on_a_staff_not_known_to_be_strings(monkeypatch):
+    from tools.omr.staged.adjudicators import text as T
+    monkeypatch.setenv(LM.ENV, "1")
+    assert T._letter_mold_words(_word_ev(("pizz.", "fill", dict(bbox_page_px=CRESC_BOX))), "staff/1/0/2", []) == []
+
+
+# ── the fill's own letter boxes: covered, and what they spell sets READ or GUESSED ──
+
+def test_the_letter_boxes_on_a_fills_ink_spell_it_or_not():
+    """Litolff p5 Bassoon bar 146 (the lost p the mold reads): the detector boxed its ink three times from two crops -- p, p and f. The same ink named
+    two ways spells nothing (GUESSED); an sf boxed s then f spells sf (READ by 2.694's bar)."""
+    bassoon = [([1199, 1403, 1259, 1467], "p"), ([1199, 1406, 1260, 1468], "p"), ([1199, 1406, 1260, 1467], "f")]
+    assert LM.boxes_spell(bassoon) == "?"
+    assert LM.boxes_spell(bassoon[:2]) == "p"                              # one place drawn twice counts once
+    assert LM.boxes_spell([([12, 0, 22, 10], "f"), ([0, 0, 10, 10], "s")]) == "sf"
+    assert LM.boxes_spell([([0, 0, 10, 10], "")]) == ""
+    assert G._lm_letter(["dynamicP", 7, 997, 264, 295]) == "p" and G._lm_letter("dynamicF") == "f" and G._lm_letter("noteheadBlackOnLine") == ""
+
+
+def test_gather_files_the_fill_guessed_and_hands_the_dynamic_on(fx, monkeypatch):
+    """GATHER `gather_letter_mold_fills` on the real p9 Flute bar 283 look, molds from three real sf copies: one `Q.LETTER_MOLD_FILL` (GUESSED, its
+    owner bar), and a `Q.DYNAMIC_PAGE_READ` of reader letter_molds covering the detector letter box on its ink (level READ only if the boxes spell it)."""
+    from tools.omr.staged.record import READERS
+    monkeypatch.setenv(LM.ENV, "1")
+    w = _win(fx, "sf")
+    page = w["meta"]["page"]
+    st = LM.LetterMoldState()
+    st.copies = {"dyn:sf": [(c.astype(np.float32), (page, [0, 0, 1, 1], "sf")) for c in fx[0]["three_sf"]]}
+    st.pages = [LM.PageLook(page=page, shape=w["ink"].shape, ink_bits=LM.pack(w["ink"]), held_bits=LM.pack(w["held"]), read_bits=LM.pack(w["read"]),
+                            staves=w["staves"], cells=w["cells"], words_in_bar={}, dynamics_in_bar={})]
+    b = _local(w, w["meta"]["fill"])
+    (sy, stf, ce), = [k for k, v in w["cells"].items() if v[0] <= (b[0] + b[2]) / 2 < v[2] and k[1] == max(s for (_y, s) in w["staves"] if w["staves"][(_y, s)][0] < b[1])]
+    log = Log()
+    log.observe(Subject.from_key("glyph/%d/%d/%d/%d/99" % (page, sy, stf, ce)), Q.DYNAMIC_LETTER, "dynamicF", reader=READERS.DETECTOR, frame="page",
+                bbox_page_px=[(b[0] + b[2]) / 2 - 10, b[1] + 5, (b[0] + b[2]) / 2 + 30, b[3] - 5])
+    assert G.gather_letter_mold_fills(log, st) == 1
+    fill, = [r for r in log.all_rows() if getattr(r, "quantity", None) == Q.LETTER_MOLD_FILL and hasattr(r, "value")]
+    assert fill.value == "sf" and fill.detail["standing"] == "GUESSED" and fill.detail["owner"] == "cell/%d/%d/%d/%d" % (page, sy, stf, ce)
+    pr, = [r for r in log.all_rows() if getattr(r, "quantity", None) == Q.DYNAMIC_PAGE_READ]
+    assert pr.reader == READERS.LETTER_MOLDS and pr.detail["letters"] == ["glyph/%d/%d/%d/%d/99" % (page, sy, stf, ce)]
+    assert pr.detail["boxes_say"] == "f" and pr.detail["level"] == "guessed"   # one f box does not spell sf

@@ -1737,7 +1737,7 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     if echo:
         out["guessed_words"] = list(out.get("guessed_words") or []) + echo
     # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, built OFF): a word the readers left unread, read whole from its own ink by this score's own mold.
-    molded = _letter_mold_words(ev, mine, [g["box"] for g in (out.get("guessed_words") or []) if g.get("box")])
+    molded = _letter_mold_words(ev, mine, list(out.get("guessed_words") or []))
     if molded:
         out["guessed_words"] = list(out.get("guessed_words") or []) + molded
     return out
@@ -1861,22 +1861,28 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
     return out
 
 
-def _letter_mold_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
+def _letter_mold_words(ev: Evidence, mine: str, guessed: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF; the rule in `letter_molds`' module doc). A word GATHER read whole from its own ink by
     this score's own mold (`Q.LETTER_MOLD_FILL`, kind `word`, observed: every GATHER never held) in THIS bar of THIS staff is that word, GUESSED (blue,
-    carrying its one candidate and the fit). NEVER where this staff READ a word at that place or a guess already stands there; never `pizz.` / `arco`
-    on a staff not known to be strings (Sean 2026-12-12); never a technique word on a staff of another family (`_held_back`)."""
+    carrying its one candidate and the fit). NEVER where this staff READ a word at that place or a guess already stands there; never a second copy of
+    a word in the bar (the same word read on this staff in this bar, or already guessed here -- an echo, a near miss); never `pizz.` / `arco` on a
+    staff not known to be strings (Sean 2026-12-12); never a technique word on a staff of another family (`_held_back`). `guessed` = the bar's
+    guessed words so far (`_unread_line_extras`)."""
     from .. import letter_molds as LM
     from .. import word_near_miss as WN
     if not LM.enabled():
         return []
     system = ev.subject.at(Kind.SYSTEM)
     cell_key = ev.subject.at(Kind.CELL).to_key()
+    taken = [g["box"] for g in guessed if g.get("box")]
+    texts = {LM.fold(t) for g in guessed for t in [str(g.get("text") or "")] + str(g.get("text") or "").split() if t}
     read = []
     for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
         bb = (w.detail or {}).get("bbox_page_px")
         if isinstance(bb, (list, tuple)) and len(bb) == 4 and isinstance(w.value, str) and w.value.strip() and w.subject.at(Kind.STAFF).to_key() == mine:
             read.append([float(v) for v in bb])
+            if w.subject.kind == Kind.GLYPH and w.subject.cell == ev.subject.cell:
+                texts |= {LM.fold(t) for t in [w.value] + w.value.split() if t}
     out: List[Dict[str, Any]] = []
     staff = ev.subject.at(Kind.STAFF)
     family = None
@@ -1892,6 +1898,8 @@ def _letter_mold_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]
             return min(b[3], o[3]) > max(b[1], o[1]) and min(b[2], o[2]) - max(b[0], o[0]) >= UNREAD_OWN_WORD_X_SHARE * (b[2] - b[0])
         if any(_over(o) for o in read) or any(_over(t) for t in taken):
             continue                                       # this staff's own READ word, or a guess, stands there
+        if LM.fold(str(r.value)) in texts:
+            continue                                       # a second copy of a word in the bar
         if WN.is_string_only_word(str(r.value)):
             if family is None:
                 family = _staff_family(ev, staff) or _staff_family_by_part(ev, staff) or ""
@@ -1900,6 +1908,7 @@ def _letter_mold_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]
         if _held_back(ev, {"text": str(r.value)}) is not None:
             continue                                       # a technique word of another family
         taken = list(taken) + [b]
+        texts.add(LM.fold(str(r.value)))
         out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [], "text": str(r.value),
                     "witness": {"row": r.id, "mold": d.get("mold"), "copies": d.get("copies"), "free_share": d.get("free_share"), "R": d.get("R"),
                                 "cut": d.get("cut")},

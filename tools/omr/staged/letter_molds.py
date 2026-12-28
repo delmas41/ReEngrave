@@ -17,8 +17,12 @@ sized by the local staff space), and it is accepted only if at least three quart
 register, the readers' own letter claims and 2.707's meter and word claims among them).
 NEVER: over a reading (a quarter of its ink inside a reading's own place); a second copy of a word in the bar (the same word already read, echoed or
 filled on that staff in that bar), or of a dynamic the page reader read there; a shape with fewer than three clean copies; a dot (no dot mold is made,
-and a wedge mold only takes ink, it writes nothing); a part name or a tempo word (as the ink echo: their staff is not settled by their place, page facts
-2026-12-19); a word whose staff cannot be told.
+and a wedge mold only takes ink, it writes nothing); a piece of a larger mark (letter-sized ink no reader holds within a letter's gap beside it on its
+line: the f of an mf, the first p of a pp a barline cuts, one f of an ff -- the lane's dry run, 2026-12-27); a part name or a tempo word (as the ink
+echo: their staff is not settled by their place, page facts 2026-12-19); a word whose staff cannot be told. Every number in a never that refuses is
+ours and may only narrow: `FREE_SHARE_MIN`, `READ_MAX`, `BESIDE_MAX`.
+NEVER over a reading includes the detector's note, rest and sign boxes: the ink inside them is held (`gather._lm_held`; a head with its stem fits a p).
+A detector letter box the page reader wrote nothing for is NOT a reading: it is the case this rule exists for.
 
 READ OR GUESSED ([4.1], [4.6], [4.7]): GUESSED (blue, carrying its candidate). The three-quarters cut is OURS, measured on two plates (a number tuned on
 our plates may only NARROW until another publisher confirms it); a mold match is one witness, the mark's own ink, with nothing in the bar to confirm a
@@ -67,6 +71,13 @@ R_MIN, WORD_R_SLACK = 0.80, 0.05
 O_MAX = 0.25
 #: never over a reading: at most this share of the shape's ink inside a reading's own place
 READ_MAX = 0.25
+#: never a piece of a larger mark: letter-sized ink no reader holds, within this many spaces beside the fill on its own line (a letter's gap) ...
+BESIDE_GAP = 0.6
+#: ... more than this share of the fill's own ink means the mold found only part of the mark (the f of an mf, the first p of a pp cut by a
+#: barline, one f of an ff). Ours, set on two plates (partial marks 0.18-0.23, real fills at most 0.05): it may only narrow
+BESIDE_MAX = 0.10
+#: a piece beside it is letter-sized when no taller than this many times the fill's own height (a stem, a beam, a slur is not a letter)
+BESIDE_TALL = 1.3
 #: the scan window: from this many spaces above the top line to this many under the bottom line, the bar's box widened this many spaces
 SCAN_ABOVE, SCAN_BELOW, SCAN_SIDE = 2.0, 3.5, 1.0
 #: a shape in the gap above a staff is the upper staff's only where the upper staff's bottom line is this near (spaces)
@@ -272,6 +283,20 @@ def _parts(mold: np.ndarray) -> Tuple[np.ndarray, np.ndarray, float, float]:
     return M.astype(np.float32), sur, float(M.sum()), max(1.0, float(sur.sum()))
 
 
+def _at_places(F: np.ndarray, T: np.ndarray, norm: float, where: np.ndarray, dense: int = 96) -> np.ndarray:
+    """`matchTemplate(F, T, TM_CCORR) / norm`, computed only at the places `where` marks (zero elsewhere): the same numbers, without the whole map
+    when few places are asked (more than `dense`: the whole map)."""
+    import cv2
+    ys, xs = np.nonzero(where)
+    if len(ys) > dense:
+        return cv2.matchTemplate(F, T, cv2.TM_CCORR) / norm
+    out = np.zeros(where.shape, np.float32)
+    h, w = T.shape
+    for y, x in zip(ys.tolist(), xs.tolist()):
+        out[y, x] = float((F[y:y + h, x:x + w] * T).sum()) / norm
+    return out
+
+
 def find(P: np.ndarray, Q: np.ndarray, molds: Dict[str, np.ndarray], *, u0: float = FREE_SHARE_MIN, max_shapes: int = MAX_SHAPES,
          parts_cache: Optional[Dict[Tuple[str, float], Any]] = None) -> List[Dict[str, Any]]:
     """Fit the molds to one window, greedily. `P` = the page ink (float 0/1, NORM px a space); `Q` = the ink another mark holds or a reading's place
@@ -282,9 +307,13 @@ def find(P: np.ndarray, Q: np.ndarray, molds: Dict[str, np.ndarray], *, u0: floa
     Q = Q.copy()
     kept: List[Dict[str, Any]] = []
     cache = parts_cache if parts_cache is not None else {}
+    Rs: Dict[Tuple[str, float], Any] = {}                 # R reads the page ink only: one map per mold and size for the whole window
     for _ in range(max_shapes):
         best = None
         F = P * (1 - Q)
+        free = float(F.sum())
+        I = cv2.integral(F, sdepth=cv2.CV_64F)              # the free ink under every rectangle: U * ink can never exceed it (exact bound)
+        boxes: Dict[Tuple[int, int], Any] = {}
         for k, mold in molds.items():
             wk = k.startswith("word:")
             for s in (WORD_SCALES if wk else SCALES):
@@ -295,14 +324,21 @@ def find(P: np.ndarray, Q: np.ndarray, molds: Dict[str, np.ndarray], *, u0: floa
                     Md = cv2.dilate(M.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)
                     cache[key] = (M, sur, nm, ns, 1 - Md)
                 M, sur, nm, ns, notM = cache[key]
-                if M.shape[0] > P.shape[0] or M.shape[1] > P.shape[1]:
-                    continue
-                R = cv2.matchTemplate(P, M, cv2.TM_CCORR) / nm
-                ok = R >= (R_MIN - WORD_R_SLACK if wk else R_MIN)
+                if M.shape[0] > P.shape[0] or M.shape[1] > P.shape[1] or free < u0 * nm:
+                    continue                                 # the window has too little free ink for this shape anywhere (exact: U <= free / ink)
+                h2, w2 = M.shape
+                if (h2, w2) not in boxes:
+                    boxes[(h2, w2)] = I[h2:, w2:] - I[:-h2, w2:] - I[h2:, :-w2] + I[:-h2, :-w2]
+                cand = boxes[(h2, w2)] >= u0 * nm - 1e-6
+                if not cand.any():
+                    continue                                 # nowhere is there enough free ink under the shape
+                if key not in Rs:                            # R at every place that can pass (the free ink only shrinks as shapes are taken)
+                    Rs[key] = _at_places(P, M, nm, cand)
+                R = Rs[key]
+                ok = cand & (R >= (R_MIN - WORD_R_SLACK if wk else R_MIN))
                 if not ok.any():
                     continue
-                O = cv2.matchTemplate(F, sur, cv2.TM_CCORR) / ns
-                U = cv2.matchTemplate(F, M, cv2.TM_CCORR) / nm
+                O, U = _at_places(F, sur, ns, ok), _at_places(F, M, nm, ok)
                 ok &= (O <= O_MAX) & (U >= u0)
                 if kept and ok.any():
                     h2, w2 = M.shape
@@ -313,7 +349,7 @@ def find(P: np.ndarray, Q: np.ndarray, molds: Dict[str, np.ndarray], *, u0: floa
                         ok &= (ix * iy) <= 0.3 * min(h2 * w2, e["h"] * e["w"])
                 if not ok.any():
                     continue
-                N = cv2.matchTemplate(F, notM, cv2.TM_CCORR)
+                N = _at_places(F, notM, 1.0, ok)
                 sc = np.where(ok, R * nm * U - N, -1e9)
                 j = np.unravel_index(int(np.argmax(sc)), sc.shape)
                 if sc[j] > -1e8 and (best is None or sc[j] > best["score"]):
@@ -415,6 +451,33 @@ def word_category(text: str) -> Optional[str]:
     return getattr(hit, "category", None) if hit is not None else None
 
 
+def beside_share(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, box: Sequence[float], sp: float) -> float:
+    """The letter-sized ink no reader holds that stands within a letter's gap (`BESIDE_GAP` spaces) left or right of a fill on its own line, as a
+    share of the fill's own free ink: each piece of free ink reaching into that gap counts where it is letter-sized (no taller than `BESIDE_TALL`
+    times the fill, inside the fill's line give or take a quarter of its height, at most three spaces wide). Ink, never a box. Pure."""
+    import cv2
+    H, W = ink.shape
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    h = max(1, y1 - y0)
+    g = max(1, int(round(BESIDE_GAP * sp)))
+    m = int(3 * sp)
+    X0, Y0, X1, Y1 = max(0, x0 - g - m), max(0, y0 - m), min(W, x1 + g + m), min(H, y1 + m)
+    if X1 <= X0 or Y1 <= Y0:
+        return 0.0
+    free = (ink[Y0:Y1, X0:X1] & ~held[Y0:Y1, X0:X1] & ~readm[Y0:Y1, X0:X1]).astype(np.uint8)
+    _n, lab, stats, _c = cv2.connectedComponentsWithStats(free, 8)
+    own = int(free[max(0, y0 - Y0):y1 - Y0, max(0, x0 - X0):x1 - X0].sum())
+    tot = 0
+    for a_, b_ in ((x0 - g, x0), (x1, x1 + g)):
+        sl = lab[max(0, y0 - Y0):max(0, y1 - Y0), max(0, a_ - X0):max(0, b_ - X0)]
+        for i in set(np.unique(sl).tolist()) - {0}:
+            _cx, cy, cw, ch, _ca = stats[i]
+            top, bot = cy + Y0, cy + ch + Y0
+            if ch <= BESIDE_TALL * h and top >= y0 - 0.25 * h and bot <= y1 + 0.25 * h and cw <= 3 * sp:
+                tot += int((sl == i).sum())
+    return tot / max(1, own)
+
+
 def page_fills(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]],
                cells: Dict[Tuple[int, int, int], Sequence[float]], molds: Dict[str, np.ndarray], *, u0: float = FREE_SHARE_MIN) -> List[Dict[str, Any]]:
     """Every shape the molds fit on one page, in every bar of every staff, with its owner staff and bar (module doc). `ink` = page ink; `held` = ink
@@ -456,6 +519,9 @@ def page_fills(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, staves: Dic
                 continue                                     # found again from the bar its centre is in
             if inread > READ_MAX:
                 f["stop"] = "over_a_reading"
+            f["beside"] = round(beside_share(ink, held, readm, bx, sp), 3)
+            if f["beside"] > BESIDE_MAX:
+                f.setdefault("stop", "part_of_a_larger_mark")
             members = sorted(st for (a, st) in staves if a == sy)
             if kind == "word" and is_above_staff_word(text):
                 below = [st for st in members if cy < staves[(sy, st)][0]]
@@ -481,6 +547,24 @@ def page_fills(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, staves: Dic
             continue
         keep.append(f)
     return sorted(keep, key=lambda f: (f["system"], f["staff"], f["box"][0]))
+
+
+def boxes_spell(letters: Sequence[Tuple[Sequence[float], str]]) -> str:
+    """What the detector's letter boxes on a fill's ink spell, left to right: one letter per place (a box another crop of the same ink drew again --
+    overlapping a kept box by half -- counts once). `letters` = [(box, letter)]; a box naming no letter spells nothing. Pure."""
+    kept: List[Tuple[List[float], str]] = []
+    for bb, ch in sorted(letters, key=lambda t: t[0][0]):
+        if not ch:
+            continue
+        b = [float(v) for v in bb]
+        same = [k for k in kept if min(b[2], k[0][2]) - max(b[0], k[0][0]) > 0.5 * min(b[2] - b[0], k[0][2] - k[0][0])
+                and min(b[3], k[0][3]) - max(b[1], k[0][1]) > 0.5 * min(b[3] - b[1], k[0][3] - k[0][1])]
+        if same:
+            if same[0][1] != ch:
+                return "?"                                   # two crops name the same ink differently: the boxes do not spell it
+            continue
+        kept.append((b, ch))
+    return "".join(ch for _b, ch in kept)
 
 
 def apply_bar_nevers(fills: List[Dict[str, Any]], words_in_bar: Dict[Tuple[int, int, int], List[str]],

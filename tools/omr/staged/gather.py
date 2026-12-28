@@ -16544,6 +16544,9 @@ def gather_text_word_echo_claims(log: Log, p: int, binary: Any, *, progress: boo
 
 #: ROADMAP 2.710: claim owners whose rectangle-only rows hold only their OWN ink (bare staff-line runs left out): text and the header numerals
 _LM_TEXT_OWNERS = ("meter", "word", "dynamic", "label", "text", "direction")
+#: ROADMAP 2.710: detector classes (SMuFL name prefixes) whose box marks a note's part, a rest, a sign or an articulation: the ink inside is held
+_LM_NOTE_BOXES = ("notehead", "stem", "beam", "flag", "rest", "accidental", "augmentationDot", "ledgerLine", "artic", "fermata", "ornament",
+                  "arpeggiato", "tremolo", "repeatDot")
 
 
 def _lm_held(log: Log, p: int, ink: Any, binary: Any, staves: Dict[Tuple[int, int], List[float]],
@@ -16613,6 +16616,17 @@ def _lm_held(log: Log, p: int, ink: Any, binary: Any, staves: Dict[Tuple[int, in
                 x1, y1 = min(W, int(math.ceil(rect[2]))), min(H, int(math.ceil(rect[3])))
                 if x1 > x0 and y1 > y0:
                     held[y0:y1, x0:x1] |= ink[y0:y1, x0:x1]
+    # a mark the detector boxed as a note's part, a rest, a sign or an articulation holds the ink inside its box (the echo's own never, 2.588 r4: a
+    # word is never written over a head, flag, rest or accidental); a box only says where that mark was seen -- the ink inside it is what is held
+    for g in log.rows(Q.GLYPH_BOX, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        gv = g.value
+        nm = str(gv[0]) if isinstance(gv, (list, tuple)) and gv else ""
+        bb = (g.detail or {}).get("bbox_page_px")
+        if nm.startswith(_LM_NOTE_BOXES) and isinstance(bb, (list, tuple)) and len(bb) == 4:
+            x0, y0 = max(0, int(bb[0])), max(0, int(bb[1]))
+            x1, y1 = min(W, int(math.ceil(bb[2]))), min(H, int(math.ceil(bb[3])))
+            if x1 > x0 and y1 > y0:
+                held[y0:y1, x0:x1] |= ink[y0:y1, x0:x1]
     spans: Dict[Tuple[int, int], Tuple[int, int]] = {}
     for (sy, st, _c), cb in cells.items():
         a, b = spans.get((sy, st), (10 ** 9, -1))
@@ -16639,8 +16653,9 @@ def gather_letter_mold_page(log: Log, p: int, gray: Any, state: Any, *, progress
     """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF), each page, AFTER every claim reader of the page (the page-wide pass, 2.707's text-mark
     claims, the heads, the arcs): this page's clean copies of each dynamic the page reader read (`Q.DYNAMIC_PAGE_READ`), each word the text reader read
     (`Q.DIRECTION_WORD`) and each detector wedge box (a mold that only takes ink), and the page's look for the fill after the page loop -- its ink, the
-    ink its claim rows hold (`_lm_held`), the readings' own places, its staves, bars and the words and dynamics already read in each bar. Files
-    nothing; the copies and the look go on `state` (`letter_molds.LetterMoldState`, memory only). PATH: STAGED GATHER, page raster + rows only (a saved
+    ink its claim rows and the detector's note, rest and sign boxes hold (`_lm_held`), the readings' own places (the page read's dynamics and the text
+    reader's words; a letter box the page reader wrote nothing for is NOT a reading -- it is the case this rule exists for), its staves, bars and the
+    words and dynamics already read in each bar. Files nothing; the copies and the look go on `state` (`letter_molds.LetterMoldState`, memory only). PATH: STAGED GATHER, page raster + rows only (a saved
     slice can be re-read with it). Returns the number of copies kept."""
     import numpy as np
     from . import letter_molds as LM
@@ -16682,16 +16697,9 @@ def gather_letter_mold_page(log: Log, p: int, gray: Any, state: Any, *, progress
         reads.append({"kind": "words", "text": str(r.value), "bbox": [float(v) for v in bb]})
         _mark(bb)
         s = r.subject
-        if s.kind == R.Kind.GLYPH:
+        if s.kind == R.Kind.GLYPH:                         # a READ word of this staff and bar (an echo is decided at ADJUDICATE: `_letter_mold_words`)
             for tok in [r.value] + str(r.value).split():
                 words_in_bar.setdefault((s.system, s.staff, s.cell), []).append(tok)
-        for e in d.get("ink_echoes") or ():
-            try:
-                es = Subject.from_key(str(e.get("staff")))
-            except Exception:
-                continue
-            for tok in [r.value] + str(r.value).split():
-                words_in_bar.setdefault((es.system, es.staff, int(e.get("cell", -1))), []).append(tok)
     for g in log.rows(Q.GLYPH_BOX, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
         v = g.value
         nm = str(v[0]) if isinstance(v, (list, tuple)) and v else ""
@@ -16709,12 +16717,18 @@ def gather_letter_mold_page(log: Log, p: int, gray: Any, state: Any, *, progress
     return n
 
 
+def _lm_letter(value: Any) -> str:
+    """ROADMAP 2.710: the letter a detector dynamic-letter class names (`dynamicP` -> `p`); '' for anything else."""
+    v = str(value[0] if isinstance(value, (list, tuple)) and value else value or "")
+    return v[len("dynamic"):].lower() if v.startswith("dynamic") and len(v) == len("dynamic") + 1 else ""
+
+
 def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) -> int:
     """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF), AFTER the page loop: the molds (`letter_molds.build_molds`: a shape with at least three
     clean copies in the pages of this gather call, never a dot) fitted to every bar of every staff of every page (`letter_molds.page_fills`), the
     bar's nevers applied (`letter_molds.apply_bar_nevers`). One `Q.LETTER_MOLD_FILL` row per fitted shape on its SYSTEM: observed (GUESSED) where every
-    never holds, abstained with its `why` where one does not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row of reader `letter_molds` (no letter
-    box of its own; `adjudicate_dynamic` writes it as the page read's, GUESSED where no box spells it); a word is read at ADJUDICATE by
+    never holds, abstained with its `why` where one does not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row of reader `letter_molds` (covering the
+    detector letter boxes whose centre stands on its fitted ink; `adjudicate_dynamic` writes it as the page read's, GUESSED where no box spells it); a word is read at ADJUDICATE by
     `adjudicators/text._letter_mold_words`. Claims nothing. PATH: STAGED GATHER, rows + the pages' looks. Returns the number of fills observed."""
     from . import letter_molds as LM
     if not LM.enabled() or state is None or not state.pages:
@@ -16726,6 +16740,14 @@ def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) ->
     filed = 0
     for look in state.pages:
         p = look.page
+        # the detector's letter boxes on the page (`Q.DYNAMIC_LETTER`): a filled dynamic covers those whose centre stands on its own fitted ink,
+        # as a page read covers its letters -- so the page read speaks for the bar (`dynamic_page_read.bar_reading`) and no letter of the same ink
+        # is read a second time by the per-bar rules
+        letters = []
+        for r in log.rows(Q.DYNAMIC_LETTER, R.page(p), scope=R.Scope.SELF_AND_DESCENDANTS):
+            bb = (r.detail or {}).get("bbox_page_px")
+            if isinstance(bb, (list, tuple)) and len(bb) == 4:
+                letters.append((r.subject.to_key(), [float(t) for t in bb], _lm_letter(r.value)))
         fills = LM.page_fills(look.unpack("ink"), look.unpack("held"), look.unpack("read"), look.staves, look.cells, molds)
         LM.apply_bar_nevers(fills, look.words_in_bar, look.dynamics_in_bar)
         for f in fills:
@@ -16739,14 +16761,22 @@ def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) ->
                 reason = ABSTAIN.OCCUPIED if f["stop"].startswith(("over_a_reading", "second_copy")) else ABSTAIN.OUT_OF_SCOPE
                 log.abstain(ssub, Q.LETTER_MOLD_FILL, reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, reason=reason, why=f["stop"], text=f["text"], **detail)
                 continue
-            row = log.observe(ssub, Q.LETTER_MOLD_FILL, f["text"], reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, standing="GUESSED",
+            log.observe(ssub, Q.LETTER_MOLD_FILL, f["text"], reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, standing="GUESSED",
                               why_guessed="the three-quarters free-ink cut is ours, set on two plates: it may only narrow until another publisher confirms it",
                               **detail)
             filed += 1
             if f["kind"] == "dynamic" and owner:
-                log.observe(ssub, Q.DYNAMIC_PAGE_READ, f["text"], reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, kind="dynamic", letters=[],
-                            bbox_page_px=f["box"], owner=owner, staff=[f["system"], f["staff"]], boxes_say="", source=LM.SOURCE, fill_row=row.id,
-                            free_share=f["U"], space_page_px=f["sp"])
+                b = f["box"]
+                mine = [(k, bb, ch) for k, bb, ch in letters if b[0] <= (bb[0] + bb[2]) / 2 <= b[2] and b[1] <= (bb[1] + bb[3]) / 2 <= b[3]]
+                say = LM.boxes_spell([(bb, ch) for _k, bb, ch in mine])
+                log.observe(ssub, Q.DYNAMIC_PAGE_READ, f["text"], reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, kind="dynamic",
+                            letters=[k for k, _bb, _ch in mine], bbox_page_px=f["box"], owner=owner, staff=[f["system"], f["staff"]], boxes_say=say,
+                            source=LM.SOURCE, free_share=f["U"], space_page_px=f["sp"],
+                            # carried in the shape 2.694's page-read rows use (`level`, `candidates`, `why`): READ only where the detector's own
+                            # letter boxes on the fitted ink spell it letter by letter (2.694's bar for READ), else GUESSED (blue). On a tree
+                            # without 2.694, 2.665's page-read ruling decides: READ where the bar's box rules also spell it, else blue
+                            level="read" if say == f["text"] else "guessed", candidates=[f["text"]],
+                            why="read whole from its own ink by this score's own mold (%s, free share %.2f)" % (f["key"], f["U"]))
             if progress:
                 print(f"  gather letter molds fill p{p} {owner} {f['text']!r} free {f['U']:.2f}")
     return filed
