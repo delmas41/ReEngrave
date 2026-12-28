@@ -18,6 +18,8 @@ import datetime
 import importlib.util
 import json
 import pathlib
+import re
+import subprocess
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -61,6 +63,34 @@ def add(a) -> int:
     return 0
 
 
+_KEYS: dict = {}
+
+
+def _key_at(sheet_dir: pathlib.Path, commit: str):
+    """key.json as it stood at `commit` -- the key the sheets drawn in that commit were drawn from -- or None"""
+    if commit not in _KEYS:
+        rel = (sheet_dir.resolve() / "key.json").relative_to(REPO)
+        try:
+            out = subprocess.run(["git", "show", "%s:%s" % (commit, rel)], cwd=str(REPO), capture_output=True,
+                                 text=True, timeout=60)
+            k = json.loads(out.stdout) if out.returncode == 0 else None
+        except Exception:
+            k = None
+        _KEYS[commit] = {(t["system"], t["staff"], t["cell"]): t for t in k["tiles"]} if k else None
+    return _KEYS[commit]
+
+
+def _shown_marks(sheet_dir: pathlib.Path, r: dict):
+    """the marks the tile he answered showed, read from the key of the sheets he answered; None if not on record"""
+    pl = r["place"]
+    for h in re.findall(r"\b[0-9a-f]{7,40}\b", r.get("sheets") or ""):
+        tiles = _key_at(sheet_dir, h)
+        t = tiles and tiles.get((pl["system"], pl["staff"], pl["cell"]))
+        if t and "mine_marks" in t and t.get("mine_events") == r.get("shown"):
+            return t.get("mine_marks") or ""
+    return None
+
+
 def build(a) -> int:
     key, af = _paths(pathlib.Path(a.sheet_dir))
     rows = [json.loads(l) for l in af.read_text().splitlines() if l.strip()] if af.exists() else []
@@ -74,13 +104,27 @@ def build(a) -> int:
     for pk, r in sorted(last.items()):
         t = by_place[pk]
         n = r["n"]
-        bars.append(dict(place=dict(system=t["system"], staff=t["staff"], cell=t["cell"], bar=t["bar"],
-                                    staff_name=t["staff_name"], cell_box_page_px=t["cell_box_page_px"]),
-                         events=r["events"], marks=r.get("marks"), note=r.get("note"),
-                         # marks (dynamics, words, fermatas, slurs, staccato) are judged from the second sheets on:
-                         # the first sheets showed none and he was not asked about them
-                         kinds_complete=KINDS + ([] if r.get("sheets") == FIRST_SHEETS else ["marks"]),
-                         answer_ref=dict(file=str(af.relative_to(REPO)), sheets=r.get("sheets"), n=n, said=r["said"])))
+        # marks (dynamics, words, fermatas, slurs, staccato) are judged from the second sheets on: the first sheets
+        # showed none and he was not asked about them
+        kinds = KINDS + ([] if r.get("sheets") == FIRST_SHEETS else ["marks"])
+        marks, marks_from = r.get("marks"), None
+        if marks is None and "marks" in kinds:
+            # his answer named no marks, so the marks the tile showed stand ("good" covers the whole tile; a
+            # correction named its marks whenever it changed them). Only the key the sheets were drawn with (as it
+            # stood in the sheets' commit) says what the tile showed: where that is not on record the bar's marks
+            # are unknown, never none.
+            shown = _shown_marks(pathlib.Path(a.sheet_dir), r)
+            if shown is not None:
+                marks, marks_from = shown, "shown on the tile he answered"
+            else:
+                kinds = KINDS
+        row = dict(place=dict(system=t["system"], staff=t["staff"], cell=t["cell"], bar=t["bar"],
+                              staff_name=t["staff_name"], cell_box_page_px=t["cell_box_page_px"]),
+                   events=r["events"], marks=marks, note=r.get("note"), kinds_complete=kinds,
+                   answer_ref=dict(file=str(af.relative_to(REPO)), sheets=r.get("sheets"), n=n, said=r["said"]))
+        if marks_from:
+            row["marks_from"] = marks_from
+        bars.append(row)
     ed = tiles[next(iter(tiles))]["edition"]
     out = REPO / "data" / "hand-truth" / "bars" / ed / ("%d.json" % key["page"])
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -20,7 +20,7 @@
     ]
    },
    "events": "D6+F6/2~",
-   "marks": null,
+   "marks": "",
    "note": "tied in from bar 48 (end of page 2): the chord is held over the page turn",
    "kinds_complete": [
     "notes",
@@ -38,7 +38,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 1,
     "said": "Number 1 should have ties going to it from the previous bar."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -55,7 +56,7 @@
     ]
    },
    "events": "D6+F6/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -73,7 +74,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 2,
     "said": "Tile 2 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -90,7 +92,7 @@
     ]
    },
    "events": "D6+F6/4 C6+Eb6/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -108,7 +110,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 3,
     "said": "Tile 3 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -160,7 +163,7 @@
     ]
    },
    "events": "C6+Eb6/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -178,7 +181,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 5,
     "said": "Tile 5 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -195,7 +199,7 @@
     ]
    },
    "events": "C6+Eb6/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -213,7 +217,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 6,
     "said": "Tile 6 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -230,7 +235,7 @@
     ]
    },
    "events": "C6+Eb6/2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -248,7 +253,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 7,
     "said": "Tile 7 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -265,7 +271,7 @@
     ]
    },
    "events": "An5+Gb6/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -283,7 +289,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 8,
     "said": "Tile 8 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -300,7 +307,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -318,7 +325,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 200,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -335,7 +343,7 @@
     ]
    },
    "events": "Bb5/4 r/4 || Bb5/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -353,7 +361,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 9,
     "said": "Tile 9 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -370,7 +379,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -388,7 +397,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 201,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -405,7 +415,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -423,7 +433,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 202,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -440,7 +451,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -458,7 +469,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 203,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -475,7 +487,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -493,7 +505,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 204,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -510,7 +523,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -528,7 +541,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 205,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -545,7 +559,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -563,7 +577,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 206,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -580,7 +595,7 @@
     ]
    },
    "events": "F5+G5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -598,7 +613,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 10,
     "said": "Tile 10 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -615,7 +631,7 @@
     ]
    },
    "events": "F5+G5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -633,7 +649,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 11,
     "said": "Tile 11 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -650,7 +667,7 @@
     ]
    },
    "events": "F5+G5/4 Eb5+G5/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -668,7 +685,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 12,
     "said": "Tile 12 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -720,7 +738,7 @@
     ]
    },
    "events": "Eb5+Gb5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -738,7 +756,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 14,
     "said": "Tile 14 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -755,7 +774,7 @@
     ]
    },
    "events": "Eb5+Gb5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -773,7 +792,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 15,
     "said": "Tile 15 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -790,7 +810,7 @@
     ]
    },
    "events": "Eb5+Gb5/2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -808,7 +828,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 16,
     "said": "Tile 16 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -825,7 +846,7 @@
     ]
    },
    "events": "Eb5+Gb5/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -843,7 +864,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 17,
     "said": "Tile 17 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -860,7 +882,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -878,7 +900,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 207,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -895,7 +918,7 @@
     ]
    },
    "events": "Bb4+F5/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -913,7 +936,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 18,
     "said": "Tile 18 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -930,7 +954,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -948,7 +972,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 208,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -965,7 +990,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -983,7 +1008,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 209,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1000,7 +1026,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1018,7 +1044,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 210,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1035,7 +1062,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1053,7 +1080,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 211,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1070,7 +1098,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1088,7 +1116,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 212,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1105,7 +1134,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1123,7 +1152,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 213,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1140,7 +1170,7 @@
     ]
    },
    "events": "E4+G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1158,7 +1188,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 19,
     "said": "Tile 19 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1175,7 +1206,7 @@
     ]
    },
    "events": "E4+G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1193,7 +1224,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 20,
     "said": "Tile 20 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1210,7 +1242,7 @@
     ]
    },
    "events": "E4+G4/4 D4+F4/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1228,7 +1260,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 21,
     "said": "Tile 21 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1280,7 +1313,7 @@
     ]
    },
    "events": "Ab4+F5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1298,7 +1331,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 23,
     "said": "Tile 23 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1315,7 +1349,7 @@
     ]
    },
    "events": "Ab4+F5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1333,7 +1367,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 24,
     "said": "Tile 24 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1350,7 +1385,7 @@
     ]
    },
    "events": "Ab4+F5/2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1368,7 +1403,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 25,
     "said": "Tile 25 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1385,7 +1421,7 @@
     ]
    },
    "events": "Ab4+F5/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": "a flat is printed before the A (the clarinets' key has only B-flat)",
    "kinds_complete": [
     "notes",
@@ -1403,7 +1439,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 26,
     "said": "Tile 26 is correct. ... It would have to be a flat because the key signature only had a B flat in it. So there's no reason for it to be an A natural."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1420,7 +1457,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1438,7 +1475,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 214,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1455,7 +1493,7 @@
     ]
    },
    "events": "C5/4 r/4 || C5/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1473,7 +1511,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 27,
     "said": "Tile 27 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1490,7 +1529,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1508,7 +1547,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 215,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1525,7 +1565,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1543,7 +1583,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 216,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1560,7 +1601,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1578,7 +1619,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 217,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1595,7 +1637,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1613,7 +1655,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 218,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1630,7 +1673,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1648,7 +1691,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 219,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1665,7 +1709,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1683,7 +1727,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 220,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1700,7 +1745,7 @@
     ]
    },
    "events": "Bn2+D3/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1718,7 +1763,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 28,
     "said": "Tile 28 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1735,7 +1781,7 @@
     ]
    },
    "events": "B2+D3/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1753,7 +1799,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 29,
     "said": "Tile 29 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1770,7 +1817,7 @@
     ]
    },
    "events": "B2+D3/4 C3+Eb3/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1788,7 +1835,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 30,
     "said": "Tile 30 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1840,7 +1888,7 @@
     ]
    },
    "events": "Eb3+A3/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1858,7 +1906,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 32,
     "said": "Tile 32 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1875,7 +1924,7 @@
     ]
    },
    "events": "Eb3+A3/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1893,7 +1942,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 33,
     "said": "Tile 33 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1910,7 +1960,7 @@
     ]
    },
    "events": "Eb3+A3/2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1928,7 +1978,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 34,
     "said": "Tile 34 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1945,7 +1996,7 @@
     ]
    },
    "events": "Eb3+An3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1963,7 +2014,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 35,
     "said": "Tile 35 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1980,7 +2032,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1998,7 +2050,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 221,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2015,7 +2068,7 @@
     ]
    },
    "events": "D3+F3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2033,7 +2086,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 36,
     "said": "Tile 36 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2050,7 +2104,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2068,7 +2122,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 222,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2085,7 +2140,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2103,7 +2158,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 223,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2120,7 +2176,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2138,7 +2194,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 224,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2155,7 +2212,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2173,7 +2230,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 225,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2190,7 +2248,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2208,7 +2266,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 226,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2225,7 +2284,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2243,7 +2302,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 227,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2260,7 +2320,7 @@
     ]
    },
    "events": "D5+E5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2278,7 +2338,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 37,
     "said": "Tile 37 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2295,7 +2356,7 @@
     ]
    },
    "events": "D5+E5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2313,7 +2374,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 38,
     "said": "Tile 38 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2330,7 +2392,7 @@
     ]
    },
    "events": "D5+E5/4 C5+E5/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2348,7 +2410,8 @@
     "sheets": "batch-01 e4b94b359",
     "n": 39,
     "said": "Tile 39 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2400,7 +2463,7 @@
     ]
    },
    "events": "C5+Eb5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2418,7 +2481,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 41,
     "said": "41 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2435,7 +2499,7 @@
     ]
    },
    "events": "C5+Eb5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2453,7 +2517,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 42,
     "said": "42 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2470,7 +2535,7 @@
     ]
    },
    "events": "C5+Eb5/2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2488,7 +2553,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 43,
     "said": "43 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2505,7 +2571,7 @@
     ]
    },
    "events": "C5+Eb5/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2523,7 +2589,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 44,
     "said": "44 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2540,7 +2607,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2558,7 +2625,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 228,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2575,7 +2643,7 @@
     ]
    },
    "events": "G4+D5/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2593,7 +2661,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 45,
     "said": "45 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2785,7 +2854,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2803,7 +2872,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 51,
     "said": "$51 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2820,7 +2890,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2838,7 +2908,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 229,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2855,7 +2926,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2873,7 +2944,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 230,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2890,7 +2962,7 @@
     ]
    },
    "events": "r/4 C4+C5/8 C4+C5/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2908,7 +2980,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 52,
     "said": "52 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2960,7 +3033,7 @@
     ]
    },
    "events": "C4+C5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2978,7 +3051,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 54,
     "said": "54 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2995,7 +3069,7 @@
     ]
    },
    "events": "C4+C5/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3013,7 +3087,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 55,
     "said": "55 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3030,7 +3105,7 @@
     ]
    },
    "events": "C4+C5/2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3048,7 +3123,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 56,
     "said": "56 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3065,7 +3141,7 @@
     ]
    },
    "events": "C4+C5/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3083,7 +3159,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 57,
     "said": "57 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3100,7 +3177,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3118,7 +3195,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 231,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3135,7 +3213,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3153,7 +3231,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 232,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3170,7 +3249,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3188,7 +3267,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 233,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3205,7 +3285,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3223,7 +3303,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 234,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3240,7 +3321,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3258,7 +3339,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 235,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3275,7 +3357,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3293,7 +3375,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 236,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3310,7 +3393,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3328,7 +3411,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 237,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3345,7 +3429,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3363,7 +3447,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 238,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3380,7 +3465,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3398,7 +3483,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 239,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3415,7 +3501,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3433,7 +3519,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 240,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3450,7 +3537,7 @@
     ]
    },
    "events": "r/4 C3/8 C3/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3468,7 +3555,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 58,
     "said": "58 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3520,7 +3608,7 @@
     ]
    },
    "events": "C3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3538,7 +3626,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 60,
     "said": "60 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3555,7 +3644,7 @@
     ]
    },
    "events": "C3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3573,7 +3662,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 61,
     "said": "61 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3590,7 +3680,7 @@
     ]
    },
    "events": "C3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3608,7 +3698,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 62,
     "said": "62 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3625,7 +3716,7 @@
     ]
    },
    "events": "C3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3643,7 +3734,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 63,
     "said": "63 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3660,7 +3752,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3678,7 +3770,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 241,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3695,7 +3788,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3713,7 +3806,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 242,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3730,7 +3824,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3748,7 +3842,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 243,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3765,7 +3860,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3783,7 +3878,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 244,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3800,7 +3896,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3818,7 +3914,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 245,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3835,7 +3932,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3853,7 +3950,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 246,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3870,7 +3968,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3888,7 +3986,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 247,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3905,7 +4004,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3923,7 +4022,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 248,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3940,7 +4040,7 @@
     ]
    },
    "events": "Bn5/8 G5/8 F5/8 F5/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3958,7 +4058,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 64,
     "said": "64 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3975,7 +4076,7 @@
     ]
    },
    "events": "D5/8 Bn4/8 G4/8 F4/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3993,7 +4094,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 65,
     "said": "65 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4010,7 +4112,7 @@
     ]
    },
    "events": "D4/8 Bn3/8 C4/8 C4/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4028,7 +4130,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 66,
     "said": "66 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4080,7 +4183,7 @@
     ]
    },
    "events": "C6/8 An5/8*3",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4098,7 +4201,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 68,
     "said": "68 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4115,7 +4219,7 @@
     ]
    },
    "events": "Gb5/8 Eb5/8*3",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4133,7 +4237,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 69,
     "said": "69 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4150,7 +4255,7 @@
     ]
    },
    "events": "C5/8 An3+An4/8 A3+A4/8*2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4168,7 +4273,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 70,
     "said": "70 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4185,7 +4291,7 @@
     ]
    },
    "events": "An3+An4/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4203,7 +4309,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 71,
     "said": "71 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4220,7 +4327,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4238,7 +4345,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 249,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4255,7 +4363,7 @@
     ]
    },
    "events": "Bb3+F4+Bb4/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4273,7 +4381,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 72,
     "said": "72 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4290,7 +4399,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4308,7 +4417,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 250,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4325,7 +4435,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4343,7 +4453,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 251,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4360,7 +4471,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4378,7 +4489,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 252,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4395,7 +4507,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4413,7 +4525,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 253,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4500,7 +4613,7 @@
     ]
    },
    "events": "Bn4/8 G4/8 F4/8 F4/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4518,7 +4631,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 75,
     "said": "75 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4535,7 +4649,7 @@
     ]
    },
    "events": "D4/8 Bn3/8 G3/8 F4/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4553,7 +4667,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 76,
     "said": "76 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4570,7 +4685,7 @@
     ]
    },
    "events": "D4/8 Bn3/8 C4/8 C4/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4588,7 +4703,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 77,
     "said": "77 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4640,7 +4756,7 @@
     ]
    },
    "events": "C5/8 An4/8*3",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4658,7 +4774,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 79,
     "said": "79 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4675,7 +4792,7 @@
     ]
    },
    "events": "Gb4/8 Eb4/8*3",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4693,7 +4810,8 @@
     "sheets": "batch-02 07a252b6e",
     "n": 80,
     "said": "80 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4710,7 +4828,7 @@
     ]
    },
    "events": "C4/8 An3+An4/8 A3+A4/8*2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4728,7 +4846,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 81,
     "said": "Tile 81 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4745,7 +4864,7 @@
     ]
    },
    "events": "An3+An4/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4763,7 +4882,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 82,
     "said": "Tile 82 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4780,7 +4900,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4798,7 +4918,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 254,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4815,7 +4936,7 @@
     ]
    },
    "events": "Bb3+F4+Bb4/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4833,7 +4954,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 83,
     "said": "Tile 83 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4850,7 +4972,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4868,7 +4990,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 255,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4885,7 +5008,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4903,7 +5026,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 256,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4920,7 +5044,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4938,7 +5062,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 257,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4955,7 +5080,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4973,7 +5098,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 258,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5060,7 +5186,7 @@
     ]
    },
    "events": "D3+F3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5078,7 +5204,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 86,
     "said": "86 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5095,7 +5222,7 @@
     ]
    },
    "events": "D3+F3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5113,7 +5240,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 87,
     "said": "87 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5130,7 +5258,7 @@
     ]
    },
    "events": "D3+F3/8*2 C3+Eb3/8*2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5148,7 +5276,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 88,
     "said": "88 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5200,7 +5329,7 @@
     ]
    },
    "events": "Eb3+Gb3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5218,7 +5347,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 90,
     "said": "90 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5235,7 +5365,7 @@
     ]
    },
    "events": "Eb3+Gb3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5253,7 +5383,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 91,
     "said": "91 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5270,7 +5401,7 @@
     ]
    },
    "events": "Eb3+Gb3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5288,7 +5419,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 92,
     "said": "92 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5305,7 +5437,7 @@
     ]
    },
    "events": "Eb3+Gb3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5323,7 +5455,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 93,
     "said": "93 is correct. Yep."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5340,7 +5473,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5358,7 +5491,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 259,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5375,7 +5509,7 @@
     ]
    },
    "events": "F3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5393,7 +5527,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 94,
     "said": "94 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5410,7 +5545,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5428,7 +5563,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 260,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5445,7 +5581,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5463,7 +5599,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 261,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5480,7 +5617,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5498,7 +5635,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 262,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5515,7 +5653,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5533,7 +5671,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 263,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5620,7 +5759,7 @@
     ]
    },
    "events": "G2/2~",
-   "marks": null,
+   "marks": "",
    "note": "the tie into the bar belongs below; the tile drew it above -- a drawing bug, fixed",
    "kinds_complete": [
     "notes",
@@ -5638,7 +5777,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 97,
     "said": "97 is correct. ... 97 and 98 have the tie going into it on the top. Obviously, that should be on the bottom"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5655,7 +5795,7 @@
     ]
    },
    "events": "G2/2~",
-   "marks": null,
+   "marks": "",
    "note": "the tie into the bar belongs below; the tile drew it above -- a drawing bug, fixed",
    "kinds_complete": [
     "notes",
@@ -5673,7 +5813,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 98,
     "said": "98 is correct. 97 and 98 have the tie going into it on the top. Obviously, that should be on the bottom"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5690,7 +5831,7 @@
     ]
    },
    "events": "G2/8*2 C3/8*2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5708,7 +5849,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 99,
     "said": "99 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5760,7 +5902,7 @@
     ]
    },
    "events": "C3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5778,7 +5920,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 101,
     "said": "101 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5795,7 +5938,7 @@
     ]
    },
    "events": "C3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5813,7 +5956,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 102,
     "said": "102 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5830,7 +5974,7 @@
     ]
    },
    "events": "C3/2*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5848,7 +5992,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 103,
     "said": "103 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5865,7 +6010,7 @@
     ]
    },
    "events": "C3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5883,7 +6028,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 104,
     "said": "104 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5900,7 +6046,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5918,7 +6064,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 264,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5935,7 +6082,7 @@
     ]
    },
    "events": "D3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5953,7 +6100,8 @@
     "sheets": "batch-03 a96e66f00",
     "n": 105,
     "said": "105 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5970,7 +6118,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5988,7 +6136,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 265,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6005,7 +6154,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6023,7 +6172,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 266,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6040,7 +6190,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6058,7 +6208,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 267,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6075,7 +6226,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6093,7 +6244,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 268,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6110,7 +6262,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6128,7 +6280,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 269,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6145,7 +6298,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6163,7 +6316,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 270,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6180,7 +6334,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6198,7 +6352,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 271,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6215,7 +6370,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6233,7 +6388,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 272,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6250,7 +6406,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6268,7 +6424,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 273,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6285,7 +6442,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6303,7 +6460,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 274,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6320,7 +6478,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6338,7 +6496,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 275,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6355,7 +6514,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6373,7 +6532,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 276,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6530,7 +6690,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6548,7 +6708,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 277,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6565,7 +6726,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6583,7 +6744,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 278,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6600,7 +6762,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6618,7 +6780,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 279,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6635,7 +6798,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6653,7 +6816,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 280,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6670,7 +6834,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6688,7 +6852,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 281,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6705,7 +6870,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6723,7 +6888,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 282,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6740,7 +6906,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6758,7 +6924,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 283,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6775,7 +6942,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6793,7 +6960,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 284,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6810,7 +6978,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6828,7 +6996,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 285,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -6845,7 +7014,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6863,7 +7032,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 286,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7020,7 +7190,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7038,7 +7208,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 287,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7055,7 +7226,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7073,7 +7244,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 288,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7090,7 +7262,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7108,7 +7280,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 289,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7125,7 +7298,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7143,7 +7316,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 290,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7160,7 +7334,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7178,7 +7352,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 291,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7195,7 +7370,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7213,7 +7388,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 292,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7230,7 +7406,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7248,7 +7424,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 293,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7265,7 +7442,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7283,7 +7460,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 294,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7300,7 +7478,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7318,7 +7496,8 @@
     "sheets": "batch-06 5c00562d3",
     "n": 295,
     "said": "All correct. Out bars were strangly cut off but that just looks like a reproduction image issue."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7335,7 +7514,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7353,7 +7532,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 296,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7370,7 +7550,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7388,7 +7568,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 297,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7405,7 +7586,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7423,7 +7604,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 298,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7440,7 +7622,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7458,7 +7640,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 299,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -7475,7 +7658,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -7493,7 +7676,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 300,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8070,7 +8254,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": "tied in from bar 64 (end of the system before); the tile looked up the wrong staff there -- a drawing bug, fixed",
    "kinds_complete": [
     "notes",
@@ -8088,7 +8272,8 @@
     "sheets": "batch-04 626a266d4",
     "n": 130,
     "said": "130 missing a tie into it."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8105,7 +8290,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8123,7 +8308,8 @@
     "sheets": "batch-04 626a266d4",
     "n": 131,
     "said": "131-  160 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8140,7 +8326,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8158,7 +8344,8 @@
     "sheets": "batch-04 626a266d4",
     "n": 132,
     "said": "131-  160 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8175,7 +8362,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8193,7 +8380,8 @@
     "sheets": "batch-04 626a266d4",
     "n": 133,
     "said": "131-  160 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8210,7 +8398,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8228,7 +8416,8 @@
     "sheets": "batch-04 626a266d4",
     "n": 134,
     "said": "131-  160 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8245,7 +8434,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8263,7 +8452,8 @@
     "sheets": "batch-04 626a266d4",
     "n": 135,
     "said": "131-  160 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8280,7 +8470,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8298,7 +8488,8 @@
     "sheets": "batch-04 626a266d4",
     "n": 136,
     "said": "131-  160 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8315,7 +8506,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8333,7 +8524,8 @@
     "sheets": "batch-04 626a266d4",
     "n": 137,
     "said": "131-  160 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8350,7 +8542,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8368,7 +8560,8 @@
     "sheets": "batch-04 626a266d4",
     "n": 138,
     "said": "131-  160 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8385,7 +8578,7 @@
     ]
    },
    "events": "G4/2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8403,7 +8596,8 @@
     "sheets": "batch-04 626a266d4",
     "n": 139,
     "said": "131-  160 correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8420,7 +8614,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8438,7 +8632,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 301,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8455,7 +8650,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8473,7 +8668,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 302,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8490,7 +8686,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8508,7 +8704,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 303,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8525,7 +8722,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8543,7 +8740,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 304,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8560,7 +8758,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8578,7 +8776,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 305,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8595,7 +8794,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8613,7 +8812,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 306,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8630,7 +8830,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8648,7 +8848,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 307,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8665,7 +8866,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8683,7 +8884,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 308,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8770,7 +8972,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8788,7 +8990,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 309,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8805,7 +9008,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8823,7 +9026,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 310,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8840,7 +9044,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8858,7 +9062,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 311,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -8875,7 +9080,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8893,7 +9098,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 312,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -9680,7 +9886,7 @@
     ]
    },
    "events": "G4/2~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -9698,7 +9904,8 @@
     "sheets": "batch-05 5c00562d3",
     "n": 164,
     "said": "164, correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -9715,7 +9922,7 @@
     ]
    },
    "events": "G4/2",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -9733,7 +9940,8 @@
     "sheets": "batch-05 5c00562d3",
     "n": 165,
     "said": "5, correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10625,7 +10833,7 @@
     ]
    },
    "events": "Eb3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10643,7 +10851,8 @@
     "sheets": "batch-05 5c00562d3",
     "n": 191,
     "said": "185-199 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10660,7 +10869,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10678,7 +10887,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 313,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10695,7 +10905,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10713,7 +10923,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 314,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10730,7 +10941,7 @@
     ]
    },
    "events": "r/8 Bb2/8*3",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10748,7 +10959,8 @@
     "sheets": "batch-05 5c00562d3",
     "n": 192,
     "said": "185-199 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10765,7 +10977,7 @@
     ]
    },
    "events": "Eb3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10783,7 +10995,8 @@
     "sheets": "batch-05 5c00562d3",
     "n": 193,
     "said": "185-199 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10800,7 +11013,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10818,7 +11031,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 315,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10835,7 +11049,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10853,7 +11067,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 316,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10870,7 +11085,7 @@
     ]
    },
    "events": "r/8 Bb2/8*3",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10888,7 +11103,8 @@
     "sheets": "batch-05 5c00562d3",
     "n": 194,
     "said": "185-199 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10905,7 +11121,7 @@
     ]
    },
    "events": "Eb3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10923,7 +11139,8 @@
     "sheets": "batch-05 5c00562d3",
     "n": 195,
     "said": "185-199 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10940,7 +11157,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10958,7 +11175,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 317,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -10975,7 +11193,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -10993,7 +11211,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 318,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -11010,7 +11229,7 @@
     ]
    },
    "events": "r/8 C3/8*3",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -11028,7 +11247,8 @@
     "sheets": "batch-05 5c00562d3",
     "n": 196,
     "said": "185-199 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -11045,7 +11265,7 @@
     ]
    },
    "events": "F3/4 r/4",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -11063,7 +11283,8 @@
     "sheets": "batch-05 5c00562d3",
     "n": 197,
     "said": "185-199 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -11080,7 +11301,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -11098,7 +11319,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 319,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -11115,7 +11337,7 @@
     ]
    },
    "events": "R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -11133,7 +11355,8 @@
     "sheets": "batch-07 0910ceb23",
     "n": 320,
     "said": "All correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -11150,7 +11373,7 @@
     ]
    },
    "events": "r/8 Eb3/8*3",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -11168,7 +11391,8 @@
     "sheets": "batch-05 5c00562d3",
     "n": 198,
     "said": "185-199 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {

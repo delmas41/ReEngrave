@@ -524,3 +524,23 @@ Db) are in the reading; the sheets predate the tie-accidental drawing fix.
 Flute 352 (2): the a2 the tile shows is the Oboe's; the Flute's own a2 sits
 above its high Ab6 off the tile, so the bar keeps one (OURS, from the print).
 Truth: 40 of 271.
+
+## 2026-12-28 -- marks Sean confirmed were dropped by the build (fixed)
+
+The manager found almost no marks in Brahms p5, p14 and p25 truth. Cause: `answers.py add` stores `marks` only
+when given, and every "good" (and every correction that changed only notes) was stored with `marks: null`; the
+build wrote that null with "marks" in `kinds_complete` -- so the dynamics, words, hairpins and slurs the tiles drew
+(e.g. p25 Violin 478 "arco p espr.", tile 53) and Sean confirmed read as "no marks". Pages 1 and 4 were recorded
+with the marks named, so they were whole. Process lesson: a confirmation must store what it confirmed, not only
+what changed.
+
+Fix: the build now takes a null-marks answer's marks from the tile he answered -- the key as it stood in the commit
+of the sheets he answered (`git show <sheets commit>:key.json`), only where that tile's events match what he was
+shown -- and writes `marks_from: "shown on the tile he answered"`. Where that is not on record the bar's marks are
+unknown ("marks" out of `kinds_complete`), never none. His answers are untouched.
+
+Bars now carrying marks: Brahms p5 33 -> 198, p14 0 -> 151, p25 39 -> 212, p19 8 -> 32, p1 95 -> 96, p4 168
+(unchanged). Litolff pocket p2/p3 gained only empty marks; ten bars answered on question tiles (pocket p2 nine,
+p6 one; print-only crops whose key is not on record) are now marks-unknown, carried to full-size p1 and p5.
+The manager's p14 example: "p dolce sempre" is held at Violin 273 beat 1.5, where "p dolce" is printed ("sempre"
+runs on into 274).
