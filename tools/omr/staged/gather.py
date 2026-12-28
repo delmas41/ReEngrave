@@ -16539,6 +16539,220 @@ def gather_text_word_echo_claims(log: Log, p: int, binary: Any, *, progress: boo
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.710: letter molds -- an unread dynamic or word read whole from its own ink (switch OMR_LETTER_MOLDS_FILL, built OFF; `letter_molds` module doc)
+# ─────────────────────────────────────────────────────────────────────────────
+
+#: ROADMAP 2.710: claim owners whose rectangle-only rows hold only their OWN ink (bare staff-line runs left out): text and the header numerals
+_LM_TEXT_OWNERS = ("meter", "word", "dynamic", "label", "text", "direction")
+
+
+def _lm_held(log: Log, p: int, ink: Any, binary: Any, staves: Dict[Tuple[int, int], List[float]],
+             cells: Dict[Tuple[int, int, int], List[float]]) -> Any:
+    """ROADMAP 2.710: the page ink a claim row holds -- every `Q.CLAIMED_AREA` row on the page turned into its own pixels (page strokes by the page's
+    `Q.PAGE_STROKE` boxes; letter ink runs; a word echo's letters, `text_marks_claim.letter_mask`; a text or meter rectangle's own ink; any other
+    rectangle's ink), and the staff lines' own ink. Rows + raster only."""
+    import numpy as np
+    from . import letter_molds as LM
+    from . import text_marks_claim as TMC
+    H, W = ink.shape
+    held = np.zeros((H, W), dtype=bool)
+    boxes: Dict[int, List[int]] = {}
+    psub = R.page(p)
+    for r in log.rows(Q.PAGE_STROKE, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        b = d.get("stroke_box")
+        if isinstance(d.get("ordinal"), int) and isinstance(b, (list, tuple)) and len(b) == 4:
+            boxes[int(d["ordinal"])] = [int(b[0]), int(b[1]), int(b[0]) + int(b[2]), int(b[1]) + int(b[3])]
+
+    def _near(rect: Sequence[float]) -> Tuple[List[float], float, List[float]]:
+        best, ls = 1e18, None
+        for v in staves.values():
+            dd = 0.0 if v[0] <= (rect[1] + rect[3]) / 2 <= v[-1] else min(abs(rect[1] - v[-1]), abs(rect[3] - v[0]))
+            if dd < best:
+                best, ls = dd, v
+        sp = (ls[-1] - ls[0]) / 4.0 if ls else 30.0
+        near = [y for v in staves.values() for y in v if rect[1] - 2 * sp <= y <= rect[3] + 2 * sp]
+        return (ls or []), sp, near
+    for r in log.rows(Q.CLAIMED_AREA, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        if d.get("unit") == "page_ink_census":
+            continue
+        v = r.value
+        ids = d.get("page_strokes")
+        if not isinstance(ids, list) and isinstance(d.get("own_ink"), dict):
+            ids = d["own_ink"].get("page_strokes")
+        if isinstance(ids, list) and ids and all(isinstance(i, int) and not isinstance(i, bool) for i in ids):
+            ys, xs = LM.stroke_pixels(ink, boxes, ids)
+            held[ys, xs] = True
+        elif d.get("letter_ink_runs"):
+            for run in d["letter_ink_runs"]:
+                y, a, c = int(run[0]), max(0, int(run[1])), min(W, int(run[2]) + 1)
+                if 0 <= y < H and c > a:
+                    held[y, a:c] |= ink[y, a:c]
+        elif d.get("source") == TMC.SOURCE_ECHO and isinstance(v, (list, tuple)) and len(v) == 4:
+            place = [float(t) for t in v]
+            lines, sp, near = _near(place)
+            if not lines:
+                continue
+            th = _tmc_line_thickness(binary, lines, place[0], place[2], sp)
+            mask, (ox, oy), _c = TMC.letter_mask(binary, place, sp, near, th)
+            ys, xs = np.nonzero(mask)
+            ys, xs = ys + oy, xs + ox
+            ok = (ys < H) & (xs < W)
+            held[ys[ok], xs[ok]] = True
+        elif isinstance(v, (list, tuple)) and len(v) == 4 and all(isinstance(t, (int, float)) for t in v):
+            rect = [float(t) for t in v]
+            if str(d.get("owner") or "") in _LM_TEXT_OWNERS:
+                lines, sp, near = _near(rect)
+                th = _tmc_line_thickness(binary, lines, rect[0], rect[2], sp) if lines else 3.0
+                win, (ox, oy) = TMC.own_ink(binary, rect, near, th)
+                ys, xs = np.nonzero(win)
+                held[ys + oy, xs + ox] = True
+            else:
+                x0, y0 = max(0, int(rect[0])), max(0, int(rect[1]))
+                x1, y1 = min(W, int(math.ceil(rect[2]))), min(H, int(math.ceil(rect[3])))
+                if x1 > x0 and y1 > y0:
+                    held[y0:y1, x0:x1] |= ink[y0:y1, x0:x1]
+    spans: Dict[Tuple[int, int], Tuple[int, int]] = {}
+    for (sy, st, _c), cb in cells.items():
+        a, b = spans.get((sy, st), (10 ** 9, -1))
+        spans[(sy, st)] = (min(a, int(cb[0])), max(b, int(math.ceil(cb[2]))))
+    thick = {}
+    for k, lines in staves.items():
+        if k in spans:
+            sp = (lines[-1] - lines[0]) / 4.0
+            thick[k] = _tmc_line_thickness(binary, lines, spans[k][0], spans[k][1], sp)
+    held |= LM.bare_staff_line_ink(ink, staves, spans, thick)
+    return held
+
+
+def _lm_gray(pws: Any) -> Any:
+    """ROADMAP 2.710: the page's grey raster (2.644's, `dynamic_page_read.gray_of`), only with the switch on (no conversion otherwise)."""
+    from . import letter_molds as LM
+    if not LM.enabled():
+        return None
+    from . import dynamic_page_read as _dpr
+    return _dpr.gray_of(pws)
+
+
+def gather_letter_mold_page(log: Log, p: int, gray: Any, state: Any, *, progress: bool = False) -> int:
+    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF), each page, AFTER every claim reader of the page (the page-wide pass, 2.707's text-mark
+    claims, the heads, the arcs): this page's clean copies of each dynamic the page reader read (`Q.DYNAMIC_PAGE_READ`), each word the text reader read
+    (`Q.DIRECTION_WORD`) and each detector wedge box (a mold that only takes ink), and the page's look for the fill after the page loop -- its ink, the
+    ink its claim rows hold (`_lm_held`), the readings' own places, its staves, bars and the words and dynamics already read in each bar. Files
+    nothing; the copies and the look go on `state` (`letter_molds.LetterMoldState`, memory only). PATH: STAGED GATHER, page raster + rows only (a saved
+    slice can be re-read with it). Returns the number of copies kept."""
+    import numpy as np
+    from . import letter_molds as LM
+    if not LM.enabled() or gray is None or getattr(gray, "ndim", 0) != 2 or state is None:
+        return 0
+    ink = gray < 128
+    binary = np.where(ink, 0, 255).astype(np.uint8)
+    staves = _tmc_staves(log, p)
+    psub = R.page(p)
+    cells: Dict[Tuple[int, int, int], List[float]] = {}
+    for r in log.rows(Q.CELL_BOX, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        if isinstance(r.value, (list, tuple)) and len(r.value) == 4:
+            cells[(r.subject.system, r.subject.staff, r.subject.cell)] = [float(v) for v in r.value]
+    reads: List[Dict[str, Any]] = []
+    readm = np.zeros(ink.shape, dtype=bool)
+    H, W = ink.shape
+
+    def _mark(bb: Sequence[float]) -> None:
+        x0, y0, x1, y1 = [int(round(float(t))) for t in bb[:4]]
+        readm[max(0, y0 - 2):min(H, y1 + 2), max(0, x0 - 2):min(W, x1 + 2)] = True
+    dyn_in_bar: Dict[Tuple[int, int, int], List[str]] = {}
+    for r in log.rows(Q.DYNAMIC_PAGE_READ, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        bb = d.get("bbox_page_px")
+        if d.get("kind") != "dynamic" or not r.value or not (isinstance(bb, (list, tuple)) and len(bb) == 4):
+            continue
+        reads.append({"kind": "dyn", "text": str(r.value), "bbox": [float(v) for v in bb]})
+        _mark(bb)
+        own = d.get("owner")
+        if own:
+            o = Subject.from_key(str(own))
+            dyn_in_bar.setdefault((o.system, o.staff, o.cell), []).append(str(r.value))
+    words_in_bar: Dict[Tuple[int, int, int], List[str]] = {}
+    for r in log.rows(Q.DIRECTION_WORD, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        bb = d.get("bbox_page_px")
+        if not (isinstance(r.value, str) and r.value.strip() and isinstance(bb, (list, tuple)) and len(bb) == 4):
+            continue
+        reads.append({"kind": "words", "text": str(r.value), "bbox": [float(v) for v in bb]})
+        _mark(bb)
+        s = r.subject
+        if s.kind == R.Kind.GLYPH:
+            for tok in [r.value] + str(r.value).split():
+                words_in_bar.setdefault((s.system, s.staff, s.cell), []).append(tok)
+        for e in d.get("ink_echoes") or ():
+            try:
+                es = Subject.from_key(str(e.get("staff")))
+            except Exception:
+                continue
+            for tok in [r.value] + str(r.value).split():
+                words_in_bar.setdefault((es.system, es.staff, int(e.get("cell", -1))), []).append(tok)
+    for g in log.rows(Q.GLYPH_BOX, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        v = g.value
+        nm = str(v[0]) if isinstance(v, (list, tuple)) and v else ""
+        bb = (g.detail or {}).get("bbox_page_px")
+        if ("Staccatissimo" in nm or "Wedge" in nm) and isinstance(bb, (list, tuple)) and len(bb) == 4:
+            reads.append({"kind": "wedge", "text": "wedge", "bbox": [float(t) for t in bb]})
+    readm &= ink
+    copies = LM.clean_copies(ink, staves, reads, p)
+    held = _lm_held(log, p, ink, binary, staves, cells)
+    state.add(copies, LM.PageLook(page=int(p), shape=ink.shape, ink_bits=LM.pack(ink), held_bits=LM.pack(held), read_bits=LM.pack(readm),
+                                  staves=staves, cells=cells, words_in_bar=words_in_bar, dynamics_in_bar=dyn_in_bar))
+    n = sum(len(v) for v in copies.values())
+    if progress:
+        print(f"  gather letter molds page {p}: {n} clean copies")
+    return n
+
+
+def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) -> int:
+    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF), AFTER the page loop: the molds (`letter_molds.build_molds`: a shape with at least three
+    clean copies in the pages of this gather call, never a dot) fitted to every bar of every staff of every page (`letter_molds.page_fills`), the
+    bar's nevers applied (`letter_molds.apply_bar_nevers`). One `Q.LETTER_MOLD_FILL` row per fitted shape on its SYSTEM: observed (GUESSED) where every
+    never holds, abstained with its `why` where one does not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row of reader `letter_molds` (no letter
+    box of its own; `adjudicate_dynamic` writes it as the page read's, GUESSED where no box spells it); a word is read at ADJUDICATE by
+    `adjudicators/text._letter_mold_words`. Claims nothing. PATH: STAGED GATHER, rows + the pages' looks. Returns the number of fills observed."""
+    from . import letter_molds as LM
+    if not LM.enabled() or state is None or not state.pages:
+        return 0
+    molds = LM.build_molds(state.copies)
+    if not molds:
+        return 0
+    n_copies = {k: len(state.copies.get(k, ())) for k in molds}
+    filed = 0
+    for look in state.pages:
+        p = look.page
+        fills = LM.page_fills(look.unpack("ink"), look.unpack("held"), look.unpack("read"), look.staves, look.cells, molds)
+        LM.apply_bar_nevers(fills, look.words_in_bar, look.dynamics_in_bar)
+        for f in fills:
+            f["text"] = LM.spelling_of(state.copies, f["key"])
+            ssub = R.system(p, f["system"])
+            owner = ("cell/%d/%d/%d/%d" % (p, f["system"], f["staff"], f["cell"])) if f.get("cell") is not None else None
+            detail = dict(kind=f["kind"], mold=f["key"], copies=n_copies.get(f["key"], 0), owner=owner, staff=[f["system"], f["staff"]],
+                          bbox_page_px=f["box"], R=f["R"], O=f["O"], free_share=f["U"], cut=LM.FREE_SHARE_MIN, margin=f["margin"], inread=f["inread"],
+                          scale=f["scale"], space_page_px=f["sp"], category=f.get("category"), source=LM.SOURCE)
+            if "stop" in f:
+                reason = ABSTAIN.OCCUPIED if f["stop"].startswith(("over_a_reading", "second_copy")) else ABSTAIN.OUT_OF_SCOPE
+                log.abstain(ssub, Q.LETTER_MOLD_FILL, reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, reason=reason, why=f["stop"], text=f["text"], **detail)
+                continue
+            row = log.observe(ssub, Q.LETTER_MOLD_FILL, f["text"], reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, standing="GUESSED",
+                              why_guessed="the three-quarters free-ink cut is ours, set on two plates: it may only narrow until another publisher confirms it",
+                              **detail)
+            filed += 1
+            if f["kind"] == "dynamic" and owner:
+                log.observe(ssub, Q.DYNAMIC_PAGE_READ, f["text"], reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, kind="dynamic", letters=[],
+                            bbox_page_px=f["box"], owner=owner, staff=[f["system"], f["staff"]], boxes_say="", source=LM.SOURCE, fill_row=row.id,
+                            free_share=f["U"], space_page_px=f["sp"])
+            if progress:
+                print(f"  gather letter molds fill p{p} {owner} {f['text']!r} free {f['U']:.2f}")
+    return filed
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # The claimed-area register: clefs and the header column -- ROADMAP 2.181 (plan 2026-10-20 §7 step 2)
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -19847,6 +20061,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
     log = log if log is not None else Log()
     far_head_state = FarHeadState()          # ROADMAP 2.56: the size pool
     _deferred_owners: List[Any] = []         # ROADMAP 2.240 step 3: page owners waiting for their pages' far-head readings
+    from . import letter_molds as _letter_molds_mod
+    _letter_molds = _letter_molds_mod.LetterMoldState() if _letter_molds_mod.enabled() else None     # ROADMAP 2.710: the copies and looks pooled over the pages
 
     for pws, cells in pws_and_cells:
         # ⚠️ EXTERNAL FACTS FIRST. Not an ordering preference: anything
@@ -20350,9 +20566,14 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # marks, and running it last means a mark gathered in future gets one
         # by being gathered rather than by someone remembering to reorder.
         # Off by default -- see `positions.POSITIONS_ENV`.
+        # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, built OFF): AFTER every claim reader of the page -- this page's clean copies of each read dynamic and word,
+        # and its look (ink, the ink its claim rows hold, the readings' places) for the fill after the page loop. Files nothing.
+        gather_letter_mold_page(log, int(getattr(pws.page, "page_index", 0)), _lm_gray(pws), _letter_molds, progress=progress)
         _positions.gather_family_positions(log, pws, cells, local, detections)
 
     finish_far_head_ledger_positions(log, far_head_state)
+    # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, built OFF): AFTER the page loop -- the molds from every page's clean copies, fitted where the readers wrote nothing.
+    gather_letter_mold_fills(log, _letter_molds, progress=progress)
     if _deferred_owners:
         from . import page_owner as _page_owner
         for _d in _deferred_owners:

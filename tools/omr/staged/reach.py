@@ -797,6 +797,10 @@ NOT_A_STAGE = frozenset({
     # cell, no quantity named) -- `gather.gather_text_meter_claims` and `gather.gather_text_word_echo_claims` are its stages (switch
     # `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, built OFF).
     "text_marks_claim.py",
+    # ROADMAP 2.710. `letter_molds.py` is PURE (rasters, the readings' boxes and the claim rows' pixels in; clean copies, molds and fits out: no log, no
+    # cell, no quantity named) -- `gather.gather_letter_mold_page` and `gather.gather_letter_mold_fills` are its stages, `adjudicators/text._letter_mold_words`
+    # reads its rows (switch `OMR_LETTER_MOLDS_FILL`, built OFF).
+    "letter_molds.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /
     # unknown). It writes nothing and runs no stage; its callers (ADJUDICATE `rhythm._bar_lengths_for`, EVALUATE

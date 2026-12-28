@@ -480,6 +480,13 @@ class Q(_Vocab):
     #: a word, no dynamic); an abstention (kind `silent`, `why`) where the ink cannot be read. detail `letters` = the glyph keys of every
     #: letter box of its place (every crop). Read only by `adjudicate_dynamic` with the switch ON. Decides nothing.
     DYNAMIC_PAGE_READ = "dynamic_page_read"
+    #: ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF): a dynamic or word the readers left unread, read whole from its own ink against this
+    #: score's own clean copies of the same shape (`letter_molds`; `gather.gather_letter_mold_fills`, after the page loop): one row per fitted shape on
+    #: its SYSTEM -- an observation (value = the spelling or the word; detail `kind` dynamic / word, `owner` = the bar it is printed under, the fit's
+    #: R / O / free share and the copies it was made from; `standing` GUESSED) where every never holds, an abstention with its `why` where one does
+    #: not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row (reader `letter_molds`, `fill_row` = this row); a word is read by
+    #: `adjudicators/text._letter_mold_words` (GUESSED, blue). Decides nothing.
+    LETTER_MOLD_FILL = "letter_mold_fill"
     #: ADJUDICATE's decision of a far head's staff position
     #: (`adjudicate_notehead_position`): the ledger reading where the ledger
     #: reader made one, and ABSTAINED where it could not -- the geometry
@@ -2779,6 +2786,8 @@ CLAIMS: "dict[str, str]" = {
     "DYNAMIC_LETTERS_INK": CLAIM.INTERPRETATION,
     #: ROADMAP 2.665: which dynamic (or a word, or nothing readable) one place's ink shows, read once from the page -- an interpretation.
     "DYNAMIC_PAGE_READ": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.710: which dynamic or word an unread mark's own ink shows, by this score's own molds -- an interpretation of the ink (a shape fit).
+    "LETTER_MOLD_FILL": CLAIM.INTERPRETATION,
     #: ROADMAP 2.58b: a RELATION between boxes already drawn (their page
     #: overlap) -- a measurement of the boxes, not a reading of new ink.
     "MARK_GROUP": CLAIM.MEASUREMENT,
@@ -3324,6 +3333,9 @@ class READERS(_Vocab):
     DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
     #: ROADMAP 2.665: a dynamic read once from the page's own ink (`dynamic_page_read`), every crop's letter boxes only saying where to look
     DYNAMIC_PAGE_READ = "dynamic_page_read"
+    #: ROADMAP 2.710: an unread dynamic or word read whole from its own ink against this score's own clean copies (`letter_molds`): the page's
+    #: ORIGINAL raster, grey below 128 is ink, every claim row's own ink set aside -- the copies' and the readings' boxes only say where to look
+    LETTER_MOLDS = "letter_molds"
     #: ROADMAP 2.653: the ink layer (`ink_shape_layer`, called by `sign_before_note_ink`): the page's RAW raster, staff lines left in, each
     #: kind's shape learned from this page's own clean examples -- the detector's boxes only say where to look
     INK_SHAPE_LAYER = "ink_shape_layer"
