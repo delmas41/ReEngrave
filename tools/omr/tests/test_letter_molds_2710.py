@@ -369,3 +369,26 @@ def test_r2_the_connection_reads_only_the_molds_rows(monkeypatch):
     monkeypatch.setenv(LM.ENV, "1")
     assert T.adjudicate_dynamic(_dyn_ev((READERS.DYNAMIC_MARK, BRAHMS_OBOE_9, "p"))).reason == "no_letters"
     assert T.adjudicate_dynamic(_dyn_ev((READERS.LETTER_MOLDS, "cell/1/0/1/5", "p"))).reason == "no_letters"
+
+
+# ── r2: a technique word standing in its own staff's empty top ──────────────────
+
+ARCO = pathlib.Path(__file__).with_name("data_letter_molds_2710_arco.npz")
+
+
+def test_r2_an_arco_on_its_staffs_top_line_is_that_staffs():
+    """REAL pixels (Brahms imslp317803 p1 system 1, his bar 15; `data_letter_molds_2710_arco.npz`, this score's own 24 copies of "arco"): each
+    "arco" stands ON its staff's top line. Sean's bar truth: Violin II, Viola and Cello bar 15 carry arco, the Contrabass none. Round 1 asked for
+    a top line below the box centre and gave each arco to the staff under it (Contrabass 15 written arco: right->wrong in the 2.710-alone arm).
+    The held ink is cleared: in the gather it is 2.707's echo claim, and this test is of the owner alone."""
+    z = np.load(ARCO)
+    meta = json.loads(bytes(z["meta"]).decode())
+    H, W = meta["shape"]
+    un = lambda a: np.unpackbits(a, count=H * W).reshape(H, W).astype(bool)
+    staves = {tuple(int(t) for t in k.split("/")): v for k, v in meta["staves"].items()}
+    cells = {tuple(int(t) for t in k.split("/")): v for k, v in meta["cells"].items()}
+    ink = un(z["ink"])
+    fills = LM.page_fills(ink, np.zeros_like(ink), un(z["read"]), staves, cells, {"word:arco": z["mold_word_arco"].astype(np.float32)})
+    hit = [f for f in fills if LM.fold(f["text"]) == "arco" and not f.get("stop")]
+    assert sorted(f["staff"] for f in hit) == [9, 10, 11]
+    assert all(f["cell"] == 0 for f in hit)

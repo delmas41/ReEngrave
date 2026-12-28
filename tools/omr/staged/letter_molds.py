@@ -32,7 +32,8 @@ INK OR BOX, per value. WHERE to look: every bar of every staff (the cell box onl
 mold's whole shape against the page ink). Its PLACE (box written on the row): ink (the fitted mold's extent). HOW MUCH is free: ink (the register's
 claim rows turned into their own pixels; a box-only claim row holds only the ink inside its rectangle). WHICH STAFF: ink (the fitted shape's centre
 against the staff lines: under a staff it is that staff's, in the gap above a staff the staff above's -- a dynamic sits below the staff it belongs to,
-Sean 2026-10-08/09 -- and a word printed above its staff (`direction_text.ABOVE_STAFF_TERMS`) the staff below's). WHICH BAR: the shape's centre x
+Sean 2026-10-08/09 -- and a word printed above its staff (`direction_text.ABOVE_STAFF_TERMS`) the first staff whose bottom line is below its ink's
+centre, since it may stand in its own staff's empty top, r2). WHICH BAR: the shape's centre x
 against the bar's `Q.CELL_BOX` (the bar's box, not the mark's).
 
 CONVENTION ASSUMED: the type of one score repeats its shapes (Sean 2026-12-27); the molds are pooled over the pages of one gather call. WHAT WOULD
@@ -524,7 +525,13 @@ def page_fills(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, staves: Dic
                 f.setdefault("stop", "part_of_a_larger_mark")
             members = sorted(st for (a, st) in staves if a == sy)
             if kind == "word" and is_above_staff_word(text):
-                below = [st for st in members if cy < staves[(sy, st)][0]]
+                # r2: a technique word is printed above the staff it governs and may sit IN that staff's empty top (Brahms p1 system 1: each
+                # "arco" stands on its staff's top line). Its staff is the first whose bottom line lies below the fitted shape's own ink centre
+                # -- never the staff under it. Round 1 asked for a top line below the BOX centre and gave Violin II's, the Viola's and the
+                # Cello's arco to the staff under each (Sean's bar truth: Contrabass 15 has none).
+                rows = np.nonzero((Mk & win).any(axis=1))[0]
+                iy = y0 + (h["y"] - 60 + (float(rows.mean()) if rows.size else h["h"] / 2.0)) * s_
+                below = [st for st in members if iy < staves[(sy, st)][-1]]
                 owner = below[0] if below else members[-1]
             else:
                 up = staves.get((sy, stf - 1))
