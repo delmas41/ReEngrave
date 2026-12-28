@@ -11232,7 +11232,18 @@ older code (p1, p5 before F, G, I, J, K; p4 and Litolff earlier still); the fina
 Not ours: Litolff p8 Flute 250 (3 items): unset wrote the second flute an eighth early, so a misread G6 stood on his G6 by chance; the misread
 pitches are the same in both arms. For the loss ledger.
 
-PROVED ON: crops of the real places (`test_note_stems_2687.py`, 33 places, each rule with a control that fails). NOT yet on a page read: F, G, I, J, K.
+FINAL-CODE REPLAY, FIRST TWO PAGES (code edda31cdd, main's fixed scorer): Brahms p5 right->wrong 0, right->gone 0, wrong->right 15, unwritten->right
+28, seen->right 2; Violin 89's accent and Violin 94 right. Brahms p1: all 8 earlier losses gone, wrong->right 9, unwritten->right 7, but TWO NEW:
+- L. The slur Flute 11 -> 12 and the tie on the D-flat 3 of Bassoon 14 -> 15, both lost to rule F: the bar it numbers as one voice has voice 0, and
+  the two pairing checks refused 0 against voice 2 (tie) and against voice 1 (slur). RULE: a bar written as one voice holds both players' notes, so a
+  tie or slur from either voice of the next bar may end in it. NEVER between two bars both written in two voices. `export._either_voice`.
+- M. p5 Viola 88 (the wedge): the staff below boxed the chord's FLAG as a black head, so its stem had heads at both ends and no direction. RULE: a
+  box at the end the other heads leave free, taller than a head and a half with nothing solid in it, is the flag's ink. NEVER a box that holds a
+  solid head, however tall; never a stem with a hollow head. Fires on 4 boxes on nine pages (p4 2, p5 2), all flags on the crop; Litolff 0. A
+  first form (tall box, little ink) was dropped: many tall boxes hold one real head. `note_ink._boxes_on_the_flag_at_a_stems_end`.
+The queue was stopped after p1 and starts again on this code: bra 1, 5, 4, lit 14, 7, 9.
+
+PROVED ON: crops of the real places (`test_note_stems_2687.py`, 34 places, each rule with a control that fails). NOT yet on a page read: F, G, I, J, K.
 
 NEXT: `$S/r5/replay3.sh` (queued; code `$S/r5/code-frozen` = edda31cdd): bra 5, 1, lit 14, 7, 9, bra 4 (losses and the 21 gains), then bra 14, 19,
 25, 18, 16, 21, 15; merge main; lit p10 both arms; the remaining Brahms pages and the Litolff ON arms on the final code.

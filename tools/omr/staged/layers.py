@@ -407,7 +407,7 @@ def written_of(xml: str) -> Dict[str, Any]:
 #: The exporter's fates that mean "in the file".
 WRITTEN_FATES = ("written", "written_relocated")
 #: a refusal reason that itself says whose ink it is
-_ANOTHERS = re.compile(r"(claimed_by:|duplicate|_twin|is_a_beam_piece|is_the_beam_at_a_stems_end|less_than_half_a_heads_ink|is_a_dot|on_a_read_meter|on_a_dynamic_letter|belongs_to_a_nearer_staff|"
+_ANOTHERS = re.compile(r"(claimed_by:|duplicate|_twin|is_a_beam_piece|is_the_beam_at_a_stems_end|is_the_flag_at_a_stems_end|less_than_half_a_heads_ink|is_a_dot|on_a_read_meter|on_a_dynamic_letter|belongs_to_a_nearer_staff|"
                        r"stacked_head_duplicate|ink_is_a_staff_line|is_a_key_signature_marker|one_ink_absorbed|on_a_rest|is_a_rest_shape|"
                        r"replaced_by_page_arc|accidentals_ink|flag_of_a_stem|stroke_into_a_head|head_cut_piece|inside_the_staff|on_a_staff_line|"
                        r"is_an_arc_tail|tremolo_slash|ink_is_a_whole_rest|claimed_by_another_class|in_the_header|ink_already_read_as_a_glyph)")

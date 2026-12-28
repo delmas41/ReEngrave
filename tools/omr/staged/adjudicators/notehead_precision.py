@@ -870,6 +870,8 @@ def _dot_sized(box_row, spacing_canonical: float,
 BEAM_PIECE_REASON = "is_a_beam_piece"
 #: ROADMAP 2.687 round 5 (move 4): the reason a head box standing on the beam at a stem's end is refused under (`_box_on_the_beam_at_a_stems_end`).
 ON_A_BEAM_AT_A_STEMS_END_REASON = "is_the_beam_at_a_stems_end"
+#: the same move for a flag, `note_ink._boxes_on_the_flag_at_a_stems_end`
+ON_A_FLAG_AT_A_STEMS_END_REASON = "is_the_flag_at_a_stems_end"
 #: the same move, `note_ink._boxes_with_less_than_half_a_head`: beside another head of the stem, less than half a head of ink
 HALF_A_HEAD_REASON = "less_than_half_a_heads_ink"
 
@@ -889,6 +891,10 @@ def _box_on_the_beam_at_a_stems_end(ev: Evidence, detail: Dict[str, Any]) -> Opt
         return None
     mark = (ab[-1].detail or {}).get("on_a_beam")
     if not mark:
+        flag = (ab[-1].detail or {}).get("on_a_flag")
+        if flag:
+            detail.update(on_a_flag=flag)
+            return Ruling(value=True, reason=ON_A_FLAG_AT_A_STEMS_END_REASON, used=(ab[-1].id,), detail=detail)
         none = (ab[-1].detail or {}).get("no_head")
         if none:
             detail.update(no_head=none)
@@ -4285,6 +4291,7 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                                      DYNAMIC_LETTER_REASON,
                                      BEAM_PIECE_REASON,
                                      ON_A_BEAM_AT_A_STEMS_END_REASON,
+                                     ON_A_FLAG_AT_A_STEMS_END_REASON,
                                      HALF_A_HEAD_REASON,
                                      REST_TWIN_REASON,
                                      "on_a_read_meter", "on_a_rest", "inside_the_meter",

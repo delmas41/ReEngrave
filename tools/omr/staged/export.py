@@ -5201,7 +5201,18 @@ def _written_as_one_voice(rec: Record, run: StaffRun, cell_index: int, cell) -> 
     they are WRITTEN, so a tie or slur into the next bar is not refused as crossing voices the file does not have. Brahms p1 Bassoon 15 -> 16 (his
     F-flat 3 tied over the barline). Never where the writer does part the bar: a tie across two written voices is still refused."""
     from . import note_stems as _NS_
-    return _NS_.join_enabled() and _voice_split(rec, run, cell_index, _events(cell), []) is None
+    one = _NS_.join_enabled() and _voice_split(rec, run, cell_index, _events(cell), []) is None
+    for d in cell.detections if one else ():
+        d["written_one_voice"] = True               # both players' notes: read by `_either_voice`
+    return one
+
+
+def _either_voice(first: Any, last: Any) -> bool:
+    """ROADMAP 2.687 round 5: A BAR WRITTEN AS ONE VOICE HOLDS BOTH PLAYERS' NOTES, so a tie or slur between it and either voice of a neighbour bar
+    does not cross voices (Brahms p1: Bassoon 14 -> 15, his D-flat 3 tied out of the lower voice; Flute 11 -> 12, his slur into the upper).
+    NEVER where both bars are written in two voices, and never inside one bar: `written_one_voice` is set on a whole bar, only by
+    `_written_as_one_voice`."""
+    return bool(first.get("written_one_voice")) != bool(last.get("written_one_voice"))
 
 
 def _voice_of_notehead(rec: Record, part: Sequence[StaffRun]
@@ -6074,7 +6085,7 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             # Brahms p5 Vl.II bars 42-43 (`5/1/10/6/3` F#5 -> `5/1/10/7/0`), a tie from the upper stream of a split bar into a
             # one-voice bar, was refused as two voices though both ends are written `<voice>1` -- and with it the tie's carried
             # accidental (page-facts, Sean 2026-10-30), writing F5/Ab4 under a printed tie from F#5/A4.
-            if (voice_of.get(id(f_det), 0) or 1) != (voice_of.get(id(l_det), 0) or 1):
+            if (voice_of.get(id(f_det), 0) or 1) != (voice_of.get(id(l_det), 0) or 1) and not (_either_voice(f_det, l_det) and abs(tm - sm) <= 1):
                 if not tie_follows_its_head_enabled() or abs(tm - sm) > 1:
                     # with the flag on, still never a tie whose notes stand more than one barline apart (page-facts: a tie joins two ADJACENT
                     # notes of one pitch; Mozart 40 p13 bars 177 -> 179, a whole bar between, was the one such pair on the three movements)
@@ -6206,7 +6217,7 @@ def _slur_in_one_voice(voice_of: Dict[int, int], first: Any, last: Any) -> bool:
     (`wind_split`) is one voice. Only that: a bar another rule split (a unison pair, Litolff p2 Bassoons 48) keeps the refusal flag OFF writes
     (ROADMAP 2.519 round 2)."""
     a, b = voice_of.get(id(first), 0), voice_of.get(id(last), 0)
-    if a == b:
+    if a == b or _either_voice(first, last):
         return True
     if not wind_notes_together_are_voices_enabled():
         return False
@@ -12708,6 +12719,7 @@ _NOT_A_GAP_REASONS = frozenset({
     "not_a_notehead:is_a_clef", "not_a_notehead:is_a_dot",
     "not_a_notehead:is_a_beam_piece", "not_a_notehead:on_a_barline",
     "not_a_notehead:less_than_half_a_heads_ink",
+    "not_a_notehead:is_the_flag_at_a_stems_end",
     "not_a_notehead:is_the_beam_at_a_stems_end",      # ROADMAP 2.687 round 5: the beam's ink at a stem's end, not a head
     "not_a_notehead:is_a_rest_twin", "not_a_notehead:is_a_rest_shape",
     "not_a_rest:rest_is_a_barline",
@@ -12923,7 +12935,7 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 REFUSED_HEAD_LEAVES_A_MARK_ENV = "OMR_REFUSED_HEAD_LEAVES_A_MARK"
 #: refusals whose ink another reader of another kind read and claims -- never a note's mark
 _REFUSED_HEAD_OTHER_INK = tuple("not_a_notehead:" + r for r in (
-    "claimed_by", "on_a_dynamic_letter", "on_a_read_meter", "is_an_arc_tail", "is_a_beam_piece", "is_the_beam_at_a_stems_end", "less_than_half_a_heads_ink", "is_a_dot", "is_a_meter_digit",
+    "claimed_by", "on_a_dynamic_letter", "on_a_read_meter", "is_an_arc_tail", "is_a_beam_piece", "is_the_beam_at_a_stems_end", "is_the_flag_at_a_stems_end", "less_than_half_a_heads_ink", "is_a_dot", "is_a_meter_digit",
     "is_a_time_signature_digit", "is_a_rest_shape", "is_a_rest_twin", "stem_end_ink_claimed",
     # the refusal itself says the head is ANOTHER staff's: a mark here would stand in the wrong part (its owner's drop is 2.351's path)
     "belongs_to_a_nearer_staff"))

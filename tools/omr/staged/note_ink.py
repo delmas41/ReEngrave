@@ -865,6 +865,7 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
                     if o in by_head.get(k_, ()):
                         by_head[k_].remove(o)
     on_a_beam = _boxes_on_the_beam_at_a_stems_end(page, notes, by_head, spans)
+    on_a_flag = _boxes_on_the_flag_at_a_stems_end(page, notes, by_head, spans, heads)
     no_head = _boxes_with_less_than_half_a_head(page, notes, by_head, spans, heads)
     # A BEAM IS TOLD BY ITS THICKNESS AGAINST THE PAGE'S OWN BEAMS (round 2): once every tip is read, the page's beam thickness is the middle one
     # of the beams found; a band half as thick again as that is no single beam (two beams with no paper between, a letter, a head) and
@@ -878,7 +879,7 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
     loose = [h["key"] for h in heads if not by_head.get(h["key"])]
     orphans = [s.id for s in page.strokes if not s.heads and not s.held]
     return {"notes": notes, "head": {k_: v_ for k_, v_ in by_head.items() if v_}, "loose": loose, "orphans": orphans, "boxes": boxes_on_notes(page, notes, boxes),
-            "crowded": set_aside, "not_stems": dict(page.not_stems), "on_a_beam": on_a_beam, "no_head": no_head}
+            "crowded": set_aside, "not_stems": dict(page.not_stems), "on_a_beam": on_a_beam, "no_head": no_head, "on_a_flag": on_a_flag}
 
 
 def _join_across_a_hair(page: Page, heads: Sequence[Dict[str, Any]], by_head: Dict[str, List[int]]) -> None:
@@ -1047,6 +1048,67 @@ def _own_ink(page: Page, s: Stroke, box: Sequence[float], sp: float) -> float:
         row[max(0, int(a) - x0):max(0, int(b) - x0 + 1)] = False
         n += int(row.sum())
     return n / (sp * sp)
+
+
+#: a box this tall or taller (in spaces) with no solid square of `A_SOLID_HEAD_SP` in it, off the stem, holds no filled head
+A_HEAD_AND_A_HALF_SP = 1.5
+A_SOLID_HEAD_SP = 0.5
+
+
+def _largest_solid(page: Page, s: Stroke, box: Sequence[float], sp: float) -> float:
+    """The side of the largest all-ink square inside the box, off the stem's own columns, in spaces."""
+    x0, y0, x1, y1 = [max(0, int(round(v))) for v in box]
+    p = page.ink[y0:y1 + 1, x0:x1 + 1].copy()
+    for i in range(p.shape[0]):
+        a, b = s.cols(min(max(y0 + i, s.y0), s.y1))
+        p[i, max(0, int(a) - x0):max(0, int(b) - x0 + 1)] = False
+    best, prev = 0, [0] * (p.shape[1] + 1)
+    for row in p:
+        cur = [0] * (p.shape[1] + 1)
+        for j, on in enumerate(row):
+            if on:
+                cur[j + 1] = 1 + min(prev[j], prev[j + 1], cur[j])
+        best, prev = max(best, max(cur)), cur
+    return best / sp
+
+
+def _boxes_on_the_flag_at_a_stems_end(page: Page, notes: List["Note"], by_head: Dict[str, List[int]], spans: Dict[int, Tuple[float, float]],
+                                      heads: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """ROUND 5 -- A BOX ON THE FLAG AT A STEM'S END IS THE FLAG'S INK, NOT A HEAD: `_boxes_on_the_beam_at_a_stems_end` for a flag.  Brahms page 5,
+    Viola bar 88: the staff below boxed the flag of the G-D-B chord as a black head, so the stem had heads at both ends and no free end, no
+    direction, and the wedge over the B lost its owner.  Read on the ink: the box stands at the end the other heads leave free, is taller than
+    a head and a half, and nothing in it off the stem is as solid as a filled head (a flag is a thin curve with paper beside it).
+    NEVER the stem's only head; never a stem with a hollow head; never a box holding any solid head, however tall; never a box at another place."""
+    black = {h["key"] for h in heads if "Black" in str(h.get("cls"))}
+    out: Dict[str, Dict[str, Any]] = {}
+    for n_ in notes:
+        if n_.free is not None or len(n_.heads) < 2 or any(h["key"] not in black for h in n_.heads):
+            continue
+        s = page.strokes[n_.stroke]
+        for end in ("bottom", "top"):
+            h = max(n_.heads, key=lambda h_: h_["box"][3]) if end == "bottom" else min(n_.heads, key=lambda h_: h_["box"][1])
+            same = [o for o in n_.heads if o is h or _iou(o["box"], h["box"]) >= SAME_HEAD_IOU]
+            rest = [o for o in n_.heads if not any(o is x for x in same)]
+            if not rest or _free_end(page, s, rest) != end:
+                continue
+            sp = page.space_at(s.xc, (h["box"][1] + h["box"][3]) / 2.0)
+            solid = max(_largest_solid(page, s, o["box"], sp) for o in same)
+            if min(o["box"][3] - o["box"][1] for o in same) < A_HEAD_AND_A_HALF_SP * sp or solid >= A_SOLID_HEAD_SP:
+                continue
+            n_.heads = rest
+            for o in same:
+                by_head[o["key"]] = [x for x in by_head.get(o["key"], ()) if x != s.id]
+                if not by_head[o["key"]]:
+                    del by_head[o["key"]]
+                    out[o["key"]] = {"why": "a_box_on_the_flag_at_the_stems_end", "stroke": s.id, "solid_sp": round(solid, 2), "end": end}
+            top, bot = min(o["box"][1] for o in rest), max(o["box"][3] for o in rest)
+            n_.free = end
+            foot = max(rest, key=lambda o: o["box"][3]) if end == "top" else min(rest, key=lambda o: o["box"][1])
+            n_.convention_ok = (foot["side"] == "left") if end == "top" else (foot["side"] == "right")
+            n_.tip = read_tip(page, s, end, top, bot)
+            spans[s.id] = (top, bot)
+            break
+    return out
 
 
 def _boxes_with_less_than_half_a_head(page: Page, notes: List["Note"], by_head: Dict[str, List[int]], spans: Dict[int, Tuple[float, float]],

@@ -767,7 +767,24 @@ def test_a_bar_written_as_one_voice_is_numbered_as_one_voice(monkeypatch):
         monkeypatch.delenv(NS.ENV_JOIN, raising=False)
         if on:
             monkeypatch.setenv(NS.ENV_JOIN, on)
+        for d in dets:
+            d.pop("written_one_voice", None)
         assert EX._voice_of_notehead(rec, part).get(id(dets[-1]), 0) == last, (on, split)
+        assert bool(dets[-1].get("written_one_voice")) == (last == 0)
+
+
+def test_a_curve_from_either_voice_may_end_in_a_bar_written_as_one_voice(monkeypatch):
+    """Brahms page 1: his tie on the D-flat 3 of Bassoon 14 (lower voice) into bar 15, written as one voice, and his slur from Flute 11 (one voice) into
+    the upper voice of bar 12 were both refused as crossing voices.  THE NEVER: two bars that are both parted keep the refusal; so does one bar."""
+    from tools.omr.staged import export as EX
+    monkeypatch.setattr(EX, "wind_notes_together_are_voices_enabled", lambda: False)
+    one, other, up, down = {"written_one_voice": True}, {"written_one_voice": True}, {}, {}
+    voice_of = {id(up): 1, id(down): 2}
+    for a, b in ((down, one), (one, up), (up, one), (one, down)):
+        assert EX._slur_in_one_voice(voice_of, a, b)
+    assert not EX._slur_in_one_voice(voice_of, down, up)
+    assert not EX._slur_in_one_voice(voice_of, down, {})            # CONTROL: an unmarked bar, as before round 5
+    assert EX._slur_in_one_voice(voice_of, one, other)
 
 
 def test_two_stems_in_one_line_are_two_events(cases, monkeypatch):
@@ -845,3 +862,32 @@ def test_an_accent_at_a_chord_stems_tip_is_not_silenced_by_a_far_head_with_no_st
         A.run(log)
         v = log.verdict(Q.ARTICULATION_OWNER, mark)
         assert (v.outcome.value, v.reason, v.value) == want
+
+
+def test_a_box_on_the_flag_at_a_stems_end_is_the_flags_ink(cases, monkeypatch):
+    """Brahms page 5, Viola bar 88 (G3, D4, B4, one stem down with a flag): the staff below boxed the flag as a black head, so the stem had heads at
+    both ends, no free end and no direction, and the wedge over the B lost its owner.  ON: the box is taken off and refused by its name, the
+    three heads keep the stem, its free end is the foot.  CONTROL (the step taken away): the box rides the stem and there is no free end.
+    THE NEVER: no other place of this file holds such a box."""
+    from tools.omr.staged import note_ink as NI
+    from tools.omr.staged.adjudicators import notehead_precision as NP
+    name, box, b4 = "brahms_p5_viola_88_box_on_the_flag", "glyph/5/1/12/1/7", "glyph/5/1/11/1/2"
+    page = Subject.from_key("page/5")
+
+    def free(log):
+        stem = _at(log, b4)[0].detail["joins"][0]["stem"]
+        return [r for r in log.rows(Q.NOTE_STEM, page) if r.value == stem][-1].detail["free"]
+    for n, c in cases.items():
+        log, summary = _filed(c, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+        assert summary.get("boxes_on_a_flag", 0) == (1 if n == name else 0), n
+    log, _s = _filed(cases[name], monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+    row, refused = _at(log, box)
+    assert row is None and refused[-1].detail["on_a_flag"]["why"] == "a_box_on_the_flag_at_the_stems_end" and free(log) == "bottom"
+    for k in (b4, "glyph/5/1/11/1/12", "glyph/5/1/11/1/14"):
+        assert _at(log, k)[0] is not None
+    A._ensure_decisions()
+    v = A.adjudicate_one(log, A.REGISTRY[Q.NOTEHEAD_IS_NOT_A_NOTEHEAD], Subject.from_key(box))
+    assert (v.outcome, v.value, v.reason) == (Outcome.DECIDED, True, NP.ON_A_FLAG_AT_A_STEMS_END_REASON)
+    monkeypatch.setattr(NI, "_boxes_on_the_flag_at_a_stems_end", lambda *a, **k: {})
+    log, _s = _filed(cases[name], monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+    assert _at(log, box)[0] is not None and free(log) is None
