@@ -461,3 +461,6 @@ with the system-start alto clef and did not carry the treble clef of 273
 (`left_image` `clef_at` comes from the program's clef claims, which missed this
 mid-bar clef) -- the same tile fault as Litolff p6 bassoons 146-152. Shown a
 crop of 273-279, Sean judged 173-177 good. Truth: 214 of 248.
+
+Batch 06 (tiles 215-248, rest bars): all good. Brahms p14 (bars 263-281) now
+has every bar judged, 248 of 248.
