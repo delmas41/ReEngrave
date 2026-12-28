@@ -11173,3 +11173,18 @@ branch `lane-2.707` ebb8a0b35, switches OFF. Unset -> ON, scored against his bar
   marked->right (rhythm-leftover tile 3, eighth A4).
 - NOT YET: Brahms p0 (his 42 judged answers there; landing run 13 showed a lane's proof pages can miss it). 2.710 round 2 runs it for
   both lanes in one read.
+
+## LANE 2.698, THE ONE WORD IT LOSES (filed 2026-12-28 08:59) -- BRAHMS p1 VIOLA 16 "cresc.": THE WORDS READER FINDS NO LINE ONCE THE HAIRPIN ABOVE IT IS BLANKED; COUNTED AS A LOSS BY SEAN'S RULING
+
+- LOSS: 1 right -> gone, Brahms p1 Viola bar 16 "cresc." (STAGED, with `OMR_HAIRPIN_READ_BY_TWO_STROKES` ON).
+- FIRST CAUSE (lane 2.698 round 4, by its trace): the words reader's line finding, after an erase. The reader now rightly finds the `<>` above the
+  word; the text mask blanks both arms; the line finder then returns no line there, and only crop reads are left ("CTESC.", refused by the
+  lexicon). The word's own letters are untouched in both arms, so this is not hairpin ink taken from a word and no claim rule repairs it.
+- WHERE IT BELONGS: with the words whose ink is whole and whose line is never found, never under "hairpins". It may be one lane 2.710 (letter
+  molds, fill-only) can read back, since the ink is unclaimed and the bar then holds no word: checked when both are on one tree, not assumed.
+- Sean, asked land it and count the lost word or fix the word first: "Land it and count the loss word" (2026-12-28).
+
+## LANE 2.694, THREE DYNAMICS IT READS AND THE FILE DOES NOT WRITE (filed 2026-12-28 08:59, found by lane 2.710 round 2)
+
+- Litolff p5 Bassoon 146 p, Litolff p9 Flute 284 sf, Brahms p1 Oboe 9 p: 2.694's reader has a row covering the ink (Brahms Oboe 9: 1,689 of
+  1,765 ink pixels) and the file holds no dynamic there. Read, then lost after GATHER; the stage that drops them is not traced yet.
