@@ -10832,7 +10832,7 @@ def _stems_on(head_box, stems):
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("stem_projection", "beam_mate", "no_stem", "stems_disagree",
              "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads", "stem_has_no_head",
-             "note_stem_free_end", "note_stem_has_no_free_end", "no_one_note_stem"),
+             "note_stem_free_end", "two_stems_in_one_line", "note_stem_has_no_free_end", "no_one_note_stem"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_stem_direction(ev: Evidence) -> Ruling:
@@ -10883,6 +10883,10 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
                 return Ruling.abstain("no_one_note_stem", used=(box[-1].id,), note_stems=got.get("reason"))
             j, prow = pst[0]
             free = ((prow.detail or {}).get("free") if prow is not None else None)
+            two = _NST.way_of_two_stems_in_line((prow.detail or {}).get("heads") or (), ev.subject.to_key()) if free == "both" else None
+            if two is not None:
+                return Ruling(value=two, reason="two_stems_in_one_line", used=(box[-1].id, prow.id),
+                              detail={"note_stem": j.get("stem"), "free": free, "side": j.get("side"), "by": j.get("by")})
             if free not in ("top", "bottom"):
                 return Ruling.abstain("note_stem_has_no_free_end", used=(box[-1].id,) + ((prow.id,) if prow is not None else ()),
                                       note_stem=j.get("stem"))

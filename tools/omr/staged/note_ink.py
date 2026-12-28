@@ -687,6 +687,7 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
                 if not by_head[h_["key"]]:
                     del by_head[h_["key"]]
             s.heads = []
+    _join_across_a_hair(page, heads, by_head)
     # OF TWO UPRIGHTS AT ONE HEAD, THE ONE THAT STANDS AGAINST THE CONVENTION AT THAT HEAD IS NOT ITS STEM (round 2; page fact: stem up ->
     # the head stands left of it, stem down -> right).  It is an accidental's own upright, the NEXT NOTE'S STEM brushing the head in a
     # tight bar (Litolff merges: Violin II bar 17 -- that stem keeps its own head and loses only this one), a bracket.  Only where another
@@ -876,6 +877,52 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
             "crowded": set_aside, "not_stems": dict(page.not_stems), "on_a_beam": on_a_beam}
 
 
+def _join_across_a_hair(page: Page, heads: Sequence[Dict[str, Any]], by_head: Dict[str, List[int]]) -> None:
+    """ROUND 5 -- A STEM CUT BY A HAIR OF PAPER JUST SHORT OF ITS LAST HEAD IS STILL THAT HEAD'S STEM.
+
+    Breitkopf shatters a stem between the heads of a chord (Brahms page 5, Violin bar 94: Bb5 over D5 and D4 -- a stub of the stem under the Bb,
+    two rows of white, the staff line, then the stem): the piece the page shows ends below the head and meets none of its rows, so the top note
+    of the chord had no stem and lost its place in the bar.  Read on the ink: the stem's own line -- ink on the stem's own columns -- is followed past
+    the stroke's end, a hair of paper in all allowed; where it runs into the head's rows, the head is on it.
+
+    NEVER a head some stem already holds; never across more than a hair; never at the stem's free end (its other heads must stand at THIS end and
+    leave the other free); never a head on the wrong side for the stem's way (stem up: left, stem down: right); never another staff's head."""
+    for h in heads:
+        if by_head.get(h["key"]):
+            continue
+        hx0, hy0, hx1, hy1 = (float(v) for v in h["box"])
+        sp = page.space_at((hx0 + hx1) / 2.0, (hy0 + hy1) / 2.0)
+        hair, pad = int(round(HAIR_SP * sp)), int(round(sp))
+        ids = np.unique(page.labels[max(0, int(hy0) - pad):int(hy1) + pad + 1, max(0, int(hx0 - 0.3 * sp)):int(hx1 + 0.3 * sp) + 1])
+        for sid in (int(v) - 1 for v in ids if v):
+            s = page.strokes[sid]
+            rest = [o for o in s.heads if _iou(o["box"], h["box"]) < SAME_HEAD_IOU]
+            if s.held or not rest or any(_staff_of(o["key"]) != _staff_of(h["key"]) for o in rest):
+                continue
+            way = _free_end(page, s, rest)
+            if way == "bottom" and s.y0 > hy1:
+                end, side, reach = "top", "right", s.y0 - hy1
+            elif way == "top" and s.y1 < hy0:
+                end, side, reach = "bottom", "left", hy0 - s.y1
+            else:
+                continue
+            a, b = s.cols(s.y0 if end == "top" else s.y1)
+            if (side == "right") != ((hx0 + hx1) / 2.0 > (a + b) / 2.0) or not (hx0 - 0.3 * sp <= (a + b) / 2.0 <= hx1 + 0.3 * sp):
+                continue
+            # every row between the stroke's end and the head's rows, on the stem's own columns: at most a hair of them is paper, whatever thin ink (a
+            # staff line's edge) stands between -- and the head's own first rows stand on that line too
+            y0, step = (s.y0, -1) if end == "top" else (s.y1, 1)
+            n_rows, need = int(np.ceil(reach)), max(1, int(np.ceil(0.5 * (b - a + 1))))
+            on = [bool(int(page.ink[y0 + step * i, a:b + 1].sum()) >= need) for i in range(1, n_rows + 4) if 0 <= y0 + step * i < page.ink.shape[0]]
+            if n_rows > pad or len(on) < n_rows + 3 or on[:n_rows].count(False) > hair or not all(on[n_rows:]):
+                continue
+            up, down = hy0 - s.y0, s.y1 - hy1
+            s.heads.append({"key": h["key"], "box": [hx0, hy0, hx1, hy1], "side": side, "rows": int(reach), "by": "line", "overlap_rows": 0, "inside": False,
+                            "span": [int(hy0), int(hy1)], "past_up": up, "past_down": down})
+            by_head.setdefault(h["key"], []).append(s.id)
+            break
+
+
 def _free_end(page: Page, s: Stroke, heads: Sequence[Dict[str, Any]]) -> Optional[str]:
     """The end of the stroke no head stands at, read as `assemble` reads it: "top", "bottom", "both", or None."""
     sp = page.space_at(s.xc, (s.y0 + s.y1) / 2.0)
@@ -922,7 +969,7 @@ def _boxes_on_the_beam_at_a_stems_end(page: Page, notes: List["Note"], by_head: 
             if hy1 < hy0:
                 continue
             hx = (h["box"][0] + h["box"][2]) / 2.0
-            beams, rows = set(), []
+            beams, rows, at_s = set(), [], None
             for m_ in notes:
                 if m_ is n_ or m_.free not in ("top", "bottom"):
                     continue
@@ -940,6 +987,19 @@ def _boxes_on_the_beam_at_a_stems_end(page: Page, notes: List["Note"], by_head: 
                         grp[-1][1] = max(grp[-1][1], z_)
                     else:
                         grp.append([a_, z_])
+                if at_s is None:
+                    at_s = [b_ for b_ in (lambda tp: tp.get("left", []) + tp.get("right", []))(read_tip(page, s, end, min(o["box"][1] for o in rest),
+                                                                                              max(o["box"][3] for o in rest)))
+                            if b_.get("kind") in ("beam", "slab")]
+                # A BEAM SLOPES: where this stem's own tip (read without the box) shows the same beam, its rows over the BOX'S OWN columns are the
+                # line between the two readings, never the rows at the other stem alone (Brahms page 1, Flute bar 12: a box drawn over the whole
+                # sloping beam between two eighths)
+                mine = [b_["rows"] for b_ in at_s if m_.stroke in (b_.get("met") or ())]
+                if mine and len(grp) == 1 and xm != s.xc:
+                    top_s, bot_s = min(r_[0] for r_ in mine), max(r_[1] for r_ in mine)
+                    at = lambda e0, e1, x_: e0 + (e1 - e0) * min(1.0, max(0.0, (x_ - xm) / (s.xc - xm)))
+                    xs_ = (h["box"][0], h["box"][2])
+                    grp = [[min(at(grp[0][0], top_s, x_) for x_ in xs_), max(at(grp[0][1], bot_s, x_) for x_ in xs_)]]
                 if any(a_ <= hy0 and hy1 <= z_ for a_, z_ in grp):
                     beams.add(m_.stroke)
                     rows.extend(bands)
@@ -1235,7 +1295,14 @@ def read_tip(page: Page, s: Stroke, free: str, heads_top: float, heads_bottom: f
         for side in ("left", "right"):
             sides[side] = [b_ for b_ in sides[side] if not b_["beyond"]]
     L, R = sides["left"], sides["right"]
-    out: Dict[str, Any] = {"left": L, "right": R, "zone": [int(r0), int(r1)], "band_min_px": round(band_min, 1), "line_runs_on": int(on)}
+    # ROUND 5: A STEM'S RAGGED END IS NOT A LINE THAT RUNS ON.  "The stem's line goes on past its end" (a ledger line, a word: the flag there is not
+    # sure) is said only where that ink is longer than the page's own staff line is thick; less than that is the edge of the stem's own ink
+    # (`ragged_px`).  Brahms page 5: 199 flags whose stem runs 0 or 1 pixel past its end, 22 that run 8 or more, none between, the page's line 7 --
+    # and every note of the 106 at one pixel lost its plainly printed flag (Horn and Viola bar 88: flagged eighths written quarters).
+    ragged = 0 < on <= page.line_thick
+    out: Dict[str, Any] = {"left": L, "right": R, "zone": [int(r0), int(r1)], "band_min_px": round(band_min, 1), "line_runs_on": 0 if ragged else int(on)}
+    if ragged:
+        out["ragged_px"] = int(on)
     # THE BEAMS OF ONE STEM ARE COUNTED ONCE, ACROSS BOTH ITS SIDES (round 2): a band left of the stem and a band right of it on the same rows
     # are one beam passing the stem.  A level is FULL where one of its bands runs on to another stem.  A level that is only short bands is
     # a PARTIAL beam, and counts only on the HEAD side of a full beam, next to it, about as thick, and at least most of a head long: the
@@ -1266,6 +1333,26 @@ def read_tip(page: Page, s: Stroke, free: str, heads_top: float, heads_bottom: f
                 counted.append(g)
                 for b_ in g["bands"]:
                     b_["counted"] = True
+    # ROUND 5: A SECOND BEAM WHOSE INK BREAKS BEFORE THE NEXT STEM IS STILL A BEAM AT THIS STEM, OR CANNOT BE TOLD -- NEVER "ONE BEAM" ([2.8]).  A long
+    # level band that reaches no stem was left out of the count (it is no beam BY ITSELF: a slur's end, a line, a word); right beside a beam of this
+    # stem, about as thick, no more than a beam of paper between, it runs with that beam.  On the head side it is the next level, as a short partial
+    # beam there already is; on the outer side the page cannot tell which of the two is broken and gives no count.  Never a long band alone, never
+    # a thin one or one farther off.  (Brahms page 5, Clarinet bar 85: three sixteenths under two beams a hair apart, two of them counted one.)
+    broken_beside = False
+    if fulls:
+        for b_ in sorted((b_ for b_ in L + R if b_["kind"] == "long"), key=lambda b_: b_["rows"][0], reverse=(free == "bottom")):
+            ra_, rb_ = b_["rows"]
+            if any(min(c["rows"][1], rb_) - max(c["rows"][0], ra_) + 1 >= 0.5 * min(c["rows"][1] - c["rows"][0], rb_ - ra_) for c in counted):
+                continue                                    # the same level, on the stem's other side
+            if not PARTIAL_THICK_LO * bt <= rb_ - ra_ + 1 <= PARTIAL_THICK_HI * bt:
+                continue
+            top_, bot_ = min(c["rows"][0] for c in counted), max(c["rows"][1] for c in counted)
+            in_, out_ = ((ra_ - bot_ - 1), (top_ - rb_ - 1)) if free == "top" else ((top_ - rb_ - 1), (ra_ - bot_ - 1))
+            if -0.25 * bt <= in_ <= PARTIAL_APART_BEAMS * bt:
+                counted.append({"rows": [int(ra_), int(rb_)], "bands": [b_]})
+                b_["counted"] = True
+            elif -0.25 * bt <= out_ <= PARTIAL_APART_BEAMS * bt:
+                broken_beside = True
     levels = [len(counted)]
     slab = any(b_["kind"] == "slab" for b_ in L + R)
     longs = sum(1 for b_ in L + R if b_["kind"] == "long")
@@ -1273,6 +1360,8 @@ def read_tip(page: Page, s: Stroke, free: str, heads_top: float, heads_bottom: f
     stubs = [b_ for b_ in L if b_["kind"] == "stub"]
     if slab:
         out.update(kind="cannot_tell", why="a_slab_at_the_tip")
+    elif full and broken_beside:
+        out.update(kind="cannot_tell", why="a_broken_band_beside_the_beam")
     elif full:
         out.update(kind="beam", levels=max(levels), full=full)
     elif longs:

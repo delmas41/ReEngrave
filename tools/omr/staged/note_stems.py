@@ -56,7 +56,8 @@ BOX_SHARE_MIN = 0.6
 #: ... and what is left once the stem's column is taken out is too little to be a sign or a rest of its own (share of the box's ink).
 BOX_LEFT_OVER_MAX = 0.35
 #: Touches that FOLLOW; every other way a stem meets a head only narrows.
-FOLLOWS = ("touch",)
+#: ("line", round 5: the stem's own line, cut by one hair of paper, runs on into the head -- `note_ink._join_across_a_hair`, a head no other stem holds.)
+FOLLOWS = ("touch", "line")
 #: The boxes that say "a sign stands here" (the box only says where to look; what is asked of the ink is below).
 SIGN_CLASSES = ("keyFlat", "keySharp", "keyNatural")
 #: An upright is filed as standing INSIDE a sign's box where this share of the upright's own ink lies in the box ...
@@ -290,7 +291,7 @@ def read_page(ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], b
 
 
 def _tip_short(tip: Dict[str, Any]) -> Dict[str, Any]:
-    out = {k: tip[k] for k in ("kind", "why", "levels", "full", "hooks", "line_runs_on") if k in tip}
+    out = {k: tip[k] for k in ("kind", "why", "levels", "full", "hooks", "line_runs_on", "ragged_px") if k in tip}
     bands = []
     for side in ("left", "right"):
         for b in tip.get(side, ()):
@@ -373,7 +374,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
                      head_cls=hd.get("cls"), head_rows=[int(ha), int(hb_)], stem_heads=stem_heads,
                      **({"in_sign_box": in_sign} if in_sign else {}))
             per_head.setdefault(h["key"], []).append(j)
-            hs.append(dict(key=h["key"], side=h["side"], by=h["by"], rows=int(h["rows"])))
+            hs.append(dict(key=h["key"], side=h["side"], by=h["by"], rows=int(h["rows"]), rows_px=[int(ha), int(hb_)]))
             summary["by"][h["by"]] = summary["by"].get(h["by"], 0) + 1
         log.observe(psub, Q.NOTE_STEM, int(sid), reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, stem_box=box, x=round(float(s.xc), 1), thick=round(float(s.thick), 2),
                     through=list(s.through), free=n.free, convention_ok=n.convention_ok, heads=hs, tip=_tip_short(n.tip), boxes=marked.get(sid, []), page_strokes=on_ink, held_by_earlier=held,
@@ -545,6 +546,21 @@ def _own_column(s: Any, tip: Optional[Dict[str, Any]] = None, free: Optional[str
     elif bands and free == "bottom":
         y1 = min(y1, max(y0, min(int(b["rows"][0]) for b in bands)))
     return [int(np.floor(np.median(xa[ok]))), y0, int(np.ceil(np.median(xb[ok]))) + 1, y1]
+
+
+def way_of_two_stems_in_line(page_heads: Sequence[Dict[str, Any]], key: str) -> Optional[str]:
+    """ROUND 5 -- ONE UPRIGHT FREE AT BOTH ENDS, A HEAD ON ITS LEFT AND A HEAD ON ITS RIGHT, IS TWO VOICES' STEMS IN ONE LINE: the left head's stem goes
+    up, the right head's goes down (page facts: stem up stands right of its head, stem down left; the upper of two voices takes the up stem).
+    Brahms page 1, Flute bar 12: Bb5 and Ab5 of the two flutes, a second apart, each with its own flag, the up stem standing on the down stem.
+    `page_heads`: the page stem's heads (`key`, `side`, `rows_px`).  NEVER a stem with heads on one side only; never where the left head does not
+    stand above the right one; None then (the stem gives no way, as before)."""
+    mine = next((h for h in page_heads if h.get("key") == key), None)
+    if mine is None or any(h.get("rows_px") is None for h in page_heads):
+        return None
+    mid = {s: [sum(h["rows_px"]) / 2.0 for h in page_heads if h.get("side") == s] for s in ("left", "right")}
+    if not mid["left"] or not mid["right"] or max(mid["left"]) >= min(mid["right"]):
+        return None
+    return "up" if mine["side"] == "left" else "down"
 
 
 def page_stems_of_head(at_rows: Sequence[Any], refused: Sequence[Any], page_rows: Any) -> Tuple[Optional[Dict[str, Any]], List[Tuple[Dict[str, Any], Optional[Any]]]]:
