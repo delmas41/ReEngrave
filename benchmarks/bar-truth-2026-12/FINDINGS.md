@@ -491,3 +491,21 @@ the six wedges under the slashed note, as Horn 472; in 473 (42, 45) Sean sees
 same figure with none printed (ours). Viola 479-481 (74-76): the D-flat
 reprinted after the tied chord, already in the reading (old drawing). Truth:
 80 of 260.
+
+Batch 03 (tiles 81-120): Flute and Clarinet 483-484 (98, 99, 113, 114) "an arc
+above and an arc below": the lower arc joins two different notes, so the tie is
+on top and the slur drawn below (ours, as 481); Clarinet 482 (112) gets the
+same side for the slur coming in. Flute and Clarinet 485 (100, 115): "only one
+arc", the tie on the top note -- the slur over the bar is taken off. Oboe and
+Clarinet 488 (109, 118): the hairpin is in the reading; the old drawing drops a
+hairpin that starts where no note begins, so it showed only in 489. Flute 491
+(106): arcs into it should sit above and below (drawing). Truth: 120 of 260.
+
+Batch 04 (tiles 121-160, Clarinet 491 to Violin II 490) answered 2026-12-27.
+Horn II 482 (138): the lower arc coming in from 481 is the slur, drawn below
+(as Horn 481). Every other change is the old drawing, the reading unchanged:
+Clarinet, Bassoon and Horn I 490-491 (121, 128, 137) tie the lower note and
+slur the top note, so the arcs sit below and above; the hairpins Sean missed in
+Horn I 486 and 488 (132, 134) and the ones he placed across Bassoon 488-489 and
+Violin II 486-487 and 488-489 are in the reading and on the print, and the old
+sheets drop a hairpin that starts where no note begins. Truth: 160 of 260.
