@@ -6,7 +6,7 @@
 
 ## Summary
 
-1. **736 rule exits** are sorted (712 declared reasons on 71 decisions, less 70 positive exits and 71 stubs, plus 42 EVALUATE/INFER/post-pass rules and 123 guard modules): **209 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **190 OTHER** (D), **215 UNSURE** (U).
+1. **737 rule exits** are sorted (712 declared reasons on 71 decisions, less 70 positive exits and 71 stubs, plus 43 EVALUATE/INFER/post-pass rules and 123 guard modules): **210 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **190 OTHER** (D), **215 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
@@ -320,6 +320,7 @@ What a settled fact FORCES (EVALUATE), what is merely MOST LIKELY and written bl
 | stage | rule | kind | plain meaning | code | fires L / B (10-22 whole) | fresh L / B (sample) | evidence | fate |
 |---|---|---|---|---|---|---|---|---|
 | EVALUATE | restate_pitch | A | a pitch follows from the clef and the staff position | `consequences.restate_pitch` (clef -> pitch) | 11,580 / 24,372 | 5,742 / 7,022 | page-facts s2 (clef then position) | kept |
+| EVALUATE | no_dot_on_a_note_that_fills_the_bar | A | a note whose plain value fills the bar takes no augmentation dot | `consequences.no_dot_on_a_note_that_fills_the_bar` (meter -> duration) | 0 / 0 | 0 / 0 | Sean 2026-12-28 (2.713, built OFF) | kept |
 | EVALUATE | size_measure_rest | A | a lone whole rest is the bar, sized to the meter | `consequences.size_measure_rest` (meter -> duration) | 1,168 / 1,398 | 679 / 422 | Sean 2026-10-12 (2.98, 12 of 12) | kept |
 | EVALUATE | share_stem_value | A | every note on one stem shares its written value | `consequences.share_stem_value` (stem_value -> duration) | 88 / 153 | 50 / 71 | Sean 2026-10-09, 2.78 (page-facts s1) | kept |
 | EVALUATE | reconcile_chord_duration | A | a narrowed chord member takes the value of the one decided member | `consequences.reconcile_chord_duration` (meter -> duration) | 49 / 183 | 21 / 61 | Sean 2026-10-09, 2.78 (page-facts s1) | kept |

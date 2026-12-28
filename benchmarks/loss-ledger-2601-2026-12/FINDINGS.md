@@ -11604,3 +11604,58 @@ flag BOX was seen (Cello 478, 485), where the lane must read the ink under it [4
 
 **NOT RUN / NOT VERIFIED.** A page read or gather with the switch ON (saved 12-26 gathers were used; EXPORT-wide effects, such as a carry into the next bar, are not seen in one-bar slices); the four uncounted pages on plain main (read-slot 2 was held by lane 2.687 all along); the slurs and ties that
 hang across the mended bars' edges; the specks beside a dynamic or a repeat; Brahms 14-25 verdict chains on today's main beyond the bars re-decided here; whether Clarinet 352's dot is on the plate.
+
+## LANE 2.713 (filed 2026-12-28): TWO DOT RULES PROVED ON BARS -- THE SPECK RULE CHANGES 25 BARS AND NO RIGHT ANSWER; THE FULL-BAR RULE ADDS ONE BAR BEYOND IT
+
+STAGED. `OMR_SPECK_IS_NOT_A_DOT` (ADJUDICATE, 2.663 rule C, rule and cut-off unchanged) and `OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT` (new, default OFF, Sean 2026-12-28; acts
+in EVALUATE, `no_dot_on_a_note_that_fills_the_bar`, because the meter is decided after the length: the length is superseded, not refused at the join). Scripts and outputs:
+`/private/tmp/claude-501/s/939606582134/scratchpad/l2713/` (`barrep.py`, `report.txt`, `bykind.py`, `full.sh`, `score/`). Night GATHER of 12-26 (dynamics not re-read with 2.694), header pages cut to the light set, the same in both arms.
+
+**CAUSE.** A speck boxed as a dot is joined to a note or rest by place; its ink was never sized. **PROCESS LESSON.** A written-file compare that lists type and onset but not dots
+reports "nothing changed" on a bar where only a dot went; compare the note element.
+
+**HIS LATER ANSWER.** Brahms p14 `14/0/1/6/3`: "Dirt" (2026-12-28) now replaces "dot 4" (2026-10-20) for scoring (`judged.item_rows`, `scored_as`); the index changed in that one row.
+
+**BARS** (every bar either rule fires on, with the bar before and after; 131 windows). Census of refused boxes, all pages: Litolff 42, Brahms 93; a join or a lone-dot look asks about 36 and 84.
+
+| | Litolff speck | Litolff full-bar | Litolff both | Brahms speck / both | Brahms full-bar |
+|---|---|---|---|---|---|
+| bars changed in the written file | 13 | 6 | 14 | 12 | 0 |
+| his truth: wrong to right | 6 | 4 | 6 | 5 | 0 |
+| his truth: unwritten to right | 10 | 0 | 10 | 10 | 0 |
+| his truth: invented items gone | 5 | 0 | 5 | 7 | 0 |
+| right to wrong or gone, truth and judged | 0 | 0 | 0 | 0 | 0 |
+
+Judged moves: Brahms `2.180-review` tile_12 wrong to right (speck); Litolff `2418-question` 31 wrong to right on the verdict (full-bar; the written file was already scored right by place, `half.` to `half`).
+Both arms, by kind: Litolff 13 lengths, 5 onsets, 2 notes newly written (p4 `4/0/8/13`), 7 blue marks removed, 7 red measure marks removed; Brahms 15 lengths, 13 onsets, 8 blue removed, 10 red measure marks removed.
+A note that shortens moves the rest of its bar to the earlier beat in every case looked at.
+
+**ONE MOVE THAT LOOKS WORSE, either rule** (Litolff p4 Horn, `4/1/0/8` to `/10`, his answers reach none of it): the blue guessed slur from the A4 in cell 9 to cell 10 is no longer written; a red unread slur
+from cell 8 to cell 9 is. The print has lower arcs at both places.
+
+**FULL-BAR RULE, REACH IN WRITTEN NOTES:** 8 notes in 5 Litolff bars (`2/0/3/3`, `3/0/4/5`, `4/1/0/3`, `4/1/0/9`, `14/0/3/9`); beyond the speck rule 2 notes in 1 bar (`14/0/3/9`). Cello 292 (`9/1/10/4/0`) is a second box on one head,
+refused by `notehead_is_not_a_notehead` (`head_cut_piece`), so it was never written. Brahms: fires nowhere. Dotted notes whose plain value is longer than the bar were left, as ruled.
+
+**LOOK AT THE REFUSED MARKS OUTSIDE THE TRUTH PAGES (ours, not Sean's).** Litolff 18: none a printed dot. Brahms 74: no printed augmentation dot lost; 4 are cut edges of a printed dot whose own full box stays
+(`0/0/6/4/2`, `6/1/3/7/11`, `7/1/2/9/12`, `23/0/1/6/19`); one is the period of "espr.". Cannot tell: 0.
+
+**FULL PAGES** (final code, unset and both rules; `full.sh`, `score.py`, `predict.py`). All six match the bar replay note for note (nothing only on the page, nothing only in the replay).
+
+| page | red bars | blue marks | notes changed | moves |
+|---|---|---|---|---|
+| Litolff p2 | 4 to 2 | 122 to 122 | 6 | truth: 6 wrong to right, 6 unwritten to right (Violin I bar 50, Bassoons 52) |
+| Litolff p3 | 6 to 5 | 187 to 187 | 2 | truth: Horn 88 C4 and C5 wrong to right; 2 dots gone |
+| Litolff p9 | 6 to 6 | 190 to 190 | 0 | byte-identical |
+| Litolff p14 | 14 to 12 | 146 to 145 | 4 | `2418-question` 31 wrong to right; 3 dots, 1 blue mark, 2 red words gone |
+| Brahms p14 | 10 to 8 | 113 to 107 | 12 | truth: 12 wrong to right, 10 unwritten to right (Oboe 269, Violin 263); `2.180-review` tile_12 wrong to right |
+| Brahms p1 (control) | 6 to 6 | 92 to 92 | 0 | byte-identical; 310 answers, none moves |
+
+**UNSET IS UNCHANGED.** Litolff p3 unset from this lane is byte-identical to the same arm script on plain `origin/main`. The saved `l2710r2` p3 unset file differs only in what its arm was given (the full slice with every page's
+headers, and dynamics re-filed with the 2.694 reader); all 851 page-3 notes agree.
+
+**CHECKS.** Symbol tests with both switches on: 671 passed, 10 failed; the 10 are `test_note_length_rules_2_686_real.py`, which fail the same way on plain `origin/main`. Registry and flag tests: 100 passed on; unset, after `a483806bb`, the three files that had failed pass.
+`staged.check` unset and on: 254 open, the same per category as `origin/main`. Default-on tree with both patches: 124 passed, check 254. The whole fast tier was not run.
+
+**LANDING** (not landed). `default-on-speck.patch`, `default-on-fill.patch`, `default-on-both.patch` in the scratch folder; either rule can land alone.
+
+**NOT CHECKED.** The whole fast tier; full pages other than the six; ties and slurs across a page break; answers outside the replayed bars (the rules do not reach them); the refused marks against Sean's own eye.
