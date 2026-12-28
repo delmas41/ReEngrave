@@ -10993,3 +10993,30 @@ costs 1 right (Brahms p4 Clarinet 71); box-arc never stops 1 extra (Violin I 81)
 
 **Not yet run:** the real export path ON on a re-decided record (the fired replay emulates `_traced_slurs_at_beats` and the seen pass's guards).
 The manager schedules the page read.
+
+## LANE 2.709, ROUND 2 (filed 2026-12-28 00:10) -- THE DUPLICATE FIXED (THE OLD SLUR CAME THROUGH THE BINDER FROM ITS BOX); THE WORDS ARE THE ARCS' OWN NOT-WRITTEN NOTES, REPLACED BY THEIR SLURS; LITOLFF p2 RE-READ: 0 RIGHT->WRONG
+
+STAGED EXPORT, `OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS` (OFF), branch `lane-2.709` b0c8fb11c.
+
+**Cause (1), the duplicate.** Litolff p2 Violin I 81's old slur (81 b0 -> 82 b0, plain) is not a box-merge span: its witness box
+`glyph/2/1/3/16/3` is a bound arc BOX (its `ARC_KIND` page binding: start 16/2, stop 17/1, kind slur), written by the binder
+(`_page_bound_slur_spans_binder`). The box-arc never was handed only the box merge's spans (`have`), so it never saw it. The offline dry run
+counted every plain slur not a traced run's, so it caught it. **Fix:** the never reads every slur the part already holds that is not a traced
+run's: the box merge's AND the binder's bound boxes (a traced run's span carries `slur_run_of`). Real-pixel export test (Violin I 81's heads,
+line and run, through `_page_bound_slurs_spans`): fails without the fix (two slurs), passes with it; with no box slur the curve is written.
+On the fired-bars dry run (round 1), which already counted the same set, this never refuses only Violin I 81 on all nine pages, so Litolff p3
+and Brahms p1 do not change.
+
+**Cause (2), the words.** These are not a scorer artifact and not stray words. Every one of the 20 is the "not written" note of an arc
+the rule now writes (`arc: ends not joined` with its blue seen arc, `arc: tie or slur unread` with its red arc, `arc from unread note`), on a
+note of that run (`_drop_open_words_of_written_runs`; 2.621's seen words go with their blue arc). The note stood in for the slur [4.2]; now the
+slur is written. `diff_arms` counts them as words because a blue or red slur turning plain is no slur change by place. Blue 279 -> 270 is
+the same thing (each seen arc's colour and its words).
+
+**Process lesson.** A dry run that copies a guard's set from the FILE (every plain slur) proves nothing about what the code hands that guard.
+Build the guard's test through the export function that feeds it, not through the pure helper.
+
+**Re-read, Litolff p2 ON only** (saved slice, all five stages, second read slot, scored against j4's lane unset arm): right->wrong 0,
+right->gone 0, wrong->right 0, seen->right 3 + unwritten->right 3; Violin I 81 now as unset (110 slur elements both). Red 13 -> 13, notes
+not written 342 -> 342. Other marks moved: words lost 6, each on a written run's own note. Tests: the 2.709 file + every arc/slur/registry/flag
+test (59 files, 706) unset and ON pass; `staged.check` ON open 254 (as round 1).
