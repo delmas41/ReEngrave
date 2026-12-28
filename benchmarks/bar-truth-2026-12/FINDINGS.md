@@ -513,3 +513,14 @@ sheets drop a hairpin that starts where no note begins. Truth: 160 of 260.
 Batches 05-06 (tiles 161-260: Violin II 491, Viola, Cello and Contrabass
 482-491, then 69 whole-bar rests) answered 2026-12-27: all good. Brahms page 25
 is complete: 260 of 260 bars judged.
+
+## 2026-12-28 -- Brahms p19 begun (bars 351-370, 271 tiles)
+
+Batch 01 (tiles 1-40, Flute, Oboe and Clarinet 351-361 and on) answered by
+Sean. Flute and Oboe 356 into 357 (6-7, 17-18): "only has ties, not a slur" --
+the slur over the tied chord is taken off. The flats and naturals he called on
+a chord struck again after a tied one (Flute/Oboe 355 Cb, 357 Bn; Clarinet 355
+Db) are in the reading; the sheets predate the tie-accidental drawing fix.
+Flute 352 (2): the a2 the tile shows is the Oboe's; the Flute's own a2 sits
+above its high Ab6 off the tile, so the bar keeps one (OURS, from the print).
+Truth: 40 of 271.
