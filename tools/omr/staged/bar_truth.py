@@ -1837,20 +1837,6 @@ def _written_pitch(ws: dict, end: str) -> Optional[str]:
     return e[2] if e else None
 
 
-def _end_on_another_note(chain: List[dict], end: dict, wend: Optional[tuple]) -> bool:
-    """ROADMAP 2.522 (1). Does a written slur end that sits at the truth's bar and beat stand on a note of a pitch he did NOT print there?
-    Only when his bar prints a pitched note at that beat and the file's end is on a pitch (a rest, or a beat where his bar has no note,
-    says nothing). A chord's end counts as on a note of his if it is on ANY of his chord's pitches."""
-    if wend is None or wend[2] is None:
-        return False
-    b = next((c for c in chain if _cellkey(c) == end["cell"]), None)
-    if b is None:
-        return False
-    notes, _rests = _items_of(parse_bar(b["events"]))
-    here = {n[1] for n in notes if abs(n[0] - end["t"]) < SLUR_TOL}
-    return bool(here) and wend[2] not in here
-
-
 def _his_onsets(chain: List[dict]) -> List[Tuple[int, float]]:
     """ROADMAP 2.621: every onset (chain position, beat) at which his bars print a note, in order."""
     out = []
@@ -1955,7 +1941,7 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
             red_bars = [b0, b1] + [chain[e[0]] for e in (ws["start"], ws["stop"]) if e]
             if ws.get("seen"):
                 # ROADMAP 2.621: his arc, seen -- drawn blue with its kind open: never right, never a plain wrong
-                off = [e for e, x, wend in zip(ends, sc, (ws["start"], ws["stop"])) if x != 2 or _end_on_another_note(chain, e, wend)]
+                off = [e for e, x in zip(ends, sc) if x != 2]
                 how = ("both ends his notes" if not off else "one note off" if len(off) == 1 and _one_note_off(chain, ws, s, off[0]["end"])
                        else "further")
                 make(b0, sub, "seen", tru, "seen arc " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], blue=True, lost=None, ends=off,
@@ -1963,18 +1949,10 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
                 cnt["seen, kind open: " + how] += 1
                 continue
             if sc == (2, 2):
-                # ROADMAP 2.522 (1): right only when BOTH ends sit on his notes. An end at his beat on a note of another pitch than any he
-                # printed there is that end's own fault (`on_note`), never right; it hangs on the pitch error where every note there is wrong.
-                off = [e for e, wend in zip(ends, (ws["start"], ws["stop"])) if _end_on_another_note(chain, e, wend)]
-                if not off:
-                    make(b0, sub, "right", tru, "slur " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], lost=None, ends=[], ambiguous=s["ambiguous"])
-                    cnt["right"] += 1
-                    continue
-                lost = "both" if len(off) == 2 else off[0]["end"]
-                make(b0, sub, "wrong", tru, "slur " + d(ws["start"], ws["stop"]) + " (on another note: %s)" % ", ".join(
-                    "%s %s" % (e["end"], _written_pitch(ws, e["end"])) for e in off), red_bars, s["start"][1], blue=bool(ws.get("blue")), lost=lost,
-                    ends=off, ambiguous=s["ambiguous"], on_note=True)
-                cnt["wrong end: %s (on another note)" % lost] += 1
+                # Sean, 2026-12-27 (page facts, ties and slurs): a slur is right when its ends land on the right BEATS, on any note of the
+                # chord there; a wrong pitch under an end is that note's own loss. (Replaces 2.522 (1)'s `on_note`.) Only a tie needs pitch.
+                make(b0, sub, "right", tru, "slur " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], lost=None, ends=[], ambiguous=s["ambiguous"])
+                cnt["right"] += 1
                 continue
             lost = "start" if sc[0] != 2 and sc[1] == 2 else "stop" if sc[1] != 2 and sc[0] == 2 else "both"
             make(b0, sub, "wrong", tru, "slur " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], blue=bool(ws.get("blue")), lost=lost,
@@ -2166,15 +2144,15 @@ def name_first_losses(items: List[dict]) -> None:
                         return j
             return None
         if k == "slur" and it["verdict"] != "right":
-            # ROADMAP 2.507 r2. A slur lost at an end hangs on the note at that end when every note there is itself wrong or unwritten; an
-            # EXTRA slur hangs on the note the file wrote it on when that note is not right (a wrong pitch, an extra note).
+            # ROADMAP 2.507 r2; Sean 2026-12-27: a slur's pitch does not matter. A slur lost at an end hangs on the note at that end only when
+            # NO note is written at that beat (unwritten, or a rest written there); an EXTRA slur hangs on an extra note the file wrote it on.
             for e in it.get("ends") or []:
                 ev = [j for j in idx[e["cell"]] if j["kind"] in ("pitch", "rest") and j.get("t") is not None and abs(j["t"] - e["t"]) < 1e-6]
-                if ev and all(j["verdict"] != "right" for j in ev):
+                if ev and all(j["verdict"] == "unread" or (j["kind"] == "pitch" and j["got"] == "a rest") for j in ev):
                     return sorted(ev, key=lambda j: j["sub"])[0]
             for e in it.get("wends") or []:
                 here = [j for j in idx[e["cell"]] if j.get("t") is not None and abs(j["t"] - e["t"]) < 1e-6]
-                on = [j for j in here if j["kind"] in ("pitch", "extra") and j["got"] == e["pitch"]]
+                on = [j for j in here if j["kind"] == "extra" and j["got"] == e["pitch"]]
                 if on and all(j["verdict"] != "right" for j in on):
                     return sorted(on, key=lambda j: (j["kind"], j["sub"]))[0]
                 # the arc he prints here is a TIE whose note (this chord member, or the one it ends on) is not right: the file read that
