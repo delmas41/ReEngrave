@@ -10940,3 +10940,24 @@ scored by a runner after the interrupt (`/private/tmp/claude-501/s/939606582134/
 - GATE NOT MET: Brahms p4 Trumpet 68 (a note beside an f read as part of the dynamic: "fp"; needs the note's claimed ink to reach this
   reader -- lane 2.707's claim work or 2.687's note ink) and Timpani 78 (a shattered m read as s: "sf"). ROUND 6: the rule that moves each
   must abstain there (keep today's reading) -- front-end only, then a Brahms p4 read.
+
+## PROBE DX (ROADMAP 2.708), ROUND 1 (filed 2026-12-27 19:17) -- A SLUR WRITTEN AT ITS BEATS, FILL-ONLY: READS 23 (LITOLFF 16, BRAHMS 7), CHANGES 0 RIGHT, INVENTS 2; A LANE OPENS
+
+Opus, read-only, scratch `/private/tmp/claude-501/s/939606582134/scratchpad/probe-dx/` (`dx.py`, `link.py`, `score.py`, `crops/`); nothing committed.
+Sized from the ledger's slur first losses on `ledger-arc-hang` (slurs by beat), matched by place. Counts are the probe's.
+- CAUSE: about a third of lost slurs are curves we TRACED whose ends the binder could not put on one head (two head columns at the tip, a
+  chord, a pitch conflict on two adjacent notes); it drew them as a dashed "kind open" arc, a red unread one, or nothing. PROCESS LESSON:
+  beat-level must only FILL, never replace -- 14 of 78 right Litolff slurs (short slurs over two eighths, the tip between beats) are right
+  only by the head binder; Brahms 0 of 88.
+- LINE 1 (slur first losses): Litolff 50 -- traced but stuck for want of a head 20, one tip at another beat 6, no traced curve 4, other 4
+  (a second player's slur on the same beats; a second trace); not his: dashed arcs where he has a tie or nothing 10, our extra slurs 6.
+  Brahms 29 -- stuck 7, other beat 6, no curve 0, other 9 (second traces 5, second player's slur written as a tie 4); not his 7.
+- LINE 2 (OURS): where we traced a curve but wrote no slur, or only a dashed arc of open kind, write a slur from the note at its left tip's
+  beat to the note at its right tip's beat, on any note of the chord there. Never a tie (two neighbouring notes of one pitch are left
+  alone); never a straight stroke (a beam, a hairpin); never a slur already written on those two beats; never move a slur the binder wrote.
+- LINE 3 (fill-only, deduplicated, bar_truth): Litolff reads 16, changes 0, invents 1; Brahms reads 7, changes 0, invents 1; no other mark
+  moves. Two cut-offs are ours (tip within 1.25 spaces of its note; bend at least 0.3 spaces -- may only narrow, [4.7]); without them the
+  same reads with 4 + 3 inventions. All 8 inventions looked at are ours (a beam traced as a curve, a hairpin, pieces of one longer slur, our
+  wrongly-ended slur beside the new right one). His judged arc tiles not replayed.
+- A LANE OPENS, X = 23. Questions: plain or blue (asked of Sean 12-27); the 8 Litolff extra slurs where the beat level sees two
+  neighbouring notes of one pitch (likely ties written as slurs) -- a separate cause, to the ledger.
