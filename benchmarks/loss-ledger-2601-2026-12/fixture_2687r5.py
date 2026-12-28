@@ -30,7 +30,7 @@ for o in obs:
 rgb = PP.render_page(pdf, page, dpi=600).rgb
 ink = NS.binarise(rgb)
 crop = ink[y0:y1, x0:x1]
-case = dict(why=why, focus=sorted(glyphs)[0], plate='Brahms', page=page, origin=[x0, y0], shape=list(crop.shape), page_shape=list(ink.shape),
+case = dict(why=why, focus=sorted(glyphs)[0], plate='Litolff' if 'litolff' in pdf else 'Brahms', page=page, origin=[x0, y0], shape=list(crop.shape), page_shape=list(ink.shape),
             ink=base64.b64encode(np.packbits(crop.astype(np.uint8).ravel()).tobytes()).decode(), rows=rows, his=json.loads(his))
 json.dump({name: case}, open(out, 'w'))
 print(name, len(rows), 'rows', len(glyphs), 'glyphs', crop.shape)

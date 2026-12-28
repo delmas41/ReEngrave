@@ -651,3 +651,93 @@ def test_unset_the_box_on_a_beam_is_not_refused(cases, monkeypatch):
     A._ensure_decisions()
     v = A.adjudicate_one(log, A.REGISTRY[Q.NOTEHEAD_IS_NOT_A_NOTEHEAD], Subject.from_key("glyph/0/0/12/1/15"))
     assert v.reason != NP.ON_A_BEAM_AT_A_STEMS_END_REASON
+
+
+# ---------------------------------------------------------------- round 5: what Sean's bars on Brahms pages 1 and 5 and Litolff page 14 lost, by cause
+
+def _page_stem(log, case, key):
+    """(the head's join, the page's own row of that stem)"""
+    row, _refused = _at(log, key)
+    j = row.detail["joins"][0]
+    return j, [r for r in log.rows(Q.NOTE_STEM, Subject.from_key("page/%d" % case["page"])) if r.value == j["stem"]][-1]
+
+
+def test_a_ragged_stem_end_is_not_a_line_that_runs_on(cases, monkeypatch):
+    """Brahms page 5, Viola bar 88 (his G3 eighth): the stem's ink runs one pixel past its end, the plainly printed flag was called "not sure" and
+    the note written a quarter.  Less than the staff line's own thickness is the edge of the stem.  CONTROL: the raw look still sees that ink."""
+    case = cases["brahms_p5_viola_88_ragged_end"]
+    log, _s = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    _j, r = _page_stem(log, case, "glyph/5/1/11/1/0")
+    tip = r.detail["tip"]
+    assert (tip["kind"], tip["hooks"], tip["line_runs_on"]) == ("flag", 1, 0)
+    assert 0 < tip["ragged_px"] <= r.detail["line_thick"]
+    from tools.omr.staged import note_ink as NI
+    seen = [n.detail["tip"]["line_runs_on"] for c in cases.values() for n in
+            _filed(c, monkeypatch, NS.ENV)[0].rows(Q.NOTE_STEM, Subject.from_key("page/%d" % c["page"])) if n.detail["tip"].get("line_runs_on")]
+    assert all(v > 4 for v in seen) and NI.PAST_THE_BEAM_SP == 1.0
+
+
+def test_a_broken_second_beam_is_never_read_as_one_beam(cases, monkeypatch):
+    """Brahms page 5, Clarinet bar 85 (his E5 F5 G5 sixteenths): two beams a hair apart whose ink breaks before the next stem.  No stem of the three
+    may say ONE beam: two, or no count (the outer band is the broken one: the page cannot tell, [2.8])."""
+    case = cases["brahms_p5_clarinet_85_broken_beam"]
+    log, _s = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    said = {}
+    for k in case["his"]:
+        _j, r = _page_stem(log, case, k)
+        said[k[-1]] = (r.detail["tip"]["kind"], r.detail["tip"].get("levels"))
+    assert said == {"8": ("beam", 2), "1": ("beam", 2), "4": ("cannot_tell", None)}
+
+
+def test_a_stem_cut_by_a_hair_of_paper_keeps_its_last_head(cases, monkeypatch):
+    """Brahms page 5, Violin bar 94 (his Bb5 over D5 and D4): two rows of white cut the stem under the Bb; the Bb is on it by the stem's own line.
+    CONTROL (the step taken away): the Bb has no stem -- the loss.  THE NEVER: a head already on a stem is never joined to another by it."""
+    from tools.omr.staged import note_ink as NI
+    case = cases["brahms_p5_violin_94_cut_stem"]
+    top, low = "glyph/5/1/9/7/2", "glyph/5/1/9/7/7"
+    log, _s = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    j, r = _page_stem(log, case, top)
+    assert j["by"] == "line" and r.detail["free"] == "bottom" and j["stem"] == _page_stem(log, case, low)[0]["stem"]
+    assert _ruling(log, top)["outcome"] == "decided"
+    for name, c in cases.items():
+        log, _s = _filed(c, monkeypatch, NS.ENV)
+        for q in (r for g in {r["subject"] for r in c["rows"] if r["quantity"] == "glyph_box"} for r in log.rows(Q.NOTE_STEM_AT, Subject.from_key(g))):
+            js = (q.detail or {}).get("joins") or ()
+            assert not (len(js) > 1 and any(x["by"] == "line" for x in js)), (name, q.subject.to_key())
+    monkeypatch.setattr(NI, "_join_across_a_hair", lambda *a, **k: None)
+    log, _s = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    assert _at(log, top)[0] is None
+
+
+def test_two_stems_in_one_line_go_two_ways_and_a_box_over_a_sloping_beam_is_the_beam(cases, monkeypatch):
+    """Brahms page 1, Flute bar 12: Bb5 (stem up, left of it) and Ab5 (stem down, right of it) stand on ONE upright free at both ends; and a box is
+    drawn over the whole sloping beam of the lower voice before them (written an extra Ab4)."""
+    case = cases["brahms_p1_flute_12_line_of_two"]
+    log, _s = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+    A._ensure_decisions()
+    up, down, box = "glyph/1/0/0/4/21", "glyph/1/0/0/4/20", "glyph/1/0/0/4/35"
+    for k, way in ((up, "up"), (down, "down")):
+        v = A.adjudicate_one(log, A.REGISTRY[Q.STEM_DIRECTION], Subject.from_key(k))
+        assert (v.outcome, v.value, v.reason) == (Outcome.DECIDED, way, "two_stems_in_one_line")
+    row, refused = _at(log, box)
+    assert row is None and refused[-1].detail["on_a_beam"]["why"] == "a_box_on_the_beam_at_the_stems_end"
+
+
+def test_two_stems_in_line_needs_a_head_on_each_side_the_left_one_above():
+    """THE NEVER of the rule, on rows: heads on one side only, or the left head not above the right one, give no way."""
+    h = lambda k, s, a, b: dict(key=k, side=s, rows_px=[a, b])
+    way = NS.way_of_two_stems_in_line
+    assert way([h("a", "left", 10, 40), h("b", "right", 25, 55)], "a") == "up" and way([h("a", "left", 10, 40), h("b", "right", 25, 55)], "b") == "down"
+    assert way([h("a", "left", 10, 40), h("b", "left", 60, 90)], "a") is None
+    assert way([h("a", "left", 25, 55), h("b", "right", 10, 40)], "a") is None
+    assert way([dict(key="a", side="left"), h("b", "right", 25, 55)], "a") is None
+
+
+def test_a_tie_between_two_stems_is_no_beam(cases, monkeypatch):
+    """Litolff page 14, his tile 2.317 L07 "quarter": a tie thickened by a staff line runs from stem to stem a space and more short of both stems'
+    ends.  A stem ends at its outermost beam: no beam is counted, and nothing says "bare" either."""
+    case = cases["litolff_p14_tie_under_two_quarters"]
+    log, _s = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    for k in ("glyph/14/1/1/6/0", "glyph/14/1/1/6/1"):
+        _j, r = _page_stem(log, case, k)
+        assert (r.detail["tip"]["kind"], r.detail["tip"].get("why")) == ("cannot_tell", "the_stem_runs_on_past_the_band")
