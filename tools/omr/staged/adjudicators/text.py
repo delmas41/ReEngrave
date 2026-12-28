@@ -1782,6 +1782,10 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     molded = _letter_mold_words(ev, mine, list(out.get("guessed_words") or []))
     if molded:
         out["guessed_words"] = list(out.get("guessed_words") or []) + molded
+    # ROADMAP 2.710 r3 (its own switch OMR_LETTER_MOLDS_TWO_PLAYERS, built OFF): "a 2" over a lone note of a staff two players share.
+    players = _letter_mold_players(ev, mine, list(out.get("guessed_words") or []))
+    if players:
+        out["guessed_words"] = list(out.get("guessed_words") or []) + players
     return out
 
 
@@ -1955,6 +1959,56 @@ def _letter_mold_words(ev: Evidence, mine: str, guessed: Sequence[Dict[str, Any]
                     "witness": {"row": r.id, "mold": d.get("mold"), "copies": d.get("copies"), "free_share": d.get("free_share"), "R": d.get("R"),
                                 "cut": d.get("cut")},
                     "guess_candidates": [{"value": str(r.value), "support": d.get("free_share")}], "rule": "letter_mold"})
+    return out
+
+
+def _letter_mold_players(ev: Evidence, mine: str, guessed: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.710 r3 (its own switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF; Sean 2026-12-28: yes to adding "a 2"). THE RULE, as a musician says it
+    (OURS): over a lone note on a staff two players share, where nothing else says why there is one note, the printed "a 2" is read. GATHER found it
+    printed in free ink over this note (`Q.LETTER_MOLD_FILL`, kind `players`; every note of every staff was asked); here the staff's decided NAME and the
+    note's company say whether it may be written. GUESSED (blue).
+    NEVER on strings, timpani or a one-player staff, nor where the staff has no name (cannot tell); never on a head with a stem each way; never where the
+    note has a second head in its column or the other player a rest; never where an "a 2" already read on this staff still holds (the staff has not shown
+    two heads in one column since it); never a second "a 2" in the bar. A "1." read earlier does not refuse it: it holds until the next marking (Sean
+    2026-12-27), and a printed "a 2" is that marking."""
+    from .. import letter_molds as LM
+    from .. import staff_family as SF
+    if not LM.players_enabled():
+        return []
+    system = ev.subject.at(Kind.SYSTEM)
+    staff = ev.subject.at(Kind.STAFF)
+    cell_key = ev.subject.at(Kind.CELL).to_key()
+    rows = [r for r in ev.rows(Q.LETTER_MOLD_FILL, scope=Scope.SELF_AND_DESCENDANTS, subject=system)
+            if (r.detail or {}).get("kind") == "players" and (r.detail or {}).get("owner") == cell_key and isinstance(r.value, str)]
+    if not rows:
+        return []
+    if LM.one_player_staff(SF.part_of(*SF.part_mates_on_evidence(ev, staff)).get("name")) is not False:
+        return []                                          # its own printed name, else the one name its part's named staves agree on (2.530)
+    mark = LM.fold(str(rows[0].value))
+    if any(LM.fold(str(g.get("text") or "")) == mark for g in guessed):
+        return []
+    before = []
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        bb = (w.detail or {}).get("bbox_page_px")
+        if isinstance(w.value, str) and LM.fold(w.value) == mark and w.subject.kind == Kind.GLYPH and w.subject.at(Kind.STAFF).to_key() == mine:
+            if w.subject.cell == ev.subject.cell:
+                return []
+            if isinstance(bb, (list, tuple)) and len(bb) == 4:
+                before.append(float(bb[0]))
+    out: List[Dict[str, Any]] = []
+    for r in rows:
+        d = r.detail or {}
+        b = [float(t) for t in d.get("bbox_page_px") or ()]
+        if len(b) != 4 or d.get("second_heads") or d.get("rests") or d.get("stem") == "both":
+            continue
+        last = max((x for x in before if x < b[0]), default=None)
+        if last is not None and not (d.get("last_two_heads_x") is not None and float(d["last_two_heads_x"]) > last):
+            continue                                       # the "a 2" read before it still holds
+        out.append({"x_page": float(d.get("head_x_page") or b[0]), "box": b, "letters": [], "withheld": 0, "candidates_refused": [], "text": str(r.value),
+                    "witness": {"row": r.id, "mold": d.get("mold"), "copies": d.get("copies"), "head": d.get("head"), "likeness": d.get("likeness"),
+                                "cut": d.get("cut")},
+                    "guess_candidates": [{"value": str(r.value), "support": d.get("likeness")}], "rule": "letter_mold_players"})
+        break
     return out
 
 

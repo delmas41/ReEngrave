@@ -1626,6 +1626,7 @@ MARKS: Tuple[Mark, ...] = (
          {G + "gather_direction_words": "text", G + "_direction_cells_abstain": "record", G + "gather_page_claims": "record",
           G + "gather_text_word_echo_claims": "ink",          # ROADMAP 2.707 (OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, OFF by default): an echoed word claims its letters
           G + "gather_letter_mold_fills": "ink",        # ROADMAP 2.710 (OMR_LETTER_MOLDS_FILL, built OFF): an unread word read whole by this score's own mold
+          G + "gather_letter_mold_players": "ink",      # ROADMAP 2.710 r3 (OMR_LETTER_MOLDS_TWO_PLAYERS, built OFF): "a 2" over a lone note of a shared staff
           "positions.py:gather_band_positions": "box:only=direction_band_position"},
          ("adjudicate_direction",), ("word", "text"), (), "`<words>`: plain, blue when GUESSED, red when UNREAD."),
     Mark("articulation", "Articulation", "A staccato dot, accent or tenuto on a note.",

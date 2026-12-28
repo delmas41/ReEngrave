@@ -127,12 +127,31 @@ WORD_GAP = 0.45
 #: scales a mold is tried at (a word: a little wider range)
 SCALES, WORD_SCALES = (0.92, 1.0, 1.08), (0.88, 0.92, 0.96, 1.0, 1.04, 1.08, 1.12)
 
+#: "a 2" (r3, its own switch): the mold it is read with, and how the marking stands (spaces): over its note or left of it, above the staff's top
+#: line (measured up from the note where the note stands above the staff) and below the staff above. Ours, all 28 of Sean's on nine truth pages stand inside it
+PLAYERS_ENV, PLAYERS_KEY = "OMR_LETTER_MOLDS_TWO_PLAYERS", "word:a 2"
+PLAYERS_ABOVE, PLAYERS_LEFT, PLAYERS_RIGHT, PLAYERS_EDGE = 6.5, 6.0, 3.5, 0.3
+#: ... THE CUT (ours, set on the same pages, so what it reads is GUESSED): the share of the shape printed less the share of its near surround filled.
+#: On ink no other mark holds: his at least 0.56 (his next one 0.60), the best false one over any head of any staff 0.44
+PLAYERS_MIN = 0.50
+
 DYN_RE = re.compile(r"^(s?f+z?p?|p+|m[fp]|f+p|r?fz|sfp)$")
 
 
 def enabled() -> bool:
     """`OMR_LETTER_MOLDS_FILL` (ROADMAP 2.710), built OFF: ON only for 1, true, yes or on (allow-list); unset and anything else are OFF."""
     return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def active() -> bool:
+    """Either rule of the lane is ON: the copies and the pages' looks are needed (`gather.gather_letter_mold_page`)."""
+    return enabled() or players_enabled()
+
+
+def players_enabled() -> bool:
+    """`OMR_LETTER_MOLDS_TWO_PLAYERS` (ROADMAP 2.710 r3), built OFF: ON only for 1, true, yes or on (allow-list). Its own switch: "a 2" can be dropped
+    alone, and is read with `OMR_LETTER_MOLDS_FILL` OFF or ON."""
+    return os.environ.get(PLAYERS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -845,6 +864,11 @@ class PageLook:
     cells: Dict[Tuple[int, int, int], List[float]]
     words_in_bar: Dict[Tuple[int, int, int], List[str]]
     dynamics_in_bar: Dict[Tuple[int, int, int], List[str]]
+    #: r3, only with `players_enabled`: the held ink an "a 2" must not take (`gather._lm_held(signs=False)`), and the page's note heads
+    #: and rests (`gather._lm_heads`)
+    marks_bits: Optional[np.ndarray] = None
+    heads: List[Dict[str, Any]] = field(default_factory=list)
+    rests: List[Dict[str, Any]] = field(default_factory=list)
 
     def unpack(self, which: str) -> np.ndarray:
         a = getattr(self, which + "_bits")
@@ -866,3 +890,123 @@ class LetterMoldState:
 
 def pack(a: np.ndarray) -> np.ndarray:
     return np.packbits(a.astype(bool).ravel())
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# "a 2": over a note of a staff two players share (r3, its own rule and switch)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def player_marks(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], mold: np.ndarray,
+                 heads: Sequence[Dict[str, Any]], *, cut: float = PLAYERS_MIN, u0: float = FREE_SHARE_MIN) -> List[Dict[str, Any]]:
+    """Where this score's own "a 2" is printed over a note, whoever reads it (Sean 2026-12-28: yes to adding "a 2" to this lane).
+
+    THE RULE, as a musician says it (OURS): over a lone note on a staff two players share, where nothing else says why there is one note, look for
+    "a 2". It stands over the note or just left of it, above its own staff and below the staff above. This function answers only what the INK can: is the
+    marking printed there, and is its ink free. Whether the staff is shared, the note alone, the other player resting, a marking already in force: the
+    names and rests are decided later, so `adjudicators/text._letter_mold_players` asks them [6.6].
+    NEVER: ink a dynamic, a number, any other word or a note has claimed (three quarters of the ink found is held by none of them, at most a quarter in
+    a reading's place; the detector's accidental boxes and the key signature's rectangle do NOT hide it: the detector boxes the "2" as a double sharp);
+    inside a staff; where the shape is not printed (`cut`). `heads`: `{key, system, staff, cell, x, y}`, page px. One fit per printed marking,
+    on the note it stands over. Every fit at `cut` or better comes back, a refused one with its `stop`. Ink. Pure.
+    CONVENTION ASSUMED: a player marking stands ABOVE the staff it belongs to. WHAT WOULD FALSIFY IT: an "a 2" Sean gives to the staff above it. NOT
+    CONFIRMED by him in words (his 29 on nine pages all stand so)."""
+    import cv2
+    by_staff: Dict[Tuple[int, int], List[Dict[str, Any]]] = {}
+    for h in heads:
+        by_staff.setdefault((h["system"], h["staff"]), []).append(h)
+    parts = [(s,) + _parts(mold if s == 1.0 else cv2.resize(mold, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR)) for s in SCALES]
+    H, W = ink.shape
+    got: List[Dict[str, Any]] = []
+    for k, hs in sorted(by_staff.items()):
+        lines = staves.get(k)
+        if lines is None:
+            continue
+        sp = (lines[-1] - lines[0]) / 4.0
+        over = [v[-1] for v in staves.values() if v[-1] < lines[0]]
+        above = max([0.0] + [y - PLAYERS_EDGE * sp for y in over])         # the mold's frame is a little wider than its ink
+        y1 = int(min(H, lines[0] + PLAYERS_EDGE * sp))
+        f = sp / NORM
+        fits: List[Dict[str, Any]] = []
+        for h in hs:
+            x0, x1 = int(max(0, h["x"] - PLAYERS_LEFT * sp)), int(min(W, h["x"] + PLAYERS_RIGHT * sp))
+            y0 = int(max(above, min(lines[0], h["y"]) - PLAYERS_ABOVE * sp))
+            if y1 - y0 < 1.2 * sp or x1 - x0 < 2 * sp:
+                continue
+            P = (_normalize(ink[y0:y1, x0:x1], sp) > 0.4).astype(np.float32)
+            best = None
+            for s, M, sur, n, ns in parts:
+                if M.shape[0] > P.shape[0] or M.shape[1] > P.shape[1]:
+                    continue
+                R, O = cv2.matchTemplate(P, M, cv2.TM_CCORR) / n, cv2.matchTemplate(P, sur, cv2.TM_CCORR) / ns
+                j = np.unravel_index(int(np.argmax(R - O)), R.shape)
+                if best is None or R[j] - O[j] > best["likeness"]:
+                    best = dict(likeness=float(R[j] - O[j]), R=float(R[j]), O=float(O[j]), scale=s, x=int(j[1]), y=int(j[0]), M=M)
+            if best is None or best["likeness"] < cut:
+                continue
+            M = best.pop("M")
+            ys, xs = np.nonzero(M)
+            gy = np.clip((y0 + (best["y"] + ys + 0.5) * f).astype(int), 0, H - 1)
+            gx = np.clip((x0 + (best["x"] + xs + 0.5) * f).astype(int), 0, W - 1)
+            on = ink[gy, gx]
+            tot = max(1, int(on.sum()))
+            best["U"] = float((on & ~held[gy, gx] & ~readm[gy, gx]).sum() / tot)
+            best["inread"] = float((on & readm[gy, gx]).sum() / tot)
+            best["box"] = [float(gx.min()), float(gy.min()), float(gx.max() + 1), float(gy.max() + 1)]
+            fits.append(best)
+        fits.sort(key=lambda b: -b["likeness"])
+        kept: List[Dict[str, Any]] = []
+        for b in fits:                                      # one printed marking, seen from several notes, is one
+            if any(min(b["box"][2], o["box"][2]) > max(b["box"][0], o["box"][0]) and min(b["box"][3], o["box"][3]) > max(b["box"][1], o["box"][1]) for o in kept):
+                continue
+            kept.append(b)
+            cx = (b["box"][0] + b["box"][2]) / 2.0
+            own = min(hs, key=lambda h: (max(b["box"][0] - h["x"], h["x"] - b["box"][2], 0.0), abs(h["x"] - cx)))
+            b.update(system=k[0], staff=k[1], cell=own["cell"], head=own["key"], head_x=float(own["x"]), sp=sp)
+            if b["inread"] > READ_MAX:
+                b["stop"] = "over_a_reading"
+            elif b["U"] < u0:
+                b["stop"] = "ink_another_mark_holds"
+        got += kept
+    return got
+
+
+#: a second head of the note's own chord: within this many spaces beside it, and between these two distances above or below it (nearer is the same head
+#: boxed twice; further is a neighbour staff's note inside a tall bar box: ours, 7 to 12 spaces on 24 of 24 crops)
+COLUMN_X, COLUMN_NEAR, COLUMN_FAR = 1.2, 0.9, 5.5
+
+
+def note_company(fit: Dict[str, Any], heads: Sequence[Dict[str, Any]], rests: Sequence[Dict[str, Any]], lines: Sequence[float]) -> Dict[str, Any]:
+    """What stands with the note an "a 2" was found over, measured only (the decision is ADJUDICATE's): `second_heads`, the other heads of its column on
+    its own staff; `rests`, the rests for a second player in its bar (one in the note's column, or a whole rest anywhere in the bar, inside the staff give
+    or take two spaces); `last_two_heads_x`, where the staff last had two heads in one column to the left of it. Only heads whose own INK was read count,
+    never one lying on the marking itself. Pure."""
+    sp, bx = fit["sp"], fit["box"]
+    mine = [h for h in heads if h["system"] == fit["system"] and h["staff"] == fit["staff"] and h.get("by") == "ink"
+            and not (bx[0] <= h["x"] <= bx[2] and bx[1] <= h["y"] <= bx[3])]
+
+    def _pair(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+        return abs(a["x"] - b["x"]) < COLUMN_X * sp and COLUMN_NEAR * sp <= abs(a["y"] - b["y"]) <= COLUMN_FAR * sp
+    own = next((h for h in heads if h["key"] == fit["head"]), None)
+    left = sorted((h for h in mine if own is not None and h["x"] < own["x"] - COLUMN_X * sp), key=lambda h: h["x"])
+    two = [h["x"] for i, h in enumerate(left) if any(_pair(h, o) for o in left[max(0, i - 4):i + 5] if o is not h)]
+    over = [r["key"] for r in rests if own is not None and (r["system"], r["staff"], r["cell"]) == (fit["system"], fit["staff"], fit["cell"])
+            and lines[0] - 2 * sp <= r["y"] <= lines[-1] + 2 * sp and (r["whole"] or abs(r["x"] - own["x"]) < COLUMN_X * sp)]
+    return dict(second_heads=[h["key"] for h in mine if own is not None and h["key"] != own["key"] and _pair(h, own)], rests=over,
+                last_two_heads_x=max(two) if two else None)
+
+
+def one_player_staff(name: Optional[str]) -> Optional[bool]:
+    """Whether a staff of this instrument is one player's: True for a wind printed alone in the orchestra (`ONE_PLAYER_WINDS`), False for a wind printed
+    in pairs on one staff, None for anything else (strings, timpani, a name not known): never asked for "a 2".
+    CONVENTION ASSUMED (ours): flutes, oboes, clarinets, bassoons, horns, trumpets, trombones share staves in pairs; the auxiliary winds do not. WHAT WOULD
+    FALSIFY IT: an "a 2" printed over a contrabassoon or piccolo staff. NOT CONFIRMED."""
+    from .. import instruments as I
+    inst = I.instrument_named(name) if isinstance(name, str) else None
+    if inst is None or inst.family not in ("woodwind", "brass"):
+        return None
+    return inst.name in ONE_PLAYER_WINDS
+
+
+#: winds printed one player to a staff (`one_player_staff`)
+ONE_PLAYER_WINDS = ("Piccolo", "English horn", "Basset horn", "Bass clarinet", "Contrabassoon", "Heckelphone", "Sarrusophone", "Tuba", "Ophicleide",
+                    "Euphonium", "Serpent", "Flugelhorn")

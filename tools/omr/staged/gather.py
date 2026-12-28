@@ -16549,10 +16549,11 @@ _LM_NOTE_BOXES = ("notehead", "stem", "beam", "flag", "rest", "accidental", "aug
 
 
 def _lm_held(log: Log, p: int, ink: Any, binary: Any, staves: Dict[Tuple[int, int], List[float]],
-             cells: Dict[Tuple[int, int, int], List[float]]) -> Any:
+             cells: Dict[Tuple[int, int, int], List[float]], *, signs: bool = True) -> Any:
     """ROADMAP 2.710: the page ink a claim row holds -- every `Q.CLAIMED_AREA` row on the page turned into its own pixels (page strokes by the page's
     `Q.PAGE_STROKE` boxes; letter ink runs; a word echo's letters, `text_marks_claim.letter_mask`; a text or meter rectangle's own ink; any other
-    rectangle's ink), and the staff lines' own ink. Rows + raster only."""
+    rectangle's ink), and the staff lines' own ink. `signs=False` (r3, "a 2" only): the key signature's claims and the detector's accidental boxes left out.
+    Rows + raster only."""
     import numpy as np
     from . import letter_molds as LM
     from . import text_marks_claim as TMC
@@ -16577,7 +16578,7 @@ def _lm_held(log: Log, p: int, ink: Any, binary: Any, staves: Dict[Tuple[int, in
         return (ls or []), sp, near
     for r in log.rows(Q.CLAIMED_AREA, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
         d = r.detail or {}
-        if d.get("unit") == "page_ink_census":
+        if d.get("unit") == "page_ink_census" or (not signs and str(d.get("owner") or "") == "key_signature"):
             continue
         v = r.value
         ids = d.get("page_strokes")
@@ -16621,6 +16622,8 @@ def _lm_held(log: Log, p: int, ink: Any, binary: Any, staves: Dict[Tuple[int, in
         gv = g.value
         nm = str(gv[0]) if isinstance(gv, (list, tuple)) and gv else ""
         bb = (g.detail or {}).get("bbox_page_px")
+        if nm.startswith("accidental") and not signs:
+            continue
         if nm.startswith(_LM_NOTE_BOXES) and isinstance(bb, (list, tuple)) and len(bb) == 4:
             x0, y0 = max(0, int(bb[0])), max(0, int(bb[1]))
             x1, y1 = min(W, int(math.ceil(bb[2]))), min(H, int(math.ceil(bb[3])))
@@ -16658,7 +16661,7 @@ def gather_letter_mold_page(log: Log, p: int, gray: Any, state: Any, *, progress
     slice can be re-read with it). Returns the number of copies kept."""
     import numpy as np
     from . import letter_molds as LM
-    if not LM.enabled() or gray is None or getattr(gray, "ndim", 0) != 2 or state is None:
+    if not LM.active() or gray is None or getattr(gray, "ndim", 0) != 2 or state is None:
         return 0
     ink = gray < 128
     binary = np.where(ink, 0, 255).astype(np.uint8)
@@ -16710,10 +16713,76 @@ def gather_letter_mold_page(log: Log, p: int, gray: Any, state: Any, *, progress
     held = _lm_held(log, p, ink, binary, staves, cells)
     state.add(copies, LM.PageLook(page=int(p), shape=ink.shape, ink_bits=LM.pack(ink), held_bits=LM.pack(held), read_bits=LM.pack(readm),
                                   staves=staves, cells=cells, words_in_bar=words_in_bar, dynamics_in_bar=dyn_in_bar))
+    if LM.players_enabled():
+        look = state.pages[-1]
+        look.marks_bits = LM.pack(_lm_held(log, p, ink, binary, staves, cells, signs=False))
+        look.heads, look.rests = _lm_heads(log, p)
     n = sum(len(v) for v in copies.values())
     if progress:
         print(f"  gather letter molds page {p}: {n} clean copies")
     return n
+
+
+def _lm_heads(log: Log, p: int) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """The page's note heads and rests for "a 2" (2.710 r3): each notehead-classed box's own head, its centre from the head's INK (`Q.HEAD_INK`, the
+    trimmed oval), the box's centre only where no head ink was read (`by` says which), and which way its stem runs (`Q.HEAD_STEM_REACH`, ink); each
+    detector rest box (a box: it only says a rest was seen there)."""
+    psub = R.page(p)
+    oval = {r.subject.to_key(): (r.detail or {}).get("trimmed") for r in log.rows(Q.HEAD_INK, psub, scope=R.Scope.SELF_AND_DESCENDANTS)}
+    stem = {r.subject.to_key(): r.value for r in log.rows(Q.HEAD_STEM_REACH, psub, scope=R.Scope.SELF_AND_DESCENDANTS)}
+    out: List[Dict[str, Any]] = []
+    rests: List[Dict[str, Any]] = []
+    for g in log.rows(Q.GLYPH_BOX, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = g.detail or {}
+        rb = d.get("bbox_page_px")
+        if d.get("category") == "rest" and g.subject.kind == R.Kind.GLYPH and isinstance(rb, (list, tuple)) and len(rb) == 4:
+            nm = str(g.value[0]) if isinstance(g.value, (list, tuple)) and g.value else ""
+            rests.append(dict(key=g.subject.to_key(), system=g.subject.system, staff=g.subject.staff, cell=g.subject.cell, whole=nm == "restWhole",
+                              x=(float(rb[0]) + float(rb[2])) / 2.0, y=(float(rb[1]) + float(rb[3])) / 2.0))
+            continue
+        t = oval.get(g.subject.to_key())
+        b = t if isinstance(t, (list, tuple)) and len(t) == 4 else d.get("bbox_page_px")
+        if d.get("category") != "notehead" or g.subject.kind != R.Kind.GLYPH or not (isinstance(b, (list, tuple)) and len(b) == 4):
+            continue
+        out.append(dict(key=g.subject.to_key(), system=g.subject.system, staff=g.subject.staff, cell=g.subject.cell, x=(float(b[0]) + float(b[2])) / 2.0,
+                        y=(float(b[1]) + float(b[3])) / 2.0, by="ink" if b is t else "box", stem=stem.get(g.subject.to_key())))
+    return out, rests
+
+
+def gather_letter_mold_players(log: Log, state: Any, *, progress: bool = False) -> int:
+    """ROADMAP 2.710 r3 (its own switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF), AFTER the page loop: where this score's own "a 2" (a mold of at least
+    three clean copies) is printed over a note of ANY staff (`letter_molds.player_marks`). One `Q.LETTER_MOLD_FILL` row of kind `players` per printed
+    marking on its SYSTEM, carrying the head it stands over: observed (GUESSED) where its ink is free, abstained with its `why` where another mark holds it.
+    Whether two players share the staff, and whether anything else already says why there is one note, is not known here: decided at ADJUDICATE
+    (`adjudicators/text._letter_mold_players`, [6.6]). Claims nothing. PATH: STAGED GATHER. Returns the number observed."""
+    from . import letter_molds as LM
+    if not LM.players_enabled() or state is None or not state.pages:
+        return 0
+    mold = LM.build_molds(state.copies).get(LM.PLAYERS_KEY)
+    if mold is None:
+        return 0
+    text, n = LM.spelling_of(state.copies, LM.PLAYERS_KEY), len(state.copies.get(LM.PLAYERS_KEY, ()))
+    filed = 0
+    for look in state.pages:
+        if look.marks_bits is None:
+            continue
+        for f in LM.player_marks(look.unpack("ink"), look.unpack("marks"), look.unpack("read"), look.staves, mold, look.heads):
+            ssub = R.system(look.page, f["system"])
+            owner = "cell/%d/%d/%d/%d" % (look.page, f["system"], f["staff"], f["cell"])
+            detail = dict(kind="players", mold=LM.PLAYERS_KEY, copies=n, owner=owner, staff=[f["system"], f["staff"]], head=f["head"], head_x_page=f["head_x"],
+                          bbox_page_px=f["box"], likeness=f["likeness"], R=f["R"], O=f["O"], free_share=f["U"], inread=f["inread"], cut=LM.PLAYERS_MIN,
+                          margin=f["likeness"] - LM.PLAYERS_MIN, scale=f["scale"], space_page_px=f["sp"], source=LM.SOURCE,
+                          stem=next((h["stem"] for h in look.heads if h["key"] == f["head"]), None),
+                          **LM.note_company(f, look.heads, look.rests, look.staves[(f["system"], f["staff"])]))
+            if "stop" in f:
+                log.abstain(ssub, Q.LETTER_MOLD_FILL, reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, reason=ABSTAIN.OCCUPIED, why=f["stop"], text=text, **detail)
+                continue
+            log.observe(ssub, Q.LETTER_MOLD_FILL, text, reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, standing="GUESSED",
+                        why_guessed="the cut was set on the same pages it reads: it may only narrow until another publisher confirms it", **detail)
+            filed += 1
+            if progress:
+                print(f"  gather letter molds players p{look.page} {owner} {text!r} likeness {f['likeness']:.2f}")
+    return filed
 
 
 def _lm_letter(value: Any) -> str:
@@ -20098,7 +20167,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
     far_head_state = FarHeadState()          # ROADMAP 2.56: the size pool
     _deferred_owners: List[Any] = []         # ROADMAP 2.240 step 3: page owners waiting for their pages' far-head readings
     from . import letter_molds as _letter_molds_mod
-    _letter_molds = _letter_molds_mod.LetterMoldState() if _letter_molds_mod.enabled() else None     # ROADMAP 2.710: the copies and looks pooled over the pages
+    _letter_molds = _letter_molds_mod.LetterMoldState() if _letter_molds_mod.active() else None     # ROADMAP 2.710: the copies and looks pooled over the pages
 
     for pws, cells in pws_and_cells:
         # ⚠️ EXTERNAL FACTS FIRST. Not an ordering preference: anything
@@ -20612,6 +20681,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
     finish_far_head_ledger_positions(log, far_head_state)
     # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, built OFF): AFTER the page loop -- the molds from every page's clean copies, fitted where the readers wrote nothing.
     gather_letter_mold_fills(log, _letter_molds, progress=progress)
+    gather_letter_mold_players(log, _letter_molds, progress=progress)     # its own switch OMR_LETTER_MOLDS_TWO_PLAYERS (built OFF): "a 2"
     if _deferred_owners:
         from . import page_owner as _page_owner
         for _d in _deferred_owners:

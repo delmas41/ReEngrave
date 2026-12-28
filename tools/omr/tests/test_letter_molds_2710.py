@@ -520,3 +520,122 @@ def test_r3_a_weakly_printed_rival_refuses_nothing(r3, monkeypatch):
     say (Brahms p17: a barline beside an sf stood in for the m of an mf). Same place, a demand no rival meets: nothing refuses."""
     monkeypatch.setattr(LM, "RIVAL_WORSE", -0.2)
     assert _written(_r3_fills(r3, "f_of_sf")[0]) == ["f"]
+
+
+# ── "a 2": its own rule and switch (Sean 2026-12-28: yes) ──
+
+A2 = pathlib.Path(__file__).with_name("data_letter_molds_2710_a2.npz")
+
+
+@pytest.fixture(scope="module")
+def a2():
+    """REAL pixels: Brahms' own "a 2" mold (the mean of its clean copies) and seven places of the 12-26 night pages. Printed, unread, Sean's truth names
+    them: p5 Flute 91 (free ink), p19 Flute 358 (its "a" broken), p5 Oboe 79 (left of its note, over the key flats), p19 Bassoon 352 (the detector boxed
+    the "2" as a double sharp). Printed, on ink a "p" letter box holds: p25 Bassoon 473. Not printed: p3 Flute system 0 bar index 3 (a natural and a hollow head) and
+    p15 "legato", the best wrong places of 43 pages (`a2fix.py` in the lane's scratch)."""
+    z = np.load(A2)
+    return z, json.loads(bytes(z["meta"]).decode())
+
+
+def _a2(a2, name, *, cut=LM.PLAYERS_MIN, held="marks"):
+    z, meta = a2
+    w = meta["windows"][name]
+    H, W = w["shape"]
+    un = lambda k: np.unpackbits(z["w_%s_%s" % (name, k)], count=H * W).reshape(H, W).astype(bool)
+    staves = {tuple(int(t) for t in k.split("/")): v for k, v in w["staves"].items()}
+    fits = LM.player_marks(un("ink"), un(held), un("read"), staves, z["mold"].astype(np.float32) / 255.0, w["heads"], cut=cut)
+    b = w["fit"]
+    return [f for f in fits if min(f["box"][2], b[2]) > max(f["box"][0], b[0]) and min(f["box"][3], b[3]) > max(f["box"][1], b[1])], w, staves
+
+
+@pytest.mark.parametrize("name", ["free", "broken", "left_of_its_note", "boxed_as_a_double_sharp"])
+def test_a2_printed_over_a_note_is_read(a2, name):
+    fits, w, _s = _a2(a2, name)
+    assert len(fits) == 1 and "stop" not in fits[0] and fits[0]["head"] == w["head"], fits
+
+
+def test_a2_a_sign_box_does_not_hide_it_but_a_letter_claim_does(a2):
+    assert [f.get("stop") for f in _a2(a2, "boxed_as_a_double_sharp", held="held")[0]] == ["ink_another_mark_holds"]     # the hold the other fills use
+    assert [f.get("stop") for f in _a2(a2, "a_p_box_holds_it")[0]] == ["ink_another_mark_holds"]
+
+
+@pytest.mark.parametrize("name", ["not_printed_natural_and_head", "not_printed_legato"])
+def test_a2_never_where_the_ink_does_not_show_it(a2, name):
+    assert _a2(a2, name)[0] == [] or all("stop" in f for f in _a2(a2, name)[0])
+    assert _a2(a2, name, cut=0.40)[0], "the place is asked and fits best of all wrong places: a lower cut reads it"
+
+
+def test_a2_company_counts_only_heads_read_from_ink(a2):
+    fits, w, staves = _a2(a2, "free")
+    f = fits[0]
+    lines = staves[(f["system"], f["staff"])]
+    own = next(h for h in w["heads"] if h["key"] == f["head"])
+    assert LM.note_company(f, w["heads"], [], lines)["second_heads"] == []
+    mate = dict(own, key="glyph/9/9/9/9/9", y=own["y"] + 2 * f["sp"], by="ink")
+    assert LM.note_company(f, w["heads"] + [mate], [], lines)["second_heads"] == [mate["key"]]
+    assert LM.note_company(f, w["heads"] + [dict(mate, by="box")], [], lines)["second_heads"] == []           # a box with no head's ink is no second note
+    assert LM.note_company(f, w["heads"] + [dict(mate, y=own["y"] + 9 * f["sp"])], [], lines)["second_heads"] == []   # a neighbour staff's note
+    rest = dict(key="glyph/9/9/9/9/8", system=f["system"], staff=f["staff"], cell=f["cell"], whole=False, x=own["x"], y=lines[2])
+    assert LM.note_company(f, w["heads"], [rest], lines)["rests"] == [rest["key"]]
+    assert LM.note_company(f, w["heads"], [dict(rest, x=own["x"] + 4 * f["sp"])], lines)["rests"] == []
+    assert LM.note_company(f, w["heads"], [dict(rest, x=own["x"] + 4 * f["sp"], whole=True)], lines)["rests"] == [rest["key"]]
+
+
+@pytest.mark.parametrize("name,said", [("Flute", False), ("Horn", False), ("Contrabassoon", True), ("Piccolo", True), ("Violin", None), ("Timpani", None),
+                                       ("no such name", None), (None, None)])
+def test_a2_only_on_a_staff_two_players_share(name, said):
+    assert LM.one_player_staff(name) is said
+
+
+def _a2_ev(name="Flute", fill=None, words=()):
+    from tools.omr.staged import adjudicate, adjudicators  # noqa: F401
+    from tools.omr.staged.record import READERS, Outcome, Verdict
+    log = Log()
+    cell = Subject.from_key("cell/5/1/0/4")
+    if name:
+        log.record(Verdict(id=log._next_id("vrd"), subject=Subject.from_key("staff/5/1/0"), quantity=Q.INSTRUMENT, outcome=Outcome.DECIDED,
+                           value={"name": name, "family": "woodwind"}, decider="adjudicate_instrument", reason="r", considered=(), basis=()))
+    d = dict(kind="players", owner="cell/5/1/0/4", bbox_page_px=[2997.0, 3913.0, 3081.0, 3957.0], head="glyph/5/1/0/4/2", head_x_page=3040.0, likeness=0.92,
+             second_heads=[], rests=[], stem="down", last_two_heads_x=None)
+    log.observe(Subject.from_key("system/5/1"), Q.LETTER_MOLD_FILL, "a 2", reader=READERS.LETTER_MOLDS, frame="page", **{**d, **(fill or {})})
+    for value, sub, box in words:
+        log.observe(Subject.from_key(sub), Q.DIRECTION_WORD, value, reader=READERS.SURYA, frame="page", bbox_page_px=box)
+    return adjudicate.Evidence(log, cell, adjudicate.REGISTRY[Q.DIRECTION])
+
+
+def test_a2_is_written_guessed_and_only_with_its_own_switch(monkeypatch):
+    from tools.omr.staged.adjudicators import text as T
+    monkeypatch.setenv(LM.ENV, "1")
+    monkeypatch.delenv(LM.PLAYERS_ENV, raising=False)
+    assert T._letter_mold_players(_a2_ev(), "staff/5/1/0", []) == []                      # the other fills' switch does not turn it on
+    monkeypatch.setenv(LM.PLAYERS_ENV, "1")
+    out = T._letter_mold_players(_a2_ev(), "staff/5/1/0", [])
+    assert [(g["text"], g["rule"], g["x_page"]) for g in out] == [("a 2", "letter_mold_players", 3040.0)]          # at its note
+    assert out[0]["guess_candidates"] == [{"value": "a 2", "support": 0.92}]
+
+
+@pytest.mark.parametrize("kw", [dict(name="Violin"), dict(name="Timpani"), dict(name="Contrabassoon"), dict(name=None), dict(fill=dict(stem="both")),
+                                dict(fill=dict(second_heads=["glyph/5/1/0/4/7"])), dict(fill=dict(rests=["glyph/5/1/0/4/8"])),
+                                dict(words=[("a 2", "glyph/5/1/0/4/9", [3300.0, 3913.0, 3380.0, 3957.0])]),
+                                dict(words=[("a2", "glyph/5/1/0/2/9", [1300.0, 3913.0, 1380.0, 3957.0])])])
+def test_a2_nevers(monkeypatch, kw):
+    from tools.omr.staged.adjudicators import text as T
+    monkeypatch.setenv(LM.PLAYERS_ENV, "1")
+    assert T._letter_mold_players(_a2_ev(**kw), "staff/5/1/0", []) == []
+
+
+def test_a2_an_earlier_marking_that_no_longer_holds_does_not_refuse(monkeypatch):
+    from tools.omr.staged.adjudicators import text as T
+    monkeypatch.setenv(LM.PLAYERS_ENV, "1")
+    before = [1300.0, 3913.0, 1380.0, 3957.0]
+    ev = _a2_ev(fill=dict(last_two_heads_x=2200.0), words=[("a 2", "glyph/5/1/0/2/9", before)])          # two heads in a column since: divided again
+    assert len(T._letter_mold_players(ev, "staff/5/1/0", [])) == 1
+    ev = _a2_ev(words=[("1.", "glyph/5/1/0/2/9", before)])                                              # "1." holds until the next marking: this one
+    assert len(T._letter_mold_players(ev, "staff/5/1/0", [])) == 1
+
+
+def test_a2_unset_files_nothing(monkeypatch):
+    monkeypatch.delenv(LM.PLAYERS_ENV, raising=False)
+    monkeypatch.setenv(LM.ENV, "1")
+    log, st = Log(), LM.LetterMoldState(pages=[object()])
+    assert G.gather_letter_mold_players(log, st) == 0 and not list(log.all_rows())

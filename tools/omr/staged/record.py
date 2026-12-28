@@ -485,7 +485,8 @@ class Q(_Vocab):
     #: its SYSTEM -- an observation (value = the spelling or the word; detail `kind` dynamic / word, `owner` = the bar it is printed under, the fit's
     #: R / O / free share and the copies it was made from; `standing` GUESSED) where every never holds, an abstention with its `why` where one does
     #: not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row (reader `letter_molds`, `fill_row` = this row); a word is read by
-    #: `adjudicators/text._letter_mold_words` (GUESSED, blue). Decides nothing.
+    #: `adjudicators/text._letter_mold_words` (GUESSED, blue). Decides nothing. Kind `players` (r3, switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF;
+    #: `gather.gather_letter_mold_players`): an "a 2" printed over a note, with the head and what stands with it; read by `_letter_mold_players`.
     LETTER_MOLD_FILL = "letter_mold_fill"
     #: ROADMAP 2.694 (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, ON since landing run 13): a dynamic printed in the GAP between two staves, filed on the bar of the
     #: staff BELOW at the mark's ink centre (`dynamic_mark.file_page`, GATHER, the page-wide pass) -- value the spelling; detail the page-read

@@ -309,7 +309,7 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, built OFF): which dynamic or word an unread mark's own ink shows, by a mold of this "
         "score's own clean copies -- an interpretation of the ink. Scoreless: how close the fit came (R, O, the free share and its margin "
         "against the cut) is in its detail. Consumed by `adjudicators/text._letter_mold_words` (words) and, as a `Q.DYNAMIC_PAGE_READ` row, by "
-        "`adjudicate_dynamic` (dynamics).",
+        "`adjudicate_dynamic` (dynamics); kind `players` (\"a 2\", its own switch OMR_LETTER_MOLDS_TWO_PLAYERS, OFF) by `_letter_mold_players`.",
         None),
     "DYNAMIC_PAGE_READ": (
         DERIVED_FIT,

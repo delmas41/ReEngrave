@@ -805,7 +805,8 @@ NOT_A_STAGE = frozenset({
     "text_marks_claim.py",
     # ROADMAP 2.710. `letter_molds.py` is PURE (rasters, the readings' boxes and the claim rows' pixels in; clean copies, molds and fits out: no log, no
     # cell, no quantity named) -- `gather.gather_letter_mold_page` and `gather.gather_letter_mold_fills` are its stages, `adjudicators/text._letter_mold_words`
-    # reads its rows (switch `OMR_LETTER_MOLDS_FILL`, built OFF).
+    # reads its rows (switch `OMR_LETTER_MOLDS_FILL`, built OFF); r3's "a 2": `gather.gather_letter_mold_players` and `text._letter_mold_players`
+    # (switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF).
     "letter_molds.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /
