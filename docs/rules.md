@@ -403,6 +403,20 @@ slow silently until measured. Do not edit `tools/` while a suite runs.
 ## 7. The detector in one paragraph
 
 
+### 6.12 The case book: when a lane uses it
+
+**The case book standard** (Sean, 2026-12-27, after asking whether the letter molds could be tested on the case book and being told they could not: *"I need you to set up a standard for how we use the casebook. Every agent needs to know when you use it"*; the wording below is OURS, set by the manager on that ask). The case book (ROADMAP 2.676 / 2.700; `docs/running.md` "Case book") re-decides Sean's answered bars from saved GATHER rows, so a rule is scored against his answers in minutes, with no page read.
+
+- **Use it, first,** for every rule a lane builds that decides at ADJUDICATE, EVALUATE, INFER or EXPORT on a mark the book has a drawer for. Today two drawers: *accidentals* (a sign never read, read as another sign, bound to another note or left open, not carried through a tie) and *noteheads* (a head placed a line or space off), with right notes of those marks kept as controls. For those marks it IS the "each rule alone against his judged answers" step of [6.10]: one `--arm` per rule and one with all of them, after the real-pixel tests and before any page read. Iterate on it as many rounds as the rule needs.
+- **Prove it feels the change** before trusting a quiet result: `--case ID --plant` on one case of the drawer. NO EFFECT is not a pass; a rule the book reports as NO EFFECT on its own drawer has not reached its mark -- find why before any page read.
+- **The gate before a page read**, per publisher: reads more than 0, changes right 0, invents 0, each invention looked at. The page read stays the proof, on only the pages the book and the dry run say change, plus one control.
+- **Do not use it** for a GATHER reader or claim (the book runs no GATHER: use the saved-gather front-end dry run, the lane's code applied to the saved night record's page ink with no new gather); for a mark with no drawer -- dynamics, words, hairpins, slurs and ties, rests, rhythm -- use `judged score` and the front-end dry run until a drawer is added; for a landing (the gate is [6.9]); for the count that opens a lane (the probe's, from the loss ledger, [6.8]).
+- **Which book:** the one the manager names in the brief -- the newest rebuilt after a full re-gather and proven by its empty arm, a switch's OFF arm and a plant (ROADMAP 2.700). Where `case_book stale` lists GATHER commits newer than the book, the report says so; that does not void a rule decided after GATHER. Never `admit` into or rebuild a book another lane is reading.
+- **How:** `--drawer` / `--cause` subsets; `--jobs` within the tool's memory guard; no heavy lock for a run under 20 minutes. The report gives the three numbers per publisher and the run folder.
+- **The brief:** every lane brief carries one line, `case book: yes -- book NAME, drawer D` or `case book: no -- REASON` (one of the reasons above).
+
+What the standard gives up, said plainly: a lane on a mark with no drawer is still tested the slower way, on saved gathers.
+
 ### 7.1 The detector
 
 A box the detector never drew has no subject; no stage can repair it.
