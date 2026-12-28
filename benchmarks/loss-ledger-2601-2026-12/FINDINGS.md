@@ -11110,3 +11110,25 @@ Opus; branch `lane-2.703` b9d2875d3 (code 34ed3f1ba), switch OFF.
 - Fired bars (cut from the saved slices): Clarinet 14 tie written in both arms; gains kept (Litolff p1 7, p2 1, p5 2; Brahms p4 1);
   right->wrong 0. Brahms p1+2 re-read ON byte-identical to unset. Tests 1120 unset and ON; staged.check 254; judged replay 0 right->wrong.
 - READY to land at the next shared landing.
+
+## LANE 2.687, ROUND 4 (filed 2026-12-28 02:41) -- A NOTE PUT TOGETHER BY ITS INK: FINAL PROOF ON LITOLFF p2, p7, p9 AND BRAHMS p4 -- RIGHT->WRONG 0, RIGHT->GONE 0, 21 GAINED; 56 OLD BOX-JOIN TESTS TO RETIRE BEFORE LANDING
+
+Opus; branch `lane-2.687` 1755cbd1e, switches OFF; files `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2687/r4/` (arms/,
+SCORE.c6.txt, truth/cmp.bra4.c6f.txt).
+- CAUSES fixed (each value read from ink): (1) beams written as flags -- the page's tip count replaced the cell's and lost its beam ink
+  (Litolff p1 194 beam groups -> 94; bar truth cannot see beams) (19ce682cc); (2) a unison lost its upper voice -- the down stem's flag
+  curls up to the up stem and the stem reader filed the up stem as the flag's tail (Litolff p7 Oboe 242 F5 and its tie) (87a11129e); (3) a
+  flag read at the stem's own end held unsure, written a blue quarter (Brahms p4 Contrabass 77) and (4) a slur crossing a stem's end read as
+  a beam (Contrabass 78) (1755cbd1e); Flutes 51 D6 by INFER rule 17 (19bb62248). PROCESS LESSON: a scorer that cannot see a kind of mark
+  hides its losses -- count the written file's own elements (beam groups) beside the bar truth; one proof page per publisher found two
+  causes Litolff alone never showed.
+- FINAL PROOF, ON against unset (right->wrong / right->gone / gained; red; blue): Litolff p2 0/0/0, 13->12, 277->251; p7 0/0/2
+  unwritten->right, 12->11, 268->242; p9 0/0/4 wrong->right + 4 unwritten->right, 15->13, 330->307; Brahms p4 0/0/5 + 6, 50->46, 388->363.
+  Judged replay 0 moved. Notes not written rise on every file (Litolff p2 342->350 ...; Brahms 1961->1993) from chord heads on the slice's
+  OTHER pages, which get no stem rows in a one-page run (the lane's reading; target pages lose none).
+- Queue cut per rules 6.12: 25 queued runs dropped (unset re-runs, ON reads of pages that do not change, nine each-rule-alone arms, done
+  offline instead).
+- TO THE LEDGER: Brahms Horn 78 now written C3 against his D3 (pitch, not this lane's value); Litolff p8 Flute 250 wrong pitch uncovered.
+  Question for Sean (queued): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
+- BEFORE LANDING: 56 synthetic tests of the old box join (which move 2 retires) fail ON -- retire or rewrite them; staged.check 256 vs
+  main 254 (two flow-map marks a built-OFF reader carries).
