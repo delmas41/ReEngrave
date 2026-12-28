@@ -5789,6 +5789,11 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                                    "side": sd, "certain": c, "possible": pz}
                                   for sd, (c, pz) in sorted((page_tips.get("voices") or {}).items())],
                         "rows": [], "page_stem_tip": page_tips,
+                        # ...and WHICH notes share a beam is still read where 2.319 reads it: the beam ink the cell's count found at this stem
+                        # (`beam_rows`, the strokes its ink meets; EXPORT groups neighbouring stems that hang on the same ink).  Kept only where the
+                        # page's tip carries a beam: a stem the page reads bare or flagged is in no group, whatever the cell saw.  (Round 4 c4:
+                        # dropping it wrote every beamed eighth of the ON arm flagged -- Litolff p1 194 beam groups -> 94.)
+                        "beam_rows": list(one_beam.get("beam_rows") or ()) if int(page_tips["levels"]) > 0 else [],
                         "cell_count": {k: v for k, v in one_beam.items() if k not in ("rows",)}}
         if one_beam["state"] == "silent":
             one_beam_pending = 0 if hollow else 1         # the map has no stem: it says NOTHING about beams (the flag reader still speaks)
