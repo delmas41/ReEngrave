@@ -11646,3 +11646,116 @@ flag BOX was seen (Cello 478, 485), where the lane must read the ink under it [4
 
 **NOT RUN / NOT VERIFIED.** A page read or gather with the switch ON (saved 12-26 gathers were used; EXPORT-wide effects, such as a carry into the next bar, are not seen in one-bar slices); the four uncounted pages on plain main (read-slot 2 was held by lane 2.687 all along); the slurs and ties that
 hang across the mended bars' edges; the specks beside a dynamic or a repeat; Brahms 14-25 verdict chains on today's main beyond the bars re-decided here; whether Clarinet 352's dot is on the plate.
+
+## LANE 2.713 (filed 2026-12-28): TWO DOT RULES PROVED ON BARS -- THE SPECK RULE CHANGES 25 BARS AND NO RIGHT ANSWER; THE FULL-BAR RULE ADDS ONE BAR BEYOND IT
+
+STAGED. `OMR_SPECK_IS_NOT_A_DOT` (ADJUDICATE, 2.663 rule C, rule and cut-off unchanged) and `OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT` (new, default OFF, Sean 2026-12-28; acts
+in EVALUATE, `no_dot_on_a_note_that_fills_the_bar`, because the meter is decided after the length: the length is superseded, not refused at the join). Scripts and outputs:
+`/private/tmp/claude-501/s/939606582134/scratchpad/l2713/` (`barrep.py`, `report.txt`, `bykind.py`, `full.sh`, `score/`). Night GATHER of 12-26 (dynamics not re-read with 2.694), header pages cut to the light set, the same in both arms.
+
+**CAUSE.** A speck boxed as a dot is joined to a note or rest by place; its ink was never sized. **PROCESS LESSON.** A written-file compare that lists type and onset but not dots
+reports "nothing changed" on a bar where only a dot went; compare the note element.
+
+**HIS LATER ANSWER.** Brahms p14 `14/0/1/6/3`: "Dirt" (2026-12-28) now replaces "dot 4" (2026-10-20) for scoring (`judged.item_rows`, `scored_as`); the index changed in that one row.
+
+**BARS** (every bar either rule fires on, with the bar before and after; 131 windows). Census of refused boxes, all pages: Litolff 42, Brahms 93; a join or a lone-dot look asks about 36 and 84.
+
+| | Litolff speck | Litolff full-bar | Litolff both | Brahms speck / both | Brahms full-bar |
+|---|---|---|---|---|---|
+| bars changed in the written file | 13 | 6 | 14 | 12 | 0 |
+| his truth: wrong to right | 6 | 4 | 6 | 5 | 0 |
+| his truth: unwritten to right | 10 | 0 | 10 | 10 | 0 |
+| his truth: invented items gone | 5 | 0 | 5 | 7 | 0 |
+| right to wrong or gone, truth and judged | 0 | 0 | 0 | 0 | 0 |
+
+Judged moves: Brahms `2.180-review` tile_12 wrong to right (speck); Litolff `2418-question` 31 wrong to right on the verdict (full-bar; the written file was already scored right by place, `half.` to `half`).
+Both arms, by kind: Litolff 13 lengths, 5 onsets, 2 notes newly written (p4 `4/0/8/13`), 7 blue marks removed, 7 red measure marks removed; Brahms 15 lengths, 13 onsets, 8 blue removed, 10 red measure marks removed.
+A note that shortens moves the rest of its bar to the earlier beat in every case looked at.
+
+**ONE MOVE THAT LOOKS WORSE, either rule** (Litolff p4 Horn, `4/1/0/8` to `/10`, his answers reach none of it): the blue guessed slur from the A4 in cell 9 to cell 10 is no longer written; a red unread slur
+from cell 8 to cell 9 is. The print has lower arcs at both places.
+
+**FULL-BAR RULE, REACH IN WRITTEN NOTES:** 8 notes in 5 Litolff bars (`2/0/3/3`, `3/0/4/5`, `4/1/0/3`, `4/1/0/9`, `14/0/3/9`); beyond the speck rule 2 notes in 1 bar (`14/0/3/9`). Cello 292 (`9/1/10/4/0`) is a second box on one head,
+refused by `notehead_is_not_a_notehead` (`head_cut_piece`), so it was never written. Brahms: fires nowhere. Dotted notes whose plain value is longer than the bar were left, as ruled.
+
+**LOOK AT THE REFUSED MARKS OUTSIDE THE TRUTH PAGES (ours, not Sean's).** Litolff 18: none a printed dot. Brahms 74: no printed augmentation dot lost; 4 are cut edges of a printed dot whose own full box stays
+(`0/0/6/4/2`, `6/1/3/7/11`, `7/1/2/9/12`, `23/0/1/6/19`); one is the period of "espr.". Cannot tell: 0.
+
+**FULL PAGES** (final code, unset and both rules; `full.sh`, `score.py`, `predict.py`). All six match the bar replay note for note (nothing only on the page, nothing only in the replay).
+
+| page | red bars | blue marks | notes changed | moves |
+|---|---|---|---|---|
+| Litolff p2 | 4 to 2 | 122 to 122 | 6 | truth: 6 wrong to right, 6 unwritten to right (Violin I bar 50, Bassoons 52) |
+| Litolff p3 | 6 to 5 | 187 to 187 | 2 | truth: Horn 88 C4 and C5 wrong to right; 2 dots gone |
+| Litolff p9 | 6 to 6 | 190 to 190 | 0 | byte-identical |
+| Litolff p14 | 14 to 12 | 146 to 145 | 4 | `2418-question` 31 wrong to right; 3 dots, 1 blue mark, 2 red words gone |
+| Brahms p14 | 10 to 8 | 113 to 107 | 12 | truth: 12 wrong to right, 10 unwritten to right (Oboe 269, Violin 263); `2.180-review` tile_12 wrong to right |
+| Brahms p1 (control) | 6 to 6 | 92 to 92 | 0 | byte-identical; 310 answers, none moves |
+
+**UNSET IS UNCHANGED.** Litolff p3 unset from this lane is byte-identical to the same arm script on plain `origin/main`. The saved `l2710r2` p3 unset file differs only in what its arm was given (the full slice with every page's
+headers, and dynamics re-filed with the 2.694 reader); all 851 page-3 notes agree.
+
+**CHECKS.** Symbol tests with both switches on: 671 passed, 10 failed; the 10 are `test_note_length_rules_2_686_real.py`, which fail the same way on plain `origin/main`. Registry and flag tests: 100 passed on; unset, after `a483806bb`, the three files that had failed pass.
+`staged.check` unset and on: 254 open, the same per category as `origin/main`. Default-on tree with both patches: 124 passed, check 254. The whole fast tier was not run.
+
+**LANDED** 2026-12-28, landing run 15: both rules default ON (`default-on-both.patch`; 0/false/no/off turns one off). No page read or gather in the landing.
+
+**ON THE LOSS LEDGER, BY CAUSE.** A false dot gone re-times Litolff p4 Horn cells `4/1/0/8` to `/10`: the blue guessed slur from the A4 is no longer written and a red unread slur
+stands one bar earlier. The print has arcs at both places; no answer of Sean's reaches it.
+
+**MISREAD HEADS THE FULL-BAR RULE LEAVES ALONE** (dotted wholes in 6/8, plain value longer than the bar): Brahms `22/1/2/12/6`, `25/1/0/9/10`, `10/1/13/7/1`, `11/0/0/10/9`.
+The print of `25/1/0/9/10` shows a half-note chord with two real dots (our look).
+
+**NOT CHECKED.** The whole fast tier; full pages other than the six; ties and slurs across a page break; answers outside the replayed bars (the rules do not reach them); the refused marks against Sean's own eye.
+
+## LANE 2.707, ROUND 2 (filed 2026-12-28) -- BOTH TEXT CLAIMS NOW RUN IN A DEFAULT GATHER; ITS GAINS HOLD ON REAL GATHERS: BRAHMS p1 +27 RIGHT, LITOLFF p1 +1, RIGHT->WRONG 0 AND RIGHT->GONE 0; STILL BUILT OFF
+
+STAGED GATHER; Opus; branch `lane-2.707`; switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, OFF. Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/l2707r2/` (SCORE.*.txt,
+rows.*.json, recdiff.py).
+
+- CAUSE: a reader written on the `else` call lines of `gather.gather` looks wired and is not. `OMR_GATHER_LEDGER` is ON, so the page-wide pass is
+  `page_pass.run_page_pass`, which runs only the steps in `page_pass.CALLS` that a claimant of `claim_order.CLAIM_ORDER` (or a `FIND_PLACE`) places. Neither step was in either.
+- PROCESS LESSON: call the PRODUCT, not the function. A test or an arm that calls a new reader itself proves what the reader does, never that a gather runs it. And two real gathers
+  differ by the OCR alone: before a lost word is laid on a switch, compare the word rows of the two arms.
+- WHAT WAS BUILT (no rule changed): claimants `text_meter` (right after `meter_object`) and `word_echo` (right after the words and brackets), their `CALLS` and `NEEDS_FIND`
+  entries, the meter claim's page-stroke companion (`header_ink.FILES`), a reader name each (`cv_text_marks_meter`, `cv_text_marks_word`: the claim-order check wants one reader per
+  claimant), and the same calls on the old lines. Three details nothing read are gone (`text_standing`, `echo_staff`, `echo_score`; the word row, named by `owner_row`, still holds them).
+- WHERE THEY STAND ([3.4]): both claim before every reader of rests, accidentals, slashes, heads, stems, beams and the page arcs. One reader is earlier: the system arc trace
+  and its claim, which the design runs before every header mark and word. A text mark does not go before that one.
+- TESTS THAT KEEP IT FIXED: `test_text_marks_claim_2707.test_a_default_gather_files_both_text_claims` runs `gather.gather()` itself at its defaults on the real fixture (0 rows on
+  d49dd44ce, so it fails there; passes now); `test_page_pass_2_378_s6a.test_no_reader_is_called_only_on_the_old_call_lines` names ANY reader left on the old lines (fails on
+  d49dd44ce, naming the two); `test_every_call_the_driver_lists_has_a_place_in_the_plan` catches the other half, a `CALLS` entry no claimant places.
+
+**REAL GATHERS** (all five stages, default settings, tree ac2937efc; scored with main's corrected scorer, 3c8f4149b), unset -> ON:
+
+- BRAHMS p1 (gather of pages 0, 1; the OCR read the same words in both arms): 15 wrong->right + 12 unwritten->right, the same 27 rows round 1's script gave (Horn 8, Cello 16);
+  right->wrong 0, right->gone 0. In the file: notes 3 gone, 1 gained; red bars (both pages) 6->4, blue 139->129, notes not written 599->601. His judged answers: 0 moved
+  from right, 1 marked->right (rhythm-leftover tile 3, eighth A4).
+- BRAHMS p0: no text claim is filed there, and one thing changes: the Horn's C4 in bar 7 had a red "tie or slur unread" slur running to the 9 of 9/8 (written D5); it is now a plain tie to bar 8's C4,
+  which his bar 8 calls tied. His judged answers on p0: 0 moved. (Round 1 read p0 alone and saw nothing: the tie needs both pages in one read.) No bar truth exists for p0.
+- LITOLFF p1, main -> ON (gather of pages 0, 1): 1 wrong->right (Horns 18, the extra E5), right->wrong 0, right->gone 0; judged 0 moved; red 12->12, blue 199->197. The file changes by kind exactly as the script's arm.
+- LITOLFF p1, the first unset gather -> ON shows one right->gone, and it is NOT the switch's: Violin I 34 "cresc." The OCR, which runs before both claims, read that word in the unset gather and not in the ON one.
+  Plain main (365317280, no such switch) misses it today, and so did the 12-26 night's gather: read in one of five gathers. The words' rows differ before any claim is filed; no claim lies on that system.
+  So the pair to judge by is main -> ON, whose GATHER rows differ by the three claims and by counters only.
+- MORE THAN THE SCRIPT SHOWED, because later readers now see the claims (Brahms p1): a numeral read as a sharp (staff 5) and the two numerals taken as heads' ink (staves 6, 7) are no longer
+  filed; the slur under "arco" (staff 9, bar 11) is traced as one whole curve where it had been two pieces and two copies, and the false red "tie or slur unread" beside the written slur is gone (looked at on the page).
+- UNSET: a real Litolff p1 gather of the lane tree with the switch unset writes a file BYTE-IDENTICAL to plain main's (365317280). A first unset gather differed from it by the one OCR word above and what follows from it.
+
+**THE ROWS A REAL GATHER FILES AGAINST THE ROWS THE SCRIPT MADE**
+- Litolff p1: 3 word claims, the same three places and the same boxes held, to the pixel.
+- Brahms p1: the same 14 numeral claims and the same 6 word claims, same places, same boxes held; one word claim more (an "espr." read on staff 10 and found again under staff 11, likeness 0.81;
+  the night's gather had no such echo; it covers 6% of one box's ink, so it refuses nothing). Brahms p0: none.
+- New in a real gather: 14 companion rows naming the numerals' own page strokes. On 9 of the 14 staves the list is EMPTY, because the key object had already named those strokes (it still
+  counts the numerals as a key piece); on 5 staves the meter names 8-13 strokes. The areas hold the boxes on all 14, so the notes are refused all the same. The script had filed no
+  companion and ran after every reader; here the readers after the header (rests, accidentals, heads, stems, beams, arcs) see the claims.
+
+**CHECKS**: symbol, claim-order, page-pass, header, flag, registry, wiring, reach and flow-map tests (43 files): 571 passed, 4 skipped, switch unset and ON alike. `staged.check`: 254 open,
+all ok, unset and ON (main 254; round 1's tree 257). The whole fast tier was not run (the landing's).
+
+**FOR THE LANDING**: the default flip is not on this branch. `/private/tmp/claude-501/s/939606582134/scratchpad/l2707r2/flip_default_on_2707.patch` applies on the branch tip (deny-list predicate, the two
+claimants' default, flag rows, comments, generated pages, tests; with it 502 symbol / flag / registry tests pass and `staged.check` stays 254, all ok); if main has moved the generated pages, run
+`flip.py` beside it in the tree's root instead (the same edits), then `python3 -m tools.omr.staged.flow_map` and `python3 benchmarks/rule-page/build_rule_page.py --write`.
+Write the run number where it says "landing run N".
+
+**NOT CHECKED**: the gathers ran before landing run 15 (2.713, two dot rules after GATHER) was merged in: no page was read with both; a real gather of any other page (the echo claim also fires on Litolff p5, p10 and Brahms p2, 4-8, 12, 14, 18, 19, 22, 25, 26, offline only); a third publisher; whether the key
+object should stop counting the numerals (it is the header's own fault and stands: ROADMAP 2.177).

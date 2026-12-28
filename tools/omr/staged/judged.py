@@ -440,6 +440,12 @@ def item_rows(answers_path: pathlib.Path, root: pathlib.Path = PRINT_DIR
                 rows[-1][k] = t[k]
         if isinstance(extra, dict) and extra.get("later_answers"):
             rows[-1]["later_answers"] = extra["later_answers"]      # Sean's later words on the same tile, kept beside the first
+            # ROADMAP 2.713: a later answer that carries a value (`scored_as`) REPLACES the first one's for scoring, newest last;
+            # `answer` stays his first words and `later_answers` keeps both visible. Later words with no value change nothing.
+            for late in extra["later_answers"]:
+                sa2 = late.get("scored_as") if isinstance(late, dict) else None
+                if isinstance(sa2, dict) and sa2.get("answer_kind") and sa2.get("value") is not None:
+                    rows[-1].update(answer_kind=sa2["answer_kind"], value=sa2["value"])
         if t.get("position") is not None and isinstance(t.get("kind"), str):
             rows[-1]["mark_kind"] = t["kind"]       # ROADMAP 2.244: "the same kind" of a place match
         if fix:
