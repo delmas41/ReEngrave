@@ -1057,7 +1057,7 @@ Which edition and movement this is; scanned or engraved.
 - `dynamic_page_read` declared in `wants` (not a read): `adjudicate_dynamic`, `adjudicate_dynamic_gap_owner`
 - `dynamic_page_read` read by ADJUDICATE: `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:adjudicate_dynamic_gap_owner`
 - `dynamic_page_read` read by INFER: `infer rule gap_dynamic_to_the_part_coming_in`
-- `dynamic_page_read` read only OFF by default: `gather.py:gather_letter_mold_page`
+- `dynamic_page_read` read only OFF by default: `adjudicators/text.py:_letter_mold_bar_reading`, `gather.py:gather_letter_mold_page`
 - `dynamic_page_read` belongs to: `--mark dynamic`, `--mark word`
 
 ### `empty_bar_rest_search` (Q.EMPTY_BAR_REST_SEARCH) -- LIVE
