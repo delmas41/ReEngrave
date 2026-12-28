@@ -464,3 +464,30 @@ crop of 273-279, Sean judged 173-177 good. Truth: 214 of 248.
 
 Batch 06 (tiles 215-248, rest bars): all good. Brahms p14 (bars 263-281) now
 has every bar judged, 248 of 248.
+
+## 2026-12-27 -- Brahms p25 begun
+
+Sean answered Brahms p25 (bars 472-491) batch 01, tiles 1-40. 27 good as drawn.
+- Flute 480-481, Clarinet 479-481, Horn 478-481 (tiles 5, 6, 14-16, 37-40): "the
+  second dotted quarter ... has a flat in front of it". The reading already had
+  the flat pitch; the first chord is tied over the barline and the second,
+  struck again, prints its sign again. These sheets (cbdeecaad, 2026-12-13) were
+  drawn before the tie-accidental drawing fix (f8b64ba6d, Litolff p4 tile 16),
+  which now prints it. Every later p25 sheet carries the same old drawing.
+- Clarinet and Horn 481 (16, 40): "a tie above and a tie below". The lower arc
+  runs from the flat to the natural printed at the start of 482, so it cannot
+  be a tie; ours: the tie on the top note and a slur drawn below.
+- Bassoon 475-476 (20, 21): the last chord's top D-flat prints a flat again
+  (Db3!).
+- Horn 472 (30): one slash and six staccatissimo wedges under the one chord, six
+  short eighths, as the Brahms p1 timpani; the hairpin was in the reading, and
+  the tile dropped it because no note begins where it starts (ours).
+- Horn 474 (32): the third eighth is a unison with stems both ways.
+Truth: 40 of 260.
+
+Batch 02 (tiles 41-80): 36 good as drawn. Trumpet and Timpani 472 (41, 44) carry
+the six wedges under the slashed note, as Horn 472; in 473 (42, 45) Sean sees
+"just the slash", no wedges -- taken off, and off Horn 473 (tile 31) too, the
+same figure with none printed (ours). Viola 479-481 (74-76): the D-flat
+reprinted after the tied chord, already in the reading (old drawing). Truth:
+80 of 260.
