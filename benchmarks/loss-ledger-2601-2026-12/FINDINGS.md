@@ -10744,3 +10744,26 @@ sits under the second head, nearer a different note than his). Counts are the pr
   nothing it reads 10 right, changes 6 right (written by other tie/slur rules), invents 8 (one looked at: a "curve" traced through ledger
   lines). Not replayed against his judged arc tiles (they answer tie-or-slur, and the Brahms ones key to an older reading). NO LANE.
 - WHAT REMAINS AT THE SOURCE: the system-end join reading box places (Trace DP round 2): Litolff 7 here, Brahms 4 once page 5 is read.
+
+## LANE 2.698, ROUND 2 (filed 2026-12-27 17:23) -- THE HAIRPIN STROKES READER (REPLACES TODAY'S WHEN ON) PASSES THE DRY RUN AND THE FRONT-END ARMS: BRAHMS p1 +6 HAIRPINS, RIGHT->WRONG 0; NO REAL GATHER YET
+
+Opus; branch `lane-2698-hairpin` 61c3297e4 (checked by the manager); GATHER page-wide pass; code `tools/omr/staged/hairpin_strokes.py` with
+`gather.py`, `hairpin_reach.py`, `page_claim_names.py`; tests `test_hairpin_strokes_2698.py`. Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/hp2698r2/`.
+- CAUSE: round 1's reader wanted each arm as separate ink up to the point; real hairpins run their arms together as one stroke for the last
+  stretch (several spaces on a long thin one), so it lost hairpins today's reader reads, and chained arms onto slur ends and ragged barline
+  edges. PROCESS LESSON: the scorer paired his hairpins to our reads in time order, not by place (round 1's "Violin I 16 first dim" gain
+  was the second); only the front-end arms caught the Viola 15 end error.
+- RULES (ink): the point is where the walked arms come within one arm's thickness, never a head or a figure; each arm need be seen apart
+  only over half its open length when joined nearer the point; a crossing stem or barline is set aside; a barline's ragged edge is not an
+  arm's end; mouth-to-mouth pairs both stand; two reads sharing an arm keep the one whose arms end together at the mouth, else the more
+  level; never a staff line as two arms; an arm hooking into a barline is cut. Each has a real-pixel case and a control that fails without
+  it. Two rules left on are redundant (axis-tilt cap, one-line-runs-on). RETIRED WHEN ON: `detect_hairpins` and all its passes; the claim
+  takes arms from the read's own lines, not the box.
+- DRY RUN: Brahms p1 63/63, p4 9/9 re-read; Litolff Oboe 268 read; 0 inventions; Novello all 36 re-read + 3 new (the lane's look: real).
+- FRONT-END ARMS (slice re-decide with the new rows): Brahms p1 6 unwritten->right (Flute 8, Viola 8, Violin I 12, Viola 15 dim, Violin I
+  16 second dim, Violin I 18 dim), right->wrong 0; Brahms p4 Clarinet 73 crescendo newly written (scored right->wrong only because his truth
+  lacks it; Sean ruled 12-27 it is the Clarinets'); control (today's reads, claim rows removed) moves nothing scored.
+- LEFTOVERS: Horns 62 Litolff (~2.1 spaces, refused by the 3-space accent floor; page facts say a one-note wedge may be a hairpin -- a
+  conflict for the manager/Sean); Violin I 16 first dim (arm branches into a slur); Violin 8, Viola 11 lost.
+- Tests: symbol set passes unset and ON; staged.check ON 254. NOT RUN: a real GATHER read, the unset byte check after a real gather,
+  claim_readout before/after, Litolff and Novello arms. ROUND 3: the real page read.
