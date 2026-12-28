@@ -500,3 +500,12 @@ arc", the tie on the top note -- the slur over the bar is taken off. Oboe and
 Clarinet 488 (109, 118): the hairpin is in the reading; the old drawing drops a
 hairpin that starts where no note begins, so it showed only in 489. Flute 491
 (106): arcs into it should sit above and below (drawing). Truth: 120 of 260.
+
+Batch 04 (tiles 121-160, Clarinet 491 to Violin II 490) answered 2026-12-27.
+Horn II 482 (138): the lower arc coming in from 481 is the slur, drawn below
+(as Horn 481). Every other change is the old drawing, the reading unchanged:
+Clarinet, Bassoon and Horn I 490-491 (121, 128, 137) tie the lower note and
+slur the top note, so the arcs sit below and above; the hairpins Sean missed in
+Horn I 486 and 488 (132, 134) and the ones he placed across Bassoon 488-489 and
+Violin II 486-487 and 488-489 are in the reading and on the print, and the old
+sheets drop a hairpin that starts where no note begins. Truth: 160 of 260.
