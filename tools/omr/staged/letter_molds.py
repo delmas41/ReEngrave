@@ -92,12 +92,20 @@ BESIDE_GAP = 0.6
 BESIDE_MAX = 0.10
 #: a piece beside it is letter-sized when no taller than this many times the fill's own height (a stem, a beam, a slur is not a letter)
 BESIDE_TALL = 1.3
-#: r3, a letter beside a word: at least this share of the word's own height, at most this many times it (a full stop, a dot, a dash is not a letter; a
-#: stem, a barline is not one either), at least LETTER_WIDE spaces of it outside the word (the word's own last letter may overrun the mold a little). Ours: on both plates' read words it fires on 2 of 204 whole words and on 327 of
-#: 408 words with their first or last letter cut off (rounds 1-2's share of the ink: 201 of 414)
+#: r3, a letter beside a word: at least this share of the word's own height (a full stop, a dot, a dash is no letter), at most this many times it (a
+#: stem, a barline is none either), and at least LETTER_WIDE spaces of it outside the word (the word's own last letter may overrun the mold a
+#: little). Ours, on both plates' read words: it fires on 2 of 204 whole words and on 327 of 408 with their first or last letter cut off (rounds
+#: 1-2's share of the ink: 201 of 414)
 LETTER_TALL, LETTER_TALLEST, LETTER_WIDE = 0.45, 1.6, 0.3
 #: r3, a rival shape speaks only for the same place: it covers this share of the fill's frame, and the page has this share of its ink
 RIVAL_COVERS, RIVAL_R_MIN = 0.7, 0.75
+#: r3, ... and its own ink is printed there as fully as the fill's own, within this much (a barline beside an sf is not the m of an mf). Ours, over the
+#: 14 marks a rival stopped on both plates: the true rivals at most 0.03 worse, the one false one 0.13. A weaker rival refuses nothing
+RIVAL_WORSE = 0.05
+#: r3, the bowl of a p is open: a closed hole of the mold at least BOWL_MIN px (at NORM) that the page fills more than this is a notehead with its
+#: stem, never a letter. Ours, five pages of both plates with nothing held: 41 real p and pp at most 0.70 filled, 240 of 242 fits on a boxed
+#: notehead over 0.9 (the other two are a real p and pp the detector boxed a head)
+BOWL_MIN, BOWL_FILLED = 50, 0.9
 #: r3, a dynamic shape this much like a word's shape is that word misread (ours: Brahms mp / espr. 0.91, pppp / cresc. 0.91; no true pair over 0.76)
 MISREAD_AS_DYNAMIC = 0.85
 #: r3, a staff line runs THROUGH a word when it lies at least this far (spaces) inside the word's ink: a letter that only touches a line does not stand on it
@@ -590,6 +598,7 @@ def _explained_better(ink: np.ndarray, letters: np.ndarray, f: Dict[str, Any], m
     if own is None:
         return None
     R, net, (h, w) = own
+    own_R = f["R"]
     y, x = int(round((b[1] - Y0) * NORM / sp)), int(round((b[0] - X0) * NORM / sp))
     a, c = min(max(0, y - 3), net.shape[0] - 1), min(max(0, x - 3), net.shape[1] - 1)
     near = net[a:y + 4, c:x + 4]
@@ -606,12 +615,36 @@ def _explained_better(ink: np.ndarray, letters: np.ndarray, f: Dict[str, Any], m
             R, net, (h2, w2) = r
             py, px = np.mgrid[0:R.shape[0], 0:R.shape[1]]
             over = np.clip(np.minimum(px + w2, x + w) - np.maximum(px, x), 0, None) * np.clip(np.minimum(py + h2, y + h) - np.maximum(py, y), 0, None)
-            ok = (over >= RIVAL_COVERS * h * w) & (R >= RIVAL_R_MIN) & (net > mine)
+            ok = (over >= RIVAL_COVERS * h * w) & (R >= max(RIVAL_R_MIN, own_R - RIVAL_WORSE)) & (net > mine)
             if ok.any():
                 v = float(net[ok].max())
                 if best is None or v > best["explains"]:
                     best = dict(shape=key, explains=round(v), mine=round(mine))
     return best
+
+
+def bowl_filled(ink: np.ndarray, f: Dict[str, Any], mold: np.ndarray) -> Optional[float]:
+    """r3: how much of the mold's closed holes the page's ink fills at a fill's place (0 open .. 1 solid), or None for a shape with no bowl to look
+    into. A p's bowl is open on every copy; a solid one is a notehead. All the page ink counts, staff lines too. Ink; the box only says where. Pure."""
+    import cv2
+    sp, b = f["sp"], f["box"]
+    M = _parts(mold if f["scale"] == 1.0 else cv2.resize(mold, None, fx=f["scale"], fy=f["scale"], interpolation=cv2.INTER_LINEAR))[0]
+    out = np.pad((M < 0.5).astype(np.uint8), 1, constant_values=1)
+    cv2.floodFill(out, None, (0, 0), 0)
+    hole = out[1:-1, 1:-1].astype(np.float32)
+    if hole.sum() < BOWL_MIN:
+        return None
+    X0, Y0 = max(0, int(b[0] - 2 * sp)), max(0, int(b[1] - 2 * sp))
+    P = (_normalize(ink[Y0:int(b[3] + 2 * sp), X0:int(b[2] + 2 * sp)], sp) > 0.4).astype(np.float32)
+    if M.shape[0] > P.shape[0] or M.shape[1] > P.shape[1]:
+        return None
+    fit = cv2.matchTemplate(P, M, cv2.TM_CCORR)
+    y, x = int(round((b[1] - Y0) * NORM / sp)), int(round((b[0] - X0) * NORM / sp))
+    a, c = min(max(0, y - 3), fit.shape[0] - 1), min(max(0, x - 3), fit.shape[1] - 1)
+    near = fit[a:y + 4, c:x + 4]
+    j = np.unravel_index(int(np.argmax(near)), near.shape)
+    y, x = a + int(j[0]), c + int(j[1])
+    return float((P[y:y + M.shape[0], x:x + M.shape[1]] * hole).sum() / hole.sum())
 
 
 def line_at(ink: np.ndarray, y: float, x0: float, x1: float, sp: float) -> float:
@@ -724,6 +757,10 @@ def page_fills(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, staves: Dic
                 f["beside"] = round(beside_share(ink, held, readm, bx, sp), 3)
                 if f["beside"] > BESIDE_MAX:
                     f.setdefault("stop", "part_of_a_larger_mark")
+            if "stop" not in f and kind == "dynamic":
+                full = bowl_filled(ink, f, molds[h["key"]])
+                if full is not None and full > BOWL_FILLED:
+                    f["stop"] = "its_bowl_is_solid_a_notehead"
             if "stop" not in f:
                 rival = _explained_better(ink, letters, f, molds[h["key"]], shapes, whole)
                 if rival is not None:

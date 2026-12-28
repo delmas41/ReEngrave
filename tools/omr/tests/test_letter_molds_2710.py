@@ -207,7 +207,7 @@ def test_never_a_part_name(fx):
     assert hit and all(f.get("stop") == "part_name_or_tempo_word" for f in hit if LM.fold(f["text"]) == "vcl")
 
 
-def test_the_detectors_note_boxes_hold_their_ink(fx):
+def test_the_detectors_note_boxes_hold_their_ink(fx, monkeypatch):
     """GATHER `_lm_held`: the ink inside the detector's head, stem, beam, flag, rest, accidental ... boxes is held. Without that hold the head
     with its stem on Litolff p3 reads as a "p"; with it, nothing is read there."""
     w = _win(fx, "head")
@@ -220,6 +220,9 @@ def test_the_detectors_note_boxes_hold_their_ink(fx):
     box = _local(w, w["meta"]["invented_at"])
     H, W = w["meta"]["shape"]
     before = np.unpackbits(fx[0]["w_head_held_without_note_boxes"], count=H * W).reshape(H, W).astype(bool)   # held as the build before the hold
+    without = _at(_fills(fx, w, held=before), box, "dynamic")
+    assert {f.get("stop") for f in without} == {"its_bowl_is_solid_a_notehead"}      # round 3: its solid bowl alone names it a notehead
+    monkeypatch.setattr(LM, "bowl_filled", lambda *a, **k: None)
     without = _at(_fills(fx, w, held=before), box, "dynamic")
     assert [f["text"] for f in without if "stop" not in f] == ["p"]           # the invention, without the hold
     assert not [f for f in _at(_fills(fx, w, held=before | nb), box, "dynamic") if "stop" not in f]
@@ -502,3 +505,18 @@ def test_r3_a_word_misread_as_a_dynamic_makes_no_mold(r3):
               for k in ("dyn:mp", "word:espr")}
     assert sorted(LM.build_molds({"dyn:mp": copies["dyn:mp"]})) == ["dyn:mp"]                # alone it would be a mold
     assert sorted(LM.build_molds(copies)) == ["word:espr"] and sorted(LM.build_shapes(copies)) == ["word:espr"]
+
+
+def test_r3_a_notehead_with_its_stem_is_never_a_p(r3, monkeypatch):
+    """Brahms p16: a sharp beside a notehead with its stem, which no detector box names, fits the p mold. The p's bowl is open; this one is solid.
+    The bowl alone stops it (no other shape given); without that never the p is written -- an invention."""
+    assert {f["stop"] for f in _r3_fills(r3, "note", shapes=["dyn:p"])[0]} == {"its_bowl_is_solid_a_notehead"}
+    monkeypatch.setattr(LM, "bowl_filled", lambda *a, **k: None)
+    assert _written(_r3_fills(r3, "note", shapes=["dyn:p"])[0]) == ["p"]
+
+
+def test_r3_a_weakly_printed_rival_refuses_nothing(r3, monkeypatch):
+    """The f of an sf whose s a claim holds (Litolff p14) is refused by the sf because the s IS printed; a rival printed much worse than the fill has no
+    say (Brahms p17: a barline beside an sf stood in for the m of an mf). Same place, a demand no rival meets: nothing refuses."""
+    monkeypatch.setattr(LM, "RIVAL_WORSE", -0.2)
+    assert _written(_r3_fills(r3, "f_of_sf")[0]) == ["f"]
