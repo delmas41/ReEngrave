@@ -10984,3 +10984,25 @@ Opus; branch `lane-2.707` ebb8a0b35 (checked by the manager); switch `OMR_TEXT_M
 - Tests: new `test_text_marks_claim_2707.py` (both fail unset); symbol set 307 unset and ON; staged.check 257 both; flag/registry pass.
 - LEFTOVERS by cause: the key object reads a meter numeral as a key piece; a stem joined to a head by box (2.687); no rehearsal-letter
   reader; no word reader for "ten."; the claim readout's blind spots (letter strokes, letter runs).
+
+## PROBE DS (ROADMAP 2.701), ROUND 4 (filed 2026-12-27 21:56) -- LETTER MOLDS WITH LANE 2.707'S CLAIMS APPLIED OFFLINE: READS 11 (LITOLFF 4 DYNAMICS + 5 WORDS, BRAHMS 2 DYNAMICS), CHANGES 0 RIGHT, INVENTS 0; THE BRAHMS MARGIN OPENS FROM 0.75/0.76 TO 0.58/0.85; A LANE OPENS AFTER 2.707 LANDS
+
+Opus, read-only (Sean: *"Retry now"*), scratch `/private/tmp/claude-501/s/939606582134/scratchpad/probe-ds-r4/`; no page read, no gather (rules 6.12).
+- CAUSE: the zero Brahms margin was the 9/8 numerals, unclaimed. 2.707's meter claim, applied offline to the saved page ink, holds
+  52-64% of each numeral's ink; the p mold on it falls from free share 0.75 to 0.22 (staff 2) and 0.71 to 0.15 (staff 5). The Litolff p3
+  Bassoon 102 ff-as-sf is a CLAIM-ORDER fault 2.707 does not close: the head reader claimed the first f of an ff printed on the staff lines
+  (1,491 px), the page dynamic reader then refused it ("named_ink_cut_by_a_note"), the ff mold fits only half free (0.51) and the mold reads
+  sf on the free second f (0.80); the bar's written ff came from the next staff's ff.
+- PROCESS LESSON: building the claimed map from the register's rows alone (arm B) changed nothing -- round 3 never used letter strokes as
+  other ink. The register matters through the readers' own letter claims: real lost marks carry none, the false sf sits 65% on unwritten
+  dynamic-letter claims.
+- LINE 1 (unchanged): dynamics lost with nothing written Litolff 6 of 19 (322 right), Brahms 9 of 12 (98 right); words Litolff 19 of 20
+  (75 right), Brahms 10 of 10 (47 right).
+- LINE 2 (OURS): where the reader wrote nothing, a dynamic or word is read whole from its own ink in this score's own type, if three
+  quarters of its ink is held by no claim row (the readers' own letter claims and the meter and word claims included). Never over a reading,
+  never a second copy of a word in the bar, never a shape with fewer than three clean copies, never a dot.
+- LINE 3 (rule E, every register row): Litolff dynamics 4/0/0, words 5/0/0; Brahms dynamics 2/0/0, words 0/0/0 (reads / right changed /
+  invents). Rule E loses arm C's Brahms Oboe and Contrabass 63 f (a reader claim misread "piu f" as mf). Nearest false vs lowest real fill:
+  Brahms a filled head 0.58 vs 0.85 (was 0.75 vs 0.76); Litolff a head with stem 0.69 vs 0.76. The 0.75 cut is ours: it may only narrow.
+- A LANE OPENS, X = 11, after 2.707 lands (without the meter claim the Brahms margin is zero again). TO THE LEDGER by cause: a head claiming
+  the f of an ff on the staff lines; "piu f" misread as mf.
