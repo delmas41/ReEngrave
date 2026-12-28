@@ -11563,3 +11563,86 @@ bra 25 not right: main 228 with 2.707 228 rows differing 0
   "corrected" figures here are what the tool now gives. Brahms 1 (112 rows) and Litolff (same file, byte for byte) do not move. The three-page Brahms count was not run again as a whole: its
   mini-records are gone from the scratch folder.
 - WHAT IT TOUCHES: any count of Brahms staccatos on p5, p14, p19 or p25 since 90ae1979c. A wedge a lane lost or gained was invisible to its right->wrong; open lanes re-score their saved files.
+
+## LANE 2.712, THE CAUSE CHECKED AGAIN (manager, filed 2026-12-28 10:51) -- THE TWO-PLAYER STAFF IS WHERE THE 27 STAND, NOT WHY THEY ARE LOST: MISREAD HEADS, TWO UNREAD RESTS AND TWELVE UNREAD "a 2"
+
+Sean asked for the check before anything is built. Fixed scorer, plain main, nine pages (Litolff 1 3 5 7 9, Brahms 1 14 19 25), his marks only, first losses. Read-only. Script: scratch `l2712/chk.py`, `chk2.py`.
+
+- **NOTES: the loss goes with the CHORD, not with two players.** Notes standing two or more at a beat: shared staves 54 of 1,952 (2.8%), one-player staves (string chords) 16 of 284 (5.6%). One note at a beat: 9 of 506 (1.8%) and 20 of 2,162 (0.9%).
+- **TIES:** shared 38 of 446 (8.5%), one-player 13 of 167 (7.8%): no difference.
+- **THE 27 OF ROUND 1, by first cause:** 13 heads (boxed as another mark, refused, one box over two heads, never boxed, or a head too many), 2 whole rests (never boxed; refused), 12 "a 2" (a word not read).
+  None is lost by how the two players are handled. This corrects round 1's CAUSE line: "nobody asks whether both players are accounted for" says how a miss could be NOTICED, not why it happens.
+- **RESTS are the one real difference:** bars with two voices 12 of 224 (5.4%), all other bars 13 of 1,616 (0.8%). 8 of the 12 were READ and then lost or moved when the file is written (EXPORT: Litolff Oboe 159, Clarinet 163 twice, 277; Brahms 1 Bassoon 13 three times,
+  Horn 8). None of these is in the 27, and the proposed check would not bring them back. Lane 2.687 round 5 holds an EXPORT fix nearby (a bar written as one voice whose notes are numbered as two): try it on these first. Small numbers.
+- **DYNAMICS** in two-voice bars, 12 of 63 lost (19%), others 2 to 3%: `sf`, `pp` and `p` letters misread or given to the next staff; a reading fault.
+- **WHAT FOLLOWS (OURS):** no two-player build. The heads go back to the ledger under their own causes; "a 2" is a word-reading job (2.710 holds its picture and refuses it as out of scope); the 8 rests are an EXPORT job.
+
+## PROBE 2.713 (filed 2026-12-28): WHY WE WRITE WRONG NOTE LENGTHS -- A SPECK READ AS A DOT IS THE LARGEST SINGLE CAUSE ON BOTH PUBLISHERS (28 OF 82), THE RULE FOR IT IS BUILT AND OFF, AND THE ONE ANSWER THAT KEPT IT OFF IS CONTRADICTED BY HIS OWN LATER ANSWER FOR THE SAME BAR
+
+Read-only, Opus, STAGED, nothing built, no code changed. Population: the 32 first losses and 50 hanging losses of "C04 note length" in `ledger-1228/causes.sc.json`
+(section "THE LEDGER RECOUNTED BY CAUSE ON PLAIN MAIN"). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/p2713/` (`chain.txt` every row's verdicts, `groups.py`, `both.py`, `fire.py`, `arms.py` and
+`arms/`, `bd.py`, `arms2.py`, crops `L0-L3.png`, `specks4.png`, `six.png`, `bd15.png`). Every look at a crop is OURS. Verdict chains: Litolff and Brahms 1 from the ledger's own
+mini-records; Brahms 14, 19, 25 from the 12-26 night record, because their mini-records are gone.
+
+**CAUSE.** Four of the 32 first readings are a tiny blot of dirt, or the broken end of a tie, that the detector boxed as an augmentation dot. `rhythm._attached_dots` joins it to the note by
+place, the stem rule copies the longer value to the chord-mate, and the rest of the bar is written late. The rule that refuses it exists (`OMR_SPECK_IS_NOT_A_DOT`, 2.663 rule C,
+`aug_dot_join.dot_is_a_speck`) and stands OFF for one reason only: it "broke" one judged tile, Brahms p14 `glyph/14/0/1/6/3`. That note is Oboe bar 269, one of the losses counted here.
+
+**PROCESS LESSON.** A judged answer that holds a rule back is to be set against his LATER answers for the same mark before the rule is shelved. The tile (2.180, 2026-10-20: "dot 4") shows one note
+and one rest; the bar answer (2026-12-27, tile 12 of `brahms-p14`: "good") covers the whole bar as a plain quarter, eighth rest, quarter rest, eighth rest. Page 14 was not answered as bars when 2.663
+and Probe DI ran, so neither could see it. Second: the ledger names a loss after the LAST rule that signed the verdict, so 20 losses stood under "EVALUATE: changed by a rule" though no value was changed there.
+
+**THE GROUPS, BY WHAT THE ROWS SHARE** (first + hanging; the value that went wrong; ink or box)
+
+| group | Litolff | Brahms | all |
+|---|---|---|---|
+| A. a speck read as a dot (dot from a BOX; its ink never sized) -- Horn 88, Viola 167; Oboe 269, Violin 263 | 3+6 | 4+15 | 28 |
+| B. a flag or beam printed plainly, the note written without it -- ten places, five first causes, below | 4+5 | 8+20 | 37 |
+| C. another mark counted as a flag, or one flag as two -- Flute 11, Bassoon 263 (a slur end, ink); Bassoon 357, Violin 476 (the 16th-flag BOX class on a plain eighth flag) | 0 | 5+2 | 7 |
+| D. a black head read hollow by a hair (ink), copied along the stem -- Trumpets 44, Bassoon 279 | 4+2 | 0 | 6 |
+| E. a right read overwritten by the stem-mate -- Bassoon 278 | 1+0 | 0 | 1 |
+| F. a dot not read -- Horn 22 (printed); Clarinet 352 (his dotted quarter, no dot on the print by our look) | 0 | 2+0 | 2 |
+| G. a stem not joined to the upper head of a second -- Flute 491 | 0 | 1+0 | 1 |
+
+Group B is larger but is not one situation: a stem broken by wear so that the flag hangs on a loose piece (Flute 9, Cello 485, Viola 296: 14); a flag's ink held by a false rest box on the same ink (Cello 478: 9);
+a flag joined to a slur or counted "one or two" (Viola 11, Cello 491: 3); a beam not counted at a steep or second stroke (Violin 473, Bassoon 351: 7); stems not joined to the heads
+(Viola 168, 228: 4). The size and place of the ink at the stem tip does not separate the lost from the right quarters (tried: `fl.py`, `brk.py`; a white gap in the stem stands on 81 right quarters by that measure, and it misses all three broken stems).
+
+**WHO OWNS WHAT.** Lane 2.687 round 5's saved ON files (`r5/jr/`) already write five of the 32 right: Litolff Viola 168, Viola 228, Bassoon 278 Ab4; Brahms p1 Flute 11, Viola 11. They are its. It leaves the four
+speck places as they are. It has no ON file for Brahms 14, 19 or 25: Flute 491 and Cello 485 may be its too, not checked.
+
+**DOES "bar_disagrees_with_decided" BREAK [4.3]? NO.** All four notes (Brahms p25 Violin 473, Cello 478, 485, 491) WERE decided, as quarters, by ADJUDICATE (`adjudicate_duration`: `head_and_marks` three times,
+`flag_ink_in_beamless_cell` for Cello 491). `reconcile_duration` (`consequences.py`, the `shadow` landing: "the bar never moves a DECIDED note") returns the same value (`value=kept`) and only marks the note blue with the bar's eighth
+as the candidate. The bar was right and was not obeyed. The loss is the flag or beam ADJUDICATE did not read. `flag_ink_in_beamless_cell` is the one to look at: a hook SEEN but counted "one or two" is written a
+quarter, the one length a hooked note cannot have.
+
+**GROUP A, THE THREE LINES OF [6.8].**
+(1) ONE SITUATION, BOTH WAYS, all 13 truth pages (Litolff 1 2 3 5 7 8 9, Brahms 1 4 5 14 19 25), by the reader's own function: a dot box standing at a note's dot place. His dotted notes with one: 910 (Brahms 909, Litolff 1),
+the smallest dot 0.279 of a notehead across, none called a speck. His plain notes written dotted from one: 8. Six are specks, 0.098 to 0.160 of a head (Litolff Violin I 50, Bassoons 52, Horn 88, Viola 167; Brahms Oboe 269,
+Violin 263). Two are not caught: Brahms p5 Contrabass 86 (0.211, just over the cut) and Oboe 83 (0.366, a blot of a dot's size).
+(2) THE RULE: an augmentation dot is a round blot about a third of a notehead across. A speck a fifth of a head or less is dirt, or the broken end of a tie, and lengthens nothing. Never a mark of a dot's size
+refused for being small; never on one reading of the ink alone (the page's and the bar crop's must both be a speck); never from the box's size; never where the page's own head size is not read. (OURS; he has not been asked for a size.)
+(3) DRY RUN, the real path, main's own code, the switch ON against unset, one bar at a time (`case_book` light slices, all five stages, his items scored in the bar): every one of the 41 bars of
+the 13 pages that hold a speck was run (24 Litolff, 17 Brahms, three of them unanswered). Reads 6 wrong dots; 31 of his marks come right, Litolff 16 (Horn 88 +2, Viola 167 +5, Violin I 50 +7, Bassoons 52 +2) and Brahms 15 (Oboe 269 +5, Violin 263 +10),
+and all six bars are then right in every mark. Changes 0 of the 194 marks that were right in those bars; invents 0. In 34 other bars nothing written moves; in Litolff Violin 152 a right quarter loses its blue. On the ledger's own four bars all 28 losses go, and three more in Oboe 269
+that the ledger files under other causes (a rest's length, two notes written where he has none): 22 marks come right and 9 wrong writings are gone.
+
+**THE JUDGED ANSWERS.** Brahms: every page holding a judged tile was put to the rule; ten judged marks stand in a bar that holds a speck. For nine the speck is not at the mark's dot place; eight of those nine were re-decided both ways and do not change (the ninth, Brahms 26, is a tie answer), among them his dotted quarter `glyph/21/0/2/4/11`. The tenth is the 2.180 tile above: the rule
+writes a plain quarter where the tile says dotted. By the letter that is one judged answer right->wrong; by his bar answer it is wrong->right. It is his to settle. Litolff: of 215 judged answers the full-size replay can place, none stands in a bar with a speck.
+
+**THE CUT-OFF [4.7].** The fifth of a head was set in 2.660/2.663 on Litolff pages and Brahms 1 and 4, before Brahms 14, 19 and 25 were answered; it was not moved for them, and on them it catches both specks and keeps every real dot. So Breitkopf confirms a cut found
+on Litolff specks. The ink between 0.21 and 0.28 of a head is empty of real dots on these pages; raising the cut to take Contrabass 86 would be a figure set on these pages and may only narrow. A third publisher was not read here (2.663's Novello read had the switch on with two others: three changes, each right by our look).
+
+**HOW THIS DIFFERS FROM WHAT WAS TRIED.** 2.663 round 1 built the rule and dropped it for the p14 tile. Probe DI round 1 found the specks on Litolff only ("Brahms 0"), used a measure of its own that calls the p14 mark no speck, and counted reach 4. New here: Breitkopf reach (4 first, 15 hanging, on pages answered since),
+the existing function unchanged rather than a new measure, its run through the stages in every bar where it fires, and the answer that contradicts the p14 tile. Probes AP, AQ and BV (12-21 to 12-23) stand: note length as a whole is still not one situation.
+
+**ROUND 2, GROUP B: A SMALLER RULE THAT SURVIVES, BRAHMS ONLY.** Situation: the bar is too long by exactly half of one decided quarter. On the 13 truth pages that is seven notes and one rest box: four are his eighths (all Brahms 25), three are his quarters (Brahms 5: Oboe 83, Viola 89, Cello 92). So on its own the bar is NOT enough. Across both movements (12-26 night records) it happens 11 more times: by our
+look five eighths and six quarters. What separates the two kinds is whether a flag or beam was SEEN at that stem but not counted (a hook counted "one or two", a scrap of ink at the tip "too short", a beam "in doubt", or a flag box on the stem): seen on 9 of 9 eighths, on 0 of 9 quarters.
+Rule: where the bar is too long by the half of one quarter, and a flag or beam was seen on that note's own stem that could not be counted, it is an eighth, written blue. Never where nothing was seen on the stem, however well the eighth would fill the bar. This keeps [4.3]: the page supports the eighth, the bar confirms it. The value would rest on ink except where only a
+flag BOX was seen (Cello 478, 485), where the lane must read the ink under it [4.9]. Dry run of the real path with the gate opened in a scratch script only (`arms2.py`), the four bars on today's main:
+25 of his marks come right (Cello 478 +10, Cello 485 +8, Cello 491 +4, Violin 473 +3), changes 0 of 30 right, invents 0; the four quarters are decided on today's main exactly as in the night record. The two Litolff cases are both quarters and stay. It touches the gates of `one_note.refusal` (2.165), so it is his to approve; nothing here is confirmed by a second publisher. No cut-off is set on these pages.
+
+**NOTED, NOT COUNTED.** On the four truth pages outside the ledger's nine, from lane 2.687's saved UNSET files (not plain main proven): wrong lengths Litolff 2: 3, all specks; Litolff 8: 0; Brahms 4: 3; Brahms 5: 10.
+
+**NOT RUN / NOT VERIFIED.** A page read or gather with the switch ON (saved 12-26 gathers were used; EXPORT-wide effects, such as a carry into the next bar, are not seen in one-bar slices); the four uncounted pages on plain main (read-slot 2 was held by lane 2.687 all along); the slurs and ties that
+hang across the mended bars' edges; the specks beside a dynamic or a repeat; Brahms 14-25 verdict chains on today's main beyond the bars re-decided here; whether Clarinet 352's dot is on the plate.
