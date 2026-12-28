@@ -6491,6 +6491,9 @@ def _system_end_note_ink(rec: Record) -> Dict[str, Dict[str, Any]]:
     (`arc_open_end.notes_of_page`, the construction ADJUDICATE's `ownership._open_end_notes` uses: the head claims' own strokes and the notehead boxes
     no claim holds; the box is where to look, the ink decides), `x` the page-x extent of the head's OWN ink strokes (`Q.PAGE_STROKE` the head owns),
     None where the head has no ink of its own. Memoised per record."""
+    if rec is None:
+        _SYSTEM_END_INK["rec"], _SYSTEM_END_INK["ink"] = None, {}
+        return {}
     if _SYSTEM_END_INK["rec"] == id(rec) and _SYSTEM_END_INK["ink"] is not None:
         return _SYSTEM_END_INK["ink"]
     from . import arc_open_end as _aoe
