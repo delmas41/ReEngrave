@@ -11035,3 +11035,35 @@ against the lane's own unset arms (arms `/private/tmp/claude-501/s/939606582134/
 - WORDS: ON removes 7, 7 and 6 words (none right->gone). An export-only slur change should move no word: cause unknown.
 - ROUND 2 STARTED: the duplicate never checked against every slur already written at export, and the words removal traced, on the fired
   bars; then Litolff p2 re-read.
+
+## LANE 2.709, ROUND 1 (filed 2026-12-27 21:10) -- TRACED SLUR WRITTEN AT ITS BEATS, BUILT OFF: FIRED BARS READ 17 RIGHT OF 18 WRITTEN, CHANGE 0 RIGHT, INVENT 0; THE PAGE READ WAITS FOR THE MANAGER
+
+STAGED EXPORT, `OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS` (allow-list, OFF), branch `lane-2.709`.
+
+**Cause.** A curve the page reader traced, which the binder left unwritten (an end unbound, a step conflict) or wrote only as a red arc of open kind,
+has two tips whose beats name its notes; nothing wrote it from them. **Process lesson.** The probe measured each tip to the heads' boxes'
+`Q.GLYPH_STROKES` ink, and a merged Litolff stroke seven spaces wide made a head look as wide as its neighbours (Violin bar 99 refused as "two
+beats equally near"); measured to each head's own ink (`page_stems.head_ink`) it reads. And Probe DX's two inventions were not straight strokes
+on this tree's defaults: they were the old box path's own slur for the same curve (Litolff p2 Violin I 81) and a piece of a longer curve (Brahms
+p1 Oboe 8). Neither cause was visible from the counts; both came from tracing the two cases.
+
+**Rule.** Where we traced a curve but wrote no slur, write a slur from the note at its left tip's beat to the note at its right tip's beat (ink:
+tips from the line's own points, the beat from each written head's own ink; a box only says where to look). Never two neighbouring notes of one
+pitch (a tie's place); never a stroke that does not bend (bend < 0.3 spaces); never a piece of a longer curve, never across a system; never where
+a slur already joins those two beats, or where the curve's box still witnesses an arc the old box path wrote; never moves a slur the binder wrote.
+
+**Fired bars only (rules 6.12)**, from the saved proof-run-1227 `base` arms (main's defaults) and slices; the slurs written into a copy of each
+saved file as the export does (red arc of its run and blue seen arc of its line taken off), scored by `bar_truth` (ledger-arc-hang, slurs by beat):
+18 written -- 13 blue seen arc -> right, 4 not written -> right, 1 not checked (Brahms p1 Violin bar 8 beat 3 -> 4.5, outside his answered
+slurs); right -> wrong 0, right -> gone 0, inventions 0. Refused at write: 10 already on those beats, 1 the old box arc (Violin I 81).
+Control: no right slur in or beside a fired bar moved. Sean's judged answers (`judged score-file`, base -> on, the three pages that change):
+right -> wrong 0.
+
+**Each never and cut-off measured on both sides** (taken away, the fired bars rescored): tie never stops 27 extra slurs + 4 ties lost, costs
+0; bend 0.3 stops 3 inventions (Litolff p3 Violin 101, Brahms p1 Violin 16 twice: a diminuendo's arms), costs 0; reach 1.25 stops 4 extra + 2
+wrong, costs 0; margin 0.3 stops 2 wrong, costs 1 right (Litolff p3 Violin 108); piece never stops 0 here (Oboe 8 is also the box-arc case),
+costs 1 right (Brahms p4 Clarinet 71); box-arc never stops 1 extra (Violin I 81), costs 0. The three cut-offs are ours, tuned on two plates
+[4.7]: they only narrow.
+
+**Not yet run:** the real export path ON on a re-decided record (the fired replay emulates `_traced_slurs_at_beats` and the seen pass's guards).
+The manager schedules the page read.

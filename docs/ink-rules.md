@@ -6,7 +6,7 @@
 
 ## Summary
 
-1. **731 rule exits** are sorted (709 declared reasons on 70 decisions, less 70 positive exits and 70 stubs, plus 41 EVALUATE/INFER/post-pass rules and 121 guard modules): **205 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **189 OTHER** (D), **215 UNSURE** (U).
+1. **732 rule exits** are sorted (709 declared reasons on 70 decisions, less 70 positive exits and 70 stubs, plus 41 EVALUATE/INFER/post-pass rules and 122 guard modules): **206 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **189 OTHER** (D), **215 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
@@ -469,6 +469,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `stroke_map.py` | U | NOT YET CLASSIFIED | - | open |
 | `symbol_size.py` | U | NOT YET CLASSIFIED | - | open |
 | `tie_or_slur_by_ink.py` | U | NOT YET CLASSIFIED | - | open |
+| `traced_slur_at_beats.py` | A | a curve the page reader traced that the binder wrote as no slur is written as a plain slur from the note at its left tip's beat to the note at its right tip's beat, each tip measured to the heads' own ink; never a tie's place, never a stroke that does not bend, never a piece of a longer curve, never twice on two beats (pure helpers for `export._traced_slurs_at_beats`) | ROADMAP 2.709 (flag OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS, OFF) | kept |
 | `tremolo_note.py` | A | a tremolo slash bound by ink to the note its stem grows from and written as the repeat it means (pure helpers for `adjudicate_tremolo_binding` and the exporter) | ROADMAP 2.458 (flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, OFF) | kept |
 | `word_admission.py` | U | NOT YET CLASSIFIED | - | open |
 | `word_ink.py` | U | NOT YET CLASSIFIED | - | open |
