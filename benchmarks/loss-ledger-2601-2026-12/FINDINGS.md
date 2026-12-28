@@ -11003,7 +11003,7 @@ STAGED EXPORT, `OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS` (OFF), branch `lane-2.709`
 (`_page_bound_slur_spans_binder`). The box-arc never was handed only the box merge's spans (`have`), so it never saw it. The offline dry run
 counted every plain slur not a traced run's, so it caught it. **Fix:** the never reads every slur the part already holds that is not a traced
 run's: the box merge's AND the binder's bound boxes (a traced run's span carries `slur_run_of`). Real-pixel export test (Violin I 81's heads,
-line and run, through `_page_bound_slurs_spans`): fails without the fix (two slurs), passes with it; with no box slur the curve is written.
+line and run, through `_page_bound_slur_spans`): fails without the fix (two slurs), passes with it; with no box slur the curve is written.
 On the fired-bars dry run (round 1), which already counted the same set, this never refuses only Violin I 81 on all nine pages, so Litolff p3
 and Brahms p1 do not change.
 
