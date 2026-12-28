@@ -11133,7 +11133,7 @@ SCORE.c6.txt, truth/cmp.bra4.c6f.txt).
 - BEFORE LANDING: 56 synthetic tests of the old box join (which move 2 retires) fail ON -- retire or rewrite them; staged.check 256 vs
   main 254 (two flow-map marks a built-OFF reader carries).
 
-## LANE 2.687, ROUND 5 (filed 2026-12-28) -- THE TWO LOSSES LANDING RUN 13 FOUND: TWO VOICES A THIRD APART, AND A BOX ON THE BEAM AT A STEM'S END; THE 13 TESTS FIXED; JUDGED REPLAY ON EVERY JUDGED PAGE (CHECKPOINT: REPLAY RUNNING)
+## LANE 2.687, ROUND 5 (filed 2026-12-28) -- THE TWO LOSSES LANDING RUN 13 FOUND: TWO VOICES A THIRD APART, AND A BOX ON THE BEAM AT A STEM'S END; THE 13 TESTS FIXED; JUDGED REPLAY ON EVERY JUDGED PAGE (CHECKPOINT 09:30: ELEVEN LOSSES TRACED, FINAL-CODE REPLAY NOT YET RUN)
 
 Opus, isolated worktree; STAGED (GATHER `note_ink.assemble` / `note_stems.file_page`, ADJUDICATE `note_stems.head_stem_ruling`,
 `notehead_precision.adjudicate_notehead_is_not_a_notehead`); three switches still built OFF. Branch `lane-2.687` a716a9242 (merged
@@ -11182,3 +11182,38 @@ render (kept beside the record) and asks the voice split of the join it runs on;
 **BRAHMS p0 (both losses' page), unset vs ON on this tree:** judged tile moves 0 (tile 5 right both ways; tile 10's two heads decided on the stems he named, Viola 3 and 5 written in two voices as printed); the F of Cello 2 written, no box quarter. staged.check 257 open ON and unset, every line the same.
 
 **CHECKPOINT 04:25:** the replay on every judged page (Litolff full-size 0-15, Brahms 1-26, unset vs ON, slices of the 12-26 night records) runs unattended: `$S/r5/run_judged.sh`, status `$S/r5/jr/STATUS.txt`, tile moves `$S/r5/jr/MOVES.txt` when it ends (ALLDONE). Then the four proof pages' gains (lit p2, p7, p9, bra p4) are read off the same arms.
+
+**CHECKPOINT 09:30 (machine paused by the manager; nothing below is a final proof).** The first replay (code a716a9242; Litolff p0-9, 11-13, 15,
+Brahms p1-5) moved no judged tile, but Litolff p14 lost one (tile 2.317 L07, quarter -> eighth), and the bar truth (main's scorer and marks, both
+arms) lost items on Brahms p1 and p5. Causes, each read from the ink:
+- A. A stem's ragged end (1 px) was taken for a line running on, so a printed flag was "not sure" (p5 Horn 88, Viola 88). RULE: less than a staff
+  line's thickness past the end is the stem's edge.
+- B. A second beam broken before the next stem was read as one beam (p5 Clarinet 85). RULE: a long band beside a beam is a beam on the heads' side;
+  on the outer side the page cannot tell. NEVER one beam from it.
+- C. A stem cut by two rows of white lost its last head (p5 Violin 94). RULE: the head the stem's own line runs to across a hair is on it. NEVER a
+  head already on a stem, a free end, or the wrong side.
+- D. A box over a whole sloping beam, and two stems in one line (p1 Flute 12). RULE: on one upright free at both ends the left, higher head's stem
+  goes up and the right, lower head's down. NEVER heads on one side only.
+- E. A tie read as a beam (Litolff p14 L07). RULE: a stem ends at its outermost beam; a band a space short of the end gives no count.
+- F. EXPORT writes a two-voice bar as one voice when the voices carry unequal time, but numbered its notes from the record's two voices, so a tie
+  into the next bar was refused as crossing voices the file does not have (p1 Bassoon 15 -> 16). RULE: a bar is numbered as it is written. NEVER
+  where the writer does part it. `export._written_as_one_voice`, ffca57f3f.
+
+p5 re-run with A-D: wrong->right 15, unwritten->right 28, seen->right 2; right->wrong 15 -> 2, right->gone 14 -> 1, unwritten->wrong 1. Still open:
+- p5 Violin 94, staff 10 (extra G4, extra slur, the Bb4 tie): a false head box `glyph/5/1/10/7/18` on the foot of the head above and a tie's start.
+  NO RULE BUILT: two dry runs on eight pages fail. Ink where a head's body belongs (0.29 space) also takes real heads; ink reaching out from the
+  stem beside an abutting head (0.61 of a head) stands among real heads at 0.59-0.64. The gate is NOT met while this stands.
+- p5 Violin 89, the accent moves from staff 10 to staff 9: the stems of both chords are the same in both arms; cause NOT found (the saved arms
+  do not keep the articulation verdicts; `$S/r5/arm3.py` does).
+- p1 Horn 8 not traced: lane 2.707 acts on the same bar; score it again after main is merged.
+Not ours: Litolff p8 Flute 250 (3 items): unset wrote the second flute an eighth early, so a misread G6 stood on his G6 by chance; the misread
+pitches are the same in both arms. For the loss ledger.
+
+TESTS: `test_note_stems_2687.py`, 28 real places; 52 passed before F's test was added, F's test passes alone. NOT run since these commits: the
+lane's wider test set, registry and flag checks, staged.check ON. F has not been read on a page.
+
+NEXT, on the manager's GO: (1) the resumed p1 arm (`$S/r5/jr2`, code before F) and its truth score; (2) `$S/r5/replay3.sh` (not started; point its
+arm at `arm3.py` and its PYTHONPATH at `$S/r5/code-frozen` = ffca57f3f): bra 5, 1, 4, lit 14, 7, 9 (losses and round 4's 21 gains), then bra 14, 19,
+25, 18, 16, 21, 15; (3) merge main, lit p10 both arms, p1 Horn 8; (4) the remaining Brahms pages and the Litolff ON arms on the final code.
+At the end delete `$S/r5/` code-frozen, main-tree, jr/keep.
+
