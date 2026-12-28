@@ -125,7 +125,7 @@ def test_rule2_the_echo_holds_the_e_of_cresc(on):
     cello = [r for r in rows if r.value[1] > 6690 and r.value[3] < 6740]
     assert len(cello) == 1
     d = cello[0].detail
-    assert d["owner"] == "word" and d["standing"] == "READ" and d["scope"] == "system" and d["text_standing"] == "GUESSED"
+    assert d["owner"] == "word" and d["standing"] == "READ" and d["scope"] == "system"
     assert d["boxes_inside"][E_OF_CRESC]["ink_share_inside"] >= 0.9
 
 
@@ -146,3 +146,48 @@ def test_rule2_never_a_piece_bigger_than_a_letter_nor_outside_the_place():
 
 def test_letter_size_is_word_inks():
     assert TMC.LETTER_MAX_H_SPACES == WI.LETTER_MAX_H_SPACES and TMC.LETTER_MAX_W_SPACES == WI.LETTER_MAX_W_SPACES
+
+
+# ───────────── the product runs them: `gather.gather()` at its defaults ─────────────
+
+def _default_gather(monkeypatch, switch):
+    """`gather.gather()` itself on the real fixture, every flag at its default but this lane's switch: the page's saved rows stand on the log, every OTHER `gather_*` reader of the
+    package is replaced by one that files nothing (they need the detector, the OCR and the cells), and the two readers of this lane run as they are, from wherever `gather()` calls them."""
+    import importlib
+    import os
+    import pkgutil
+    from unittest import mock
+    import tools.omr.staged as SP
+    from tools.omr.staged import header_ink as HI
+    for k in [k for k in os.environ if k.startswith("OMR_")]:
+        monkeypatch.delenv(k)
+    if switch is not None:
+        monkeypatch.setenv(TMC.ENV, switch)
+    log, binary = _load()
+    ours = ("gather_text_meter_claims", "gather_text_word_echo_claims")
+    for mi in [None] + [m for m in pkgutil.iter_modules(SP.__path__) if not m.ispkg and m.name not in ("check", "flow_map", "wiring", "reach")]:
+        try:
+            m = G if mi is None else importlib.import_module("tools.omr.staged." + mi.name)
+        except Exception:                                      # a module that does not import here is not one gather() calls
+            continue
+        for n, v in list(vars(m).items()):
+            if (n.startswith("gather_") or n == "file_one_claims") and n not in ours and callable(v) and getattr(v, "__module__", None) == m.__name__:
+                monkeypatch.setattr(m, n, lambda *a, **k: mock.MagicMock())
+    monkeypatch.setattr(HI, "_page_map", lambda pws: None)      # no page strokes here: the companion rows are the page read's own test
+    pws = mock.MagicMock(name="pws")
+    pws.page.page_index, pws.page.binary = 1, binary
+    G.gather([(pws, [mock.MagicMock(name="cell")])], log=log)
+    return log
+
+
+def test_a_default_gather_files_both_text_claims(monkeypatch):
+    """ROADMAP 2.707 round 2: `OMR_GATHER_LEDGER` is ON by default, so `gather()` runs the page-wide pass through `page_pass.run_page_pass`; round 1 called the two readers only on the
+    old call lines and no gather ever ran them (this test finds 0 rows on d49dd44ce). Unset: the same run files neither."""
+    log = _default_gather(monkeypatch, "1")
+    assert {r.subject.to_key() for r in _claims(log, TMC.SOURCE_METER)} == {"staff/1/0/4", "staff/1/0/5", "staff/1/0/6"}
+    assert any(E_OF_CRESC in (r.detail.get("boxes_inside") or {}) for r in _claims(log, TMC.SOURCE_ECHO))
+
+
+def test_a_default_gather_files_neither_with_the_switch_unset(monkeypatch):
+    log = _default_gather(monkeypatch, None)
+    assert not _claims(log, TMC.SOURCE_METER) and not _claims(log, TMC.SOURCE_ECHO)

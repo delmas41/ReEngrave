@@ -16421,13 +16421,13 @@ def gather_text_meter_claims(log: Log, p: int, binary: Any, *, progress: bool = 
             continue
         col = MO.find_column(binary, col_in)
         if col["column_x"] is None:
-            log.abstain(R.system(p, sys_idx), Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_AREA, frame=frame_cell(0), reason=ABSTAIN.NO_INK, cell=0,
+            log.abstain(R.system(p, sys_idx), Q.CLAIMED_AREA, reader=READERS.CV_TEXT_MARKS_METER, frame=frame_cell(0), reason=ABSTAIN.NO_INK, cell=0,
                         owner="meter", source=TMC.SOURCE_METER, why="no_numeral_column", agreed=agreed)
             continue
         for li, r in sorted(col["by_staff"].items()):
             ssub = R.staff(p, sys_idx, li)
             if not r.get("found") or not r.get("in_column"):
-                log.abstain(ssub, Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_AREA, frame=frame_cell(0), reason=ABSTAIN.NO_INK, cell=0, owner="meter",
+                log.abstain(ssub, Q.CLAIMED_AREA, reader=READERS.CV_TEXT_MARKS_METER, frame=frame_cell(0), reason=ABSTAIN.NO_INK, cell=0, owner="meter",
                             source=TMC.SOURCE_METER, why=r.get("reason") or "pair_outside_the_column", column_x=col["column_x"])
                 continue
             area = [float(v) for v in r["area"]]
@@ -16451,7 +16451,7 @@ def gather_text_meter_claims(log: Log, p: int, binary: Any, *, progress: bool = 
             pairs = [("template" if rr.quantity == Q.METER_TEMPLATE else "ocr", (rr.value[0], rr.value[1])) for rr in tmpl_rows.get(li, ())
                      if isinstance(rr.value, (list, tuple)) and len(rr.value) == 2 and all(isinstance(x, int) for x in rr.value)]
             wit = [["template" if rr.quantity == Q.METER_TEMPLATE else "ocr", rr.id] for rr in tmpl_rows.get(li, ())]
-            log.observe(ssub, Q.CLAIMED_AREA, area, reader=READERS.CV_CLAIMED_AREA, frame=frame_cell(0), cell=0, owner="meter",
+            log.observe(ssub, Q.CLAIMED_AREA, area, reader=READERS.CV_TEXT_MARKS_METER, frame=frame_cell(0), cell=0, owner="meter",
                         owner_row=(wit[0][1] if wit else None), unit="area", standing="READ", source=TMC.SOURCE_METER, witnesses=wit,
                         agreed=agreed, form=r["form"], pieces=r["pieces"], thickness_px=r["thickness_px"], column_x=col["column_x"],
                         n_staves=col["n_staves"], n_in_column=col["n_in_column"], numbers=_meter_numbers(area, [], pairs),
@@ -16466,7 +16466,7 @@ def gather_text_word_echo_claims(log: Log, p: int, binary: Any, *, progress: boo
     """ROADMAP 2.707 rule 2 (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, built OFF): a word found again by its own ink (`Q.DIRECTION_WORD`'s `ink_echoes`, the
     echo writer's gates: score >= `word_near_miss.ECHO_MIN`, the echo's reach, never a tempo word, a part name or a reading carrying a dynamic) claims its
     LETTERS on the page-wide pass: one `Q.CLAIMED_AREA` row on the SYSTEM, owner `word`, READ (the ink is letters; the word's text stays GUESSED where
-    ADJUDICATE writes it), `source` `word_ink_echo`, `boxes_inside` = each detector box's own-ink share on the letters (`text_marks_claim.letter_mask`).
+    ADJUDICATE writes it; the echo's score and staff stay on the word row, `owner_row`), `source` `word_ink_echo`, `boxes_inside` = each detector box's own-ink share on the letters (`text_marks_claim.letter_mask`).
     Never where a READ word claim already stands on the place. PATH: STAGED GATHER, page raster + rows only. Returns the number of rows filed."""
     from . import text_marks_claim as TMC
     from . import word_near_miss as WN
@@ -16527,10 +16527,9 @@ def gather_text_word_echo_claims(log: Log, p: int, binary: Any, *, progress: boo
                 got = TMC.share_on(mask, origin, binary, pb, near_lines, thick)
                 if got is not None and got["inside_px"] > 0:
                     inside[key] = dict(got, cls=nm, on_letters=True)
-            log.observe(R.system(p, ek.system), Q.CLAIMED_AREA, [round(v, 1) for v in place], reader=READERS.CV_PAGE_CLAIMS, frame=FRAME_PAGE,
+            log.observe(R.system(p, ek.system), Q.CLAIMED_AREA, [round(v, 1) for v in place], reader=READERS.CV_TEXT_MARKS_WORD, frame=FRAME_PAGE,
                         cell=None, scope="system", owner="word", owner_row=w.id, owner_glyph=None, unit="area", standing="READ",
-                        source=TMC.SOURCE_ECHO, text=str(w.value), text_standing="GUESSED", echo_staff=e.get("staff"), echo_score=e.get("score"),
-                        letters=counts, boxes_inside=inside, space_page_px=round(sp, 3))
+                        source=TMC.SOURCE_ECHO, text=str(w.value), letters=counts, boxes_inside=inside, space_page_px=round(sp, 3))
             taken.append(place)
             filed += 1
             if progress:
@@ -20490,8 +20489,9 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _own_order = _header_ink.enabled()
             if not _own_order:
                 gather_meter_object(log, pws, cells, local, detections)
-                gather_text_meter_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None))   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF)
                 _header_ink.after(log, pws, "gather_meter_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): this reader's READ areas name their own page strokes
+                gather_text_meter_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF)
+                _header_ink.after(log, pws, "gather_text_meter_claims")
             # ROADMAP 2.324: the clef is a page-level mark -- read once on the page and claimed FIRST, before the register's header
             # column (which reads its left edge), the key claim and the clef slot; after the meter object (it never takes meter ink)
             gather_clef_pagewide(log, pws, cells, local, detections, stroke_cells=stroke_cells)
@@ -20512,8 +20512,9 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _header_ink.after(log, pws, "gather_clef_slot_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): this reader's READ areas name their own page strokes
             if _own_order:
                 gather_meter_object(log, pws, cells, local, detections)    # ROADMAP 2.378 stage 4e: the time signature, read from what the barline, the clef and the key leave
-                gather_text_meter_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None))   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF)
                 _header_ink.after(log, pws, "gather_meter_object")
+                gather_text_meter_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF)
+                _header_ink.after(log, pws, "gather_text_meter_claims")
             gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
                                  surya_fallback=surya_fallback,
                                  ocr_fallback=ocr_fallback)
@@ -20522,7 +20523,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # ROADMAP 2.221 m1 / m1b (flags OMR_CLAIM_WORDS_FIRST / OMR_CLAIM_BRACKETS_FIRST, default ON): AFTER the word reader (reads its
             # accepted rows and the dynamic letters); page-wide, one claim per mark per system, no new reading pass.
             gather_page_claims(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)      # 2.378 stage 5: the page map names the words' letters (OMR_WORD_OWN_INK, ON)
-            gather_text_word_echo_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None))   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF): a word found again by its ink claims its letters
+            gather_text_word_echo_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF): a word found again by its ink claims its letters
             # ROADMAP 2.269 step 1 (flag OMR_PAGE_CLAIM_NAMES, default OFF): every page-wide claim now on the log (barline, bracket, clef / key / meter, word /
             # dynamic, hairpin) expressed as the PAGE strokes it owns, once, in claim order. AFTER `gather_page_claims`; reads rows + the in-memory page map.
             from . import page_claim_names as _page_claim_names
