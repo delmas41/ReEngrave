@@ -10655,3 +10655,9 @@ Opus, isolated worktree; branch `lane-2698-hairpin` (`OMR_HAIRPIN_READ_BY_TWO_ST
 - TESTS: 259 symbol tests unset and ON (hairpin, arc claim, page claims, registry, flags, staged.check); 5 new real-pixel tests (the
   Flute 8 control is claimed without the rule and refused with it). `staged.check` 254 ON and unset. judged_claims Brahms 8 agree / 0
   contradict both arms.
+- REAL READ (one GATHER, Brahms pages 0,1, ON, tree eee27e79c, 13.0 GB; scored as round 3's runner did against round 3's unset
+  bra014 file): p1 right -> wrong 0 (round 3: 9), right -> gone 1 (Viola 16 "cresc.", above; round 3: 5), wrong -> right 0,
+  unwritten -> right 6 (Flute 8, Viola 8, Violin 12 crescendos; Viola 15, Violin 16, Violin 18 diminuendos), p1 blue 51 -> 51;
+  same moves as the offline arm. Flute 8's claim is filed `arms_share_every_stroke_with_another_mark` (stroke 40, 21.6 sp off the
+  arms). Judged answers: right -> wrong 0, right -> marked 0 (the 7 "other changes" are page-4 answers this read does not hold). Whole
+  file red 11 -> 6 and the lost clef/key/meter/rests (page-less) are the base's page-4 movement start, not p1: not comparable.
