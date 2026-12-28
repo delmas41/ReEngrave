@@ -71,6 +71,8 @@ class TestTheExecutionOrderIsDeclared(unittest.TestCase):
             # ROADMAP 2.145: the ink a refused stemless head box stood on, read
             # as a rest, takes its length -- beside its sibling
             "size_head_ink_rest",
+            # ROADMAP 2.713 (OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT, built OFF): the first meter rule, so no rule after it sums or re-reads a dot the bar forbids
+            "no_dot_on_a_note_that_fills_the_bar",
             "size_measure_rest",
             "reconcile_chord_duration", "reconcile_duration",
             "reinstate_rest_between_staves",
@@ -90,7 +92,7 @@ class TestTheExecutionOrderIsDeclared(unittest.TestCase):
                       if n in _names(reversed_meter)]
         self.assertEqual(meter_part[-1], "reinstate_rest_between_staves")
         self.assertEqual(set(meter_part[:-1]),
-                         {"size_measure_rest", "reconcile_chord_duration",
+                         {"no_dot_on_a_note_that_fills_the_bar", "size_measure_rest", "reconcile_chord_duration",
                           "reconcile_duration"})
 
     def test_a_pair_sharing_cause_and_effect_still_follows_registration(self):

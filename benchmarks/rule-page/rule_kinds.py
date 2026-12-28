@@ -412,6 +412,7 @@ STUB_REASON = "not_implemented"   # every decision carries a declared stub exit;
 EVALUATE_RULES = {
     "restate_pitch": (HEADS, "A", "a pitch follows from the clef and the staff position", "page-facts s2 (clef then position)", "kept"),
     "size_measure_rest": (RESTS, "A", "a lone whole rest is the bar, sized to the meter", "Sean 2026-10-12 (2.98, 12 of 12)", "kept"),
+    "no_dot_on_a_note_that_fills_the_bar": (RESTS, "A", "a note whose plain value fills the bar takes no augmentation dot", "Sean 2026-12-28 (2.713, built OFF)", "kept"),
     "share_stem_value": (STEMS, "A", "every note on one stem shares its written value", S_ONESTEM, "kept"),
     "reconcile_chord_duration": (BEAMS, "A", "a narrowed chord member takes the value of the one decided member", S_ONESTEM, "kept"),
     "size_reinstated_rest": (RESTS, "A", "a narrow box proved an eighth rest is sized as one", "Sean 2026-10-11 (2.80b)", "kept"),
