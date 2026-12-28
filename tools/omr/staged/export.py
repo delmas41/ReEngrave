@@ -6230,9 +6230,8 @@ def _traced_slur_spans_at_beats(measures, bound: Dict[str, Dict[str, Any]], voic
         d = c["beat"]
         sb = {id(index[g][1]) for g in d["start_beat"] if g in index}
         tb = {id(index[g][1]) for g in d["stop_beat"] if g in index}
-        if any((a in sb and b in tb) or (a in tb and b in sb) for a, b in pairs):
-            why = _tsb.ALREADY_ON_THESE_BEATS
-        else:
+        why = _tsb.refused_at_write(sb, tb, pairs, have, bool(d.get("kept_witness")))
+        if why is None:
             why = _tsb.NO_PAIR_IN_ONE_VOICE
             for ga in d["starts"]:
                 if ga not in index:
@@ -6740,8 +6739,13 @@ def _traced_slurs_at_beats(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_
     run's own staff -- and returned `{page_arc/<row>: {start, stop, pieces, part, beat, was}}` for `_page_bound_slur_spans` to write AFTER the
     binder's slurs, plain. A kind-unread run decided here leaves `bound_slurs` (its red arc) and keeps it in `was`: the writer gives it back where
     it refuses. Each run not decided is counted in `dropped` by its reason; nothing else is touched (no note, voice, chord, length, accidental)."""
-    index = _arc_seen.ink_index(list(rec.obs_of(Q.PAGE_ARC)) + list(rec.obs_of(Q.GLYPH_STROKES)) + list(rec.obs_of(Q.PAGE_STROKE))
-                                + list(rec.obs_of(Q.CLAIMED_AREA)))
+    index = _arc_seen.ink_index(list(rec.obs_of(Q.PAGE_ARC)) + list(rec.obs_of(Q.PAGE_STROKE)))
+    claimed: Dict[str, List[int]] = {}
+    for o in rec.obs_of(Q.CLAIMED_AREA):
+        d = o.get("detail") or {}
+        if d.get("owner") == "head" and d.get("page_strokes"):
+            for g in d.get("members") or ():
+                claimed.setdefault(str(g), []).extend(int(s_) for s_ in d["page_strokes"])
     staff_heads: Dict[Tuple[int, int, int], List[Dict[str, Any]]] = {}
     for pi, part in enumerate(parts):
         measures = _flatten_part(part)[0]
@@ -6763,7 +6767,19 @@ def _traced_slurs_at_beats(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_
                     if st is None:
                         continue
                     staff_heads.setdefault(st, []).append(dict(glyph=str(g), ev=(pi, m_idx, e_i), cx=x + w / 2.0, w=w, box=(x, x + w),
-                                                               ink=_tsb.head_ink_extent(index, str(g)), pitch=d.get("pitch"), part=pi))
+                                                               page_box=(x, float(box[1]), x + w, float(box[1]) + float(box[3])),
+                                                               ink=None, pitch=d.get("pitch"), part=pi))
+    # each written head's own ink, page by page (the box only says where to look)
+    by_page: Dict[int, Dict[str, Tuple[float, float, float, float]]] = {}
+    for st, hs in staff_heads.items():
+        by_page.setdefault(st[0], {}).update({h["glyph"]: h["page_box"] for h in hs})
+    own: Dict[str, Any] = {}
+    for page, boxes in by_page.items():
+        strokes = index["strokes"].get(page, {})
+        own.update(_tsb.own_ink_extents([dict(id=g, box=b, strokes=claimed.get(g, ())) for g, b in sorted(boxes.items())], strokes))
+    for hs in staff_heads.values():
+        for h in hs:
+            h["ink"] = own.get(h["glyph"])
     beats_by_staff = {st: _tsb.beats_of(hs) for st, hs in staff_heads.items()}
     runs: List[Dict[str, Any]] = []
     keys = set()
@@ -6781,16 +6797,16 @@ def _traced_slurs_at_beats(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_
         ik = inks[id(r_)]
         home = _tsb.home_staff(r_)
         if ik is None or _tsb.not_eligible(r_):
-            dec = _tsb.decide(r_, ik, None, sagitta_spaces=None, claimed=(None, 0.0), claimed_share_min=_arc_seen.CLAIMED_SHARE,
-                              on_written_ink=False)
+            dec = _tsb.decide(r_, ik, None, sagitta_spaces=None, on_written_ink=False)
         elif home is None:
             dec = dict(row=str(r_.get("row")), decided=False, why=_tsb.NO_HOME_STAFF)
         else:
             on_written = any(h == home and _arc_seen.same_ink_share(ik, o) >= _arc_seen.SAME_INK_SHARE for h, o in written_lines)
             line = index["lines"].get(str(r_.get("row"))) or {}
-            dec = _tsb.decide(r_, ik, beats_by_staff.get(home), sagitta_spaces=line.get("sagitta_spaces"),
-                              claimed=_arc_seen.claimed_share(index, home[0], ik["pts"]), claimed_share_min=_arc_seen.CLAIMED_SHARE,
-                              on_written_ink=on_written)
+            dec = _tsb.decide(r_, ik, beats_by_staff.get(home), sagitta_spaces=line.get("sagitta_spaces"), on_written_ink=on_written)
+        if dec.get("decided"):
+            # a detector box that witnesses this curve and keeps its own arc (no settled run replaced it): the old path may write this curve from it
+            dec["kept_witness"] = any(str(w) not in pa_plan["replaced"] for w in r_.get("witnesses") or ())
         dec["run"] = r_
         decisions.append(dec)
     _tsb.choose(decisions)
@@ -14944,6 +14960,9 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     if "seen_not_joined" in tie_report:
         # ROADMAP 2.621 (switch ON only): every traced line the file drew in no arc, drawn blue or counted by its reason
         report["arc_lines_seen_not_joined"] = tie_report["seen_not_joined"]
+    if "traced_slur_at_beats" in tie_report:
+        # ROADMAP 2.709 (switch ON only): every traced run the rule judged at its beats, decided or not, with its reason
+        report["traced_slurs_at_beats"] = tie_report["traced_slur_at_beats"]
     report["arcs_not_written_total"] = sum(arcs_dropped.values())
     # ⚠️ A THIRD PARTITION, AND IT IS ASSERTED RATHER THAN HOPED FOR. Every
     # gathered articulation mark is either written onto a note or counted here

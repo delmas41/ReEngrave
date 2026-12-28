@@ -17,11 +17,14 @@ THE RULE, as a musician says it (Probe DX line 2, ours; the numbers stand beside
   NEVER:
   * a tie: two neighbouring notes of one pitch are left alone (`TWO_NEIGHBOURING_NOTES_OF_ONE_PITCH`, page facts: a tie joins exactly two
     adjacent notes of the same pitch);
-  * a straight stroke -- a beam or a hairpin: a stroke whose own points lie on ink the hairpin reader (or a word) claimed
-    (`CLAIMED_BY`, the seen rule's own share), a stroke that touches no head, only stems (`ONLY_STEMS`), a stroke that does not bend
-    (`NOT_BENT`, `BEND_MIN_SPACES`, ours, tuned on two plates: it may only narrow);
+  * a straight stroke -- a beam, a run of ledger lines, a hairpin's arm: a slur BENDS, and a stroke whose own traced points do not bend
+    is not one (`NOT_BENT`: its sagitta under `BEND_MIN_SPACES`, ours, tuned on two plates: it only narrows). Probe DX's two straight
+    inventions (Litolff p3 Violin bar 103, ledger lines joined into one stroke through the heads; Brahms p1 Violin bar 16, a diminuendo's
+    arms) are claimed by NO reader in the record (the hairpin reader did not claim those arms): what tells them is their own straightness;
   * a piece of a longer curve: an end the binder found continuing in another traced curve (`A_PIECE_OF_A_LONGER_CURVE`);
-  * a slur already written on those two beats (the writer's `ALREADY_ON_THESE_BEATS`; by the FILE's notes);
+  * a slur already written on those two beats (the writer's `ALREADY_ON_THESE_BEATS`; by the FILE's notes); nor beside the slur the old
+    path wrote from this curve's own detector box -- a box witnessing the curve kept its arc and the file has a slur from or to one of
+    its beats (`ITS_BOX_ARC_IS_WRITTEN`): that slur IS this curve, its wrong end is a person's move, never a second slur;
   * a move of a slur the binder wrote: a run the binder WROTE is never touched (`WRITTEN_BY_THE_BINDER`), and a curve lying on the same
     ink as a written run is that run's second trace (`ON_A_WRITTEN_RUNS_INK`, the seen rule's own share);
   * an end the join across systems owns (`AN_END_OFF_THE_SYSTEM`);
@@ -33,11 +36,10 @@ THE RULE, as a musician says it (Probe DX line 2, ours; the numbers stand beside
 INK OR BOX, per value:
   * the curve, its tips and its bend: INK -- the traced line's own points and tips (`Q.PAGE_ARC` `points`, `tip_ends` else `core_ends`, cut
     to the run's piece: `arc_seen_not_joined.line_ink`) and its `sagitta_spaces` (measured on those points);
-  * the beat at a tip: INK -- the horizontal gap from the tip to the written heads' own page strokes (`Q.GLYPH_STROKES` `page_ink`, each
-    stroke's `Q.PAGE_STROKE` extent). A written head with no claimed stroke is never measured to; its detector box only REFUSES (a note
-    there we cannot measure: abstain), never answers;
+  * the beat at a tip: INK -- the horizontal gap from the tip to the written heads' own ink (`own_ink_extents`: `page_stems.head_ink` on
+    the page stroke map, `Q.PAGE_STROKE` extents, the head claims). The detector box only says where to look for a head's ink; a written
+    head with no ink of its own is never measured to, and its box only REFUSES (a note there we cannot measure: abstain), never answers;
   * which note of the chord: INK -- the head whose own strokes stand nearest the tip; the writer takes the first pair in one voice;
-  * the hairpin / word claim: the claimed strokes' own extents (the seen rule's `claimed_share`); "only stems": the binder's own end reading;
   * the tie test: the FILE's written pitches at the two beats, and whether a written beat stands between them;
   * the guard by beats: the FILE's notes and their slur numbers -- neither ink nor box.
 
@@ -72,8 +74,6 @@ AN_END_OFF_THE_SYSTEM = "an_end_off_the_system"
 A_PIECE_OF_A_LONGER_CURVE = "a_piece_of_a_longer_curve"
 NO_HOME_STAFF = "no_home_staff"
 NO_INK = "line_has_no_points_in_the_record"
-CLAIMED_BY = "ink_claimed_by_"                 # + owner
-ONLY_STEMS = "touches_only_stems"
 NOT_BENT = "not_bent"
 ON_A_WRITTEN_RUNS_INK = "on_a_written_runs_ink"
 NO_WRITTEN_NOTE_ON_THE_STAFF = "no_written_note_on_its_staff"
@@ -86,6 +86,8 @@ NO_PART_HOLDS_BOTH_BEATS = "no_part_holds_both_beats"
 SAME_BEATS_AS_ANOTHER_TRACE = "same_beats_as_another_trace"
 # the writer's refusals (export._page_bound_slur_spans)
 ALREADY_ON_THESE_BEATS = "a_slur_is_already_written_on_these_beats"
+#: a detector box that witnesses the curve kept its own arc and the file has a slur from or to one of its beats: the old path wrote this curve
+ITS_BOX_ARC_IS_WRITTEN = "the_old_path_wrote_this_curve_from_its_box"
 NO_PAIR_IN_ONE_VOICE = "no_pair_of_notes_in_one_voice"
 
 
@@ -122,19 +124,24 @@ def home_staff(run: Dict[str, Any]) -> Optional[Tuple[int, int, int]]:
 
 # ───────────────────────────── the notes' own ink ─────────────────────────────
 
-def head_ink_extent(index: Dict[str, Any], glyph: str) -> Optional[Tuple[float, float, float, float]]:
-    """INK: the extent `(x0, x1, y0, y1)` of a written head's own claimed page strokes (`Q.GLYPH_STROKES` `page_ink`, each `Q.PAGE_STROKE`'s
-    own box); None where the head claims no stroke."""
-    q = str(glyph).split("/")
-    try:
-        page = int(q[1])
-    except (IndexError, ValueError):
-        return None
-    ps = index["strokes"].get(page, {})
-    boxes = [ps[s]["box"] for s in index["heads"].get(str(glyph), ()) if s in ps]
-    if not boxes:
-        return None
-    return (min(b[0] for b in boxes), max(b[2] for b in boxes), min(b[1] for b in boxes), max(b[3] for b in boxes))
+def own_ink_extents(heads: Sequence[Dict[str, Any]], strokes: Dict[int, Dict[str, Any]]) -> Dict[Any, Optional[Tuple[float, float, float, float]]]:
+    """INK: each written head's OWN ink extent `(x0, x1, y0, y1)` on its page -- `page_stems.head_ink` (the strokes its head claim holds, and
+    every stroke that is not an upright and is centred inside the head's place; a stroke merely crossing it, a beam or a slur, is not the
+    head's). A stroke two heads both take (Litolff merges) is used only by a head with no stroke of its own. `heads`: `[{id, box (x0, y0,
+    x1, y1), strokes (claimed ordinals)}]`; `strokes`: `{ordinal: {kind, box}}` of the page. None where a head has no ink."""
+    from .page_stems import head_ink           # pure
+    ink = head_ink(heads, strokes, {})
+    owners: Dict[int, int] = {}
+    for mine in ink.values():
+        for o in mine:
+            owners[o] = owners.get(o, 0) + 1
+    out: Dict[Any, Optional[Tuple[float, float, float, float]]] = {}
+    for h in heads:
+        mine = ink.get(h["id"]) or set()
+        use = [o for o in mine if owners.get(o) == 1] or list(mine)
+        bs = [strokes[o]["box"] for o in use if o in strokes]
+        out[h["id"]] = (min(b[0] for b in bs), max(b[2] for b in bs), min(b[1] for b in bs), max(b[3] for b in bs)) if bs else None
+    return out
 
 
 def beats_of(heads: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -211,11 +218,9 @@ def _pitches(beat: Dict[str, Any]) -> set:
 # ───────────────────────────── the rule ─────────────────────────────
 
 def decide(run: Dict[str, Any], ink: Optional[Dict[str, Any]], beats: Optional[Sequence[Dict[str, Any]]], *,
-           sagitta_spaces: Optional[float], claimed: Tuple[Optional[str], float], claimed_share_min: float,
-           on_written_ink: bool) -> Dict[str, Any]:
+           sagitta_spaces: Optional[float], on_written_ink: bool) -> Dict[str, Any]:
     """THE RULE for one run. `ink`: `arc_seen_not_joined.line_ink` (points, tips, sp) or None; `beats`: `beats_of` its home staff (None: no
-    written note there); `sagitta_spaces`: the line's bend; `claimed`: the seen rule's `claimed_share` (owner, share) and the share at which a
-    claim makes it not an arc; `on_written_ink`: the line lies on a written run's ink. Returns `{row, decided, why, part, starts, stops,
+    written note there); `sagitta_spaces`: the line's bend (`Q.PAGE_ARC`); `on_written_ink`: the line lies on a written run's ink. Returns `{row, decided, why, part, starts, stops,
     start_beat, stop_beat, d}` -- `starts`/`stops` the glyphs to try at each beat (nearest the tip first), `*_beat` every written glyph there
     (the writer's guard by beats)."""
     dec: Dict[str, Any] = dict(row=str(run.get("row")), decided=False, why=None)
@@ -226,16 +231,8 @@ def decide(run: Dict[str, Any], ink: Optional[Dict[str, Any]], beats: Optional[S
     if ink is None:
         dec["why"] = NO_INK
         return dec
-    owner, share = claimed
-    if owner is not None and share >= claimed_share_min:
-        dec["why"] = CLAIMED_BY + owner
-        return dec
     if on_written_ink:
         dec["why"] = ON_A_WRITTEN_RUNS_INK
-        return dec
-    from . import page_arc_bind as _pab        # pure helpers, no pipeline import
-    if _pab.touches_only_stems(run):
-        dec["why"] = ONLY_STEMS
         return dec
     if sagitta_spaces is None or abs(float(sagitta_spaces)) < BEND_MIN_SPACES:
         dec["why"] = NOT_BENT
@@ -272,6 +269,18 @@ def decide(run: Dict[str, Any], ink: Optional[Dict[str, Any]], beats: Optional[S
                start_beat=[str(h["glyph"]) for h in beats[b0]["heads"]], stop_beat=[str(h["glyph"]) for h in beats[b1]["heads"]],
                beats=(b0, b1))
     return dec
+
+
+def refused_at_write(start_beat: set, stop_beat: set, pairs: set, box_pairs: set, kept_witness: bool) -> Optional[str]:
+    """The two nevers the part's written slurs decide, by NOTES (ids of the written heads): `pairs` every slur the part holds so far, `box_pairs`
+    the ones the old box path wrote. ALREADY_ON_THESE_BEATS: a slur already joins a note of the start beat to a note of the stop beat.
+    ITS_BOX_ARC_IS_WRITTEN: the curve's box still witnesses an arc the old path wrote (`kept_witness`) and an old-path slur stands on either of
+    its beats -- that slur is this curve's ink written once already; a second slur beside it would be the curve twice. None: neither."""
+    if any((a in start_beat and b in stop_beat) or (a in stop_beat and b in start_beat) for a, b in pairs):
+        return ALREADY_ON_THESE_BEATS
+    if kept_witness and any(a in start_beat or a in stop_beat or b in start_beat or b in stop_beat for a, b in box_pairs):
+        return ITS_BOX_ARC_IS_WRITTEN
+    return None
 
 
 def choose(decisions: List[Dict[str, Any]]) -> None:
