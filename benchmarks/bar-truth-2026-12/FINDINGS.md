@@ -448,3 +448,19 @@ Batch 03 (tiles 81-120): 39 good. Tile 90 (Viola bar 272) gains a tremolo
 slash on its dotted half ("Bar 90 is just missing a tremolo slash"), Eb3/2.*.
 Tiles 116 and 119 were judged with the slur drawn on the stem side (old
 drawing); Sean was told to judge only whether the slur is there. Truth: 120 of 248.
+
+Batch 04 (tiles 121-160): all good (tile 131's slurs judged present, drawn on
+the stem side by the old drawing). Truth: 160 of 248.
+
+Batch 05 (tiles 161-214): all good. At 173 and 177 Sean first saw an alto
+clef on the print side and a treble clef on ours ("It looks like what I see is
+an alto clef. But what it's showing on the new one is a treble clef"). The
+print has a treble clef after the eighth rest in Viola 273, holding to the alto
+clef at the end of 278; the reading has both. The print tile for 274-278 opened
+with the system-start alto clef and did not carry the treble clef of 273
+(`left_image` `clef_at` comes from the program's clef claims, which missed this
+mid-bar clef) -- the same tile fault as Litolff p6 bassoons 146-152. Shown a
+crop of 273-279, Sean judged 173-177 good. Truth: 214 of 248.
+
+Batch 06 (tiles 215-248, rest bars): all good. Brahms p14 (bars 263-281) now
+has every bar judged, 248 of 248.
