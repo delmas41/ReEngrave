@@ -95,6 +95,9 @@ PAST_HEAD_SP = 0.9
 FREE_OF_ITS_HEADS_SP = 0.9
 #: beside an upright of a stem's size, an upright shorter than this or thinner than this share of the page's own stems is not a stem
 LESSER_MIN_SP = 2.0
+#: Round 5: a stem that runs on this far past its outermost beam does not end at a beam (`read_tip`): 1,700 beamed stems on nine pages of both
+#: publishers end 0.72 of a space past theirs at the most, the one tie read as a beam (Litolff page 14) lies 1.37 and 1.95 short of the two ends.
+PAST_THE_BEAM_SP = 1.0
 LESSER_THICK_STEMS = 0.5
 #: A stem's column is followed on into wider ink (the head it ends in, a stack of heads) no farther than this.
 RUN_ON_MAX_SP = 4.0
@@ -1360,6 +1363,11 @@ def read_tip(page: Page, s: Stroke, free: str, heads_top: float, heads_bottom: f
     stubs = [b_ for b_ in L if b_["kind"] == "stub"]
     if slab:
         out.update(kind="cannot_tell", why="a_slab_at_the_tip")
+    elif full and (min(c["rows"][0] for c in fulls) - s.y0 if free == "top" else s.y1 - max(c["rows"][1] for c in fulls)) >= PAST_THE_BEAM_SP * sp:
+        # ROUND 5: A STEM ENDS AT ITS OUTERMOST BEAM.  A band that runs from this stem to the next but lies a full space and more short of the stem's
+        # end hangs in the middle of the stem: a tie or a slur whose ink a staff line has thickened (Litolff page 14, second system, bar 7: two
+        # quarters under a tie, his tile 2.317 L07 "quarter", written eighths).  No beam -- and not "bare" either: the page gives no count ([2.8]).
+        out.update(kind="cannot_tell", why="the_stem_runs_on_past_the_band")
     elif full and broken_beside:
         out.update(kind="cannot_tell", why="a_broken_band_beside_the_beam")
     elif full:
