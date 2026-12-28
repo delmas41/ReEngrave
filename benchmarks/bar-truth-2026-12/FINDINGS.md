@@ -443,3 +443,8 @@ Sean answered Brahms p14 (bars 263-281) batches 01-02, tiles 1-80: all good. Its
 truth file starts at 80 of 248 bars judged. Page 14 went ahead of 19, 8 and
 12 because its first batch has one slurred tile; those pages' sheets were drawn
 before the notehead-side slur fix and carry many slurs.
+
+Batch 03 (tiles 81-120): 39 good. Tile 90 (Viola bar 272) gains a tremolo
+slash on its dotted half ("Bar 90 is just missing a tremolo slash"), Eb3/2.*.
+Tiles 116 and 119 were judged with the slur drawn on the stem side (old
+drawing); Sean was told to judge only whether the slur is there. Truth: 120 of 248.
