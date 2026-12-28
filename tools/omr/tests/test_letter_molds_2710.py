@@ -8,6 +8,7 @@ own held ink and reading places, and molds built from this score's own clean cop
   cresc -- p1 Violin I bar 34: the "cresc." Sean's truth names, lost (read right);
   vcl   -- p5 the "Vcl." printed between two staves (a part name: never written as a word, page fact 2026-12-19);
   head  -- p3 system 0 staff 1 bar 13: a head with its stem, which an earlier build read as a "p" before the detector's note boxes held their ink;
+  round 3's windows (`data_letter_molds_2710_r3.npz`) are named in the `r3` fixture;
   ffpart -- p3 Clarinet bar 94: a printed ff whose first f alone fits the f mold (a piece of a larger mark).
 Each rule and each never has a test that fails without it.
 """
@@ -392,3 +393,112 @@ def test_r2_an_arco_on_its_staffs_top_line_is_that_staffs():
     hit = [f for f in fills if LM.fold(f["text"]) == "arco" and not f.get("stop")]
     assert sorted(f["staff"] for f in hit) == [9, 10, 11]
     assert all(f["cell"] == 0 for f in hit)
+
+
+# ── round 3: what the mark is is read from ALL the printed ink; a claim only says whether it may be written ──
+
+R3 = pathlib.Path(__file__).with_name("data_letter_molds_2710_r3.npz")
+
+
+@pytest.fixture(scope="module")
+def r3():
+    """REAL pixels of six places round 2 filled wrongly (its own fire state: ink, held ink and reading places of the 12-26 night pages), with this
+    score's own shapes, and Brahms' three "mp" and nine "espr." copies (`mkfix.py` in the lane's scratch)."""
+    z = np.load(R3)
+    return z, json.loads(bytes(z["meta"]).decode())
+
+
+def _r3_fills(r3, name, *, writes=None, shapes=None):
+    z, meta = r3
+    w = meta["windows"][name]
+    H, W = w["shape"]
+    un = lambda k: np.unpackbits(z["w_%s_%s" % (name, k)], count=H * W).reshape(H, W).astype(bool)
+    key = lambda d: {tuple(int(t) for t in k.split("/")): v for k, v in d.items()}
+    al = {k: z["shape_%s_%s" % (w["plate"], k.replace(":", "_"))].astype(np.float32) / 255.0 for k in w["molds"]}
+    molds = {k: al[k] for k in (writes or w["molds"][:1])}
+    fills = LM.page_fills(un("ink"), un("held"), un("read"), key(w["staves"]), key(w["cells"]), molds, shapes=al if shapes is None else {k: al[k] for k in shapes})
+    ox, oy = w["origin"]
+    b = w["fill"]
+    return _at(fills, [b[0] - ox, b[1] - oy, b[2] - ox, b[3] - oy]), un
+
+
+def _written(fills):
+    return [f["text"] for f in fills if "stop" not in f]
+
+
+def test_r3_a_word_mold_never_fits_inside_a_longer_word(r3, monkeypatch):
+    """Brahms p14 bar 274: "p dolce sempre", the "e" of "sempre" boxed a half note by the detector (so held). Round 2 wrote "marc." on the "mpre".
+    With no "sempre" shape at all, the "e" standing beside the "m" stops it, whoever holds it; without that never the word is written."""
+    assert _written(_r3_fills(r3, "sempre", shapes=["word:marc"])[0]) == []
+    hit = _r3_fills(r3, "sempre", shapes=["word:marc"])[0]
+    assert {f["stop"] for f in hit} == {"part_of_a_larger_mark"}
+    monkeypatch.setattr(LM, "letter_beside", lambda *a, **k: None)
+    assert _written(_r3_fills(r3, "sempre", shapes=["word:marc"])[0]) == ["marc"]            # round 2's invention
+
+
+def test_r3_a_shape_seen_once_may_refuse(r3, monkeypatch):
+    """The same place with the beside never lifted: this score's one clean "sempre" explains more of the ink there than "marc." does. It never writes."""
+    monkeypatch.setattr(LM, "letter_beside", lambda *a, **k: None)
+    hit = _r3_fills(r3, "sempre")[0]
+    assert _written(hit) == [] and {f["rival"]["shape"] for f in hit} == {"word:sempre"}
+    one = {"word:sempre": [(np.zeros((8, 8), np.float16), (1, [0, 0, 1, 1], "sempre"))]}
+    assert LM.build_molds(one) == {} and sorted(LM.build_shapes(one)) == ["word:sempre"]
+
+
+@pytest.mark.parametrize("name,text,rival", [("one_f", "f", "dyn:ff"), ("f_of_sf", "f", "dyn:sf"), ("pizz", "div", "word:pizz")])
+def test_r3_a_mold_that_fits_part_of_a_mark_reads_nothing(r3, monkeypatch, name, text, rival):
+    """One f of an ff whose other f a claim holds (Brahms p19), the f of an sf (Litolff p14), "div." on a "pizz." whose last letters a claim holds
+    (Brahms p8): another shape explains more of the ink printed there. Without the never each is written."""
+    hit = _r3_fills(r3, name)[0]
+    assert hit and _written(hit) == []
+    assert any(f.get("rival", {}).get("shape") == rival or f["stop"] == "part_of_a_larger_mark" for f in hit)
+    monkeypatch.setattr(LM, "_explained_better", lambda *a, **k: None)
+    monkeypatch.setattr(LM, "letter_beside", lambda *a, **k: None)
+    assert _written(_r3_fills(r3, name)[0]) == [text]
+
+
+def test_r3_the_whole_mark_is_not_refused_by_its_own_part(r3, fx):
+    """The other side: where the whole mark's mold may write, the smaller shape inside it is no rival -- the f does not refuse the ff of Brahms p19
+    once its ink is free, nor the f the lost sf of Litolff p9 Flute bar 283 (his truth)."""
+    z, meta = r3
+    w = meta["windows"]["one_f"]
+    H, W = w["shape"]
+    un = lambda k: np.unpackbits(z["w_one_f_%s" % k], count=H * W).reshape(H, W).astype(bool)
+    key = lambda d: {tuple(int(t) for t in k.split("/")): v for k, v in d.items()}
+    al = {k: z["shape_bra_%s" % k.replace(":", "_")].astype(np.float32) / 255.0 for k in w["molds"]}
+    lines_only = LM.bare_staff_line_ink(un("ink"), key(w["staves"]), {k: (0, W) for k in key(w["staves"])}, {})
+    fills = LM.page_fills(un("ink"), lines_only, np.zeros((H, W), bool), key(w["staves"]), key(w["cells"]), {"dyn:ff": al["dyn:ff"]}, shapes=al)
+    assert "ff" in _written(fills)
+    sf = _win(fx, "sf")
+    assert {"dyn:f", "dyn:sf"} <= set(fx[2])
+    assert "sf" in _written(_at(_fills(fx, sf), _local(sf, sf["meta"]["fill"]), "dynamic"))
+
+
+def test_r3_an_arco_on_a_staffs_own_bottom_line_is_that_staffs(r3):
+    """Brahms p25 bar 478: the "arco" stands on the Viola's bottom line, the Viola's "p" beneath it. Round 2 gave it to the Cello."""
+    hit = [f for f in _r3_fills(r3, "viola_arco")[0] if "stop" not in f]
+    assert [(f["text"], f["staff"], f["why_staff"]) for f in hit] == [("arco", 11, "on_the_staffs_own_line")]
+
+
+def test_r3_a_technique_word_in_the_gap_is_the_lower_staffs(r3):
+    """Sean 2026-10-08 ("It belongs to the staff below"): the same word's ink moved off the line into the gap is the lower staff's, wherever in the gap;
+    one that only touches the upper staff's bottom line with its top is in the gap still."""
+    z, meta = r3
+    ink = np.zeros((400, 600), bool)
+    staves = {(0, 0): [40, 65, 90, 115, 140], (0, 1): [260, 285, 310, 335, 360]}
+    for v in staves.values():
+        for y in v:
+            ink[y - 1:y + 2, :] = True
+    at = lambda y0: LM.technique_word_staff(ink, [200, y0, 330, y0 + 35], 25.0, 0, staves)
+    assert at(120) == (0, "on_the_staffs_own_line")
+    assert at(243) == (1, "on_the_staffs_own_line")
+    assert [at(y)[0] for y in (138, 150, 190, 220)] == [1, 1, 1, 1]
+
+
+def test_r3_a_word_misread_as_a_dynamic_makes_no_mold(r3):
+    """Brahms' three "mp" copies are three "espr." the page reader read as mp: a mold of them would write mp on an "espr."."""
+    z, _m = r3
+    copies = {k: [(a.astype(np.float16) / 255.0, (i, [0, 0, 1, 1], k.split(":")[1])) for i, a in enumerate(z["copies_" + k.replace(":", "_")])]
+              for k in ("dyn:mp", "word:espr")}
+    assert sorted(LM.build_molds({"dyn:mp": copies["dyn:mp"]})) == ["dyn:mp"]                # alone it would be a mold
+    assert sorted(LM.build_molds(copies)) == ["word:espr"] and sorted(LM.build_shapes(copies)) == ["word:espr"]

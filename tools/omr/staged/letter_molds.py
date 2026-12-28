@@ -21,6 +21,19 @@ and a wedge mold only takes ink, it writes nothing); a piece of a larger mark (l
 line: the f of an mf, the first p of a pp a barline cuts, one f of an ff -- the lane's dry run, 2026-12-27); a part name or a tempo word (as the ink
 echo: their staff is not settled by their place, page facts 2026-12-19); a word whose staff cannot be told. Every number in a never that refuses is
 ours and may only narrow: `FREE_SHARE_MIN`, `READ_MAX`, `BESIDE_MAX`.
+
+ROUND 3 (2026-12-28): WHAT THE MARK IS IS READ FROM ALL THE PRINTED INK; A CLAIM ONLY SAYS WHETHER IT MAY BE WRITTEN. Rounds 1 and 2 looked for the rest
+of a mark in the FREE ink only, so a letter another reader had taken did not exist: Brahms p14 "marc." was fitted onto the "mpre" of "sempre" because
+the detector had boxed the "e" as a half note (it stands a letter's gap from the "m"; the "1.1 spaces" of round 2 was the distance to the "s", past the
+hidden "e"). So, two nevers on ALL the page ink, whoever holds it:
+  * A mark is read whole; a mold that fits only part of a printed mark reads nothing: NEVER where another shape of this score's type (one seen even once
+    may refuse, it never writes) explains more of the ink printed there (`_explained_better`: the f of an sf, one p of a pp, "div." on "pizz.", "marc."
+    on "sempre", a p on a head with its stem).
+  * NEVER a word with another letter of the same word standing beside it: ink as tall as a letter (`LETTER_TALL` of the word) within a letter's gap
+    (`BESIDE_GAP`) of the word's own ink, on its line, inside no reading (`letter_beside`). A letter is a letter however long the word is; the share of
+    the word's ink rounds 1-2 measured let a long word lose one. DISTANCE ALONE CANNOT TELL A LETTER'S GAP FROM A WORD'S: inside a word 95% of gaps are
+    under 0.33-0.45 spaces on both plates, and a word stands 0.1 (after a dynamic) or 0.3 (after a word) spaces from the next.
+  * A dynamic whose shape is a word's shape is that word misread, and makes no mold (`misread_dynamics`: Brahms' three "mp" copies are "espr.").
 NEVER over a reading includes the detector's note, rest and sign boxes: the ink inside them is held (`gather._lm_held`; a head with its stem fits a p).
 A detector letter box the page reader wrote nothing for is NOT a reading: it is the case this rule exists for.
 
@@ -32,8 +45,8 @@ INK OR BOX, per value. WHERE to look: every bar of every staff (the cell box onl
 mold's whole shape against the page ink). Its PLACE (box written on the row): ink (the fitted mold's extent). HOW MUCH is free: ink (the register's
 claim rows turned into their own pixels; a box-only claim row holds only the ink inside its rectangle). WHICH STAFF: ink (the fitted shape's centre
 against the staff lines: under a staff it is that staff's, in the gap above a staff the staff above's -- a dynamic sits below the staff it belongs to,
-Sean 2026-10-08/09 -- and a word printed above its staff (`direction_text.ABOVE_STAFF_TERMS`) the first staff whose bottom line is below its ink's
-centre, since it may stand in its own staff's empty top, r2). WHICH BAR: the shape's centre x
+Sean 2026-10-08/09 -- and a technique word (`direction_text.ABOVE_STAFF_TERMS`) the staff whose own line runs through its letters, else the staff under
+the gap it stands in, r3 `technique_word_staff`). WHICH BAR: the shape's centre x
 against the bar's `Q.CELL_BOX` (the bar's box, not the mark's).
 
 CONVENTION ASSUMED: the type of one score repeats its shapes (Sean 2026-12-27); the molds are pooled over the pages of one gather call. WHAT WOULD
@@ -79,6 +92,16 @@ BESIDE_GAP = 0.6
 BESIDE_MAX = 0.10
 #: a piece beside it is letter-sized when no taller than this many times the fill's own height (a stem, a beam, a slur is not a letter)
 BESIDE_TALL = 1.3
+#: r3, a letter beside a word: at least this share of the word's own height, at most this many times it (a full stop, a dot, a dash is not a letter; a
+#: stem, a barline is not one either), at least LETTER_WIDE spaces of it outside the word (the word's own last letter may overrun the mold a little). Ours: on both plates' read words it fires on 2 of 204 whole words and on 327 of
+#: 408 words with their first or last letter cut off (rounds 1-2's share of the ink: 201 of 414)
+LETTER_TALL, LETTER_TALLEST, LETTER_WIDE = 0.45, 1.6, 0.3
+#: r3, a rival shape speaks only for the same place: it covers this share of the fill's frame, and the page has this share of its ink
+RIVAL_COVERS, RIVAL_R_MIN = 0.7, 0.75
+#: r3, a dynamic shape this much like a word's shape is that word misread (ours: Brahms mp / espr. 0.91, pppp / cresc. 0.91; no true pair over 0.76)
+MISREAD_AS_DYNAMIC = 0.85
+#: r3, a staff line runs THROUGH a word when it lies at least this far (spaces) inside the word's ink: a letter that only touches a line does not stand on it
+ON_LINE_MIN = 0.15
 #: the scan window: from this many spaces above the top line to this many under the bottom line, the bar's box widened this many spaces
 SCAN_ABOVE, SCAN_BELOW, SCAN_SIDE = 2.0, 3.5, 1.0
 #: a shape in the gap above a staff is the upper staff's only where the upper staff's bottom line is this near (spaces)
@@ -239,11 +262,46 @@ def _align(img: np.ndarray, ref: np.ndarray, r: int = 4) -> Tuple[np.ndarray, fl
     return best[1], float(best[0])
 
 
+def _likeness(a: np.ndarray, b: np.ndarray) -> float:
+    """How alike two shapes are: their best normalized correlation over every shift."""
+    H, W = a.shape[0] + b.shape[0], a.shape[1] + b.shape[1]
+    r = np.fft.irfft2(np.fft.rfft2(a, (H, W)) * np.conj(np.fft.rfft2(b, (H, W))), s=(H, W)).max()
+    return float(r / (np.sqrt((a * a).sum() * (b * b).sum()) + 1e-9))
+
+
+def misread_dynamics(shapes: Dict[str, np.ndarray], copies: Dict[str, List[Tuple[np.ndarray, Any]]]) -> Dict[str, str]:
+    """r3: the dynamic shapes that are a word misread: `{dynamic key: word key}` where a word's shape with more copies in this score looks the same
+    (`MISREAD_AS_DYNAMIC`). Brahms' three "mp" copies are three "espr." the page reader read as mp; a mold of them would write mp on an "espr."."""
+    out: Dict[str, str] = {}
+    for d in sorted(k for k in shapes if k.startswith("dyn:")):
+        for w in sorted(k for k in shapes if k.startswith("word:")):
+            if len(copies[w]) > len(copies[d]) and _likeness(shapes[d], shapes[w]) >= MISREAD_AS_DYNAMIC:
+                out[d] = w
+                break
+    return out
+
+
+def build_shapes(copies: Dict[str, List[Tuple[np.ndarray, Any]]]) -> Dict[str, np.ndarray]:
+    """r3: every shape of this score's type, one seen even once among them: what may REFUSE a fill (`_explained_better`). Never a dot or a wedge, never
+    a word misread as a dynamic."""
+    shapes = _mean_shapes(copies, 1)
+    shapes.pop("wedge", None)
+    for k in misread_dynamics(shapes, copies):
+        shapes.pop(k)
+    return shapes
+
+
 def build_molds(copies: Dict[str, List[Tuple[np.ndarray, Any]]]) -> Dict[str, np.ndarray]:
-    """A mold per shape with at least `MIN_COPIES` clean copies: the mean of its first `MAX_COPIES_IN_MOLD` copies, aligned once to the mean. Never a dot."""
+    """What may WRITE: a mold per shape with at least `MIN_COPIES` clean copies. Never a dot, never a word misread as a dynamic (r3)."""
+    bad = misread_dynamics(_mean_shapes({k: v for k, v in copies.items() if k != "wedge"}, 1), copies)
+    return {k: m for k, m in _mean_shapes(copies, MIN_COPIES).items() if k not in bad}
+
+
+def _mean_shapes(copies: Dict[str, List[Tuple[np.ndarray, Any]]], at_least: int) -> Dict[str, np.ndarray]:
+    """The mean of each shape's first `MAX_COPIES_IN_MOLD` copies, aligned once to the mean, for shapes with at least this many copies. Never a dot."""
     molds: Dict[str, np.ndarray] = {}
     for k in sorted(copies):
-        if k == "dot" or len(copies[k]) < MIN_COPIES:
+        if k == "dot" or len(copies[k]) < at_least:
             continue
         cs = [c.astype(np.float32) for c, _ in copies[k][:MAX_COPIES_IN_MOLD]]
         m = np.mean(cs, axis=0)
@@ -479,12 +537,145 @@ def beside_share(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, box: Sequ
     return tot / max(1, own)
 
 
+def letter_beside(letters: np.ndarray, readm: np.ndarray, box: Sequence[float], sp: float) -> Optional[Dict[str, Any]]:
+    """r3: another letter of the same word standing beside a fitted word, or None: a piece of page ink (`letters`: the page ink without the bare staff
+    lines, WHOEVER holds it) as tall as a letter (`LETTER_TALL`..`LETTER_TALLEST` of the word's height) that reaches into a letter's gap (`BESIDE_GAP`
+    spaces) left or right of the word's own ink `box`, on its line, and lies in no reading's place (a read word beside it is another word). Ink. Pure."""
+    import cv2
+    H, W = letters.shape
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    h, g, m = max(1, y1 - y0), max(1, int(round(BESIDE_GAP * sp))), int(3 * sp)
+    X0, Y0, X1, Y1 = max(0, x0 - g - m), max(0, y0 - m), min(W, x1 + g + m), min(H, y1 + m)
+    if X1 <= X0 or Y1 <= Y0:
+        return None
+    _n, lab, stats, _c = cv2.connectedComponentsWithStats(letters[Y0:Y1, X0:X1].astype(np.uint8), 8)
+    best = None
+    for side, a, b in (("left", x0 - g, x0), ("right", x1, x1 + g)):
+        sl = lab[max(0, y0 - Y0):max(0, y1 - Y0), max(0, a - X0):max(0, b - X0)]
+        for i in sorted(set(np.unique(sl).tolist()) - {0}):
+            x, y, w, hh, area = [int(v) for v in stats[i]]
+            on_line = min(y + Y0 + hh, y1) - max(y + Y0, y0)
+            out = (x0 - (x + X0)) if side == "left" else (x + X0 + w - x1)     # how much of the piece stands outside the word: its own last letter may
+            if not (LETTER_TALL * h <= hh <= LETTER_TALLEST * h and LETTER_WIDE * sp <= out and w <= 3 * sp and on_line >= 0.75 * hh):   # overrun the mold
+                continue
+            piece = lab[y:y + hh, x:x + w] == i
+            if (piece & readm[Y0 + y:Y0 + y + hh, X0 + x:X0 + x + w]).sum() > 0.5 * area:
+                continue
+            if best is None or hh > best["tall"] * h:
+                best = dict(side=side, box=[x + X0, y + Y0, x + w + X0, y + hh + Y0], tall=round(hh / h, 2))
+    return best
+
+
+def _explained_better(ink: np.ndarray, letters: np.ndarray, f: Dict[str, Any], mold: np.ndarray, shapes: Dict[str, np.ndarray],
+                      cache: Dict[Tuple[str, float], Any]) -> Optional[Dict[str, Any]]:
+    """r3: the shape that explains more of the ink printed at a fill's place than the fill's own mold does, or None. All the page ink counts, whoever
+    holds it: what a mark is does not depend on who claimed a piece of it. A shape explains the ink its own strokes cover less the ink its frame leaves
+    over (`letters`: without the bare staff lines). Another spelling of the same word is no rival. Ink; the fill's box only says where. Pure."""
+    import cv2
+    sp, b = f["sp"], f["box"]
+    X0, Y0 = max(0, int(b[0] - 5 * sp)), max(0, int(b[1] - 3 * sp))
+    sl = (slice(Y0, int(b[3] + 3 * sp)), slice(X0, int(b[2] + 5 * sp)))
+    P, L = ((_normalize(a[sl], sp) > 0.4).astype(np.float32) for a in (ink, letters))
+
+    def fit(key: str, m: np.ndarray, s: float) -> Optional[Tuple[np.ndarray, np.ndarray, Tuple[int, int]]]:
+        if (key, s) not in cache:
+            M, _sur, nm, _ns = _parts(m if s == 1.0 else cv2.resize(m, None, fx=s, fy=s, interpolation=cv2.INTER_LINEAR))
+            cache[(key, s)] = (M, nm, 1 - cv2.dilate(M.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32))
+        M, nm, notM = cache[(key, s)]
+        if M.shape[0] > P.shape[0] or M.shape[1] > P.shape[1]:
+            return None
+        R = cv2.matchTemplate(P, M, cv2.TM_CCORR) / nm
+        return R, R * nm - cv2.matchTemplate(L, notM, cv2.TM_CCORR), M.shape
+    own = fit(f["key"], mold, f["scale"])
+    if own is None:
+        return None
+    R, net, (h, w) = own
+    y, x = int(round((b[1] - Y0) * NORM / sp)), int(round((b[0] - X0) * NORM / sp))
+    a, c = min(max(0, y - 3), net.shape[0] - 1), min(max(0, x - 3), net.shape[1] - 1)
+    near = net[a:y + 4, c:x + 4]
+    j = np.unravel_index(int(np.argmax(near)), near.shape)
+    y, x, mine = a + int(j[0]), c + int(j[1]), float(near[j])
+    best = None
+    for key in sorted(shapes):
+        if fold(key.split(":", 1)[1]) == fold(f["key"].split(":", 1)[1]):
+            continue
+        for s in SCALES:
+            r = fit(key, shapes[key], s)
+            if r is None:
+                continue
+            R, net, (h2, w2) = r
+            py, px = np.mgrid[0:R.shape[0], 0:R.shape[1]]
+            over = np.clip(np.minimum(px + w2, x + w) - np.maximum(px, x), 0, None) * np.clip(np.minimum(py + h2, y + h) - np.maximum(py, y), 0, None)
+            ok = (over >= RIVAL_COVERS * h * w) & (R >= RIVAL_R_MIN) & (net > mine)
+            if ok.any():
+                v = float(net[ok].max())
+                if best is None or v > best["explains"]:
+                    best = dict(shape=key, explains=round(v), mine=round(mine))
+    return best
+
+
+def line_at(ink: np.ndarray, y: float, x0: float, x1: float, sp: float) -> float:
+    """A staff line's own height beside a mark: the middle of the fullest rows within a third of a space of the page's line, over the three spaces on
+    either side of the mark (its LOCAL place, never the staff-wide value); the page's line where no ink is found there."""
+    H, W = ink.shape
+    r, m = max(1, int(round(sp / 3.0))), int(3 * sp)
+    a, b = max(0, int(round(y)) - r), min(H, int(round(y)) + r + 1)
+    side = np.concatenate([ink[a:b, max(0, int(x0) - m):max(0, int(x0))], ink[a:b, min(W, int(x1)):min(W, int(x1) + m)]], axis=1)
+    if side.size == 0:
+        return float(y)
+    full = side.mean(axis=1)
+    if full.max() < 0.5:
+        return float(y)
+    return a + float(np.nonzero(full >= 0.9 * full.max())[0].mean())
+
+
+def technique_word_staff(ink: np.ndarray, box: Sequence[float], sp: float, system: int, staves: Dict[Tuple[int, int], Sequence[float]]) -> Tuple[int, str]:
+    """r3: the staff of a technique word (arco, pizz., ...), and why. `box` = the word's own fitted INK.
+
+    As a musician says it: a word printed ON a staff -- one of its lines runs through the letters -- is that staff's; a word in the gap between two
+    staves is the lower staff's. NEVER the staff below for a word that stands on the staff above's own line: that word is in no gap.
+    The gap half is Sean's (2026-10-08, *"It belongs to the staff below"*; page facts "Words and marks between staves").
+    The on-the-line half: CONVENTION ASSUMED: an engraver who has no room under a staff's notes sets the word on the staff's own bottom line, one who has
+    none above it on its top line (Brahms p25 bar 478: "arco" on the Viola's bottom line over the Viola's own `p`; Brahms p1 bar 15: three arcos, each on
+    its staff's top line). WHAT WOULD FALSIFY IT: a technique word with a staff's line through its letters that Sean gives to another staff. NOT CONFIRMED.
+    A letter that only touches a line does not stand on it (`ON_LINE_MIN`): the 63 technique words read on both plates keep their staff."""
+    members = sorted(st for (a, st) in staves if a == system)
+    x0, y0, x1, y1 = box
+    inside = []
+    for st in members:
+        for y in staves[(system, st)]:
+            if y0 - sp <= y <= y1 + sp:
+                ly = line_at(ink, float(y), x0, x1, sp)
+                deep = min(ly - y0, y1 - ly) / sp
+                if deep >= ON_LINE_MIN:
+                    inside.append((deep, st))
+    if inside:
+        return max(inside)[1], "on_the_staffs_own_line"
+    cy = (y0 + y1) / 2.0
+    for st in members:
+        v = staves[(system, st)]
+        if v[0] <= cy <= v[-1]:
+            return st, "inside_the_staff"
+        if cy < v[0]:
+            return st, "in_the_gap_above_the_staff"
+    return members[-1], "under_the_last_staff"
+
+
 def page_fills(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]],
-               cells: Dict[Tuple[int, int, int], Sequence[float]], molds: Dict[str, np.ndarray], *, u0: float = FREE_SHARE_MIN) -> List[Dict[str, Any]]:
+               cells: Dict[Tuple[int, int, int], Sequence[float]], molds: Dict[str, np.ndarray], *, shapes: Optional[Dict[str, np.ndarray]] = None,
+               u0: float = FREE_SHARE_MIN) -> List[Dict[str, Any]]:
     """Every shape the molds fit on one page, in every bar of every staff, with its owner staff and bar (module doc). `ink` = page ink; `held` = ink
     a claim row holds; `readm` = ink inside a reading's own place (a dynamic the page reader read, a word the text reader read). One ink, one fill: a
-    place found from two staves' windows is kept once (its owner's). A fill dropped by a never carries `stop` and its why. Pure."""
+    place found from two staves' windows is kept once (its owner's). A fill dropped by a never carries `stop` and its why. `shapes` = every shape that may refuse a fill (`build_shapes`; the
+    molds themselves where none is given). Pure."""
     H, W = ink.shape
+    shapes = shapes if shapes is not None else {k: m for k, m in molds.items() if k != "wedge"}
+    spans: Dict[Tuple[int, int], Tuple[int, int]] = {}
+    for (sy, stf, _ce), cb in cells.items():
+        a_, b_ = spans.get((sy, stf), (10 ** 9, -1))
+        spans[(sy, stf)] = (min(a_, int(cb[0])), max(b_, int(math.ceil(cb[2]))))
+    letters = ink & ~bare_staff_line_ink(ink, staves, spans, {})         # all the page ink but the bare staff lines, whoever holds it (r3)
+    whole: Dict[Tuple[str, float], Any] = {}
     fills: List[Dict[str, Any]] = []
     cache: Dict[Tuple[str, float], Any] = {}
     for (sy, stf, ce), cb in sorted(cells.items()):
@@ -520,19 +711,25 @@ def page_fills(ink: np.ndarray, held: np.ndarray, readm: np.ndarray, staves: Dic
                 continue                                     # found again from the bar its centre is in
             if inread > READ_MAX:
                 f["stop"] = "over_a_reading"
-            f["beside"] = round(beside_share(ink, held, readm, bx, sp), 3)
-            if f["beside"] > BESIDE_MAX:
-                f.setdefault("stop", "part_of_a_larger_mark")
-            members = sorted(st for (a, st) in staves if a == sy)
+            # the word's or dynamic's own fitted INK (the frame above carries the mold's margin)
+            ys, xs = np.nonzero(Mk & win)
+            tight = [x0 + (h["x"] - 60 + xs.min()) * s_, y0 + (h["y"] - 60 + ys.min()) * s_, x0 + (h["x"] - 59 + xs.max()) * s_, y0 + (h["y"] - 59 + ys.max()) * s_]
+            f["ink_box"] = [round(v, 1) for v in tight]
+            if kind == "word":
+                near = letter_beside(letters, readm, tight, sp)
+                f["beside"] = near["tall"] if near else 0.0
+                if near:
+                    f.setdefault("stop", "part_of_a_larger_mark")
+            else:
+                f["beside"] = round(beside_share(ink, held, readm, bx, sp), 3)
+                if f["beside"] > BESIDE_MAX:
+                    f.setdefault("stop", "part_of_a_larger_mark")
+            if "stop" not in f:
+                rival = _explained_better(ink, letters, f, molds[h["key"]], shapes, whole)
+                if rival is not None:
+                    f["stop"], f["rival"] = "another_shape_explains_more_of_the_ink", rival
             if kind == "word" and is_above_staff_word(text):
-                # r2: a technique word is printed above the staff it governs and may sit IN that staff's empty top (Brahms p1 system 1: each
-                # "arco" stands on its staff's top line). Its staff is the first whose bottom line lies below the fitted shape's own ink centre
-                # -- never the staff under it. Round 1 asked for a top line below the BOX centre and gave Violin II's, the Viola's and the
-                # Cello's arco to the staff under each (Sean's bar truth: Contrabass 15 has none).
-                rows = np.nonzero((Mk & win).any(axis=1))[0]
-                iy = y0 + (h["y"] - 60 + (float(rows.mean()) if rows.size else h["h"] / 2.0)) * s_
-                below = [st for st in members if iy < staves[(sy, st)][-1]]
-                owner = below[0] if below else members[-1]
+                owner, f["why_staff"] = technique_word_staff(ink, tight, sp, sy, staves)
             else:
                 up = staves.get((sy, stf - 1))
                 owner = stf if (cy >= lines[0] or not up or cy - up[-1] > GAP_REACH * sp) else stf - 1

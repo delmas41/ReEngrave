@@ -16736,6 +16736,7 @@ def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) ->
     molds = LM.build_molds(state.copies)
     if not molds:
         return 0
+    shapes = LM.build_shapes(state.copies)                 # r3: every shape of this score's type may refuse a fill, one seen once among them
     n_copies = {k: len(state.copies.get(k, ())) for k in molds}
     filed = 0
     for look in state.pages:
@@ -16748,7 +16749,7 @@ def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) ->
             bb = (r.detail or {}).get("bbox_page_px")
             if isinstance(bb, (list, tuple)) and len(bb) == 4:
                 letters.append((r.subject.to_key(), [float(t) for t in bb], _lm_letter(r.value)))
-        fills = LM.page_fills(look.unpack("ink"), look.unpack("held"), look.unpack("read"), look.staves, look.cells, molds)
+        fills = LM.page_fills(look.unpack("ink"), look.unpack("held"), look.unpack("read"), look.staves, look.cells, molds, shapes=shapes)
         LM.apply_bar_nevers(fills, look.words_in_bar, look.dynamics_in_bar)
         for f in fills:
             f["text"] = LM.spelling_of(state.copies, f["key"])
@@ -16757,6 +16758,7 @@ def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) ->
             detail = dict(kind=f["kind"], mold=f["key"], copies=n_copies.get(f["key"], 0), owner=owner, staff=[f["system"], f["staff"]],
                           bbox_page_px=f["box"], R=f["R"], O=f["O"], free_share=f["U"], cut=LM.FREE_SHARE_MIN, margin=f["margin"], inread=f["inread"],
                           scale=f["scale"], space_page_px=f["sp"], category=f.get("category"), source=LM.SOURCE)
+            detail.update({k: f[k] for k in ("rival", "why_staff") if f.get(k)})
             if "stop" in f:
                 reason = ABSTAIN.OCCUPIED if f["stop"].startswith(("over_a_reading", "second_copy")) else ABSTAIN.OUT_OF_SCOPE
                 log.abstain(ssub, Q.LETTER_MOLD_FILL, reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, reason=reason, why=f["stop"], text=f["text"], **detail)
