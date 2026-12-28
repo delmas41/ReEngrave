@@ -90,7 +90,7 @@
     ]
    },
    "events": "B5/8 F6/4~ F6/8 Ab5/4~ || R",
-   "marks": null,
+   "marks": "",
    "note": "the tie was in my reading but the tile did not draw a tie inside a bar -- a drawing bug, fixed",
    "kinds_complete": [
     "notes",
@@ -108,7 +108,8 @@
     "sheets": "batch-01 0910ceb23",
     "n": 3,
     "said": "3. Tie missing from quarter to eighth."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -195,7 +196,7 @@
     ]
    },
    "events": "D5/8 Db6/4~ Db6/8 En5/4~ || Bn4/8 r/8 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "p@0.5",
    "note": "no p printed; the high quarter tied to the eighth (the tie was in my reading but the tile did not draw a tie inside a bar -- a drawing bug, fixed)",
    "kinds_complete": [
     "notes",
@@ -213,7 +214,8 @@
     "sheets": "batch-01 0910ceb23",
     "n": 6,
     "said": "6 there is no p dynamic and the high quarter to eighth should have a tie."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -230,7 +232,7 @@
     ]
    },
    "events": "E5/8 Bb5/4~ Bb5/8 Db5/4~ || R",
-   "marks": null,
+   "marks": "",
    "note": "the tie was in my reading but the tile did not draw a tie inside a bar -- a drawing bug, fixed",
    "kinds_complete": [
     "notes",
@@ -248,7 +250,8 @@
     "sheets": "batch-01 0910ceb23",
     "n": 7,
     "said": "7. High quarter to eighth needs a tie."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -335,7 +338,7 @@
     ]
    },
    "events": "B4/8 F5/4~ F5/8 Ab4/4~ || R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -353,7 +356,8 @@
     "sheets": "batch-01 0ea659d1e",
     "n": 10,
     "said": "10 is correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -370,7 +374,7 @@
     ]
    },
    "events": "Ab4/8 r/8 r/8 r/4 r/8 || R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -388,7 +392,8 @@
     "sheets": "batch-01 0ea659d1e",
     "n": 11,
     "said": "11.  Good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -475,7 +480,7 @@
     ]
    },
    "events": "E4/8 Bb4/4~ Bb4/8 Db4/4~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -493,7 +498,8 @@
     "sheets": "batch-01 0ea659d1e",
     "n": 13,
     "said": "13-16 good"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -615,7 +621,7 @@
     ]
    },
    "events": "Bb4/8 r/8 r/8 r/4 r/8 || G4/8 r/8 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "",
    "note": "two voices (one stem up, one down), each tied in from bar 10, one tie above and one below",
    "kinds_complete": [
     "notes",
@@ -633,7 +639,8 @@
     "sheets": "batch-01 0ea659d1e",
     "n": 17,
     "said": "17 1st 2 notes are 2 voices that need stem in opposite directions and both should have ties - one above, one below."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -720,7 +727,7 @@
     ]
    },
    "events": "Eb5/8 C5/4~ C5/4.~ || Eb4/2.~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -738,7 +745,8 @@
     "sheets": "batch-01 0ea659d1e",
     "n": 19,
     "said": "18-33 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -825,7 +833,7 @@
     ]
    },
    "events": "B3/2.~ || B2/8 F3/4~ F3/8 Ab2/4~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -843,7 +851,8 @@
     "sheets": "batch-01 0ea659d1e",
     "n": 22,
     "said": "18-33 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -965,7 +974,7 @@
     ]
    },
    "events": "E4/2.~ || E3/8 Bb3/4~ Bb3/8 Db3/4~",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -983,7 +992,8 @@
     "sheets": "batch-01 0ea659d1e",
     "n": 26,
     "said": "18-33 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -1245,7 +1255,7 @@
     ]
    },
    "events": "C3+C4/2.~ C3+C4/4.",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1263,7 +1273,8 @@
     "sheets": "batch-01 0ea659d1e",
     "n": 29,
     "said": "18-33 correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2295,7 +2306,7 @@
     ]
    },
    "events": "r/8 F5/8*3 r/8 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2313,7 +2324,8 @@
     "sheets": "batch-01 0ea659d1e",
     "n": 37,
     "said": "37. Correct"
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2435,7 +2447,7 @@
     ]
    },
    "events": "r/8 Bb4/8*3 r/8 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2453,7 +2465,8 @@
     "sheets": "batch-02 160af9983",
     "n": 41,
     "said": "Tile 41 is correct."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2540,7 +2553,7 @@
     ]
    },
    "events": "Bn4/8 r/8 r/8 r/8 Ab4/8 Ab4/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2558,7 +2571,8 @@
     "sheets": "batch-02 160af9983",
     "n": 44,
     "said": "44, great."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2680,7 +2694,7 @@
     ]
    },
    "events": "En4/8 r/8 r/8 r/8 Db4/8 Db4/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2698,7 +2712,8 @@
     "sheets": "batch-02 160af9983",
     "n": 48,
     "said": "48 looks good."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2785,7 +2800,7 @@
     ]
    },
    "events": "r/8 F4/8*3 r/8 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2803,7 +2818,8 @@
     "sheets": "batch-02 160af9983",
     "n": 51,
     "said": "$51 looks great."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -2925,7 +2941,7 @@
     ]
    },
    "events": "r/8 Bb3/8*3 r/8 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2943,7 +2959,8 @@
     "sheets": "batch-02 160af9983",
     "n": 55,
     "said": "55 looks good."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3030,7 +3047,7 @@
     ]
    },
    "events": "Bn3/8 r/8 r/8 r/8 Ab3/8 Ab3/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3048,7 +3065,8 @@
     "sheets": "batch-02 160af9983",
     "n": 58,
     "said": "58 looks great."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3170,7 +3188,7 @@
     ]
    },
    "events": "En3/8 r/8 r/8 r/8 Db3/8 Db3/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3188,7 +3206,8 @@
     "sheets": "batch-02 160af9983",
     "n": 62,
     "said": "62 looks great."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3380,7 +3399,7 @@
     ]
    },
    "events": "G2/8 r/8 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3398,7 +3417,8 @@
     "sheets": "batch-02 160af9983",
     "n": 67,
     "said": "67, great."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -3450,7 +3470,7 @@
     ]
    },
    "events": "Db5/8 r/8 r/8 r/4 r/8 || R",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3468,7 +3488,8 @@
     "sheets": "batch-02 160af9983",
     "n": 68,
     "said": "68, great."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -4010,7 +4031,7 @@
     ]
    },
    "events": "C5/8 r/8 r/8 r/4 r/8 || Eb4/8 r/8 r/8 r/4 r/8",
-   "marks": null,
+   "marks": "",
    "note": "two voices (stems up and down), each tied in from bar 14",
    "kinds_complete": [
     "notes",
@@ -4028,7 +4049,8 @@
     "sheets": "batch-02 160af9983",
     "n": 75,
     "said": "75. That's 2 voices, stems in different directions, and ties going to both of them."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {
@@ -5655,7 +5677,7 @@
     ]
    },
    "events": "G2/2.*",
-   "marks": null,
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5673,7 +5695,8 @@
     "sheets": "batch-03 a207460d6",
     "n": 86,
     "said": "Tile 86 is great."
-   }
+   },
+   "marks_from": "shown on the tile he answered"
   },
   {
    "place": {

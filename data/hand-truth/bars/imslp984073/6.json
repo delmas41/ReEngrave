@@ -3460,8 +3460,7 @@
     "dots",
     "ties",
     "accidentals_in_force",
-    "stem_slash",
-    "marks"
+    "stem_slash"
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
