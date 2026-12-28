@@ -10924,3 +10924,19 @@ Sonnet tooling agent; branch `ledger-arc-hang` a57b67f8e (main merged); `loss_le
 - Tests: 203 ledger and bar-truth tests pass; staged.check ok; the next-page tie and wrong-pitch slur tests fail on the old code.
 - THE CURVE LOSSES STAND: ties 39 + 11 and slurs 50 + 29 first losses are real curve losses (some ties end at a page edge). To land with the
   next shared landing (tooling, no reader change).
+
+## LANE 2.694, ROUND 5 (filed 2026-12-27 19:08) -- THE FINAL READ: LITOLFF p1 AND BRAHMS p1 CLEAN (+3 RIGHT, 0 BROKEN); BRAHMS p4 STILL 2 RIGHT->WRONG (TRUMPET 68 f->fp, TIMPANI 78 mf->sf), SO THE GATE IS NOT MET
+
+Rules built by the round-5 agent (branch `lane-2.694-r4` e87161cfc, switch OFF; tests 476 unset and ON; staged.check 254 both); read and
+scored by a runner after the interrupt (`/private/tmp/claude-501/s/939606582134/scratchpad/runner/score5.out`). Real GATHER page reads.
+- RULES THIS ROUND: a z is read from its ink (a z box with no ink of its own beyond the f names no letter -- Brahms p4 Violin 78 fz -> f,
+  his answer); a dynamic printed across a barline goes to the next bar when at least half of one letter's share of its ink stands past the
+  barline read from ink (Sean "Bar 21": Brahms p1 pp bar 20 -> 21; Litolff p3 Cello/Contrabass 94 ff stay, crossing 3% and 0%). Reverted:
+  the m-legs count (it turned 2 Litolff sf into mf). PROCESS LESSON: a rule that measures letter shape needs its never tested against a
+  whole page of a second publisher.
+- READ, per page (right->wrong / right->gone / wrong->right / unwritten->right; red; blue): Litolff p1 0/0/1/1, 16->16, 276->266; Brahms p1
+  0/0/2/1, 49->49, 388->366; Brahms p4 2/0/0/0, 50->50, 388->362. Novello p8: one dynamic f -> ff (no truth), blue 135->134. Litolff p1 unset
+  byte-identical to round 4's unset (identical to main).
+- GATE NOT MET: Brahms p4 Trumpet 68 (a note beside an f read as part of the dynamic: "fp"; needs the note's claimed ink to reach this
+  reader -- lane 2.707's claim work or 2.687's note ink) and Timpani 78 (a shattered m read as s: "sf"). ROUND 6: the rule that moves each
+  must abstain there (keep today's reading) -- front-end only, then a Brahms p4 read.
