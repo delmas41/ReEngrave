@@ -11021,3 +11021,17 @@ Real GATHER reads of branch `lane-2698-hairpin` 61c3297e4 (detached `hp2698r3/ga
   Claim order [3.4]: a hairpin is claimed with the page-wide marks, but a beam's ink is never a hairpin's arm.
 - ROUND 4 STARTED: a hairpin arm never takes ink a beam reads (a straight stroke joining stems); front-end on the fired bars' claim map,
   then one Brahms p1 read.
+
+## LANE 2.709, FINAL READ (filed 2026-12-27 23:21) -- 17 SLURS RIGHT ON THREE PAGES, NOTES UNCHANGED, UNSET BYTE-IDENTICAL; BUT ONE DUPLICATE SLUR (LITOLFF p2 VIOLIN I 81) AND 20 WORDS REMOVED THAT NO DRY RUN SHOWED: GATE NOT MET
+
+Re-decide of the saved 12-26 night slices through all five stages (second read slot), branch `lane-2.709` 8ff59260b, scored by the runner
+against the lane's own unset arms (arms `/private/tmp/claude-501/s/939606582134/scratchpad/runner/j4/arms/`).
+- Byte check: Litolff p2 unset identical to main 328fe2329.
+- READ (right->wrong / right->gone / wrong->right / seen or unwritten->right; red; blue): Litolff p2 1/0/1/4+3, 13->13, 279->267;
+  Litolff p3 0/0/0/7+0, 15->15, 355->334; Brahms p1 0/0/0/3+1, 49->49, 388->376. 19 solid slur starts added against 18 expected.
+- THE right->wrong: Litolff p2 Violin I 81 already carries this solid slur in the unset file (the old box path wrote it); ON writes it again
+  beside it, so the old copy now scores as extra -- the "never two beats a slur already joins" never misses a slur the old box path wrote
+  in the real export path (the dry run had caught it offline as the box-arc never). Not one of his marks lost; a duplicate.
+- WORDS: ON removes 7, 7 and 6 words (none right->gone). An export-only slur change should move no word: cause unknown.
+- ROUND 2 STARTED: the duplicate never checked against every slur already written at export, and the words removal traced, on the fired
+  bars; then Litolff p2 re-read.
