@@ -17,6 +17,9 @@ letter-shaped: what a lifted staff line or a stem leaves of a real dynamic) stay
 dynamics on his nine pages are still read there by the per-bar rules. (b) blue with the ink's own first choice: the ink's f count,
 a letter cut by a stem still counted, an o's counter never the m of mp, an unnamed small letter only s/m/r before or z after, the f
 first where no box names a z. (c) a dynamic standing at one end of a word the word reader READ without it is its own mark (blue).
+ROUND 6 (round 5's two Brahms p4 right->wrong): a solid head no box names beside the letters, and an m a staff line cut into legs
+whose last leg runs into the f, each make the mark UNREAD (silent: the bar decided as today) -- never a letter added from a note's
+ink, never an s read from the width of a letter the line broke apart.
 The switch unset leaves every byte as it was (2.665's reader runs as today). Retires, when it lands ON: `dynamic_page_read`'s
 reader (`page_reads`, `read_place` and their helpers; its `bar_reading` connection stays).
 
@@ -240,6 +243,20 @@ A_Z_IS_READ_FROM_ITS_INK = True
 #: 0.43; the Litolff p3 ff touching it 0.03 and 0.00 stay). Never placed by the middle of its ink alone
 A_DYNAMIC_ACROSS_A_BARLINE_IS_THE_NEXT_BARS = True
 UPRIGHT_FULL_SHARE = 0.97
+# ── round 6 (the two Brahms p4 right->wrong of round 5's read; each rule abstains, the bar decided as today) ─────────────────────────
+#: a notehead is a solid oval; a letter is drawn in strokes. A piece that carries a stroke, that no letter box names, that touched the
+#: ink taken out (its stem, its ledger lines) and is SOLID -- it fills this share of its own outline (convex hull) and this share of its
+#: ink survives thinning by `HEAD_CORE_SPACES` -- is a note's head beside the mark, never a letter of it. The mark is not whole: UNREAD,
+#: the bar decided as today. NEVER a letter added from ink a notehead or its stem could own (Brahms p4 Trumpet 68: the f and the head
+#: of the note after it read "fp"; Timpani 60: a flat and a head read "p"). Measured on his five pages: heads 0.87-0.95 / 0.51-0.61;
+#: stroked letters no box names at most 0.74 / 0.37
+A_SOLID_HEAD_NO_BOX_NAMES_IS_NO_LETTER = True
+HEAD_SOLID_SHARE, HEAD_CORE_SHARE, HEAD_CORE_SPACES = 0.8, 0.45, 0.3
+#: the m of mf whose arches a staff line lifted through cuts into separate legs, and whose last leg runs into the f's own ink, has no
+#: width of its own to measure: its narrow pieces are not an s. Where a box names that small letter an m and the ink is too narrow
+#: only because it is cut and run into the f, the ink cannot tell m from s: UNREAD, the bar decided as today. NEVER an s read
+#: against a box's m from the width of a letter a staff line broke apart and the f swallowed (Brahms p4 Timpani 78: mf read "sf")
+A_CUT_SMALL_LETTER_RUN_INTO_THE_F_HAS_NO_WIDTH = True
 
 
 def _a_word_not_a_dynamic(text: Optional[str]) -> bool:
@@ -622,6 +639,21 @@ def _beside(word: List[Dict[str, Any]], others: List[Dict[str, Any]], sp: float)
     return out
 
 
+def solid_like_a_head(m: np.ndarray, sp: float) -> Tuple[float, float]:
+    """ink: (the share of its own outline -- convex hull -- the piece fills, the share of its ink that survives thinning by
+    HEAD_CORE_SPACES). A notehead is a solid oval (both high); a letter is drawn in strokes. Pure."""
+    import cv2
+    m8 = m.astype(np.uint8)
+    a = int(m8.sum())
+    if not a:
+        return 0.0, 0.0
+    cnts, _ = cv2.findContours(m8, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    hull = float(cv2.contourArea(cv2.convexHull(np.vstack(cnts)))) if cnts else 0.0
+    k = max(3, int(HEAD_CORE_SPACES * sp)) | 1
+    core = int(cv2.erode(m8, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))).sum())
+    return a / max(1.0, hull), core / a
+
+
 def _head_heavy(M: np.ndarray) -> float:
     """Ink in the upper half of M over ink in its lower half: a p carries its bowl at its head, a flat at its foot."""
     h = M.shape[0]
@@ -660,6 +692,15 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
     if not st:
         out["run_on_pieces"] = len(word)
         return done(REFUSED, "no_f_or_p_stroke_in_it")
+    if A_SOLID_HEAD_NO_BOX_NAMES_IS_NO_LETTER:
+        # round 6: ink: the piece's solidity and core, that it touched the ink taken out (stem, ledger lines); box: none names it
+        for c in carriers:
+            if c["by"] or not c["touches"]:
+                continue
+            solid, core = solid_like_a_head(lab[c["y0"] - y0:c["y1"] - y0, c["x0"] - x0:c["x1"] - x0] == c["k"], sp)
+            if solid >= HEAD_SOLID_SHARE and core >= HEAD_CORE_SHARE:
+                out["a_head_beside_it"] = [c["x0"], c["y0"], c["x1"], c["y1"], round(solid, 2), round(core, 2)]
+                return done(UNREAD, "a_notehead_no_box_names_carries_a_stroke")
     has_f = any(t == "f" for _x, t, _m in st)
     gain = S["slanted_px"] / max(1.0, S["upright_px"])
     if has_f and gain < SLANT_GAIN:
@@ -852,6 +893,11 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
                 if clear:
                     smalls.append((x_at, "m" if wide else "s", "ink"))
                     continue
+            if (A_CUT_SMALL_LETTER_RUN_INTO_THE_F_HAS_NO_WIDTH and name == "m" and not wide and piece is not None
+                    and piece.get("n_parts", 1) >= 2 and cx0 - piece["x1"] <= CUT_GAP_SPACES * sp):
+                # round 6: ink: the small letter in pieces a lifted line cut apart, its last piece against the f's own ink
+                out["small_before_cut_into_the_f"] = piece["n_parts"]
+                return done(UNREAD, "a_small_letter_cut_by_a_line_and_run_into_the_f")
             if name == "m" and not wide:
                 doubts.append("a_box_names_an_m_the_ink_is_too_narrow_for")
                 smalls.append((x_at, "s" if has_f else "?", "ink"))

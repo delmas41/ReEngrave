@@ -589,3 +589,55 @@ def test_round4_controls_real_mf_and_sf_stay_plain(name, his):
     small letter already read, never a p): both stay plain and right."""
     m = focus4(name)
     assert (m["level"], m["spelling"]) == (DM.READ, his)
+
+
+# ── round 6: the two Brahms p4 right->wrong of round 5's read; each rule abstains (UNREAD: silent, the bar decided as today) ──────────
+_Z6 = np.load(os.path.join(os.path.dirname(__file__), "data_dynamic_mark_2_694_r6.npz"), allow_pickle=False)
+META6 = json.loads(str(_Z6["meta"]))
+
+
+def focus6(name):
+    m = META6[name]
+    staves = {tuple(int(v) for v in k.split("/")): v for k, v in m["staves"].items()}
+    got = [q for q in DM.page_marks(_Z6[name] < DLI.INK_BELOW, m["letters"], m["texts"], staves, m["sizes"])["marks"]
+           if abs(q["ink_bbox"][0] - m["focus"][0]) < 3 and abs(q["ink_bbox"][1] - m["focus"][1]) < 3]
+    assert len(got) == 1, name
+    return got[0]
+
+
+@pytest.mark.parametrize("name, before", [
+    ("bra_f_then_head", "fp"),        # Trumpet 68, his f: the head of the note after the f, its stem and ledger lines lifted
+    ("bra_flat_then_head", "p"),      # Timpani 60, his none: a flat and the head after it
+])
+def test_round6_a_notehead_no_box_names_is_no_letter_and_its_control_fails(name, before, monkeypatch):
+    """A notehead is a solid oval; a letter is drawn in strokes. Ink no box names, that touched the stem or ledger lines taken out and
+    is solid, is the note's head: never a letter added to the mark. The mark is silent, so the bar is decided as today."""
+    m = focus6(name)
+    assert (m["level"], m["why"]) == (DM.UNREAD, "a_notehead_no_box_names_carries_a_stroke"), META6[name]["his"]
+    assert DM.reads_of_marks([m], {})[0]["kind"] == "silent"
+    monkeypatch.setattr(DM, "A_SOLID_HEAD_NO_BOX_NAMES_IS_NO_LETTER", False)
+    assert focus6(name)["spelling"] == before            # round 5: the head's ink read as a p
+
+
+def test_round6_an_m_cut_by_a_line_and_run_into_the_f_is_never_an_s_and_its_control_fails(monkeypatch):
+    """Timpani 78, his mf: a staff line cuts the m into legs and its last leg runs into the f -- the m has no width of its own to measure,
+    so the ink cannot overrule the box's m: silent, the bar decided as today (mf)."""
+    m = focus6("bra_mf_m_cut_into_f")
+    assert (m["level"], m["why"]) == (DM.UNREAD, "a_small_letter_cut_by_a_line_and_run_into_the_f") and m["small_before_cut_into_the_f"] == 2
+    monkeypatch.setattr(DM, "A_CUT_SMALL_LETTER_RUN_INTO_THE_F_HAS_NO_WIDTH", False)
+    m = focus6("bra_mf_m_cut_into_f")
+    assert (m["spelling"], m["candidates"]) == ("sf", ["sf", "mf", "f"])     # round 5: the narrow pieces read as an s
+
+
+def test_round6_a_bold_f_is_not_solid_like_a_head():
+    """The rule's other side, on the crop's own ink: the f itself (raw ink, nothing lifted) is drawn in strokes -- it neither fills its
+    outline nor keeps a core -- so the rule never takes a letter's own ink for a head (the head's side is the test above)."""
+    m = META6["bra_f_then_head"]
+    ink = _Z6["bra_f_then_head"] < DLI.INK_BELOW
+    sp = m["sizes"]["space_px"]
+    fx, fy = (int(v) for v in m["focus"])
+    import cv2
+    n, lab, st, _ = cv2.connectedComponentsWithStats(ink[fy - 2:fy + 70, fx - 2:fx + 120].astype(np.uint8), connectivity=8)
+    shapes = sorted(((int(st[k][0]), DM.solid_like_a_head(lab == k, sp)) for k in range(1, n) if st[k][4] > 400), key=lambda t: t[0])
+    f_solid, f_core = shapes[0][1]
+    assert f_solid < DM.HEAD_SOLID_SHARE and f_core < DM.HEAD_CORE_SHARE      # the f: strokes
