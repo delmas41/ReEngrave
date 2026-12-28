@@ -11521,3 +11521,16 @@ bra 25 not right: main 228 with 2.707 228 rows differing 0
   "corrected" figures here are what the tool now gives. Brahms 1 (112 rows) and Litolff (same file, byte for byte) do not move. The three-page Brahms count was not run again as a whole: its
   mini-records are gone from the scratch folder.
 - WHAT IT TOUCHES: any count of Brahms staccatos on p5, p14, p19 or p25 since 90ae1979c. A wedge a lane lost or gained was invisible to its right->wrong; open lanes re-score their saved files.
+
+## LANE 2.712, THE CAUSE CHECKED AGAIN (manager, filed 2026-12-28 10:51) -- THE TWO-PLAYER STAFF IS WHERE THE 27 STAND, NOT WHY THEY ARE LOST: MISREAD HEADS, TWO UNREAD RESTS AND TWELVE UNREAD "a 2"
+
+Sean asked for the check before anything is built. Fixed scorer, plain main, nine pages (Litolff 1 3 5 7 9, Brahms 1 14 19 25), his marks only, first losses. Read-only. Script: scratch `l2712/chk.py`, `chk2.py`.
+
+- **NOTES: the loss goes with the CHORD, not with two players.** Notes standing two or more at a beat: shared staves 54 of 1,952 (2.8%), one-player staves (string chords) 16 of 284 (5.6%). One note at a beat: 9 of 506 (1.8%) and 20 of 2,162 (0.9%).
+- **TIES:** shared 38 of 446 (8.5%), one-player 13 of 167 (7.8%): no difference.
+- **THE 27 OF ROUND 1, by first cause:** 13 heads (boxed as another mark, refused, one box over two heads, never boxed, or a head too many), 2 whole rests (never boxed; refused), 12 "a 2" (a word not read).
+  None is lost by how the two players are handled. This corrects round 1's CAUSE line: "nobody asks whether both players are accounted for" says how a miss could be NOTICED, not why it happens.
+- **RESTS are the one real difference:** bars with two voices 12 of 224 (5.4%), all other bars 13 of 1,616 (0.8%). 8 of the 12 were READ and then lost or moved when the file is written (EXPORT: Litolff Oboe 159, Clarinet 163 twice, 277; Brahms 1 Bassoon 13 three times,
+  Horn 8). None of these is in the 27, and the proposed check would not bring them back. Lane 2.687 round 5 holds an EXPORT fix nearby (a bar written as one voice whose notes are numbered as two): try it on these first. Small numbers.
+- **DYNAMICS** in two-voice bars, 12 of 63 lost (19%), others 2 to 3%: `sf`, `pp` and `p` letters misread or given to the next staff; a reading fault.
+- **WHAT FOLLOWS (OURS):** no two-player build. The heads go back to the ledger under their own causes; "a 2" is a word-reading job (2.710 holds its picture and refuses it as out of scope); the 8 rests are an EXPORT job.
