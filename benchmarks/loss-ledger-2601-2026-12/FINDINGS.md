@@ -10837,3 +10837,28 @@ Opus, read-only, scratch only `/private/tmp/claude-501/s/939606582134/scratchpad
 - NO LANE (X = 2; 4 with the claim map fixed). AT THE SOURCE, with Probe DS round 3: the page-wide pass must claim the meter numerals, a
   dynamic's whole glyph across staff lines, and a read word's own ink (CLAUDE.md [3.4]; ROADMAP 2.639). Litolff "ten." needs a word reader
   first -- to the loss ledger. Novello not looked at (no claim map).
+
+## PROBE DV (ROADMAP 2.705), ROUND 1 (filed 2026-12-27 18:38) -- ONE JOINER FROM SEAN'S RULES, INK ONLY: FAILS LINE 3 IN BOTH ARMS (X = 0); A TIP ALONE OFTEN DOES NOT SINGLE OUT HIS NOTE -- HE READS BOTH ENDS WITH PITCH AND RHYTHM
+
+Opus (fresh; the first agent was stopped by the interrupt), read-only, scratch `/private/tmp/claude-501/s/939606582134/scratchpad/probe-dv/`
+(`dv.py`, `joiner.py`, `replay.py`, `final.py`, `why.py`, `crops/`); empty checkpoint on branch `probe-dv`. Counts are the probe's.
+- CAUSE: the rules are sound and the tips are already read from ink, but of the Litolff ties right today 47 of 402 have a tip that stops
+  short between two notes at one place or sits nearer a neighbour; today's binder gets them right with more evidence (same pitch,
+  adjacency, columns). Where today writes nothing, the gap is mostly not joining: most such curves are a SECOND TRACE of a curve already
+  written, or end on a neighbouring note. Side finding: the note-ink model held heads the reader never wrote; joining only to written heads
+  cut Litolff right ties changed 79 -> 54. PROCESS LESSON: Sean reads both ends together with pitch and rhythm; "the note at the tip" is one
+  witness. A fill-only arm must check whether the curve is already written from another trace.
+- LINE 1 (in-system, both notes written; ink names both / one / neither of his notes): Litolff ties lost 16/8/0 right 355/36/11; Litolff
+  slurs lost 17/11/4 right 59/16/1; Brahms ties lost 3/0/0 right 143/10/2; Brahms slurs lost 4/8/3 right 68/18/2. Set aside: note never
+  written (Probe DU) Litolff 34, Brahms 23; system-end pieces (lane 2.703) Litolff 20, Brahms 14.
+- LINE 3 (reads / right changed / invents), REPLACE TODAY: Litolff ties 12/59/15, slurs 16/18/26; Brahms ties 3/13/6, slurs 5/20/15. ONLY
+  WHERE TODAY WRITES NOTHING: Litolff ties 9/17/5, slurs 11/6/15; Brahms ties 2/1/1, slurs 3/5/1 -- 28 of these 29 changes are a second copy
+  of a curve already right (export merging not checked).
+- EACH RULE ALONE: "points at it" (12-20) carries the most (without it the replace arm changes 359 Litolff right curves, not 77). Dropped as
+  built: "runs past to the next note" (12-27) reads nothing and invents; two-voices (12-12) saves 13 in replace but costs in fill-only; "tie
+  nearest the notes" (12-25) only invents; "both or neither" gains 1 changes 1. Chord under/over, identical chords, "slur ends on the tied
+  group's first note" decide nothing the others don't. His judged arc tiles answer tie-or-slur and claims, not joins, so cannot replay a joiner.
+- STILL FAILS (replace, Litolff/Brahms): two notes pointed at equally 25/2; tip nearer a neighbour 18/18; nothing at or pointed at 15/10;
+  tie read as slur by differing head places 6/0; no traced curve 6/2; ends on two staves 4/1.
+- NOT A LANE. ROUND 2 (the manager, [More rounds before closing]): the joiner as fill-only, deduplicated against curves already written,
+  and an end accepted only where BOTH ends agree (a tie's two notes one pitch and adjacent; a slur's ends in order on one voice).
