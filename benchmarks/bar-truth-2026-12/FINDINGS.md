@@ -484,3 +484,10 @@ Sean answered Brahms p25 (bars 472-491) batch 01, tiles 1-40. 27 good as drawn.
   the tile dropped it because no note begins where it starts (ours).
 - Horn 474 (32): the third eighth is a unison with stems both ways.
 Truth: 40 of 260.
+
+Batch 02 (tiles 41-80): 36 good as drawn. Trumpet and Timpani 472 (41, 44) carry
+the six wedges under the slashed note, as Horn 472; in 473 (42, 45) Sean sees
+"just the slash", no wedges -- taken off, and off Horn 473 (tile 31) too, the
+same figure with none printed (ours). Viola 479-481 (74-76): the D-flat
+reprinted after the tied chord, already in the reading (old drawing). Truth:
+80 of 260.
