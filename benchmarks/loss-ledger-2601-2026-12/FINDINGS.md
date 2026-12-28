@@ -11079,3 +11079,20 @@ Branch `lane-2.703` 1c222fb33, re-decides of the saved 12-26 slices in the secon
 - BUG ON MAIN (ROADMAP 2.711): Litolff p9+10 stops at EXPORT on clean main c5ff0b15e -- 2.669's open spelling at glyph/10/1/3/1/4
   (Fagotti, a half note with a natural before a bass-clef change) reached EXPORT unchosen.
 - ROUND 2: the rule that moves Clarinet 14 abstains there; front-end on that bar and the 11 gains, then Brahms p1 re-read.
+
+## LANE 2.694, ROUND 6 (filed 2026-12-28 01:06) -- THE TWO BRAHMS p4 CASES GO SILENT: THE REAL READ SHOWS RIGHT->WRONG 0; GATE MET, READY FOR THE NEXT SHARED LANDING
+
+Opus; branch `lane-2.694-r4` cdde04702, switch OFF; summary `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2694r6/SUMMARY6.txt`.
+- CAUSE: Trumpet 68 -- the note after the f lost its stem and ledger lines when they were lifted out; the slanted solid head left counted
+  as letter-shaped because "a notehead is solid" was measured as box fill (a tilted oval fills 0.61, under the 0.62 cut), and its upright
+  counted as a p (fp). Timpani 78 -- a staff line cuts the m's arches into legs and the last runs into the f; the m's width (34 px against
+  38) said s. PROCESS LESSON: a never must be measured the way the thing is shaped -- box fill misses a tilted head; width means nothing once
+  a line has cut the letter apart.
+- RULES (each makes the mark UNREAD, the bar decided as today): never add a letter from ink a notehead could own (unnamed ink that touched a
+  lifted stem or ledger line and is solid -- fills at least 0.8 of its outline and keeps a core when thinned; heads 0.87-0.95, unnamed
+  letters at most 0.74); never read an s against a box's m when a staff line cut the m into pieces and its last piece runs into the f.
+- FRONT END (saved slices): only Brahms p4 moves -- Trumpet 68 fp and Timpani 78 sf go silent, and Timpani 60 (a flat and a head read as
+  p; he has no dynamic there) goes silent. Brahms p1, Litolff p1, p3, p7, Novello p8 unchanged: round 5's gains hold.
+- REAL READ Brahms p4: right->wrong 0, right->gone 0, wrong->right 0; red 50->50, blue 388->359. Judged replay 0 moved (his judged
+  answers hold no dynamics). Tests 480 unset and ON; staged.check 254 both.
+- READY to land at the next shared landing (with round 5's gains: Litolff p1 and Brahms p1 +3 right, +2 unwritten->right).
