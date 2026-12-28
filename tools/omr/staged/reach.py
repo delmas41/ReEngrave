@@ -793,6 +793,10 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.602 r2. `word_admission.py` is PURE (a page's READ words, its staves and the reader's info in; the words kept, mended or moved
     # and a note per candidate out: no log, no cell, no quantity named) -- `gather.gather_direction_words` is its stage.
     "word_admission.py",
+    # ROADMAP 2.707. `text_marks_claim.py` is PURE (rasters, boxes and header reads in; an agreed meter, a letter mask and ink shares out: no log, no
+    # cell, no quantity named) -- `gather.gather_text_meter_claims` and `gather.gather_text_word_echo_claims` are its stages (switch
+    # `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, built OFF).
+    "text_marks_claim.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /
     # unknown). It writes nothing and runs no stage; its callers (ADJUDICATE `rhythm._bar_lengths_for`, EVALUATE
