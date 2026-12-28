@@ -4745,8 +4745,8 @@
     ]
    },
    "events": "Eb4/4 F4/4",
-   "marks": "slur-start@0",
-   "note": null,
+   "marks": "slur-start@0 Vcl.@0",
+   "note": "the word 'Vcl.' is printed above the cello staff at bar 83 on both printings (checked on the print)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -4760,9 +4760,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-03 267a2abbe",
+    "sheets": "manager question 2026-12-27 (DECISIONS FULL-SIZE LITOLFF p3 BAR 83)",
     "n": 113,
-    "said": "113 is correct."
+    "said": "Yes, both"
    }
   },
   {

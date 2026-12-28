@@ -443,7 +443,8 @@ def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]]
     add_marks(m, marks or [], mprov or [])
     add_graces(m, marks or [], mprov or [])
     slur_pre, slur_post = m.attrib.pop("_slur_pre", ""), m.attrib.pop("_slur_post", "")
-    slur_place, slur_double = m.attrib.pop("_slur_place", "above"), m.attrib.pop("_slur_double", "")
+    slur_side = {"start": m.attrib.pop("_slur_place_pre", "above"), "stop": m.attrib.pop("_slur_place_post", "above")}
+    slur_double = m.attrib.pop("_slur_double", "")
     mid = middle_line(attrs)
     ms = [m]
     v1_notes = [e for e in (voices[0] if voices else []) if not e["rest"]]
@@ -458,7 +459,7 @@ def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]]
             nots = n.find("notations")
             if nots is None:
                 nots = ET.SubElement(n, "notations")
-            for num, pl in ((("1", "above"), ("2", "below")) if slur_double else (("1", slur_place),)):
+            for num, pl in ((("1", "above"), ("2", "below")) if slur_double else (("1", slur_side[typ]),)):
                 ET.SubElement(nots, "slur", type=typ, number=num, placement=pl)
 
     if slur_pre and v1_notes and not tie_in:
@@ -661,14 +662,13 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
     open_slurs, need_pre, need_post = 0, False, False
     need_through = any(k in ("slur-through", "slur2-through") for k, _ in marks)   # a slur from an earlier bar runs on
     double = any(k.startswith("slur2") for k, _ in marks)
-    # a slur goes on the side opposite the stems: below when every note of the bar sits below the middle line
-    # (stems up) and the bar has one voice; above otherwise
-    mid = middle_line(meas.find("attributes"))
-    pos = [diatonic(p.findtext("step"), int(p.findtext("octave"))) for p in meas.iter("pitch")]
-    place = "below" if (mid is not None and pos and meas.find("backup") is None and max(pos) < mid) else "above"
-    if any(k == "slurs-below" for k, _ in marks):      # the print has this bar's slurs below (Sean, Brahms p1 tile 104)
-        place = "below"
-    meas.set("_slur_place", place)
+    # a slur of one player goes on the notehead side, away from the stems (Sean 2026-12-27: "slurs and ties should
+    # be note head side"): below where the stems of both its notes point up, above otherwise. The side is set once
+    # every slur of the bar is placed (below); one slur per player in a two-voice bar stays above and below, and a
+    # bar Sean read as below stays below.
+    forced_below = any(k == "slurs-below" for k, _ in marks)      # the print has this bar's slurs below (Sean, Brahms p1 tile 104)
+    stems = stem_dirs(meas)
+    placed = []      # (slur element, its note, start/stop) of one player, sided after the loop
     meas.set("_slur_double", "1" if double else "")
     for (k, on), src in sorted(zip(marks, mprov), key=lambda x: (x[0][1] or 0.0, not x[0][0].endswith("-stop"))):
         orig_k = k
@@ -722,9 +722,13 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 open_slurs -= 1
             else:
                 open_slurs += 1
-            for num, pl in ((("1", "above"), ("2", "below")) if is_double else (("1", place),)):
+            for num, pl in ((("1", "above"), ("2", "below")) if is_double else (("1", ""),)):
                 el = ET.SubElement(nots2 if (num == "2" and nots2 is not None) else nots, "slur",
-                                   type="start" if k == "slur-start" else "stop", number=num, placement=pl)
+                                   type="start" if k == "slur-start" else "stop", number=num)
+                if pl:
+                    el.set("placement", pl)
+                else:
+                    placed.append((el, target, "start" if k == "slur-start" else "stop"))
                 if src == "mine":
                     el.set("color", MINE)
             continue
@@ -732,6 +736,32 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             el.set("color", MINE)
     need_post = open_slurs > 0 or need_through
     need_pre = need_pre or need_through
+
+    def side(*notes_):
+        return "below" if forced_below or all(stems.get(id(n_)) == "up" for n_ in notes_) else "above"
+    # pair each start with its stop; a stop with no start here comes from the bar before, a start with no stop runs on
+    pre_side = post_side = ""
+    pending = []
+    for el, n_, typ in placed:
+        if typ == "start":
+            pending.append((el, n_))
+        elif pending:
+            el0, n0 = pending.pop()
+            pl_ = side(n0, n_)
+            el0.set("placement", pl_)
+            el.set("placement", pl_)
+        else:
+            pl_ = side(n_)
+            el.set("placement", pl_)
+            pre_side = pre_side or pl_
+    for el0, n0 in pending:
+        pl_ = side(n0)
+        el0.set("placement", pl_)
+        post_side = pl_
+    if need_through:      # a slur from an earlier bar runs over the whole bar: below only if every stem points up
+        pre_side = post_side = side(*[el for _, el in v1]) if v1 else "above"
+    meas.set("_slur_place_pre", pre_side or ("below" if forced_below else "above"))
+    meas.set("_slur_place_post", post_side or ("below" if forced_below else "above"))
     # hairpins: a wedge from its onset to the next hairpin or dynamic, or the bar's end; clef changes at their place
     v1_end = max([tt for tt, _ in v1] + [0])
     # a hairpin runs to the next hairpin, dynamic, cresc./dim. word or its own stop mark, else to the bar's end
@@ -1055,6 +1085,49 @@ def is_hairpin(k: str) -> bool:
 
 
 BOTTOM_LINE = {("G", 2): ("E", 4), ("F", 4): ("G", 2), ("C", 3): ("F", 3), ("C", 4): ("D", 3), ("C", 1): ("C", 4)}
+
+
+def stem_dirs(meas: ET.Element) -> Dict[int, str]:
+    """The stem direction of each of voice 1's notes (first of a chord), keyed by id(): a stem printed in the bar is
+    kept; else a beamed group, or a note on its own, takes its stem from the note farthest from the middle line --
+    down where that note is on or above the line, up where it is below. A slur or tie goes on the other side."""
+    mid = middle_line(meas.find("attributes"))
+    out: Dict[int, str] = {}
+    if mid is None:
+        return out
+    groups, cur = [], None
+    first = None
+    for el in list(meas):
+        if el.tag == "backup":
+            break
+        if el.tag != "note" or el.find("rest") is not None or el.get("print-object") == "no":
+            continue
+        if el.find("chord") is None:
+            first = el
+            b = el.findtext("beam[@number='1']")
+            if cur is not None:
+                cur.append([el, []])
+                if b == "end":
+                    cur = None
+            elif b == "begin":
+                cur = [[el, []]]
+                groups.append(cur)
+            else:
+                groups.append([[el, []]])
+        if first is None:
+            continue
+        p = el.find("pitch")
+        if p is not None:
+            g = cur if cur is not None else groups[-1]
+            g[-1][1].append(diatonic(p.findtext("step"), int(p.findtext("octave"))))
+    for g in groups:
+        pos = [d for _, ds in g for d in ds]
+        if not pos:
+            continue
+        d_ = "down" if max(pos) - mid >= mid - min(pos) else "up"
+        for el, _ in g:
+            out[id(el)] = el.findtext("stem") or d_
+    return out
 
 
 def diatonic(step: str, octave: int) -> int:

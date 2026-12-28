@@ -523,6 +523,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.621: pure helpers and the switch (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON) for the exporter's arc line seen and not joined -- drawn
     # once as a blue dashed curve with its kind open (`export._draw_seen_not_joined`); files no row of its own.
     "arc_seen_not_joined.py",
+    # ROADMAP 2.709: pure helpers and the switch (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default ON, landing run 12) for a traced curve the binder wrote as no slur, written
+    # at its two tips' beats (`export._traced_slurs_at_beats`); files no row of its own.
+    "traced_slur_at_beats.py",
     # ROADMAP 2.637: pure rules and the switch (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, LANDED ON 2026-12-24) for a tie or slur judged by its ink -- read by
     # `ownership._ties_and_slurs_judged_by_ink` (the page arc pass's last step) and the exporter's guessed arc words; files no row of its own.
     "tie_or_slur_by_ink.py",
