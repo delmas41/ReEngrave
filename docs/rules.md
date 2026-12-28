@@ -403,7 +403,19 @@ slow silently until measured. Do not edit `tools/` while a suite runs.
 ## 7. The detector in one paragraph
 
 
-### 6.12 The case book: when a lane uses it
+### 6.12 Test on what we have: only the bars a rule fires on; the case book where it holds the marks
+
+**Test only where the rule fires** (Sean, 2026-12-27 20:11, told what each kind of test is -- small tests, the case book, a saved page re-decided, a page read, the re-gathers -- and that the letter-mold retry applied the new rule to the saved page images with no page read: *"Keep it as is - it is much more specific than I hoped and I don't want to waste any more time on it. What you said the letter mold did was what I was hoping for - not more work - less - use what we have more efficiently. Use a very small part of a saved page or only the bars that we know would be affected by the change"*; the wording is OURS). Before its one final page read, a lane tests on what the last full re-gather already saved, and only where its rule acts:
+
+- **Find where it fires, then test only there.** A quick pass over the saved looks (the night records) lists every bar the rule would act on; the lane scores only those bars against Sean's answers -- never whole pages re-decided for a change that touches a few bars.
+- **A change to how we look (GATHER)** is applied to the saved page image around those bars only, offline, as the letter-mold retry did (Probe DS round 4) -- no page read and no place in the queue until the final read.
+- **A change to deciding or writing** re-decides those bars from their saved looks: in the case book where it holds the marks (below), otherwise the bars cut from the saved page.
+- **Small tests are not this.** They check that the code does what it says on a few bars someone picked; they do not say how many of his answers go right or wrong.
+- **Then one final page read**, on only the pages where it fires, plus one check page ([6.10]).
+
+What it gives up, said plainly: a far-off effect outside the bars the rule fires on is first seen at the final read.
+
+**The case book** -- when a lane uses it, and when not:
 
 **The case book standard** (Sean, 2026-12-27, after asking whether the letter molds could be tested on the case book and being told they could not: *"I need you to set up a standard for how we use the casebook. Every agent needs to know when you use it"*; the wording below is OURS, set by the manager on that ask). The case book (ROADMAP 2.676 / 2.700; `docs/running.md` "Case book") re-decides Sean's answered bars from saved GATHER rows, so a rule is scored against his answers in minutes, with no page read.
 

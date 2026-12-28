@@ -283,7 +283,7 @@ once, never rule by rule; a lane runs its symbol's test set ON and unset
 (unset proven by a byte-identical exported file) and the registry and flag
 checks; a failure in the shared run is traced to its lane and that lane is
 dropped. (2) Before any page read a lane replays each rule ALONE against
-Sean's judged answers (the case book where it holds the marks, `[6.12]`) and
+Sean's judged answers (on only the bars it fires on, `[6.12]`) and
 drops what fails; its page reads come LAST, once, on its
 final code -- only the pages its dry run changes plus one control -- and are
 the proof; the manager scores the saved files. (3) At most three lanes are in their test-and-read phase on the
