@@ -17174,13 +17174,24 @@
    "doc": "brahms",
    "followup": false,
    "item": "2.180-review",
+   "later_answers": [
+    {
+     "asked": "Brahms p14 Oboe bar 269, the small mark after the first chord, boxed with the staves above and below: a dot or dirt? He had been told this tile was recorded 'dot 4' and his 2026-12-27 bar answer was a plain quarter.",
+     "date": "2026-12-28",
+     "scored_as": {
+      "answer_kind": "duration",
+      "value": 1.0
+     },
+     "words": "Dirt"
+    }
+   ],
    "page_box": null,
    "question_kind": "unknown",
    "subject": "glyph/14/0/1/6/3",
    "subject_kind": "glyph",
    "subjects": null,
    "tile": "tile_12",
-   "value": 1.5
+   "value": 1.0
   },
   {
    "answer": "bracket",

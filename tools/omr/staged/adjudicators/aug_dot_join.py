@@ -884,7 +884,7 @@ def dot_is_another_marks_ink(ev: Any, box_row: Any, own_head_subject: Any = None
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.663 rule C (flag `OMR_SPECK_IS_NOT_A_DOT`, default OFF). STAGED ADJUDICATE, the dot joins (`rhythm._attached_dots`, for a note and for
+# ROADMAP 2.663 rule C (flag `OMR_SPECK_IS_NOT_A_DOT`, default ON since 2026-12-28, ROADMAP 2.713). STAGED ADJUDICATE, the dot joins (`rhythm._attached_dots`, for a note and for
 # a rest) and the dot seen beside a plain note (`reconcile_unjoined_dots`). THE RULE, as a musician says it: an augmentation dot is a round blot
 # about a third of a notehead across, in the space beside its note. A speck a fifth of a notehead across or less is not a dot, whatever the detector
 # says. NEVER: a mark of a dot's size is refused for being small (every real dot joined on both publishers' truth pages is a quarter of a head or
@@ -904,8 +904,9 @@ SPECK_MAX_SHARE_OF_HEAD = 0.2
 
 
 def speck_is_not_a_dot_enabled() -> bool:
-    """`OMR_SPECK_IS_NOT_A_DOT` (ROADMAP 2.663 rule C), default OFF (allow-list: 1/true/yes/on). ADJUDICATE only."""
-    return os.environ.get(SPECK_IS_NOT_A_DOT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SPECK_IS_NOT_A_DOT` (ROADMAP 2.663 rule C), default ON since 2026-12-28 (ROADMAP 2.713): ON unless set to 0, false, no or off.
+    ADJUDICATE only."""
+    return os.environ.get(SPECK_IS_NOT_A_DOT_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def blot_diameter(ink_px: Any) -> Optional[float]:

@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-28 -- Landing run 15: 2.713, two augmentation-dot rules ON by default
+
+ON by default now (deny-list; 0/false/no/off turns each off): `OMR_SPECK_IS_NOT_A_DOT` (2.663 rule C, STAGED ADJUDICATE, a speck is not an augmentation dot) and `OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT` (STAGED EVALUATE, Sean 2026-12-28). Known loss: Litolff p4 Horn `4/1/0/8` to `/10`, a blue guessed slur no longer written and a red unread slur one bar earlier (ledger FINDINGS "LANE 2.713"). Proof is the lane's; the landing measured nothing new.
+
 ## 2026-12-28 -- Shared landing run 13b: 2.694 and 2.703 ON by default, 2.711 bug fix on main (2.687 held back)
 
 ON by default now (deny-list; 0/false/no/off turns each off): 2.694 `OMR_ONE_DYNAMIC_READ_WHOLE` (STAGED GATHER + ADJUDICATE + INFER, one dynamic read once from the page); 2.703 `OMR_ARC_SYSTEM_END_JOIN_BY_INK` (STAGED EXPORT, a tie or slur across a system end joined by ink). No switch: 2.711 (STAGED INFER chooses an open spelling filed by the bounded second EVALUATE). Merges e4647c79e, e643807c6, 6b1e8f747. 2.687 (ink joining) was in run 13 and moved two judged answers: dropped, back for another round. Gate (run 13b, 2.687 dropped): 836 tests passed (ink-rules, the three lanes' sets, flag/registry, docindex), staged.check 254 to 254, docindex 0/0/0, Brahms p0 judged replay 40 right / 2 wrong off and on, right->wrong 0, right->gone 0; whole fast tier not re-run (ran on run 13's tree). One replay gather of Brahms p0 (switches off).
