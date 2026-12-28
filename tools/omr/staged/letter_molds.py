@@ -100,11 +100,13 @@ LETTER_TALL, LETTER_TALLEST, LETTER_WIDE = 0.45, 1.6, 0.3
 #: r3, a rival shape speaks only for the same place: it covers this share of the fill's frame, and the page has this share of its ink
 RIVAL_COVERS, RIVAL_R_MIN = 0.7, 0.75
 #: r3, ... and its own ink is printed there as fully as the fill's own, within this much (a barline beside an sf is not the m of an mf). Ours, over the
-#: 14 marks a rival stopped on both plates: the true rivals at most 0.03 worse, the one false one 0.13. A weaker rival refuses nothing
-RIVAL_WORSE = 0.05
+#: 11 marks a rival stopped on both plates: the true rivals at most 0.09 worse where they fit best (an f of an sf), the one false one 0.13:
+#: one case, so the cut leans to refusing. A weaker rival refuses nothing
+RIVAL_WORSE = 0.10
 #: r3, the bowl of a p is open: a closed hole of the mold at least BOWL_MIN px (at NORM) that the page fills more than this is a notehead with its
 #: stem, never a letter. Ours, five pages of both plates with nothing held: 41 real p and pp at most 0.70 filled, 240 of 242 fits on a boxed
-#: notehead over 0.9 (the other two are a real p and pp the detector boxed a head)
+#: notehead over 0.9 (the other two: a hollow half-note head, 0.58 -- the bowl CANNOT tell a hollow head from a p, only
+#: the note boxes' hold does -- and a head a pp sits half off, 0.75)
 BOWL_MIN, BOWL_FILLED = 50, 0.9
 #: r3, a dynamic shape this much like a word's shape is that word misread (ours: Brahms mp / espr. 0.91, pppp / cresc. 0.91; no true pair over 0.76)
 MISREAD_AS_DYNAMIC = 0.85
