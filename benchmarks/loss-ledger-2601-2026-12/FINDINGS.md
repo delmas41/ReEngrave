@@ -11252,3 +11252,104 @@ Run inside lane 2.710's round 2 (ledger FINDINGS on branch `lane-2.710`, "LANE 2
   Cello 16 echo), red 49->47, blue 354->344; Brahms p0, 14, 19, 25 byte-identical. right->wrong 0, right->gone 0 everywhere.
 - TESTS: the lane's symbol set with 2.710's (91 files) 1229-1230 passed unset and ON; flag/registry tests 99 passed unset and ON;
   `staged.check` 258 ON (main 254; +3 `staged.wiring` = the three echo-claim details named nowhere else, as round 1).
+
+## LANE 2.710, ROUND 2 + LANE 2.707'S LAST CHECK (filed 2026-12-28) -- BOTH MERGED WITH MAIN (2.694 LANDED); 2.707'S LAST CHECK PASSES: BRAHMS p0 BYTE-IDENTICAL, JUDGED RIGHT->WRONG 0 ON EVERY PAGE; 2.710 NOT READY: DRY RUN READS 5 (LITOLFF), INVENTS 1 (BRAHMS p14 "marc." INSIDE "sempre") AND WRITES 1 WORD ON A STAFF HIS TRUTH SAYS HAS NONE (BRAHMS p25 arco); ROUND 3; BOTH STILL OFF
+
+Branches: `lane-2.707` d49dd44ce (main merged; its last check filed there too), `lane-2.710` (lane-2.707 merged at that head). Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/l2710r2/`
+(`fire.py`, `arm.py`, `score.py`, `meet.py`; `score.*.txt`, `truth/`).
+
+**CAUSE.** (1) Round 1's two Brahms gains never reached the file because `adjudicate_dynamic` returns `no_letters` for a system with no
+detector letter row before it reads any page-read row. (2) Litolff p1 Flute bar 2 f was written plain because the fill's level counted the
+detector's letter boxes on the fitted ink as agreement -- the same ink read twice [4.7]. (3) With 2.694 on main the ground moved: its one-read
+dynamics now read most of round 1's lost dynamics themselves (Litolff p5 Bassoon 146 p, p9 Flute 284 sf, p1 Flute 2 f; Brahms p1 Oboe 9 p),
+so the molds no longer fire there ("never over a reading"); Flute bar 2 f is 2.694's own reading, written blue on main with every switch unset;
+the other three are read by 2.694 and still not in the file (no dynamic written on their ink) -- 2.694's loss now, by its own cause.
+**PROCESS LESSON.** A lane built on a fenced function must re-run its dry run after the fence lifts: the landed lane changed which marks are
+"already read", and so what this lane may fill, more than the connection the lane was waiting for.
+
+**RULE CHANGES (switch `OMR_LETTER_MOLDS_FILL`, still built OFF).**
+- ADJUDICATE `adjudicators/text._letter_mold_bar_reading`, called from `adjudicate_dynamic` only where the system holds no detector letter row
+  (before `no_letters`): the bar's dynamics are the molds' page-read rows owned by it (`dynamic_page_read.bar_reading` over reader
+  `letter_molds` rows only, no letter rows). Never another reader's page-read row (2.665/2.694 untouched), never a fill owned by another bar,
+  never a token of a longer read word (`_a_word_holds_it`); switch unset: `no_letters` as today. Everything 2.694 decides is unchanged.
+- GATHER `gather_letter_mold_fills`: a filled dynamic's level is always `guessed` (blue). The boxes on its ink are the same ink; no witness from
+  another source exists in GATHER. `boxes_say` is still filed.
+- GATHER `letter_molds.page_fills` (found by the 2.710-alone arm on Brahms p1): a technique word (arco, pizz., ...) is its staff's where
+  it stands in that staff's empty top -- the first staff whose bottom line lies below the fitted shape's own ink centre (ink, not box).
+  Round 1 asked for a top line below the box centre and gave Violin II's, the Viola's and the Cello's bar-15 arco (each printed on its
+  staff's top line) to the staff under each: Contrabass 15 written arco, his truth none. Refilled Brahms p8, p12, p25 (every other page
+  with such a word): identical.
+- Tests `test_letter_molds_2710.py` +4 (25): a real-pixel sf whose own boxes spell it stays GUESSED; a fill in a system with no letter box is
+  written GUESSED (Brahms p1 Oboe 9 rows), unset `no_letters`; never another reader's row or another bar's fill. The first two fail on
+  round 1's code; the arco test (real pixels, Brahms p1 bar 15, this score's 24 arco copies,
+  `data_letter_molds_2710_arco.npz`) gives [10, 11, 12] on round 1's rule, [9, 10, 11] -- his three arcos -- now.
+
+**WHERE IT FIRES (rules 6.12: every page of both movements, the 12-26 night slices re-read on the merged tree, 2.665's page-read rows
+replaced by 2.694's reader as its own arms did, 2.707's claims from the render's binary; no gather).**
+- 2.707 (`OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`): Litolff p1 (3 word-echo claims), p5 (1, holding no box), p10 (1); no meter claim on
+  Litolff. Brahms p1 (14 meter claims, 6 echo claims), echo claims only on p2, 4, 5, 6, 7, 8, 12, 14, 18, 19, 22, 25, 26; nothing on p0.
+- 2.710 fills that pass every never (with 2.707 ON): Litolff 9 dynamics + 3 words on p1 (ff Flute bar 5, cresc. Violin I 34, Cresc.
+  Cello & Bass 34), p5 (cresc. Flute 167), p6 (f), p7 (p), p9 (sf Flute 283, 286), p13 (f), p14 (f, sf, sf); with 2.707 OFF one more
+  word each on p1 and p10, whose ink 2.707's echo claims hold. Brahms 30 dynamics + 11 words on p2, 6, 8-19, 22, 23, 25; none on p0, p1,
+  p4. Stopped: part name or tempo word (Litolff 2 "Vcl.", Brahms 5 "a 2"), piece of a larger mark (Litolff 2, Brahms 11).
+- The r2 connection (a system with no detector letter row) is needed by ONE fill in both movements on this tree: Brahms p8 system 0
+  staff 7 pp. Every other filled dynamic stands in a system with letter rows and reaches `adjudicate_dynamic` by 2.694's page-read path.
+- Round 1's lost dynamics are 2.694's now: its reader's row covers their ink, so the molds stop ("never over a reading"). Litolff p1 Flute
+  bar 2 f is written BLUE by 2.694 with both switches unset (`one_dynamic_read_whole`, "ink and boxes do not agree letter by letter"):
+  the [4.7] concern is closed on this tree by 2.694, and a mold fill can no longer be plain by construction. Brahms p1 Oboe 9 p: 2.694
+  reads a p there (its row covers 1689 of the 1765 ink pixels) but the file holds no p in that bar -- a 2.694 loss, not this lane's.
+
+**DRY RUN, [6.8] LINE 3** (both publishers' truth pages): on the merged tree, with 2.707 ON (what 2.710 lands on).
+  Litolff (truth pages 1, 2, 3, 5, 7, 8, 9): 7 fills; 5 read right where he had none written (p1 Violin I 34 cresc., Cello & Bass 34
+  Cresc.; p5 Flute 167 cresc.; p9 Flute 283, 286 sf), 1 in a bar he did not answer (p1 Flute bar 5 ff, blue), 1 the file already holds
+  (p7 p); changes 0 right, invents 0. Brahms (truth pages 1, 4, 5, 14, 19, 25): 4 fills reach a written file -- p14 "marc." (INVENTED: the mold fit the
+  "mpre" of "p dolce sempre"), p25 "arco" (printed; written on the Cello, his truth none -- see the final read), p14 p and p19 f (each where
+  the bar's own letters already spell pp / ff: file unchanged); p1, p4, p5 none (p1's four are 2.707's echo ink; p5's "a 2" stopped).
+  So: READS 5 + 0 (Brahms), CHANGES 0 RIGHT, INVENTS 1 (Brahms p14 "marc."), and 1 owner his truth calls wrong (Brahms p25 arco).
+
+**JUDGED REPLAY, EACH SWITCH ALONE AND BOTH** (`judged score-file`): every judged page of both plates (Litolff full size 221 answers on all 16 pages; Brahms 391 on all 27 pages).
+  Rules 6.12: a switch can move only the answers in a bar it acts on. Bars acted on (2.707's held boxes, 2.710's fills, both ON): Litolff 13
+  bars, 2 of them judged (p1 Cresc. bar and Flute bar 5, "8th note" / "Eighth") -- both replayed on p1's files: 0 moved, each switch alone
+  and both; Brahms 54 bars, 0 judged (36 old duration answers carry no page key; `judged score-file` replays them on p0/p1 below).
+  Read arms, `judged score-file` OFF -> ON: Litolff p1, 3, 5, 6, 7, 9, 10, 13, 14 and Brahms p0, p1, 14, 19, 25, each switch alone and both:
+  RIGHT->WRONG 0, right->marked 0, right->not written 0. Brahms p1 2.707: marked->right 1 (rhythm-leftover tile 3, eighth A4), as round 4.
+  **Brahms p0 (lane 2.707's last check): 2.707 files nothing there (meter 0, echo 0); the file is byte-identical unset -> ON; his p0
+  answers 60 right / 0 wrong / 48 not written / 3 marked in both -- 0 moved.** 2.707+2.710 on p0: byte-identical too.
+
+**FINAL READ** (one slice re-decide per arm, all five stages; unset / 2.707 ON / 2.707+2.710 ON; bar truth by `bt.py compare`;
+right->wrong / right->gone / wrong->right / unwritten->right; red; blue):
+(unset red/blue as main and 2.694's r5: Litolff p1 16/266.) Per plate, OFF -> ON:
+- Litolff p1: 2.707 wrong->right 1 (Horns 18, an extra E5 gone), red 16->16, blue 266->264; +2.710 unwritten->right 2 (Violin I 34 cresc.,
+  Cello & Bass 34 Cresc., blue in the file), blue 264->267; 2.710 alone the same 2; right->wrong 0, right->gone 0.
+- Litolff p5: 2.707 byte-identical; 2.710 (alone or on 2.707) unwritten->right 1 (Flute 167 cresc.), blue 252->253.
+- Litolff p9: 2.707 byte-identical; 2.710 unwritten->right 2 (Flute 283, 286 sf, blue), blue 318->320.
+- Litolff p3 (control, nothing fires), p6, p7, p10, p13, p14: byte-identical in every arm (p6, p13 fills unspellable at ADJUDICATE;
+  p7, p14 already written; p10's only fill is 2.707's echo ink).
+- Brahms p0: byte-identical in every arm. Brahms p1: 2.707 wrong->right 15, unwritten->right 12 (Horn 8 meter numerals, Cello 16 echo),
+  red 49->47, blue 354->344; +2.710 byte-identical (no fill: the four fills here are 2.707's echo ink). 2.710 ALONE (round-1 owner rule):
+  right->wrong 1 (Contrabass 15 arco, blue) -- the owner fix above; re-run on the
+  fixed code: the three arcos go to Violin II, Viola and Cello, each bar already holds its arco, file byte-identical to unset, 0 moved.
+- Brahms p14: 2.707 byte-identical; +2.710 RIGHT->WRONG 1: "marc." written blue at Violin bar 274 where he has none -- the mold fit the
+  "mpre" of "p dolce sempre" (crop: the p and "dolce" were stopped as pieces of a larger mark; the "se" stands 1.1 spaces from the "m",
+  beyond the 0.6-space letter gap the beside rule looks in), blue 371->372; the p fill
+  (system 1 staff 10, first bar) stands where the bar already spells pp: unchanged.
+- Brahms p19: byte-identical in every arm (the f fill stands where the bar spells ff).
+- Brahms p25: 2.707 byte-identical; +2.710 RIGHT->WRONG 1: "arco" written blue on the Cello, bar 478, where his truth has none. The word
+  is printed (crop): directly under the Viola's bottom line, the Viola's entry "p" beneath it, "p espr." above the Viola taken by the staff
+  above. Our above-staff rule gave it to the staff under it. His p25 truth carries no marks in these bars (217 of 260 bars have none, the
+  "p espr." and "p" included), so it cannot say whose; ours: the Viola's (a technique word on one line with a dynamic is that dynamic's
+  staff) -- NOT CONFIRMED, a real question for Sean if round 3 builds on it. blue 374->375.
+
+**TESTS AND CHECKS** (final code, after the owner fix). Symbol test sets of both lanes (91 files): 1230 passed, 8 skipped, unset and ON
+(2.707 alone: 1229 before the arco test). Flag/registry tests (99, with the data-flow page tests): pass unset and ON. `staged.check` 258 unset and ON (main 254: +3
+`staged.wiring` = 2.707's echo-claim details named nowhere else, +1 `flow_map` off_flag = `letter_mold_fill` filed only behind the OFF switch;
+both as round 1).
+
+**LEFTOVERS BY CAUSE** (to the loss ledger): (1) a word mold fits part of a longer word whose letters stand farther apart than the 0.6-space
+gap the beside never looks in (Breitkopf italic "sempre": "se" 1.1 spaces from "m") -- Brahms p14 "marc.", the only invention; round 3
+measures the gap on both plates' words (Litolff's own spacing included) before it widens; (2) a technique word printed on one line with a
+dynamic under a staff (Brahms p25 "arco p" under the Viola) -- our rule's owner is the staff below; (3) a dynamic 2.694 reads (its row covers the ink)
+and the file still holds nothing for -- Litolff p5 Bassoon 146 p, p9 Flute 284 sf, Brahms p1 Oboe 9 p -- 2.694's, by its own cause; (4) a filled word's written evidence string names
+`unread_word_sibling`'s text ("another staff's READ word ... another ink"), not the mold's -- an export wording slip, the witness block
+is right; (5) Brahms p14 and p25 bar truth carries no marks at all on most bars ("marks" listed complete but empty), so a mark lane is
+scored there against nothing -- worth one line to Sean before a mark lane leans on those two pages.
