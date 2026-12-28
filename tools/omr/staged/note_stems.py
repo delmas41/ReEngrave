@@ -591,3 +591,24 @@ def box_on_stem(row: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     if share is None or left is None or share < BOX_SHARE_MIN or left > BOX_LEFT_OVER_MAX:
         return None
     return dict(was=row.get("cls"), share=share, left_over_share=left, heads=list(row.get("heads") or ()))
+
+
+#: The head-stem reasons that leave a head on ONE stem without deciding it (move 2): it meets the stem by a weaker sign than a full touch, or
+#: stands beside a sign's leg that was set aside.  Round 4 change 3 (EXPORT) and the INFER rule `head_takes_its_chord_mates_stem_value` read
+#: the one stem by `one_narrowed_stem` alone, so the two can never name different stems.
+ONE_STEM_REASONS = ("stem_meets_the_head_by_a_weaker_sign", "stem_beside_a_sign_leg_set_aside")
+
+
+def one_narrowed_stem(outcome: Any, reason: Any, candidate_values: Sequence[Any], detail: Optional[Dict[str, Any]]) -> Optional[str]:
+    """The one stem a head's `Q.HEAD_STEM` ruling names without deciding it, or None.  `outcome` "narrowed" or "abstained" (the record keeps a
+    single surviving candidate as an abstention, `adjudicate.run`), `reason` one of `ONE_STEM_REASONS`; the stem is the single candidate, else
+    the ruling's own `detail.stem` (the cell row the head's ink join named).  Never a stem the ruling did not name; never one of two."""
+    if str(getattr(outcome, "value", outcome)) not in ("narrowed", "abstained") or reason not in ONE_STEM_REASONS:
+        return None
+    cands = [c for c in candidate_values if c]
+    if len(cands) == 1:
+        return str(cands[0])
+    one = (detail or {}).get("stem")
+    if not cands and isinstance(one, str) and one:
+        return one
+    return None
