@@ -1,8 +1,8 @@
 """ROADMAP 2.522 -- the yardstick counts what is printed: three known faults of the bar-truth scorer, each held by a REAL bar.
 
   (1) SLURS  A slur is ONE mark with two ends, counted once where it starts (2.507 round 2 landed that: `test_bar_truth_2_507_r2.py`), and is
-      RIGHT only when both ends sit on his notes. 2.522 adds the last part: an end at his bar and beat on a pitch he did not print there
-      is that end's own fault -- never right -- and hangs on the pitch error beneath it (Litolff Violin I bar 39: printed E5, written Eb5).
+      RIGHT when both ends land on his BEATS. The pitch under an end is the note's own loss, not the slur's (Sean, 2026-12-27, replacing
+      2.522's "an end on another pitch is never right"; Litolff Violin I bar 39: printed E5, written Eb5 -- the slur is right).
   (2) A WHOLE-BAR REST WITH NO GLYPH is placed by its CELL stamp (`rg="cell/page/system/staff/cell"`), exactly. Before it was placed only by a
       guess from its neighbours, which cannot reach a run's end, and a padded part's unstamped rest was read in its place (Litolff Clarinets
       bar 82: the file wrote a BLUE guessed whole-bar rest and the score read it as a plain Oboe rest).
@@ -44,10 +44,10 @@ def check_case(mod, name):
             if len(sl) != 1 or len(p) != 1:
                 bad.append("one slur and one E5: %d, %d" % (len(sl), len(p)))
             else:
-                if sl[0]["verdict"] != "wrong" or sl[0].get("lost") != "stop" or not sl[0].get("on_note"):
-                    bad.append("printed on E5, written on Eb5: the stop is on another note, not right: %s %s" % (sl[0]["verdict"], sl[0].get("lost")))
-                elif sl[0].get("root") != list(BT._ikey(p[0])):
-                    bad.append("the slur hangs on the wrong pitch beneath it, one first loss: %s" % sl[0].get("root"))
+                if sl[0]["verdict"] != "right":
+                    bad.append("both ends on his beats (E5 written Eb5): the slur is right: %s %s" % (sl[0]["verdict"], sl[0].get("lost")))
+                elif p[0]["verdict"] != "wrong":
+                    bad.append("the pitch stays the note's own loss: %s" % p[0]["verdict"])
     except (AssertionError, KeyError, TypeError) as e:
         bad.append("%s: %s" % (type(e).__name__, e))
     return bad
@@ -70,15 +70,6 @@ def test_the_cell_stamped_bar_is_placed_not_filled():
     assert w.cell_stamped == 1
     assert w.bars[(3, 1, 1, 17)]["voices"][0][0]["rest"]
     assert w.bars[(3, 1, 1, 17)]["part"] == "P3"
-
-
-def test_a_slur_end_on_a_pitch_he_printed_at_that_beat_is_right_and_a_rest_says_nothing():
-    chain = [dict(page=2, place=dict(system=0, staff=0, cell=0), events="C5/4 E5/4 G5/2")]
-    cell = (2, 0, 0, 0)
-    assert not BT._end_on_another_note(chain, dict(cell=cell, t=0.0), (0, 0.0, "C5"))
-    assert BT._end_on_another_note(chain, dict(cell=cell, t=0.0), (0, 0.0, "D5"))
-    assert not BT._end_on_another_note(chain, dict(cell=cell, t=0.0), (0, 0.0, None))     # a rest (or no pitch): nothing to say
-    assert not BT._end_on_another_note(chain, dict(cell=cell, t=0.5), (0, 0.5, "D5"))     # a beat where his bar has no note: nothing to say
 
 
 def test_the_first_loss_table_splits_marked_into_bar_blue_red():

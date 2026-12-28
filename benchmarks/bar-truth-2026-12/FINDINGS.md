@@ -370,3 +370,157 @@ Sean, shown full-size Litolff p7 bars 220-221 with the Clarinet chord boxed:
 batch 01). The pocket printing prints the same two signs. A later answer on
 tile 27 writes `Bn4+En5/2`; truth rebuilt and re-carried; one event line
 moved per printing.
+
+## 2026-12-27 -- Brahms p5 tiles 81-120 answered; slurs drawn on the notehead side
+
+Sean answered batch 03 (tiles 81-120, Cello and Contrabass bars 80-96 and the
+staves before them): 35 good. Corrections: 83, 84, 91 and 92 (Cello and
+Contrabass bars 82-83) gain a slur from the G-flat eighth through its tied
+quarter to the last F -- three notes under it (*"It's from the second 8th
+note, that G flat, to the last F"*). His remark at 91 settles his question
+on 83, which is OURS. 87 (Cello 86) gains a staccato on the first eighth.
+Page 5 now has 120 of 252 bars judged.
+
+Same day, Sean on the tiles: *"slurs and ties should be note head side"*. The
+tile drawing (fill.py) forced every one-player slur above unless every note in
+the bar sat below the middle line, so slurs over stems-up groups were drawn on
+the stem side. Leaving the side to Verovio does not fix it: under a stems-down
+beam it also drew the slur below. Now each slur's side comes from the stems of
+its two notes -- a stem points down where the group's farthest note from the
+middle line is on or above it, up where it is below. Below where both stems
+point up, above otherwise. One slur per player in a two-voice bar stays above
+and below, and "slurs-below" stays below. Ties were already on the notehead side
+(checked on test bars). Of the answered bars with one-player slurs, 72 draw
+differently. A sample checked by eye: every changed slur moved to the notehead side.
+The sheets already drawn but not yet sent (Brahms p5 batches 04-06; p8, p12,
+p14, p19, p25) used the old drawing. Their saved read is gone, so they cannot
+be redrawn without a new page read.
+
+## 2026-12-27 -- Brahms p5 tiles 121-160 answered
+
+Sean answered batch 04: 34 good. Corrections are all unisons with stems both ways.
+Horn and Trumpet 87 (tiles 136, 147): the three notes after the opening chord.
+Horn 91-94 (tiles 140-143): the B-flat and D tied over the bar, with arcs above
+and below. He calls them "ties or arcs"; they join the same pitch, so OURS
+reads them as one tie per player. Also the D eighth in 92 and the D quarter
+that opens 94. They are written as a second voice with spacers before and
+after the unison, as on tiles 1, 24 and 26. Page 5 now has 160 of 252 bars
+judged. In a test drawing of these bars, Verovio shows one stem and one tie at
+each unison. That is a tile-drawing limit; the truth holds both players.
+
+## 2026-12-27 -- Brahms p5 tiles 161-200 answered; three-note chords tie only their top two
+
+Sean answered batch 05: 31 good. Most corrections are one figure. A three-note
+string chord tied over the bar ties only its top two notes, because the next
+bar's chord holds only those two (*"I only see ties on the top two notes"*).
+He corrected it at Violin I 93-94 (168, 169), Violin II 91, 93, 94 (176, 178,
+179) and Viola 89 (184). In 169 the "slur underneath" he saw was the tile's
+tie on the bottom D4. The same figure stood in four bars he passed as good:
+Violin I 89 and 91 (164, 166), Violin II 84 and 89 (69, 174). A tie joins two
+notes of one pitch, and each next bar lacks the bottom note, so those four are
+untied too, labelled OURS. A check over page 5 now finds no tie without a
+matching note in the next bar. Two other corrections: Violin I 96 (171) has no
+low B-flat under the second note's G-flat; Viola 89 (184) gains C5 in its first
+chord. He named that note twice ("missing a note", "a note on the second space
+above the staff"); OURS reads it as one note, matching Violin II. His note at 180,
+that incoming ties were both drawn above, came from the extra tied bottom note
+in the hidden chord before the bar. With the truth fixed they draw above and
+below. Page 5 now has 200 of 252 bars judged.
+Sean then gave the convention: *"Those are all string parts, where the
+instrument plays a triple stop, but it moves off of the low note and only
+holds the 2 high notes. This is something that a wind player or brass player
+could not do."* (DECISIONS 2026-12-27; it confirms the page fact of
+2026-11-21 on string chords).
+
+## 2026-12-27 -- Brahms p5 complete
+
+Sean answered batch 06 (tiles 201-252, the last of the page, sheets 23-24 rest
+bars): all good. Brahms p5 (bars 79-96) now has every bar judged, 252 of 252.
+
+## 2026-12-27 -- Brahms p14 begun
+
+Sean answered Brahms p14 (bars 263-281) batches 01-02, tiles 1-80: all good. Its
+truth file starts at 80 of 248 bars judged. Page 14 went ahead of 19, 8 and
+12 because its first batch has one slurred tile; those pages' sheets were drawn
+before the notehead-side slur fix and carry many slurs.
+
+Batch 03 (tiles 81-120): 39 good. Tile 90 (Viola bar 272) gains a tremolo
+slash on its dotted half ("Bar 90 is just missing a tremolo slash"), Eb3/2.*.
+Tiles 116 and 119 were judged with the slur drawn on the stem side (old
+drawing); Sean was told to judge only whether the slur is there. Truth: 120 of 248.
+
+Batch 04 (tiles 121-160): all good (tile 131's slurs judged present, drawn on
+the stem side by the old drawing). Truth: 160 of 248.
+
+Batch 05 (tiles 161-214): all good. At 173 and 177 Sean first saw an alto
+clef on the print side and a treble clef on ours ("It looks like what I see is
+an alto clef. But what it's showing on the new one is a treble clef"). The
+print has a treble clef after the eighth rest in Viola 273, holding to the alto
+clef at the end of 278; the reading has both. The print tile for 274-278 opened
+with the system-start alto clef and did not carry the treble clef of 273
+(`left_image` `clef_at` comes from the program's clef claims, which missed this
+mid-bar clef) -- the same tile fault as Litolff p6 bassoons 146-152. Shown a
+crop of 273-279, Sean judged 173-177 good. Truth: 214 of 248.
+
+Batch 06 (tiles 215-248, rest bars): all good. Brahms p14 (bars 263-281) now
+has every bar judged, 248 of 248.
+
+## 2026-12-27 -- Brahms p25 begun
+
+Sean answered Brahms p25 (bars 472-491) batch 01, tiles 1-40. 27 good as drawn.
+- Flute 480-481, Clarinet 479-481, Horn 478-481 (tiles 5, 6, 14-16, 37-40): "the
+  second dotted quarter ... has a flat in front of it". The reading already had
+  the flat pitch; the first chord is tied over the barline and the second,
+  struck again, prints its sign again. These sheets (cbdeecaad, 2026-12-13) were
+  drawn before the tie-accidental drawing fix (f8b64ba6d, Litolff p4 tile 16),
+  which now prints it. Every later p25 sheet carries the same old drawing.
+- Clarinet and Horn 481 (16, 40): "a tie above and a tie below". The lower arc
+  runs from the flat to the natural printed at the start of 482, so it cannot
+  be a tie; ours: the tie on the top note and a slur drawn below.
+- Bassoon 475-476 (20, 21): the last chord's top D-flat prints a flat again
+  (Db3!).
+- Horn 472 (30): one slash and six staccatissimo wedges under the one chord, six
+  short eighths, as the Brahms p1 timpani; the hairpin was in the reading, and
+  the tile dropped it because no note begins where it starts (ours).
+- Horn 474 (32): the third eighth is a unison with stems both ways.
+Truth: 40 of 260.
+
+Batch 02 (tiles 41-80): 36 good as drawn. Trumpet and Timpani 472 (41, 44) carry
+the six wedges under the slashed note, as Horn 472; in 473 (42, 45) Sean sees
+"just the slash", no wedges -- taken off, and off Horn 473 (tile 31) too, the
+same figure with none printed (ours). Viola 479-481 (74-76): the D-flat
+reprinted after the tied chord, already in the reading (old drawing). Truth:
+80 of 260.
+
+Batch 03 (tiles 81-120): Flute and Clarinet 483-484 (98, 99, 113, 114) "an arc
+above and an arc below": the lower arc joins two different notes, so the tie is
+on top and the slur drawn below (ours, as 481); Clarinet 482 (112) gets the
+same side for the slur coming in. Flute and Clarinet 485 (100, 115): "only one
+arc", the tie on the top note -- the slur over the bar is taken off. Oboe and
+Clarinet 488 (109, 118): the hairpin is in the reading; the old drawing drops a
+hairpin that starts where no note begins, so it showed only in 489. Flute 491
+(106): arcs into it should sit above and below (drawing). Truth: 120 of 260.
+
+Batch 04 (tiles 121-160, Clarinet 491 to Violin II 490) answered 2026-12-27.
+Horn II 482 (138): the lower arc coming in from 481 is the slur, drawn below
+(as Horn 481). Every other change is the old drawing, the reading unchanged:
+Clarinet, Bassoon and Horn I 490-491 (121, 128, 137) tie the lower note and
+slur the top note, so the arcs sit below and above; the hairpins Sean missed in
+Horn I 486 and 488 (132, 134) and the ones he placed across Bassoon 488-489 and
+Violin II 486-487 and 488-489 are in the reading and on the print, and the old
+sheets drop a hairpin that starts where no note begins. Truth: 160 of 260.
+
+Batches 05-06 (tiles 161-260: Violin II 491, Viola, Cello and Contrabass
+482-491, then 69 whole-bar rests) answered 2026-12-27: all good. Brahms page 25
+is complete: 260 of 260 bars judged.
+
+## 2026-12-28 -- Brahms p19 begun (bars 351-370, 271 tiles)
+
+Batch 01 (tiles 1-40, Flute, Oboe and Clarinet 351-361 and on) answered by
+Sean. Flute and Oboe 356 into 357 (6-7, 17-18): "only has ties, not a slur" --
+the slur over the tied chord is taken off. The flats and naturals he called on
+a chord struck again after a tied one (Flute/Oboe 355 Cb, 357 Bn; Clarinet 355
+Db) are in the reading; the sheets predate the tie-accidental drawing fix.
+Flute 352 (2): the a2 the tile shows is the Oboe's; the Flute's own a2 sits
+above its high Ab6 off the tile, so the bar keeps one (OURS, from the print).
+Truth: 40 of 271.

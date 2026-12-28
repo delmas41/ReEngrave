@@ -487,6 +487,16 @@ class Q(_Vocab):
     #: not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row (reader `letter_molds`, `fill_row` = this row); a word is read by
     #: `adjudicators/text._letter_mold_words` (GUESSED, blue). Decides nothing.
     LETTER_MOLD_FILL = "letter_mold_fill"
+    #: ROADMAP 2.694 (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, ON since landing run 13): a dynamic printed in the GAP between two staves, filed on the bar of the
+    #: staff BELOW at the mark's ink centre (`dynamic_mark.file_page`, GATHER, the page-wide pass) -- value the spelling; detail the page-read
+    #: row it is (`page_read_row`), the bar above it belongs to by where it is printed (`owner`), its ink box. Decides nothing; it is the
+    #: domain of `adjudicate_dynamic_gap_owner`.
+    DYNAMIC_IN_A_GAP = "dynamic_in_a_gap"
+    #: ROADMAP 2.694: which gap dynamics over this bar are its TOP VOICE's (Sean 2026-12-26 "it belongs to the top voice of the measure
+    #: below"; 2026-12-27 "all of the other factors do apply") -- value the list of their page-read row ids. DECIDED `[]` where every one
+    #: stays with the staff above; NARROWED {`[]`, those ids} where `dynamic_mark.gap_owner` finds both owners fit, for INFER
+    #: (`gap_dynamic_to_the_part_coming_in`) to choose and EXPORT to write blue.
+    DYNAMIC_GAP_OWNER = "dynamic_gap_owner"
     #: ADJUDICATE's decision of a far head's staff position
     #: (`adjudicate_notehead_position`): the ledger reading where the ledger
     #: reader made one, and ABSTAINED where it could not -- the geometry
@@ -2788,6 +2798,8 @@ CLAIMS: "dict[str, str]" = {
     "DYNAMIC_PAGE_READ": CLAIM.INTERPRETATION,
     #: ROADMAP 2.710: which dynamic or word an unread mark's own ink shows, by this score's own molds -- an interpretation of the ink (a shape fit).
     "LETTER_MOLD_FILL": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.694: a read dynamic standing in the gap between two staves, filed on the bar below -- where the mark's own ink stands.
+    "DYNAMIC_IN_A_GAP": CLAIM.INTERPRETATION,
     #: ROADMAP 2.58b: a RELATION between boxes already drawn (their page
     #: overlap) -- a measurement of the boxes, not a reading of new ink.
     "MARK_GROUP": CLAIM.MEASUREMENT,
@@ -2909,6 +2921,8 @@ CLAIMS: "dict[str, str]" = {
     "OTTAVA_OWNER": CLAIM.INTERPRETATION,
     "DYNAMIC": CLAIM.INTERPRETATION,
     "DYNAMIC_ANCHOR": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.694: which gap dynamics over a bar are its top voice's -- a decision over the mark, the bar's voices and its notes.
+    "DYNAMIC_GAP_OWNER": CLAIM.INTERPRETATION,
     "DIRECTION": CLAIM.INTERPRETATION,
     "MARKING": CLAIM.INTERPRETATION,
     "INSTRUMENT": CLAIM.INTERPRETATION,
@@ -3336,6 +3350,10 @@ class READERS(_Vocab):
     #: ROADMAP 2.710: an unread dynamic or word read whole from its own ink against this score's own clean copies (`letter_molds`): the page's
     #: ORIGINAL raster, grey below 128 is ink, every claim row's own ink set aside -- the copies' and the readings' boxes only say where to look
     LETTER_MOLDS = "letter_molds"
+    #: ROADMAP 2.694 (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, ON since landing run 13): ONE printed dynamic read once, whole, from its own ink (`dynamic_mark`):
+    #: which pieces of ink are one mark, its f / p strokes, its level and candidates, the staves of the gap it stands in -- the letter boxes only
+    #: say where to look. Files `Q.DYNAMIC_PAGE_READ` in place of 2.665's reader when the switch is on
+    DYNAMIC_MARK = "dynamic_mark"
     #: ROADMAP 2.653: the ink layer (`ink_shape_layer`, called by `sign_before_note_ink`): the page's RAW raster, staff lines left in, each
     #: kind's shape learned from this page's own clean examples -- the detector's boxes only say where to look
     INK_SHAPE_LAYER = "ink_shape_layer"

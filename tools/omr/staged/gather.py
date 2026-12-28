@@ -18703,10 +18703,14 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         # page-wide pass (`dynamic_page_read.file_page` files `Q.DYNAMIC_PAGE_READ`); where every read of a run's place speaks (none silent), the run
         # claims what was READ -- a dynamic its read ink, a word's letters as the word's -- in place of the run's boxes. A silent place: as today.
         from . import dynamic_page_read as _DPR
+        from . import dynamic_mark as _DMK
         page_reads_of_key: Dict[str, List[Dict[str, Any]]] = {}
         page_reads_claimed: set = set()
-        if _DPR.enabled():
-            for i_, rd_ in enumerate(_DPR.file_page(log, p, _DPR.gray_of(pws))):
+        if _DMK.enabled() or _DPR.enabled():
+            # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): each mark read once, whole, from its own ink (`dynamic_mark.file_page`), IN PLACE OF
+            # 2.665's reader -- the same rows, the same claims below; never the two readers side by side.
+            _filer = _DMK.file_page if _DMK.enabled() else _DPR.file_page
+            for i_, rd_ in enumerate(_filer(log, p, _DPR.gray_of(pws))):
                 rd_["_read"] = i_
                 for k_ in rd_.get("letters") or ():
                     page_reads_of_key.setdefault(k_, []).append(rd_)

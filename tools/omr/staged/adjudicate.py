@@ -1234,6 +1234,9 @@ ORDER: Tuple[str, ...] = (
     # ROADMAP 2.68: AFTER `Q.DYNAMIC` -- the marks it anchors are that
     # decision's runs, read across every cell of the staff.
     Q.DYNAMIC_ANCHOR,
+    # ROADMAP 2.694: AFTER `Q.VOICES` (the bar below's voices) and the page
+    # read it subjects from; nothing here reads it -- INFER and EXPORT do.
+    Q.DYNAMIC_GAP_OWNER,
     Q.DIRECTION,
     # ⚠️ ROADMAP 2.13. Reads GATHER only (`Q.PRINTED_BAR_NUMBER`'s own
     # Observations) -- nothing in ADJUDICATE depends on it and it depends on

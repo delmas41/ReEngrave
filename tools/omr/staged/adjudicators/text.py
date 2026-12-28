@@ -752,7 +752,9 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
     # r2: the per-bar box rules still read the bar, as a SECOND witness: a word they also spell, read by them without an ink guess, is
     # READ; a word only the page's ink spells is GUESSED (blue, both candidates).
     from .. import dynamic_page_read as _dpr
-    if _dpr.enabled() and not _BOXES_ONLY.get():
+    from .. import dynamic_mark as _dmk
+    # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): the rows are `dynamic_mark`'s in place of 2.665's, the same connection
+    if (_dpr.enabled() or _dmk.enabled()) and not _BOXES_ONLY.get():
         page_rows = (list(ev.rows(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system))
                      + list(ev.refusals(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system)))
         got = _dpr.bar_reading(page_rows, rows, ev.subject.at(Kind.CELL).to_key())
@@ -1165,7 +1167,19 @@ def _ruling_from_the_page_read(got: List[Dict[str, Any]], rows: Sequence[Any], b
         w: Dict[str, Any] = {"text": g["text"], "spelled": True, "identity": "page_read", "completions": [g["text"]],
                              "x_page": float((g["bbox"] or [0.0])[0]), "n_letters": len(g["text"]), "letters": letters,
                              "page_read_row": g["row"]}
-        if g["text"] in boxes_left:
+        if g.get("level") is not None:
+            # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE): the mark carries its own level -- READ only where its ink and the boxes that
+            # pointed at it agree letter by letter at the page's own letter sizes (`dynamic_mark.read_word`), so it is written plain; GUESSED is
+            # written blue carrying every candidate the ink left. The bar's per-bar boxes are not a second witness here: the mark's own boxes are.
+            if g["text"] in boxes_left:
+                boxes_left.remove(g["text"])
+            if g["level"] != "read":
+                w["ink_guess"] = {"stage": "ADJUDICATE", "rule": "one_dynamic_read_whole", "chosen": {"value": g["text"]},
+                                  "candidates": [{"value": c, "support": None, "from": "ink"} for c in (g.get("candidates") or [g["text"]])],
+                                  "reading_row": g["row"],
+                                  "evidence": "the mark read once, whole, from its own ink: " + str(g.get("why") or "the ink's best spelling"),
+                                  "why_guessed": "ink and boxes do not agree letter by letter, or a size or shape test fell short"}
+        elif g["text"] in boxes_left:
             boxes_left.remove(g["text"])
         else:
             w["ink_guess"] = {"stage": "ADJUDICATE", "rule": "dynamic_read_once_from_the_page", "chosen": {"value": g["text"]},
@@ -2447,3 +2461,141 @@ def adjudicate_printed_bar_number(ev: Evidence) -> Ruling:
     row, n = numeric[0]
     return Ruling(value=n, reason="read", used=(row.id,),
                   detail={"raw_text": str(row.value)})
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): whose is a dynamic printed in the gap between two staves
+# ─────────────────────────────────────────────────────────────────────────────
+
+#: a note stands AT a gap dynamic where its centre is within this many staff spaces of the mark's ink centre (the 2.694 dry run's; a
+#: cut-off on two plates: it may only NARROW, and `gap_owner` only narrows)
+GAP_NOTE_AT_SPACES = 2.0
+#: the staff below "has its own like mark there" within this many staff spaces of the gap mark's centre (`dynamic_mark.SAME_PLACE_SPACES`)
+GAP_OWN_MARK_SPACES = 1.5
+
+
+def _gap_staff_events(ev: Evidence, system: Subject) -> Dict[str, List[Dict[str, Any]]]:
+    """The notes and rests of every staff of the system, by staff key: each {key, cell, kind, cx, cy, x0, x1} in page pixels (the glyph's
+    box: where to look; a head or rest the system refused is left out). The staff is `Q.GLYPH_OWNER`'s, else the cell's own."""
+    out: Dict[str, List[Dict[str, Any]]] = collections.defaultdict(list)
+    for row in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        category = (row.detail or {}).get("category")
+        if category not in ("notehead", "rest"):
+            continue
+        box = (row.detail or {}).get("bbox_page_px")
+        if not box or len(box) != 4 or row.subject.cell is None:
+            continue
+        if category == "notehead":
+            refusal = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=row.subject)
+        else:
+            refusal = ev.verdict(Q.REST_IS_NOT_A_REST, subject=row.subject)
+        if refusal is not None and refusal.value is True:
+            continue
+        owner = ev.verdict(Q.GLYPH_OWNER, subject=row.subject)
+        staff_key = str(owner.value) if owner is not None and owner.value else row.subject.at(Kind.STAFF).to_key()
+        out[staff_key].append({"key": row.subject.to_key(), "cell": int(row.subject.cell), "kind": category,
+                               "x0": float(box[0]), "x1": float(box[2]), "cx": (float(box[0]) + float(box[2])) / 2,
+                               "cy": (float(box[1]) + float(box[3])) / 2})
+    return out
+
+
+def _comes_in_at(events: Sequence[Dict[str, Any]], before: Sequence[Dict[str, Any]], cx: float, reach: float) -> Tuple[bool, bool]:
+    """(a note begins at the mark, it comes in after rests): the note nearest the mark within `reach` px, and the event before it in
+    `events` (else the last of `before`, the bar before; none at all counts as coming in) is a rest. The 2.694 dry run's test."""
+    notes = [e for e in events if e["kind"] == "notehead" and abs(e["cx"] - cx) <= reach]
+    if not notes:
+        return False, False
+    n = min(notes, key=lambda e: abs(e["cx"] - cx))
+    prior = sorted((e for e in events if e["cx"] < n["x0"] - 2), key=lambda e: e["cx"])
+    if prior:
+        return True, prior[-1]["kind"] == "rest"
+    last = sorted(before, key=lambda e: e["cx"])
+    return True, (not last) or last[-1]["kind"] == "rest"
+
+
+@decision(
+    quantity=Q.DYNAMIC_GAP_OWNER,
+    checkable=Checkable.UNCHECKABLE,
+    composed_from=(Q.DYNAMIC_IN_A_GAP, Q.DYNAMIC_PAGE_READ, Q.VOICES, Q.GLYPH_BOX, Q.GLYPH_OWNER,
+                   Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST),
+    scope=Kind.CELL,
+    wants=(Q.DYNAMIC_IN_A_GAP, Q.DYNAMIC_PAGE_READ, Q.VOICES, Q.GLYPH_BOX, Q.GLYPH_OWNER,
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST),
+    subjects_from=Q.DYNAMIC_IN_A_GAP,
+    reasons=("every_gap_dynamic_stays_above", "a_part_comes_in_below"),
+    mode=Mode.ADDITIVE,
+)
+def adjudicate_dynamic_gap_owner(ev: Evidence) -> Ruling:
+    """ROADMAP 2.694: which dynamics printed in the gap OVER this bar are this bar's top voice's -- the page-read row ids.
+
+    THE RULE (`dynamic_mark.gap_owner`, in a musician's words): a dynamic between two staves is the staff ABOVE's -- it sits under the
+    staff it belongs to (Sean 2026-10-09) -- unless this bar below holds two voices of different rhythm, its top voice comes in at the
+    mark after rests, nothing comes in above, this staff has no like mark of its own there, and (a level) the staff above already
+    carries it or (an accent) the staff above strikes no note there. Then both owners fit: NARROWED {[], ids} for INFER. Where the mark
+    is printed (above or below a staff) is not itself a test (Sean 2026-12-27). NEVER decided on the staff below here; never by
+    distance; an unknown (voices not decided, no note read) counts as not holding, so the mark stays above, DECIDED.
+
+    INK OR BOX: the mark's place and spelling -- ink (`dynamic_mark`); the bar's voices -- `Q.VOICES` (stems, rests, onsets); where each
+    note and rest stands -- box (the glyph's box: where to look); "at the mark" -- the box centre within `GAP_NOTE_AT_SPACES` of the
+    mark's ink centre (a cut-off: it only narrows); what the staff above carries -- its own read marks earlier in the system (ink)."""
+    gaps = list(ev.rows(Q.DYNAMIC_IN_A_GAP))
+    system = ev.subject.at(Kind.SYSTEM)
+    below_staff = ev.subject.at(Kind.STAFF).to_key()
+    reads = []
+    for r in ev.rows(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        d = r.detail or {}
+        if d.get("kind") == "dynamic" and d.get("owner") and d.get("bbox_page_px"):
+            reads.append({"id": r.id, "spelling": str(r.value), "owner": d["owner"], "bbox": [float(v) for v in d["bbox_page_px"]],
+                          "staff_key": Subject.from_key(d["owner"]).at(Kind.STAFF).to_key()})
+    events = _gap_staff_events(ev, system)
+    cell = int(ev.subject.cell)
+    mine = [e for e in events.get(below_staff, ()) if e["cell"] == cell]
+    mine_before = [e for e in events.get(below_staff, ()) if e["cell"] == cell - 1]
+    vv = ev.verdict(Q.VOICES, subject=ev.subject)
+    streams: List[List[Dict[str, Any]]] = []
+    if vv is not None and isinstance(vv.value, dict) and int(vv.value.get("n_voices") or 0) >= 2:
+        by_key = {e["key"]: e for e in mine}
+        streams = [[by_key[k] for k in v if k in by_key] for v in (vv.value.get("voices") or ())]
+        streams = [s for s in streams if s]
+    differ = False
+    top: List[Dict[str, Any]] = []
+    if len(streams) >= 2:
+        cols = _onset_columns([(e["key"], e["cell"], e["kind"], (e["x0"], e["x1"])) for s in streams for e in s])
+        col_of = {k: i for i, c in enumerate(cols) for k in c.keys}
+        differ = len({frozenset(col_of.get(e["key"]) for e in s) for s in streams}) >= 2
+        heads_y = [(sum(e["cy"] for e in s if e["kind"] == "notehead") / max(1, sum(1 for e in s if e["kind"] == "notehead")), i)
+                   for i, s in enumerate(streams) if any(e["kind"] == "notehead" for e in s)]
+        if heads_y:
+            top = streams[min(heads_y)[1]]
+    narrowed: List[str] = []
+    facts = []
+    from .. import dynamic_mark as _dmk
+    for g in gaps:
+        d = g.detail or {}
+        bb, sp = d.get("bbox_page_px"), d.get("space_page_px")
+        if not bb or not sp or not d.get("owner"):
+            continue
+        cx = (float(bb[0]) + float(bb[2])) / 2
+        reach = GAP_NOTE_AT_SPACES * float(sp)
+        owner = Subject.from_key(d["owner"])
+        above_staff = owner.at(Kind.STAFF).to_key()
+        above = [e for e in events.get(above_staff, ()) if e["cell"] == int(owner.cell)]
+        above_before = [e for e in events.get(above_staff, ()) if e["cell"] == int(owner.cell) - 1]
+        b_at, b_in = _comes_in_at(top, mine_before, cx, reach) if top else (False, False)
+        a_at, a_in = _comes_in_at(above, above_before, cx, reach)
+        strikes = any(e["kind"] == "notehead" and abs(e["cx"] - cx) <= reach for e in above)
+        own_here = any(r["id"] != d.get("page_read_row") and r["staff_key"] == below_staff and r["spelling"] == str(g.value)
+                       and abs((r["bbox"][0] + r["bbox"][2]) / 2 - cx) <= GAP_OWN_MARK_SPACES * float(sp) for r in reads)
+        earlier = [r for r in reads if r["staff_key"] == above_staff and r["bbox"][0] < float(bb[0]) - 0.5 * float(sp)]
+        carries = max(earlier, key=lambda r: r["bbox"][0])["spelling"] if earlier else None
+        res = _dmk.gap_owner(str(g.value), differ, b_at and b_in, a_at and a_in, carries, above_strikes_here=strikes,
+                             below_has_its_own_here=own_here)
+        facts.append({"page_read_row": d.get("page_read_row"), "spelling": str(g.value), "voices_below_differ": differ,
+                      "below_top_comes_in": b_at and b_in, "above_comes_in": a_at and a_in, "above_carries": carries,
+                      "above_strikes_here": strikes, "below_has_its_own_here": own_here, "narrowed": res["narrowed"]})
+        if res["narrowed"] and d.get("page_read_row"):
+            narrowed.append(str(d["page_read_row"]))
+    if not narrowed:
+        return Ruling(value=[], reason="every_gap_dynamic_stays_above", detail={"marks": facts, "switch": _dmk.SWITCH})
+    return Ruling.narrow([Candidate(sorted(narrowed), 0.0), Candidate([], 0.0)], "a_part_comes_in_below",
+                         marks=facts, switch=_dmk.SWITCH)
