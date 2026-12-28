@@ -11133,7 +11133,7 @@ SCORE.c6.txt, truth/cmp.bra4.c6f.txt).
 - BEFORE LANDING: 56 synthetic tests of the old box join (which move 2 retires) fail ON -- retire or rewrite them; staged.check 256 vs
   main 254 (two flow-map marks a built-OFF reader carries).
 
-## LANE 2.687, ROUND 5 (filed 2026-12-28) -- THE TWO LOSSES LANDING RUN 13 FOUND: TWO VOICES A THIRD APART, AND A BOX ON THE BEAM AT A STEM'S END; THE 13 TESTS FIXED; JUDGED REPLAY ON EVERY JUDGED PAGE (CHECKPOINT 09:30: ELEVEN LOSSES TRACED, FINAL-CODE REPLAY NOT YET RUN)
+## LANE 2.687, ROUND 5 (filed 2026-12-28) -- THE TWO LOSSES LANDING RUN 13 FOUND: TWO VOICES A THIRD APART, AND A BOX ON THE BEAM AT A STEM'S END; THE 13 TESTS FIXED; JUDGED REPLAY ON EVERY JUDGED PAGE (CHECKPOINT 10:15: EVERY LOSS TRACED AND A RULE BUILT FOR EACH, FINAL-CODE REPLAY QUEUED, NOT YET RUN)
 
 Opus, isolated worktree; STAGED (GATHER `note_ink.assemble` / `note_stems.file_page`, ADJUDICATE `note_stems.head_stem_ruling`,
 `notehead_precision.adjudicate_notehead_is_not_a_notehead`); three switches still built OFF. Branch `lane-2.687` a716a9242 (merged
@@ -11157,8 +11157,9 @@ with his most tiles). Round 5 replays on every judged page of both publishers be
 **THE RULES, as a musician says them.**
 1. *Of two voices sharing a column a third apart, the upper head takes the up stem and the lower head the down stem* (page fact 2026-11-14,
    general, "Always when it is 2 voices"; a confirmed convention, so it decides, [4.7]). Read from the ink: the up stem touches no head below
-   the upper head, the down stem stands on a head below it and runs no way past the upper head. NEVER where both stems' ink runs through
-   both heads (Brahms p1 Bassoon 12 stays narrowed: a chord's stem and a voice's stem cannot be told); never a unison (both stems leave one
+   the upper head, the down stem stands on a head below it and runs no way past the upper head; where the two heads' ink runs together, the up
+   stem's own line stops at the upper head and the down stem's starts at the lower (rule I below, which replaces round 3's caution). NEVER where
+   the two lines pass each other (one head boxed twice); never a unison (both stems leave one
    head: two voices, as before); never by a weaker sign; never on rows filed before round 5 (they do not name a stem's other heads).
    `note_stems._voice_of_a_column`, reasons `the_upper_head_of_two_voices_takes_the_up_stem` / `..._lower_..._down_stem`.
 2. *A box drawn on the beam where it leaves a stem's end is the beam's ink, not a head.* GATHER takes it off the stem when every row of it
@@ -11199,21 +11200,33 @@ arms) lost items on Brahms p1 and p5. Causes, each read from the ink:
   into the next bar was refused as crossing voices the file does not have (p1 Bassoon 15 -> 16). RULE: a bar is numbered as it is written. NEVER
   where the writer does part it. `export._written_as_one_voice`, ffca57f3f.
 
-p5 re-run with A-D: wrong->right 15, unwritten->right 28, seen->right 2; right->wrong 15 -> 2, right->gone 14 -> 1, unwritten->wrong 1. Still open:
-- p5 Violin 94, staff 10 (extra G4, extra slur, the Bb4 tie): a false head box `glyph/5/1/10/7/18` on the foot of the head above and a tie's start.
-  NO RULE BUILT: two dry runs on eight pages fail. Ink where a head's body belongs (0.29 space) also takes real heads; ink reaching out from the
-  stem beside an abutting head (0.61 of a head) stands among real heads at 0.59-0.64. The gate is NOT met while this stands.
-- p5 Violin 89, the accent moves from staff 10 to staff 9: the stems of both chords are the same in both arms; cause NOT found (the saved arms
-  do not keep the articulation verdicts; `$S/r5/arm3.py` does).
-- p1 Horn 8 not traced: lane 2.707 acts on the same bar; score it again after main is merged.
+p5 re-run with A-D (before G, J, K): wrong->right 15, unwritten->right 28, seen->right 2; right->wrong 15 -> 2, right->gone 14 -> 1, unwritten->wrong 1.
+p1 with A-E (before F, G, I): wrong->right 9, unwritten->right 6; right->wrong 4, right->gone 4. The rest, traced from saved rows:
+- G. p1 Flute 12, the Bb5's tie AND the hairpin: one upright, a voice up and a voice down (D), was still one stem to the chord grouping (2.300's
+  second), so the Bb5 went to the lower voice; the tie crossed voices and the hairpin's right tip could see lower-voice notes only. RULE: two
+  stems in one line are two stems. NEVER on a line that has one free end. `note_stems.stem_name_of`, f5182ada7.
+- I. p1 Horn 8 (3 items). NOT the meter numeral: box 23 is given a stem but is never written, and dropping it leaves the notes on their printed
+  beats. The B4 (up) and the G4 a third below (down) run together in ink, each stem reaches both heads, both were narrowed, the G4 was written in
+  the upper voice and the C4 came half a beat late. RULE: the up stem's line stops at the upper head, the down stem's starts at the lower: each
+  takes its own (page fact 2026-11-14). NEVER where the two lines pass each other. Nine pages: fires on 8 Breitkopf pairs (p1 4, p14 4), 0 on
+  Litolff; it decides Bassoon 12 as Sean marked it. It REPLACES round 3's caution ([4.7]); it rests on his confirmed page fact, but its ink
+  test (where a line stops) has been seen to fire on one publisher only. f0ce10399.
+- J. p5 Violin 94, staff 10 (extra G4, extra slur, the Bb4's tie): a box on the foot of the head above, the stem, a staff line and a tie's start.
+  RULE: a box beside another head of its stem that holds less than half the ink of the page's usual filled head holds no head. Nine pages: real
+  heads 0.6 and up; fires on two boxes, 0.22 (this) and 0.27 (Litolff p1, a ledger stroke), neither a head. NEVER a hollow head or a box on a
+  stem that has one -- the first form took a printed half note on Litolff p9 (its box called black, 0.50), seen on the crop and fenced; never a
+  slice of its neighbour; never a head standing alone. `note_ink._boxes_with_less_than_half_a_head`, edda31cdd. Two earlier dry runs (body ink
+  at 0.29 space; reach from the stem) had failed on real heads.
+- K. p5 Violin 89, the accent moved from Violin II to Violin I: a "head" box on an augmentation dot, four heads from the accent, borrowed a
+  direction from a beam mate on the box join and has none on the ink join; as an unread head it silenced the accent of the chord whose stem tip it stands
+  at. RULE: a head farther off with no stem read does not silence the nearest head, whose stem is. NEVER an unread head as near as the nearest.
+  `ownership.adjudicate_articulation_owner`, edda31cdd.
 Not ours: Litolff p8 Flute 250 (3 items): unset wrote the second flute an eighth early, so a misread G6 stood on his G6 by chance; the misread
 pitches are the same in both arms. For the loss ledger.
 
-TESTS: `test_note_stems_2687.py`, 28 real places; 52 passed before F's test was added, F's test passes alone. NOT run since these commits: the
-lane's wider test set, registry and flag checks, staged.check ON. F has not been read on a page.
+PROVED ON: crops of the real places (`test_note_stems_2687.py`, 33 places, each rule with a control that fails). NOT yet on a page read: F, G, I, J, K.
 
-NEXT, on the manager's GO: (1) the resumed p1 arm (`$S/r5/jr2`, code before F) and its truth score; (2) `$S/r5/replay3.sh` (not started; point its
-arm at `arm3.py` and its PYTHONPATH at `$S/r5/code-frozen` = ffca57f3f): bra 5, 1, 4, lit 14, 7, 9 (losses and round 4's 21 gains), then bra 14, 19,
-25, 18, 16, 21, 15; (3) merge main, lit p10 both arms, p1 Horn 8; (4) the remaining Brahms pages and the Litolff ON arms on the final code.
+NEXT: `$S/r5/replay3.sh` (queued; code `$S/r5/code-frozen` = edda31cdd): bra 5, 1, lit 14, 7, 9, bra 4 (losses and the 21 gains), then bra 14, 19,
+25, 18, 16, 21, 15; merge main; lit p10 both arms; the remaining Brahms pages and the Litolff ON arms on the final code.
 At the end delete `$S/r5/` code-frozen, main-tree, jr/keep.
 
