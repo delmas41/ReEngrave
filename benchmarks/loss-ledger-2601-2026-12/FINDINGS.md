@@ -11159,3 +11159,17 @@ switch OFF. Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/l2703/r2/
 - READ (Brahms p1+2 merged slice ON, second read slot, against the saved unset arm): the exported file is byte-identical to the unset arm (every join ON there now equals today's;
   the abstain fired on Clarinet 14 alone); bar truth p1 46 wrong->wrong, 0 other moves; red 51, blue 438, notes not written 2329, all unchanged
   (p2 has no bar truth). Peak 15 GB. The lane now stands at 11 wrong->right, 0 right->wrong on the saved pages.
+
+## LANE 2.707, ROUND 1 PAGE READS (filed 2026-12-28 03:54) -- HEADER METER NUMERALS AND INK-FOUND WORDS CLAIM THEIR INK: BRAHMS p1 +27 RIGHT, RIGHT->WRONG 0 ON EVERY PAGE
+
+Results of the detached batch `/private/tmp/claude-501/s/939606582134/scratchpad/l2707/run_rest2.sh` (SUMMARY.txt, JUDGED.txt, 12-28 00:26),
+branch `lane-2.707` ebb8a0b35, switches OFF. Unset -> ON, scored against his bar truth:
+- Litolff p1: 1 wrong->right (Horns 18, an extra E5 gone); red 16->16, blue 276->274. Litolff p3, p5: byte-identical.
+- Brahms p1: 15 wrong->right, 12 unwritten->right -- Horn bar 8 (the header meter numerals no longer read as notes and rests: C4/C5
+  pitches, values, ties and the slur now his) and Cello bar 16 (an echoed word's ink no longer taken as heads: three Ab2 eighths his);
+  red 49->47, blue 388->378. Each rule alone: meter numerals +18 (Horn 8), words echo +9 (Cello 16) -- they fire on different bars.
+- Brahms p4: byte-identical.
+- Judged replay (his judged answers) on all five pages: RIGHT->WRONG 0, right->marked 0, right->not written 0; Brahms p1 one
+  marked->right (rhythm-leftover tile 3, eighth A4).
+- NOT YET: Brahms p0 (his 42 judged answers there; landing run 13 showed a lane's proof pages can miss it). 2.710 round 2 runs it for
+  both lanes in one read.
