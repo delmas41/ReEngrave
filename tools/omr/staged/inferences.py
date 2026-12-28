@@ -2937,6 +2937,10 @@ def far_chord_third_by_stem_walk(log: Log, staff: Subject) -> List[Proposal]:
     reads=(Q.ACCIDENTAL, Q.SIGN_BY_ITS_INK, Q.SIGN_BEFORE_NOTE),
     scope=Kind.STAFF,
     sideways=False,
+    # ROADMAP 2.711: its narrowing is also filed by the bounded second EVALUATE -- `respell_accidental` brought back over a staff whose key
+    # INFER filled (`fill_part_key`) or whose pitches INFER wrote (2.374 r3) -- after this rule's one pass; it is asked again over those
+    # narrowings only (`infer.choose_after_bounded_evaluate`). Before 2.711 they reached EXPORT unchosen and it raised.
+    after_bounded_evaluate=True,
     bound=(
         "It collapses a NARROWED alteration -- one `respell_accidental` left open because a sign read by its own ink stands before the note "
         "(or before an earlier note of its bar at the same letter and octave) -- to the sign's alteration, which is one of that verdict's two "
