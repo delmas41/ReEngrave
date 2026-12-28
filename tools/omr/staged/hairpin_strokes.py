@@ -571,3 +571,78 @@ def read_page(page_ink: np.ndarray, blanked: np.ndarray, staves: Sequence[Dict[s
 def overlaps(a: Sequence[float], b: Sequence[float]) -> bool:
     """two page boxes (x0, y0, x1, y1) share area."""
     return min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1])
+
+
+# ── ROUND 4: the hairpin's claim never takes another mark's ink ───────────────────────────────────────────────────────────────────────────
+# CAUSE (round 3's real GATHER read, Brahms p1 Flute bar 8, measured on the ON record's claim rows and the re-cut cell stroke maps): the strokes
+# reader reads the printed crescendo under the Flute staff (a gain: Sean, hairpin-cresc), but its upper arm runs along the underside of the
+# beam of the third eighth group and its lower arm touches a long slur below, so the cell's stroke map holds the arms, the beam and the slur as
+# ONE stroke (`cell/1/0/0/0` stroke 40, 27.6 x 3.2 spaces). The claim (`gather.gather_hairpin_claim` -> `arc_claim.claim_pixels_on`) takes
+# a stroke WHOLE once half its ink lies along the arms; 56% did, so the hairpin took the beam and the slur too. ADJUDICATE's beam rule (2.365)
+# releases a beam's ink from every claim except a hairpin trace's (the stroke map cannot tell a beam from two arms run together near the
+# point), so the beam count found its beam held, refused "no beam" honestly (rule 8), and six beamed eighths were written as quarters.
+# The ink the readout counted as "beam taken" elsewhere on p1 (8,702 px) is a different thing: hairpin arms the detector had boxed as beams,
+# which the hairpin now rightly claims back (`benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`, round 4).
+# THE RULE, as a musician says it: a hairpin's arm is a thin line opening from its point. The hairpin owns a stroke only when that stroke's ink
+# lies along its arms; ink off the arms longer than half a staff space is another mark the arm touches -- a beam (a thick straight stroke
+# joining stems), a slur, a word's letters -- and the hairpin MARKS that stroke as shared (a crossing, its own on-arm pixels counted) and never
+# takes it: the stroke is left to the beam, slur and word readers. Read from the stroke's own ink, never from a box.
+# NEVER: the arm's own soft edge or rounded end (within `hairpin_reach.WORD_ARM_BAND_SPACES` of the arm's line, the word cut's band for the
+# same edge; measured: the longest such piece on the four round-3 pages is a quarter space, Litolff p8's arm ends); never a stroke because
+# a box or a detector's class says it is a beam.
+# MEASURED (round-3 ON records, every claimed stroke of Brahms p1, p4, Litolff p8, Novello p8: 210 + 40 + 2 + 25, all re-cut box for box):
+# four strokes hold a piece off the arms of 0.75 spaces or more (Flute 8: the slur 21.6 sp and the beam 6.2 sp, thick 0.69 sp; Viola 15:
+# a slur 2.9 sp; Clarinet 73 (p4): a slur 7.2 and 3.8 sp, and a 0.75 sp blob); every other stroke's longest is 0.25 sp or none.
+#: a stroke pixel farther than this from both arms' lines is OFF the arms (`hairpin_reach.WORD_ARM_BAND_SPACES`: the arms' soft edge and the
+#: scan's wander are the arm's)
+OFF_ARMS_BAND_SP = 0.35
+#: a connected piece of off-arm ink at least this long (its longer side) is ANOTHER MARK's ink: about a letter's height and the shortest gap a
+#: beam joins; the arm's own ragged end measured a quarter space at most (above)
+OTHER_MARK_MIN_SP = 0.5
+#: ROUND 4 knob (the switch's own rule; ON with the switch)
+CLAIM_NOT_OTHER_MARKS = True
+
+
+def other_mark_piece(mask: np.ndarray, x0: int, y0: int, scale: float, cell_box: Sequence[float], up: float, segs: Sequence[Sequence[float]],
+                     spacing: float) -> Optional[Dict[str, float]]:
+    """The longest piece of one stroke's ink lying OFF a hairpin's arms, when it is another mark's (`OTHER_MARK_MIN_SP` long or more), else None.
+    `mask, x0, y0` is a `stroke_map` / `page_strokes` mask in its REDUCED frame (the `hairpin_reach.on_arms_share` frame: page px =
+    `cell_box[0] + ((x0 + x + 0.5) / scale) / up`); `segs` the arms (`hairpin_reach.arms`); `spacing` the staff space in page px. Returns
+    `{"long_sp", "thick_sp", "px"}`: the piece's longer side, its thickest single column run (a beam is thick, a slur or a letter thin), its
+    reduced-frame pixels. Pure."""
+    import cv2
+    from .hairpin_reach import dist_to_segments
+    if mask is None or getattr(mask, "size", 0) == 0 or scale <= 0 or up <= 0 or spacing <= 0 or not segs:
+        return None
+    ys, xs = np.nonzero(mask)
+    if ys.size == 0:
+        return None
+    px = float(cell_box[0]) + ((x0 + xs + 0.5) / scale) / up
+    py = float(cell_box[1]) + ((y0 + ys + 0.5) / scale) / up
+    off = dist_to_segments(px, py, segs) > OFF_ARMS_BAND_SP * spacing
+    if not off.any():
+        return None
+    rest = np.zeros(mask.shape, np.uint8)
+    rest[ys[off], xs[off]] = 1
+    n, lab, st, _c = cv2.connectedComponentsWithStats(rest, 8)
+    page_per_red = 1.0 / (scale * up)
+    best: Optional[Dict[str, float]] = None
+    for k in range(1, n):
+        long_sp = max(int(st[k][2]), int(st[k][3])) * page_per_red / spacing
+        if long_sp < OTHER_MARK_MIN_SP or (best is not None and long_sp <= best["long_sp"]):
+            continue
+        piece = lab[st[k][1]:st[k][1] + st[k][3], st[k][0]:st[k][0] + st[k][2]] == k
+        runs = 0
+        for col in piece.T:
+            d = np.diff(np.concatenate(([0], col.astype(np.int8), [0])))
+            starts, ends = np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]
+            if starts.size:
+                runs = max(runs, int((ends - starts).max()))
+        best = {"long_sp": round(long_sp, 3), "thick_sp": round(runs * page_per_red / spacing, 3), "px": int(st[k][4])}
+    return best
+
+
+def claim_refuses_other_marks() -> bool:
+    """ROUND 4: the hairpin claim leaves a stroke shared with another mark to that mark's readers -- with the switch ON only (OFF: the claim is
+    exactly today's, so the unset record is byte-identical)."""
+    return enabled() and CLAIM_NOT_OTHER_MARKS

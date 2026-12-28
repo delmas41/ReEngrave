@@ -241,3 +241,80 @@ class TestSwitch(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ── ROUND 4: the hairpin's claim never takes another mark's ink (`HS.other_mark_piece`, `arc_claim.claim_pixels_on(refuse=...)`) ─────────
+# REAL pixels (CLAUDE.md [2.7]): stroke masks of the round-3 ON records (Brahms p1, p4; Litolff p8) as the re-cut cell stroke maps hold them,
+# verified box for box against the records, with the frame to page pixels and the hairpin's own arms; cut by the round's
+# `make_fixtures_r4.py` (scratch hp2698r4/). The case that taught it: Brahms p1 Flute bar 8, where the crescendo, the beam of the third eighth
+# group and the slur below are ONE stroke and the hairpin took it (six beamed eighths written as quarters on round 3's real read).
+
+DATA_R4 = pathlib.Path(__file__).with_name("data_hairpin_strokes_2698_r4.npz")
+
+
+def _load_r4():
+    z = np.load(DATA_R4)
+    out = {}
+    for m in json.loads(str(z["meta"])):
+        n = int(np.prod(m["shape"]))
+        out[m["name"]] = (np.unpackbits(z[m["name"]])[:n].reshape(m["shape"]).astype(bool), m)
+    return out
+
+
+R4 = _load_r4()
+
+
+def _piece(name):
+    mask, m = R4[name]
+    return HS.other_mark_piece(mask, m["x0"], m["y0"], m["scale"], m["cell_box"], m["up"], m["segs"], m["spacing"])
+
+
+def _claim(name, refuse_on):
+    """`arc_claim.claim_pixels_on` on the one stroke, as `gather.gather_hairpin_claim` calls it (no other mark's box near), with or without the
+    round-4 refusal."""
+    from types import SimpleNamespace
+    from tools.omr.staged import arc_claim as AC
+    from tools.omr.staged import hairpin_reach as HR
+    mask, m = R4[name]
+    res = SimpleNamespace(masks=[(mask, m["x0"], m["y0"])], scale=m["scale"])
+    refuse = None
+    if refuse_on:
+        def refuse(i):
+            got = HS.other_mark_piece(mask, m["x0"], m["y0"], m["scale"], m["cell_box"], m["up"], m["segs"], m["spacing"])
+            return dict(got, why="ink_off_the_arms") if got else None
+    return AC.claim_pixels_on(res, m["cell_box"], m["up"], HR.on_arms_fn(m["segs"], m["bbox"], m["band"]), [], HR.ON_ARMS_SHARE_MIN, refuse=refuse)
+
+
+class TestRound4ClaimNotOtherMarks(unittest.TestCase):
+    def test_flute8_beam_and_slur_are_not_the_hairpins(self):
+        # the stroke lies more than half along the arms, so the claim took it whole; the ink off the arms is the slur (21.6 sp) and the beam
+        got = _piece("flute8_beam_slur")
+        self.assertIsNotNone(got)
+        self.assertGreater(got["long_sp"], 20.0)
+
+    def test_flute8_claim_fails_without_the_rule(self):
+        # CONTROL: without the refusal the hairpin claims the beam's stroke (round 3's loss); with it the stroke is a crossing, never taken
+        self.assertEqual([i for i, _s in _claim("flute8_beam_slur", False)["claimed"]], [0])
+        on = _claim("flute8_beam_slur", True)
+        self.assertEqual(on["claimed"], [])
+        self.assertEqual([(c["stroke"], c["box"]) for c in on["crossings"]], [(0, "ink_off_the_arms")])
+        self.assertGreater(on["crossing_own_px"], 0)        # the arm's own pixels are counted on the crossing, not dropped
+
+    def test_a_slur_joined_to_an_arm_is_not_taken(self):
+        for name in ("viola15_slur", "clar73_slur"):
+            with self.subTest(name):
+                self.assertEqual([i for i, _s in _claim(name, False)["claimed"]], [0])
+                self.assertEqual(_claim(name, True)["claimed"], [])
+
+    def test_never_the_arms_own_ink(self):
+        # NEVER: a hairpin's arms alone (a 28-space crescendo) or its rounded ends (Litolff: a quarter space off the arm's line) stay claimed
+        for name in ("flute8_neighbour_clean", "litolff_dim_ends"):
+            with self.subTest(name):
+                self.assertIsNone(_piece(name))
+                self.assertEqual([i for i, _s in _claim(name, True)["claimed"]], [0])
+
+    def test_switch_off_leaves_the_claim_as_today(self):
+        with mock.patch.dict(os.environ, {HS.ENV: ""}):
+            self.assertFalse(HS.claim_refuses_other_marks())
+        with mock.patch.dict(os.environ, {HS.ENV: "1"}):
+            self.assertTrue(HS.claim_refuses_other_marks())
