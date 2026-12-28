@@ -11188,3 +11188,16 @@ branch `lane-2.707` ebb8a0b35, switches OFF. Unset -> ON, scored against his bar
 
 - Litolff p5 Bassoon 146 p, Litolff p9 Flute 284 sf, Brahms p1 Oboe 9 p: 2.694's reader has a row covering the ink (Brahms Oboe 9: 1,689 of
   1,765 ink pixels) and the file holds no dynamic there. Read, then lost after GATHER; the stage that drops them is not traced yet.
+
+## SHARED LANDING RUN 14 REFUSED LANE 2.707 (filed 2026-12-28 09:36) -- A REAL GATHER NEVER RAN THE LANE'S STEPS; ITS PAGE READS HAD CALLED THEM FROM A SCRIPT
+
+- CAUSE (checked by the manager on `origin/lane-2.707` d49dd44ce): `OMR_GATHER_LEDGER` is ON, so GATHER's page-wide pass runs through `page_pass.run_page_pass`. The lane
+  put `gather_text_meter_claims` and `gather_text_word_echo_claims` only on the old `else` call lines of `gather.py`; neither name is in `page_pass.py`. The lane's arms
+  (`l2707/arm2707.py`) called both functions directly on rebuilt logs.
+- WHAT IT MEANS FOR THE NUMBERS: "LANE 2.707, ROUND 1 PAGE READS" and "LAST CHECK" (Brahms p1 +27 right, Litolff p1 +1, right->wrong 0) say what the claims do when
+  called, not what a gather writes. Unproved until round 2's real gathers. The manager filed them as page reads without asking how the rows were made.
+- FAST TIER, once: 2 failed, 16,165 passed. Both failures are the lane's: the driver test (`test_page_pass_2_378_s6a`), and `staged.wiring` (three details of
+  `Q.CLAIMED_AREA` read by nothing: `echo_score`, `echo_staff`, `text_standing`). Nothing was pushed.
+- THE OTHER LANES: 2.698's reader is called inside the existing hairpin read and had one real gather (Brahms p0, p1). 2.710's fill is called outside the driver and has
+  had no real gather: it must prove one before its final read. 2.687 decides after GATHER.
+- PROCESS LESSON: a GATHER lane needs one real gather with default settings that files its rows, before any count from a slice or a script is called a page read.
