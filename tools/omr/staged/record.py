@@ -3272,6 +3272,11 @@ class READERS(_Vocab):
     #: `gather.gather_meter_object` -- ROADMAP 2.177. The PAGE raster (staff-line runs left out) asked where the two stacked numerals of a
     #: printed time signature are, one column on every staff of the system.
     CV_CLAIMED_AREA = "cv_claimed_area"
+    #: `gather.gather_text_meter_claims` -- ROADMAP 2.707 (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`). The same column asked where the staves read one meter at a system's
+    #: head and the meter object claimed nothing.
+    CV_TEXT_MARKS_METER = "cv_text_marks_meter"
+    #: `gather.gather_text_word_echo_claims` -- ROADMAP 2.707. The PAGE raster (staff-line runs left out) asked which ink pieces are the letters of an echoed word.
+    CV_TEXT_MARKS_WORD = "cv_text_marks_word"
     #: `gather.gather_claimed_register` -- ROADMAP 2.181. The PAGE raster asked how much of each box's own ink lies inside a clef's or
     #: the header column's claimed area, and whether that ink is a line running on past the box (barline / bracket / brace).
     CV_CLAIMED_REGISTER = "cv_claimed_register"

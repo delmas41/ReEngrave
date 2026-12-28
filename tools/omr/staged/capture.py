@@ -1098,6 +1098,8 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     # ROADMAP 2.220: the PAGE raster, staff lines in (bare line runs left out at the head's own x).
     "CV_HEAD_INK": ("staged/gather.py", "gather_head_ink"),
     "CV_CLAIMED_AREA": ("staged/gather.py", "gather_meter_object"),
+    "CV_TEXT_MARKS_METER": ("staged/gather.py", "gather_text_meter_claims"),
+    "CV_TEXT_MARKS_WORD": ("staged/gather.py", "gather_text_word_echo_claims"),
     "CV_CLAIMED_REGISTER": ("staged/gather.py", "gather_claimed_register"),
     "CV_KEY_SIGNATURE_CLAIM": ("staged/gather.py", "gather_key_signature_claim"),
     "CV_KEY_OBJECT": ("staged/gather.py", "gather_key_object"),

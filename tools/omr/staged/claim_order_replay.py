@@ -68,7 +68,9 @@ ENV_FLAGS = "BENCH_REREAD_FLAGS"
 REREAD: Tuple[str, ...] = ("gather_barline_claim", "gather_meter_object", "gather_clef_pagewide", "gather_claimed_register",
                            "gather_key_signature_claim", "gather_key_object", "gather_clef_slot_claim",
                            # 2.378 stage 5: the word / bracket claims (one reader, `gather_page_claims`) and the page arc reader, both on the page map the replay builds
-                           "gather_page_claims", "gather_page_arcs")
+                           "gather_page_claims", "gather_page_arcs",
+                           # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK): rows and the page raster only
+                           "gather_text_meter_claims", "gather_text_word_echo_claims")
 _ID = re.compile(r"\b(?:obs|abs|ver):\d+\b")
 
 

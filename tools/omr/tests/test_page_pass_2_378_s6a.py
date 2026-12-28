@@ -181,6 +181,19 @@ class TestTheDriversCallsAreTheCallLines:
                 assert on == off, (own, early, [(a, b) for a, b in zip(on, off) if a != b][:1])
         assert {c[0] for c in off} >= set(PP.CALLS)                                  # positive control: every step the driver lists was reached by the run
 
+    def test_no_reader_is_called_only_on_the_old_call_lines(self, monkeypatch):
+        """ROADMAP 2.707 round 2 (the fault shared landing run 14 found): a reader added to the `else` call lines alone is run by no default gather. Every reader the call lines make with
+        the driver OFF is made with it ON, for both header orders, and names itself when it is not."""
+        for own in (False, True):
+            off = {c[0] for c in _recorded_gather(monkeypatch, ledger=False, own_ink=own)}
+            on = {c[0] for c in _recorded_gather(monkeypatch, ledger=True, early=True, own_ink=own)}
+            assert not off - on, "on the old call lines only, so no default gather runs it (add it to page_pass.CALLS and claim_order.CLAIM_ORDER): %s" % sorted(off - on)
+
+    def test_every_call_the_driver_lists_has_a_place_in_the_plan(self, monkeypatch):
+        """ROADMAP 2.707 round 2: an entry in `CALLS` with no claimant in `CLAIM_ORDER` and no `FIND_PLACE` is never run, and nothing else says so."""
+        monkeypatch.setenv("OMR_BRACKET_OWN_INK", "1")                               # the bracket's own step is in the plan only with its flag ON (the default)
+        assert not set(PP.CALLS) - set(PP.plan())
+
     def test_the_check_fails_when_an_argument_is_planted_wrong(self, monkeypatch):
         off = _recorded_gather(monkeypatch, ledger=False)
         wrong = _recorded_gather(monkeypatch, ledger=True, planted={"gather_page_stems": lambda c: PP._m("page_stems", "gather_page_stems")(
