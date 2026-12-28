@@ -318,6 +318,24 @@ def test_a_unison_head_in_a_two_voice_bar_is_two_voices(cases, monkeypatch):
     assert got["outcome"] == "narrowed" and got["reason"] == "unison_two_voices" and sorted(got["voices"].values()) == ["down", "up"]
 
 
+def test_the_second_stem_of_one_head_is_never_taken_for_the_other_stems_flag(cases, monkeypatch):
+    """Round 4.  Full-size Litolff page 7, Oboe bar 242 (his 243, "F5/8 Ab5/8*3 || F5/8 Ab5/8*3"): the F5 eighth of both oboes is one head
+    with a stem up and a stem down, each with its own flag.  The down stem's flag curls back up to the head and meets the up stem; round 3
+    filed the up stem as that flag's tail, the head kept the down stem alone, the upper voice lost its F5 and the tie from bar 241.  A flag
+    hangs from its stem's free end and curls back toward the head; an upright that leaves the head the OTHER way, as far as a stem's free end
+    runs, is the other voice's stem.  Fails when the up stem is held as a flag, or the head is not two voices.  (The flag tails that ARE
+    tails -- Litolff page 3 Clarinet bar 110, Brahms page 4 Bassoon bar 71 -- stay set aside: the test above.)"""
+    case = cases["litolff_p7_oboes_242_unison_flags"]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    row, _refused = _at(log, case["focus"])
+    assert row is not None and len(row.detail["joins"]) == 2, None if row is None else [(j["stem"], j["side"], j["free"]) for j in row.detail["joins"]]
+    got = _ruling(log, case["focus"])
+    assert got["outcome"] == "narrowed" and got["reason"] == "unison_two_voices" and sorted(got["voices"].values()) == ["down", "up"]
+    flagged = [r for r in log.rows(Q.NOTE_STEM, Subject.from_key("page/7")) if (r.detail or {}).get("tip", {}).get("kind") == "flag"
+               and case["focus"] in [h["key"] for h in r.detail["heads"]]]
+    assert flagged, "the down stem keeps its own flag"
+
+
 def test_no_stem_ink_at_a_head_is_an_abstention_never_a_value(cases, monkeypatch):
     """CLAUDE [2.8].  Fails when a head no stem's ink touches gets anything but an abstention from GATHER and from the rule -- and when the
     rule answers for a box the reader filed no row for."""

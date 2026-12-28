@@ -834,6 +834,11 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
     # touches its own head, and its tail is a thin upright that touches the head on the other side.  An upright whose ink lies inside the
     # hook of another stem, and whose every head is that stem's too, is that stem's flag: it is filed so (`held="flag_of:<stem>"`) and
     # carries no head.  Never an upright with a head of its own (the next note's stem, which a flag may touch).
+    # ROUND 4: NEVER AN UPRIGHT THAT RUNS ON PAST ITS HEADS AWAY FROM THE FLAG AS FAR AS A STEM'S FREE END DOES (`PAST_HEAD_SP`).  A flag hangs
+    # from its stem's free end and curls back toward the head: its tail lies between the head and that end.  An upright that leaves the head
+    # the OTHER way is the second stem of one head -- two voices on one head (page fact, Sean 2026-10-10), each stem with its own flag.  Full-size
+    # Litolff page 7, Oboe bar 242: the F5 eighth of both oboes, a stem up and a stem down, each flagged; the down stem's flag curls up to the
+    # head, its hook met the up stem, and the up stem was filed as that flag's tail -- the F5 lost its upper voice and the tie from bar 241.
     by_stroke = {n_.stroke: n_ for n_ in notes}
     for n_ in list(notes):
         mine = {h_["key"] for h_ in n_.heads}
@@ -842,6 +847,12 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
                 m_ = by_stroke.get(o)
                 if m_ is None or m_ is n_ or not {h_["key"] for h_ in m_.heads} <= mine:
                     continue
+                so_ = page.strokes[o]
+                sp_o = page.space_at(so_.xc, (so_.y0 + so_.y1) / 2.0)
+                if n_.free == "bottom" and min(h_["box"][1] for h_ in m_.heads) - so_.y0 >= PAST_HEAD_SP * sp_o:
+                    continue        # the flag hangs below; this upright stands up past the head: the other voice's stem
+                if n_.free == "top" and so_.y1 - max(h_["box"][3] for h_ in m_.heads) >= PAST_HEAD_SP * sp_o:
+                    continue        # the flag hangs above; this upright runs down past the head: the other voice's stem
                 page.strokes[o].held = "flag_of:%d" % n_.stroke
                 page.strokes[o].heads = []
                 notes.remove(m_)
