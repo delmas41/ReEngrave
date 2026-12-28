@@ -322,6 +322,15 @@ def _sharp_uprights_too_short_enabled() -> bool:
 SHARP_UPRIGHTS_TOO_SHORT_SWITCH = Switch("OMR_SHARP_UPRIGHTS_TOO_SHORT", _sharp_uprights_too_short_enabled)
 
 
+def _one_dynamic_read_whole_enabled() -> bool:
+    """ROADMAP 2.694: `OMR_ONE_DYNAMIC_READ_WHOLE` (ON since landing run 13, a deny-list), read where it is defined, `dynamic_mark.enabled`."""
+    from . import dynamic_mark as _DMK
+    return _DMK.enabled()
+
+
+ONE_DYNAMIC_READ_WHOLE_SWITCH = Switch("OMR_ONE_DYNAMIC_READ_WHOLE", _one_dynamic_read_whole_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -430,6 +439,9 @@ class Inference(str, Enum):
     #: ROADMAP 2.690 rule 3. An alteration EVALUATE left NARROWED between the sharp a boxed sign's strokes named on two level uprights
     #: shorter than a sharp's and the other sign the detector names, collapsed to the latter. Written GUESSED (blue), both spellings carried.
     CHOOSE_SHARP_UPRIGHTS_TOO_SHORT = "choose_sharp_uprights_too_short"
+    #: ROADMAP 2.694. A dynamic printed in the gap between two staves, which ADJUDICATE left NARROWED between the staff above and the top
+    #: voice of the bar below, given to the top voice of the bar below (Sean 2026-12-26). Written GUESSED (blue), both owners carried.
+    GAP_DYNAMIC_TO_THE_PART_COMING_IN = "gap_dynamic_to_the_part_coming_in"
 
 
 #: The only prior states an inference may speak into.
@@ -523,6 +535,12 @@ class Rule:
     #: one decision. Default `INFER_SWITCH`, so a rule that says nothing
     #: keeps the stage-wide flag it has always had.
     switch: Switch = INFER_SWITCH
+    #: ⚠️ ROADMAP 2.711. Declares that this rule's own NARROWING -- the one it
+    #: chooses within -- can be FILED BY THE BOUNDED SECOND EVALUATE
+    #: (`evaluate.run_over`), after this stage has run once: then
+    #: `choose_after_bounded_evaluate` asks the rule again, over those
+    #: narrowings and nothing else. False for every rule that says nothing.
+    after_bounded_evaluate: bool = False
 
 
 RULES: List[Rule] = []
@@ -531,7 +549,7 @@ RULES: List[Rule] = []
 def rule(*, inference: Inference, target: str, reads: Sequence[str],
          scope: Kind, bound: str, sideways: bool,
          why_witnesses_are_independent: str, stub: bool = False,
-         switch: Switch = INFER_SWITCH):
+         switch: Switch = INFER_SWITCH, after_bounded_evaluate: bool = False):
     """Register an inference rule."""
     if target not in Q.all():
         raise ValueError(f"{target!r} is not a known quantity")
@@ -542,7 +560,7 @@ def rule(*, inference: Inference, target: str, reads: Sequence[str],
     def wrap(fn):
         RULES.append(Rule(inference, target, tuple(reads), scope, fn, bound,
                           sideways, why_witnesses_are_independent, True, stub,
-                          switch))
+                          switch, after_bounded_evaluate))
         return fn
 
     return wrap
@@ -854,6 +872,51 @@ def run(log: Log, evaluated: Any, *, progress: bool = False) -> Report:
         report.reach.setdefault(r.inference.value, {})["inferred"] = produced
         if progress:
             print(f"  infer {r.inference.value}: {produced} inferred")
+    return report
+
+
+def choose_after_bounded_evaluate(log: Log, filed: Sequence[Verdict], report: Optional[Report], *,
+                                  progress: bool = False) -> Optional[Report]:
+    """ROADMAP 2.711: the rules that declare `after_bounded_evaluate`, asked ONCE more -- over the NARROWINGS the bounded second
+    EVALUATE (`evaluate.run_over`) filed after this stage's one pass, and nothing else.
+
+    THE CAUSE IT ANSWERS (STAGED; full-size Litolff PDF p10, system 1, Fagotti, bar 1, a half-note E with a natural before it): the
+    staff's key was not read, so INFER's `fill_part_key` filled it (three flats, the document's key). Only then could `run_over` bring
+    `respell_accidental` over the staff -- and with a sign read by its ink before the E and left open, 2.669 rule 1 makes EVALUATE go
+    silent there: NARROWED between the key's E-flat and the sign's E-natural. `choose_signed_spelling` had already run; nothing chose,
+    and EXPORT raised (it never argmaxes a narrowing). A key a guess filled is still the key in force, and a sign read before the note
+    still stands before it: the choice is the same rule's, labelled, between the same two candidates EVALUATE kept.
+
+    ⚠️ THE BOUND. A proposal is admitted only where the subject's STANDING verdict of the rule's target is one of `filed` (so it was
+    filed by the bounded pass -- a narrowing the first INFER pass never saw) and is NARROWED; everything `_admit` guards still holds
+    (one of the narrowing's own candidates, never over a DECIDED verdict). Nothing here is followed by another EVALUATE pass: a
+    consequence of THIS choice is not reached, as `run_over`'s own of an inference's is not -- no fixpoint, one pass each.
+    Returns `report` (created if None) with these verdicts appended to `inferred` and the count under the rule's reach as
+    `inferred_after_bounded_evaluate`; returns `report` untouched -- and creates nothing -- where no declared rule has a narrowing to
+    choose, so a page without one is unchanged in every byte."""
+    narrowed = {v.id for v in filed if v.outcome is Outcome.NARROWED}
+    declared = [r for r in RULES if r.after_bounded_evaluate and not r.stub and r.switch()]
+    if not narrowed or not declared:
+        return report
+    want = [r for r in declared if any(v.quantity == r.target for v in filed if v.id in narrowed)]
+    if not want:
+        return report
+    if not log.frozen:
+        raise LogNotFrozen("INFER (after the bounded EVALUATE) was handed a log still open for measurement.")
+    if report is None:
+        report = Report()
+    for r in want:
+        produced = 0
+        for subject in log.subjects(r.scope):
+            for p in r.fn(log, subject):
+                cur = log.verdict(r.target, p.subject)
+                if cur is None or cur.id not in narrowed:
+                    continue            # not a narrowing the bounded pass filed: the first pass already had its say
+                if _admit(log, r, p, report) is not None:
+                    produced += 1
+        report.reach.setdefault(r.inference.value, {})["inferred_after_bounded_evaluate"] = produced
+        if progress:
+            print(f"  infer {r.inference.value} (after the bounded EVALUATE): {produced} inferred")
     return report
 
 

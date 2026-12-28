@@ -6,7 +6,7 @@
 
 ## Summary
 
-1. **731 rule exits** are sorted (709 declared reasons on 70 decisions, less 70 positive exits and 70 stubs, plus 41 EVALUATE/INFER/post-pass rules and 121 guard modules): **205 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **189 OTHER** (D), **215 UNSURE** (U).
+1. **736 rule exits** are sorted (712 declared reasons on 71 decisions, less 70 positive exits and 71 stubs, plus 42 EVALUATE/INFER/post-pass rules and 123 guard modules): **209 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **190 OTHER** (D), **215 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
@@ -231,6 +231,8 @@ Positive exits (the rule answered; not counted as rules): `adjudicate_arc_is_not
 | a human's box verdict | A | - | `adjudicate_dynamic_is_not_a_dynamic` (family_precision): `human_not_a_symbol`, `human_other_staff` | 0 / 0 | 0 / 0 | Sean's stage-review verdict (3.4) | kept |
 | a dynamic belongs to one staff band | A | 73% of letters stand in their staff's band, 24% in the band above: ownership is by the band | `adjudicate_dynamic` (text): `owned_elsewhere` | 113 / 356 | 74 / 113 | dynamic ownership measurement (18 pages, 9 publishers) | kept |
 | letters do not spell a word | D:honesty | - | `adjudicate_dynamic` (text): `unspellable`, `no_page_frame`, `reader_unavailable` | 36 / 79 | 29 / 29 | CLAUDE rule 8 | kept |
+| a dynamic between two staves stays with the staff above | A | it sits under the staff it belongs to unless the bar below holds two voices and every other test points below; an unknown counts as not holding | `adjudicate_dynamic_gap_owner` (text): `every_gap_dynamic_stays_above` | 0 / 0 | 0 / 0 | Sean 2026-10-09; 2026-12-26; 2026-12-27 (ROADMAP 2.694) | ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE) |
+| a gap dynamic over a part coming in below is left open between the two staves | A | two voices of different rhythm below, its top voice comes in at the mark after rests, nothing comes in above, no like mark of its own there, and the staff above already carries that level (an accent: strikes no note there) | `adjudicate_dynamic_gap_owner` (text): `a_part_comes_in_below` | 0 / 0 | 0 / 0 | Sean 2026-12-26 (top voice of the measure below; you only add one if it changes); 2026-12-27 (an sf follows the same tests) (ROADMAP 2.694) | ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE) |
 | a dynamic starts on a note | A | if on a note it starts there; between notes it affects the next | `adjudicate_dynamic_anchor` (text): `anchored`, `some_marks_unanchored`, `no_marks` | 331 / 691 | 172 / 199 | Sean 2026-10-09 | kept |
 | word not accepted | D:honesty | - | `adjudicate_direction` (text): `reader_unavailable`, `out_of_scope`, `no_detections`, `held_back` | 1 / 3 | 0 / 1 | CLAUDE rule 8 | kept |
 | bar number unread | D:honesty | - | `adjudicate_printed_bar_number` (text): `no_reading`, `not_numeric`, `ambiguous_multiple_readings` | 4 / 21 | 1 / 4 | CLAUDE rule 8 | kept |
@@ -354,6 +356,7 @@ What a settled fact FORCES (EVALUATE), what is merely MOST LIKELY and written bl
 | INFER | choose_sign_two_readings | D:infer | the sign two other readings share, of a sign its readers name two ways (blue) | `inferences.choose_sign_two_readings` (-> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 1 | landed 12-27 (OMR_SIGN_TWO_READINGS, default ON) |
 | INFER | choose_flat_bowl_too_tall | D:infer | the detector's sign for a flat whose bowl is taller than a flat's (blue) | `inferences.choose_flat_bowl_too_tall` (-> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 2 | landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON) |
 | INFER | choose_sharp_uprights_too_short | D:infer | the detector's sign for a sharp whose uprights are shorter than a sharp's (blue) | `inferences.choose_sharp_uprights_too_short` (-> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 3 | landed 12-27 (OMR_SHARP_UPRIGHTS_TOO_SHORT, default ON) |
+| INFER | gap_dynamic_to_the_part_coming_in | D:infer | a dynamic between two staves left open between them goes to the top voice of the bar below (blue, both owners carried) | `inferences.gap_dynamic_to_the_part_coming_in` (-> dynamic_gap_owner) | 0 / 0 | 0 / 0 | ROADMAP 2.694; Sean 2026-12-26 ("it belongs to the top voice of the measure below") | ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE) |
 | ADJUDICATE post-pass | reconcile_group_owners | C | one printed mark boxed twice has ONE owner: the copy in the owner's cell decides | `adjudicate.run -> reconcile_group_owners` | 6 / 12 | 0 / 7 | ROADMAP 2.58b (flag OMR_MARK_GROUPS) | retires with 2.205 |
 | ADJUDICATE post-pass | reconcile_articulation_twins | C | one printed articulation, two owners: the loser is dropped, never relocated | `adjudicate.run -> reconcile_articulation_twins` | 0 / 9 | 0 / 3 | Sean 2026-10-11 (2.12m) | retires with 2.205 |
 | ADJUDICATE post-pass | reconcile_dot_owners | C | a dot's owner is its note's owner | `adjudicate.run -> reconcile_dot_owners` | 0 / 356 | 0 / 95 | ROADMAP 2.59 (flag OFF) | retires with 2.205 |
@@ -392,6 +395,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `detector_views.py` | D:gather | the detector looks at each symbol family at its own size | Sean 2026-10-19 (2.172) | kept |
 | `dyad_head_rescue.py` | U | NOT YET CLASSIFIED | - | open |
 | `dynamic_letters_ink.py` | U | NOT YET CLASSIFIED | - | open |
+| `dynamic_mark.py` | A | one printed dynamic read once, whole, from its own ink (which pieces are one mark, its f / p strokes at the page's own letter sizes, the small letter before an f, a word of type beside it), filed once per mark on the page-wide pass with its level and the staves of the gap it stands in; the gap rule as a pure function | ROADMAP 2.694; Sean 2026-10-09, 2026-12-26, 2026-12-27 | ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE) |
 | `dynamic_page_read.py` | U | NOT YET CLASSIFIED | - | open |
 | `export_unison.py` | A | EXPORT of a unison head as two notes | Sean 2026-10-19 (2.175) | kept |
 | `far_chord_stem_walk.py` | U | NOT YET CLASSIFIED | - | open |
@@ -469,6 +473,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `stroke_map.py` | U | NOT YET CLASSIFIED | - | open |
 | `symbol_size.py` | U | NOT YET CLASSIFIED | - | open |
 | `tie_or_slur_by_ink.py` | U | NOT YET CLASSIFIED | - | open |
+| `traced_slur_at_beats.py` | A | a curve the page reader traced that the binder wrote as no slur is written as a plain slur from the note at its left tip's beat to the note at its right tip's beat, each tip measured to the heads' own ink; never a tie's place, never a stroke that does not bend, never a piece of a longer curve, never twice on two beats (pure helpers for `export._traced_slurs_at_beats`) | ROADMAP 2.709 (flag OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS, ON) | kept |
 | `tremolo_note.py` | A | a tremolo slash bound by ink to the note its stem grows from and written as the repeat it means (pure helpers for `adjudicate_tremolo_binding` and the exporter) | ROADMAP 2.458 (flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, OFF) | kept |
 | `word_admission.py` | U | NOT YET CLASSIFIED | - | open |
 | `word_ink.py` | U | NOT YET CLASSIFIED | - | open |

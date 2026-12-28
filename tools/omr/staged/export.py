@@ -67,6 +67,7 @@ from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
 from . import head_place_ink as _hpi_words
 from . import arc_seen_not_joined as _arc_seen     # ROADMAP 2.621 (ON): an arc we see is drawn blue where we cannot join it
+from . import traced_slur_at_beats as _tsb       # ROADMAP 2.709 (ON): a traced slur the binder left unwritten or open is written at its beats
 from . import not_dropped as _not_dropped        # ROADMAP 2.594: the switches (default ON since 2026-12-17) of 'nothing we had in hand is dropped without a trace'
 # ⚠️ Imported as a bare module name, not through the dotted module path:
 # `wiring.details` matches a detail key by bare substring, and a dot followed
@@ -6191,10 +6192,83 @@ def _page_bound_slurs(rec: Record, pa_plan: Optional[Dict[str, Any]]) -> Dict[st
 
 
 def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of: Dict[int, int], have: set, written: set,
-                           counters: Dict[str, int], rec: Optional[Record] = None, halves: Optional[List[Dict[str, Any]]] = None) -> List[tuple]:
+                           counters: Dict[str, int], rec: Optional[Record] = None, halves: Optional[List[Dict[str, Any]]] = None,
+                           beat: Optional[Dict[str, Dict[str, Any]]] = None, part_i: Optional[int] = None,
+                           dropped: Optional[Dict[str, int]] = None) -> List[tuple]:
     """This part's slur spans for the page-bound curves whose two heads are both in the part (`_paired_spans`' shape, keyed by page x like
     `_anchored_slur_spans`). A curve is written ONCE (`written` holds its key across parts); two heads in two voices are counted, never
-    written (MusicXML pairs a slur within a voice)."""
+    written (MusicXML pairs a slur within a voice).
+
+    ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, ON; `beat` empty or None: nothing below changes): `beat` holds the curves
+    `_traced_slurs_at_beats` decided at their beats, for the part `part_i`. They are written AFTER every curve the binder bound (they only fill),
+    each on the first pair of its beats' notes in one voice, nearest its tips first; NEVER where the file already writes a slur from one beat to
+    the other (box spans and the binder's, by the file's notes), never in two voices. A kind-unread curve refused here goes back to its red arc."""
+    out = _page_bound_slur_spans_binder(measures, bound, voice_of, have, written, counters, rec=rec, halves=halves)
+    if beat and part_i is not None:
+        out = out + _traced_slur_spans_at_beats(measures, bound, voice_of, have, written, counters, out, beat, part_i, dropped, rec=rec,
+                                                halves=halves)
+    return out
+
+
+def _traced_slur_spans_at_beats(measures, bound: Dict[str, Dict[str, Any]], voice_of: Dict[int, int], have: set, written: set,
+                                counters: Dict[str, int], out: List[tuple], beat: Dict[str, Dict[str, Any]], part_i: int,
+                                dropped: Optional[Dict[str, int]], rec: Optional[Record] = None,
+                                halves: Optional[List[Dict[str, Any]]] = None) -> List[tuple]:
+    """ROADMAP 2.709: this part's spans for the curves decided at their beats (`_page_bound_slur_spans`' docstring states the rule)."""
+    index: Dict[str, Tuple[int, Dict[str, Any]]] = {}
+    for m_idx, m in enumerate(measures):
+        for det in m["detections"] or ():
+            key = det.get("glyph")
+            if key and det.get("category") == "notehead":
+                index.setdefault(str(key), (m_idx, det))
+    pairs = {(a, b) for a, b in have} | {(id(s[2]), id(s[3])) for s in out}
+    new: List[tuple] = []
+    back: Dict[str, Dict[str, Any]] = {}
+    for curve, c in sorted(beat.items()):
+        if c.get("part") != part_i or curve in written:
+            continue
+        d = c["beat"]
+        sb = {id(index[g][1]) for g in d["start_beat"] if g in index}
+        tb = {id(index[g][1]) for g in d["stop_beat"] if g in index}
+        why = _tsb.refused_at_write(sb, tb, pairs, have, bool(d.get("kept_witness")))
+        if why is None:
+            why = _tsb.NO_PAIR_IN_ONE_VOICE
+            for ga in d["starts"]:
+                if ga not in index:
+                    continue
+                for gb in d["stops"]:
+                    if gb not in index:
+                        continue
+                    (sm, first), (tm, last) = index[ga], index[gb]
+                    xa, xz = _head_x_centre(first), _head_x_centre(last)
+                    if xa is None or xz is None or not _slur_in_one_voice(voice_of, first, last):
+                        continue
+                    if (sm, xa) > (tm, xz):
+                        (sm, xa, first), (tm, xz, last) = (tm, xz, last), (sm, xa, first)
+                    new.append(((sm, xa), (tm, xz), first, last))
+                    pairs.add((id(first), id(last)))
+                    written.add(curve)
+                    first.setdefault("slur_run_of", {})[id(last)] = str(curve)[len("page_arc/"):]
+                    counters["traced_slur_at_beats_written"] += 1
+                    why = None
+                    break
+                if why is None:
+                    break
+        if why is not None:
+            if dropped is not None:
+                dropped[_tsb.COUNT_PREFIX + why] += 1
+            if c.get("was") is not None:
+                back[curve] = c["was"]                 # its red arc stands, written the binder's way below and in later parts
+    if back:
+        bound.update(back)
+        new = new + _page_bound_slur_spans_binder(measures, back, voice_of, have | pairs, written, counters, rec=rec, halves=halves)
+    return new
+
+
+def _page_bound_slur_spans_binder(measures, bound: Dict[str, Dict[str, Any]], voice_of: Dict[int, int], have: set, written: set,
+                                  counters: Dict[str, int], rec: Optional[Record] = None,
+                                  halves: Optional[List[Dict[str, Any]]] = None) -> List[tuple]:
+    """The page-bound curves the binder (and the detector's bound curves) joined: `_page_bound_slur_spans`' body before ROADMAP 2.709."""
     index: Dict[str, Tuple[int, Dict[str, Any]]] = {}
     for m_idx, m in enumerate(measures):
         for det in m["detections"] or ():
@@ -6313,6 +6387,8 @@ def _across_system_spans(rec: Record, part: Sequence[StaffRun], measures, breaks
     candidates is not written (`arc_across_systems_ambiguous`). A TIE only where the two notes are written at one pitch AND one rounded staff position
     (page-facts: same pitch is read from position) and no note of the voice follows the first in its run or precedes the second in its own; anything
     else is a slur. A note that already starts or ends a span of the part, or two notes in two voices, is counted and not written."""
+    if _page_arc_bind.system_end_join_by_ink_enabled():
+        _system_end_note_ink(rec)          # ROADMAP 2.703: the record's note ink, once, for the joins below
     index: Dict[str, Tuple[int, Dict[str, Any]]] = {}
     for m_idx, m in enumerate(measures):
         for det in m["detections"] or ():
@@ -6416,6 +6492,12 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
     the next run of its part ends at that run's first note of its voice. `(slur_span, None)` -- the arc drawn with its kind unread (dashed, the words) --
     `(None, tie_span)`, or `(None, None)` with the refusal counted (`edge_to_first_note_<why>`). Every value: the notes are the record's written heads
     (their boxes name them), their places the place reader's (`positions`, read from the head's ink), the part the instrument."""
+    by_ink = _page_arc_bind.system_end_join_by_ink_enabled()
+    if by_ink:
+        got = _edge_to_next_first_note_by_ink(c, ma, r, index, voice_of, taken, measures, first_m, last_m, counters, held=held)
+        if got is not _INK_JOIN_ABSTAINS:
+            return got
+        by_ink = False          # ROADMAP 2.703 r2: the ink join abstains (another part's note may stand after the leaving note) -- today's reading answers
     def cnt(why):
         counters["edge_to_first_note_" + why] += 1
         return None, None
@@ -6452,7 +6534,7 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
     if not ((pb_ == pa_ and sb_ == sa_ + 1) or (pb_ == pa_ + 1 and sb_ == 0)):
         return cnt("partner_page_not_in_record")
     item = lambda d: {"key": str(d.get("glyph")), "pos": positions.get(str(d.get("glyph"))), "pitch": d.get("pitch")}          # noqa: E731
-    dec = _page_arc_bind.edge_to_first_note(item(first), [item(d) for d in leave_chord], [item(d) for d in next_chord])
+    dec = _page_arc_bind.edge_to_first_note(item(first), [item(d) for d in leave_chord], [item(d) for d in next_chord], by_ink=by_ink)
     if "refused" in dec:
         return cnt(dec["refused"])
     last = next(d for d in next_chord if str(d.get("glyph")) == dec["to"])
@@ -6477,10 +6559,270 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
     return span, None
 
 
+#: ROADMAP 2.703 r2: returned by the ink join where it ABSTAINS -- a note of the staff stands after the leaving note (or between the two notes) and the
+#: ink does not read whose it is: on a staff two players share, one holds a tied note while the other moves on (Brahms p1 Clarinets bar 14: Clarinet II's
+#: E-flat, stem down, held and tied over the system end while Clarinet I's two notes, stems up, follow it). The ink join then neither refuses nor turns a
+#: tie into a slur; today's reading, which separates the notes by voice, answers. Counted `..._by_ink_abstains_another_part_*`.
+_INK_JOIN_ABSTAINS = ("abstains",)
+
+#: ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, ON since landing run 13): the record's note ink for the join across a system end, set by `_across_system_spans`
+#: once per record (`_system_end_note_ink`); `{"rec": id, "ink": {glyph key: {"note", "x"}}}`.
+_SYSTEM_END_INK: Dict[str, Any] = {"rec": None, "ink": None}
+
+
+def _system_end_note_ink(rec: Record) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.703: per notehead glyph key, `{"note": (page, note id), "x": (x0, x1) | None}` -- the NOTE is the heads one stem's ink touches
+    (`arc_open_end.notes_of_page`, the construction ADJUDICATE's `ownership._open_end_notes` uses: the head claims' own strokes and the notehead boxes
+    no claim holds; the box is where to look, the ink decides), `x` the page-x extent of the head's OWN ink strokes (`Q.PAGE_STROKE` the head owns),
+    None where the head has no ink of its own. Memoised per record."""
+    if rec is None:
+        _SYSTEM_END_INK["rec"], _SYSTEM_END_INK["ink"] = None, {}
+        return {}
+    if _SYSTEM_END_INK["rec"] == id(rec) and _SYSTEM_END_INK["ink"] is not None:
+        return _SYSTEM_END_INK["ink"]
+    from . import arc_open_end as _aoe
+    pages: Dict[int, Dict[str, Any]] = collections.defaultdict(lambda: {"heads": [], "strokes": {}, "gbox": {}})
+    for o in rec.obs_of(Q.CLAIMED_AREA):
+        sub = str(o.get("subject") or "")
+        dd = o.get("detail") or {}
+        if not sub.startswith("page/") or dd.get("standing", "READ") != "READ":
+            continue
+        if dd.get("owner") == "head" and dd.get("page_strokes") and dd.get("members"):
+            pages[int(sub.split("/")[1])]["heads"].append({"strokes": [int(v) for v in dd["page_strokes"]], "members": [str(k) for k in dd["members"]],
+                                                             "rep": dd.get("rep"), "box": dd.get("oval")})
+    for o in rec.obs_of(Q.PAGE_STROKE):
+        sub = str(o.get("subject") or "")
+        dd = o.get("detail") or {}
+        if not sub.startswith("page/") or dd.get("ordinal") is None or not dd.get("bbox_page_px"):
+            continue
+        pages[int(sub.split("/")[1])]["strokes"][int(dd["ordinal"])] = {
+            "kind": o.get("value"), "box": [float(v) for v in dd["bbox_page_px"]], "touches": dd.get("touches") or (),
+            "thickness": float(dd.get("thickness_spaces") or 0.0), "component": dd.get("component")}
+    for o in rec.obs_of(Q.GLYPH_BOX):
+        dd = o.get("detail") or {}
+        bb = dd.get("bbox_page_px")
+        sub = str(o.get("subject") or "")
+        if dd.get("category") == "notehead" and bb and len(bb) == 4 and sub.startswith("glyph/"):
+            pages[int(sub.split("/")[1])]["gbox"][sub] = [float(v) for v in bb]
+    out: Dict[str, Dict[str, Any]] = {}
+    for pg, P in pages.items():
+        heads, gbox = P["heads"], P["gbox"]
+        claimed = {k for h in heads for k in h["members"]}
+        for h in heads:
+            bs = [bb for bb in [h.get("box")] + [gbox.get(k) for k in h["members"]] if bb]
+            h["box"] = [min(x[0] for x in bs), min(x[1] for x in bs), max(x[2] for x in bs), max(x[3] for x in bs)] if bs else None
+        heads = [h for h in heads if h["box"]]
+        for k, bb in sorted(gbox.items()):
+            if k not in claimed:
+                heads.append({"strokes": [], "members": [k], "rep": k, "box": bb})
+        if not P["strokes"] or not heads:
+            continue
+        notes = _aoe.notes_of_page(P["strokes"], heads)
+        ext: Dict[int, List[float]] = {}
+        for o_, who in notes["owner"].items():
+            s_ = P["strokes"].get(o_)
+            if s_ is None:
+                continue
+            for i in who:
+                b_ = s_["box"]
+                ext[i] = [b_[0], b_[2]] if i not in ext else [min(ext[i][0], b_[0]), max(ext[i][1], b_[2])]
+        for i, h in enumerate(notes["heads"]):
+            nid = notes["note_of_head"].get(i)
+            for k in h.get("members") or ():
+                out.setdefault(str(k), {"note": (pg, nid), "x": tuple(ext[i]) if i in ext else None})
+    _SYSTEM_END_INK["rec"], _SYSTEM_END_INK["ink"] = id(rec), out
+    return out
+
+
+def _system_end_run_heads(measures, first_m, last_m, rr) -> List[Tuple[int, Dict[str, Any]]]:
+    """ROADMAP 2.703: `(bar, detection)` for every written head of run `rr` of the part (a unison's second box is not a second head)."""
+    return [(m, d) for m in range(first_m[rr], last_m[rr] + 1) for d in (measures[m]["detections"] or ())
+            if d.get("category") == "notehead" and not d.get("unison_twin") and d.get("glyph")]
+
+
+def _system_end_note_of(ink: Dict[str, Dict[str, Any]], d: Dict[str, Any]) -> Tuple[Any, Optional[Tuple[float, float]]]:
+    """ROADMAP 2.703: `(note, (x0, x1))` of a written head by its ink: its page note (the heads on its stem), its own ink's extent along the line.
+    A head the ink map does not hold is its own note with no extent."""
+    e = ink.get(str(d.get("glyph")))
+    if e is None or e.get("note") is None:
+        return ("box", str(d.get("glyph"))), None
+    return e["note"], e.get("x")
+
+
+def _system_end_chord(ink, heads, d) -> Tuple[List[Dict[str, Any]], Optional[Tuple[float, float]], bool]:
+    """ROADMAP 2.703: the heads of `heads` on `d`'s note by ink (its chord), their ink's extent along the line, and whether every one has ink."""
+    nd, _x = _system_end_note_of(ink, d)
+    chord = [h for _m, h in heads if _system_end_note_of(ink, h)[0] == nd] or [d]
+    xs = [_system_end_note_of(ink, h)[1] for h in chord]
+    have = [x for x in xs if x is not None]
+    ext = (min(x[0] for x in have), max(x[1] for x in have)) if have else None
+    return chord, ext, len(have) == len(xs)
+
+
+def _system_end_others(ink, heads, chord) -> Tuple[List[Tuple[float, float]], List[float]]:
+    """ROADMAP 2.703: the ink extents of the run's heads that are NOT of `chord`, and the box centres (page x) of such heads with no ink of their own
+    (a box says only where to look: a decision that would rest on such a head is refused by the caller, never answered from the box)."""
+    ids = {id(h) for h in chord}
+    xs, unread = [], []
+    for _m, h in heads:
+        if id(h) in ids:
+            continue
+        x = _system_end_note_of(ink, h)[1]
+        if x is not None:
+            xs.append(x)
+        elif _head_x_centre(h) is not None:
+            unread.append(_head_x_centre(h))
+    return xs, unread
+
+
+def _edge_to_next_first_note_by_ink(c, ma, r, index, voice_of, taken, measures, first_m, last_m, counters,
+                                    held: Optional[set] = None) -> Tuple[Optional[tuple], Optional[tuple]]:
+    """ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, ON since landing run 13; the rule at `page_arc_bind.edge_to_first_note_by_ink`): `_edge_to_next_first_note`
+    with every value read from ink -- the leaving note's chord is the heads on its stem, "the last note of its staff" and "the first note of the next
+    system" are read from the heads' own ink strokes along the line, the line or space from the place each head's pitch was written at. Same returns and
+    refusals as `_edge_to_next_first_note` (`edge_to_first_note_<why>`), plus `ink_unread_*` where a head the decision rests on has no ink of its own."""
+    def cnt(why):
+        counters["edge_to_first_note_" + why] += 1
+        return None, None
+    if (r + 1) not in first_m:
+        return cnt("no_next_system")
+    ink = _SYSTEM_END_INK["ink"] or {}
+    first = index[c["head"]][1]
+    here = _system_end_run_heads(measures, first_m, last_m, r)
+    if not any(h is first for _m, h in here):
+        here = here + [(index[c["head"]][0], first)]
+    leave_chord, ext_a, all_ink = _system_end_chord(ink, here, first)
+    if ext_a is None or not all_ink:
+        return cnt("ink_unread_leaving_note")
+    others, unread = _system_end_others(ink, here, leave_chord)
+    if any(x0 > ext_a[1] for x0, _x1 in others):
+        # a note of the staff stands after the leaving note: the arc ends inside its system only if that note is the same player's, which the ink
+        # join does not read (two players on one staff: one holds, the other moves on) -- it abstains, and today's reading (by voice) answers (r2)
+        counters["edge_to_first_note_by_ink_abstains_another_part_after"] += 1
+        return _INK_JOIN_ABSTAINS
+    if any(cx > ext_a[1] for cx in unread):
+        return cnt("ink_unread_after_the_leaving_note")
+    nxt = _system_end_run_heads(measures, first_m, last_m, r + 1)
+    with_x = [(m, d, _system_end_note_of(ink, d)[1]) for m, d in nxt]
+    with_x = [t for t in with_x if t[2] is not None]
+    if not with_x:
+        return cnt("no_first_note")
+    m0, d0, x0 = min(with_x, key=lambda t: (t[2][0], t[0]))
+    if any(_system_end_note_of(ink, d)[1] is None and (_head_x_centre(d) or 1e18) < x0[1] for _m, d in nxt):
+        return cnt("ink_unread_before_the_first_note")
+    chord0, ext0, _all = _system_end_chord(ink, [(m, d) for m, d, _x in with_x], d0)
+    ids0 = {id(h) for h in chord0}
+    # another voice's head at the first note's moment: its own ink overlaps the first note's along the line
+    next_chord = chord0 + [d for _m, d, x in with_x if id(d) not in ids0 and x[0] <= ext0[1] and x[1] >= ext0[0]]
+    bars = {m for m, d, _x in with_x if any(d is h for h in next_chord)}
+    if bars != {first_m[r + 1]}:
+        return cnt("first_note_not_in_first_bar")          # NEVER: the next system's first bar holds no note of the staff
+    # a rest before the first note in that bar (its box says where it is; the rest is a never, it answers nothing)
+    if any(str(d.get("category") or "").startswith("rest") and (d.get("bbox_page") or None) and float(d["bbox_page"][0]) + float(d["bbox_page"][2]) < ext0[0]
+           for d in (measures[first_m[r + 1]]["detections"] or ())):
+        return cnt("rest_before_first_note")
+    try:
+        pa_, sa_ = (int(v_) for v_ in str(first.get("glyph")).split("/")[1:3])
+        pb_, sb_ = (int(v_) for v_ in str(next_chord[0].get("glyph")).split("/")[1:3])
+    except (TypeError, ValueError):
+        return cnt("place_unknown")
+    if not ((pb_ == pa_ and sb_ == sa_ + 1) or (pb_ == pa_ + 1 and sb_ == 0)):
+        return cnt("partner_page_not_in_record")
+    item = lambda d: {"key": str(d.get("glyph")), "pitch": d.get("pitch")}          # noqa: E731
+    dec = _page_arc_bind.edge_to_first_note_by_ink(item(first), [item(d) for d in leave_chord], [item(d) for d in next_chord])
+    if "refused" in dec:
+        return cnt(dec["refused"])
+    last = next(d for d in next_chord if str(d.get("glyph")) == dec["to"])
+    if held and dec["to"] in held:
+        return cnt("pickup_unpaired_there")          # NEVER: answer a pair the join across the break could not tell (r10)
+    if id(first) in taken or id(last) in taken:
+        return cnt("end_already_spanned")
+    if dec["kind"] != "tie" and not _slur_in_one_voice(voice_of, first, last):
+        return cnt("two_voices")          # an arc drawn as a slur is paired within one voice (a tie is not: it joins two heads at one place)
+    taken.add(id(first)); taken.add(id(last))
+    span = ((ma, _head_x_centre(first)), (first_m[r + 1], _head_x_centre(last)), first, last)
+    if dec["kind"] == "tie":
+        counters["edge_to_first_note_tie"] += 1
+        counters["edge_to_first_note_tie_by_ink"] += 1
+        counters["tie_spans_across_systems"] += 1
+        return None, span
+    first.setdefault("unread_kind_arc_to", []).append(id(last))
+    if ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+        first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)
+    counters["edge_to_first_note_unread_kind_drawn"] += 1
+    counters["slur_spans_across_systems"] += 1
+    return span, None
+
+
+def _join_one_pair_by_ink(a, ma, b, mb, r, index, voice_of, taken, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:
+    """ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, ON since landing run 13): `_join_one_pair` with every value read from ink. The two notes are the binder's (each
+    piece's end, read from its own tip); "nothing of the staff after the first note in its system, nothing before the second in its own" is read from
+    the heads' own ink strokes along the line, a chord being the heads on one stem's ink (a second's two heads included); one place is the line or space
+    each head's pitch was written at. A tie needs no common voice (it joins two heads at one place); a slur keeps the one-voice rule (MusicXML pairs a
+    slur within a voice). A head the decision rests on with no ink of its own: nothing written, counted `arc_across_systems_ink_unread`."""
+    first, last = index[a["head"]][1], index[b["head"]][1]
+    if first is last:
+        counters["arc_across_systems_two_voices"] += 1
+        return None, None
+    if id(first) in taken or id(last) in taken:
+        counters["arc_across_systems_end_already_spanned"] += 1
+        return None, None
+    xa, xz = _head_x_centre(first), _head_x_centre(last)
+    if xa is None or xz is None:
+        counters["arc_across_systems_head_x_unknown"] += 1
+        return None, None
+    ink = _SYSTEM_END_INK["ink"] or {}
+    here = _system_end_run_heads(measures, first_m, last_m, r)
+    there = _system_end_run_heads(measures, first_m, last_m, r + 1)
+    if not any(h is first for _m, h in here):
+        here = here + [(ma, first)]
+    if not any(h is last for _m, h in there):
+        there = there + [(mb, last)]
+    ca, ea, oka = _system_end_chord(ink, here, first)
+    cz, ez, okz = _system_end_chord(ink, there, last)
+    if ea is None or ez is None or not oka or not okz:
+        counters["arc_across_systems_ink_unread"] += 1
+        return None, None
+    oa, ua = _system_end_others(ink, here, ca)
+    oz, uz = _system_end_others(ink, there, cz)
+    after = any(x0 > ea[1] for x0, _x1 in oa)
+    before = any(x1 < ez[0] for _x0, x1 in oz)
+    pa, pz = _page_arc_bind.line_or_space_of(first.get("pitch")), _page_arc_bind.line_or_space_of(last.get("pitch"))
+    one_place = pa is not None and pa == pz
+    if (after or before) and one_place and first.get("pitch") == last.get("pitch"):
+        # one pitch at one place with a note of the staff between: a tie only if that note is another player's, which the ink join does not read --
+        # it abstains, and today's reading (by voice) answers (r2; the same never as `_edge_to_next_first_note_by_ink`'s note after the leaving note)
+        counters["arc_across_systems_by_ink_abstains_another_part_between"] += 1
+        return _INK_JOIN_ABSTAINS
+    if one_place and not after and not before and (any(cx > ea[1] for cx in ua) or any(cx < ez[0] for cx in uz)):
+        counters["arc_across_systems_ink_unread"] += 1          # a head with no ink beside the two: whether they are neighbours is not read
+        return None, None
+    is_tie = not after and not before and one_place and first.get("pitch") == last.get("pitch")
+    if not is_tie and not _slur_in_one_voice(voice_of, first, last):
+        counters["arc_across_systems_two_voices"] += 1
+        return None, None
+    span = ((ma, xa), (mb, xz), first, last)
+    taken.add(id(first)); taken.add(id(last))
+    if is_tie:
+        counters["tie_spans_across_systems"] += 1
+        counters["tie_spans_across_systems_by_ink"] += 1
+        return None, span
+    from . import half_note_heads_along_stem as _HN
+    if _HN.enabled() and not after and not before and one_place and first.get("pitch") and last.get("pitch"):
+        # ROADMAP 2.614: two neighbouring notes at ONE place whose written pitches differ -- drawn with its kind unread, never a plain slur
+        first.setdefault("unread_kind_arc_to", []).append(id(last))
+        if ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+            first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)
+        counters["arc_across_systems_one_place_two_alterations_unread"] += 1
+    counters["slur_spans_across_systems"] += 1
+    return span, None
+
+
 def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:
     """ROADMAP 2.271 step 3's body for ONE right-edge piece `a` (bar `ma`) and left-edge piece `b` (bar `mb`) across the break after run `r`, unchanged
     (moved out of `_across_system_spans` by 2.358 (iii) so several pairs of one part can each be joined): `(slur_span, None)`, `(None, tie_span)` or
-    `(None, None)` with the refusal counted."""
+    `(None, None)` with the refusal counted. ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, ON since landing run 13): ON, `_join_one_pair_by_ink` reads every value
+    from ink (after the partner-page check below, which is the record's, not a reading)."""
     if str(a.get("curve", "")).startswith("page_arc/") or str(b.get("curve", "")).startswith("page_arc/"):
         # ROADMAP 2.305 r4: the next RUN of the part is not always the next SYSTEM of the page: a record that holds pages 0 and 11 only puts page 11's first
         # system right after page 0's last (2305 r4 measured: a slur written from Brahms p0 to p11). The two halves must stand on physically consecutive
@@ -6490,6 +6832,10 @@ def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures,
         if not ((pb_ == pa_ and sb_ == sa_ + 1) or (pb_ == pa_ + 1 and sb_ == 0)):
             counters["arc_across_systems_partner_page_not_in_record"] += 1
             return None, None
+    if _page_arc_bind.system_end_join_by_ink_enabled():
+        got = _join_one_pair_by_ink(a, ma, b, mb, r, index, voice_of, taken, measures, first_m, last_m, counters)
+        if got is not _INK_JOIN_ABSTAINS:
+            return got
     first, last = index[a["head"]][1], index[b["head"]][1]
     if first is last or not _slur_in_one_voice(voice_of, first, last):
         counters["arc_across_systems_two_voices"] += 1
@@ -6656,10 +7002,136 @@ def _seen_line_in_file(run: Dict[str, Any], marks: Dict[str, Dict[str, bool]], r
     return False
 
 
+def _traced_slurs_at_beats(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_plan: Dict[str, Any], bound_slurs: Dict[str, Dict[str, Any]],
+                           dropped: Dict[str, int], counters: Dict[str, int],
+                           report: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default ON; the rule, its nevers and ink-or-box per value are
+    `traced_slur_at_beats`'). STAGED EXPORT, before the parts' arcs are paired: every traced page-arc run the binder left unwritten, or bound
+    with its kind unread, is decided at its BEATS -- the written beat its own left tip stands at and the one its right tip stands at, on the
+    run's own staff -- and returned `{page_arc/<row>: {start, stop, pieces, part, beat, was}}` for `_page_bound_slur_spans` to write AFTER the
+    binder's slurs, plain. A kind-unread run decided here leaves `bound_slurs` (its red arc) and keeps it in `was`: the writer gives it back where
+    it refuses. Each run not decided is counted in `dropped` by its reason; nothing else is touched (no note, voice, chord, length, accidental)."""
+    index = _arc_seen.ink_index(list(rec.obs_of(Q.PAGE_ARC)) + list(rec.obs_of(Q.PAGE_STROKE)))
+    claimed: Dict[str, List[int]] = {}
+    for o in rec.obs_of(Q.CLAIMED_AREA):
+        d = o.get("detail") or {}
+        if d.get("owner") == "head" and d.get("page_strokes"):
+            for g in d.get("members") or ():
+                claimed.setdefault(str(g), []).extend(int(s_) for s_ in d["page_strokes"])
+    staff_heads: Dict[Tuple[int, int, int], List[Dict[str, Any]]] = {}
+    for pi, part in enumerate(parts):
+        measures = _flatten_part(part)[0]
+        for m_idx, m in enumerate(measures):
+            dets = m["detections"] or []
+            if not any(d.get("category") == "notehead" for d in dets):
+                continue
+            for e_i, ev in enumerate(_group_chords(dets)):
+                for d in ev.get("noteheads") or ():
+                    g = d.get("glyph")
+                    if not g or d.get("unison_twin"):
+                        continue
+                    st = _arc_seen.staff_of_glyph(str(g))
+                    box = d.get("bbox_page")
+                    try:
+                        x, w = float(box[0]), float(box[2])
+                    except (TypeError, ValueError, IndexError):
+                        continue
+                    if st is None:
+                        continue
+                    staff_heads.setdefault(st, []).append(dict(glyph=str(g), ev=(pi, m_idx, e_i), cx=x + w / 2.0, w=w, box=(x, x + w),
+                                                               page_box=(x, float(box[1]), x + w, float(box[1]) + float(box[3])),
+                                                               ink=None, pitch=d.get("pitch"), part=pi))
+    # each written head's own ink, page by page (the box only says where to look)
+    by_page: Dict[int, Dict[str, Tuple[float, float, float, float]]] = {}
+    for st, hs in staff_heads.items():
+        by_page.setdefault(st[0], {}).update({h["glyph"]: h["page_box"] for h in hs})
+    own: Dict[str, Any] = {}
+    for page, boxes in by_page.items():
+        strokes = index["strokes"].get(page, {})
+        own.update(_tsb.own_ink_extents([dict(id=g, box=b, strokes=claimed.get(g, ())) for g, b in sorted(boxes.items())], strokes))
+    for hs in staff_heads.values():
+        for h in hs:
+            h["ink"] = own.get(h["glyph"])
+    beats_by_staff = {st: _tsb.beats_of(hs) for st, hs in staff_heads.items()}
+    runs: List[Dict[str, Any]] = []
+    keys = set()
+    for r_ in pa_plan["runs"]:
+        key = (r_.get("row"), r_.get("piece"))
+        if r_.get("row") is None or key in keys:
+            continue
+        keys.add(key)
+        runs.append(r_)
+    inks = {id(r_): _arc_seen.line_ink(index, r_) for r_ in runs}
+    written_lines = [(_tsb.home_staff(r_), inks[id(r_)]) for r_ in runs
+                     if r_.get("status") == _page_arc_bind.WRITTEN and not r_.get("kind_unread") and inks[id(r_)] is not None]
+    decisions: List[Dict[str, Any]] = []
+    for r_ in runs:
+        ik = inks[id(r_)]
+        home = _tsb.home_staff(r_)
+        if ik is None or _tsb.not_eligible(r_):
+            dec = _tsb.decide(r_, ik, None, sagitta_spaces=None, on_written_ink=False)
+        elif home is None:
+            dec = dict(row=str(r_.get("row")), decided=False, why=_tsb.NO_HOME_STAFF)
+        else:
+            on_written = any(h == home and _arc_seen.same_ink_share(ik, o) >= _arc_seen.SAME_INK_SHARE for h, o in written_lines)
+            line = index["lines"].get(str(r_.get("row"))) or {}
+            dec = _tsb.decide(r_, ik, beats_by_staff.get(home), sagitta_spaces=line.get("sagitta_spaces"), on_written_ink=on_written)
+        if dec.get("decided"):
+            # a detector box that witnesses this curve and keeps its own arc (no settled run replaced it): the old path may write this curve from it
+            dec["kept_witness"] = any(str(w) not in pa_plan["replaced"] for w in r_.get("witnesses") or ())
+        dec["run"] = r_
+        decisions.append(dec)
+    _tsb.choose(decisions)
+    out: Dict[str, Dict[str, Any]] = {}
+    for dec in decisions:
+        r_ = dec.pop("run")
+        if report is not None:
+            report.append({k: v for k, v in dec.items()})
+        if not dec["decided"]:
+            if dec["why"] not in (_tsb.WRITTEN_BY_THE_BINDER, _tsb.NO_ROW):
+                dropped[_tsb.COUNT_PREFIX + str(dec["why"])] += 1
+            continue
+        curve = "page_arc/%s" % r_["row"]
+        out[curve] = {"start": dec["starts"][0] if dec["starts"] else None, "stop": dec["stops"][0] if dec["stops"] else None, "pieces": 1,
+                      "part": dec["part"], "beat": dec, "was": bound_slurs.pop(curve, None) if r_.get("kind_unread") else None}
+        counters["traced_slur_at_beats_decided"] += 1
+    return out
+
+
+def _drop_open_words_of_written_runs(parts: Sequence[Sequence[StaffRun]], open_runs: Sequence[Dict[str, Any]], rows: set,
+                                     counters: Dict[str, int]) -> None:
+    """ROADMAP 2.709: an open run now written plain at its beats -- its own red words go (the slur stands for it); another open run's words at
+    that note stay. The same rule `_draw_seen_not_joined` applies to a run it draws blue."""
+    if not rows or not open_runs:
+        return
+    heads: Dict[str, List[Dict[str, Any]]] = {}
+    for part in parts:
+        for m in _flatten_part(part)[0]:
+            for d in m["detections"] or ():
+                if d.get("glyph") and d.get("category") == "notehead":
+                    heads.setdefault(str(d["glyph"]), []).append(d)
+    still: Dict[Tuple[str, str], int] = collections.Counter()
+    for r_ in open_runs:
+        if str(r_.get("row")) not in rows:
+            for g_, role_ in _not_dropped.open_run_notes(r_):
+                still[(str(g_), role_)] += 1
+    for r_ in open_runs:
+        if str(r_.get("row")) not in rows:
+            continue
+        for g_, role_ in _not_dropped.open_run_notes(r_):
+            if still[(str(g_), role_)]:
+                continue
+            for d in heads.get(str(g_), ()):
+                w_ = d.get("open_arc_words")
+                if w_ and (ARC_KIND_UNREAD_WORD, role_) in w_:
+                    w_.remove((ARC_KIND_UNREAD_WORD, role_))
+                    counters["traced_slur_at_beats_red_words_replaced_by_its_slur"] += 1
+
+
 def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_plan: Dict[str, Any],
                           slur_spans: Dict[int, List[Tuple[int, Any, Any]]], voice_maps: Dict[int, Dict[int, int]],
                           open_runs: Sequence[Dict[str, Any]], dropped: Dict[str, int], counters: Dict[str, int],
-                          tie_report: Optional[Dict[str, Any]] = None) -> None:
+                          tie_report: Optional[Dict[str, Any]] = None, beat_rows: Optional[set] = None) -> None:
     """ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON; the rule and its nevers are `arc_seen_not_joined`'s). STAGED EXPORT, after every part's
     arcs: each traced page-arc line the file draws in no arc is drawn ONCE as a blue dashed slur (`seen_slur_numbers`, written by `_dashed_seen_slurs`; the
     LilyPond twin in `lilypond._lily_event_marked`) with blue words on its first note (`seen_arc_words`, `_seen_arc_word_xml`), its kind open. Only
@@ -6709,7 +7181,8 @@ def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_p
             if not _seen_line_in_file(r_, marks, runs):
                 dropped[_arc_seen.COUNT_PREFIX + "line_has_no_points_in_the_record"] += 1
             continue
-        lines.append(dict(key=(r_.get("row"), r_.get("piece")), run=r_, page=home[0], home=home, ink=ik, in_file=_seen_line_in_file(r_, marks, runs)))
+        in_file = _seen_line_in_file(r_, marks, runs) or (beat_rows is not None and str(r_.get("row")) in beat_rows)     # 2.709: written at its beats
+        lines.append(dict(key=(r_.get("row"), r_.get("piece")), run=r_, page=home[0], home=home, ink=ik, in_file=in_file))
 
     def _x(d: Dict[str, Any]) -> float:
         x = _head_x_centre(d)
@@ -6838,7 +7311,7 @@ def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_p
 
 
 def _file_arcs(pa_plan: Optional[Dict[str, Any]], bound_slurs: Dict[Any, Dict[str, Any]], bound_written: set,
-               record_ties: Optional[Dict[str, Any]], pa_ties: Dict[Tuple[str, str], str]) -> None:
+               record_ties: Optional[Dict[str, Any]], pa_ties: Dict[Tuple[str, str], str], beat_rows: Optional[set] = None) -> None:
     """ROADMAP 2.656 r2: file what `_pair_arcs` did with every curve -- each slur the page bound (a curve of the page pass, `page_arc/<row>`, or
     an arc box), each tie pair the record names (under each box that names it and under its page curve), and each curve the page pass left
     open (its own reason, restated). Reads only what `_pair_arcs` already holds; changes nothing."""
@@ -6863,6 +7336,8 @@ def _file_arcs(pa_plan: Optional[Dict[str, Any]], bound_slurs: Dict[Any, Dict[st
             if r_.get("row") is None:
                 continue
             key = "page_arc/%s" % r_["row"]
+            if beat_rows and str(r_["row"]) in beat_rows:
+                continue                    # ROADMAP 2.709: written at its beats (filed GIVEN above)
             if r_.get("status") != "written":
                 _file(key, _ME.REFUSED, "page_arc_%s:%s" % (r_.get("status"), r_.get("why")), by)
             elif r_.get("kind_unread"):
@@ -6959,10 +7434,16 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                 across_positions[str(v["subject"])] = place
     seen_slur_spans: Dict[int, List[Tuple[int, Any, Any]]] = {}       # ROADMAP 2.621: each part's numbered slurs, (number, from, to)
     seen_voice_maps: Dict[int, Dict[int, int]] = {}
+    # ROADMAP 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`, default ON): the traced runs the binder left unwritten or open, decided at their beats;
+    # written by `_page_bound_slur_spans` after the binder's slurs (fill only)
+    beat_slurs: Dict[str, Dict[str, Any]] = {}
+    if pa_plan is not None and _tsb.enabled():
+        beat_slurs = _traced_slurs_at_beats(rec, parts, pa_plan, bound_slurs, dropped, counters,
+                                            report=tie_report.setdefault("traced_slur_at_beats", []) if tie_report is not None else None)
     for part_i, part in enumerate(parts):
         measures, per_measure_arcs, kinds, spacings, tops, breaks = \
             _flatten_part(part)
-        if not measures or not (any(per_measure_arcs) or bound_slurs or across_edges or pa_ties or unread_runs or open_runs):
+        if not measures or not (any(per_measure_arcs) or bound_slurs or beat_slurs or across_edges or pa_ties or unread_runs or open_runs):
             continue
         _register_unread_kind_runs(measures, unread_runs, halves)
         if open_runs:
@@ -7004,8 +7485,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         by_kind, merged = _arcs_by_kind(measures, per_measure_arcs, kinds,
                                         spacings, tops, breaks,
                                         groups_by_kind=groups_by_kind)
-        if bound_slurs and "slur" not in by_kind:
-            by_kind["slur"] = [[] for _ in measures]      # ROADMAP 2.223: a part whose only slurs are page-bound curves
+        if (bound_slurs or beat_slurs) and "slur" not in by_kind:
+            by_kind["slur"] = [[] for _ in measures]      # ROADMAP 2.223: a part whose only slurs are page-bound curves (2.709: or curves at their beats)
         if pa_ties and "tie" not in by_kind:
             by_kind["tie"] = [[] for _ in measures]       # ROADMAP 2.274 step 2: a part whose only ties are page-ink runs
         x_slurs: List[tuple] = []
@@ -7037,10 +7518,11 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                     spans = list(spans) + _anchored_slur_spans(
                         rec, measures, pools, spacings, tops, breaks, voice_of, x_probes, list(spans), dropped, counters)
                 n_spans += len(spans)
-                if kind == "slur" and bound_slurs:
-                    # ROADMAP 2.223: the page-bound curves, AFTER `n_spans` (they are not groups of the box merge above)
+                if kind == "slur" and (bound_slurs or beat_slurs):
+                    # ROADMAP 2.223: the page-bound curves, AFTER `n_spans` (they are not groups of the box merge above); 2.709: then the curves at their beats
                     spans = list(spans) + _page_bound_slur_spans(
-                        measures, bound_slurs, voice_of, {(id(s[2]), id(s[3])) for s in spans}, bound_written, counters, rec=rec, halves=halves)
+                        measures, bound_slurs, voice_of, {(id(s[2]), id(s[3])) for s in spans}, bound_written, counters, rec=rec, halves=halves,
+                        beat=beat_slurs, part_i=part_i, dropped=dropped)
             if x_slurs or x_ties:
                 spans = _with_across_system_joins(kind, spans, x_slurs, x_ties, counters)
             if kind == "slur":
@@ -7111,10 +7593,16 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         # READING shortfall and belongs in the record, not in the silence.
         if merged > n_spans:
             dropped["arc_binds_fewer_than_two_notes"] += merged - n_spans
+    beat_rows: Optional[set] = None
+    if beat_slurs:
+        # ROADMAP 2.709: a curve written at its beats -- and not given back to its red arc -- is in the file: the seen rule draws no blue curve for it,
+        # its open red words go, and a kind-unread run's words are not marked
+        beat_rows = {c[len("page_arc/"):] for c in beat_slurs if c in bound_written and c not in bound_slurs}
+        _drop_open_words_of_written_runs(parts, open_runs, beat_rows, counters)
     if pa_plan is not None and _arc_seen.enabled():
         # ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON): a traced arc line whose ink is in no arc of the file is drawn once, blue, its kind
         # open -- AFTER every part's arcs, so the file's own curves are known (the guard by notes) and no note, voice or chord is touched
-        _draw_seen_not_joined(rec, parts, pa_plan, seen_slur_spans, seen_voice_maps, open_runs, dropped, counters, tie_report)
+        _draw_seen_not_joined(rec, parts, pa_plan, seen_slur_spans, seen_voice_maps, open_runs, dropped, counters, tie_report, beat_rows=beat_rows)
     if across_edges:
         counters["arc_across_systems_edge_pieces"] = len(across_edges)
     for curve, c in bound_slurs.items():
@@ -7147,11 +7635,12 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     _unwritten = {("slur", c) for c in bound_slurs if c not in bound_written}
     if record_ties is not None:
         _unwritten |= {("tie", k) for k in record_ties["pairs"] if k not in record_ties["consumed"]}
-    _unwritten |= {("run", r_["row"]) for r_ in unread_runs}
+    _unwritten |= {("run", r_["row"]) for r_ in unread_runs if not (beat_rows and str(r_["row"]) in beat_rows)}
     _unwritten |= step_held
     _mark_half_written_arcs(_halves, _unwritten, rec, counters)
     if _FILED is not None:
-        _file_arcs(pa_plan, bound_slurs, bound_written, record_ties, pa_ties)
+        _file_arcs(pa_plan, dict(bound_slurs, **{c: v for c, v in beat_slurs.items() if c not in bound_slurs}) if beat_slurs else bound_slurs,
+                   bound_written, record_ties, pa_ties, beat_rows=beat_rows)
     if tie_report is not None:
         tie_report["tie_pairing"] = ("record" if record_ties is not None
                                      else "exporter")
@@ -7940,6 +8429,7 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
     unmarked partial word, +15/+30 edits, refused) is a different thing: that
     wrote the agreed prefix PLAIN; this is never plain.
     """
+    moved = _gap_dynamics_moved(rec)          # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE): {} unless INFER chose a gap owner
     for key, run in runs.items():
         for cell_index in range(run.n_measures):
             sub = f"cell/{run.page}/{run.system}/{run.staff}/{cell_index}"
@@ -7979,6 +8469,9 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
             for text in words:
                 w = by_text.get(text) or {}
                 x = w.get("x_page")
+                if moved and w.get("page_read_row") in moved:
+                    moved[w["page_read_row"]]["word"] = dict(w, text=str(text))
+                    continue                  # ROADMAP 2.694: INFER gave this gap dynamic to the bar below's top voice; written there, blue
                 _file_dynamic_letters(rec, sub, [w], str(text), ", written blue: spelled from its own ink" if w.get("ink_guess") else "")
                 if w.get("ink_guess"):
                     # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK): a word spelled from the dynamic's own ink where the boxes
@@ -7989,9 +8482,52 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
                 cell.directions.append(
                     (float(x) if x is not None else 0.0, "dynamics", str(text)))
             cell.directions.sort()
+    if moved:
+        _write_gap_dynamics_moved(rec, runs, moved)
     _relocate_dynamics_to_their_notes(rec, runs)
     _place_direction_words(rec, runs)
     _place_markings(rec, runs)
+
+
+def _gap_dynamics_moved(rec: Record) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE): the gap dynamics INFER gave to the top voice of the bar BELOW
+    (`gap_dynamic_to_the_part_coming_in`), by page-read row id -> {"to": the bar below's subject, "verdict"}. Empty where no such verdict
+    stands (the switch off, or every gap dynamic kept above): nothing then changes."""
+    out: Dict[str, Dict[str, Any]] = {}
+    for v in rec.verdicts_of(Q.DYNAMIC_GAP_OWNER):
+        if rec.verdict(Q.DYNAMIC_GAP_OWNER, v["subject"]) is not v or not (v.get("decider") or "").startswith("infer:"):
+            continue
+        for rid in v.get("value") or ():
+            out[str(rid)] = {"to": v["subject"], "verdict": v}
+    return out
+
+
+def _write_gap_dynamics_moved(rec: Record, runs: Dict[str, "StaffRun"], moved: Dict[str, Dict[str, Any]]) -> None:
+    """ROADMAP 2.694: each gap dynamic INFER moved is written ONCE, on the bar below, GUESSED (blue), carrying both owners -- never plain,
+    never on both staves. A moved mark whose word the staff above did not write (its bar fell back to the per-bar rules) is not written
+    twice: it stays where ADJUDICATE put it."""
+    by_staff = {(r.page, r.system, r.staff): r for r in runs.values()}
+    for rid, m in moved.items():
+        w = m.get("word")
+        if not w:
+            continue
+        _k, page, system, staff, cell_index = str(m["to"]).split("/")
+        run = by_staff.get((int(page), int(system), int(staff)))
+        if run is None:
+            continue
+        v = m["verdict"]
+        guess = {"stage": "INFER", "rule": v["decider"][len("infer:"):], "quantity": Q.DYNAMIC_GAP_OWNER,
+                 "chosen": {"value": w["text"], "owner": "the top voice of the bar below"},
+                 "candidates": [{"value": w["text"], "owner": "the top voice of the bar below", "support": None},
+                                {"value": w["text"], "owner": "the staff above, under which it is printed", "support": None}],
+                 "why_guessed": "printed between two staves; both owners fit (Sean 2026-12-26: it belongs to the top voice of the measure below -- generally)"}
+        if w.get("ink_guess"):
+            guess["spelling"] = w["ink_guess"]
+        cell = run.cells.setdefault(int(cell_index), Cell(run.page, run.system, run.staff, int(cell_index)))
+        _file_dynamic_letters(rec, m["to"], [w], str(w["text"]), ", written blue: a gap dynamic given to the bar below's top voice")
+        cell.directions.append((float(w.get("x_page") or 0.0), "dynamics_guess", json.dumps(
+            {"text": str(w["text"]), "guess": guess}, sort_keys=True, ensure_ascii=False)))
+        cell.directions.sort()
 
 
 def _subject_of_row(rec: Record, row_id: Any) -> Optional[str]:
@@ -14743,6 +15279,9 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     if "seen_not_joined" in tie_report:
         # ROADMAP 2.621 (switch ON only): every traced line the file drew in no arc, drawn blue or counted by its reason
         report["arc_lines_seen_not_joined"] = tie_report["seen_not_joined"]
+    if "traced_slur_at_beats" in tie_report:
+        # ROADMAP 2.709 (switch ON only): every traced run the rule judged at its beats, decided or not, with its reason
+        report["traced_slurs_at_beats"] = tie_report["traced_slur_at_beats"]
     report["arcs_not_written_total"] = sum(arcs_dropped.values())
     # ⚠️ A THIRD PARTITION, AND IT IS ASSERTED RATHER THAN HOPED FOR. Every
     # gathered articulation mark is either written onto a note or counted here

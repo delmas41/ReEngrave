@@ -1657,6 +1657,7 @@ def _ledger_for_read(r: Read, res: Dict[str, Any], pages_taken: Optional[set], l
         if i["verdict"] == "right":
             ctx.right_by_cell.setdefault((i["page"], i["system"], i["staff"], i["cell"]), []).append(i)
     roots_hang = collections.Counter(tuple(i["root"]) for i in items if i["verdict"] != "right" and i.get("root") and tuple(i["root"]) != BT._ikey(i))
+    by_key = {BT._ikey(i): i for i in items}
     rows, right = [], []
     for i in items:
         base = dict(plate=r.plate, publisher=PUBLISHER.get(r.plate, r.plate), page=i["page"], system=i["system"], staff=i["staff"],
@@ -1670,6 +1671,8 @@ def _ledger_for_read(r: Read, res: Dict[str, Any], pages_taken: Optional[set], l
         base.update(first_loss=first, root=i.get("root"), hangs_on=i.get("hangs_on"))
         if not first:
             base.update(fate(HANGS, None, "hangs on %s %s" % (i["root"][0], i["root"][-1])))
+            if i["kind"] in ("tie", "slur"):
+                base["how"] = hung_how(by_key.get(tuple(i["root"])))
         elif i.get("cut_root"):
             base.update(cut_fate(i))
             base["hanging"] = roots_hang.get(BT._ikey(i), 0)
@@ -1878,6 +1881,59 @@ def carry_pass(ctx: Ctx, rows: List[dict], items: Sequence[dict]) -> None:
             ctx.carry[(e["carried_through"], "hang" if not x["first_loss"] else "own")] += 1
 
 
+def hung_how(it: Optional[dict]) -> str:
+    """The words of a curve row that hangs on a note: `hangs on <his note> written <ours>` (`it`: the root item or row)."""
+    if not it:
+        return ""
+    ours = it.get("got") or it.get("ours")
+    return "hangs on %s %s" % (it.get("sub") or "-", ("written %s" % ours) if ours else "not written")
+
+
+def _letter_octave(name: str) -> Optional[Tuple[str, str]]:
+    m = _TPITCH.search(name or "")
+    return (m.group(1), m.group(3)) if m else None
+
+
+def hang_ties_on_stop_notes(rows: List[dict], right: Sequence[dict]) -> None:
+    """ROADMAP 2.601 (Sean, 2026-12-27: *"you say it is an arc issue, we track those down and then it ends up being a lost note issue"*).
+    A tie joins two notes of one pitch, so a tie of his whose STOP note is lost is that note's loss. The scorer hangs it where the stop is
+    in its own read (`bar_truth.name_first_losses.stop_of`, by his note's name); it cannot see a stop in the next bar of another read
+    (the next page) or one named with another accidental. Found here by PLACE: no later note of that letter and octave in the tie's own
+    bar, then the next bar's beat 0 of the same staff name. Never where two staves share that name (which one cannot be told), never by
+    pitch alone, never a slur. Totals do not change: only `first_loss`, `root`, `hangs_on`, stage and reason."""
+    notes: Dict[Tuple[str, str], List[dict]] = collections.defaultdict(list)
+    for x in list(rows) + list(right):
+        if x["bt_kind"] == "pitch":
+            notes[(x["plate"], x["where"])].append(x)
+
+    def one_staff(ns: Sequence[dict]) -> bool:
+        return len({(n["page"], n["system"], n["staff"]) for n in ns}) == 1
+
+    moved: Dict[tuple, tuple] = {}
+    for x in rows:
+        if not (x["first_loss"] and x["bt_kind"] == "tie" and x.get("his") == "tied"):
+            continue
+        name, _, bar = x["where"].rpartition(" bar ")
+        lo = _letter_octave(x["sub"].split()[-1])
+        here = notes.get((x["plate"], x["where"]), [])
+        if not (name and bar.isdigit() and lo and here and one_staff(here)) or any(
+                _letter_octave(n["sub"].split()[-1]) == lo and n["t"] > x["t"] + 1e-6 for n in here):
+            continue
+        nxt = notes.get((x["plate"], "%s bar %d" % (name, int(bar) + 1)), [])
+        if not nxt or not one_staff(nxt):
+            continue
+        stops = [n for n in nxt if n["t"] == 0 and _letter_octave(n["sub"].split()[-1]) == lo]
+        if not stops or any(n["verdict"] == "right" for n in stops):
+            continue
+        n = stops[0]
+        root = list(n["root"]) if not n.get("first_loss") and n.get("root") else list(n["key"])
+        moved[tuple(x["key"])] = tuple(root)
+        x.update(first_loss=False, root=root, hangs_on=list(n["key"]),
+                 **fate(HANGS, None, "hangs on pitch %s (%s)" % (n["sub"], n["where"]), how=hung_how(n), stop_note=list(n["key"])))
+        x.pop("hanging", None)
+    settle_hangs(rows, moved)
+
+
 def build(reads: Sequence[Read], truth=None, log=print) -> Dict[str, Any]:
     """Explicit reads first: a page an explicit read holds is never taken from the baseline."""
     rows, right, infos = [], [], []
@@ -1888,6 +1944,7 @@ def build(reads: Sequence[Read], truth=None, log=print) -> Dict[str, Any]:
         rows += rw
         right += rt
         infos.append(info)
+    hang_ties_on_stop_notes(rows, right)
     return dict(rows=rows, right=right, reads=infos)
 
 

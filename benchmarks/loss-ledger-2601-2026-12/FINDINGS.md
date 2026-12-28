@@ -10913,3 +10913,286 @@ The other two were not register gaps: `claim_readout ink` (the claim map the pro
 **Symbol test set** (24 files: meter object, header ink, claims register, page claims, word ink, echo, judged claims, claim order): 307 passed unset and ON. `staged.check`: 257 open unset and ON (not risen). Flag/registry tests pass.
 
 **LEFTOVERS BY CAUSE** (back to the loss ledger): (1) the key object reads a meter numeral after the flats as a fourth key piece (first cause of the 9/8 loss; this lane claims the numerals' FREE ink, the key keeps what it took); (2) a stem joined to a head by its box, so another note's stem ending on an f's hook makes a letter "stemmed" (Litolff p3 Vn 102; lane 2.687's joining); (3) no rehearsal-letter reader (2.639 list F); (4) "ten." with no word reader (Litolff p8 Timp 252); (5) `claim_readout ink` blind to `own_ink.page_strokes` and `letter_ink_runs`.
+
+## PROBE DV (ROADMAP 2.705), ROUND 2 (filed 2026-12-27 18:43) -- FILL-ONLY, DEDUPLICATED, BOTH ENDS: LITTLE LEFT TO JOIN (X 3-5, 0 RIGHT CHANGED, 1 INVENTION OURS); CLOSED. THE LOST TIES ARE MOSTLY NOTES WRITTEN AT A WRONG PITCH -- A PITCH CAUSE, NOT A JOINING ONE
+
+Same agent; scratch `probe-dv/` (`dv2.py`, `du_back.py`, `crops-r2/`); empty checkpoint on `probe-dv`. Counts are the probe's.
+- CAUSE: deduplication removes 28 of round 1's 29 changes (each a second copy of a curve the file already had); 9 of 11 Litolff slur
+  "reads" already have a slur on those notes in the written file (loss elsewhere -- likely his second player's slur written as one).
+  LESSON: before calling a gap a joining loss, check the written file for a curve on those notes; match ties by PLACE, not pitch.
+  Probe DT's pitch-keyed match misgrouped: Litolff's 32 set-aside ties are ALL written notes at a wrong pitch; Brahms 12 = 6 wrong pitch +
+  6 no note at his beat.
+- LINE 3 (kept: note at the tip, tie by place, both-or-neither; reads/right changed/invents): Litolff ties 2/0/2, slurs 0/0/1; Brahms ties
+  1/0/0, slurs 0/0/0. The two Litolff tie "inventions" (p7 Violin 231, p9 Oboe 296) are real ties of his whose second note lost its carried
+  accidental -- by place Litolff ties read 4/0/0; the Litolff p3 slur is ours (a false curve in a dense chord). "Points at it" fails alone in
+  this arm (1 right changed Brahms, 3 inventions); "runs past" invents 7.
+- WRONG-PITCH TIES (41 lost): 19 on curves already written (left alone), 12 no curve found, 3 removed as duplicates, 4 written as ties --
+  2 differ only by accidental (stay: a tie carries its accidental), 2 differ by letter (Horn 103 G3-A3, Clarinet 158 C5-Bb4) are refused,
+  never moved.
+- CLOSED (a round with nothing new to build). The ties lost are caused upstream by PITCH: chord members a line or space off, and a carried
+  accidental lost on the tied note -- on the ledger under heads a line or space off and the tie's carry (Sean 10-30), not under joining.
+
+## THE LEDGER'S CURVE ROWS CHECKED (filed 2026-12-27 18:57) -- THE LEDGER ALREADY HUNG TIES ON THEIR WRONG NOTES; THE PITCH-KEYED MISTAKE WAS THE PROBES' OWN; FIX ADDS NEXT-PAGE STOP NOTES AND SLURS BY BEAT
+
+Sonnet tooling agent; branch `ledger-arc-hang` a57b67f8e (main merged); `loss_ledger.hang_ties_on_stop_notes`, `hung_how`; `bar_truth.score_slurs`
+(beats only; `_end_on_another_note` removed), `bar_truth.name_first_losses` (a slur hangs only where no note is written at an end).
+- CAUSE: the manager's brief was mostly wrong -- the ledger already hung ties on a lost start or stop note (Flutes 50, Bassoons 52-54, Clarinet
+  296-298 already hanging). Left: a tie's stop note on the next page's read was invisible to the scorer; slurs were marked wrong for a pitch
+  under an end (against Sean's 12-27 page fact). LESSON (the manager's): Probe DT's own beat-and-pitch match, not the ledger, produced the
+  "notes never written"; a probe that sizes curve losses starts from the ledger's first losses.
+- BEFORE -> AFTER (first losses / hanging): Litolff ties 40/32 -> 39/33, slurs 50/12 -> 50/10 (2 lost -> right), all first losses 307 -> 306;
+  Brahms unchanged (ties 11/7, slurs 29/5, 160). Truth items unchanged. Litolff ties hanging by cause: pitch decided wrong 20, accidental not
+  carried 5, never boxed 4, refused 2, other 2. Checked rows: Bassoons 48 B2 tie hangs on B#2 next bar; Bassoons 81 slur (Eb written Ebb) and
+  Viola 65 slur now right; Violin 101 slur its own loss; Flutes 50 F6 tie was already hanging.
+- Tests: 203 ledger and bar-truth tests pass; staged.check ok; the next-page tie and wrong-pitch slur tests fail on the old code.
+- THE CURVE LOSSES STAND: ties 39 + 11 and slurs 50 + 29 first losses are real curve losses (some ties end at a page edge). To land with the
+  next shared landing (tooling, no reader change).
+
+## LANE 2.694, ROUND 5 (filed 2026-12-27 19:08) -- THE FINAL READ: LITOLFF p1 AND BRAHMS p1 CLEAN (+3 RIGHT, 0 BROKEN); BRAHMS p4 STILL 2 RIGHT->WRONG (TRUMPET 68 f->fp, TIMPANI 78 mf->sf), SO THE GATE IS NOT MET
+
+Rules built by the round-5 agent (branch `lane-2.694-r4` e87161cfc, switch OFF; tests 476 unset and ON; staged.check 254 both); read and
+scored by a runner after the interrupt (`/private/tmp/claude-501/s/939606582134/scratchpad/runner/score5.out`). Real GATHER page reads.
+- RULES THIS ROUND: a z is read from its ink (a z box with no ink of its own beyond the f names no letter -- Brahms p4 Violin 78 fz -> f,
+  his answer); a dynamic printed across a barline goes to the next bar when at least half of one letter's share of its ink stands past the
+  barline read from ink (Sean "Bar 21": Brahms p1 pp bar 20 -> 21; Litolff p3 Cello/Contrabass 94 ff stay, crossing 3% and 0%). Reverted:
+  the m-legs count (it turned 2 Litolff sf into mf). PROCESS LESSON: a rule that measures letter shape needs its never tested against a
+  whole page of a second publisher.
+- READ, per page (right->wrong / right->gone / wrong->right / unwritten->right; red; blue): Litolff p1 0/0/1/1, 16->16, 276->266; Brahms p1
+  0/0/2/1, 49->49, 388->366; Brahms p4 2/0/0/0, 50->50, 388->362. Novello p8: one dynamic f -> ff (no truth), blue 135->134. Litolff p1 unset
+  byte-identical to round 4's unset (identical to main).
+- GATE NOT MET: Brahms p4 Trumpet 68 (a note beside an f read as part of the dynamic: "fp"; needs the note's claimed ink to reach this
+  reader -- lane 2.707's claim work or 2.687's note ink) and Timpani 78 (a shattered m read as s: "sf"). ROUND 6: the rule that moves each
+  must abstain there (keep today's reading) -- front-end only, then a Brahms p4 read.
+
+## PROBE DX (ROADMAP 2.708), ROUND 1 (filed 2026-12-27 19:17) -- A SLUR WRITTEN AT ITS BEATS, FILL-ONLY: READS 23 (LITOLFF 16, BRAHMS 7), CHANGES 0 RIGHT, INVENTS 2; A LANE OPENS
+
+Opus, read-only, scratch `/private/tmp/claude-501/s/939606582134/scratchpad/probe-dx/` (`dx.py`, `link.py`, `score.py`, `crops/`); nothing committed.
+Sized from the ledger's slur first losses on `ledger-arc-hang` (slurs by beat), matched by place. Counts are the probe's.
+- CAUSE: about a third of lost slurs are curves we TRACED whose ends the binder could not put on one head (two head columns at the tip, a
+  chord, a pitch conflict on two adjacent notes); it drew them as a dashed "kind open" arc, a red unread one, or nothing. PROCESS LESSON:
+  beat-level must only FILL, never replace -- 14 of 78 right Litolff slurs (short slurs over two eighths, the tip between beats) are right
+  only by the head binder; Brahms 0 of 88.
+- LINE 1 (slur first losses): Litolff 50 -- traced but stuck for want of a head 20, one tip at another beat 6, no traced curve 4, other 4
+  (a second player's slur on the same beats; a second trace); not his: dashed arcs where he has a tie or nothing 10, our extra slurs 6.
+  Brahms 29 -- stuck 7, other beat 6, no curve 0, other 9 (second traces 5, second player's slur written as a tie 4); not his 7.
+- LINE 2 (OURS): where we traced a curve but wrote no slur, or only a dashed arc of open kind, write a slur from the note at its left tip's
+  beat to the note at its right tip's beat, on any note of the chord there. Never a tie (two neighbouring notes of one pitch are left
+  alone); never a straight stroke (a beam, a hairpin); never a slur already written on those two beats; never move a slur the binder wrote.
+- LINE 3 (fill-only, deduplicated, bar_truth): Litolff reads 16, changes 0, invents 1; Brahms reads 7, changes 0, invents 1; no other mark
+  moves. Two cut-offs are ours (tip within 1.25 spaces of its note; bend at least 0.3 spaces -- may only narrow, [4.7]); without them the
+  same reads with 4 + 3 inventions. All 8 inventions looked at are ours (a beam traced as a curve, a hairpin, pieces of one longer slur, our
+  wrongly-ended slur beside the new right one). His judged arc tiles not replayed.
+- A LANE OPENS, X = 23. Questions: plain or blue (asked of Sean 12-27); the 8 Litolff extra slurs where the beat level sees two
+  neighbouring notes of one pitch (likely ties written as slurs) -- a separate cause, to the ledger.
+
+## LANE 2.707, ROUND 1 (filed 2026-12-27 19:35) -- TEXT MARKS CLAIM THEIR OWN INK: BUILT OFF; LITOLFF DRY RUN CLEAN (+1 RIGHT); BRAHMS, WHERE BOTH CORE CASES LIVE, WAITS FOR THE LOCK. HALF OF PROBE DW'S "UNCLAIMED" WERE BLIND SPOTS OF THE CLAIM READOUT, NOT OF THE REGISTER
+
+Opus; branch `lane-2.707` ebb8a0b35 (checked by the manager); switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`; new `text_marks_claim.py`
+(`gather_text_meter_claims`, `gather_text_word_echo_claims`, `_tmc_staves`, `_tmc_line_thickness`) + three call lines in `gather.gather`.
+- CAUSE: of Probe DW's four letters written as notes, two were real register gaps. Brahms p1 9/8: the key object counted the numerals as a
+  fourth key piece (a sharp after three flats), too few staves were left to find the numeral column, and the meter object also wants
+  detector time-signature boxes (none) -- the Horn's 9 became a half note D5. Brahms p1 Cello "cresc.": the OCR word list refused it; it is
+  found only by its ink (echo of the Viola's "Cresc."), and nothing claimed that ink in GATHER -- its "e" became D4. NOT register gaps:
+  Litolff p3 Violin 102 ff holds its box at 0.95 and is narrowed only because another note's stem ends on the f's hook (stem joining by box,
+  lane 2.687); the "o" of arco is already claimed by the READ arco claim. PROCESS LESSON: `claim_readout ink`, the map the probes counted
+  from, does not read a word's letter strokes or a dynamic's letter runs -- half of DW's "unclaimed" were the readout's blind spots, not the
+  register ADJUDICATE uses.
+- RULES (ink; the two-thirds cut and letter size are ours, may only narrow): (1) a header time signature two thirds of the staves read alike
+  claims each staff's stacked numeral pair in one column -- never a pair outside the column, never a head a stem touches, never ink an
+  earlier header claim holds; (2) a word found again by its ink claims its letters, its text stays blue -- never a piece bigger than a
+  letter, never one mostly outside the echo's box, never where a READ word claims the place.
+- DRY RUN SO FAR: Litolff p1 1 wrong->right (Horns 18 extra E5 gone), 0 right->wrong, 0 right->gone, blue 276->274; p5 byte-identical; p2,
+  3, 7, 8, 9 no rows ON; judged replay p1, p5 right->wrong 0. WAITING (detached `l2707/run_rest2.sh`, after the hairpin gathers): Brahms p1,
+  p4 unset/ON, Litolff p3 control, Brahms p1 each rule alone -> `l2707/SUMMARY.txt`, `JUDGED.txt`.
+- Tests: new `test_text_marks_claim_2707.py` (both fail unset); symbol set 307 unset and ON; staged.check 257 both; flag/registry pass.
+- LEFTOVERS by cause: the key object reads a meter numeral as a key piece; a stem joined to a head by box (2.687); no rehearsal-letter
+  reader; no word reader for "ten."; the claim readout's blind spots (letter strokes, letter runs).
+
+## PROBE DS (ROADMAP 2.701), ROUND 4 (filed 2026-12-27 21:56) -- LETTER MOLDS WITH LANE 2.707'S CLAIMS APPLIED OFFLINE: READS 11 (LITOLFF 4 DYNAMICS + 5 WORDS, BRAHMS 2 DYNAMICS), CHANGES 0 RIGHT, INVENTS 0; THE BRAHMS MARGIN OPENS FROM 0.75/0.76 TO 0.58/0.85; A LANE OPENS AFTER 2.707 LANDS
+
+Opus, read-only (Sean: *"Retry now"*), scratch `/private/tmp/claude-501/s/939606582134/scratchpad/probe-ds-r4/`; no page read, no gather (rules 6.12).
+- CAUSE: the zero Brahms margin was the 9/8 numerals, unclaimed. 2.707's meter claim, applied offline to the saved page ink, holds
+  52-64% of each numeral's ink; the p mold on it falls from free share 0.75 to 0.22 (staff 2) and 0.71 to 0.15 (staff 5). The Litolff p3
+  Bassoon 102 ff-as-sf is a CLAIM-ORDER fault 2.707 does not close: the head reader claimed the first f of an ff printed on the staff lines
+  (1,491 px), the page dynamic reader then refused it ("named_ink_cut_by_a_note"), the ff mold fits only half free (0.51) and the mold reads
+  sf on the free second f (0.80); the bar's written ff came from the next staff's ff.
+- PROCESS LESSON: building the claimed map from the register's rows alone (arm B) changed nothing -- round 3 never used letter strokes as
+  other ink. The register matters through the readers' own letter claims: real lost marks carry none, the false sf sits 65% on unwritten
+  dynamic-letter claims.
+- LINE 1 (unchanged): dynamics lost with nothing written Litolff 6 of 19 (322 right), Brahms 9 of 12 (98 right); words Litolff 19 of 20
+  (75 right), Brahms 10 of 10 (47 right).
+- LINE 2 (OURS): where the reader wrote nothing, a dynamic or word is read whole from its own ink in this score's own type, if three
+  quarters of its ink is held by no claim row (the readers' own letter claims and the meter and word claims included). Never over a reading,
+  never a second copy of a word in the bar, never a shape with fewer than three clean copies, never a dot.
+- LINE 3 (rule E, every register row): Litolff dynamics 4/0/0, words 5/0/0; Brahms dynamics 2/0/0, words 0/0/0 (reads / right changed /
+  invents). Rule E loses arm C's Brahms Oboe and Contrabass 63 f (a reader claim misread "piu f" as mf). Nearest false vs lowest real fill:
+  Brahms a filled head 0.58 vs 0.85 (was 0.75 vs 0.76); Litolff a head with stem 0.69 vs 0.76. The 0.75 cut is ours: it may only narrow.
+- A LANE OPENS, X = 11, after 2.707 lands (without the meter claim the Brahms margin is zero again). TO THE LEDGER by cause: a head claiming
+  the f of an ff on the staff lines; "piu f" misread as mf.
+
+## LANE 2.698, ROUND 3 (filed 2026-12-27 22:41) -- THE REAL GATHER READ FAILS ON BRAHMS p1: THE NEW HAIRPIN AT FLUTE BAR 8 TAKES THE BEAM'S INK, SO SIX BEAMED EIGHTHS ARE WRITTEN AS QUARTERS (9 RIGHT->WRONG, 5 RIGHT->GONE, ONE CAUSE); BRAHMS p4, LITOLFF p8 AND NOVELLO p8 CLEAN
+
+Real GATHER reads of branch `lane-2698-hairpin` 61c3297e4 (detached `hp2698r3/gathers.sh`), scored by the runner; crops
+`/private/tmp/claude-501/s/939606582134/scratchpad/runner/j2/taken.png`.
+- READ (right->wrong / right->gone / wrong->right / unwritten->right): Brahms p1 9/5/0/6; Brahms p4 0/0/0/0 (Clarinet 73 counted right);
+  Litolff p8 0/0/0/0. Brahms file (pages 0, 1, 4) red 11->12, blue 229->230; Litolff unchanged. Novello p8 unset byte-identical to main; ON
+  adds 3 hairpins.
+- CAUSE: at Brahms p1 Flute bar 8 the new crescendo claims the beam's ink (ON takes 8,702 beam and 1,202 arc pixels on p1); no beam row
+  differs, but the duration verdict drops from one beam level to none, so six beamed eighths are written as quarters. The fifth right->gone
+  is Viola bar 16 "cresc.". PROCESS LESSON: the front-end arms re-decided saved GATHER rows, so a reader that takes another reader's ink at
+  GATHER could not show there -- an ink-claiming change needs the claim map read on the bars it fires on (rules 6.12) before its page read.
+  Claim order [3.4]: a hairpin is claimed with the page-wide marks, but a beam's ink is never a hairpin's arm.
+- ROUND 4 STARTED: a hairpin arm never takes ink a beam reads (a straight stroke joining stems); front-end on the fired bars' claim map,
+  then one Brahms p1 read.
+
+## LANE 2.709, FINAL READ (filed 2026-12-27 23:21) -- 17 SLURS RIGHT ON THREE PAGES, NOTES UNCHANGED, UNSET BYTE-IDENTICAL; BUT ONE DUPLICATE SLUR (LITOLFF p2 VIOLIN I 81) AND 20 WORDS REMOVED THAT NO DRY RUN SHOWED: GATE NOT MET
+
+Re-decide of the saved 12-26 night slices through all five stages (second read slot), branch `lane-2.709` 8ff59260b, scored by the runner
+against the lane's own unset arms (arms `/private/tmp/claude-501/s/939606582134/scratchpad/runner/j4/arms/`).
+- Byte check: Litolff p2 unset identical to main 328fe2329.
+- READ (right->wrong / right->gone / wrong->right / seen or unwritten->right; red; blue): Litolff p2 1/0/1/4+3, 13->13, 279->267;
+  Litolff p3 0/0/0/7+0, 15->15, 355->334; Brahms p1 0/0/0/3+1, 49->49, 388->376. 19 solid slur starts added against 18 expected.
+- THE right->wrong: Litolff p2 Violin I 81 already carries this solid slur in the unset file (the old box path wrote it); ON writes it again
+  beside it, so the old copy now scores as extra -- the "never two beats a slur already joins" never misses a slur the old box path wrote
+  in the real export path (the dry run had caught it offline as the box-arc never). Not one of his marks lost; a duplicate.
+- WORDS: ON removes 7, 7 and 6 words (none right->gone). An export-only slur change should move no word: cause unknown.
+- ROUND 2 STARTED: the duplicate never checked against every slur already written at export, and the words removal traced, on the fired
+  bars; then Litolff p2 re-read.
+
+## LANE 2.709, ROUND 1 (filed 2026-12-27 21:10) -- TRACED SLUR WRITTEN AT ITS BEATS, BUILT OFF: FIRED BARS READ 17 RIGHT OF 18 WRITTEN, CHANGE 0 RIGHT, INVENT 0; THE PAGE READ WAITS FOR THE MANAGER
+
+STAGED EXPORT, `OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS` (allow-list, OFF), branch `lane-2.709`.
+
+**Cause.** A curve the page reader traced, which the binder left unwritten (an end unbound, a step conflict) or wrote only as a red arc of open kind,
+has two tips whose beats name its notes; nothing wrote it from them. **Process lesson.** The probe measured each tip to the heads' boxes'
+`Q.GLYPH_STROKES` ink, and a merged Litolff stroke seven spaces wide made a head look as wide as its neighbours (Violin bar 99 refused as "two
+beats equally near"); measured to each head's own ink (`page_stems.head_ink`) it reads. And Probe DX's two inventions were not straight strokes
+on this tree's defaults: they were the old box path's own slur for the same curve (Litolff p2 Violin I 81) and a piece of a longer curve (Brahms
+p1 Oboe 8). Neither cause was visible from the counts; both came from tracing the two cases.
+
+**Rule.** Where we traced a curve but wrote no slur, write a slur from the note at its left tip's beat to the note at its right tip's beat (ink:
+tips from the line's own points, the beat from each written head's own ink; a box only says where to look). Never two neighbouring notes of one
+pitch (a tie's place); never a stroke that does not bend (bend < 0.3 spaces); never a piece of a longer curve, never across a system; never where
+a slur already joins those two beats, or where the curve's box still witnesses an arc the old box path wrote; never moves a slur the binder wrote.
+
+**Fired bars only (rules 6.12)**, from the saved proof-run-1227 `base` arms (main's defaults) and slices; the slurs written into a copy of each
+saved file as the export does (red arc of its run and blue seen arc of its line taken off), scored by `bar_truth` (ledger-arc-hang, slurs by beat):
+18 written -- 13 blue seen arc -> right, 4 not written -> right, 1 not checked (Brahms p1 Violin bar 8 beat 3 -> 4.5, outside his answered
+slurs); right -> wrong 0, right -> gone 0, inventions 0. Refused at write: 10 already on those beats, 1 the old box arc (Violin I 81).
+Control: no right slur in or beside a fired bar moved. Sean's judged answers (`judged score-file`, base -> on, the three pages that change):
+right -> wrong 0.
+
+**Each never and cut-off measured on both sides** (taken away, the fired bars rescored): tie never stops 27 extra slurs + 4 ties lost, costs
+0; bend 0.3 stops 3 inventions (Litolff p3 Violin 101, Brahms p1 Violin 16 twice: a diminuendo's arms), costs 0; reach 1.25 stops 4 extra + 2
+wrong, costs 0; margin 0.3 stops 2 wrong, costs 1 right (Litolff p3 Violin 108); piece never stops 0 here (Oboe 8 is also the box-arc case),
+costs 1 right (Brahms p4 Clarinet 71); box-arc never stops 1 extra (Violin I 81), costs 0. The three cut-offs are ours, tuned on two plates
+[4.7]: they only narrow.
+
+**Not yet run:** the real export path ON on a re-decided record (the fired replay emulates `_traced_slurs_at_beats` and the seen pass's guards).
+The manager schedules the page read.
+
+## LANE 2.703, FINAL READS (filed 2026-12-28 00:23) -- SYSTEM-END JOIN: 11 WRONG->RIGHT (LITOLFF p1 7, p2 1, p5 2, BRAHMS p4 1), ONE RIGHT->WRONG (BRAHMS p1 CLARINET 14 E-FLAT TIE); A BUG ON MAIN FOUND ON THE WAY
+
+Branch `lane-2.703` 1c222fb33, re-decides of the saved 12-26 slices in the second read slot (runner `/private/tmp/claude-501/s/939606582134/scratchpad/runner/j3/`).
+- PROCESS LESSON: per-page slices lack the next page's ink, so a tie across a page turn reads as lost (five false right->wrong on Litolff
+  p1 bar 48); a join across pages is read on merged page pairs (p1+2, p5+6, p7+8), as the dry run did.
+- READ, merged pairs (right->wrong / right->gone / wrong->right): Litolff p1 0/0/7, p2 0/0/1, p5 0/0/2, p7 0/0/0, p8 0/0/0; Brahms p1
+  1/0/0 (Clarinet 14 E-flat tie), p4 0/0/1, p5 0/0/0. Red and blue unchanged; Litolff p1 unset byte-identical to main.
+- The lane's dry run was optimistic: its ON pass ignored arcs already taken.
+- BUG ON MAIN (ROADMAP 2.711): Litolff p9+10 stops at EXPORT on clean main c5ff0b15e -- 2.669's open spelling at glyph/10/1/3/1/4
+  (Fagotti, a half note with a natural before a bass-clef change) reached EXPORT unchosen.
+- ROUND 2: the rule that moves Clarinet 14 abstains there; front-end on that bar and the 11 gains, then Brahms p1 re-read.
+
+## LANE 2.694, ROUND 6 (filed 2026-12-28 01:06) -- THE TWO BRAHMS p4 CASES GO SILENT: THE REAL READ SHOWS RIGHT->WRONG 0; GATE MET, READY FOR THE NEXT SHARED LANDING
+
+Opus; branch `lane-2.694-r4` cdde04702, switch OFF; summary `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2694r6/SUMMARY6.txt`.
+- CAUSE: Trumpet 68 -- the note after the f lost its stem and ledger lines when they were lifted out; the slanted solid head left counted
+  as letter-shaped because "a notehead is solid" was measured as box fill (a tilted oval fills 0.61, under the 0.62 cut), and its upright
+  counted as a p (fp). Timpani 78 -- a staff line cuts the m's arches into legs and the last runs into the f; the m's width (34 px against
+  38) said s. PROCESS LESSON: a never must be measured the way the thing is shaped -- box fill misses a tilted head; width means nothing once
+  a line has cut the letter apart.
+- RULES (each makes the mark UNREAD, the bar decided as today): never add a letter from ink a notehead could own (unnamed ink that touched a
+  lifted stem or ledger line and is solid -- fills at least 0.8 of its outline and keeps a core when thinned; heads 0.87-0.95, unnamed
+  letters at most 0.74); never read an s against a box's m when a staff line cut the m into pieces and its last piece runs into the f.
+- FRONT END (saved slices): only Brahms p4 moves -- Trumpet 68 fp and Timpani 78 sf go silent, and Timpani 60 (a flat and a head read as
+  p; he has no dynamic there) goes silent. Brahms p1, Litolff p1, p3, p7, Novello p8 unchanged: round 5's gains hold.
+- REAL READ Brahms p4: right->wrong 0, right->gone 0, wrong->right 0; red 50->50, blue 388->359. Judged replay 0 moved (his judged
+  answers hold no dynamics). Tests 480 unset and ON; staged.check 254 both.
+- READY to land at the next shared landing (with round 5's gains: Litolff p1 and Brahms p1 +3 right, +2 unwritten->right).
+
+## LANE 2.703, ROUND 2 (filed 2026-12-28 02:24) -- CLARINET 14 RIGHT AGAIN: A NOTE AFTER THE LEAVING NOTE ENDS THE ARC ONLY IF IT IS THE SAME PLAYER'S; ALL 11 GAINS KEPT; READY FOR THE NEXT SHARED LANDING
+
+Opus; branch `lane-2.703` b9d2875d3 (code 34ed3f1ba), switch OFF.
+- CAUSE: Brahms p1 Clarinets 14 -- Clarinet II holds its E-flat 4 (stem down) tied over the system end while Clarinet I's E-flat 5 and two
+  C5s (stems up) follow; round 1's "a note of the staff after the leaving note means the arc ends inside its system" wrote nothing. The ink
+  was read right; the rule asked what ink cannot answer -- whose note it is. PROCESS LESSON: on a shared wind staff the last note of the
+  staff is not the last note of the part; and a dry run must be handed the export's own list of arcs already taken (now it is, and its ON
+  pass matches the ON arm on all four cuts).
+- NEVER: a note after the leaving note, or between two notes of one pitch, ends the arc only if it is the same player's; otherwise the ink
+  join stands aside and today's reading (which separates the notes by voice) decides -- never refuses, never turns a tie into a slur there.
+- Fired bars (cut from the saved slices): Clarinet 14 tie written in both arms; gains kept (Litolff p1 7, p2 1, p5 2; Brahms p4 1);
+  right->wrong 0. Brahms p1+2 re-read ON byte-identical to unset. Tests 1120 unset and ON; staged.check 254; judged replay 0 right->wrong.
+- READY to land at the next shared landing.
+
+## LANE 2.687, ROUND 4 (filed 2026-12-28 02:41) -- A NOTE PUT TOGETHER BY ITS INK: FINAL PROOF ON LITOLFF p2, p7, p9 AND BRAHMS p4 -- RIGHT->WRONG 0, RIGHT->GONE 0, 21 GAINED; 56 OLD BOX-JOIN TESTS TO RETIRE BEFORE LANDING
+
+Opus; branch `lane-2.687` 1755cbd1e, switches OFF; files `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2687/r4/` (arms/,
+SCORE.c6.txt, truth/cmp.bra4.c6f.txt).
+- CAUSES fixed (each value read from ink): (1) beams written as flags -- the page's tip count replaced the cell's and lost its beam ink
+  (Litolff p1 194 beam groups -> 94; bar truth cannot see beams) (19ce682cc); (2) a unison lost its upper voice -- the down stem's flag
+  curls up to the up stem and the stem reader filed the up stem as the flag's tail (Litolff p7 Oboe 242 F5 and its tie) (87a11129e); (3) a
+  flag read at the stem's own end held unsure, written a blue quarter (Brahms p4 Contrabass 77) and (4) a slur crossing a stem's end read as
+  a beam (Contrabass 78) (1755cbd1e); Flutes 51 D6 by INFER rule 17 (19bb62248). PROCESS LESSON: a scorer that cannot see a kind of mark
+  hides its losses -- count the written file's own elements (beam groups) beside the bar truth; one proof page per publisher found two
+  causes Litolff alone never showed.
+- FINAL PROOF, ON against unset (right->wrong / right->gone / gained; red; blue): Litolff p2 0/0/0, 13->12, 277->251; p7 0/0/2
+  unwritten->right, 12->11, 268->242; p9 0/0/4 wrong->right + 4 unwritten->right, 15->13, 330->307; Brahms p4 0/0/5 + 6, 50->46, 388->363.
+  Judged replay 0 moved. Notes not written rise on every file (Litolff p2 342->350 ...; Brahms 1961->1993) from chord heads on the slice's
+  OTHER pages, which get no stem rows in a one-page run (the lane's reading; target pages lose none).
+- Queue cut per rules 6.12: 25 queued runs dropped (unset re-runs, ON reads of pages that do not change, nine each-rule-alone arms, done
+  offline instead).
+- TO THE LEDGER: Brahms Horn 78 now written C3 against his D3 (pitch, not this lane's value); Litolff p8 Flute 250 wrong pitch uncovered.
+  Question for Sean (queued): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
+- BEFORE LANDING: 56 synthetic tests of the old box join (which move 2 retires) fail ON -- retire or rewrite them; staged.check 256 vs
+  main 254 (two flow-map marks a built-OFF reader carries).
+
+## LANE 2.703, ROUND 2 (filed 2026-12-28 02:30) -- THE INK JOIN ABSTAINS WHERE ANOTHER PART'S NOTE MAY STAND AFTER THE LEAVING NOTE: BRAHMS p1 CLARINET 14 RIGHT AGAIN, ALL 11 GAINS KEPT, NOTHING ELSE MOVED ON THE FIRED BARS; THE BRAHMS p1+2 READ ON IS BYTE-IDENTICAL TO UNSET
+
+Opus; branch `lane-2.703` (this commit; code 34ed3f1ba); STAGED EXPORT (`_edge_to_next_first_note(_by_ink)`, `_join_one_pair(_by_ink)`, `page_arc_bind.edge_to_first_note`);
+switch OFF. Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/l2703/r2/` (`ink14.py`, `cut.py`, `fired.sh`, `score_fired.py`, `read_bra12.sh`, `score_read.py`).
+- CAUSE: the Clarinets staff carries two parts. In bar 14 Clarinet II holds E-flat 4 (stem down, read from its own stem stroke) and ties it over
+  the system end; Clarinet I's E-flat 5 stands over it on its own stem (up), then C5 and C5 (stems up) follow. Round 1's ink join read "a head of
+  the staff whose ink starts after the leaving note's" as "the arc ends inside its system" (`edge_to_first_note_not_the_last_note`) and wrote
+  nothing; today's reading counts only the leaving note's voice and wrote Sean's tie. The ink chord and extents were right (E-flat 4 x 4953-4997;
+  C5s at 5051 and 5189, each its own stem); the rule asked a question the ink does not answer: whose note is it. PROCESS LESSON: "the last note of
+  the staff" is not "the last note of the part" on a shared wind staff; a never written for one player must name which notes it counts. And a dry
+  run that hands the rule a fresh `taken` cannot see an arc already joined: the r2 dry run passes the export's own `taken` (on all four cuts its ON
+  pass now equals the ON arm).
+- THE NEVER (musician's words): a note of the staff standing after the leaving note -- or between two notes of one pitch across the break -- says
+  the arc ends inside its system only if it is the same player's; on a staff two players share, one holds a tied note while the other moves on. The
+  ink join never refuses, nor turns a tie into a slur, on such a note: it abstains (`..._by_ink_abstains_another_part_after|between`), and
+  today's reading, which separates the notes by voice, answers. One rule at both join sites; not a case for one bar.
+- FIRED BARS ONLY ([6.12]): each fired join cut from its saved merged slice by the case book's `book` level (staff line, bar column, page rows,
+  every header) and re-decided unset and ON; the cut's unset reproduces the whole page's unset arcs on every fired note. Bar truth, unset -> ON:
+  Brahms p1 Clarinet 14 0 moves (his tie written both arms); Litolff p1 7 wrong->right, p2 1, p5 2; Brahms p4 1 (Flute 78), p5 0; right->wrong 0
+  on every cut. Unset byte-identical, round 1 tree vs round 2 tree (Litolff p1+2 cut).
+- TESTS: real-ink test `ClarinetsTwoPartsBar14` (fixture `system_end_join_two_parts_2_703_brahms_p1.json`, 144 rows of the 12-26 night's page
+  strokes, head claims and notehead boxes): fails on round 1 (nothing written), passes now. Symbol set (84 files, 1120 tests) unset and ON pass;
+  flow-map tests pass; `staged.check` 254 unset and ON. Judged replay (`judged score-file`, unset vs ON): right->wrong 0 and no other change on Litolff p1+2, p5+6, p7+8 and Brahms p1+2.
+- READ (Brahms p1+2 merged slice ON, second read slot, against the saved unset arm): the exported file is byte-identical to the unset arm (every join ON there now equals today's;
+  the abstain fired on Clarinet 14 alone); bar truth p1 46 wrong->wrong, 0 other moves; red 51, blue 438, notes not written 2329, all unchanged
+  (p2 has no bar truth). Peak 15 GB. The lane now stands at 11 wrong->right, 0 right->wrong on the saved pages.
+
+## LANE 2.707, ROUND 1 PAGE READS (filed 2026-12-28 03:54) -- HEADER METER NUMERALS AND INK-FOUND WORDS CLAIM THEIR INK: BRAHMS p1 +27 RIGHT, RIGHT->WRONG 0 ON EVERY PAGE
+
+Results of the detached batch `/private/tmp/claude-501/s/939606582134/scratchpad/l2707/run_rest2.sh` (SUMMARY.txt, JUDGED.txt, 12-28 00:26),
+branch `lane-2.707` ebb8a0b35, switches OFF. Unset -> ON, scored against his bar truth:
+- Litolff p1: 1 wrong->right (Horns 18, an extra E5 gone); red 16->16, blue 276->274. Litolff p3, p5: byte-identical.
+- Brahms p1: 15 wrong->right, 12 unwritten->right -- Horn bar 8 (the header meter numerals no longer read as notes and rests: C4/C5
+  pitches, values, ties and the slur now his) and Cello bar 16 (an echoed word's ink no longer taken as heads: three Ab2 eighths his);
+  red 49->47, blue 388->378. Each rule alone: meter numerals +18 (Horn 8), words echo +9 (Cello 16) -- they fire on different bars.
+- Brahms p4: byte-identical.
+- Judged replay (his judged answers) on all five pages: RIGHT->WRONG 0, right->marked 0, right->not written 0; Brahms p1 one
+  marked->right (rhythm-leftover tile 3, eighth A4).
+- NOT YET: Brahms p0 (his 42 judged answers there; landing run 13 showed a lane's proof pages can miss it). 2.710 round 2 runs it for
+  both lanes in one read.
