@@ -584,6 +584,82 @@ def _is_rest(v: Verdict) -> bool:
                for c in (v.candidates or ()))
 
 
+#: ROADMAP 2.713, default OFF. Sean 2026-12-28: *"We should also create a rule that doesn't allow for an augmentation dot on any note when that note
+#: fills the bar by itself."* Allow-list: only `1/true/yes/on` turns it on.
+NO_DOT_ON_A_FULL_BAR_NOTE_ENV = "OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT"
+NO_DOT_ON_A_FULL_BAR_NOTE_REASON = "note_that_fills_the_bar_takes_no_dot"
+
+
+def no_dot_on_a_full_bar_note_enabled() -> bool:
+    import os
+    return os.environ.get(NO_DOT_ON_A_FULL_BAR_NOTE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _dot_rows_used(log: Log, v: Verdict) -> List[str]:
+    """The `Q.AUG_DOT` observation ids this head's duration was composed from, down its chain of superseded verdicts."""
+    dots = {o.id for o in log.rows(Q.AUG_DOT, v.subject.at(Kind.CELL), scope=Scope.SELF_AND_DESCENDANTS)}
+    by_id = {w.id: w for w in log.verdicts(Q.DURATION, v.subject)}
+    out: List[str] = []
+    while v is not None:
+        out.extend(i for i in (v.used or ()) if i in dots and i not in out)
+        v = by_id.get(v.supersedes)
+    return out
+
+
+def _no_dot_also_reads(log: Log, subject: Subject, meter: Verdict) -> List[str]:
+    """Besides the meter, the bar's standing durations (declared for `evaluate.run_over`)."""
+    return [v.id for v in _standing(log, subject, Q.DURATION)] if no_dot_on_a_full_bar_note_enabled() else []
+
+
+@rule(consequence=Consequence.NO_DOT_ON_A_NOTE_THAT_FILLS_THE_BAR,
+      cause=Q.METER, effect=Q.DURATION, scope=Kind.CELL,
+      reads_beyond_cause=_no_dot_also_reads,
+      single_pass=True,
+      bound="Fires only with its switch on, on a NOTE whose DECIDED duration "
+            "carries a dot and whose PLAIN written value is exactly the "
+            "length of the meter DECIDED in force at its bar. Removes the "
+            "dot and nothing else (the head's value, its beams and its pitch "
+            "stay), once. Never where the plain value is longer or shorter "
+            "than the bar, never a rest, never a tuplet note, never a "
+            "narrowed or abstained duration, and nothing is read from the "
+            "bar's other notes.")
+def no_dot_on_a_note_that_fills_the_bar(log: Log, subject: Subject, meter: Verdict) -> List[Verdict]:
+    """A note that fills the bar by itself takes no augmentation dot.
+
+    THE CONVENTION, Sean 2026-12-28, in his words above: a half note in 2/4 is the whole bar, so a dot beside it cannot be its dot (it is dirt, or
+    another mark). A dotted half in 3/4 or 6/8 stays: its plain half does not fill the bar. WHERE THE PLAIN VALUE IS LONGER THAN THE BAR the head is
+    misread and the dots are real, so they are left exactly as they are. WHY HERE: the meter is decided AFTER the durations (it reads their sums), so
+    at the dot join there is no meter to ask; this is the first stage that holds both facts, and it runs before every rule that sums the bar. A
+    stem-mate that took the dot from `share_stem_value` (which runs first) loses it here by the same test. The refused dot files its reason
+    (`detail["dot_refused"]`), is in nobody's `used`, and EXPORT counts it by that name."""
+    if not no_dot_on_a_full_bar_note_enabled() or meter.outcome is not Outcome.DECIDED:
+        return []
+    bar = _bar_beats_at(meter, subject)
+    if bar is None:
+        return []
+    out: List[Verdict] = []
+    for own in _standing(log, subject, Q.DURATION):
+        v = own.value
+        if own.outcome is not Outcome.DECIDED or not isinstance(v, dict) or _is_rest(own) or not v.get("dots"):
+            continue
+        written, beats = v.get("written"), v.get("beats")
+        if written is None or beats is None or abs(float(written) - float(beats)) > 1e-6:
+            continue        # a tuplet note does not sound its written value: abstain
+        plain = float(written) / (2.0 - 0.5 ** int(v["dots"]))
+        if abs(plain - bar) > 1e-6:
+            continue
+        new = Verdict(
+            id=log._next_id("vrd"), subject=own.subject, quantity=Q.DURATION,
+            outcome=Outcome.DECIDED, value={**v, "beats": plain, "written": plain, "dots": 0},
+            decider="no_dot_on_a_note_that_fills_the_bar", reason=NO_DOT_ON_A_FULL_BAR_NOTE_REASON,
+            considered=(own.id, meter.id), used=(own.id, meter.id), basis=(own.id, meter.id),
+            detail={**(own.detail or {}), "was": {"written": written, "dots": v["dots"]}, "bar_beats": bar,
+                    "dot_refused": _dot_rows_used(log, own), "reason_word": NO_DOT_ON_A_FULL_BAR_NOTE_REASON},
+            supersedes=own.id, single_pass_revision=True)
+        out.append(log.record(new))
+    return out
+
+
 @rule(consequence=Consequence.SIZE_MEASURE_REST,
       cause=Q.METER, effect=Q.DURATION, scope=Kind.CELL,
       reads_beyond_cause=lambda log, subject, meter:

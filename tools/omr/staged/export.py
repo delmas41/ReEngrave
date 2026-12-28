@@ -8054,6 +8054,8 @@ DOT_SAME_INK_CARRIED = "augmentation_same_dot_carried_by_its_other_box"
 DOT_HEAD_NOT_WRITTEN = "augmentation_head_not_written"
 DOT_NOTE_ALREADY_DOTTED = "augmentation_note_already_dotted"
 DOT_UNATTACHED = "augmentation_unattached"
+#: ROADMAP 2.713: EVALUATE took the dot off a note that fills the bar by itself (`consequences.no_dot_on_a_note_that_fills_the_bar`)
+DOT_ON_A_FULL_BAR_NOTE = "augmentation_refused_note_fills_the_bar"
 
 
 def _unattached_dot_fate(rec: Record, o: Dict[str, Any], v: Dict[str, Any], used_by_duration: set,
@@ -8136,8 +8138,11 @@ def _place_dot_role_marks(rec: Record, runs: Dict[str, StaffRun]
     # been attached, not a re-derivation of the geometry test that decided it
     # (CLAUDE.md rule 6, "connect, never guess").
     used_by_duration = set()
+    refused_on_a_full_bar = set()       # ROADMAP 2.713: dot rows a later verdict took back; the earlier verdict's `used` still names them
     for v in rec.verdicts_of(Q.DURATION):
         used_by_duration.update(v.get("used") or ())
+        refused_on_a_full_bar.update((v.get("detail") or {}).get("dot_refused") or ())
+    used_by_duration -= refused_on_a_full_bar
 
     attached_augmentation = 0
     written_staccato = 0
@@ -8157,7 +8162,8 @@ def _place_dot_role_marks(rec: Record, runs: Dict[str, StaffRun]
                 attached_augmentation += 1
                 _file(sub, _ME.USED, "augmentation: lengthens its note", "_place_dot_role_marks", to=(v.get("detail") or {}).get("head"))
             else:
-                _dot_fate = _unattached_dot_fate(rec, o, v, used_by_duration, carriers, dots_by_cell)
+                _dot_fate = DOT_ON_A_FULL_BAR_NOTE if o["id"] in refused_on_a_full_bar \
+                    else _unattached_dot_fate(rec, o, v, used_by_duration, carriers, dots_by_cell)
                 dropped[_dot_fate] += 1
                 _file(sub, _ME.REFUSED, _dot_fate, "_place_dot_role_marks", to=(v.get("detail") or {}).get("head"))
             continue
