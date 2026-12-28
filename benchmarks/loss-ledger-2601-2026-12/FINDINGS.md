@@ -10862,3 +10862,31 @@ Opus (fresh; the first agent was stopped by the interrupt), read-only, scratch `
   tie read as slur by differing head places 6/0; no traced curve 6/2; ends on two staves 4/1.
 - NOT A LANE. ROUND 2 (the manager, [More rounds before closing]): the joiner as fill-only, deduplicated against curves already written,
   and an end accepted only where BOTH ends agree (a tie's two notes one pitch and adjacent; a slur's ends in order on one voice).
+
+## PROBE DU (ROADMAP 2.704), ROUND 1 (filed 2026-12-27 18:40) -- A CURVE FORCING A LOOK FOR ITS NOTE: FINDS 3 RIGHT, CHANGES 0, INVENTS 2, AND ALL 26 RED MARKS IT WOULD PLACE ARE FALSE; NO LANE. PROBE DT'S "39 END NOTES NOT WRITTEN" WERE MOSTLY CHORD MEMBERS WRITTEN AT THE WRONG PITCH
+
+Opus (fresh; the first agent was stopped by the interrupt), read-only, scratch `/private/tmp/claude-501/s/939606582134/scratchpad/probe-du/fresh/`
+(`du.py`, `an.py`, `dry.py`, `tips.json`, `dry.json`, `crops/`); nothing committed. Counts are the probe's.
+- CAUSE: faint unseen heads at curve ends with nothing written happen 3 times on nine pages (Litolff p3 Trumpet 103 F5; Brahms p1 Violin
+  12 F4; Brahms p4 Cello 78 F2) and none was faint: the detector boxed all three (0.57-0.86) and GATHER read their ink; a later stage dropped
+  them (Trumpet: two boxes on one half head above the staff, refused "beyond the staff"; Violin: an eighth with a flag, dropped later,
+  untraced; Cello: one head between cello and bass staves boxed for both). MOST OF PROBE DT's 39 WERE WRITTEN AT THE WRONG PITCH -- chord
+  members (Flutes 50 F6 written G6; Bassoons 52-54 A3 as A#3; Clarinet 296-298 G#4 as G4; Horn 8 C4 as D5), a few at the wrong beat; DT
+  matched by beat and pitch, so a wrong pitch looked like a missing note. The manager told Sean "about a quarter of lost curves have no
+  note to land on" from DT's count: WRONG -- corrected to Sean 12-27.
+- PROCESS LESSON: "not written at his pitch" is not "not written" -- a pitch-keyed count must split them before sizing a lane. A traced
+  piece's end is not the curve's end (pieces split where ties cross or at a barline). A curve between staves is often filed on the wrong
+  one; taking its staff from its bound note cut Litolff "nothing written" ends 171 -> 45.
+- LINE 1 (ends not at a system edge): nothing or a rest written Litolff 45, Brahms 20 -- his note there and lost 4/3 (head ink found 4/3);
+  his note written just outside the window 15/5; he has nothing 19/11; he has a rest 7/1. CONTROL: the second look finds the written head
+  where his note is right on 869/1033 Litolff, 548/560 Brahms (Litolff misses 16%, not investigated).
+- LINE 2 (OURS): where a tie or slur ends with no note written, look again beside a tie's end or under/over a slur's end at its stem for a
+  head of this page's size; a written head there takes the curve; an unwritten head no other mark owns is written blue (a tie's on its
+  other note's line or space); never on a rest's, word's, letter's or box's ink, never at a system edge, never a second note.
+- LINE 3: finds 3 right (Litolff 1, Brahms 2), changes 0; invents 2 (Brahms: the "o" of "arco" over Violin 11, rehearsal box A's corner --
+  both unclaimed on the claim map, cf. Probe DW); red marks 21 + 5, all 26 looked at, none a real miss (~15 piece ends mid-curve, 5 at a
+  written note, 6 not curves: ff letters, a trill, espr./a hairpin, an accent, a bracket's curl).
+- TO THE LOSS LEDGER, by cause: the three heads boxed and dropped (beyond-the-staff refusal; eighth dropped later; head boxed for two
+  staves); chord members at tie ends written at the wrong pitch (~15 Litolff, 2 Brahms) -- a tie joining two different pitches is a
+  contradiction the page itself shows (11-03: a tie joins two notes of the same pitch), a place for EVALUATE to flag, not to choose; the
+  unclaimed words and rehearsal box (with Probes DS, DW: the claim map).
