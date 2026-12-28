@@ -388,3 +388,18 @@ def test_an_augmentation_dot_is_never_a_staccato():
     m = ET.fromstring(_file(_bar66()).split("<part-list/>")[1].replace("<part id=\"P1\">", "").replace("</part>", "").replace("</score-partwise>", ""))
     assert BT.accent_onsets_of(m, 4, "staccato") == []
     assert _stac(_bar66()) == [("staccato #0", "unread", "staccato", "")]
+
+
+# ───────────── a wedge is written `<staccatissimo/>` (2.131) and his truth has one kind for dot and wedge (Brahms p19 Flute 357, p25, 2026-12-28)
+WEDGE = '<notations><articulations><staccatissimo /></articulations></notations>'
+
+
+def test_a_written_wedge_on_his_note_is_his_staccato():
+    assert _stac(_bar66(third=WEDGE)) == [("staccato #0", "right", "staccato", "staccato")]
+    assert _rows(_bar66(third=WEDGE), "staccatissimo@1.5", "staccato")[0][1] == "right"
+
+
+def test_a_written_wedge_on_the_wrong_note_is_wrong_and_never_an_accent():
+    assert _stac(_bar66(first=WEDGE)) == [("extra staccato #0", "wrong", "none", "staccato"), ("staccato #0", "unread", "staccato", "")]
+    assert _rows(_bar66(third=WEDGE), "accent@1.5", "accent") == [("accent #0", "unread", "accent", "")]
+
