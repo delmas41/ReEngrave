@@ -6418,8 +6418,12 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
     the next run of its part ends at that run's first note of its voice. `(slur_span, None)` -- the arc drawn with its kind unread (dashed, the words) --
     `(None, tie_span)`, or `(None, None)` with the refusal counted (`edge_to_first_note_<why>`). Every value: the notes are the record's written heads
     (their boxes name them), their places the place reader's (`positions`, read from the head's ink), the part the instrument."""
-    if _page_arc_bind.system_end_join_by_ink_enabled():
-        return _edge_to_next_first_note_by_ink(c, ma, r, index, voice_of, taken, measures, first_m, last_m, counters, held=held)
+    by_ink = _page_arc_bind.system_end_join_by_ink_enabled()
+    if by_ink:
+        got = _edge_to_next_first_note_by_ink(c, ma, r, index, voice_of, taken, measures, first_m, last_m, counters, held=held)
+        if got is not _INK_JOIN_ABSTAINS:
+            return got
+        by_ink = False          # ROADMAP 2.703 r2: the ink join abstains (another part's note may stand after the leaving note) -- today's reading answers
     def cnt(why):
         counters["edge_to_first_note_" + why] += 1
         return None, None
@@ -6456,7 +6460,7 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
     if not ((pb_ == pa_ and sb_ == sa_ + 1) or (pb_ == pa_ + 1 and sb_ == 0)):
         return cnt("partner_page_not_in_record")
     item = lambda d: {"key": str(d.get("glyph")), "pos": positions.get(str(d.get("glyph"))), "pitch": d.get("pitch")}          # noqa: E731
-    dec = _page_arc_bind.edge_to_first_note(item(first), [item(d) for d in leave_chord], [item(d) for d in next_chord])
+    dec = _page_arc_bind.edge_to_first_note(item(first), [item(d) for d in leave_chord], [item(d) for d in next_chord], by_ink=by_ink)
     if "refused" in dec:
         return cnt(dec["refused"])
     last = next(d for d in next_chord if str(d.get("glyph")) == dec["to"])
@@ -6480,6 +6484,12 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
     counters["slur_spans_across_systems"] += 1
     return span, None
 
+
+#: ROADMAP 2.703 r2: returned by the ink join where it ABSTAINS -- a note of the staff stands after the leaving note (or between the two notes) and the
+#: ink does not read whose it is: on a staff two players share, one holds a tied note while the other moves on (Brahms p1 Clarinets bar 14: Clarinet II's
+#: E-flat, stem down, held and tied over the system end while Clarinet I's two notes, stems up, follow it). The ink join then neither refuses nor turns a
+#: tie into a slur; today's reading, which separates the notes by voice, answers. Counted `..._by_ink_abstains_another_part_*`.
+_INK_JOIN_ABSTAINS = ("abstains",)
 
 #: ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): the record's note ink for the join across a system end, set by `_across_system_spans`
 #: once per record (`_system_end_note_ink`); `{"rec": id, "ink": {glyph key: {"note", "x"}}}`.
@@ -6612,7 +6622,10 @@ def _edge_to_next_first_note_by_ink(c, ma, r, index, voice_of, taken, measures, 
         return cnt("ink_unread_leaving_note")
     others, unread = _system_end_others(ink, here, leave_chord)
     if any(x0 > ext_a[1] for x0, _x1 in others):
-        return cnt("not_the_last_note")          # NEVER: an arc that ends at a note inside its system
+        # a note of the staff stands after the leaving note: the arc ends inside its system only if that note is the same player's, which the ink
+        # join does not read (two players on one staff: one holds, the other moves on) -- it abstains, and today's reading (by voice) answers (r2)
+        counters["edge_to_first_note_by_ink_abstains_another_part_after"] += 1
+        return _INK_JOIN_ABSTAINS
     if any(cx > ext_a[1] for cx in unread):
         return cnt("ink_unread_after_the_leaving_note")
     nxt = _system_end_run_heads(measures, first_m, last_m, r + 1)
@@ -6702,6 +6715,11 @@ def _join_one_pair_by_ink(a, ma, b, mb, r, index, voice_of, taken, measures, fir
     before = any(x1 < ez[0] for _x0, x1 in oz)
     pa, pz = _page_arc_bind.line_or_space_of(first.get("pitch")), _page_arc_bind.line_or_space_of(last.get("pitch"))
     one_place = pa is not None and pa == pz
+    if (after or before) and one_place and first.get("pitch") == last.get("pitch"):
+        # one pitch at one place with a note of the staff between: a tie only if that note is another player's, which the ink join does not read --
+        # it abstains, and today's reading (by voice) answers (r2; the same never as `_edge_to_next_first_note_by_ink`'s note after the leaving note)
+        counters["arc_across_systems_by_ink_abstains_another_part_between"] += 1
+        return _INK_JOIN_ABSTAINS
     if one_place and not after and not before and (any(cx > ea[1] for cx in ua) or any(cx < ez[0] for cx in uz)):
         counters["arc_across_systems_ink_unread"] += 1          # a head with no ink beside the two: whether they are neighbours is not read
         return None, None
@@ -6741,7 +6759,9 @@ def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures,
             counters["arc_across_systems_partner_page_not_in_record"] += 1
             return None, None
     if _page_arc_bind.system_end_join_by_ink_enabled():
-        return _join_one_pair_by_ink(a, ma, b, mb, r, index, voice_of, taken, measures, first_m, last_m, counters)
+        got = _join_one_pair_by_ink(a, ma, b, mb, r, index, voice_of, taken, measures, first_m, last_m, counters)
+        if got is not _INK_JOIN_ABSTAINS:
+            return got
     first, last = index[a["head"]][1], index[b["head"]][1]
     if first is last or not _slur_in_one_voice(voice_of, first, last):
         counters["arc_across_systems_two_voices"] += 1

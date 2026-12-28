@@ -260,15 +260,17 @@ def edge_to_next_first_note_enabled() -> bool:
     return os.environ.get(ENV_EDGE_TO_NEXT_FIRST_NOTE, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
-def edge_to_first_note(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, Any]], next_chord: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+def edge_to_first_note(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, Any]], next_chord: Sequence[Dict[str, Any]],
+                       by_ink: Optional[bool] = None) -> Dict[str, Any]:
     """ROADMAP 2.595 r4 (the rule above): which first note of the next system a leaving arc ends at, and its kind. Each note is
     `{"key", "pos", "pitch"}` (`pos`: the head's rounded staff place, read from its ink by the place reader; `pitch`: the written pitch).
     `leave_chord`: the notes of the leaving note's chord (itself included); `next_chord`: the first notes of the same voice on the next system.
     Returns `{"to": key, "kind": "tie"}` (one pitch at one place), `{"to": key, "kind": "unread"}` (two pitches: drawn, its kind unread) or
     `{"refused": why}`.
 
-    ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): ON, the places are the heads' own (`edge_to_first_note_by_ink`), never `pos`."""
-    if system_end_join_by_ink_enabled():
+    ROADMAP 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`, built OFF): ON, the places are the heads' own (`edge_to_first_note_by_ink`), never `pos`;
+    `by_ink=False` is today's rule whatever the switch (the export's ink join abstained, r2)."""
+    if system_end_join_by_ink_enabled() if by_ink is None else by_ink:
         return edge_to_first_note_by_ink(leave, leave_chord, next_chord)
     if not next_chord:
         return {"refused": "no_first_note"}
@@ -299,8 +301,10 @@ def edge_to_first_note(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, An
 # the note on the same line or space (ours, 2026-12-25). THE RULE, as a musician says it: the piece leaving a system belongs to the note its own ink
 # ends at; it goes on to the same instrument's FIRST note on the next system -- of a chord there, the note on the same line or space as the note it
 # left -- and it is a tie when the two notes are on that same line or space at the same pitch and nothing of that staff stands between them.
-# NEVER: a note that is not the last of its staff on the system (by its ink); a next system whose first note is not in its first bar, or has a rest
-# before it; two heads of the first chord on that line or space; a place no reader read (a head with no pitch); tie or slur by the side the curve is on.
+# NEVER: a next system whose first note is not in its first bar, or has a rest before it; two heads of the first chord on that line or space; a place
+# no reader read (a head with no pitch); tie or slur by the side the curve is on. ABSTAINS (r2, today's reading answers): a note of the staff standing
+# after the leaving note, or between the two notes of one pitch -- whether it is the same player's the ink does not read (on a staff two players share,
+# one holds a tied note while the other moves on: Brahms p1 Clarinets 14); the ink join never refuses, nor turns a tie into a slur, on such a note.
 # INK OR BOX, per value: the note each piece ends at -- the ADJUDICATE binder's, from the piece's own tip (2.608, unchanged here); the note's chord --
 # the heads one stem's ink touches (`arc_open_end.notes_of_page`: a second's two heads on one stem are one note), never box centres; first / last of
 # the staff -- the heads' own ink strokes along the line (`Q.PAGE_STROKE` owned by the head), never box centres; the line or space -- the place the
