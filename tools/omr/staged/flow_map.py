@@ -1543,6 +1543,7 @@ MARKS: Tuple[Mark, ...] = (
     Mark("meter", "Time signature", "The two numbers (or C) that say how long a bar is.",
          {G + "gather_meter": "ink", G + "gather_meter_at_bars": "ink", G + "_gather_meter_glyphs": "box",
           G + "_gather_meter_cut_sign": "ink", G + "_gather_meter_ocr_header": "text", G + "gather_meter_ocr_at_bars": "text", G + "gather_meter_object": "ink",
+          G + "gather_text_meter_claims": "ink",              # ROADMAP 2.707 (OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, OFF by default): the numerals claimed from their own ink
           "positions.py:gather_meter_positions": "box"},
          ("adjudicate_meter",), ("meter",), (), "`<time>`; a change holds until the printed return."),
     Mark("header", "Header column", "The clef-key-meter block at the start of each staff, claimed as one area.",
@@ -1622,6 +1623,7 @@ MARKS: Tuple[Mark, ...] = (
          "`<dynamics>` in its bar."),
     Mark("word", "Word", "A printed word in the music: legato, Allegro con brio.",
          {G + "gather_direction_words": "text", G + "_direction_cells_abstain": "record", G + "gather_page_claims": "record",
+          G + "gather_text_word_echo_claims": "ink",          # ROADMAP 2.707 (OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, OFF by default): an echoed word claims its letters
           "positions.py:gather_band_positions": "box:only=direction_band_position"},
          ("adjudicate_direction",), ("word", "text"), (), "`<words>`: plain, blue when GUESSED, red when UNREAD."),
     Mark("articulation", "Articulation", "A staccato dot, accent or tenuto on a note.",
