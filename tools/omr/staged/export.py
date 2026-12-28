@@ -5193,6 +5193,15 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     return dict(dropped)
 
 
+def _written_as_one_voice(rec: Record, run: StaffRun, cell_index: int, cell) -> bool:
+    """ROADMAP 2.687 round 5 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF). The record reads two voices, but the writer cannot part the bar
+    (`_settle_divisi_pairs` took its directions off: the two streams carry unequal time) and writes every note `<voice>1`: its notes are numbered as
+    they are WRITTEN, so a tie or slur into the next bar is not refused as crossing voices the file does not have. Brahms p1 Bassoon 15 -> 16 (his
+    F-flat 3 tied over the barline). Never where the writer does part the bar: a tie across two written voices is still refused."""
+    from . import note_stems as _NS_
+    return _NS_.join_enabled() and _voice_split(rec, run, cell_index, _events(cell), []) is None
+
+
 def _voice_of_notehead(rec: Record, part: Sequence[StaffRun]
                        ) -> Dict[int, int]:
     """`id(detection) -> voice number`, for every note of this part.
@@ -5259,6 +5268,8 @@ def _voice_of_notehead(rec: Record, part: Sequence[StaffRun]
                 continue
             if v.get("reason") == PLAYERS_APART_AT_A_REST:
                 continue        # ROADMAP 2.572: an untagged bar is written as before the rule (`_recorded_voice_split`), so numbered as before
+            if _written_as_one_voice(rec, run, cell_index, cell):
+                continue
             # ⚠️ A REST IS IN EVERY STREAM and is deliberately NOT given a
             # voice here: this map exists to refuse an arc crossing streams,
             # and a rest binds no arc. Assigning it one would make it look

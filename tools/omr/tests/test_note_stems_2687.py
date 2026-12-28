@@ -741,3 +741,24 @@ def test_a_tie_between_two_stems_is_no_beam(cases, monkeypatch):
     for k in ("glyph/14/1/1/6/0", "glyph/14/1/1/6/1"):
         _j, r = _page_stem(log, case, k)
         assert (r.detail["tip"]["kind"], r.detail["tip"].get("why")) == ("cannot_tell", "the_stem_runs_on_past_the_band")
+
+
+def test_a_bar_written_as_one_voice_is_numbered_as_one_voice(monkeypatch):
+    """Brahms page 1, Bassoon bar 15 (his F-flat 3 tied into bar 16): the record reads two voices (E4 up; D-flat 3, F, F, E, F down), the writer cannot
+    part the bar and writes one, and the tie was refused as crossing two voices the file does not have.  THE NEVER: where the writer parts the
+    bar its notes keep their two numbers.  Unset: the numbering stays the record's."""
+    from types import SimpleNamespace as N
+    from tools.omr.staged import export as EX
+    dets = [{"glyph": "glyph/1/1/3/0/%d" % i, "class": "noteheadBlack"} for i in (14, 17, 7, 3, 13, 10)]
+    verdict = {"outcome": "decided", "reason": "two_voices_same_beat",
+               "value": {"n_voices": 2, "voices": [[14, 32, 37], [3, 7, 10, 13, 17]], "rests_in_every_voice": []}}
+    rec = N(verdict=lambda q, k: verdict if q == Q.VOICES else None)
+    part = [N(page=1, system=1, staff=3, cells={0: N(detections=dets)}, meter={})]
+    monkeypatch.setattr(EX.one_chord, "stems_apart_enabled", lambda: False)
+    monkeypatch.setattr(EX, "_events", lambda cell: [])
+    for on, split, last in (("1", None, 0), ("1", [[1], [2]], 2), (None, None, 2)):
+        monkeypatch.setattr(EX, "_voice_split", lambda *a, _s=split: _s)
+        monkeypatch.delenv(NS.ENV_JOIN, raising=False)
+        if on:
+            monkeypatch.setenv(NS.ENV_JOIN, on)
+        assert EX._voice_of_notehead(rec, part).get(id(dets[-1]), 0) == last, (on, split)
