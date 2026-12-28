@@ -11096,3 +11096,17 @@ Opus; branch `lane-2.694-r4` cdde04702, switch OFF; summary `/private/tmp/claude
 - REAL READ Brahms p4: right->wrong 0, right->gone 0, wrong->right 0; red 50->50, blue 388->359. Judged replay 0 moved (his judged
   answers hold no dynamics). Tests 480 unset and ON; staged.check 254 both.
 - READY to land at the next shared landing (with round 5's gains: Litolff p1 and Brahms p1 +3 right, +2 unwritten->right).
+
+## LANE 2.703, ROUND 2 (filed 2026-12-28 02:24) -- CLARINET 14 RIGHT AGAIN: A NOTE AFTER THE LEAVING NOTE ENDS THE ARC ONLY IF IT IS THE SAME PLAYER'S; ALL 11 GAINS KEPT; READY FOR THE NEXT SHARED LANDING
+
+Opus; branch `lane-2.703` b9d2875d3 (code 34ed3f1ba), switch OFF.
+- CAUSE: Brahms p1 Clarinets 14 -- Clarinet II holds its E-flat 4 (stem down) tied over the system end while Clarinet I's E-flat 5 and two
+  C5s (stems up) follow; round 1's "a note of the staff after the leaving note means the arc ends inside its system" wrote nothing. The ink
+  was read right; the rule asked what ink cannot answer -- whose note it is. PROCESS LESSON: on a shared wind staff the last note of the
+  staff is not the last note of the part; and a dry run must be handed the export's own list of arcs already taken (now it is, and its ON
+  pass matches the ON arm on all four cuts).
+- NEVER: a note after the leaving note, or between two notes of one pitch, ends the arc only if it is the same player's; otherwise the ink
+  join stands aside and today's reading (which separates the notes by voice) decides -- never refuses, never turns a tie into a slur there.
+- Fired bars (cut from the saved slices): Clarinet 14 tie written in both arms; gains kept (Litolff p1 7, p2 1, p5 2; Brahms p4 1);
+  right->wrong 0. Brahms p1+2 re-read ON byte-identical to unset. Tests 1120 unset and ON; staged.check 254; judged replay 0 right->wrong.
+- READY to land at the next shared landing.
