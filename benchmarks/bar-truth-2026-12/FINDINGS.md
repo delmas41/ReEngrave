@@ -370,3 +370,28 @@ Sean, shown full-size Litolff p7 bars 220-221 with the Clarinet chord boxed:
 batch 01). The pocket printing prints the same two signs. A later answer on
 tile 27 writes `Bn4+En5/2`; truth rebuilt and re-carried; one event line
 moved per printing.
+
+## 2026-12-27 -- Brahms p5 tiles 81-120 answered; slurs drawn on the notehead side
+
+Sean answered batch 03 (tiles 81-120, Cello and Contrabass bars 80-96 and the
+staves before them): 35 good. Corrections: 83, 84, 91 and 92 (Cello and
+Contrabass bars 82-83) gain a slur from the G-flat eighth through its tied
+quarter to the last F -- three notes under it (*"It's from the second 8th
+note, that G flat, to the last F"*). His remark at 91 settles his question
+on 83, which is OURS. 87 (Cello 86) gains a staccato on the first eighth.
+Page 5 now has 120 of 252 bars judged.
+
+Same day, Sean on the tiles: *"slurs and ties should be note head side"*. The
+tile drawing (fill.py) forced every one-player slur above unless every note in
+the bar sat below the middle line, so slurs over stems-up groups were drawn on
+the stem side. Leaving the side to Verovio does not fix it: under a stems-down
+beam it also drew the slur below. Now each slur's side comes from the stems of
+its two notes -- a stem points down where the group's farthest note from the
+middle line is on or above it, up where it is below. Below where both stems
+point up, above otherwise. One slur per player in a two-voice bar stays above
+and below, and "slurs-below" stays below. Ties were already on the notehead side
+(checked on test bars). Of the answered bars with one-player slurs, 72 draw
+differently. A sample checked by eye: every changed slur moved to the notehead side.
+The sheets already drawn but not yet sent (Brahms p5 batches 04-06; p8, p12,
+p14, p19, p25) used the old drawing. Their saved read is gone, so they cannot
+be redrawn without a new page read.
