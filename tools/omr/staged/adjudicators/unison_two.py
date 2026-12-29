@@ -170,7 +170,7 @@ def adjudicate_unison_voices(ev: Evidence) -> Ruling:
         flag_ids[side] = {r.id for r in rows}
         ink = None
         if flag_strokes.enabled() and (rows or not (bv.get(side) or [0])[0]):        # ROADMAP 2.714: the count is the ink's, never the box's
-            ink = R.flags_by_ink(ev, cell, vs[side], vs[side], side, bool(rows))
+            ink = R.flags_by_ink(ev, cell, vs[side], vs[side], side, rows)
             flag_level = 0 if ink is None else (ink["counted"] or 0)
         rng = bv.get(side)
         c, pz = (rng[0], rng[1]) if isinstance(rng, (list, tuple)) and len(rng) == 2 else (None, None)

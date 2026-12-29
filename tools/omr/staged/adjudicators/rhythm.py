@@ -1287,19 +1287,21 @@ def _flag_seen_not_counted(ink_flags: Dict[str, Any], base: float, n_dots: int, 
     return Ruling.narrow(cands, "flag_seen_not_counted", used=tuple(used), **shared, hooks_min=ink_flags["lo"], hooks_max=ink_flags["hi"])
 
 
-def flags_by_ink(ev: Evidence, cell, own_stems, attached, side: Optional[str], boxed: bool) -> Optional[Dict[str, Any]]:
+def flags_by_ink(ev: Evidence, cell, own_stems, attached, side: Optional[str], boxes: Sequence[Any]) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.714 (`OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK`). How many flags this head's own stem carries, from the flag strokes counted at its free tip
-    (`Q.STEM_TIP_INK`, reader `flag_strokes`) and from nothing else. `boxed` says only that the detector saw a flag at this stem: it is where to look. It
+    (`Q.STEM_TIP_INK`, reader `flag_strokes`) and from nothing else. `boxes` (the flag marks on this stem) say only that a flag was seen here: where to look. It
     never gives, bounds or votes on the count. None where neither the ink nor a box says a flag is there; else `{"counted": int or None, "lo", "hi",
     "why", "rows"}`: `counted` None is a flag seen and not counted (never fewer than one, `why` the reader's own reason word)."""
-    ids = {s.id for s in own_stems} or {s.id for s in attached}
+    ids, boxed = {s.id for s in own_stems} or {s.id for s in attached}, bool(boxes)
+    marks = {b.subject.to_key() for b in boxes}
     if side not in ("up", "down") and not boxed:
         return None
     ends = {"up": ("top",), "down": ("bottom",)}.get(str(side), ("top", "bottom"))
 
-    def mine(rows):
-        return [r for r in rows if (r.detail or {}).get("stem_row_id") in ids and (r.detail or {}).get("end") in ends]
-    read = mine(ev.rows(Q.STEM_TIP_INK, scope=Scope.SELF_AND_ANCESTORS, subject=cell)) if ids else []
+    def mine(rows):         # at this head's stem; where no stem was filed, at the stem's ink found beside its flag mark
+        at_stem = [r for r in rows if ids and (r.detail or {}).get("stem_row_id") in ids and (r.detail or {}).get("end") in ends]
+        return at_stem or [r for r in rows if (r.detail or {}).get("flag_glyph") in marks and (r.detail or {}).get("end") in ends]
+    read = mine(ev.rows(Q.STEM_TIP_INK, scope=Scope.SELF_AND_ANCESTORS, subject=cell))
     seen = [r for r in read if r.value]
     if seen:
         counted, lo, hi = _stem_tip_hook_count(seen)
@@ -1309,7 +1311,7 @@ def flags_by_ink(ev: Evidence, cell, own_stems, attached, side: Optional[str], b
         return None
     # a box where to look, and no stroke counted there: the flag is seen and not counted -- one flag or two, never the box's own number
     whys = sorted({str((r.detail or {}).get("why")) for r in
-                   read + mine(ev.refusals(Q.STEM_TIP_INK, scope=Scope.SELF_AND_ANCESTORS, subject=cell))}) if ids else []
+                   read + mine(ev.refusals(Q.STEM_TIP_INK, scope=Scope.SELF_AND_ANCESTORS, subject=cell))})
     return {"counted": None, "lo": 1, "hi": 2, "why": "+".join(whys) if whys else "no_stem_row_to_count_at", "rows": [r.id for r in read]}
 
 
@@ -5867,7 +5869,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                                and (beam_evidence == "none_over_this_note"
                                     or (beam_evidence == "reader_declined" and stem_tip_flag_when_declined_enabled() and one_beam is not None
                                         and one_beam.get("state") == "read" and not one_beam_pending)))
-        ink_flags = flags_by_ink(ev, cell, own_stems, attached, side, bool(flags)) if _ask else None
+        ink_flags = flags_by_ink(ev, cell, own_stems, attached, side, flags) if _ask else None
         flag_levels = 0 if ink_flags is None else (ink_flags["counted"] or ink_flags["lo"])
         flag_level_votes = {flag_levels: 1} if flag_levels else {}
         if ink_flags is not None and not levels:

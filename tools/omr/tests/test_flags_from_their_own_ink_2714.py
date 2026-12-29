@@ -2,7 +2,7 @@
 
 Sean 2026-12-28: "Don't let the box and the ink interfere, and make sure you're just counting the ink."
 
-THE CONTROLS ARE REAL PIXELS (CLAUDE.md rule 7): `data_flag_strokes_2714.json` holds the raw and the staff-erased ink round forty stem ends of printed pages
+THE CONTROLS ARE REAL PIXELS (CLAUDE.md rule 7): `data_flag_strokes_2714.json` holds the raw and the staff-erased ink round forty-four stems of printed pages
 (Litolff, Breitkopf, Simrock, the Berlioz edition), with the stem reader's own edges. Each case's `who` says whose eyes the answer is: Sean's (his bar truth, or
 Cello 491 by name) or OURS -- his truth pages hold no unbeamed stem with two or more flags, so every two-, three- and four-flag case is our look at the crop.
 
@@ -63,7 +63,8 @@ def test_a_flag_seen_and_not_counted_says_so_with_at_least_one_flag(name):
 
 @pytest.mark.parametrize("name,why", [("no_room", "no_room"), ("slur_through_the_tip", "crosses_both_sides"), ("starts_too_far_down", "starts_past_the_tip"),
                                       ("stroke_far_down", "starts_past_the_tip"), ("letter_on_the_tip", "crosses_both_sides"),
-                                      ("letters_past_the_tip", "crosses_both_sides"), ("tall_ink_on_the_left", "crosses_both_sides"),
+                                      ("letters_past_the_tip", "crosses_both_sides"), ("letter_p_on_the_stem", "crosses_both_sides"),
+                                      ("letters_sf_on_the_stem", "crosses_both_sides"), ("tall_ink_on_the_left", "crosses_both_sides"),
                                       ("stem_to_the_edge", "tip_at_the_edge_of_the_picture"), ("slur_end_at_a_quarter", "tip_at_the_edge_of_the_picture"),
                                       ("ledger_line_and_a_dot", "tip_at_the_edge_of_the_picture")])
 def test_ink_that_says_nothing_about_a_flag_is_an_abstention(name, why):
@@ -74,6 +75,8 @@ def test_ink_that_says_nothing_about_a_flag_is_an_abstention(name, why):
 @pytest.mark.parametrize("cut,loose,name,then", [
     ("FALL", 0.45, "slash", 1),                                  # a tremolo slash would be a flag
     ("GOES_OUT", 0.15, "slur_end", 1),                           # so would a slur's end
+    ("GOES_OUT", 0.15, "letter_p_on_the_stem", 1),               # ... and a letter p on Sean's quarter
+    ("PAST_TIP", -9.0, "letters_sf_on_the_stem", 1),
     ("UNDERSIDE", -9.0, "slur_meets_a_line", 1),                 # ... a slur leaving the stem on a staff line
     ("WELL_OUT", 0.15, "letters_ff_at_the_stem", "torn_at_a_staff_line"),        # on the second look: letters
     ("STEEP", 0.55, "slur_carried_through_a_line", "torn_at_a_staff_line"),      # ... and a slur carried through a line
@@ -151,6 +154,29 @@ def test_no_box_reaches_the_count_in_gather():
     assert [(r.value, r.detail.get("hooks")) for r in clear[0]] != [(r.value, r.detail.get("hooks")) for r in covered[0]]
 
 
+def _beside(name, mark="flag8thDown", stems=()):
+    """The tip rows filed for a mark called a flag that has no `Q.STEM` row beside it."""
+    d, log, sub = DATA[name], Log(), R.cell(0, 0, 0, 0)
+    cell = types.SimpleNamespace(image_no_staff=np.where(_ink(name, "erased"), 0, 255).astype(np.uint8), binary=np.where(_ink(name, "raw"), 0, 255).astype(np.uint8))
+    log.observe(R.glyph(0, 0, 0, 0, 9), Q.GLYPH_BOX, (mark, *d["box"]), reader=R.READERS.DETECTOR, frame="cell:0")
+    with mock.patch.dict(os.environ, {FS.FLAG_STROKES_ENV: "1"}):
+        G._observe_flags_without_a_stem_row(log, sub, "cell:0", cell, list(stems), d["space"])
+    return log.rows(Q.STEM_TIP_INK, sub)
+
+
+@pytest.mark.parametrize("name", ["mark_with_no_stem_filed", "mark_on_a_long_stem"])
+def test_where_no_stem_was_filed_the_mark_says_where_to_look_and_the_ink_is_counted(name):
+    for mark in ("flag8thDown", "flag32ndUp"):                                  # whatever the mark is called
+        rows = [r for r in _beside(name, mark) if r.value]
+        assert [(r.detail["hooks"], r.detail["flag_glyph"], r.detail["stem_row_id"]) for r in rows] == [(1, "glyph/0/0/0/0/9", "")]
+    assert not _beside(name, "accidentalFlat")
+    d = DATA[name]
+    stem = FS.stem_beside(_ink(name, "raw"), tuple(d["box"]), d["space"])
+    assert not _beside(name, stems=[stem])                                      # a stem already filed there is read once
+    with mock.patch.object(FS, "BESIDE", 0.0):                                  # the control: looking only under the mark's own edge
+        assert FS.stem_beside(_ink(name, "raw"), tuple(d["box"]), d["space"]) != stem
+
+
 # --- ADJUDICATE, INFER ----------------------------------------------------------------------------------------------------------------------------------
 
 
@@ -191,6 +217,18 @@ def test_a_flag_seen_and_not_counted_is_written_blue_with_the_fewest_flags_and_n
         assert v.outcome is Outcome.NARROWED and v.reason == "flag_seen_not_counted"
         assert sorted(c.value["beam_levels"] for c in v.candidates) == list(range(lo, hi + 1))
         assert w.outcome is Outcome.DECIDED and infer.is_inferred(w) and w.decider == "infer:write_fewest_flags_seen" and w.value["beam_levels"] == lo
+
+
+def test_a_head_with_no_stem_filed_is_given_the_count_read_beside_its_own_flag_mark_and_no_other():
+    from tools.omr.staged.adjudicators import rhythm
+    row = lambda i, mark, hooks: types.SimpleNamespace(id="obs:%d" % i, value=hooks != 0, reader=R.READERS.CV_STEM_TIP,
+                                                       detail=dict(stem_row_id="", flag_glyph=mark, end="bottom", hooks=hooks, hooks_min=hooks, hooks_max=hooks, why="counted"))
+    rows = [row(1, "glyph/0/0/0/0/50", 1), row(2, "glyph/0/0/0/0/51", 2)]
+    ev = types.SimpleNamespace(rows=lambda *a, **k: rows, refusals=lambda *a, **k: [])
+    mark = lambda g: types.SimpleNamespace(subject=R.glyph(0, 0, 0, 0, g))
+    got = [rhythm.flags_by_ink(ev, R.cell(0, 0, 0, 0), [], [], None, [mark(g)]) for g in (50, 51, 52)]
+    assert [(g["counted"], g["why"]) for g in got] == [(1, "counted"), (2, "counted"), (None, "no_stem_row_to_count_at")]
+    assert rhythm.flags_by_ink(ev, R.cell(0, 0, 0, 0), [], [], "down", []) is None      # no mark and no stem: nothing to say
 
 
 def test_infer_leaves_a_length_narrowed_for_another_reason_alone():

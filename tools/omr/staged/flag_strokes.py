@@ -45,6 +45,7 @@ def enabled() -> bool:
 
 
 # All in staff spaces unless the name says otherwise.
+BESIDE = 0.35               # the stem stands this near the left edge of the mark called a flag
 TOP = 0.4                   # rows kept above the free tip
 MAX_FLAGS = 4               # a sixty-fourth: more strokes than that is not a stack of flags
 TIP_BREAK = 0.15            # a hairline break in the stem's own ink
@@ -65,6 +66,7 @@ GOES_OUT = 0.30             # ... and one standing alone that ended by itself wi
 WELL_OUT = 0.45             # ... and on the second look (carried through a staff line) shorter than this
 STEEP = 1.0                 # ... or falling less steeply than this: what lies along the line is a slur or a hairpin
 FALL = 0.55                 # a flag's middle falls at least this much toward the head per unit outward (515 true first flags: .64 and up; a slur's end: .46)
+PAST_TIP = -0.30            # a stroke that starts this far past the tip came from there
 UNDERSIDE = 0.05            # the lower edge of a flag standing alone goes down at least this far from where it leaves the stem
 SETTLED = 0.12              # ... read once the stroke is this far out and this far down
 UPPER_OUT, UPPER_FALL = 0.70, 0.82     # a stroke whose lower side runs into other ink: its UPPER edge alone, all the way out, falling this steeply
@@ -120,6 +122,41 @@ def _solid_core(ink: Any, edge: int, step: int, sp: float) -> Optional[Tuple[int
         if r1 - r0 >= HEAD_SOLID_TALL * sp:
             return r0, r1
     return None
+
+
+def stem_beside(raw: Any, box: Tuple[float, float, float, float], sp: float) -> Optional[Tuple[float, float, float, float]]:
+    """The stem's own ink beside a mark called a flag, `(x, y, w, h)`, where no stem was filed; None where no ink stands there. `box` says only where to look:
+    a flag of either direction leaves its stem to the RIGHT, so the stem is the longest upright stroke at the mark's left edge that the mark stands beside."""
+    H, W = raw.shape
+    bx, by, _bw, bh = box
+    best: Dict[int, Tuple[int, int]] = {}
+    for x in range(max(0, int(bx - BESIDE * sp)), min(W, int(bx + BESIDE * sp) + 1)):
+        col, y = raw[:, x], max(0, int(by))
+        stop = min(H, int(by + bh))
+        while y < stop:
+            if not col[y]:
+                y += 1
+                continue
+            a = y
+            while a > 0 and col[a - 1]:
+                a -= 1
+            b = y
+            while b < H and col[b]:
+                b += 1
+            if x not in best or b - a > best[x][1] - best[x][0]:
+                best[x] = (a, b)
+            y = b
+    if not best:
+        return None
+    at = max(best, key=lambda k: best[k][1] - best[k][0])
+    a, b = best[at]
+    lo = hi = at
+    near = lambda k: k in best and min(best[k][1], b) - max(best[k][0], a) >= .6 * (b - a)
+    while near(lo - 1):
+        lo -= 1
+    while near(hi + 1):
+        hi += 1
+    return float(lo), float(a), float(hi + 1 - lo), float(b - a)
 
 
 def _real_tip(raw: Any, x0: float, x1: float, tip: float, into: float, sp: float) -> Tuple[float, float]:
@@ -374,6 +411,11 @@ def _look(ink: Any, whole: Any, s0: int, s1: int, sp: float, length: float, thro
         refused += [(weak[d],) + d for d in flags]
         flags = []
     flags.sort()
+    if flags and all(d[2] < GOES_OUT for d in flags) and (flags[0][0] <= PAST_TIP or any(d[0] == "beyond" for d in refused)):
+        # short strokes only, and ink that comes from past the tip: a letter printed on the stem. (A real flag beside such ink goes well out.)
+        refused += [("letter",) + d for d in flags]
+        out.update(strokes=[], refused=refused, why=WHY_CROSSES)
+        return out
 
     def shared(p: Sequence[float], q: Sequence[float]) -> float:
         return min(p[1], q[1]) - max(p[0], q[0])
