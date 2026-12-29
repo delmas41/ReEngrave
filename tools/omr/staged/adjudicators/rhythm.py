@@ -35,6 +35,7 @@ from ... import voicing as _legacy_voicing
 
 from .. import margins as _margins
 from .. import one_chord as _one_chord
+from .. import small_rules as _small_rules                # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default OFF)
 from .. import second_on_one_stem as _second_on_one_stem
 from .. import movements as _movements
 from ..record import (ABSTAIN, DOCUMENT, Kind, Outcome, Q, READERS, Scope,
@@ -6788,6 +6789,9 @@ def _rest_ruling(ev: Evidence, rest_rows) -> Ruling:
         used.append(box[-1].id)
     if space_row:
         used.append(space_row[-1].id)
+    # ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, default OFF): a rest carries no augmentation dot. NOT CONFIRMED for other scores
+    # (`small_rules`), so the dot is not refused: the rest is written without it, GUESSED (blue), the dotted length its other candidate.
+    dotted_rest, dots = (list(dots), []) if dots and _small_rules.on("rest_dot") else ([], dots)
     total, add = base, base
     for _ in range(len(dots)):
         add /= 2.0
@@ -6797,6 +6801,11 @@ def _rest_ruling(ev: Evidence, rest_rows) -> Ruling:
     detail: Dict[str, Any] = {
         "rest": str(row.value), "written_type": written_type,
         "tuplet_in_cell": ratio is not None and ratio.value is not None}
+    if dotted_rest:
+        full = 2.0 * base - base / 2.0 ** len(dotted_rest)
+        detail["dot_beside_a_rest"] = {"dots": [r.subject.to_key() for r in dotted_rest], "candidates": [
+            {"value": {"beats": b, "written": b, "dots": n, "beam_levels": 0, "is_rest": True}, "support": s}
+            for b, n, s in ((base, 0, 1.0), (full, len(dotted_rest), 0.0))]}
 
     # ── ROADMAP 2.12b — THE SLOT DECIDES; THE CLASS CORROBORATES ────────────
     step, slot_detail, slot_used = _rest_slot(ev, box)
@@ -6969,6 +6978,17 @@ def rest_line_and_side(main: Any) -> Dict[str, Any]:
     return out
 
 
+def _whole_rest_claimed(ev: Evidence, page: int) -> set:
+    """ROADMAP 2.721: the page strokes a READ, uncontested page claim gives to a whole rest."""
+    from ..adjudicate import Evidence as _Ev, REGISTRY
+    psub, out = Subject(Kind.PAGE, page=page), set()
+    for r in _Ev(ev.log, psub, REGISTRY[Q.DURATION]).rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_DESCENDANTS, subject=psub):
+        d = r.detail or {}
+        if d.get("owner") == "whole_rest" and d.get("standing") == "READ" and not d.get("contested"):
+            out.update(int(o[0] if isinstance(o, (list, tuple)) else o) for o in d.get("page_strokes") or ())
+    return out
+
+
 def _rest_by_line_and_side(ev: Evidence, row, slot: Optional[str], n_dots: int, used: List[str],
                            detail: Dict[str, Any]) -> Optional[Ruling]:
     """ROADMAP 2.531: the line-and-side ruling for a `restWhole` / `restHalf` box, or None (today's reading stands)."""
@@ -6999,6 +7019,10 @@ def _rest_by_line_and_side(ev: Evidence, row, slot: Optional[str], n_dots: int, 
         m["why"] = "not_one_block"
         return None
     fam = (main.family or "").lower()
+    if fam and "rest" not in fam and _small_rules.on("whole_rest") and main.ordinal in _whole_rest_claimed(ev, page):
+        # ROADMAP 2.721: the page-wide pass claims this block, READ, as a whole rest; the owner read above came from a bar's crop (the box of the `sf`
+        # printed over the rest, Litolff p9 Flute 284). The page claim came first: a later reader may mark claimed ink, never take it.
+        m["owner_in_the_bars_crop"], fam = fam, ""
     if fam and "rest" not in fam:          # never a rest from ink another mark's reader owns
         m["why"] = "ink_owned_by:" + fam
         return None
@@ -7080,6 +7104,19 @@ def rest_block_continues_into_arc(main: Any, pieces: Sequence[Any]) -> Dict[str,
     return out
 
 
+def _in_a_read_words_ink(ev: Evidence, page: int, box: Sequence[float]) -> bool:
+    """ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, rule `whole_rest`). Does this page stroke stand inside the ink of a word or dynamic the page-wide pass
+    READ and claimed (`Q.CLAIMED_AREA`, owner `word`, its value the ink's own extent)? Litolff p9 Clarinet 277: the top of the printed `f` was taken for
+    a tie running on from the whole rest beside it."""
+    x0, y0, x1, y1 = float(box[0]), float(box[1]), float(box[0]) + float(box[2]), float(box[1]) + float(box[3])
+    for r in ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_DESCENDANTS, subject=Subject(Kind.PAGE, page=page)):
+        d, v = r.detail or {}, r.value
+        if (d.get("owner") == "word" and d.get("unit") == "area" and d.get("standing") == "READ" and isinstance(v, (list, tuple)) and len(v) == 4
+                and v[0] - 1 <= x0 and v[1] - 1 <= y0 and x1 <= v[2] + 1 and y1 <= v[3] + 1):
+            return True
+    return False
+
+
 def rest_is_arc_ink(ev: Evidence, box_row) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.531 r3 (flag `OMR_REST_LINE_AND_SIDE`, default ON). STAGED ADJUDICATE. For a `restWhole` / `restHalf` box: the page stroke that is
     the block, the detector arc boxes (tie / slur) that cover that same stroke, the other page strokes those arc boxes cover (the arc's own ink),
@@ -7117,6 +7154,8 @@ def rest_is_arc_ink(ev: Evidence, box_row) -> Optional[Dict[str, Any]]:
             pieces += [views[o] for o in ords if o in views and o != main.ordinal]
     if not over:
         return None
+    if pieces and _small_rules.on("whole_rest"):        # ROADMAP 2.721: a piece of a dynamic or a word is not the arc's ink running on
+        pieces = [s for s in pieces if not _in_a_read_words_ink(ev, int(page), s.box)]
     m = rest_block_continues_into_arc(main, pieces)
     m["arc_boxes"] = over
     m["block"] = main.ordinal

@@ -82,6 +82,7 @@ from .record import Q, meter_at
 from . import staccato_ink as _staccato_ink        # ROADMAP 2.629 rule C (one printed dot written once)
 from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what this module files of every mark, bar and decision of its own (no byte of the file depends on it)
 from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default ON): a dynamic or word is written at the note it is printed with
+from . import small_rules as _small_rules           # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default OFF)
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
 
 
@@ -220,8 +221,10 @@ def _red_bar_words(held: Dict[str, Any]) -> str:
     counted = _red_bar_quarters(held)
     c = (_quarters_text(counted[0]) if len(set(counted)) == 1
          else " / ".join(_quarters_text(x) for x in counted))
-    return "%s: should hold %s, counted %s (quarters)" % (
-        RED_BAR_WORD_PREFIX, _quarters_text(held["want_quarters"]), c)
+    # ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, rule `beat_place`): where a voice of the red bar first breaks its beat. A place to look, never a value.
+    at = held.get("look_at_beats")
+    return "%s: should hold %s, counted %s (quarters)%s" % (
+        RED_BAR_WORD_PREFIX, _quarters_text(held["want_quarters"]), c, ", look at beat %s" % " and ".join(str(b) for b in at) if at else "")
 
 
 def _red_bar_applies(held: Optional[Dict[str, Any]]) -> bool:
@@ -535,6 +538,11 @@ def guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
                                    for c in rih.get("candidates") or ()],
                     "chosen": {k: dur["value"][k] for k in _CAND_KEYS if isinstance(dur["value"], dict) and k in dur["value"]},
                     "margin": rih.get("margin_sp")}
+        dot = (dur.get("detail") or {}).get("dot_beside_a_rest")
+        if dot:         # ROADMAP 2.721 (OMR_SMALL_PRINT_RULES): a rest written without the dot read beside it -- blue, the dotted length kept
+            return {"stage": "ADJUDICATE", "rule": "a_rest_carries_no_dot", "quantity": Q.DURATION,
+                    "candidates": [{**c["value"], "support": c.get("support")} for c in dot["candidates"]],
+                    "chosen": {k: dur["value"][k] for k in _CAND_KEYS if k in dur["value"]}, "dots": dot["dots"]}
     for q in (Q.PITCH, Q.ACCIDENTAL):
         v = rec.verdict(q, sub)
         if v is None or v["outcome"] != "decided":
@@ -2307,6 +2315,8 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
     # one: a fermata is not a note, and folding its shortfall into `dropped`
     # would make the note-accounting control raise about a different family.
     fermatas_dropped = _place_fermatas(rec, runs)
+    if _small_rules.on("fermata"):
+        _mark_missing_fermatas(rec, runs)                      # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default OFF)
     ornaments_dropped = _place_ornaments(rec, runs)
     slash_tremolos = _place_slash_tremolos(rec, runs)          # ROADMAP 2.458 (flag OFF: nothing placed, the file is as before)
     note_marks = _place_note_marks(rec, runs)                  # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON; OFF: {} and nothing placed)
@@ -3204,13 +3214,20 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
                 # and no twin relocates it. Every other `not_a_notehead`
                 # reason (a clipped fragment, a too-narrow box, a duplicate
                 # box) is about the BOX and still drops here.
-                if not (relocate
+                # ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, rule `whole_rest`): "too narrow to be a head" and "its own ink is a whole rest" are one
+                # answer, not two -- the refusal says what the ink is not, 2.270's read says what it is, and the step below writes it as the rest
+                # (Litolff p5 Flute 160: the block vanished here with no red mark).
+                if (npv.get("reason") == "too_narrow" and _small_rules.on("whole_rest") and refuse_whole_rest_ink and whole_rest_from_ink_enabled()
+                        and rec.value(Q.NOTEHEAD_IS_A_WHOLE_REST, sub) is True and _whole_rest_ink_was_read(rec, sub)):
+                    pass
+                elif not (relocate
                         and npv.get("reason") == "belongs_to_a_nearer_staff"
                         and A.is_relocated_copy(
                             sub, rec.value(Q.GLYPH_OWNER, sub))):
                     _drop(f"not_a_notehead:{npv.get('reason', '?')}", s)
                     continue
-                nearer_staff_claim = True
+                else:
+                    nearer_staff_claim = True
         else:
             # ⚠️⚠️ ROADMAP 3.4g, AND IT IS THE REST'S OWN VERSION OF THE LINE
             # ABOVE. `adjudicate_rest_is_not_a_rest` asks of rest ink the
@@ -8269,6 +8286,29 @@ def _place_fermatas(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     return dict(dropped)
 
 
+def _mark_missing_fermatas(rec: Record, runs: Dict[str, StaffRun]) -> int:
+    """ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, rule `fermata`). A fermata stands on every staff at once: where more than half the staves of a system
+    carry one in a bar, each staff with none gets the red word `fermata unread` in that bar -- a place to look, never a fermata. A staff whose own
+    mark was seen and not written keeps the word 2.640 gives it, once. Staves whose bars do not line up (another bar count) are not compared."""
+    systems: Dict[Tuple[int, int], List[StaffRun]] = collections.defaultdict(list)
+    for run in runs.values():
+        if run.condensed_from is None:
+            systems[(run.page, run.system)].append(run)
+    seen = {tuple(o["subject"].split("/")[1:5]) for o in rec.obs_of(Q.FERMATA_MARK)}
+    n = 0
+    for staves in systems.values():
+        if len({r.n_measures for r in staves}) != 1:
+            continue
+        for i in range(staves[0].n_measures):
+            has = {r.staff: any(d.get("fermata") for d in (r.cells[i].detections if i in r.cells else ())) for r in staves}
+            missing = set(_small_rules.staves_missing_a_fermata(has))
+            for r in staves:
+                if r.staff in missing and tuple(str(x) for x in (r.page, r.system, r.staff, i)) not in seen:
+                    r.cells.setdefault(i, Cell(r.page, r.system, r.staff, i)).directions.append((0.0, "words_unread", _small_rules.FERMATA_WORD))
+                    n += 1
+    return n
+
+
 def _place_ornaments(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     """Every decided ornament, onto the notehead its OWNER names.
 
@@ -8429,6 +8469,7 @@ def _place_slash_tremolos(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, i
 LETTER_MOLD_EVIDENCE = {
     "letter_mold": "no reader wrote this word; its own ink matches the clean copies of the word printed elsewhere in this score",
     "letter_mold_players": "no reader wrote this marking; its own ink, over a lone note on a staff two players share, matches the clean copies of it printed elsewhere in this score",
+    _small_rules.PART_WORD_RULE: "printed between two staves: the staff above strikes two notes there, this staff a single one (Sean 2026-12-28)",
 }
 
 
@@ -8589,7 +8630,12 @@ def _gap_dynamics_moved(rec: Record) -> Dict[str, Dict[str, Any]]:
     stands (the switch off, or every gap dynamic kept above): nothing then changes."""
     out: Dict[str, Dict[str, Any]] = {}
     for v in rec.verdicts_of(Q.DYNAMIC_GAP_OWNER):
-        if rec.verdict(Q.DYNAMIC_GAP_OWNER, v["subject"]) is not v or not (v.get("decider") or "").startswith("infer:"):
+        if rec.verdict(Q.DYNAMIC_GAP_OWNER, v["subject"]) is not v:
+            continue
+        if v.get("reason") == _small_rules.STAFF_ABOVE_RESTS_REASON:         # ROADMAP 2.721: DECIDED, the staff above rests the whole bar
+            out.update({str(rid): {"to": v["subject"], "verdict": v, "read": True} for rid in v.get("value") or ()})
+            continue
+        if not (v.get("decider") or "").startswith("infer:"):
             continue
         for rid in v.get("value") or ():
             out[str(rid)] = {"to": v["subject"], "verdict": v}
@@ -8610,6 +8656,14 @@ def _write_gap_dynamics_moved(rec: Record, runs: Dict[str, "StaffRun"], moved: D
         if run is None:
             continue
         v = m["verdict"]
+        if m.get("read"):              # ROADMAP 2.721 (Sean 2026-10-10: "it has to belong to the one with notes in it"): READ; its spelling keeps its own guess
+            cell = run.cells.setdefault(int(cell_index), Cell(run.page, run.system, run.staff, int(cell_index)))
+            _file_dynamic_letters(rec, m["to"], [w], str(w["text"]), ", the playing staff's: the staff above rests the bar")
+            cell.directions.append((float(w.get("x_page") or 0.0), "dynamics_guess", json.dumps(
+                {"text": str(w["text"]), "guess": w["ink_guess"]}, sort_keys=True, ensure_ascii=False)) if w.get("ink_guess")
+                else (float(w.get("x_page") or 0.0), "dynamics", str(w["text"])))
+            cell.directions.sort()
+            continue
         guess = {"stage": "INFER", "rule": v["decider"][len("infer:"):], "quantity": Q.DYNAMIC_GAP_OWNER,
                  "chosen": {"value": w["text"], "owner": "the top voice of the bar below"},
                  "candidates": [{"value": w["text"], "owner": "the top voice of the bar below", "support": None},
@@ -12633,6 +12687,8 @@ def _size_rest_alone_in_its_voice_core(rec: Record, run: StaffRun, cell_index: i
         return _own_voice_from_written_events(rec, events, judged, counters, divisions, run=run)
     v = rec.verdict(Q.VOICES, R_cell_key(run, cell_index))
     named = {int(g) for g in (((v or {}).get("value") or {}).get("rest_own_voice") or ())}
+    if not named and _small_rules.on("whole_rest"):
+        named = _whole_rests_alone_in_their_voice(rec, streams)
     if not named or (v or {}).get("outcome") != "decided":
         return events, streams
     for st in streams:
@@ -12650,6 +12706,23 @@ def _size_rest_alone_in_its_voice_core(rec: Record, run: StaffRun, cell_index: i
         return ([new if e is old else e for e in events],
                 [[new if e is old else e for e in s2] for s2 in streams])
     return events, streams
+
+
+def _whole_rests_alone_in_their_voice(rec: Record, streams: Sequence[Sequence[Dict[str, Any]]]) -> Set[int]:
+    """ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, rule `whole_rest`). The glyph numbers of the whole rests, read by their own ink as hanging below a line
+    (2.531), that stand ALONE in a voice beside another voice that holds a note -- however `Q.VOICES` told the voices apart. `rest_own_voice` names
+    the ones its own displacement rule carved out; a rest its players-apart rule left alone (Litolff p5 Clarinet 163) was named by nobody and
+    stayed a whole note long. NEVER a rest whose kind the ink did not say, never beside a voice with no note."""
+    out = set()
+    for st in streams:
+        det = (st[0].get("rest") or {}) if len(st) == 1 else {}
+        if det.get("class") != "restWhole" or det.get("measure_rest") or int(det.get("dots") or 0) or not det.get("glyph"):
+            continue
+        d = rec.verdict(Q.DURATION, det["glyph"]) or {}
+        if (d.get("outcome") == "decided" and d.get("reason") == "rest_hangs_from_own_line"
+                and any(e.get("kind") == "chord" for s2 in streams if s2 is not st for e in s2)):
+            out.add(_glyph_index(det["glyph"]))
+    return out
 
 
 def _own_voice_from_written_events(rec: Record, events: List[Dict[str, Any]],
@@ -12904,7 +12977,11 @@ def _bar_holds_out(events: List[Dict[str, Any]],
             bad = True
     if not bad:
         return None
+    beat = _small_rules.beat_quarters(meter) if _small_rules.on("beat_place") else None
+    at = sorted({b for b in (_small_rules.beat_to_look_at([(_event_units(ev, divisions) / divisions, ev.get("kind") == "rest") for ev in stream], beat)
+                             for stream in (streams if streams is not None else [events])) if b is not None}) if beat else []
     return {"want_units": want, "want_quarters": want_q,
+            **({"look_at_beats": at} if at else {}),
             "divisions": divisions,
             "voices": voices,
             "quarters": [round(v["units"] / divisions, 6) for v in voices]}
