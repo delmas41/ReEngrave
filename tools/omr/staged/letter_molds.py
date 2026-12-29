@@ -1,5 +1,5 @@
 """ROADMAP 2.710 -- LETTER MOLDS: A DYNAMIC OR WORD THE READER WROTE NOTHING FOR IS READ WHOLE FROM ITS OWN INK, IN THIS SCORE'S OWN TYPE
-(STAGED GATHER, fill-only; switch `OMR_LETTER_MOLDS_FILL`, built OFF; on top of ROADMAP 2.707's text-mark claims).
+(STAGED GATHER, fill-only; switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16; on top of ROADMAP 2.707's text-mark claims).
 
 Sean 2026-12-27 (ROADMAP 2.701): *"Every word, whether it is a dynamic or a descriptor of some other kind on the page, will have a font, and it will
 all look very similar ... we should be able to separate it cleanly from the other ... replacing it with some form of mold for these letterings"*;
@@ -139,8 +139,8 @@ DYN_RE = re.compile(r"^(s?f+z?p?|p+|m[fp]|f+p|r?fz|sfp)$")
 
 
 def enabled() -> bool:
-    """`OMR_LETTER_MOLDS_FILL` (ROADMAP 2.710), built OFF: ON only for 1, true, yes or on (allow-list); unset and anything else are OFF."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_LETTER_MOLDS_FILL` (ROADMAP 2.710), default ON since landing run 16: a deny-list; unset is ON; empty, 0, false, no or off disables."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def active() -> bool:
@@ -149,9 +149,9 @@ def active() -> bool:
 
 
 def players_enabled() -> bool:
-    """`OMR_LETTER_MOLDS_TWO_PLAYERS` (ROADMAP 2.710 r3), built OFF: ON only for 1, true, yes or on (allow-list). Its own switch: "a 2" can be dropped
+    """`OMR_LETTER_MOLDS_TWO_PLAYERS` (ROADMAP 2.710 r3), default ON since landing run 16: a deny-list (empty, 0, false, no, off). Its own switch: "a 2" can be dropped
     alone, and is read with `OMR_LETTER_MOLDS_FILL` OFF or ON."""
-    return os.environ.get(PLAYERS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(PLAYERS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 # ─────────────────────────────────────────────────────────────────────────────

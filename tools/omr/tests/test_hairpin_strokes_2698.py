@@ -1,5 +1,5 @@
-"""ROADMAP 2.698 -- a hairpin read as two strokes meeting at a point, from its own ink (switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, OFF;
-ON it replaces the one-piece reader).
+"""ROADMAP 2.698 -- a hairpin read as two strokes meeting at a point, from its own ink (switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, ON since landing run 16;
+it replaces the one-piece reader).
 
 Fixtures are REAL page ink (CLAUDE.md [2.7]): the pipeline's own binary of Breitkopf Brahms 1 p1 (the 12-26 night gather's page, as the
 claim_readout ink account rebuilds it), raw and with the detector's point boxes blanked as `gather_wedge_boxes` blanks them, cut to one
@@ -275,15 +275,15 @@ class TestStemAtBothEndsIsRefusedAndFiled(unittest.TestCase):
 
 
 class TestSwitch(unittest.TestCase):
-    def test_off_unless_allowed_and_on_means_replace(self):
-        for v, want in (("", ""), ("0", ""), ("off", ""), ("typo", ""), ("add", ""), ("alone", ""), ("1", "replace"), ("on", "replace"),
+    def test_on_unless_denied_and_on_means_replace(self):
+        for v, want in (("", "replace"), ("0", ""), ("off", ""), ("false", ""), ("no", ""), ("1", "replace"), ("on", "replace"),
                         ("true", "replace"), ("yes", "replace"), ("replace", "replace")):
             with mock.patch.dict(os.environ, {HS.ENV: v}):
                 self.assertEqual(HS.mode(), want, v)
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(HS.ENV, None)
-            self.assertEqual(HS.mode(), "")
-            self.assertFalse(HS.enabled())
+            self.assertEqual(HS.mode(), "replace")
+            self.assertTrue(HS.enabled())
 
     def test_a_piece_of_ink_read_adds_nothing_to_its_row(self):
         h = HD.Hairpin(staff_index=0, kind="crescendo", x=0, y=0, width=100, height=20, open_spaces=1.0, outline_rms_spaces=0.01)
@@ -374,7 +374,7 @@ class TestRound4ClaimNotOtherMarks(unittest.TestCase):
                 self.assertEqual([i for i, _s in _claim(name, True)["claimed"]], [0])
 
     def test_switch_off_leaves_the_claim_as_today(self):
-        with mock.patch.dict(os.environ, {HS.ENV: ""}):
+        with mock.patch.dict(os.environ, {HS.ENV: "0"}):
             self.assertFalse(HS.claim_refuses_other_marks())
         with mock.patch.dict(os.environ, {HS.ENV: "1"}):
             self.assertTrue(HS.claim_refuses_other_marks())

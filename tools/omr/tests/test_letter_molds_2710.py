@@ -1,4 +1,4 @@
-"""ROADMAP 2.710 -- letter molds fill (switch `OMR_LETTER_MOLDS_FILL`, built OFF; `tools/omr/staged/letter_molds.py`, `gather.gather_letter_mold_page`
+"""ROADMAP 2.710 -- letter molds fill (switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16; `tools/omr/staged/letter_molds.py`, `gather.gather_letter_mold_page`
 / `gather_letter_mold_fills`, `adjudicators/text._letter_mold_words`).
 
 Controls built from REAL page pixels (CLAUDE.md rule 7): Litolff imslp575951 (full size), the 12-26 night pages, cut to five windows with the page's
@@ -64,19 +64,21 @@ def _local(w, box):
 
 # ── the switch ───────────────────────────────────────────────────────────────
 
-def test_switch_is_off_unset_and_allow_list(monkeypatch):
-    monkeypatch.delenv(LM.ENV, raising=False)
-    assert not LM.enabled()
-    for v in ("", "0", "no", "off", "ture"):
-        monkeypatch.setenv(LM.ENV, v)
-        assert not LM.enabled()
+@pytest.mark.parametrize("env, is_on", [(LM.ENV, LM.enabled), (LM.PLAYERS_ENV, LM.players_enabled)])
+def test_switch_is_on_unset_and_deny_list(monkeypatch, env, is_on):
+    monkeypatch.delenv(env, raising=False)
+    assert is_on()
+    for v in ("", "0", "false", "no", "off", "OFF"):
+        monkeypatch.setenv(env, v)
+        assert not is_on()
     for v in ("1", "true", "yes", "on", "ON"):
-        monkeypatch.setenv(LM.ENV, v)
-        assert LM.enabled()
+        monkeypatch.setenv(env, v)
+        assert is_on()
 
 
-def test_unset_gather_steps_file_nothing(monkeypatch):
-    monkeypatch.delenv(LM.ENV, raising=False)
+def test_switches_at_zero_gather_steps_file_nothing(monkeypatch):
+    monkeypatch.setenv(LM.ENV, "0")
+    monkeypatch.setenv(LM.PLAYERS_ENV, "0")
     log = Log()
     st = LM.LetterMoldState()
     assert G.gather_letter_mold_page(log, 0, np.zeros((50, 50), np.uint8), st) == 0
@@ -254,7 +256,7 @@ def test_adjudicate_writes_a_filled_word_guessed(monkeypatch):
     out = T._letter_mold_words(_word_ev(("cresc.", "fill", dict(bbox_page_px=CRESC_BOX, free_share=0.95))), "staff/1/0/2", [])
     assert [(g["text"], g["rule"]) for g in out] == [("cresc.", "letter_mold")]
     assert out[0]["guess_candidates"] == [{"value": "cresc.", "support": 0.95}]          # one candidate, carried (written blue)
-    monkeypatch.delenv(LM.ENV)
+    monkeypatch.setenv(LM.ENV, "0")
     assert T._letter_mold_words(_word_ev(("cresc.", "fill", dict(bbox_page_px=CRESC_BOX))), "staff/1/0/2", []) == []
 
 
@@ -361,7 +363,7 @@ def test_r2_a_fill_in_a_system_with_no_letter_box_is_written_guessed(monkeypatch
     assert r.value == ["p"] and r.reason == "read_once_from_the_page"
     w, = r.detail["words"]
     assert w["ink_guess"]["candidates"] == [{"value": "p", "support": None, "from": "ink"}]
-    monkeypatch.delenv(LM.ENV)                                  # switch unset: today's answer
+    monkeypatch.setenv(LM.ENV, "0")                                  # switch at 0: the earlier answer
     r = T.adjudicate_dynamic(_dyn_ev((READERS.LETTER_MOLDS, BRAHMS_OBOE_9, "p")))
     assert r.value == [] and r.reason == "no_letters"
 
@@ -619,7 +621,7 @@ def _a2_ev(name="Flute", fill=None, words=()):
 def test_a2_is_written_guessed_and_only_with_its_own_switch(monkeypatch):
     from tools.omr.staged.adjudicators import text as T
     monkeypatch.setenv(LM.ENV, "1")
-    monkeypatch.delenv(LM.PLAYERS_ENV, raising=False)
+    monkeypatch.setenv(LM.PLAYERS_ENV, "0")
     assert T._letter_mold_players(_a2_ev(), "staff/5/1/0", []) == []                      # the other fills' switch does not turn it on
     monkeypatch.setenv(LM.PLAYERS_ENV, "1")
     out = T._letter_mold_players(_a2_ev(), "staff/5/1/0", [])
@@ -647,8 +649,8 @@ def test_a2_an_earlier_marking_that_no_longer_holds_does_not_refuse(monkeypatch)
     assert len(T._letter_mold_players(ev, "staff/5/1/0", [])) == 1
 
 
-def test_a2_unset_files_nothing(monkeypatch):
-    monkeypatch.delenv(LM.PLAYERS_ENV, raising=False)
+def test_a2_switch_at_zero_files_nothing(monkeypatch):
+    monkeypatch.setenv(LM.PLAYERS_ENV, "0")
     monkeypatch.setenv(LM.ENV, "1")
     log, st = Log(), LM.LetterMoldState(pages=[object()])
     assert G.gather_letter_mold_players(log, st) == 0 and not list(log.all_rows())

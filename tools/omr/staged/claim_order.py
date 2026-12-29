@@ -235,8 +235,8 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
              flag="tools.omr.staged.hairpin_reach:enabled", key_kind="obs", reads="gather_wedge_boxes", needs=("the hairpin read (wedge boxes)",)),
     Claimant("meter_object", "time signature (read once per staff)", ("meter",), "gather_meter_object", GATHER, "ink", ("meter",), 0, True,
              unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",), row_reader="cv_claimed_area"),
-    # ROADMAP 2.707 rule 1 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF): the numerals at a system's head that the staves read alike, where the reader above claimed nothing
-    Claimant("text_meter", "time signature at a system's head, where no time-signature box was drawn", ("meter",), "gather_text_meter_claims", GATHER, "ink", ("meter",), 0, False,
+    # ROADMAP 2.707 rule 1 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): the numerals at a system's head that the staves read alike, where the reader above claimed nothing
+    Claimant("text_meter", "time signature at a system's head, where no time-signature box was drawn", ("meter",), "gather_text_meter_claims", GATHER, "ink", ("meter",), 0, True,
              unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.text_marks_claim:enabled", key_kind="obs", asks=("meter",),
              asks_note="never a head the meter object already claimed; it sets the clef's area aside where that is filed before it (`HEADER_ORDER_WITH`)",
              needs=("the meter header readers",), row_reader="cv_text_marks_meter"),
@@ -264,8 +264,8 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
                   "(`detail.own_ink`; the settle and the page arc reader read those instead of the rectangle)"),
     Claimant("bracket", "brackets and braces", ("bracket",), "gather_page_claims", GATHER, "rect", ("bracket",), 0, True,
              flag="tools.omr.staged.claims:brackets_first_enabled", key_kind="obs", needs=("staff lines",)),
-    # ROADMAP 2.707 rule 2 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF): before every reader of rests, slashes, accidentals, heads, stems, beams and arcs
-    Claimant("word_echo", "a word found again by its own ink (its letters)", ("word",), "gather_text_word_echo_claims", GATHER, "rect", ("word",), 0, False,
+    # ROADMAP 2.707 rule 2 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): before every reader of rests, slashes, accidentals, heads, stems, beams and arcs
+    Claimant("word_echo", "a word found again by its own ink (its letters)", ("word",), "gather_text_word_echo_claims", GATHER, "rect", ("word",), 0, True,
              flag="tools.omr.staged.text_marks_claim:enabled", key_kind="obs", asks=("word",), asks_note="never where a READ word already claims the place",
              needs=("the direction words",), row_reader="cv_text_marks_word"),
     Claimant("claim_names", "(off) every earlier rectangle turned into the strokes it holds", ("page_names",), "gather_page_claim_names", "page_claim_names", "ink", (), None, False,

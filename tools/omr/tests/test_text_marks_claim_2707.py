@@ -1,4 +1,4 @@
-"""ROADMAP 2.707 -- text marks claim all their own ink (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, built OFF; `tools/omr/staged/text_marks_claim.py`).
+"""ROADMAP 2.707 -- text marks claim all their own ink (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, ON since landing run 16; `tools/omr/staged/text_marks_claim.py`).
 
 Controls built from REAL page pixels and the GATHER rows of the cases Probe DW named (CLAUDE.md rule 7): Brahms p1 (imslp317803, the 12-26 night gather),
 the claim_readout canvas of the page, cut to two windows (`data_text_marks_claim_2707.npz`, made by the lane's `make_fixture.py`):
@@ -52,19 +52,19 @@ def on(monkeypatch):
     monkeypatch.setenv(TMC.ENV, "1")
 
 
-def test_switch_is_off_unset_and_allow_list(monkeypatch):
+def test_switch_is_on_unset_and_deny_list(monkeypatch):
     monkeypatch.delenv(TMC.ENV, raising=False)
-    assert not TMC.enabled()
-    for v in ("", "0", "no", "off", "ture"):
+    assert TMC.enabled()
+    for v in ("0", "false", "no", "off"):
         monkeypatch.setenv(TMC.ENV, v)
         assert not TMC.enabled()
-    for v in ("1", "true", "yes", "on"):
+    for v in ("", "1", "true", "yes", "on"):
         monkeypatch.setenv(TMC.ENV, v)
         assert TMC.enabled()
 
 
-def test_unset_files_nothing(monkeypatch):
-    monkeypatch.delenv(TMC.ENV, raising=False)
+def test_switch_zero_files_nothing(monkeypatch):
+    monkeypatch.setenv(TMC.ENV, "0")
     log, binary = _load()
     assert G.gather_text_meter_claims(log, 1, binary) == 0
     assert G.gather_text_word_echo_claims(log, 1, binary) == 0
@@ -182,12 +182,12 @@ def _default_gather(monkeypatch, switch):
 
 def test_a_default_gather_files_both_text_claims(monkeypatch):
     """ROADMAP 2.707 round 2: `OMR_GATHER_LEDGER` is ON by default, so `gather()` runs the page-wide pass through `page_pass.run_page_pass`; round 1 called the two readers only on the
-    old call lines and no gather ever ran them (this test finds 0 rows on d49dd44ce). Unset: the same run files neither."""
-    log = _default_gather(monkeypatch, "1")
+    old call lines and no gather ever ran them (this test finds 0 rows on d49dd44ce). Set to 0: the same run files neither."""
+    log = _default_gather(monkeypatch, None)
     assert {r.subject.to_key() for r in _claims(log, TMC.SOURCE_METER)} == {"staff/1/0/4", "staff/1/0/5", "staff/1/0/6"}
     assert any(E_OF_CRESC in (r.detail.get("boxes_inside") or {}) for r in _claims(log, TMC.SOURCE_ECHO))
 
 
-def test_a_default_gather_files_neither_with_the_switch_unset(monkeypatch):
-    log = _default_gather(monkeypatch, None)
+def test_a_default_gather_files_neither_with_the_switch_at_zero(monkeypatch):
+    log = _default_gather(monkeypatch, "0")
     assert not _claims(log, TMC.SOURCE_METER) and not _claims(log, TMC.SOURCE_ECHO)

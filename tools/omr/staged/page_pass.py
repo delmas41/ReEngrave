@@ -119,7 +119,7 @@ CALLS: Dict[str, Callable[[Ctx], Any]] = {
     "gather_meter_at_bars": lambda c: _g("gather_meter_at_bars")(c.log, c.cells, c.local, c.detections),
     "gather_meter_ocr_at_bars": lambda c: _g("gather_meter_ocr_at_bars")(c.log, c.cells, c.local, c.detections),
     "gather_meter_object": lambda c: _g("gather_meter_object")(c.log, c.pws, c.cells, c.local, c.detections),
-    # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF): the numerals at a system's head, right after the meter object; an echoed word's letters, right after the words
+    # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): the numerals at a system's head, right after the meter object; an echoed word's letters, right after the words
     "gather_text_meter_claims": lambda c: _g("gather_text_meter_claims")(c.log, _page_no(c.pws), _page_ink(c.pws), progress=c.progress),
     "gather_text_word_echo_claims": lambda c: _g("gather_text_word_echo_claims")(c.log, _page_no(c.pws), _page_ink(c.pws), progress=c.progress),
     "gather_clef_pagewide": lambda c: _g("gather_clef_pagewide")(c.log, c.pws, c.cells, c.local, c.detections, stroke_cells=c.stroke_cells),

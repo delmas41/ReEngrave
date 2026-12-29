@@ -743,7 +743,7 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
         if blocked:
             return Ruling.abstain(ABSTAIN.READER_UNAVAILABLE,
                                   blocked_rows=len(blocked))
-        # ROADMAP 2.710 r2 (switch OMR_LETTER_MOLDS_FILL, built OFF): a system with no detector letter box may still hold a dynamic GATHER read
+        # ROADMAP 2.710 r2 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): a system with no detector letter box may still hold a dynamic GATHER read
         # whole from its own ink by this score's own mold (`gather.gather_letter_mold_fills`, a `Q.DYNAMIC_PAGE_READ` row of reader `letter_molds`).
         # The page read speaks for the bar exactly as it does where letters were boxed (connect, never guess); with no fill owned by the bar, today's
         # answer stands.
@@ -1148,7 +1148,7 @@ def _a_word_holds_it(got: Sequence[Dict[str, Any]], ev: Evidence, system: Subjec
 
 
 def _letter_mold_bar_reading(ev: Evidence, system: Subject) -> Optional[List[Dict[str, Any]]]:
-    """ROADMAP 2.710 r2 (switch `OMR_LETTER_MOLDS_FILL`, built OFF): the dynamics this score's own molds read in a bar of a system that holds NO
+    """ROADMAP 2.710 r2 (switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16): the dynamics this score's own molds read in a bar of a system that holds NO
     detector letter box (`dynamic_page_read.bar_reading` over the system's `letter_molds` page-read rows only, no letter rows), or None: switch
     off, no fill owned by the bar, or a fill that is a token of a longer word the text reader read whole (`_a_word_holds_it`, held for Sean as
     for every page read). Pure over the rows; NEVER reads another reader's page-read row, so 2.665's and 2.694's rules are untouched."""
@@ -1778,11 +1778,11 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     echo = _ink_echo_words(ev, mine, [g["box"] for g in (out.get("guessed_words") or []) if g.get("box")])
     if echo:
         out["guessed_words"] = list(out.get("guessed_words") or []) + echo
-    # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, built OFF): a word the readers left unread, read whole from its own ink by this score's own mold.
+    # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): a word the readers left unread, read whole from its own ink by this score's own mold.
     molded = _letter_mold_words(ev, mine, list(out.get("guessed_words") or []))
     if molded:
         out["guessed_words"] = list(out.get("guessed_words") or []) + molded
-    # ROADMAP 2.710 r3 (its own switch OMR_LETTER_MOLDS_TWO_PLAYERS, built OFF): "a 2" over a lone note of a staff two players share.
+    # ROADMAP 2.710 r3 (its own switch OMR_LETTER_MOLDS_TWO_PLAYERS, ON since landing run 16): "a 2" over a lone note of a staff two players share.
     players = _letter_mold_players(ev, mine, list(out.get("guessed_words") or []))
     if players:
         out["guessed_words"] = list(out.get("guessed_words") or []) + players
@@ -1908,7 +1908,7 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
 
 
 def _letter_mold_words(ev: Evidence, mine: str, guessed: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF; the rule in `letter_molds`' module doc). A word GATHER read whole from its own ink by
+    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16; the rule in `letter_molds`' module doc). A word GATHER read whole from its own ink by
     this score's own mold (`Q.LETTER_MOLD_FILL`, kind `word`, observed: every GATHER never held) in THIS bar of THIS staff is that word, GUESSED (blue,
     carrying its one candidate and the fit). NEVER where this staff READ a word at that place or a guess already stands there; never a second copy of
     a word in the bar (the same word read on this staff in this bar, or already guessed here -- an echo, a near miss); never `pizz.` / `arco` on a
@@ -1963,7 +1963,7 @@ def _letter_mold_words(ev: Evidence, mine: str, guessed: Sequence[Dict[str, Any]
 
 
 def _letter_mold_players(ev: Evidence, mine: str, guessed: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """ROADMAP 2.710 r3 (its own switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF; Sean 2026-12-28: yes to adding "a 2"). THE RULE, as a musician says it
+    """ROADMAP 2.710 r3 (its own switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, ON since landing run 16; Sean 2026-12-28: yes to adding "a 2"). THE RULE, as a musician says it
     (OURS): over a lone note on a staff two players share, where nothing else says why there is one note, the printed "a 2" is read. GATHER found it
     printed in free ink over this note (`Q.LETTER_MOLD_FILL`, kind `players`; every note of every staff was asked); here the staff's decided NAME and the
     note's company say whether it may be written. GUESSED (blue).

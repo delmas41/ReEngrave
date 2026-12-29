@@ -550,7 +550,7 @@ NOT_A_STAGE = frozenset({
     "chord_tie_pair.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",
-    # ROADMAP 2.698. A hairpin read as two strokes meeting at a point (switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, built OFF; ON it replaces the one-piece
+    # ROADMAP 2.698. A hairpin read as two strokes meeting at a point (switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, ON since landing run 16; it replaces the one-piece
     # reader): pure readers called from `gather.gather_wedge_boxes`, whose rows (`Q.WEDGE_BOX`) carry what they read; files no row of its own.
     "hairpin_strokes.py",
     # ROADMAP 2.188. The shared lane report: replays a saved record OFF vs ON and counts the exported file; runs no stage of
@@ -804,12 +804,12 @@ NOT_A_STAGE = frozenset({
     "word_admission.py",
     # ROADMAP 2.707. `text_marks_claim.py` is PURE (rasters, boxes and header reads in; an agreed meter, a letter mask and ink shares out: no log, no
     # cell, no quantity named) -- `gather.gather_text_meter_claims` and `gather.gather_text_word_echo_claims` are its stages (switch
-    # `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, built OFF).
+    # `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, ON since landing run 16).
     "text_marks_claim.py",
     # ROADMAP 2.710. `letter_molds.py` is PURE (rasters, the readings' boxes and the claim rows' pixels in; clean copies, molds and fits out: no log, no
     # cell, no quantity named) -- `gather.gather_letter_mold_page` and `gather.gather_letter_mold_fills` are its stages, `adjudicators/text._letter_mold_words`
-    # reads its rows (switch `OMR_LETTER_MOLDS_FILL`, built OFF); r3's "a 2": `gather.gather_letter_mold_players` and `text._letter_mold_players`
-    # (switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF).
+    # reads its rows (switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16); r3's "a 2": `gather.gather_letter_mold_players` and `text._letter_mold_players`
+    # (switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, ON since landing run 16).
     "letter_molds.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /

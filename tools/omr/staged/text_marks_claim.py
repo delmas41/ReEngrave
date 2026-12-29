@@ -1,4 +1,4 @@
-"""ROADMAP 2.707 -- TEXT MARKS CLAIM ALL THEIR OWN INK ON THE PAGE-WIDE PASS (STAGED GATHER; switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, built OFF).
+"""ROADMAP 2.707 -- TEXT MARKS CLAIM ALL THEIR OWN INK ON THE PAGE-WIDE PASS (STAGED GATHER; switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, default ON since landing run 16).
 
 Sean 2026-12-27: *"Can we have a rule that never allows something that looks like a letter to be mistaken for a note?"*; north star (2026-10-26) "all ink is
 accounted for one time"; 2026-10-20 (ROADMAP 2.177, DECISIONS): the meter is one object, two numbers, one claimed area. CLAUDE.md [3.4]: a page-wide mark claims
@@ -37,7 +37,7 @@ narrow until another publisher confirms them. WHAT WOULD FALSIFY IT: a print-con
 ink lies on an echo word's letters. NOT CONFIRMED beyond the two plates.
 
 PURE: rasters, boxes and reads in, numbers out; no log, no cell, no quantity named. `gather.gather_text_meter_claims` and `gather.gather_text_word_echo_claims`
-are its stage (they read only rows and the page raster, so a saved slice can be re-decided with them). OFF: nothing runs, nothing is filed.
+are its stage (they read only rows and the page raster, so a saved slice can be re-decided with them). Set to 0: nothing runs, nothing is filed.
 """
 from __future__ import annotations
 
@@ -67,8 +67,8 @@ LINE_TILT_PX = 3
 
 
 def enabled() -> bool:
-    """`OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK` (ROADMAP 2.707), built OFF: allow-list, so an empty value or a typo cannot switch a document onto an unpriced change."""
-    return os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK` (ROADMAP 2.707), default ON, landing run 16: ON unless set to 0, false, no or off."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 # ───────────────────────────── rule 1: the header meter's witness ─────────────────────────────

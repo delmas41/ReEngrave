@@ -6058,7 +6058,7 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
         reach_on = _hairpin_reach.enabled()
         _beam_refused: list = []
         _one_stroke: list = []          # ROADMAP 2.366 (a), flag OMR_HAIRPIN_TWO_ARMS (OFF: stays empty, the call is unchanged)
-        # ROADMAP 2.698 (switch OMR_HAIRPIN_READ_BY_TWO_STROKES, built OFF): a hairpin is two thin straight lines meeting at a point, read
+        # ROADMAP 2.698 (switch OMR_HAIRPIN_READ_BY_TWO_STROKES, ON since landing run 16): a hairpin is two thin straight lines meeting at a point, read
         # from its strokes, so one touched by a slur, a beam, a stem, a barline or the next hairpin is still read. ON it REPLACES the
         # one-piece reader: `detect_hairpins` is not called, so none of its passes runs (OMR_HAIRPIN_REACH's reach pass, OMR_HAIRPIN_NOT_A_BEAM,
         # OMR_HAIRPIN_TWO_ARMS, OMR_HAIRPIN_STRAIGHT_ARMS, OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS) and none of its refusals is filed;
@@ -16360,7 +16360,7 @@ def gather_meter_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[in
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.707: text marks claim all their own ink (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF; `text_marks_claim` module doc)
+# ROADMAP 2.707: text marks claim all their own ink (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16; `text_marks_claim` module doc)
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _tmc_staves(log: Log, p: int) -> Dict[Tuple[int, int], List[float]]:
@@ -16381,7 +16381,7 @@ def _tmc_line_thickness(binary: Any, lines: Sequence[float], x_lo: float, x_hi: 
 
 
 def gather_text_meter_claims(log: Log, p: int, binary: Any, *, progress: bool = False) -> int:
-    """ROADMAP 2.707 rule 1 (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, built OFF): a time signature printed at a SYSTEM'S HEAD that the staves read alike
+    """ROADMAP 2.707 rule 1 (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, ON since landing run 16): a time signature printed at a SYSTEM'S HEAD that the staves read alike
     (`text_marks_claim.agreed_header_meter`) claims its numerals on every staff where a stacked pair stands in the column (`meter_object.find_column`),
     where `gather_meter_object` claimed nothing at that head (no detector `timeSig*` box witnessed it, or the key had taken the numerals' ink). The column
     is LOCATED on the page raster with only the clef's area set aside -- locating is not taking: the meter's page-ink companion (`header_ink.after`, called
@@ -16479,7 +16479,7 @@ def gather_text_meter_claims(log: Log, p: int, binary: Any, *, progress: bool = 
 
 
 def gather_text_word_echo_claims(log: Log, p: int, binary: Any, *, progress: bool = False) -> int:
-    """ROADMAP 2.707 rule 2 (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, built OFF): a word found again by its own ink (`Q.DIRECTION_WORD`'s `ink_echoes`, the
+    """ROADMAP 2.707 rule 2 (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, ON since landing run 16): a word found again by its own ink (`Q.DIRECTION_WORD`'s `ink_echoes`, the
     echo writer's gates: score >= `word_near_miss.ECHO_MIN`, the echo's reach, never a tempo word, a part name or a reading carrying a dynamic) claims its
     LETTERS on the page-wide pass: one `Q.CLAIMED_AREA` row on the SYSTEM, owner `word`, READ (the ink is letters; the word's text stays GUESSED where
     ADJUDICATE writes it; the echo's score and staff stay on the word row, `owner_row`), `source` `word_ink_echo`, `boxes_inside` = each detector box's own-ink share on the letters (`text_marks_claim.letter_mask`).
@@ -16554,7 +16554,7 @@ def gather_text_word_echo_claims(log: Log, p: int, binary: Any, *, progress: boo
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.710: letter molds -- an unread dynamic or word read whole from its own ink (switch OMR_LETTER_MOLDS_FILL, built OFF; `letter_molds` module doc)
+# ROADMAP 2.710: letter molds -- an unread dynamic or word read whole from its own ink (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16; `letter_molds` module doc)
 # ─────────────────────────────────────────────────────────────────────────────
 
 #: ROADMAP 2.710: claim owners whose rectangle-only rows hold only their OWN ink (bare staff-line runs left out): text and the header numerals
@@ -16668,7 +16668,7 @@ def _lm_gray(pws: Any) -> Any:
 
 
 def gather_letter_mold_page(log: Log, p: int, gray: Any, state: Any, *, progress: bool = False) -> int:
-    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF), each page, AFTER every claim reader of the page (the page-wide pass, 2.707's text-mark
+    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16), each page, AFTER every claim reader of the page (the page-wide pass, 2.707's text-mark
     claims, the heads, the arcs): this page's clean copies of each dynamic the page reader read (`Q.DYNAMIC_PAGE_READ`), each word the text reader read
     (`Q.DIRECTION_WORD`) and each detector wedge box (a mold that only takes ink), and the page's look for the fill after the page loop -- its ink, the
     ink its claim rows and the detector's note, rest and sign boxes hold (`_lm_held`), the readings' own places (the page read's dynamics and the text
@@ -16766,7 +16766,7 @@ def _lm_heads(log: Log, p: int) -> Tuple[List[Dict[str, Any]], List[Dict[str, An
 
 
 def gather_letter_mold_players(log: Log, state: Any, *, progress: bool = False) -> int:
-    """ROADMAP 2.710 r3 (its own switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF), AFTER the page loop: where this score's own "a 2" (a mold of at least
+    """ROADMAP 2.710 r3 (its own switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, ON since landing run 16), AFTER the page loop: where this score's own "a 2" (a mold of at least
     three clean copies) is printed over a note of ANY staff (`letter_molds.player_marks`). One `Q.LETTER_MOLD_FILL` row of kind `players` per printed
     marking on its SYSTEM, carrying the head it stands over: observed (GUESSED) where its ink is free, abstained with its `why` where another mark holds it.
     Whether two players share the staff, and whether anything else already says why there is one note, is not known here: decided at ADJUDICATE
@@ -16808,7 +16808,7 @@ def _lm_letter(value: Any) -> str:
 
 
 def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) -> int:
-    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF), AFTER the page loop: the molds (`letter_molds.build_molds`: a shape with at least three
+    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16), AFTER the page loop: the molds (`letter_molds.build_molds`: a shape with at least three
     clean copies in the pages of this gather call, never a dot) fitted to every bar of every staff of every page (`letter_molds.page_fills`), the
     bar's nevers applied (`letter_molds.apply_bar_nevers`). One `Q.LETTER_MOLD_FILL` row per fitted shape on its SYSTEM: observed (GUESSED) where every
     never holds, abstained with its `why` where one does not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row of reader `letter_molds` (covering the
@@ -20610,7 +20610,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             if not _own_order:
                 gather_meter_object(log, pws, cells, local, detections)
                 _header_ink.after(log, pws, "gather_meter_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): this reader's READ areas name their own page strokes
-                gather_text_meter_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF)
+                gather_text_meter_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16)
                 _header_ink.after(log, pws, "gather_text_meter_claims")
             # ROADMAP 2.324: the clef is a page-level mark -- read once on the page and claimed FIRST, before the register's header
             # column (which reads its left edge), the key claim and the clef slot; after the meter object (it never takes meter ink)
@@ -20633,7 +20633,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             if _own_order:
                 gather_meter_object(log, pws, cells, local, detections)    # ROADMAP 2.378 stage 4e: the time signature, read from what the barline, the clef and the key leave
                 _header_ink.after(log, pws, "gather_meter_object")
-                gather_text_meter_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF)
+                gather_text_meter_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16)
                 _header_ink.after(log, pws, "gather_text_meter_claims")
             gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
                                  surya_fallback=surya_fallback,
@@ -20643,7 +20643,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # ROADMAP 2.221 m1 / m1b (flags OMR_CLAIM_WORDS_FIRST / OMR_CLAIM_BRACKETS_FIRST, default ON): AFTER the word reader (reads its
             # accepted rows and the dynamic letters); page-wide, one claim per mark per system, no new reading pass.
             gather_page_claims(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)      # 2.378 stage 5: the page map names the words' letters (OMR_WORD_OWN_INK, ON)
-            gather_text_word_echo_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, built OFF): a word found again by its ink claims its letters
+            gather_text_word_echo_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): a word found again by its ink claims its letters
             # ROADMAP 2.269 step 1 (flag OMR_PAGE_CLAIM_NAMES, default OFF): every page-wide claim now on the log (barline, bracket, clef / key / meter, word /
             # dynamic, hairpin) expressed as the PAGE strokes it owns, once, in claim order. AFTER `gather_page_claims`; reads rows + the in-memory page map.
             from . import page_claim_names as _page_claim_names
@@ -20724,15 +20724,15 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # marks, and running it last means a mark gathered in future gets one
         # by being gathered rather than by someone remembering to reorder.
         # Off by default -- see `positions.POSITIONS_ENV`.
-        # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, built OFF): AFTER every claim reader of the page -- this page's clean copies of each read dynamic and word,
+        # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER every claim reader of the page -- this page's clean copies of each read dynamic and word,
         # and its look (ink, the ink its claim rows hold, the readings' places) for the fill after the page loop. Files nothing.
         gather_letter_mold_page(log, int(getattr(pws.page, "page_index", 0)), _lm_gray(pws), _letter_molds, progress=progress)
         _positions.gather_family_positions(log, pws, cells, local, detections)
 
     finish_far_head_ledger_positions(log, far_head_state)
-    # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, built OFF): AFTER the page loop -- the molds from every page's clean copies, fitted where the readers wrote nothing.
+    # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER the page loop -- the molds from every page's clean copies, fitted where the readers wrote nothing.
     gather_letter_mold_fills(log, _letter_molds, progress=progress)
-    gather_letter_mold_players(log, _letter_molds, progress=progress)     # its own switch OMR_LETTER_MOLDS_TWO_PLAYERS (built OFF): "a 2"
+    gather_letter_mold_players(log, _letter_molds, progress=progress)     # its own switch OMR_LETTER_MOLDS_TWO_PLAYERS (ON since landing run 16): "a 2"
     if _deferred_owners:
         from . import page_owner as _page_owner
         for _d in _deferred_owners:

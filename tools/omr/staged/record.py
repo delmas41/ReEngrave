@@ -480,12 +480,12 @@ class Q(_Vocab):
     #: a word, no dynamic); an abstention (kind `silent`, `why`) where the ink cannot be read. detail `letters` = the glyph keys of every
     #: letter box of its place (every crop). Read only by `adjudicate_dynamic` with the switch ON. Decides nothing.
     DYNAMIC_PAGE_READ = "dynamic_page_read"
-    #: ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF): a dynamic or word the readers left unread, read whole from its own ink against this
+    #: ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16): a dynamic or word the readers left unread, read whole from its own ink against this
     #: score's own clean copies of the same shape (`letter_molds`; `gather.gather_letter_mold_fills`, after the page loop): one row per fitted shape on
     #: its SYSTEM -- an observation (value = the spelling or the word; detail `kind` dynamic / word, `owner` = the bar it is printed under, the fit's
     #: R / O / free share and the copies it was made from; `standing` GUESSED) where every never holds, an abstention with its `why` where one does
     #: not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row (reader `letter_molds`, `fill_row` = this row); a word is read by
-    #: `adjudicators/text._letter_mold_words` (GUESSED, blue). Decides nothing. Kind `players` (r3, switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF;
+    #: `adjudicators/text._letter_mold_words` (GUESSED, blue). Decides nothing. Kind `players` (r3, switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, ON since landing run 16;
     #: `gather.gather_letter_mold_players`): an "a 2" printed over a note, with the head and what stands with it; read by `_letter_mold_players`.
     LETTER_MOLD_FILL = "letter_mold_fill"
     #: ROADMAP 2.694 (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, ON since landing run 13): a dynamic printed in the GAP between two staves, filed on the bar of the

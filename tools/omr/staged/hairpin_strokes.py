@@ -1,5 +1,5 @@
 """ROADMAP 2.698 -- A HAIRPIN READ AS TWO STROKES MEETING AT A POINT, FROM ITS OWN INK (STAGED, GATHER page-wide pass; switch
-`OMR_HAIRPIN_READ_BY_TWO_STROKES`, built OFF; ON it REPLACES the one-piece reader `hairpin_detection.detect_hairpins` in
+`OMR_HAIRPIN_READ_BY_TWO_STROKES`, ON since landing run 16; it REPLACES the one-piece reader `hairpin_detection.detect_hairpins` in
 `gather.gather_wedge_boxes`, round 2).
 
 THE RULE, AS A MUSICIAN SAYS IT. A hairpin is two thin straight lines that meet at a point and open to one side, under its staff. It is
@@ -49,11 +49,9 @@ READER = "stroke_pairs"
 
 
 def mode() -> str:
-    """Built OFF: an ALLOW-list. "1"/"true"/"yes"/"on"/"replace" -> "replace": the strokes reader is the ONLY hairpin reader of
-    `gather.gather_wedge_boxes` (round 2; Sean 2026-11-13 "no old reader beside the new one"). Anything else -> "" (OFF) -- the retired
-    round-1 values "add" and "alone" included -- so a typo never switches a record onto an unpriced change."""
-    v = os.environ.get(ENV, "").strip().lower()
-    return "replace" if v in ("1", "true", "yes", "on", "replace") else ""
+    """Default ON, landing run 16: a DENY-list. "replace" -- the strokes reader is the ONLY hairpin reader of `gather.gather_wedge_boxes` (round 2;
+    Sean 2026-11-13 "no old reader beside the new one") -- unless set to 0, false, no or off, which gives "" (the one-piece reader)."""
+    return "replace" if os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off") else ""
 
 
 def enabled() -> bool:

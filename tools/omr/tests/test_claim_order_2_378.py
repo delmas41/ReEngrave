@@ -69,7 +69,7 @@ def test_the_plain_words_list_prints_every_claimant_and_every_gap(capsys):
 def test_names_are_unique_and_every_default_matches_its_flag():
     assert len(set(CO.NAMES)) == len(CO.NAMES)
     off = {c.name for c in CO.CLAIM_ORDER if not c.default_on}
-    assert off == {"claim_names", "page_stems", "page_beams", "text_meter", "word_echo"}      # 2.402: beam_ink landed ON 2026-12-10; 2.707: the two text claims, built OFF
+    assert off == {"claim_names", "page_stems", "page_beams"}      # 2.402: beam_ink landed ON 2026-12-10; 2.707: the two text claims ON since landing run 16
     for c in CO.CLAIM_ORDER:
         if c.flag:
             assert CO.default_of(c.flag) == c.default_on, c.name
