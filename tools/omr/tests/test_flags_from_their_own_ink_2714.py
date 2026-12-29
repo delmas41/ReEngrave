@@ -219,6 +219,24 @@ def test_a_flag_seen_and_not_counted_is_written_blue_with_the_fewest_flags_and_n
         assert w.outcome is Outcome.DECIDED and infer.is_inferred(w) and w.decider == "infer:write_fewest_flags_seen" and w.value["beam_levels"] == lo
 
 
+def test_of_two_stems_filed_on_one_head_only_the_end_that_runs_furthest_is_the_free_tip():
+    """Litolff p9 0/0/13, a quarter chord (Sean's bar truth): one stem row runs through the two stacked heads and ends inside the lower one, where the head's
+    own ink reads as a flag; the real stem goes on below and carries none."""
+    def run(length):
+        log = Log()
+        _staff_space(log)
+        g = _note(log, 0, "noteheadBlack", x=X, ink=True)
+        real, false = _stem(log, x=X - 10, y=8, h=60), _stem(log, x=X - 9, y=8, h=length)
+        _stem_tip_ink(log, stem_row_id=real.id, end="bottom", found=False, hooks=0, hooks_min=0, hooks_max=0, why="nothing_leaves_the_stem")
+        _stem_tip_ink(log, stem_row_id=false.id, end="bottom", found=True, hooks=None, hooks_min=1, hooks_max=2, why="runs_into_other_ink")
+        with mock.patch.dict(os.environ, {FS.FLAG_STROKES_ENV: "1"}):
+            adjudicate.run(log)
+        return log.verdict(Q.DURATION, g)
+    v = run(25)
+    assert v.outcome is Outcome.DECIDED and v.value["beam_levels"] == 0
+    assert run(60).reason == "flag_seen_not_counted"             # the control: the same reading at the same free tip is a flag seen
+
+
 def test_a_head_with_no_stem_filed_is_given_the_count_read_beside_its_own_flag_mark_and_no_other():
     from tools.omr.staged.adjudicators import rhythm
     row = lambda i, mark, hooks: types.SimpleNamespace(id="obs:%d" % i, value=hooks != 0, reader=R.READERS.CV_STEM_TIP,

@@ -1287,6 +1287,10 @@ def _flag_seen_not_counted(ink_flags: Dict[str, Any], base: float, n_dots: int, 
     return Ruling.narrow(cands, "flag_seen_not_counted", used=tuple(used), **shared, hooks_min=ink_flags["lo"], hooks_max=ink_flags["hi"])
 
 
+#: ROADMAP 2.714: two stems filed on one head end at the same free tip within this many spaces
+SAME_TIP_SPACES = 0.3
+
+
 def flags_by_ink(ev: Evidence, cell, own_stems, attached, side: Optional[str], boxes: Sequence[Any]) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.714 (`OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK`). How many flags this head's own stem carries, from the flag strokes counted at its free tip
     (`Q.STEM_TIP_INK`, reader `flag_strokes`) and from nothing else. `boxes` (the flag marks on this stem) say only that a flag was seen here: where to look. It
@@ -1298,8 +1302,23 @@ def flags_by_ink(ev: Evidence, cell, own_stems, attached, side: Optional[str], b
         return None
     ends = {"up": ("top",), "down": ("bottom",)}.get(str(side), ("top", "bottom"))
 
+    # Two stems filed on one head: only the end that runs furthest is the free tip; the other ends inside a head or part way down the same stem.
+    far = {}
+    for s in own_stems or attached:
+        b = _xywh(s)
+        if b is not None:
+            far[s.id] = {"top": -b[1], "bottom": b[1] + b[3]}
+    furthest = {end: max((v[end] for v in far.values()), default=None) for end in ("top", "bottom")}
+    sr = ev.rows(Q.CELL_STAFF_SPACE, scope=Scope.SELF_AND_ANCESTORS, subject=cell) if len(far) > 1 else ()
+    space = float(sr[-1].value) if sr and sr[-1].value else None
+
+    def free(r):
+        d = r.detail or {}
+        v = far.get(d.get("stem_row_id"))
+        return v is None or space is None or furthest[d["end"]] - v[d["end"]] <= SAME_TIP_SPACES * space
+
     def mine(rows):         # at this head's stem; where no stem was filed, at the stem's ink found beside its flag mark
-        at_stem = [r for r in rows if ids and (r.detail or {}).get("stem_row_id") in ids and (r.detail or {}).get("end") in ends]
+        at_stem = [r for r in rows if ids and (r.detail or {}).get("stem_row_id") in ids and (r.detail or {}).get("end") in ends and free(r)]
         return at_stem or [r for r in rows if (r.detail or {}).get("flag_glyph") in marks and (r.detail or {}).get("end") in ends]
     read = mine(ev.rows(Q.STEM_TIP_INK, scope=Scope.SELF_AND_ANCESTORS, subject=cell))
     seen = [r for r in read if r.value]
