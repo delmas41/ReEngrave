@@ -12760,7 +12760,8 @@ with the switch unset, so nothing but this lane differs: on Brahms p4 3 verdicts
 | Litolff index 0 (no truth) | Bassoons: `fermata unread` at the second fermata; one red bar says "look at beat 1" | none | 11 -> 12 | 42 -> 42 |
 | Litolff 8 | Trumpet 250 is his bar: eighth rest, three octaves | unwritten->right 8, wrong->right 5 | 11 -> 10 | 49 -> 50 |
 | Litolff 9 | Flute 284 and Clarinet 277 whole rests; Bassoon 278 "look at beat 1" | unwritten->right 2 | 20 -> 19 | 89 -> 89 |
-| Litolff 5 (REPLAY of the 12-26 slice; its read is still running) | Flute 160 and Clarinet 163 whole rests | unwritten->right 2, two extra events gone; see below | 12 -> 12 | 74 -> 75 |
+| Litolff 3 (control) | nothing | no change | 28 -> 28 | 94 -> 94 |
+| Litolff 5 | Flute 160 and Clarinet 163 whole rests | unwritten->right 2, two extra events gone; see below | 12 -> 12 | 74 -> 75 |
 | Brahms 1 | Horn 22 `pp` moves to the playing staff; Flute 9, Viola 11 "look at beat 2" | unwritten->right 1, wrong->right 1 | 47 -> 47 | 40 -> 40 |
 | Brahms 4 | "a 2" moves from Flute 78 to Oboe 78, blue | unwritten->right 1, right->gone 1 (the known slip in the truth, which gives the word to the Flute too) | 18 -> 18 | 29 -> 29 |
 

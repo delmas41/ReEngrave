@@ -12942,7 +12942,10 @@ def _resting_players_whole_bar(rec: Record, events: List[Dict[str, Any]], judged
     2.600 search read the very ink a box's rest was read from, the search's reading is dropped and counted. Returns `(events, streams)`;
     `(events, None)` = nothing changes."""
     want_q = _bar_quarters(judged)
-    if want_q is None or len(events) < 2:
+    # ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, rule `whole_rest`): the voice needs no meter, only the length does. Where the part has declared no `<time>` the
+    # rest still never stands inside the notes' line: it gets its own voice and keeps its written length (2.98: never an invented meter).
+    own_voice_only = want_q is None and _small_rules.on("whole_rest")
+    if (want_q is None and not own_voice_only) or len(events) < 2:
         return events, None
     cands = []
     for e in events:
@@ -12978,11 +12981,15 @@ def _resting_players_whole_bar(rec: Record, events: List[Dict[str, Any]], judged
         counters["resting_players_whole_bar_refused_notes_two_voices"] += 1
         return events, None
     sized = _lone_whole_rest_is_the_bar([rest], judged)
-    if sized is None:
+    if sized is None and not own_voice_only:
         return events, None
     if found:
         counters["resting_players_whole_bar_one_block_seen_twice"] += 1
         counters["other_players_whole_rests_not_given_a_voice"] += len(found)
+    if sized is None:
+        counters["resting_players_own_voice_no_meter"] += 1
+        _decided("_resting_players_whole_bar", (rest.get("rest") or {}).get("glyph"), "a voice of its own, no meter to size it", None, "the resting player's whole rest beside the playing one's notes")
+        return kept, [others, [rest]]
     counters["measure_rests_sized_alone_in_their_voice"] += 1
     counters["resting_players_whole_bars"] += 1
     _decided("_resting_players_whole_bar", (rest.get("rest") or {}).get("glyph"), "the whole bar, in a voice of its own", None, "the resting player's whole rest beside the playing one's notes")

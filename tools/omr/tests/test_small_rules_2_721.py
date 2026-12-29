@@ -98,6 +98,45 @@ def test_never_a_claim_that_is_guessed_or_contested_or_another_marks(change, mon
     assert R._whole_rest_claimed(_ev(rows, "glyph/9/0/0/10/8", Q.DURATION), 9) == set()
 
 
+
+@pytest.mark.parametrize("name", ["flute_167", "oboe_268", "oboe_33"])
+def test_with_no_meter_the_whole_rest_still_never_stands_in_the_notes_line(name, switch):
+    """2.627's real bars, the part having declared no `<time>` (pages read without page index 0): his notes `|| R`. The rest gets its own voice and keeps
+    its written length (2.98: never an invented meter); a block two readers saw is still one rest, and the other reading is counted."""
+    import collections
+    import types
+    from tools.omr.staged import export as E
+    from tools.omr.tests.test_resting_players_whole_bar_2_627 import FX, _Rec
+    b, counters = FX["bars"][name], collections.Counter()
+    ev = [dict(e) for e in b["events"]]
+    ev2, streams = E._own_voice_from_written_events(_Rec(b["rows"]), ev, None, counters, b["divisions"], run=types.SimpleNamespace(name=b["staff_name"], kind_from_part=None))
+    if not switch:
+        assert streams is None and ev2 == ev
+        return
+    notes, rest = streams
+    whole = [(e.get("rest") or {}).get("class") == "restWhole" for e in ev2]
+    assert whole.count(True) == 1 and len(rest) == 1 and rest[0]["rest"]["class"] == "restWhole" and not rest[0]["rest"].get("measure_rest")
+    assert rest[0]["duration_beats"] == 4.0 and all((e.get("rest") or {}).get("class") != "restWhole" for e in notes)
+    assert len(ev) - len(ev2) == counters["other_players_whole_rests_not_given_a_voice"] == (1 if name == "flute_167" else 0)
+
+
+@pytest.mark.parametrize("staff_name, stem", [("Timpani", None), (None, "down")])
+def test_with_no_meter_the_nevers_of_2_627_hold(staff_name, stem, monkeypatch):
+    """OURS, derived from Oboe 268 as 2.627's own controls are: a one-player staff, and notes already stemmed both ways."""
+    import collections
+    import types
+    from tools.omr.staged import export as E
+    from tools.omr.tests.test_resting_players_whole_bar_2_627 import FX, _Rec
+    monkeypatch.setenv(SR.ENV, "1")
+    b = FX["bars"]["oboe_268"]
+    ev = [dict(e) for e in b["events"]]
+    if stem:
+        next(e for e in ev if e.get("kind") == "chord" and e.get("stem_direction") == "up")["stem_direction"] = stem
+    out = E._own_voice_from_written_events(_Rec(b["rows"]), ev, None, collections.Counter(), b["divisions"],
+                                           run=types.SimpleNamespace(name=staff_name or b["staff_name"], kind_from_part=None))
+    assert out[1] is None
+
+
 # ── gap_dynamic ─────────────────────────────────────────────────────────
 
 def _case_log(name, change=None):
