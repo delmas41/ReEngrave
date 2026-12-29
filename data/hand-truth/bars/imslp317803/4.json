@@ -5690,7 +5690,7 @@
     ]
    },
    "events": "G5+En6/8 r/8*2 Ab5+F6/4.~",
-   "marks": "staccato@0 a2@1.5 slur-start@1.5",
+   "marks": "staccato@0 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5705,9 +5705,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-03 00f3de713",
+    "sheets": "large tile q1_a2_bar_78.png (manager session out/print/questions-1229, answer 1, 2026-12-29; no DECISIONS line yet)",
     "n": 120,
-    "said": "120 missing second arc going out of last top note"
+    "said": "Shown the full-size print with the \"a 2\" boxed and asked \"Brahms page 4, bar 78. Whose \\\"a 2\\\" is this, in the red box? Oboe only / Flute and Oboe\" -- Sean: \"Oboe only\". The Flute loses a2@1.5; the Oboe (tile 129) keeps it."
    }
   },
   {
