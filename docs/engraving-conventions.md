@@ -276,15 +276,16 @@ stave-line"*) — but a reader who took 3.5 as a gate would reproduce the
 6.0-cap bug. The measured benchmark: 6.0 → 0.1861, 7.0 → 0.1601, **8.0 →
 0.1601**, 9.0 → 0.1610.
 
-### 6. Beaming as a metrical signal — Gould states the rule AND its era exception
+### 6. Beaming as a metrical signal — the era exception belongs to 3/4, not to the middle of the bar
 
-`L22` gives Gould p.153: *"notes should never be beamed over the middle of the
-bar"* — and in the same entry: **"Gould explicitly records that it is not
-historical: 'Music from the Classical and Romantic periods frequently uses this
-beaming'."** This repo reads 19th-century plates, so **the exception is the
-corpus.** The repo file separately records beaming-as-beat-grouping as named in
-the exploration doc and **consumed by nothing**. Not a disagreement between the
-sources so much as a trap: the rule is real, its exception is this repertoire.
+CORRECTED 2026-12-29 against the printed page (Gould p. 153): this entry used to
+attach her Classical-and-Romantic remark to the middle-of-the-bar rule. It is
+about **3/4 beamed so that it looks like 6/8**, which older music often does. The
+middle-of-the-bar rule is stated for 4/4 (and 4/8) and carries no era exception
+there; in 2/4 all four eighths may share a beam. So on our plates two groups of
+three eighths do NOT prove 6/8. Whether our plates ever beam a 4/4 bar over its
+middle is not known: count it before leaning on it. The repo file separately
+records beaming-as-beat-grouping as **consumed by nothing**.
 
 ### 7. Carried from the repo file — where it prefers a findings file over `CLAUDE.md`
 
@@ -833,9 +834,9 @@ the repo file's rule is that **the tree outranks the ledger**:
 - **Literature:** Gould p.153 (*Beaming according to the metre*): "Divisions of a beat are beamed together in all metres"; "notes should never be beamed over the middle of the bar, since the third beat carries a secondary stress".
 - **Measured here:** not measured here. The repo file records beaming-as-beat-grouping as **named in the exploration doc and consumed by nothing.**
 - **Status:** LITERATURE ONLY (untested here)
-- **Rigid or publisher-dependent:** ⚠️⚠️ **rigid in the modern convention, and GOULD EXPLICITLY RECORDS THAT IT IS NOT HISTORICAL** — "Music from the Classical and Romantic periods frequently uses this beaming – the context makes it clear that cross rhythm is not intended." **That exception matters for 19th-century plates, which is what this project reads** — see disagreement #6.
-- **Would be falsified by:** nothing — the era exception is stated with the rule.
-- **Known exceptions:** Classical and Romantic engraving; deliberate cross-rhythm; half-bar beaming, which Gould permits in some metres.
+- **Rigid or publisher-dependent:** the middle-of-the-bar rule is for 4/4 (4/8), stated as modern practice; her Classical-and-Romantic exception is about 3/4 beamed like 6/8, not about this rule (corrected 2026-12-29, see disagreement #6).
+- **Would be falsified by:** a 4/4 bar on a judged plate beamed over its middle.
+- **Known exceptions:** 2/4 (all four eighths under one beam); 3/4 beamed in threes in Classical and Romantic music; deliberate cross-rhythm; half-bar beaming in 4/4.
 - **Code:** no consumer found.
 
 ---

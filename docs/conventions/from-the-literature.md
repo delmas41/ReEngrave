@@ -334,9 +334,9 @@ intends it. Degradation, warp, bleed and broken lines are outside all of it.
 - **Predicts (mechanically):** **A beam group is a METRICAL unit, so beam boundaries are beat boundaries** — which gives a reader a metre signal from beam geometry alone, with no duration arithmetic. And the mid-bar prohibition means a beam that appears to span the middle of a bar is evidence that the bar segmentation is wrong, not that the engraver was permissive.
 - **Numbers:** None.
 - **Source:** Gould p.153 (*Beaming according to the metre*): "Divisions of a beat are beamed together in all metres, in order to simplify reading beats"; "notes should never be beamed over the middle of the bar, since the third beat carries a secondary stress which should always be indicated in the notation."
-- **Rigid or variable:** Rigid in the modern convention. **Gould explicitly records that it is not historical:** "Music from the Classical and Romantic periods frequently uses this beaming – the context makes it clear that cross rhythm is not intended." **That exception matters for 19th-century plates, which is what this project reads.**
+- **Rigid or variable:** Stated for 4/4 (4/8) as modern practice. Corrected 2026-12-29 against the printed page: her remark that Classical and Romantic music often beams this way is about **3/4 beamed so that it looks like 6/8**, not about the middle of the bar.
 - **Would be falsified by:** Nothing — the era exception is stated with the rule.
-- **Known exceptions:** Classical and Romantic engraving; deliberate cross-rhythm; half-bar beaming, which Gould permits in some metres.
+- **Known exceptions:** 2/4 (all four eighths under one beam); 3/4 beamed in threes in older music; deliberate cross-rhythm; half-bar beaming in 4/4.
 
 ### A flag hangs on the stem, starting at the stem's end
 - **Says:** The flag (tail) is attached to the stem's far end, not to the notehead, and is registered against the stem.
