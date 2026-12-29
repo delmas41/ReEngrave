@@ -121,6 +121,13 @@ def _without_dynamic(f: str) -> str:
     return f
 
 
+def _accents_agree(t: str, f: str) -> bool:
+    if t.isascii() or not any(unicodedata.combining(c) for c in unicodedata.normalize("NFD", t)):
+        return True
+    from .. import direction_lexicon as DL
+    return any(fold(x) == f and not x.isascii() for x in DL.TERMS)
+
+
 def exact(text: str) -> Optional[str]:
     """The listed word `text` spells exactly (folded), "1" for a printed "1.", or None."""
     from .. import direction_lexicon as DL
@@ -131,6 +138,8 @@ def exact(text: str) -> Optional[str]:
     if f not in terms():
         m = re.match(r"^\W*([^\W\d_]{3,}\.)\S{1,2}$", t)          # a full stop ends the word: what is glued on after it (`brio.d`, the d a note) is not its
         f = fold(m.group(1)) if m and fold(m.group(1)) in terms() else f
+    if f != "a2" and f in terms() and not _accents_agree(t, f):
+        return None                                                      # an accent no listed form of the word has is a misspelling (`tên` over a trill)
     if f == "a2" or (len(f) > 1 and f in terms() and f not in DL._DYNAMIC_LETTERS):
         return f
     return None
@@ -633,7 +642,10 @@ def copies(looks: Sequence[PageLook]) -> List[Tuple[str, np.ndarray, str]]:
     out = []
     for lk in looks:
         im = None
-        for w in lk.sure:
+        # Tesseract's own "a 2" is not sure alone, but three that look alike are this score's pattern of it (without the Mac's reader only)
+        due = [] if lk.mac else [Word(("a2",), "a 2", [float(v) for v in q["b"]], "unsure", "tesseract", read_as=q["t"]) for q in lk.boxes
+                                 if fold(q["t"]) == "a2" and not left_of_the_staff(lk.staves, q["b"])]
+        for w in list(lk.sure) + due:
             if len(w.words) != 1 or len(w.words[0]) < 2 or fold(w.read_as) != w.words[0]:
                 continue
             im = lk.ink() if im is None else im

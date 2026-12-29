@@ -1,0 +1,199 @@
+"""ROADMAP 2.722 -- the words are read off the untouched page (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF; `tools/omr/staged/page_words.py`,
+`gather.gather_direction_words`, `gather.gather_page_word_fills`).
+
+Controls are REAL page pixels with the readers' own readings of them (`data_page_words_2722.npz`, cut by
+`benchmarks/words-from-scratch-2716-2026-12/scripts/build_2722/make_fixture.py`):
+  sempre -- Litolff p7, first system, bars 217-218: `sempre piu` under eight staves; the reader spells it exactly on five, `senpre` under the Flute, and
+            nothing of `sempre` under the staff above the last;
+  piu    -- Brahms p4, bars 57-60: three `pesante` over their staves and an "a 2".
+The readers themselves are not run here: their words are handed in. Each never has a test that fails without it."""
+import json
+import pathlib
+from types import SimpleNamespace as NS
+
+import numpy as np
+import pytest
+
+from tools.omr import direction_text as DT
+from tools.omr.staged import gather as G
+from tools.omr.staged import page_words as PW
+from tools.omr.staged import record as R
+from tools.omr.staged.record import Log, Q
+
+DATA = pathlib.Path(__file__).with_name("data_page_words_2722.npz")
+
+
+@pytest.fixture(scope="module")
+def fx():
+    z = np.load(DATA)
+    out = {}
+    for n, m in json.loads(bytes(z["meta"]).decode()).items():
+        H, W = m["shape"]
+        ink = np.unpackbits(z[n], count=H * W).reshape(H, W).astype(bool)
+        out[n] = NS(gray=np.where(ink, 0, 255).astype(np.uint8), staves=[PW.Staff(s["i"], s["sys"], s["lines"], s["x0"]) for s in m["staves"]], V=m["V"], T=m["T"])
+    return out
+
+
+def _look(w, **kw):
+    a = dict(mac=True, first=w.V, whole=w.T)
+    a.update(kw)
+    return PW.read_page(w.gray, w.gray, w.staves, 0, **a)
+
+
+@pytest.fixture(scope="module")
+def sempre(fx):
+    lk = _look(fx["sempre"])
+    cs = PW.copies([lk])
+    return NS(look=lk, pats=PW.patterns(cs), printed=PW.printed_forms(cs))
+
+
+def test_switch_is_off_unset_and_an_allow_list(monkeypatch):
+    monkeypatch.delenv(PW.ENV, raising=False)
+    assert not PW.enabled()
+    for v in ("", "0", "false", "no", "off", "2"):
+        monkeypatch.setenv(PW.ENV, v)
+        assert not PW.enabled()
+    for v in ("1", "true", "yes", "on", "ON"):
+        monkeypatch.setenv(PW.ENV, v)
+        assert PW.enabled()
+
+
+# ── the rule ─────────────────────────────────────────────────────────────────
+
+def test_an_exactly_spelled_word_is_sure_and_a_phrase_is_whole(sempre):
+    ws = PW.written_words(sempre.look)
+    assert sorted(PW.owner_of(w, sempre.look.staves)[0] for w in ws if w.words == ("sempre", "piu")) == [1, 2, 3, 5, 8]
+    assert all(w.how in ("exact", "whole_page", "mixed") for w in ws)
+
+
+def test_the_scores_own_sure_words_find_the_rest(sempre):
+    got, _ = PW.guessed_words(sempre.look, sempre.pats, sempre.printed)
+    assert sorted((PW.owner_of(w, sempre.look.staves)[0], w.text, w.how) for w in got) == [(0, "sempre", "misspelled"), (7, "sempre", "pattern")]
+
+
+def test_a_misspelling_is_never_a_word_on_spelling_alone(sempre):
+    no = [p for p in sempre.pats if p[0] != "sempre"]
+    assert not [w for w in PW.guessed_words(sempre.look, no, sempre.printed)[0] if "sempre" in w.words]
+
+
+def test_a_misspelling_over_other_ink_is_not_a_word(sempre, fx):
+    """The same reading laid over the notes of the staff above: the pattern does not agree with that ink."""
+    w = fx["sempre"]
+    s = w.staves[4]
+    lie = dict(t="senpre", b=[120, int(s.top), 366, int(s.top + 60)])
+    lk = _look(w, first=list(w.V) + [lie])
+    got = PW.guessed_words(lk, sempre.pats, sempre.printed)[0]
+    assert not [g for g in got if PW.overlap(g.box, lie["b"]) > 0.2]
+
+
+def test_never_part_of_a_longer_word(sempre):
+    """The first letters of the printed `sempre`, as if they were the whole pattern of `arco`: another letter stands against every fit."""
+    m = next(p[1] for p in sempre.pats if p[0] == "sempre")
+    piece = [("arco", m[:, :int(m.shape[1] * 0.45)], 3)]
+    got, refused = PW.guessed_words(sempre.look, piece, {})
+    assert not got and "part_of_a_longer_word" in {q["why"] for q in refused}
+
+
+def test_never_against_the_readers_own_spelling(sempre):
+    m = next(p[1] for p in sempre.pats if p[0] == "sempre")
+    lk = sempre.look
+    box = next(q["b"] for q in lk.boxes if PW.fold(q["t"]) == "senpre")
+    # the ink fits `sempre` at 0.64 only; ask the never itself at the look's own cut
+    old, PW.FIT_MIN = PW.FIT_MIN, 0.60
+    try:
+        got, refused = PW.guessed_words(lk, [("pesante", m, 3)], {})
+    finally:
+        PW.FIT_MIN = old
+    assert not [g for g in got if PW.overlap(g.box, box) > 0.3]
+    assert any(q["why"] == "the_reader_spells_another_word" and PW.overlap(q["b"], box) > 0.3 for q in refused)
+
+
+def test_two_copies_are_not_a_pattern(sempre):
+    cs = [c for c in PW.copies([sempre.look]) if c[0] == "sempre"][:2]
+    assert not PW.patterns(cs)
+
+
+@pytest.mark.parametrize("text, word", [("cresc.", "cresc"), ("piùf", "piu"), ("a2.", "a2"), ("1.", "1"), ("brio.d", "brio"),
+                                        ("senpre", None), ("tên", None), ("f", None), ("ff", None), ("a", None), ("108.", None)])
+def test_exact_spelling(text, word):
+    assert PW.exact(text) == word
+
+
+# ── ink, not the reader's box ────────────────────────────────────────────────
+
+def test_the_word_stands_where_its_own_ink_stands(sempre):
+    """Move the reader's boxes half a space and widen them: the word's place, read from its letters, stays."""
+    im, s = sempre.look.ink(), sempre.look.scale
+    w = next(w for w in sempre.look.sure if w.words == ("sempre",) and w.reader == "apple")
+    a = PW.letter_ink(im, s, w.box)
+    b = PW.letter_ink(im, s, [w.box[0] - 6, w.box[1] - 6, w.box[2] + 6, w.box[3] + 6])
+    assert a[1] == b[1] == "ink" and max(abs(p - q) for p, q in zip(a[0], b[0])) <= 2.5
+
+
+def test_other_ink_in_the_words_box_is_not_the_words(sempre):
+    """`sempre piu` under a slur or a stem claims its letters' pieces, not the box."""
+    ws = [w for w in PW.written_words(sempre.look) if w.words == ("sempre", "piu")]
+    assert any(w.letters for w in ws) and any(not w.letters for w in ws)
+    for w in ws:
+        assert all(l[0] >= w.box[0] - 8 and l[2] <= w.box[2] + 8 and l[3] - l[1] < 0.9 * (w.box[3] - w.box[1]) + 20 for l in w.letters)
+
+
+def test_whose_word(fx):
+    lk = _look(fx["piu"])
+    got = {w.words[0]: PW.owner_of(w, lk.staves) for w in PW.written_words(lk)}
+    assert got["a2"] == (5, "above")                       # a player mark is printed over its staff
+
+
+def test_without_the_macs_reader_an_a_due_is_never_sure_alone(fx):
+    lk = _look(fx["piu"], mac=False)
+    assert not [w for w in lk.sure if w.words[0] in ("a2", "1")]
+
+
+# ── the stage ────────────────────────────────────────────────────────────────
+
+def _pws(w):
+    staves = [NS(staff_index=s.index, system_index=s.system, line_ys=s.lines, x_start=s.x0, top_y=s.top, bottom_y=s.bottom, line_spacing_px=s.sp) for s in w.staves]
+    return NS(page=NS(page_index=0, binary=w.gray, rgb=np.repeat(w.gray[:, :, None], 3, 2)), staves=staves)
+
+
+def _gather(monkeypatch, w):
+    monkeypatch.setenv(PW.ENV, "1")
+    monkeypatch.setattr(PW, "readers_available", lambda: ["apple", "tesseract"])
+    monkeypatch.setattr(PW, "apple_tool", lambda: "handed in")
+    monkeypatch.setattr(PW, "tesseract_tool", lambda: "handed in")
+    monkeypatch.setattr(PW, "_read", lambda _g, _p, _s, reader: w.V if reader == "apple" else w.T)
+
+    def old(*_a, **_k):
+        raise AssertionError("the wiped-page reader ran beside the new one")
+    monkeypatch.setattr(DT, "find_candidates", old)
+    monkeypatch.setattr(DT, "read_directions", old)
+    monkeypatch.setattr(DT, "_measure_spans", lambda sd: [(0, 0, w.gray.shape[1])])
+    monkeypatch.setattr(DT, "_staff_dicts", lambda pd: {s.index: {} for s in w.staves})
+    log, pws = Log(), _pws(w)
+    local = {s.index: (0, n) for n, s in enumerate(w.staves)}
+    G.gather_direction_words(log, pws, [], local, {})
+    return log, pws
+
+
+def test_on_the_page_is_read_untouched_and_the_old_reader_does_not_run(monkeypatch, fx):
+    log, _ = _gather(monkeypatch, fx["sempre"])
+    rows = [r for r in log.all_rows() if r.quantity == Q.DIRECTION_WORD and getattr(r, "value", None)]
+    assert sum(r.value.lower().startswith("sempre pi") for r in rows) == 5
+    # the misspelling is on the record as refused, under a key the near-spelling rules do not read
+    refused = [a for a in log.all_rows() if a.quantity == Q.DIRECTION_WORD and not getattr(a, "value", None) and (a.detail or {}).get("page_readings")]
+    assert ["senpre"] in [a.detail["page_readings"] for a in refused] and not any((a.detail or {}).get("readings") for a in refused)
+
+
+def test_the_fills_are_guessed_and_claim_nothing(monkeypatch, fx):
+    log, pws = _gather(monkeypatch, fx["sempre"])
+    st = PW.State([pws.page_words_look])
+    assert G.gather_page_word_fills(log, st, None) == 2
+    rows = [r for r in log.all_rows() if r.quantity == Q.LETTER_MOLD_FILL and getattr(r, "value", None)]
+    assert {r.value for r in rows} == {"sempre"} and all(r.detail["standing"] == "GUESSED" and r.detail["kind"] == "word" for r in rows)
+    assert {r.quantity for r in log.all_rows()} == {Q.DIRECTION_WORD, Q.LETTER_MOLD_FILL}      # no claim row
+
+
+def test_unset_the_fills_file_nothing(monkeypatch, sempre):
+    monkeypatch.delenv(PW.ENV, raising=False)
+    log = Log()
+    assert G.gather_page_word_fills(log, PW.State([sempre.look]), None) == 0 and not list(log.all_rows())

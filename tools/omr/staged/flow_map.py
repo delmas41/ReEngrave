@@ -1627,6 +1627,7 @@ MARKS: Tuple[Mark, ...] = (
          {G + "gather_direction_words": "text", G + "_direction_cells_abstain": "record", G + "gather_page_claims": "record",
           G + "gather_text_word_echo_claims": "ink",          # ROADMAP 2.707 (OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): an echoed word claims its letters
           G + "gather_letter_mold_fills": "ink",        # ROADMAP 2.710 (OMR_LETTER_MOLDS_FILL, ON since landing run 16): an unread word read whole by this score's own mold
+          G + "gather_page_word_fills": "ink",          # ROADMAP 2.722 (OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE, default OFF): a word found by the score's own printed copies of it
           G + "gather_letter_mold_players": "ink",      # ROADMAP 2.710 r3 (OMR_LETTER_MOLDS_TWO_PLAYERS, ON since landing run 16): "a 2" over a lone note of a shared staff
           "positions.py:gather_band_positions": "box:only=direction_band_position"},
          ("adjudicate_direction",), ("word", "text"), (), "`<words>`: plain, blue when GUESSED, red when UNREAD."),
