@@ -7529,7 +7529,7 @@ def _observe_flag_strokes(log: Log, sub: Subject, frame: str, cell: Any, stem_ro
                   "strokes": [list(d) for d in r["strokes"]], "strokes_refused": [list(d) for d in r["refused"]]}
         if r["count"] is not None or r["why"] in FS.FLAG_SEEN:
             log.observe(sub, Q.STEM_TIP_INK, r["count"] != 0, reader=READERS.CV_STEM_TIP, frame=frame, hooks=r["count"],
-                        hooks_min=r["lo"], hooks_max=r["hi"], hooks_reason=None if r["count"] is not None else r["why"], **detail)
+                        hooks_min=r["lo"], hooks_max=r["hi"], **detail)
         else:
             log.abstain(sub, Q.STEM_TIP_INK, reader=READERS.CV_STEM_TIP, frame=frame,
                         reason=ABSTAIN.OCCUPIED if r["why"] == FS.WHY_ROOM else ABSTAIN.AMBIGUOUS,

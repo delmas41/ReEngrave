@@ -132,7 +132,7 @@ def test_gather_files_the_count_the_range_the_no_and_the_abstention():
     rows, _ = _observed("cello_491")
     assert [(r.value, r.detail["hooks"]) for r in rows] == [(True, 1)]
     rows, _ = _observed("middle_flag_not_read")
-    assert [(r.value, r.detail["hooks"], r.detail["hooks_min"], r.detail["hooks_max"], r.detail["hooks_reason"]) for r in rows] == [(True, None, 2, 3, "spacing")]
+    assert [(r.value, r.detail["hooks"], r.detail["hooks_min"], r.detail["hooks_max"], r.detail["why"]) for r in rows] == [(True, None, 2, 3, "spacing")]
     rows, _ = _observed("quarter_oboes_42")
     assert [r.value for r in rows] == [False]
     rows, refusals = _observed("stem_to_the_edge")
@@ -162,7 +162,7 @@ def _run(on, boxes, hooks="none", lo=1, hi=2):
     stem = _stem(log, x=X - 10, y=8, h=60)
     if hooks != "none":
         _stem_tip_ink(log, stem_row_id=stem.id, end="bottom", found=hooks != 0, hooks=hooks, hooks_min=hooks if hooks is not None else lo,
-                      hooks_max=hooks if hooks is not None else hi, hooks_reason=None if hooks is not None else "spacing", why="counted" if hooks else "spacing")
+                      hooks_max=hooks if hooks is not None else hi, why="counted" if hooks else "spacing")
     for i, cls in enumerate(boxes):
         _flag(log, gi=50 + i, cls=cls, x=X - 7, y=40)
     with mock.patch.dict(os.environ, {FS.FLAG_STROKES_ENV: "1" if on else ""}):

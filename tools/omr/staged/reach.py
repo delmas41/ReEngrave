@@ -355,6 +355,8 @@ STAGE_OF_FILE = {
     # ROADMAP 2.260a M1 / M2: files `Q.BARLINE_COLUMN_FIT` / `Q.PAGE_STROKE` from their hook lines in `gather.gather()`.
     "barline_columns.py": "GATHER",
     "page_strokes.py": "GATHER",
+    # ROADMAP 2.714: counts the flags of a stem for `gather._observe_flag_strokes` (`Q.STEM_TIP_INK`); reads no quantity of its own.
+    "flag_strokes.py": "GATHER",
     # ROADMAP 2.260c M4a: files `Q.PAGE_BEAM` / `Q.PAGE_BEAM_TIP` from its hook line in `gather.gather()`.
     "page_beams.py": "GATHER",
     # ROADMAP 2.402: files `Q.PAGE_BEAM_INK` / `Q.BEAM_INK_AT_STEM` from its hook line in `gather.gather()`; its `join_count` / `reading_for` are pure
