@@ -4,8 +4,12 @@ Sean (2026-12-22): "Stacato and accents need to be attached to a specific note. 
 stem." An accent is only ever for one note, above or below. THE RULE, in our words (not confirmed by Sean): a staccato belongs to the note it stands
 just over or under -- its heads first, the end of its stem next, beside the stem last; of two notes the nearer. Of two dots on one
 note, the one with another note about as near goes to that one. A wedge's point looks at its note. An
-accent goes to one note and a note takes one accent, shared out over the whole page so that the nearest pairs win. A trill belongs to the nearest note
-under it. NEVER a note no reader kept; NEVER two marks of one kind on one note.
+accent goes to one note and a note takes one accent, shared out over the whole page so that the nearest pairs win. Where an accent stands about as near the note
+over it as the note under it, look at the other accents of its printed COLUMN: on notes stemmed the way the upper note is, do they stand under their notes? on notes
+stemmed the way the lower one is, over theirs? It is for the note whose like is accented so. Where that tells nothing, the nearer note. Always DOUBTFUL (blue). A trill belongs to the nearest note
+under it. NEVER a note no reader kept; NEVER two marks of one kind on one note; NEVER one accent on two notes.
+His places (Sean, 2026-12-29): Brahms p5 bar 89 "No wait. It is violin 2", bars 84 and 85 "Trumpets"; and p4 bar 60, his cello. They go to the upper staff and to
+the lower one, so NEVER by "the upper staff" or "the staff below".
 Every distance is from ink to ink, in staff spaces.
 """
 from __future__ import annotations
@@ -20,9 +24,11 @@ PENALTY = dict(head=0.0, tip=.5, stem=.3)
 ACCENT_REACH, ACCENT_SIDE = 4.5, .95
 #: leaving an accent on no note costs this much (so it is bound wherever a note is in reach)
 ACCENT_ALONE = 5.0
-#: a note over an accent and a note under it, this nearly as far (spaces): which one it is for is not told by the distance. HELD for Sean's answer (ROADMAP 2.719):
-#: it goes to the note under it, as today, and is doubtful where the other note is the nearer and wears no accent of its own
+#: a note over an accent and a note under it, this nearly as far (spaces): the distance alone does not tell (it is right at Brahms p5 bar 89, by .13, and wrong at
+#: p4 bar 60, by .14)
 ACCENT_TIE = .2
+#: accents of one printed column stand within this of each other, side to side (spaces)
+COLUMN_WIDTH = 1.1
 TRILL_REACH, TRILL_SIDE = 7.0, 1.6
 #: of two dots on one note, one may go to its other note where that is no more than this much farther (spaces)
 SHARE_COST = .5
@@ -50,6 +56,17 @@ def column(heads: Sequence[Dict[str, Any]], stems: Dict[str, Any]) -> Dict[str, 
                 x0=min(b[0] for b in bs), x1=max(b[2] for b in bs), T=min(b[1] for b in bs), B=max(b[3] for b in bs),
                 X=(xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2), Xs=[mid(b) for b in bs],
                 Xt=mid(min(bs, key=lambda b: b[1])), Xb=mid(max(bs, key=lambda b: b[3])), up=stems.get("up"), dn=stems.get("dn"))
+
+
+def staff_of(e: Dict[str, Any]) -> Optional[Tuple[str, ...]]:
+    """The staff most of the note's heads were read on (`glyph/page/system/staff/...`), or None where the keys name none."""
+    n: Dict[Tuple[str, ...], int] = {}
+    for h in e["heads"]:
+        for m in h["members"]:
+            k = tuple(str(m).split("/")[1:4])
+            if len(k) == 3:
+                n[k] = n.get(k, 0) + 1
+    return max(n, key=lambda k: (n[k], k)) if n else None
 
 
 def place(q: Dict[str, Any], e: Dict[str, Any], sp: float, side: float = .45) -> Optional[Tuple[str, float, bool, float]]:
@@ -111,8 +128,6 @@ def accent_seats(q: Dict[str, Any], ev: Sequence[Dict[str, Any]], sp: float) -> 
             if dx > ACCENT_SIDE or g > ACCENT_REACH:
                 continue
             cost = max(g, 0) + 1.2 * dx + (1.3 if z != "head" else 0)
-            if q.get("arch") and (q["arch"] < 0) == up:     # a slur begins at its point, and arches over the note on that side
-                cost = max(0.0, cost - .4)
             c.append((cost, (z, round(g, 2), up, round(dx, 2)), e))
     c.sort(key=lambda t: t[0])
     return c
@@ -165,14 +180,36 @@ def bind(marks: Sequence[Dict[str, Any]], ev: Sequence[Dict[str, Any]], sp: floa
     if A and len(ev):
         import numpy as np
         from scipy.optimize import linear_sum_assignment
-        tied: Dict[int, int] = {}                       # an accent -> the note over it, about as near as the one under it
+        two = {}                                        # an accent with a note on both sides -> (the seat under it, the seat over it)
         for i in A:
             under = next((s for s in all_seats[i] if s[1][2]), None)        # `over` True: the mark stands over the note
             over = next((s for s in all_seats[i] if not s[1][2]), None)
-            if under and over and under[2] is not over[2] and abs(under[0] - over[0]) <= ACCENT_TIE:
-                tied[i] = at[id(over[2])]              # a tie is doubtful whichever way it falls: blue
-                if under[0] >= over[0]:                # the distance alone would give it to the other one
-                    all_seats[i] = sorted([(over[0] - .01,) + tuple(under[1:])] + [s for s in all_seats[i] if s is not under], key=lambda t: t[0])
+            if under and over and under[2] is not over[2]:
+                two[i] = (under, over)
+        plain = {}                                      # an accent the distance does tell -> (does it stand over its note?, is that note stemmed up?, its page and system)
+        for i in A:
+            if all_seats[i] and not (i in two and abs(two[i][0][0] - two[i][1][0]) <= ACCENT_TIE):
+                e = all_seats[i][0][2]
+                k = staff_of(e)
+                if k and bool(e["up"]) != bool(e["dn"]):
+                    plain[i] = (all_seats[i][0][1][2], bool(e["up"]), k[:2])
+        tied: Dict[int, Tuple[int, int]] = {}           # a doubtful accent -> the two notes it could be for
+        for i, (under, over) in two.items():
+            if abs(under[0] - over[0]) > ACCENT_TIE:
+                continue
+            tied[i] = (at[id(under[2])], at[id(over[2])])
+            k = staff_of(under[2])
+            col = [plain[j] for j in plain if k and plain[j][2] == k[:2] and abs(marks[j]["cx"] - marks[i]["cx"]) <= COLUMN_WIDTH * sp]
+
+            def like(e: Dict[str, Any], stands_over: bool) -> int:        # accents of the column on notes stemmed like this one: on this side of theirs, less on the other
+                if bool(e["up"]) == bool(e["dn"]):
+                    return 0
+                return sum(1 if o == stands_over else -1 for o, up, _k in col if up == bool(e["up"]))
+            for_under, for_over = like(under[2], True), like(over[2], False)
+            if for_under != for_over:
+                near, far = (under, over) if for_under > for_over else (over, under)
+                if near[0] >= far[0]:                  # the distance alone would give it to the other one
+                    all_seats[i] = sorted([(far[0] - .01,) + tuple(near[1:])] + [s for s in all_seats[i] if s is not near], key=lambda t: t[0])
         C = np.full((len(A), len(ev) + len(A)), 50.0)
         S: Dict[Tuple[int, int], Any] = {}
         for r, i in enumerate(A):
@@ -184,8 +221,9 @@ def bind(marks: Sequence[Dict[str, Any]], ev: Sequence[Dict[str, Any]], sp: floa
         for r, j in zip(*linear_sum_assignment(C)):
             res[A[r]] = answer(S.get((int(r), int(j))), all_seats[A[r]])
         worn = {res[i]["note"] for i in A}
-        for i, j in tied.items():
-            if res[i]["note"] is not None and res[i]["note"] != j and j not in worn:
+        for i, pair in tied.items():
+            j = pair[1] if res[i]["note"] == pair[0] else pair[0]
+            if res[i]["note"] in pair and j not in worn:
                 res[i]["either_or"] = j
     # two dots claim one note: the one that has another note about as near goes to that one (Brahms p4, horn bar 68: a dot over one note's stem end and under the
     # next staff's head), so neither is lost

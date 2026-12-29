@@ -1121,7 +1121,7 @@ class Q(_Vocab):
     TREMOLO_BINDING = "tremolo_binding"
     #: ROADMAP 2.719 (switch `OMR_NOTE_MARKS_BY_INK`, built OFF: nothing filed; `adjudicators/note_mark_binding`, the rule in `note_mark_binding`): ONE VERDICT PER PAGE,
     #: AFTER the heads and stems are read: each `Q.NOTE_MARK` given its one note (Sean 2026-12-22 "Stacato and accents need to be attached to a specific note").
-    #: `value` = `{"marks": n, "bound": n}`; `detail["marks"]` one entry per mark: `mark`, `row`, `kind`, `status` (`bound` | `no_note` | `second_mark_on_its_note`),
+    #: `value` = `{"marks": n, "bound": n}`; `detail["marks"]` one entry per mark: `mark`, `row`, `kind`, `status` (`bound` | `no_note` | `second_mark_on_its_note` | `its_note_was_refused`),
     #: `heads` (the glyph keys of its note, nearest the mark first), `guessed`, `candidates`, the place and gap. EXPORT writes the mark on the first of `heads` it wrote.
     NOTE_MARK_BINDING = "note_mark_binding"
     #: ROADMAP 2.672 (switch `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26; nothing filed with the switch at 0; `adjudicators/held_chord_ties.

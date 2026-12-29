@@ -969,10 +969,7 @@ def read_accents(P: Page) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
         found.append(q)
     out = [q for q in found if not q["why"]]
     refused = [q for q in found if q["why"]] + refused
-    for q in out:                                        # the slur that begins at the accent's point: arched up it stands over the note below
-        z = [a["sagitta"] for a in P.arcs if a["width"] >= 2 and a["ends"] and abs(a["ends"][0][0] - q["b"][2]) < 1.1 * sp
-             and abs(a["ends"][0][1] - q["cy"]) < 1.1 * sp and abs(a["sagitta"]) > .25]
-        q["arch"] = float(z[0]) if z and all(v * z[0] > 0 for v in z) else None
+    for q in out:
         q["kind"] = ACCENT
     kept: List[Dict[str, Any]] = []                      # one refusal per place
     for q in refused:

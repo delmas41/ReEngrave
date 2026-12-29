@@ -95,7 +95,7 @@ def test_a_staccato_goes_to_one_note_and_never_to_a_refused_head(name):
     (e,), row, cols, sp, AB = _bind(name)
     assert e["status"] == AB.BOUND and e["heads"]
     (again,), *_ = _bind(name, refused=set(e["heads"]))
-    assert not set(again["heads"]) & set(e["heads"])          # the refused heads are no note; the mark has another or none
+    assert again["status"] == AB.REFUSED and not again["heads"]          # the refused heads are no note, and the mark does not move to another
 
 
 def _p4(name):
@@ -115,26 +115,54 @@ def test_two_dots_near_one_note_each_get_a_note(monkeypatch):
     assert sorted(e["status"] for e in _p4("horn_68").values()) == ["bound", "second_mark_on_its_note"]
 
 
-def test_an_accent_between_two_staves_stays_with_the_note_under_it_and_is_doubtful(monkeypatch):
-    """Brahms p4, bar 60: his accent is the cello's, a hair nearer the viola over it; the same printed row has the cello's accents of bars 59, 61, 62,
-    which are plain. HELD for Sean's answer: today's owner is kept, in blue."""
+def test_a_doubtful_accent_stands_as_its_columns_other_accents_do(monkeypatch):
+    """Brahms p4, bar 60: his accent is the cello's, a hair nearer the viola over it (1.08 against 1.22). In the same printed column the basses, stemmed
+    down as the cello is, have their accent over the note. Without the column the nearer note takes it, wrongly."""
     got = _p4("accent_60")
     e = got[(1452, 3281)]
     assert "glyph/4/0/12/1/7" in e["heads"] and e["over"] and e["guessed"] and e["either_or"] is not None
-    assert all(not got[k]["guessed"] and got[k]["over"] for k in ((1141, 3285), (1819, 3282), (2181, 3282)))
-    monkeypatch.setattr(NB, "ACCENT_TIE", -1)
+    assert all(got[k]["over"] for k in ((1141, 3285), (1819, 3282), (2181, 3282)))
+    monkeypatch.setattr(NB, "COLUMN_WIDTH", -1)
     assert "glyph/4/0/12/1/7" not in _p4("accent_60")[(1452, 3281)]["heads"]
 
 
-def test_an_accent_almost_touching_two_notes_is_doubtful_whichever_note_takes_it(monkeypatch):
-    """Brahms p5, bar 89: one accent stands .13 of a space under the second violins' low note and .26 over the violas' top one; he has an accent on BOTH. The other
-    accents of the same printed column each stand by one note and are plain."""
+def test_the_same_rule_gives_the_accent_of_bar_89_to_the_second_violins(monkeypatch):
+    """Brahms p5, bar 89, Sean 2026-12-29 "No wait. It is violin 2": one accent .11 of a space under the second violins' low note and .26 over the violas'
+    top one. The first violins, cellos and basses, stemmed up as the second violins are, have theirs under the note; each is plain."""
     got = _p4("p5_accent_89")
     e = got.pop((2084, 6514))
-    assert e["guessed"] and e["either_or"] is not None and e["either_or"] != e["note"]
+    assert e["status"] == "bound" and "glyph/5/1/10/2/7" in e["heads"] and not e["over"] and e["guessed"] and e["either_or"] is not None
     assert len(got) == 3 and not any(m["guessed"] for m in got.values())
     monkeypatch.setattr(NB, "ACCENT_TIE", -1)
     assert not _p4("p5_accent_89")[(2084, 6514)]["guessed"]
+
+
+def test_the_accent_over_the_timpani_trill_is_the_trumpets():
+    """Brahms p5, bars 84 and 85, Sean 2026-12-29 "Trumpets"."""
+    got = _p4("p5_trumpets_84_85")
+    for k, bar in (((4056, 2219), "5"), ((4609, 2214), "6")):
+        assert got[k]["status"] == "bound" and not got[k]["over"] and any(h.startswith("glyph/5/0/7/%s/" % bar) for h in got[k]["heads"])
+
+
+def test_a_mark_never_goes_to_another_staff_because_its_own_note_was_refused():
+    """Brahms p5, bar 89: the violas' wedge stands over their top note, which was refused as a notehead. Their chord has two more heads, so it keeps the wedge
+    and the second violins keep their own. With the whole chord refused it is unread there, and still not the violins'."""
+    from tools.omr.staged.adjudicators import note_mark_binding as AB
+    with open(os.path.join(os.path.dirname(__file__), "data", "note_mark_binding_2719_brahms_p4.json")) as fh:
+        d = json.load(fh)["p5_wedges_89"]
+    top, rest = "glyph/5/1/11/2/3", ("glyph/5/1/11/2/6", "glyph/5/1/11/2/18")
+
+    def run(refused):
+        return {tuple(e["box"][:2]): e for e in AB.bind_page(d["rows"], d["columns"], d["space"], lambda k: k in refused)}
+    got = run({top})
+    assert got[(1854, 6510)]["status"] == "bound" and set(got[(1854, 6510)]["heads"]) == set(rest)
+    assert got[(1850, 6281)]["status"] == "bound" and "glyph/5/1/10/2/9" in got[(1850, 6281)]["heads"]
+    none = run({top, *rest})[(1854, 6510)]
+    assert none["status"] == "its_note_was_refused" and none["heads"] == [] and top in none["stands_at"]
+    # the control: the refused heads taken away BEFORE the place is measured, as the first build did, sends it to the violins
+    cols = {i: dict(c, heads=[h for h in c["heads"] if top not in h["members"]]) for i, c in d["columns"].items()}
+    old = {tuple(e["box"][:2]): e for e in AB.bind_page(d["rows"], cols, d["space"], lambda k: False)}
+    assert "glyph/5/1/10/2/3" in old[(1854, 6510)]["heads"] and old[(1850, 6281)]["status"] == "second_mark_on_its_note"
 
 
 def test_two_staccatos_never_stand_on_one_note():

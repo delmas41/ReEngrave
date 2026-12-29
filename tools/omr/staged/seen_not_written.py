@@ -375,7 +375,7 @@ def _note_marks_unwritten(rec: Any, heads_by_system: Dict[Tuple[int, int], List[
             continue
         b = [float(t) for t in d["bbox_page_px"]]
         g = given.get(o["id"]) or {}
-        subs = list(g.get("heads") or ()) + [k for i in d.get("near") or () for h in (columns.get(o["subject"], {}).get(str(i)) or {}).get("heads") or ()
+        subs = list(g.get("heads") or ()) + list(g.get("stands_at") or ()) + [k for i in d.get("near") or () for h in (columns.get(o["subject"], {}).get(str(i)) or {}).get("heads") or ()
                                              for k in h["members"]] + list(d.get("boxes") or ())
         key = next((k for k in map(_key, subs) if k), None)
         if key is None:

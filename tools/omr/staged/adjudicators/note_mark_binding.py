@@ -2,7 +2,8 @@
 
 The rule and its nevers are `note_mark_binding`'s docstring; this module reads the record's rows into that pure binder and files one verdict per page. The places are ink
 (`Q.NOTE_MARK`, filed by `note_mark_ink`): the mark's outline, each near note's heads and stems. What is decided here: a head another decision refused is no note, so a
-mark is never given to one; what is left of the column is measured again without it.
+mark is never given to one, and it never goes to ANOTHER note only because its own was refused (coordinator, 2026-12-29; Brahms p5 bar 89, the violas' wedge went to the
+second violins). The mark's place is measured on every head seen; the chord it stands at keeps it if any head of that chord stands, else it is unread at that spot.
 """
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ from .. import note_mark_binding as NB
 from .. import record as R
 from ..record import Kind, Outcome, Q
 
-BOUND, NO_NOTE, SECOND = "bound", "no_note", "second_mark_on_its_note"
+BOUND, NO_NOTE, SECOND, REFUSED = "bound", "no_note", "second_mark_on_its_note", "its_note_was_refused"
 
 
 def _refused_head(ev: Evidence, key: str) -> bool:
@@ -25,30 +26,26 @@ def _refused_head(ev: Evidence, key: str) -> bool:
     return v is not None and v.outcome is Outcome.DECIDED and v.value is True
 
 
-def kept_columns(columns: Dict[str, Any], refused: Any) -> Dict[int, Dict[str, Any]]:
-    """The notes near a mark, less every head `refused(key)` names: number -> column. A column with no head left is no note. Pure."""
-    out = {}
-    for i, c in columns.items():
-        heads = []
-        for h in c["heads"]:
-            m = [k for k in h["members"] if not refused(k)]
-            if m:
-                heads.append(dict(h, members=m))
-        if heads:
-            out[int(i)] = NB.column(heads, c)
+def standing_heads(column: Dict[str, Any], refused: Any) -> List[Dict[str, Any]]:
+    """The column's heads less every one `refused(key)` names. Pure."""
+    out = []
+    for h in column["heads"]:
+        m = [k for k in h["members"] if not refused(k)]
+        if m:
+            out.append(dict(h, members=m))
     return out
 
 
 def bind_page(rows: List[Dict[str, Any]], columns: Dict[str, Any], sp: float, refused: Any) -> List[Dict[str, Any]]:
     """`rows`: the page's marks (`{mark, row, kind, detail}`), surest first. One entry per mark: its note's glyph keys, nearest the mark first. Pure."""
-    cols = kept_columns(columns, refused)
+    cols = {int(i): NB.column(c["heads"], c) for i, c in columns.items() if c["heads"]}
     nums = sorted(cols)
     ev = [cols[i] for i in nums]
     marks = []
     for r in rows:
         d = r["detail"]
         b = [float(v) for v in d["bbox_page_px"]]
-        marks.append(dict(kind=r["kind"], b=b, cx=(b[0] + b[2]) / 2, cy=(b[1] + b[3]) / 2, point=d.get("point"), arch=d.get("arch")))
+        marks.append(dict(kind=r["kind"], b=b, cx=(b[0] + b[2]) / 2, cy=(b[1] + b[3]) / 2, point=d.get("point")))
     out = []
     for r, a in zip(rows, NB.bind(marks, ev, sp)):
         d = r["detail"]
@@ -58,10 +55,11 @@ def bind_page(rows: List[Dict[str, Any]], columns: Dict[str, Any], sp: float, re
             e.update(nearest_false=d["nearest_false"], fit=d.get("s"))
         if a["note"] is not None:
             c = ev[a["note"]]
-            order = sorted(c["heads"], key=lambda h: h["box"][1], reverse=not a["over"])
-            e.update(status=SECOND if a.get("second") else BOUND, heads=[k for h in order for k in h["members"]], zone=a["zone"], gap=a["gap"],
-                     side=a["side"], over=a["over"], note=nums[a["note"]], others=[[nums[i], c_] for i, c_ in a["others"]])
-            if a.get("either_or") is not None:           # about as near to another note, which has no accent: written, and blue
+            order = sorted(standing_heads(c, refused), key=lambda h: h["box"][1], reverse=not a["over"])
+            e.update(status=REFUSED if not order else SECOND if a.get("second") else BOUND, heads=[k for h in order for k in h["members"]], zone=a["zone"], gap=a["gap"],
+                     side=a["side"], over=a["over"], note=nums[a["note"]], stands_at=[k for h in c["heads"] for k in h["members"]] if not order else [], others=[[nums[i], c_] for i, c_ in a["others"]])
+            # about as near to another note, one with a head that stands and no accent of its own: written, and blue
+            if a.get("either_or") is not None and standing_heads(ev[a["either_or"]], refused):
                 e.update(guessed=True, either_or=nums[a["either_or"]])
         out.append(e)
     return out
