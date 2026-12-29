@@ -1,0 +1,39 @@
+bra 1 D 0.42 right 14/14 lost-now-read 0/0 {} refused {('slur end', 'extra'): 26, ('fermata', 'extra'): 1, ('full stop', 'right'): 1, ('full stop', 'extra'): 1, ('swelling of a line', 'extra'): 1, ('part of a letter', 'extra'): 4}
+bra 4 D 0.42 right 180/180 lost-now-read 8/11 {'extra': 4} refused {('dot of an i', 'extra'): 1, ('swelling of a line', 'extra'): 2, ('full stop', 'extra'): 1, ('slur end', 'unread'): 1, ('slur end', 'extra'): 4}
+     lost unread 60 Bassoon 0.0 D []
+     lost unread 78 Horn 0.0 D []
+     lost unread 78 Timpani 2.5 D []
+     extra ('78', 'Clarinet') 0.0 dot head gap 0.40 dx 0.03 w 0.29 h 0.36 on 0.00
+     extra ('70', 'Viola') 2.5 dot head gap 0.38 dx 0.05 w 0.40 h 0.33 on 0.00
+     extra ('78', 'Cello') 0.0 dot head gap 0.30 dx 0.03 w 0.44 h 0.40 on 0.00
+     extra ('76', 'Contrabass') 2.5 dot head gap 0.67 dx 0.00 w 0.40 h 0.40 on 0.00
+bra 5 D 0.48 right 130/130 lost-now-read 49/52 {'extra': 5} refused {('slur end', 'extra'): 10, ('fermata', 'extra'): 2, ('slur end', 'right'): 1}
+     extra ('86', 'Viola') 0.0 dot head gap 0.23 dx 0.16 w 0.51 h 0.48 on 0.00
+     extra ('86', 'Contrabass') 3.0 dot head gap 0.28 dx 0.03 w 0.44 h 0.48 on 0.00
+     extra ('86', 'Contrabass') 0.0 dot head gap 0.65 dx 0.12 w 0.48 h 0.48 on 0.00
+     extra ('92', 'Cello') 2.0 wedge tip gap 0.00 dx 0.08 w 0.55 h 0.95 on 0.24
+     extra ('90', 'Contrabass') 2.0 wedge tip gap 0.00 dx 0.00 w 0.51 h 0.73 on 0.65
+bra 14 D 0.51 right 34/34 lost-now-read 0/1 {'head not written': 1} refused {('slur end', 'extra'): 2, ('fermata', 'extra'): 1}
+bra 19 D 0.49 right 16/16 lost-now-read 7/8 {'not judged': 104} refused {('slur end', 'extra'): 3, ('one piece with other ink', 'extra'): 1, ('slur end', 'not judged'): 7, ('swelling of a line', 'not judged'): 1, ('dot of an i', 'not judged'): 2}
+     lost unread 355 Flute 1.0 D []
+bra 25 D 0.40 right 228/228 lost-now-read 38/49 {'extra': 7} refused {('fermata', 'right'): 2, ('slur end', 'extra'): 4, ('dot of an i', 'right'): 1, ('part of a letter', 'extra'): 1, ('full stop', 'extra'): 1, ('swelling of a line', 'extra'): 1}
+     lost unread 473 Violin 2.0 W []
+     lost unread 475 Viola 1.5 D []
+     lost unread 480 Contrabass 0.0 D []
+     lost unread 481 Contrabass 0.0 D []
+     extra ('473', 'Violin') 3.0 wedge head gap 0.62 dx 0.02 w 0.47 h 0.68 on 0.57
+     extra ('478', 'Cello') 2.0 dot head gap 0.34 dx 0.05 w 0.36 h 0.36 on 0.00
+     extra ('478', 'Cello') 3.0 dot head gap 0.66 dx 0.02 w 0.36 h 0.36 on 0.00
+     extra ('475', 'Contrabass') 2.0 dot head gap 0.60 dx 0.01 w 0.40 h 0.43 on 0.00
+     extra ('485', 'Cello') 2.0 dot head gap 0.27 dx 0.14 w 0.36 h 0.32 on 0.00
+     extra ('485', 'Cello') 3.0 dot head gap 0.72 dx 0.08 w 0.32 h 0.29 on 0.00
+     extra ('491', 'Cello') 3.0 dot head gap 0.36 dx 0.12 w 0.36 h 0.32 on 0.00
+lit 1 D 0.44 right 9/9 lost-now-read 1/1 {} refused {('fermata', 'not judged'): 1, ('fermata', 'extra'): 6, ('slur end', 'extra'): 4, ('part of a letter', 'extra'): 4}
+lit 2 D 0.35 right 0/0 lost-now-read 0/0 {} refused {('slur end', 'extra'): 2, ('swelling of a line', 'extra'): 1}
+lit 3 D 0.42 right 58/58 lost-now-read 4/6 {'head not written': 1} refused {('slur end', 'extra'): 9, ('full stop', 'extra'): 4, ('part of a letter', 'extra'): 3, ('swelling of a line', 'unread'): 1}
+     lost unread 103 Violin 0.0 D ['swelling of a line']
+lit 5 D 0.42 right 0/0 lost-now-read 0/0 {} refused {('full stop', 'extra'): 4, ('slur end', 'extra'): 1}
+lit 7 D 0.37 right 0/0 lost-now-read 0/0 {} refused {('dot of an i', 'extra'): 1, ('part of a letter', 'extra'): 3, ('slur end', 'extra'): 1, ('one piece with other ink', 'extra'): 1}
+lit 8 D 0.46 right 0/0 lost-now-read 0/0 {} refused {('fermata', 'extra'): 17, ('swelling of a line', 'extra'): 1, ('part of a letter', 'extra'): 1}
+lit 9 D 0.39 right 12/12 lost-now-read 0/0 {} refused {('part of a letter', 'extra'): 6, ('swelling of a line', 'right'): 1, ('slur end', 'extra'): 2, ('one piece with other ink', 'extra'): 1}
+{('bra', 'right'): 602, ('bra', 'all right'): 602, ('bra', 'unread'): 102, ('bra', 'extra'): 16, ('bra', 'all unread'): 121, ('bra', 'head not written'): 1, ('bra', 'not judged'): 104, ('lit', 'right'): 79, ('lit', 'unread'): 5, ('lit', 'all right'): 79, ('lit', 'all unread'): 7, ('lit', 'head not written'): 1}
