@@ -148,10 +148,16 @@ ARM_BAND_MIN_PX = 2.0
 ON_ARMS_SHARE_MIN = 0.5
 
 
-def arms(kind: str, bbox) -> list:
+def arms(kind: str, bbox, detail=None) -> list:
     """The two arms of a hairpin as page-px segments `[[xa, ya, xb, yb], [...]]`, from its read box and kind: a crescendo's apex is the
-    middle of the LEFT edge and it opens to the right corners; a diminuendo the mirror. The reader fits the box to the arms' ink."""
+    middle of the LEFT edge and it opens to the right corners; a diminuendo the mirror. The reader fits the box to the arms' ink.
+
+    ROADMAP 2.698: a read by its two strokes (`detail["arms_page"]`, the two arm lines its reader fitted to their ink) gives its arms from
+    those lines, from its point to its mouth (CLAUDE.md [4.9]: the ink, not the box's corners). A row without them is read as before."""
     x0, y0, x1, y1 = (float(v) for v in bbox)
+    lines = (detail or {}).get("arms_page") if isinstance(detail, dict) else None
+    if lines and len(lines) == 2:
+        return [[x0, a * x0 + b, x1, a * x1 + b] for a, b in ((float(l[0]), float(l[1])) for l in lines)]
     ym = (y0 + y1) / 2.0
     if str(kind) == "crescendo":
         return [[x0, ym, x1, y0], [x0, ym, x1, y1]]
@@ -229,7 +235,7 @@ def erase_entries(log, page: int) -> list:
         bb = d.get("bbox_page_px")
         if not d.get("reach") or not (isinstance(bb, (list, tuple)) and len(bb) == 4):
             continue
-        out.append({"bbox_page_px": [float(v) for v in bb], "segments": arms(r.value, bb),
+        out.append({"bbox_page_px": [float(v) for v in bb], "segments": arms(r.value, bb, d),
                     "band_px": band_px(d.get("staff_spacing_px") or 0.0)})
     return out
 

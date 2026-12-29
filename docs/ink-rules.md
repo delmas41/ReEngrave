@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **740 rule exits** are sorted (713 declared reasons on 71 decisions, less 70 positive exits and 71 stubs, plus 44 EVALUATE/INFER/post-pass rules and 124 guard modules): **212 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **191 OTHER** (D), **215 UNSURE** (U).
+1. **740 rule exits** are sorted (712 declared reasons on 71 decisions, less 70 positive exits and 71 stubs, plus 43 EVALUATE/INFER/post-pass rules and 126 guard modules): **212 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **190 OTHER** (D), **216 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **215 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **216 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -121,7 +121,6 @@ Positive exits (the rule answered; not counted as rules): `adjudicate_head_stem`
 |---|---|---|---|---|---|---|---|
 | the one beam count cannot tell | U | the one beam count (stroke map, ROADMAP 2.318/2.319) found no stem for the head or a possible further level, and no flag spoke: the head's value or the possible levels (rule 8). The bar-crop reader's `beam_discounted_uncertain`, `beam_certain_not_joined` and `stem_tip_reads_no_beam` were retired with it (2.319) | `adjudicate_duration` (rhythm): `beams_ambiguous`, `tip_readers_disagree` | 99 / 144 | 81 / 68 | Sean 2026-11-18 (2.318: one beam count) | open: no-stem heads (stroke map) |
 | flag ink unread / readers disagree | B | the flag hook at the stem tip is read from stem-tip ink on the erased raster, with cut-offs tuned there (STEM_TIP_HOOKS_CLOSE heals 'thin stripes') | `adjudicate_duration` (rhythm): `flags_disagree`, `flag_ink_unread` | 18 / 24 | 4 / 9 | 2.206 FINDINGS s2 (reader consumes the erased raster) | retires with 2.206 (measure after the fix) |
-| a flag seen and not counted | A | a flag's ink (or a flag box) is at the stem and its strokes cannot be counted: at least one flag, the counts left open carried, never the length without a flag (2.714, default OFF) | `adjudicate_duration` (rhythm): `flag_seen_not_counted` | 0 / 0 | 0 / 0 | Sean 2026-10-09 (a hook seen rules out a quarter), 2026-12-28 (count only the ink) | OFF (OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK) |
 | filled or hollow decided from ink | B | the head's fill is measured on the erased raster (`ink_net`); a head in a space loses its top 0.17-0.2 sp (Brahms 908 -> 13 boxes losing ink after the fix); 94 / 227 narrowed | `adjudicate_duration` (rhythm): `head_fill_from_ink` | 102 / 230 | 49 / 66 | 2.206 FINDINGS s2 (reader consumes the erased raster) | retires with 2.206 (measure after the fix) |
 | an unread round mark just right of a note may be its dot | A | a note read plain beside a small round mark in its own dot place, ink of its own that nothing has read, is held {plain, dotted}; a mark joined to other ink is part of the note, a mark over or under another notehead is a staccato (2.359) | `adjudicate_duration` (rhythm): `dot_ink_no_box` | 0 / 0 | 0 / 0 | Sean 2026-11-26 (page-facts: a dot does not touch its note; the staccato tile) | kept |
 | a whole note has no stem and is hollow | A | a whole-class head that is filled or stemmed contradicts its class | `adjudicate_duration` (rhythm): `whole_class_filled_or_stemmed`, `whole_class_on_a_stem`, `whole_class_filled_on_a_stem` | 39 / 121 | 18 / 46 | Sean 2026-10-09 (2.78: a whole note never has a stem) | kept |
@@ -359,7 +358,6 @@ What a settled fact FORCES (EVALUATE), what is merely MOST LIKELY and written bl
 | INFER | choose_flat_bowl_too_tall | D:infer | the detector's sign for a flat whose bowl is taller than a flat's (blue) | `inferences.choose_flat_bowl_too_tall` (-> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 2 | landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON) |
 | INFER | choose_sharp_uprights_too_short | D:infer | the detector's sign for a sharp whose uprights are shorter than a sharp's (blue) | `inferences.choose_sharp_uprights_too_short` (-> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 3 | landed 12-27 (OMR_SHARP_UPRIGHTS_TOO_SHORT, default ON) |
 | INFER | gap_dynamic_to_the_part_coming_in | D:infer | a dynamic between two staves left open between them goes to the top voice of the bar below (blue, both owners carried) | `inferences.gap_dynamic_to_the_part_coming_in` (-> dynamic_gap_owner) | 0 / 0 | 0 / 0 | ROADMAP 2.694; Sean 2026-12-26 ("it belongs to the top voice of the measure below") | ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE) |
-| INFER | write_fewest_flags_seen | D:infer | a stem whose flag is seen and cannot be counted takes the fewest flags its ink shows, never the length without a flag (blue) | `inferences.write_fewest_flags_seen` (-> duration) | 0 / 0 | 0 / 0 | ROADMAP 2.714; Sean 2026-10-09 (a hook seen helps the later deduction), 2026-12-28 (count only the ink) | OFF (OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK) |
 | ADJUDICATE post-pass | reconcile_group_owners | C | one printed mark boxed twice has ONE owner: the copy in the owner's cell decides | `adjudicate.run -> reconcile_group_owners` | 6 / 12 | 0 / 7 | ROADMAP 2.58b (flag OMR_MARK_GROUPS) | retires with 2.205 |
 | ADJUDICATE post-pass | reconcile_articulation_twins | C | one printed articulation, two owners: the loser is dropped, never relocated | `adjudicate.run -> reconcile_articulation_twins` | 0 / 9 | 0 / 3 | Sean 2026-10-11 (2.12m) | retires with 2.205 |
 | ADJUDICATE post-pass | reconcile_dot_owners | C | a dot's owner is its note's owner | `adjudicate.run -> reconcile_dot_owners` | 0 / 356 | 0 / 95 | ROADMAP 2.59 (flag OFF) | retires with 2.205 |
@@ -403,11 +401,11 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `export_unison.py` | A | EXPORT of a unison head as two notes | Sean 2026-10-19 (2.175) | kept |
 | `far_chord_stem_walk.py` | U | NOT YET CLASSIFIED | - | open |
 | `far_tie_by_ledger_count.py` | U | NOT YET CLASSIFIED | - | open |
-| `flag_strokes.py` | A | a stem's flags are the separate strokes of ink leaving its free tip, down to the notehead's ink; never a box or its name | ROADMAP 2.714; Sean 2026-12-28 ("make sure you're just counting the ink") | OFF (OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK) |
 | `geometry.py` | A | the standard notehead box: all regular heads are the same size | Sean 2026-09-29 (2.39) | kept |
 | `groups.py` | D:honesty | several witnesses to ONE fact and whether they agree (a second witness must be from a different source) | page-facts s2 | kept |
 | `hairpin_bind.py` | U | NOT YET CLASSIFIED | - | open |
 | `hairpin_reach.py` | A | a hairpin's arms are straight lines that meet; the reader sees past a barline, stem or slur crossing them, and a word claim leaves a hairpin inside its box | ROADMAP 2.254 (flag OMR_HAIRPIN_REACH, OFF); page-facts s1 (arcs bow, hairpins are straight) | open: tiles |
+| `hairpin_strokes.py` | A | a hairpin is two thin straight lines that meet at a point and open to one side, under its staff, read from its strokes, so one touched by a slur, a beam, a stem, a barline or the next hairpin is still read; its ends are the point and the ends of its arms; never a curve, never two lines that do not meet in ink at a point, never one stroke alone, never shorter than three spaces (an accent), never a line with a stem at both ends (a beam) | ROADMAP 2.698 (switch OMR_HAIRPIN_READ_BY_TWO_STROKES, ON since landing run 16); Sean 2026-11-27 (a v shape on its side, thinner than a beam), 2026-12-26 ("Accent") | ON since landing run 16 |
 | `half_note_heads_along_stem.py` | A | a half note's head is read along its stem at each line and space where the ink beside the stem looks like this page's own half-note heads; a second on opposite sides is two notes, on the same side one head seen twice; never beyond the staff, never a black head, never more heads than boxes (ROADMAP 2.614, OFF) | Sean 2026-12-22 (two notes a second apart on one stem always stand on opposite sides of it) + page-facts 2026-10-26 (seconds) | kept |
 | `head_extent.py` | U | NOT YET CLASSIFIED | - | open |
 | `head_hole_position.py` | U | NOT YET CLASSIFIED | - | open |
@@ -425,6 +423,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `key_kind_slots.py` | U | NOT YET CLASSIFIED | - | open |
 | `key_object.py` | C | the printed key signature measured as ONE system object | ROADMAP 2.187 | retires with 2.205 |
 | `letter_look.py` | D:gather | reads dynamic letters the detector never boxed (second look at head/rest ink) | Sean 2026-10-13 ("sf ... it is letters") | kept |
+| `letter_molds.py` | U | NOT YET CLASSIFIED | - | open |
 | `loss_ledger.py` | U | NOT YET CLASSIFIED | - | open |
 | `lost_notes_rank.py` | U | NOT YET CLASSIFIED | - | open |
 | `margins.py` | D:honesty | every threshold refusal records how close it came | Sean 2026-10-12 (inference principles) | kept |
@@ -476,6 +475,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `stem_strokes.py` | U | NOT YET CLASSIFIED | - | open |
 | `stroke_map.py` | U | NOT YET CLASSIFIED | - | open |
 | `symbol_size.py` | U | NOT YET CLASSIFIED | - | open |
+| `text_marks_claim.py` | A | text marks claim all their own ink: the meter at a system's head that the staves read alike (its stacked numerals, with no box drawn), and the letters of a word found again by its own ink, so neither is written as a note; never a numeral outside the column, never a piece bigger than a letter, never outside the echo's place | ROADMAP 2.707; Sean 2026-12-27 | ON since landing run 16 (OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK) |
 | `tie_or_slur_by_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `traced_slur_at_beats.py` | A | a curve the page reader traced that the binder wrote as no slur is written as a plain slur from the note at its left tip's beat to the note at its right tip's beat, each tip measured to the heads' own ink; never a tie's place, never a stroke that does not bend, never a piece of a longer curve, never twice on two beats (pure helpers for `export._traced_slurs_at_beats`) | ROADMAP 2.709 (flag OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS, ON) | kept |
 | `tremolo_note.py` | A | a tremolo slash bound by ink to the note its stem grows from and written as the repeat it means (pure helpers for `adjudicate_tremolo_binding` and the exporter) | ROADMAP 2.458 (flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, OFF) | kept |
@@ -569,6 +569,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`judged_file.py`**: not classified.
 - **`key_header_ink.py`**: not classified.
 - **`key_kind_slots.py`**: not classified.
+- **`letter_molds.py`**: not classified.
 - **`loss_ledger.py`**: not classified.
 - **`lost_notes_rank.py`**: not classified.
 - **`name_above.py`**: not classified.

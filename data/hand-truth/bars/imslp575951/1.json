@@ -276,9 +276,9 @@
      ]
     }
    },
-   "events": "r/8 Ab5/8*3",
+   "events": "r/8 Ab5/8*3 || r/8 Ab5/8*3",
    "marks": null,
-   "note": null,
+   "note": "two flutes in unison, as the Oboes and Clarinets beside them (replaces the one-voice row of 12-12). Marks not judged here: the ff and the bar-24 fermata are the manager's look, not his answer",
    "kinds_complete": [
     "notes",
     "rests",
@@ -291,9 +291,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
-    "sheets": "465836a6a",
+    "sheets": "full-size print page 1 (manager session chat 2026-12-28, relayed to the bar-truth session; no DECISIONS line yet)",
     "n": 5,
-    "said": "Tile 5 is correct ."
+    "said": "Shown the full-size print and asked \"Should I have the Flutes in bars 22-24 corrected to two voices in unison, like the Oboes and Clarinets?\" (choices \"Yes, correct them\" / \"No, one voice\") -- Sean: \"Yes\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it."
    }
   },
   {
@@ -324,9 +324,9 @@
      ]
     }
    },
-   "events": "F5/2~",
+   "events": "F5/2~ || F5/2~",
    "marks": null,
-   "note": "tied to the next bar (both flutes on one head)",
+   "note": "two flutes in unison, each tied into bar 24 (ties above and below)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -339,9 +339,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
-    "sheets": "465836a6a",
+    "sheets": "full-size print page 1 (manager session chat 2026-12-28, relayed to the bar-truth session; no DECISIONS line yet)",
     "n": 6,
-    "said": "Tile 6 is only missing the ties to the following measure."
+    "said": "Shown the full-size print and asked \"Should I have the Flutes in bars 22-24 corrected to two voices in unison, like the Oboes and Clarinets?\" (choices \"Yes, correct them\" / \"No, one voice\") -- Sean: \"Yes\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it."
    }
   },
   {
@@ -372,9 +372,9 @@
      ]
     }
    },
-   "events": "F5/2",
+   "events": "F5/2 || F5/2",
    "marks": null,
-   "note": "tied from bar 23",
+   "note": "two flutes in unison, each tied from bar 23",
    "kinds_complete": [
     "notes",
     "rests",
@@ -387,9 +387,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
-    "sheets": "465836a6a",
+    "sheets": "full-size print page 1 (manager session chat 2026-12-28, relayed to the bar-truth session; no DECISIONS line yet)",
     "n": 7,
-    "said": "Tile seven is missing ties from the previous measure"
+    "said": "Shown the full-size print and asked \"Should I have the Flutes in bars 22-24 corrected to two voices in unison, like the Oboes and Clarinets?\" (choices \"Yes, correct them\" / \"No, one voice\") -- Sean: \"Yes\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it."
    }
   },
   {

@@ -6058,11 +6058,26 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
         reach_on = _hairpin_reach.enabled()
         _beam_refused: list = []
         _one_stroke: list = []          # ROADMAP 2.366 (a), flag OMR_HAIRPIN_TWO_ARMS (OFF: stays empty, the call is unchanged)
-        found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
-                                no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
-                                two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
-                                straight_arms=_hairpin_reach.straight_arms_enabled(),   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
-                                reach_iso_without_points=_hairpin_reach.reach_isolated_without_point_marks_enabled())   # ROADMAP 2.589 (flag OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS, ON)
+        # ROADMAP 2.698 (switch OMR_HAIRPIN_READ_BY_TWO_STROKES, ON since landing run 16): a hairpin is two thin straight lines meeting at a point, read
+        # from its strokes, so one touched by a slur, a beam, a stem, a barline or the next hairpin is still read. ON it REPLACES the
+        # one-piece reader: `detect_hairpins` is not called, so none of its passes runs (OMR_HAIRPIN_REACH's reach pass, OMR_HAIRPIN_NOT_A_BEAM,
+        # OMR_HAIRPIN_TWO_ARMS, OMR_HAIRPIN_STRAIGHT_ARMS, OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS) and none of its refusals is filed;
+        # the strokes reader files its own (a find with a stem at both ends, as the old not-a-beam refusal). OFF the call is unchanged.
+        from . import hairpin_strokes as _hairpin_strokes
+        _short_ids: set = set()
+        if _hairpin_strokes.enabled():
+            _short_wedges: list = []
+            found = _hairpin_strokes.read_page(page_ink, blanked, staff_rows, refused=_beam_refused, short=_short_wedges)
+            # an accent or a very short hairpin, never read as either: filed as seen (no ink claimed, no `reach`), its anchor abstains
+            # `one_note_wedge` and the page keeps its red mark (CLAUDE.md [4.2])
+            _short_ids = {id(h) for h in _short_wedges}
+            found = found + _short_wedges
+        else:
+            found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
+                                    no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
+                                    two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
+                                    straight_arms=_hairpin_reach.straight_arms_enabled(),   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
+                                    reach_iso_without_points=_hairpin_reach.reach_isolated_without_point_marks_enabled())   # ROADMAP 2.589 (flag OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS, ON)
     except Exception as exc:                                  # noqa: BLE001
         for st_key in sorted(bands):
             log.abstain(Subject.from_key(st_key), Q.WEDGE_BOX,
@@ -6127,7 +6142,8 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
                     open_spaces=float(h.open_spaces),
                     outline_rms_spaces=float(h.outline_rms_spaces),
                     page_staff_index=int(h.staff_index),
-                    **({"reach": True} if reach_on else {}))
+                    **({"under_the_floor": True} if id(h) in _short_ids else {"reach": True} if reach_on else {}),
+                    **_hairpin_strokes.row_detail(h))      # ROADMAP 2.698: {} for a piece-of-ink read (OFF: always {})
 
     for page_st, (key, _band) in sorted(by_page_index.items()):
         if per_staff.get(page_st):
@@ -16409,6 +16425,516 @@ def gather_meter_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[in
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.707: text marks claim all their own ink (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16; `text_marks_claim` module doc)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _tmc_staves(log: Log, p: int) -> Dict[Tuple[int, int], List[float]]:
+    """ROADMAP 2.707: `{(system, staff): five page line ys}` from the page's `Q.STAFF_LINES` rows (rows only: a saved slice can be re-decided)."""
+    out: Dict[Tuple[int, int], List[float]] = {}
+    for s in log.subjects(R.Kind.STAFF):
+        if s.page != p:
+            continue
+        for r in log.rows(Q.STAFF_LINES, s):
+            if isinstance(r.value, (list, tuple)) and len(r.value) >= 5:
+                out[(s.system, s.staff)] = [float(v) for v in r.value]
+    return out
+
+
+def _tmc_line_thickness(binary: Any, lines: Sequence[float], x_lo: float, x_hi: float, sp: float) -> float:
+    from . import meter_object as MO
+    return min(MO._line_thickness(binary, lines, int(x_lo), int(x_hi)), 0.5 * sp)
+
+
+def gather_text_meter_claims(log: Log, p: int, binary: Any, *, progress: bool = False) -> int:
+    """ROADMAP 2.707 rule 1 (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, ON since landing run 16): a time signature printed at a SYSTEM'S HEAD that the staves read alike
+    (`text_marks_claim.agreed_header_meter`) claims its numerals on every staff where a stacked pair stands in the column (`meter_object.find_column`),
+    where `gather_meter_object` claimed nothing at that head (no detector `timeSig*` box witnessed it, or the key had taken the numerals' ink). The column
+    is LOCATED on the page raster with only the clef's area set aside -- locating is not taking: the meter's page-ink companion (`header_ink.after`, called
+    after this by `gather.gather`) names only strokes no earlier header claim holds. One `Q.CLAIMED_AREA` row per staff, owner `meter`, READ, the same
+    shape as the meter object's (`boxes_inside` from `meter_object.ink_inside`), `source` `text_marks_meter`. PATH: STAGED GATHER, page raster + rows only.
+    Returns the number of rows filed."""
+    from . import meter_object as MO
+    from . import text_marks_claim as TMC
+    if not TMC.enabled() or binary is None or getattr(binary, "ndim", 0) != 2:
+        return 0
+    staves = _tmc_staves(log, p)
+    cells: Dict[Tuple[int, int, int], List[float]] = {}
+    for s in log.subjects(R.Kind.CELL):
+        if s.page == p:
+            for r in log.rows(Q.CELL_BOX, s):
+                if isinstance(r.value, (list, tuple)) and len(r.value) == 4:
+                    cells[(s.system, s.staff, s.cell)] = [float(v) for v in r.value]
+    filed = 0
+    for sys_idx in sorted({k[0] for k in staves}):
+        members = sorted(k[1] for k in staves if k[0] == sys_idx)
+        if len(members) < 2:
+            continue
+        claimed_head, reads, clef_areas, tmpl_rows = False, [], {}, {}
+        for li in members:
+            ssub = R.staff(p, sys_idx, li)
+            for r in log.rows(Q.CLAIMED_AREA, ssub):
+                d = r.detail or {}
+                if d.get("owner") == "meter" and d.get("unit") == "area" and d.get("cell") == 0 and d.get("standing") == "READ":
+                    claimed_head = True
+                if d.get("owner") == "clef" and d.get("unit") == "area" and d.get("cell") == 0 and d.get("standing") == "READ" \
+                        and isinstance(r.value, (list, tuple)) and len(r.value) == 4:
+                    clef_areas.setdefault(li, []).append([float(v) for v in r.value])
+            for q in (Q.METER_TEMPLATE, Q.METER_OCR):
+                for r in log.rows(q, ssub):
+                    reads.append((li, r.value))
+                    tmpl_rows.setdefault(li, []).append(r)
+        if claimed_head:
+            continue
+        agreed = TMC.agreed_header_meter(reads, len(members))
+        if agreed is None:
+            continue
+        col_in = []
+        for li in members:
+            cb = cells.get((sys_idx, li, 0))
+            lines = staves[(sys_idx, li)]
+            sp = (lines[-1] - lines[0]) / 4.0
+            if not cb or sp <= 0:
+                continue
+            x_lo = max([cb[0]] + [a[2] for a in clef_areas.get(li, ())])
+            col_in.append({"key": li, "lines": lines, "spacing": sp, "x_lo": x_lo, "x_hi": cb[2], "common_box": None,
+                           "avoid": clef_areas.get(li, [])})
+        if len(col_in) < 2:
+            continue
+        col = MO.find_column(binary, col_in)
+        if col["column_x"] is None:
+            log.abstain(R.system(p, sys_idx), Q.CLAIMED_AREA, reader=READERS.CV_TEXT_MARKS_METER, frame=frame_cell(0), reason=ABSTAIN.NO_INK, cell=0,
+                        owner="meter", source=TMC.SOURCE_METER, why="no_numeral_column", agreed=agreed)
+            continue
+        for li, r in sorted(col["by_staff"].items()):
+            ssub = R.staff(p, sys_idx, li)
+            if not r.get("found") or not r.get("in_column"):
+                log.abstain(ssub, Q.CLAIMED_AREA, reader=READERS.CV_TEXT_MARKS_METER, frame=frame_cell(0), reason=ABSTAIN.NO_INK, cell=0, owner="meter",
+                            source=TMC.SOURCE_METER, why=r.get("reason") or "pair_outside_the_column", column_x=col["column_x"])
+                continue
+            area = [float(v) for v in r["area"]]
+            lines = staves[(sys_idx, li)]
+            sp = (lines[-1] - lines[0]) / 4.0
+            inside: Dict[str, Any] = {}
+            for g in log.subjects(R.Kind.GLYPH):
+                if g.page != p or g.system != sys_idx or g.staff != li or g.cell != 0:
+                    continue
+                for gr in log.rows(Q.GLYPH_BOX, g):
+                    v, pb = gr.value, (gr.detail or {}).get("bbox_page_px")
+                    nm = str(v[0]) if isinstance(v, (list, tuple)) and v else ""
+                    if not pb or len(pb) != 4 or nm.startswith(("timeSig", "clef", "gClef", "fClef", "cClef", "key")):
+                        continue
+                    pbf = [float(x) for x in pb]
+                    if _cover_of_smaller(area, pbf) <= 0.0:
+                        continue
+                    got = MO.ink_inside(binary, pbf, area, lines, sp)
+                    if got is not None:
+                        inside[g.to_key()] = dict(got, cls=nm)
+            pairs = [("template" if rr.quantity == Q.METER_TEMPLATE else "ocr", (rr.value[0], rr.value[1])) for rr in tmpl_rows.get(li, ())
+                     if isinstance(rr.value, (list, tuple)) and len(rr.value) == 2 and all(isinstance(x, int) for x in rr.value)]
+            wit = [["template" if rr.quantity == Q.METER_TEMPLATE else "ocr", rr.id] for rr in tmpl_rows.get(li, ())]
+            log.observe(ssub, Q.CLAIMED_AREA, area, reader=READERS.CV_TEXT_MARKS_METER, frame=frame_cell(0), cell=0, owner="meter",
+                        owner_row=(wit[0][1] if wit else None), unit="area", standing="READ", source=TMC.SOURCE_METER, witnesses=wit,
+                        agreed=agreed, form=r["form"], pieces=r["pieces"], thickness_px=r["thickness_px"], column_x=col["column_x"],
+                        n_staves=col["n_staves"], n_in_column=col["n_in_column"], numbers=_meter_numbers(area, [], pairs),
+                        boxes_inside=inside, space_page_px=round(sp, 3))
+            filed += 1
+            if progress:
+                print(f"  gather text marks (meter) {ssub.to_key()} {agreed['value']}")
+    return filed
+
+
+def gather_text_word_echo_claims(log: Log, p: int, binary: Any, *, progress: bool = False) -> int:
+    """ROADMAP 2.707 rule 2 (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, ON since landing run 16): a word found again by its own ink (`Q.DIRECTION_WORD`'s `ink_echoes`, the
+    echo writer's gates: score >= `word_near_miss.ECHO_MIN`, the echo's reach, never a tempo word, a part name or a reading carrying a dynamic) claims its
+    LETTERS on the page-wide pass: one `Q.CLAIMED_AREA` row on the SYSTEM, owner `word`, READ (the ink is letters; the word's text stays GUESSED where
+    ADJUDICATE writes it; the echo's score and staff stay on the word row, `owner_row`), `source` `word_ink_echo`, `boxes_inside` = each detector box's own-ink share on the letters (`text_marks_claim.letter_mask`).
+    Never where a READ word claim already stands on the place. PATH: STAGED GATHER, page raster + rows only. Returns the number of rows filed."""
+    from . import text_marks_claim as TMC
+    from . import word_near_miss as WN
+    if not TMC.enabled() or not WN.echo_enabled() or binary is None or getattr(binary, "ndim", 0) != 2:
+        return 0
+    staves = _tmc_staves(log, p)
+    taken: List[List[float]] = []
+    for r in log.rows(Q.CLAIMED_AREA, R.page(p), scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        if d.get("owner") == "word" and d.get("standing") == "READ" and isinstance(r.value, (list, tuple)) and len(r.value) == 4 \
+                and all(isinstance(v, (int, float)) for v in r.value):
+            taken.append([float(v) for v in r.value])
+    boxes_by_sys: Dict[int, List[Tuple[str, str, List[float]]]] = {}
+    for g in log.subjects(R.Kind.GLYPH):
+        if g.page != p:
+            continue
+        for gr in log.rows(Q.GLYPH_BOX, g):
+            v, pb = gr.value, (gr.detail or {}).get("bbox_page_px")
+            nm = str(v[0]) if isinstance(v, (list, tuple)) and v else ""
+            if pb and len(pb) == 4 and nm and not nm.startswith(("clef", "gClef", "fClef", "cClef", "key", "timeSig", "brace", "bracket")):
+                boxes_by_sys.setdefault(g.system, []).append((g.to_key(), nm, [float(x) for x in pb]))
+    words = []
+    for s in log.subjects(R.Kind.GLYPH):
+        if s.page != p:
+            continue
+        for w in log.rows(Q.DIRECTION_WORD, s):
+            d = w.detail or {}
+            if isinstance(w.value, str) and w.value.strip() and d.get("ink_echoes") and d.get("category") not in ("tempo", "part") and not d.get("dynamics"):
+                words.append(w)
+    filed = 0
+    for w in words:
+        if not WN.echo_reaches(str(w.value)):
+            continue
+        for e in (w.detail or {}).get("ink_echoes") or ():
+            if float(e.get("score") or 0.0) < WN.ECHO_MIN or not isinstance(e.get("box"), (list, tuple)) or len(e["box"]) != 4:
+                continue
+            place = [float(v) for v in e["box"]]
+            if any(TMC.overlap_of_smaller(place, t) >= 0.5 for t in taken):
+                continue
+            try:
+                ek = Subject.from_key(str(e.get("staff")))
+            except Exception:
+                continue
+            lines = staves.get((ek.system, ek.staff))
+            if not lines:
+                continue
+            sp = (lines[-1] - lines[0]) / 4.0
+            near_lines = [y for (si, _li), ls in staves.items() if si == ek.system for y in ls
+                          if place[1] - 3 * sp <= y <= place[3] + 3 * sp]
+            thick = _tmc_line_thickness(binary, lines, place[0], place[2], sp)
+            mask, origin, counts = TMC.letter_mask(binary, place, sp, near_lines, thick)
+            if not mask.any():
+                continue
+            inside: Dict[str, Any] = {}
+            for key, nm, pb in boxes_by_sys.get(ek.system, ()):
+                if TMC.overlap_of_smaller(place, pb) <= 0.0:
+                    continue
+                got = TMC.share_on(mask, origin, binary, pb, near_lines, thick)
+                if got is not None and got["inside_px"] > 0:
+                    inside[key] = dict(got, cls=nm, on_letters=True)
+            log.observe(R.system(p, ek.system), Q.CLAIMED_AREA, [round(v, 1) for v in place], reader=READERS.CV_TEXT_MARKS_WORD, frame=FRAME_PAGE,
+                        cell=None, scope="system", owner="word", owner_row=w.id, owner_glyph=None, unit="area", standing="READ",
+                        source=TMC.SOURCE_ECHO, text=str(w.value), letters=counts, boxes_inside=inside, space_page_px=round(sp, 3))
+            taken.append(place)
+            filed += 1
+            if progress:
+                print(f"  gather text marks (word echo) {w.value!r} at {place}")
+    return filed
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.710: letter molds -- an unread dynamic or word read whole from its own ink (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16; `letter_molds` module doc)
+# ─────────────────────────────────────────────────────────────────────────────
+
+#: ROADMAP 2.710: claim owners whose rectangle-only rows hold only their OWN ink (bare staff-line runs left out): text and the header numerals
+_LM_TEXT_OWNERS = ("meter", "word", "dynamic", "label", "text", "direction")
+#: ROADMAP 2.710: detector classes (SMuFL name prefixes) whose box marks a note's part, a rest, a sign or an articulation: the ink inside is held
+_LM_NOTE_BOXES = ("notehead", "stem", "beam", "flag", "rest", "accidental", "augmentationDot", "ledgerLine", "artic", "fermata", "ornament",
+                  "arpeggiato", "tremolo", "repeatDot")
+
+
+def _lm_held(log: Log, p: int, ink: Any, binary: Any, staves: Dict[Tuple[int, int], List[float]],
+             cells: Dict[Tuple[int, int, int], List[float]], *, signs: bool = True) -> Any:
+    """ROADMAP 2.710: the page ink a claim row holds -- every `Q.CLAIMED_AREA` row on the page turned into its own pixels (page strokes by the page's
+    `Q.PAGE_STROKE` boxes; letter ink runs; a word echo's letters, `text_marks_claim.letter_mask`; a text or meter rectangle's own ink; any other
+    rectangle's ink), and the staff lines' own ink. `signs=False` (r3, "a 2" only): the key signature's claims and the detector's accidental boxes left out.
+    Rows + raster only."""
+    import numpy as np
+    from . import letter_molds as LM
+    from . import text_marks_claim as TMC
+    H, W = ink.shape
+    held = np.zeros((H, W), dtype=bool)
+    boxes: Dict[int, List[int]] = {}
+    psub = R.page(p)
+    for r in log.rows(Q.PAGE_STROKE, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        b = d.get("stroke_box")
+        if isinstance(d.get("ordinal"), int) and isinstance(b, (list, tuple)) and len(b) == 4:
+            boxes[int(d["ordinal"])] = [int(b[0]), int(b[1]), int(b[0]) + int(b[2]), int(b[1]) + int(b[3])]
+
+    def _near(rect: Sequence[float]) -> Tuple[List[float], float, List[float]]:
+        best, ls = 1e18, None
+        for v in staves.values():
+            dd = 0.0 if v[0] <= (rect[1] + rect[3]) / 2 <= v[-1] else min(abs(rect[1] - v[-1]), abs(rect[3] - v[0]))
+            if dd < best:
+                best, ls = dd, v
+        sp = (ls[-1] - ls[0]) / 4.0 if ls else 30.0
+        near = [y for v in staves.values() for y in v if rect[1] - 2 * sp <= y <= rect[3] + 2 * sp]
+        return (ls or []), sp, near
+    for r in log.rows(Q.CLAIMED_AREA, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        if d.get("unit") == "page_ink_census" or (not signs and str(d.get("owner") or "") == "key_signature"):
+            continue
+        v = r.value
+        ids = d.get("page_strokes")
+        if not isinstance(ids, list) and isinstance(d.get("own_ink"), dict):
+            ids = d["own_ink"].get("page_strokes")
+        if isinstance(ids, list) and ids and all(isinstance(i, int) and not isinstance(i, bool) for i in ids):
+            ys, xs = LM.stroke_pixels(ink, boxes, ids)
+            held[ys, xs] = True
+        elif d.get("letter_ink_runs"):
+            for run in d["letter_ink_runs"]:
+                y, a, c = int(run[0]), max(0, int(run[1])), min(W, int(run[2]) + 1)
+                if 0 <= y < H and c > a:
+                    held[y, a:c] |= ink[y, a:c]
+        elif d.get("source") == TMC.SOURCE_ECHO and isinstance(v, (list, tuple)) and len(v) == 4:
+            place = [float(t) for t in v]
+            lines, sp, near = _near(place)
+            if not lines:
+                continue
+            th = _tmc_line_thickness(binary, lines, place[0], place[2], sp)
+            mask, (ox, oy), _c = TMC.letter_mask(binary, place, sp, near, th)
+            ys, xs = np.nonzero(mask)
+            ys, xs = ys + oy, xs + ox
+            ok = (ys < H) & (xs < W)
+            held[ys[ok], xs[ok]] = True
+        elif isinstance(v, (list, tuple)) and len(v) == 4 and all(isinstance(t, (int, float)) for t in v):
+            rect = [float(t) for t in v]
+            if str(d.get("owner") or "") in _LM_TEXT_OWNERS:
+                lines, sp, near = _near(rect)
+                th = _tmc_line_thickness(binary, lines, rect[0], rect[2], sp) if lines else 3.0
+                win, (ox, oy) = TMC.own_ink(binary, rect, near, th)
+                ys, xs = np.nonzero(win)
+                held[ys + oy, xs + ox] = True
+            else:
+                x0, y0 = max(0, int(rect[0])), max(0, int(rect[1]))
+                x1, y1 = min(W, int(math.ceil(rect[2]))), min(H, int(math.ceil(rect[3])))
+                if x1 > x0 and y1 > y0:
+                    held[y0:y1, x0:x1] |= ink[y0:y1, x0:x1]
+    # a mark the detector boxed as a note's part, a rest, a sign or an articulation holds the ink inside its box (the echo's own never, 2.588 r4: a
+    # word is never written over a head, flag, rest or accidental); a box only says where that mark was seen -- the ink inside it is what is held
+    for g in log.rows(Q.GLYPH_BOX, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        gv = g.value
+        nm = str(gv[0]) if isinstance(gv, (list, tuple)) and gv else ""
+        bb = (g.detail or {}).get("bbox_page_px")
+        if nm.startswith("accidental") and not signs:
+            continue
+        if nm.startswith(_LM_NOTE_BOXES) and isinstance(bb, (list, tuple)) and len(bb) == 4:
+            x0, y0 = max(0, int(bb[0])), max(0, int(bb[1]))
+            x1, y1 = min(W, int(math.ceil(bb[2]))), min(H, int(math.ceil(bb[3])))
+            if x1 > x0 and y1 > y0:
+                held[y0:y1, x0:x1] |= ink[y0:y1, x0:x1]
+    spans: Dict[Tuple[int, int], Tuple[int, int]] = {}
+    for (sy, st, _c), cb in cells.items():
+        a, b = spans.get((sy, st), (10 ** 9, -1))
+        spans[(sy, st)] = (min(a, int(cb[0])), max(b, int(math.ceil(cb[2]))))
+    thick = {}
+    for k, lines in staves.items():
+        if k in spans:
+            sp = (lines[-1] - lines[0]) / 4.0
+            thick[k] = _tmc_line_thickness(binary, lines, spans[k][0], spans[k][1], sp)
+    held |= LM.bare_staff_line_ink(ink, staves, spans, thick)
+    return held
+
+
+def _lm_gray(pws: Any) -> Any:
+    """ROADMAP 2.710: the page's grey raster (2.644's, `dynamic_page_read.gray_of`), only with the switch on (no conversion otherwise)."""
+    from . import letter_molds as LM
+    if not LM.enabled():
+        return None
+    from . import dynamic_page_read as _dpr
+    return _dpr.gray_of(pws)
+
+
+def gather_letter_mold_page(log: Log, p: int, gray: Any, state: Any, *, progress: bool = False) -> int:
+    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16), each page, AFTER every claim reader of the page (the page-wide pass, 2.707's text-mark
+    claims, the heads, the arcs): this page's clean copies of each dynamic the page reader read (`Q.DYNAMIC_PAGE_READ`), each word the text reader read
+    (`Q.DIRECTION_WORD`) and each detector wedge box (a mold that only takes ink), and the page's look for the fill after the page loop -- its ink, the
+    ink its claim rows and the detector's note, rest and sign boxes hold (`_lm_held`), the readings' own places (the page read's dynamics and the text
+    reader's words; a letter box the page reader wrote nothing for is NOT a reading -- it is the case this rule exists for), its staves, bars and the
+    words and dynamics already read in each bar. Files nothing; the copies and the look go on `state` (`letter_molds.LetterMoldState`, memory only). PATH: STAGED GATHER, page raster + rows only (a saved
+    slice can be re-read with it). Returns the number of copies kept."""
+    import numpy as np
+    from . import letter_molds as LM
+    if not LM.active() or gray is None or getattr(gray, "ndim", 0) != 2 or state is None:
+        return 0
+    ink = gray < 128
+    binary = np.where(ink, 0, 255).astype(np.uint8)
+    staves = _tmc_staves(log, p)
+    psub = R.page(p)
+    cells: Dict[Tuple[int, int, int], List[float]] = {}
+    for r in log.rows(Q.CELL_BOX, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        if isinstance(r.value, (list, tuple)) and len(r.value) == 4:
+            cells[(r.subject.system, r.subject.staff, r.subject.cell)] = [float(v) for v in r.value]
+    reads: List[Dict[str, Any]] = []
+    readm = np.zeros(ink.shape, dtype=bool)
+    H, W = ink.shape
+
+    def _mark(bb: Sequence[float]) -> None:
+        x0, y0, x1, y1 = [int(round(float(t))) for t in bb[:4]]
+        readm[max(0, y0 - 2):min(H, y1 + 2), max(0, x0 - 2):min(W, x1 + 2)] = True
+    dyn_in_bar: Dict[Tuple[int, int, int], List[str]] = {}
+    for r in log.rows(Q.DYNAMIC_PAGE_READ, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        bb = d.get("bbox_page_px")
+        if d.get("kind") != "dynamic" or not r.value or not (isinstance(bb, (list, tuple)) and len(bb) == 4):
+            continue
+        reads.append({"kind": "dyn", "text": str(r.value), "bbox": [float(v) for v in bb]})
+        _mark(bb)
+        own = d.get("owner")
+        if own:
+            o = Subject.from_key(str(own))
+            dyn_in_bar.setdefault((o.system, o.staff, o.cell), []).append(str(r.value))
+    words_in_bar: Dict[Tuple[int, int, int], List[str]] = {}
+    for r in log.rows(Q.DIRECTION_WORD, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = r.detail or {}
+        bb = d.get("bbox_page_px")
+        if not (isinstance(r.value, str) and r.value.strip() and isinstance(bb, (list, tuple)) and len(bb) == 4):
+            continue
+        reads.append({"kind": "words", "text": str(r.value), "bbox": [float(v) for v in bb]})
+        _mark(bb)
+        s = r.subject
+        if s.kind == R.Kind.GLYPH:                         # a READ word of this staff and bar (an echo is decided at ADJUDICATE: `_letter_mold_words`)
+            for tok in [r.value] + str(r.value).split():
+                words_in_bar.setdefault((s.system, s.staff, s.cell), []).append(tok)
+    for g in log.rows(Q.GLYPH_BOX, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        v = g.value
+        nm = str(v[0]) if isinstance(v, (list, tuple)) and v else ""
+        bb = (g.detail or {}).get("bbox_page_px")
+        if ("Staccatissimo" in nm or "Wedge" in nm) and isinstance(bb, (list, tuple)) and len(bb) == 4:
+            reads.append({"kind": "wedge", "text": "wedge", "bbox": [float(t) for t in bb]})
+    readm &= ink
+    copies = LM.clean_copies(ink, staves, reads, p)
+    held = _lm_held(log, p, ink, binary, staves, cells)
+    state.add(copies, LM.PageLook(page=int(p), shape=ink.shape, ink_bits=LM.pack(ink), held_bits=LM.pack(held), read_bits=LM.pack(readm),
+                                  staves=staves, cells=cells, words_in_bar=words_in_bar, dynamics_in_bar=dyn_in_bar))
+    if LM.players_enabled():
+        look = state.pages[-1]
+        look.marks_bits = LM.pack(_lm_held(log, p, ink, binary, staves, cells, signs=False))
+        look.heads, look.rests = _lm_heads(log, p)
+    n = sum(len(v) for v in copies.values())
+    if progress:
+        print(f"  gather letter molds page {p}: {n} clean copies")
+    return n
+
+
+def _lm_heads(log: Log, p: int) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """The page's note heads and rests for "a 2" (2.710 r3): each notehead-classed box's own head, its centre from the head's INK (`Q.HEAD_INK`, the
+    trimmed oval), the box's centre only where no head ink was read (`by` says which), and which way its stem runs (`Q.HEAD_STEM_REACH`, ink); each
+    detector rest box (a box: it only says a rest was seen there)."""
+    psub = R.page(p)
+    oval = {r.subject.to_key(): (r.detail or {}).get("trimmed") for r in log.rows(Q.HEAD_INK, psub, scope=R.Scope.SELF_AND_DESCENDANTS)}
+    stem = {r.subject.to_key(): r.value for r in log.rows(Q.HEAD_STEM_REACH, psub, scope=R.Scope.SELF_AND_DESCENDANTS)}
+    out: List[Dict[str, Any]] = []
+    rests: List[Dict[str, Any]] = []
+    for g in log.rows(Q.GLYPH_BOX, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = g.detail or {}
+        rb = d.get("bbox_page_px")
+        if d.get("category") == "rest" and g.subject.kind == R.Kind.GLYPH and isinstance(rb, (list, tuple)) and len(rb) == 4:
+            nm = str(g.value[0]) if isinstance(g.value, (list, tuple)) and g.value else ""
+            rests.append(dict(key=g.subject.to_key(), system=g.subject.system, staff=g.subject.staff, cell=g.subject.cell, whole=nm == "restWhole",
+                              x=(float(rb[0]) + float(rb[2])) / 2.0, y=(float(rb[1]) + float(rb[3])) / 2.0))
+            continue
+        t = oval.get(g.subject.to_key())
+        b = t if isinstance(t, (list, tuple)) and len(t) == 4 else d.get("bbox_page_px")
+        if d.get("category") != "notehead" or g.subject.kind != R.Kind.GLYPH or not (isinstance(b, (list, tuple)) and len(b) == 4):
+            continue
+        out.append(dict(key=g.subject.to_key(), system=g.subject.system, staff=g.subject.staff, cell=g.subject.cell, x=(float(b[0]) + float(b[2])) / 2.0,
+                        y=(float(b[1]) + float(b[3])) / 2.0, by="ink" if b is t else "box", stem=stem.get(g.subject.to_key())))
+    return out, rests
+
+
+def gather_letter_mold_players(log: Log, state: Any, *, progress: bool = False) -> int:
+    """ROADMAP 2.710 r3 (its own switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, ON since landing run 16), AFTER the page loop: where this score's own "a 2" (a mold of at least
+    three clean copies) is printed over a note of ANY staff (`letter_molds.player_marks`). One `Q.LETTER_MOLD_FILL` row of kind `players` per printed
+    marking on its SYSTEM, carrying the head it stands over: observed (GUESSED) where its ink is free, abstained with its `why` where another mark holds it.
+    Whether two players share the staff, and whether anything else already says why there is one note, is not known here: decided at ADJUDICATE
+    (`adjudicators/text._letter_mold_players`, [6.6]). Claims nothing. PATH: STAGED GATHER. Returns the number observed."""
+    from . import letter_molds as LM
+    if not LM.players_enabled() or state is None or not state.pages:
+        return 0
+    mold = LM.build_molds(state.copies).get(LM.PLAYERS_KEY)
+    if mold is None:
+        return 0
+    text, n = LM.spelling_of(state.copies, LM.PLAYERS_KEY), len(state.copies.get(LM.PLAYERS_KEY, ()))
+    filed = 0
+    for look in state.pages:
+        if look.marks_bits is None:
+            continue
+        for f in LM.player_marks(look.unpack("ink"), look.unpack("marks"), look.unpack("read"), look.staves, mold, look.heads):
+            ssub = R.system(look.page, f["system"])
+            owner = "cell/%d/%d/%d/%d" % (look.page, f["system"], f["staff"], f["cell"])
+            detail = dict(kind="players", mold=LM.PLAYERS_KEY, copies=n, owner=owner, staff=[f["system"], f["staff"]], head=f["head"], head_x_page=f["head_x"],
+                          bbox_page_px=f["box"], likeness=f["likeness"], R=f["R"], O=f["O"], free_share=f["U"], inread=f["inread"], cut=LM.PLAYERS_MIN,
+                          margin=f["likeness"] - LM.PLAYERS_MIN, scale=f["scale"], space_page_px=f["sp"], source=LM.SOURCE,
+                          stem=next((h["stem"] for h in look.heads if h["key"] == f["head"]), None),
+                          **LM.note_company(f, look.heads, look.rests, look.staves[(f["system"], f["staff"])]))
+            if "stop" in f:
+                log.abstain(ssub, Q.LETTER_MOLD_FILL, reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, reason=ABSTAIN.OCCUPIED, why=f["stop"], text=text, **detail)
+                continue
+            log.observe(ssub, Q.LETTER_MOLD_FILL, text, reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, standing="GUESSED",
+                        why_guessed="the cut was set on the same pages it reads: it may only narrow until another publisher confirms it", **detail)
+            filed += 1
+            if progress:
+                print(f"  gather letter molds players p{look.page} {owner} {text!r} likeness {f['likeness']:.2f}")
+    return filed
+
+
+def _lm_letter(value: Any) -> str:
+    """ROADMAP 2.710: the letter a detector dynamic-letter class names (`dynamicP` -> `p`); '' for anything else."""
+    v = str(value[0] if isinstance(value, (list, tuple)) and value else value or "")
+    return v[len("dynamic"):].lower() if v.startswith("dynamic") and len(v) == len("dynamic") + 1 else ""
+
+
+def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) -> int:
+    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16), AFTER the page loop: the molds (`letter_molds.build_molds`: a shape with at least three
+    clean copies in the pages of this gather call, never a dot) fitted to every bar of every staff of every page (`letter_molds.page_fills`), the
+    bar's nevers applied (`letter_molds.apply_bar_nevers`). One `Q.LETTER_MOLD_FILL` row per fitted shape on its SYSTEM: observed (GUESSED) where every
+    never holds, abstained with its `why` where one does not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row of reader `letter_molds` (covering the
+    detector letter boxes whose centre stands on its fitted ink; `adjudicate_dynamic` writes it as the page read's, always GUESSED -- the boxes on its ink are the same ink read twice [4.7] -- and, r2, also in a system that holds no letter box); a word is read at ADJUDICATE by
+    `adjudicators/text._letter_mold_words`. Claims nothing. PATH: STAGED GATHER, rows + the pages' looks. Returns the number of fills observed."""
+    from . import letter_molds as LM
+    if not LM.enabled() or state is None or not state.pages:
+        return 0
+    molds = LM.build_molds(state.copies)
+    if not molds:
+        return 0
+    shapes = LM.build_shapes(state.copies)                 # r3: every shape of this score's type may refuse a fill, one seen once among them
+    n_copies = {k: len(state.copies.get(k, ())) for k in molds}
+    filed = 0
+    for look in state.pages:
+        p = look.page
+        # the detector's letter boxes on the page (`Q.DYNAMIC_LETTER`): a filled dynamic covers those whose centre stands on its own fitted ink,
+        # as a page read covers its letters -- so the page read speaks for the bar (`dynamic_page_read.bar_reading`) and no letter of the same ink
+        # is read a second time by the per-bar rules
+        letters = []
+        for r in log.rows(Q.DYNAMIC_LETTER, R.page(p), scope=R.Scope.SELF_AND_DESCENDANTS):
+            bb = (r.detail or {}).get("bbox_page_px")
+            if isinstance(bb, (list, tuple)) and len(bb) == 4:
+                letters.append((r.subject.to_key(), [float(t) for t in bb], _lm_letter(r.value)))
+        fills = LM.page_fills(look.unpack("ink"), look.unpack("held"), look.unpack("read"), look.staves, look.cells, molds, shapes=shapes)
+        LM.apply_bar_nevers(fills, look.words_in_bar, look.dynamics_in_bar)
+        for f in fills:
+            f["text"] = LM.spelling_of(state.copies, f["key"])
+            ssub = R.system(p, f["system"])
+            owner = ("cell/%d/%d/%d/%d" % (p, f["system"], f["staff"], f["cell"])) if f.get("cell") is not None else None
+            detail = dict(kind=f["kind"], mold=f["key"], copies=n_copies.get(f["key"], 0), owner=owner, staff=[f["system"], f["staff"]],
+                          bbox_page_px=f["box"], R=f["R"], O=f["O"], free_share=f["U"], cut=LM.FREE_SHARE_MIN, margin=f["margin"], inread=f["inread"],
+                          scale=f["scale"], space_page_px=f["sp"], category=f.get("category"), source=LM.SOURCE)
+            detail.update({k: f[k] for k in ("rival", "why_staff") if f.get(k)})
+            if "stop" in f:
+                reason = ABSTAIN.OCCUPIED if f["stop"].startswith(("over_a_reading", "second_copy")) else ABSTAIN.OUT_OF_SCOPE
+                log.abstain(ssub, Q.LETTER_MOLD_FILL, reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, reason=reason, why=f["stop"], text=f["text"], **detail)
+                continue
+            log.observe(ssub, Q.LETTER_MOLD_FILL, f["text"], reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, standing="GUESSED",
+                              why_guessed="the three-quarters free-ink cut is ours, set on two plates: it may only narrow until another publisher confirms it",
+                              **detail)
+            filed += 1
+            if f["kind"] == "dynamic" and owner:
+                b = f["box"]
+                mine = [(k, bb, ch) for k, bb, ch in letters if b[0] <= (bb[0] + bb[2]) / 2 <= b[2] and b[1] <= (bb[1] + bb[3]) / 2 <= b[3]]
+                say = LM.boxes_spell([(bb, ch) for _k, bb, ch in mine])
+                log.observe(ssub, Q.DYNAMIC_PAGE_READ, f["text"], reader=READERS.LETTER_MOLDS, frame=FRAME_PAGE, kind="dynamic",
+                            letters=[k for k, _bb, _ch in mine], bbox_page_px=f["box"], owner=owner, staff=[f["system"], f["staff"]], boxes_say=say,
+                            source=LM.SOURCE, free_share=f["U"], space_page_px=f["sp"],
+                            # carried in the shape 2.694's page-read rows use (`level`, `candidates`, `why`), so `adjudicate_dynamic` writes it by
+                            # the level alone. r2: ALWAYS GUESSED (blue). The detector's letter boxes on the fitted ink (`boxes_say`) and the bar's
+                            # box rules are readings of the SAME ink the mold read -- two readings of one ink count once [4.7] -- and no witness
+                            # from another source exists in GATHER; the fill is one witness on a cut tuned on two plates
+                            level="guessed", candidates=[f["text"]],
+                            why="read whole from its own ink by this score's own mold (%s, free share %.2f)" % (f["key"], f["U"]))
+            if progress:
+                print(f"  gather letter molds fill p{p} {owner} {f['text']!r} free {f['U']:.2f}")
+    return filed
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # The claimed-area register: clefs and the header column -- ROADMAP 2.181 (plan 2026-10-20 §7 step 2)
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -16730,9 +17256,15 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
 
     ROADMAP 2.378 stage 6m: a wedge met by two staves' cells is filed as two rows (one per staff's cell crop); its page strokes are named on ONE of them (`hairpin_page_ink_fields`)."""
     from . import hairpin_reach as HR
+    from . import hairpin_strokes as _HS
     counts = {"hairpins": 0, "rows": 0, "strokes": 0, "no_stroke": 0, "no_map_cells": 0}
     if not HR.enabled() or not stroke_cells:
         return counts
+    # ROADMAP 2.698 round 4 (with OMR_HAIRPIN_READ_BY_TWO_STROKES only; OFF the claim is exactly today's): a stroke holding ink off the arms
+    # that is another mark's (`hairpin_strokes.other_mark_piece`: a beam, a slur, a word the arm touches) is marked, never taken
+    refuse_others = _HS.claim_refuses_other_marks()
+    if refuse_others:
+        counts.update(shared_with_other_mark=0, hairpins_all_strokes_shared=0)
     page_ink_on = hairpin_page_ink_enabled()                  # ROADMAP 2.378 stage 6k
     staff_above_on = HR.staff_above_enabled()                 # ROADMAP 2.378 stage 6n
     if staff_above_on:
@@ -16754,7 +17286,7 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
             if r.reader != READERS.CV_HAIRPINS or not d.get("reach") or not (isinstance(bb, (list, tuple)) and len(bb) == 4):
                 continue
             counts["hairpins"] += 1
-            segs = HR.arms(r.value, bb)
+            segs = HR.arms(r.value, bb, d)
             band = HR.band_px(d.get("staff_spacing_px") or 0.0)
             per_staff: Dict[Tuple[int, int, int], List[List[int]]] = {}
             shares: Dict[Tuple[int, int, int], List[float]] = {}
@@ -16780,7 +17312,15 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
                     if mark_boxes is None:
                         mark_boxes = _arc_mark_boxes_page(detections, by_cell)
                     near = [(k, b_) for k, b_ in mark_boxes.get(p, ()) if b_[0] <= cb[2] and b_[2] >= cb[0] and b_[1] <= cb[3] and b_[3] >= cb[1]]
-                    px_res = _AC.claim_pixels_on(res, cb, float(up), HR.on_arms_fn(segs, bb, band), near, HR.ON_ARMS_SHARE_MIN)
+                    refuse = None
+                    if refuse_others:
+                        def refuse(i, _res=res, _cb=cb, _up=float(up)):
+                            m_, x0_, y0_ = _res.masks[i]
+                            got_ = _HS.other_mark_piece(m_, x0_, y0_, _res.scale, _cb, _up, segs, float(d.get("staff_spacing_px") or 0.0))
+                            return dict(got_, why="ink_off_the_arms") if got_ else None
+                    px_res = _AC.claim_pixels_on(res, cb, float(up), HR.on_arms_fn(segs, bb, band), near, HR.ON_ARMS_SHARE_MIN, refuse=refuse)
+                    if refuse_others:
+                        counts["shared_with_other_mark"] += sum(1 for cr in px_res["crossings"] if cr["box"] == "ink_off_the_arms")
                     got_c = px_res["claimed"]
                     for kk in ("own_px", "crossing_own_px", "claimed_px", "claimed_px_in_marks"):
                         px_tot.setdefault(ck[:3], {})[kk] = px_tot.setdefault(ck[:3], {}).get(kk, 0) + int(px_res[kk])
@@ -16788,12 +17328,33 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
                         crossings.setdefault(ck[:3], []).append([ck[3], cr["stroke"], cr["own_px"], cr["box"], cr["box_share"], cr["box_on_line"]])
                 else:
                     got_c = HR.claim_strokes(res, cb, float(up), segs, bb, band)
+                    if refuse_others:
+                        kept = []
+                        for i, sh in got_c:
+                            m_, x0_, y0_ = res.masks[i]
+                            got_ = _HS.other_mark_piece(m_, x0_, y0_, res.scale, cb, float(up), segs, float(d.get("staff_spacing_px") or 0.0))
+                            if got_:
+                                counts["shared_with_other_mark"] += 1
+                                crossings.setdefault(ck[:3], []).append([ck[3], i, None, "ink_off_the_arms", got_["long_sp"], got_["thick_sp"]])
+                            else:
+                                kept.append((i, sh))
+                        got_c = kept
                 for i, sh in got_c:
                     per_staff.setdefault(ck[:3], []).append([ck[3], i])
                     shares.setdefault(ck[:3], []).append(sh)
             if not per_staff:
                 counts["no_stroke"] += 1
                 ws = r.subject
+                shared = [cr for v in crossings.values() for cr in v if cr[3] == "ink_off_the_arms"] if refuse_others else []
+                if shared:
+                    # ROADMAP 2.698 round 4: every stroke along the arms is shared with another mark: the hairpin is still read and written
+                    # (its `Q.WEDGE_BOX` row); its claim abstains, naming the shared strokes (CLAUDE.md [4.2]: nothing seen is dropped)
+                    counts["hairpins_all_strokes_shared"] += 1
+                    log.abstain(R.staff(ws.page, ws.system, ws.staff), Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame="page",
+                                reason=ABSTAIN.NO_INK, owner=HR.OWNER, unit="ink", why="arms_share_every_stroke_with_another_mark",
+                                source="wedge_box", owner_row=r.id, owner_glyph=ws.to_key(),
+                                crossings={"%d/%d/%d" % h: v for h, v in sorted(crossings.items())})
+                    continue
                 log.abstain(R.staff(ws.page, ws.system, ws.staff), Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame="page",
                             reason=ABSTAIN.NO_INK, owner=HR.OWNER, unit="ink", why="arms_run_along_no_filed_stroke", source="wedge_box",
                             owner_row=r.id, owner_glyph=ws.to_key())
@@ -19721,6 +20282,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
     log = log if log is not None else Log()
     far_head_state = FarHeadState()          # ROADMAP 2.56: the size pool
     _deferred_owners: List[Any] = []         # ROADMAP 2.240 step 3: page owners waiting for their pages' far-head readings
+    from . import letter_molds as _letter_molds_mod
+    _letter_molds = _letter_molds_mod.LetterMoldState() if _letter_molds_mod.active() else None     # ROADMAP 2.710: the copies and looks pooled over the pages
 
     for pws, cells in pws_and_cells:
         # ⚠️ EXTERNAL FACTS FIRST. Not an ordering preference: anything
@@ -20112,6 +20675,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             if not _own_order:
                 gather_meter_object(log, pws, cells, local, detections)
                 _header_ink.after(log, pws, "gather_meter_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): this reader's READ areas name their own page strokes
+                gather_text_meter_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16)
+                _header_ink.after(log, pws, "gather_text_meter_claims")
             # ROADMAP 2.324: the clef is a page-level mark -- read once on the page and claimed FIRST, before the register's header
             # column (which reads its left edge), the key claim and the clef slot; after the meter object (it never takes meter ink)
             gather_clef_pagewide(log, pws, cells, local, detections, stroke_cells=stroke_cells)
@@ -20133,6 +20698,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             if _own_order:
                 gather_meter_object(log, pws, cells, local, detections)    # ROADMAP 2.378 stage 4e: the time signature, read from what the barline, the clef and the key leave
                 _header_ink.after(log, pws, "gather_meter_object")
+                gather_text_meter_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16)
+                _header_ink.after(log, pws, "gather_text_meter_claims")
             gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
                                  surya_fallback=surya_fallback,
                                  ocr_fallback=ocr_fallback)
@@ -20141,6 +20708,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # ROADMAP 2.221 m1 / m1b (flags OMR_CLAIM_WORDS_FIRST / OMR_CLAIM_BRACKETS_FIRST, default ON): AFTER the word reader (reads its
             # accepted rows and the dynamic letters); page-wide, one claim per mark per system, no new reading pass.
             gather_page_claims(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)      # 2.378 stage 5: the page map names the words' letters (OMR_WORD_OWN_INK, ON)
+            gather_text_word_echo_claims(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "binary", None), progress=progress)   # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): a word found again by its ink claims its letters
             # ROADMAP 2.269 step 1 (flag OMR_PAGE_CLAIM_NAMES, default OFF): every page-wide claim now on the log (barline, bracket, clef / key / meter, word /
             # dynamic, hairpin) expressed as the PAGE strokes it owns, once, in claim order. AFTER `gather_page_claims`; reads rows + the in-memory page map.
             from . import page_claim_names as _page_claim_names
@@ -20221,9 +20789,15 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # marks, and running it last means a mark gathered in future gets one
         # by being gathered rather than by someone remembering to reorder.
         # Off by default -- see `positions.POSITIONS_ENV`.
+        # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER every claim reader of the page -- this page's clean copies of each read dynamic and word,
+        # and its look (ink, the ink its claim rows hold, the readings' places) for the fill after the page loop. Files nothing.
+        gather_letter_mold_page(log, int(getattr(pws.page, "page_index", 0)), _lm_gray(pws), _letter_molds, progress=progress)
         _positions.gather_family_positions(log, pws, cells, local, detections)
 
     finish_far_head_ledger_positions(log, far_head_state)
+    # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER the page loop -- the molds from every page's clean copies, fitted where the readers wrote nothing.
+    gather_letter_mold_fills(log, _letter_molds, progress=progress)
+    gather_letter_mold_players(log, _letter_molds, progress=progress)     # its own switch OMR_LETTER_MOLDS_TWO_PLAYERS (ON since landing run 16): "a 2"
     if _deferred_owners:
         from . import page_owner as _page_owner
         for _d in _deferred_owners:

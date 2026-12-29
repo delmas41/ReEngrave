@@ -189,6 +189,7 @@ def gather_page_claim_names(log: Any, pws: Any, cells: Sequence[Any], local: Dic
     from .record import Q, READERS, ABSTAIN, Scope
     from . import claim_order as CO
     from . import hairpin_reach as HR
+    from . import hairpin_strokes as _HS
     from . import stroke_owner as SO
     p = int(getattr(pws.page, "page_index", 0))
     page_sub = R.page(p)
@@ -228,7 +229,7 @@ def gather_page_claim_names(log: Any, pws: Any, cells: Sequence[Any], local: Dic
             if r.reader != READERS.CV_HAIRPINS or not d.get("reach") or not (isinstance(bb, (list, tuple)) and len(bb) == 4):
                 continue
             census["hairpin_reads"] += 1
-            segs = HR.arms(r.value, bb)
+            segs = HR.arms(r.value, bb, d)
             band = HR.band_px(d.get("staff_spacing_px") or 0.0)
             ids = []
             for i in index.meeting([float(v) for v in bb], band):
@@ -238,6 +239,11 @@ def gather_page_claim_names(log: Any, pws: Any, cells: Sequence[Any], local: Dic
                 if getattr(m, "size", 0) == 0:
                     continue
                 if HR.on_arms_share(m, x0, y0, page_map.scale, (0, 0, 0, 0), 1.0, segs, bb, band) >= HR.ON_ARMS_SHARE_MIN:
+                    # ROADMAP 2.698 round 4 (switch ON only): a page stroke holding another mark's ink off the arms is not the hairpin's
+                    if _HS.claim_refuses_other_marks() and _HS.other_mark_piece(m, x0, y0, page_map.scale, (0, 0, 0, 0), 1.0, segs,
+                                                                                 float(d.get("staff_spacing_px") or 0.0)):
+                        census["hairpin_strokes_shared"] = census.get("hairpin_strokes_shared", 0) + 1
+                        continue
                     ids.append(i)
             claims.append(dict(owner=HR.OWNER, layer=_layer(HR.OWNER), ids=ids, existing=False, row=r.id, subject=r.subject, how="on_arms"))
     res = settle(claims)

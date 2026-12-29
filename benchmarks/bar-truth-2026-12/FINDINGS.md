@@ -544,3 +544,28 @@ Bars now carrying marks: Brahms p5 33 -> 198, p14 0 -> 151, p25 39 -> 212, p19 8
 p6 one; print-only crops whose key is not on record) are now marks-unknown, carried to full-size p1 and p5.
 The manager's p14 example: "p dolce sempre" is held at Violin 273 beat 1.5, where "p dolce" is printed ("sempre"
 runs on into 274).
+
+## 2026-12-28 -- Litolff page 1 (full-size) / pocket page 2 Flutes bars 22-24 are two voices in unison
+
+Sean, in the manager session's chat on the full-size print, asked whether the Flutes in bars 22-24 should be
+two voices in unison like the Oboes and Clarinets beside them: *"Yes"* (relayed to this session the same day;
+no DECISIONS line yet). The pocket rows (tiles 5-7 of the first sheets) were one voice; they are replaced by
+later answers -- `r/8 Ab5/8*3 || r/8 Ab5/8*3`, `F5/2~ || F5/2~`, `F5/2 || F5/2` -- and the full-size page is
+re-carried. Only these three bars changed on either printing. Their marks stay not judged: the ff under the
+first eighth of bar 22 and the fermata over bar 24 are the manager's look at the print, not his answer.
+
+## 2026-12-28 -- Brahms p4 Flute bar 75: the "a 2" belongs to the second note
+
+Sean, in the manager session's chat with the "a 2" boxed on the print (DECISIONS main d60410e3f): it says both
+players still play the one line where the writing goes from two voices to one, and *"It belongs over the second
+note"*. Tile 117 (batch-03) is replaced by a later answer that moves only that mark, `a2@0` -> `a2@1` (the F6);
+the notes and staccatos stand as he judged them on 12-17.
+
+## 2026-12-28 -- Brahms p4 Horn bar 78: the first chord is C octaves
+
+Sean, in the manager session's chat with the chord boxed and enlarged on the print, asked "C and C" or "D and D":
+*"C octaves"* (relayed the same day; no DECISIONS line yet). His 12-17 "good" (tile 153, batch-04) was given to a
+tile that showed D3+D4; a later answer replaces it with `C3+C4/8 r/8*2 C4+C5/8 r/8*2`, marks unchanged. A
+"good" on a tile does not guarantee every head was looked at. (Of today's two other corrections, Flutes 22-24
+was our own one-voice recording of a tile he called correct, and Flute 75 moved a mark; neither was a slip of
+this kind.)

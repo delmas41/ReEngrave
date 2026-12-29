@@ -5585,8 +5585,8 @@
     ]
    },
    "events": "Ab5+Ab6/4 F6/8 D6/4 Bn5/8",
-   "marks": "a2@0 staccato@1 staccato@1.5 staccato@2.5",
-   "note": null,
+   "marks": "a2@1 staccato@1 staccato@1.5 staccato@2.5",
+   "note": "only the a2 moves (onset 0 -> 1, the F6 where the two voices become one line); notes and staccatos stand as he judged them on 12-17",
    "kinds_complete": [
     "notes",
     "rests",
@@ -5600,9 +5600,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-03 00f3de713",
+    "sheets": "print in the manager session chat 2026-12-28 (DECISIONS main d60410e3f)",
     "n": 117,
-    "said": "good"
+    "said": "Shown the print with the \"a 2\" boxed and asked \"Which note does the a 2 belong to?\" (second note, the F / first chord / the two A-flats) -- Sean: \"A2 implies that both instruments are playing the same line. The writing went from 2 voice to a single voice - this. Is meant to clarify that even though there is one note - the 2 instruments are still both playing it.  It belongs over the second note\""
    }
   },
   {
@@ -7264,9 +7264,9 @@
      5451.0
     ]
    },
-   "events": "D3+D4/8 r/8*2 C4+C5/8 r/8*2",
+   "events": "C3+C4/8 r/8*2 C4+C5/8 r/8*2",
    "marks": "staccato@0 staccato@1.5",
-   "note": null,
+   "note": "only the first chord changes (D3+D4 -> C3+C4); the rest and the staccatos stand as he judged them on 12-17 (he said good to the tile showing D octaves)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -7280,9 +7280,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-04 b2be87153",
+    "sheets": "print in the manager session chat 2026-12-28, relayed to the bar-truth session; no DECISIONS line yet",
     "n": 153,
-    "said": "good"
+    "said": "Shown the print with the chord boxed and enlarged and asked \"Which two notes are in that chord?\" (\"C and C\" / \"D and D\") -- Sean: \"C octaves\""
    }
   },
   {
