@@ -667,3 +667,16 @@ slur was drawn on the wrong side and to judge only whether the slur was right. T
 Tiles 81-120 (sheets 9-12, batch 3, sheets 46c425fab): all forty good, including tiles 95 and 102, where the
 slur was drawn on the wrong side and he was told to judge only whether the slur was right. Page 19 now has 120
 of 271 bars judged.
+
+Tiles 121-160 (sheets 13-16, batch 4): thirty-nine good. Tile 158 (Bassoon 368): *"second dotted quarter is
+unison and needs stems in both directions"*, so it is `Bn1+Bn2/4. G3/4. || s/4. G3/4.`. Page 19 now has 160 of 271
+bars judged.
+
+### Brahms p1 Viola bar 8: two slurs (2026-12-29)
+
+Sean was shown a boxed tile by the manager session (`out/print/questions-1229b/brahms_p1_viola_bar8_second_slur.png`;
+DECISIONS 2026-12-29 "BRAHMS p1 VIOLA BAR 8 HAS TWO SLURS"). Asked whether the curve under the staff is a second
+slur for the lower notes, he said *"Yes a slur under also"*. Tile 49 gets a later answer: `slur-start@0 slur-stop@4`
+becomes `slur2-start@0 slur2-stop@4`, one slur per player. The upper slur he recorded stays. OURS from the print:
+the lower slur starts under the first chord and ends under the last note, the same span as the upper. A compare of
+page 1 against the tree before: that one bar's marks, nothing else. Brahms has no full-size carry.
