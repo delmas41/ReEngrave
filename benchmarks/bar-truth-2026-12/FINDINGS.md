@@ -640,3 +640,14 @@ twelve hold (p25 Viola 475 at beat 1.5: the dot to its right is the full stop of
 
 A compare of the four rebuilt pages against the tree before: those twelve marks, nothing else (four rows whose
 marks came from the tile shown now carry them in the answer).
+
+### Brahms p25 Oboe 490: the "dim." is the Clarinets' (2026-12-29)
+
+Sean, to the manager session (no DECISIONS line yet), on the "dim." between Clarinet and Bassoon: *"It belongs to
+the upper voice of the bassoon. ... The clarinets have one above it that belong to both voices because they work
+together in thirds."* So the "dim." between Oboe and Clarinet is the Clarinets'. He was told it would come off the
+Oboe unless he said otherwise and did not object; that is recorded as told-and-not-objected, not as his words. Asked
+whose the "p" beside it is: *"Oboe only"*. Tile 111 (Oboe) keeps `p@0` and loses `dim.@1.5` by a later answer.
+Clarinet and Bassoon stay `p@0 dim.@1.5`; the notation cannot say which voice a mark belongs to, so the Bassoon's
+dim. (upper voice only, by his words) is not written as such. The Flute was not asked about. Compare against the
+tree before: that one mark, nothing else.

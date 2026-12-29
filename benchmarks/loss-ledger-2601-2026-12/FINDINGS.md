@@ -12572,7 +12572,7 @@ past its last head). Loss 3 was put down to `head_cut_piece`; that is the name o
   shows a slab itself; never one beam; never where the thicknesses differ; never where the slab does not start at the outer beam.
 - V `_boxes_on_a_blot_at_a_stems_end`: a stem comes out past its last head; a box where the stem goes into a mass deeper than a head and never comes out is not a head of that stem (refused `is_a_blot_at_a_stems_end`).
   What hangs under the blot is "cannot tell", never "bare". NEVER the stem's only head; never heads on both sides; never where the stem shows past the box (Litolff p8 Oboe 249, a real octave).
-  CONVENTION ASSUMED (a stem always shows past its last head) / WHAT WOULD FALSIFY IT: a printed chord whose stem stops inside its last head / NOT CONFIRMED.
+  CONVENTION ASSUMED (a stem always shows past its last head) / WHAT WOULD FALSIFY IT: a printed chord whose stem stops inside its last head / CONFIRMED by Sean 2026-12-29: *"Yes it does"* (DECISIONS).
 
 **DRY RUN, 14 pages** (Litolff 0 1 2 3 5 7 8 9; Brahms 1 4 5 14 19 25; every stem read, off against on): the rules fire FIVE times: T once (Horn 82), V once (Bassoon 7), U three times, all on Brahms p5 (Oboe 84's C5; the
 clarinets' sixteenth under it; the last sixteenth of the flutes' bar 86). All five looked at on the print, OUR LOOK: all right. On Litolff's truth pages nothing fires, so nothing there can move.
@@ -12694,7 +12694,7 @@ A page read alone does not know the meter printed on the first page, so no bar i
 **Late settling and the "a 2" copy (described, not changed).** `export._place_items_in_time` refuses a bar's two-player placement when any length in it
 was settled by INFER (`a_value_was_not_read`), so INFER's blue value is written on the note but never reaches the copy or the split into two players. Brahms p4
 Clarinet 73 and Trumpet 78 show the same: once the flag is counted the two players separate. Ours, to be asked: where only blue lengths stand in the way
-and the bar then fills exactly, place the players and write the copy blue.
+and the bar then fills exactly, place the players and write the copy blue. ANSWERED by Sean 2026-12-29: *"Yes"* (DECISIONS); not built.
 
 **Left blue:** Brahms p1 0/0/3 and 0/0/4 (a slur through the flag), p4 1/9/3 and p5 0/11/3 (letters at the tip), p4 1/11/4 (named a slash); Litolff p7 1/3/14 and
 p8 1/8/11/5 (the flag is broken from its root); the upstream ones. For the loss ledger, not a refusal: Brahms p4 1/13/8/1 Contrabass F2, his eighth,

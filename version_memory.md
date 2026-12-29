@@ -10,6 +10,13 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-29 -- Sean's eight answers filed; 15 marks corrected in his recorded bars; handover to a new manager
+
+Records only, no code. DECISIONS, page-facts and the question register: his recorded bars hold only what is printed; a stem always sticks out past its
+notes at one end; the second player's notes in blue where only a guessed length stands in the way; word reading may use the Mac's text reader; the
+"dim." and "p" of Brahms p25 bar 490; a horn in bass clef before 1900 written a fourth below its sound. Three of them are still to be built (second
+player in blue, the horn, the words). 2.721 is still running on its branch.
+
 ## 2026-12-29 -- Shared landing run 19: 2.687 a note is put together by its ink, 2.714 flags counted from the flag's own ink, both ON by default
 
 ON by default now (deny-list; 0/false/no/off turns each off): `OMR_NOTE_STEMS_BY_INK`, `OMR_HEAD_STEM_FROM_THE_NOTE_STEM`,
