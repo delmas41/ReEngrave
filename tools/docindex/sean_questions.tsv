@@ -292,4 +292,4 @@ TO-ASK	2026-12-28	ROADMAP.md	whether it may depend on Apple's reader, wait for S
 ANSWERED	2026-12-29	ROADMAP.md	PROBE BACK 2026-12-29; SAVED FOR LATER	docs/DECISIONS.md	IS SAVED FOR LATER, NOT BUILT NOW (ROADMAP 2.720)	Sean 12-29: "Save it for later"
 TO-ASK	2026-12-29	ROADMAP.md	PROPOSED 2026-12-29, not started: waits for Sean			start one small building lane for these rules (put to him 12-29 night)
 TO-ASK	2026-12-29	ROADMAP.md	one of the two is a slip in the truth			two slips in his recorded answers, both plain in the print: Brahms p4 Flute 78 carries the Oboe's a 2 (flutes have a two-note chord there); Litolff p1 Flutes 24 lacks its printed fermata
-TO-ASK	2026-12-29	ROADMAP.md	read clean apart from one place that waits for Sean			Litolff p1 bar 18 Cello & Bass: does the p after Basso start at the bass's first note after the rest, or on the first beat? tile out/print/2715-r3/litolff_p1_bar18_basso_p.png
+ANSWERED	2026-12-29	ROADMAP.md	read clean apart from one place that waits for Sean	docs/DECISIONS.md	STARTS ON THEIR FIRST NOTE, AFTER THE EIGHTH REST	Sean 12-29: "On the basses first note"
