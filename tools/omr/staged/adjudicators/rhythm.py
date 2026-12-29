@@ -2424,7 +2424,7 @@ def _wedge_reading(shape_row):
              # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON): `staccato_ink.REASONS`
              "one_piece_with_another_mark", "a_words_full_stop", "ink_of_a_read_dynamic",
              # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, built OFF): the staccatos are `Q.NOTE_MARK`'s; this decision then only says "lengthens" or not
-             _NMI.DOT_HELD, _NMI.DOT_NOT_A_STACCATO),
+             "ink_of_a_read_staccato", "not_a_staccato_by_its_ink"),
     mode=Mode.ADDITIVE,
     subjects_from=Q.AUG_DOT,
 )
@@ -2468,7 +2468,7 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
         # ROADMAP 2.719 (built OFF): the staccato reader looked at the page's ink first; a dot it holds is a staccato and lengthens nothing
         held = _NMI.mark_on(ev.rows(Q.NOTE_MARK, scope=Scope.SELF_AND_ANCESTORS), ev.subject.to_key())
         if held is not None:
-            return Ruling(value=None, reason=_NMI.DOT_HELD, used=(held.id,), detail={"note_mark": held.value})
+            return Ruling(value=None, reason="ink_of_a_read_staccato", used=(held.id,), detail={"note_mark": held.value})
     row = rows[-1]
     v = row.value
     if not (isinstance(v, (list, tuple)) and len(v) >= 2):
@@ -2644,7 +2644,7 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
             if foreign:
                 out["head_owned_elsewhere"] = True
             if _NMI.enabled():      # ROADMAP 2.719 (built OFF): the wedges are read by `note_mark_ink`; one it did not take is no wedge
-                return Ruling(value=None, reason=_NMI.DOT_NOT_A_STACCATO, used=wused, detail=wdetail)
+                return Ruling(value=None, reason="not_a_staccato_by_its_ink", used=wused, detail=wdetail)
             return Ruling(value="staccatissimo",
                           reason="wedge_pointing_at_a_head", used=wused,
                           detail=out)
@@ -2882,7 +2882,7 @@ def _staccato_on_its_own_if_on(ev: Evidence, r: Ruling) -> Ruling:
     """ROADMAP 2.629's switch at `adjudicate_dot_role`'s two staccato returns: unset, the ruling as it was built."""
     from .. import staccato_ink as _SI
     if _NMI.enabled():      # ROADMAP 2.719 (built OFF): the staccatos are read by `note_mark_ink`; a box it did not take is no staccato
-        return Ruling(value=None, reason=_NMI.DOT_NOT_A_STACCATO, used=r.used, detail=r.detail)
+        return Ruling(value=None, reason="not_a_staccato_by_its_ink", used=r.used, detail=r.detail)
     return _staccato_on_its_own(ev, r) if _SI.enabled() else r
 
 

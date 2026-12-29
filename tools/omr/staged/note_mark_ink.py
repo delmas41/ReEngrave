@@ -418,6 +418,23 @@ def _no_letter_with_a_dot(P: Page, q: Dict[str, Any]) -> bool:
                if a["kind"] in ("word", "dynamic") and a["box"][0] - 3 < q["cx"] < a["box"][2] + 3 and a["box"][1] - 3 < q["cy"] < a["box"][3] + 3)
 
 
+#: ink this near (staff spaces, one to three pixels of a 600 dpi scan) all but touches
+LETTER_TOUCH = .1
+
+
+def letter_gap(P: Page, q: Dict[str, Any]) -> float:
+    """How far (spaces) the piece stands from the ink of a word or dynamic that reads as letters; 9.0 where there is none near."""
+    x0, y0, x1, y1 = q["b"]
+    best = 9.0
+    for a in P.areas:
+        b = a["box"]
+        if a["kind"] not in ("word", "dynamic") or not a.get("text") or max(b[0] - x1, x0 - b[2], b[1] - y1, y0 - b[3]) > .5 * P.sp:
+            continue
+        for t in a.get("ink") or [b]:
+            best = min(best, max(t[0] - x1, x0 - t[2], t[1] - y1, y0 - t[3], 0) / P.sp)
+    return float(best)
+
+
 def inside_claimed(P: Page, q: Dict[str, Any]) -> Optional[str]:
     """What earlier reader's ink the piece stands inside: "clef" (or time signature), "word", "dynamic"; None."""
     sp = P.sp
@@ -525,6 +542,7 @@ def look_around(P: Page, q: Dict[str, Any]) -> Dict[str, Any]:
                 f["aug"] = min(f["aug"], float(g_))
     f["claimed"], f["above"] = inside_claimed(P, q), 0
     f["spells_no_dot"] = bool(f["claimed"] in ("word", "dynamic") and _no_letter_with_a_dot(P, q))
+    f["letter_gap"] = letter_gap(P, q)
     f["dot_sized"] = abs(q["w"] - P.dot) <= .12 and q["h"] <= P.dot + .12
     if f["claimed"]:                                    # over the letters of a word that has no dotted letter: not the word's
         w_ = text_at(P, q["cx"], y1 + .5 * sp)
@@ -586,6 +604,9 @@ def _nevers(q: Dict[str, Any], f: Dict[str, Any]):
     if f["claimed"] == "word" and not f["above"] and not loose:
         yield R_LETTER
     if f["claimed"] and (f["near"] < .45 or on) and not loose:
+        yield R_LETTER
+    # at the end of a stem, all but touching the ink of a dynamic that reads as letters: the letter's own broken-off bit (Litolff p1, the s of an "sf" under a bassoon's stem)
+    if q["zone"] == "tip" and not on and f.get("letter_gap", 9.0) <= LETTER_TOUCH:
         yield R_LETTER
     if min(f["sides"]) > .07 or f["inside"]:
         yield R_LETTER
@@ -1238,7 +1259,9 @@ def gather_note_marks(log: Any, p: int, gray: Any, *, progress: bool = False) ->
     heads, slurs, words, clefs and dynamics have claimed their ink. Files on the PAGE: `Q.NOTE_MARK`, one row per mark (`standing` READ, or GUESSED where
     doubtful, with its candidates) and one per refused look-alike (`standing` REFUSED, `reason`), a census row naming the notes near a mark (heads, stems, all from
     ink), and `Q.CLAIMED_AREA` (owner `note_mark`) for the page strokes each mark holds. Gives no mark to a note: that is ADJUDICATE's."""
-    if not enabled() or gray is None:
+    if not enabled():
+        return None
+    if gray is None:
         return None
     from .record import Q, READERS
     from .gather import FRAME_PAGE

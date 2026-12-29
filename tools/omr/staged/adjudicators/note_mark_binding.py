@@ -53,7 +53,9 @@ def bind_page(rows: List[Dict[str, Any]], columns: Dict[str, Any], sp: float, re
     for r, a in zip(rows, NB.bind(marks, ev, sp)):
         d = r["detail"]
         e: Dict[str, Any] = dict(mark=d["mark"], row=r["row"], kind=r["kind"], status=NO_NOTE, heads=[], guessed=d.get("standing") == "GUESSED",
-                                 candidates=list(d.get("candidates") or ()), box=d["bbox_page_px"])
+                                 candidates=list(d.get("candidates") or ()), box=d["bbox_page_px"], sure=d.get("sure"))
+        if d.get("nearest_false"):                       # how near the best false one of its kind came: kept beside the mark's own fit
+            e.update(nearest_false=d["nearest_false"], fit=d.get("s"))
         if a["note"] is not None:
             c = ev[a["note"]]
             order = sorted(c["heads"], key=lambda h: h["box"][1], reverse=not a["over"])
@@ -97,4 +99,7 @@ def adjudicate_note_mark_binding(ev: Evidence) -> Ruling:
         return memo[k]
     out = bind_page(marks, d.get("columns") or {}, float(d["space_page_px"]), refused)
     n = sum(1 for e in out if e["status"] == BOUND)
-    return Ruling(value={"marks": len(out), "bound": n}, used=tuple([census.id] + [r["row"] for r in marks]), reason="bound" if n else "none_bound", detail={"marks": out})
+    used = tuple([census.id] + [r["row"] for r in marks])
+    if not n:
+        return Ruling(value={"marks": len(out), "bound": 0}, used=used, reason="none_bound", detail={"marks": out})
+    return Ruling(value={"marks": len(out), "bound": n}, used=used, reason="bound", detail={"marks": out})

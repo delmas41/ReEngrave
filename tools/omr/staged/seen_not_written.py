@@ -352,7 +352,7 @@ def _unwritten_marks(rec: Any, parts: Sequence[Sequence[Any]], fates: Dict[str, 
 def _note_marks_unwritten(rec: Any, heads_by_system: Dict[Tuple[int, int], List[Any]]) -> List[Dict[str, Any]]:
     """ROADMAP 2.719 (switch `OMR_NOTE_MARKS_BY_INK`, built OFF: empty): every staccato, wedge, accent and trill read from its own ink, with what
     `export._place_note_marks` did with it (`reason` = "written" or why not), and each accent or trill BOX the ink reader found no such mark in
-    (`no_such_mark_in_its_ink`: the detector saw something there). Its bar: the note it was given or could belong to, else its box's, else the
+    (`no_such_mark_in_its_ink`: the detector saw something there), and each box whose ink stands over or under no note we read. Its bar: the note it was given or could belong to, else its box's, else the
     nearest written note's."""
     from . import note_mark_ink as NMI
     from .record import Q
@@ -369,6 +369,8 @@ def _note_marks_unwritten(rec: Any, heads_by_system: Dict[Tuple[int, int], List[
             reason = fates[o["id"]]
         elif d.get("standing") == "REFUSED" and d.get("reason") == NMI.R_NO_MARK and o["value"] in (NMI.ACCENT, NMI.TRILL):
             reason = NMI.R_NO_MARK
+        elif d.get("standing") == "REFUSED" and d.get("reason") == NMI.R_NO_NOTE:       # its ink is a mark's; the note it stands at was never read
+            reason = NMI.R_NO_NOTE
         else:
             continue
         b = [float(t) for t in d["bbox_page_px"]]
