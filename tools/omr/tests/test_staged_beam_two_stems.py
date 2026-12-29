@@ -32,6 +32,7 @@ from tools.omr.staged.record import Log, Outcome, Q, READERS
 
 from tools.omr.tests.test_staged_duration import (
     CELL, X, _beam, _flag, _note, _staff_space, _stem, _stem_tip_ink)
+from tools.omr.tests.pins_2714 import BOX_GIVES_THE_COUNT  # ROADMAP 2.714
 
 SP = 20.0                                   # one staff space, canonical px
 LINES = [100, 120, 140, 160, 180]           # five staff lines, SP apart
@@ -279,6 +280,7 @@ class TestACountedHookSettlesTwoFlagBoxes(unittest.TestCase):
             _stem_tip_ink(log, stem_row_id=s.id, end="top", found=True, **tip)
         return g
 
+    @BOX_GIVES_THE_COUNT
     def test_one_counted_hook_chooses_the_eighth(self):
         log = Log()
         g = self._head(log, hooks=1, hooks_min=1, hooks_max=1,
@@ -299,6 +301,7 @@ class TestACountedHookSettlesTwoFlagBoxes(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.DECIDED)
         self.assertEqual(v.value["beats"], 0.25)
 
+    @BOX_GIVES_THE_COUNT
     def test_a_count_no_box_voted_for_leaves_it_narrowed(self):
         log = Log()
         g = self._head(log, hooks=3, hooks_min=3, hooks_max=3,
@@ -308,6 +311,7 @@ class TestACountedHookSettlesTwoFlagBoxes(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.NARROWED)
         self.assertEqual(v.reason, "flags_disagree")
 
+    @BOX_GIVES_THE_COUNT
     def test_an_UNCOUNTED_hook_leaves_it_narrowed(self):
         log = Log()
         g = self._head(log, hooks=None, hooks_min=1, hooks_max=2,
@@ -317,6 +321,7 @@ class TestACountedHookSettlesTwoFlagBoxes(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.NARROWED)
         self.assertEqual(v.reason, "flags_disagree")
 
+    @BOX_GIVES_THE_COUNT
     def test_no_stem_tip_reading_leaves_it_narrowed(self):
         log = Log()
         g = self._head(log)

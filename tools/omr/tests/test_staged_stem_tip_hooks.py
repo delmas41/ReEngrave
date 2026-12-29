@@ -39,6 +39,7 @@ TIP_Y, FAR_Y = 100.0, 340.0            # an up stem: tip at the top, 6 spaces lo
 
 
 import pytest as _pytest_2_162
+from tools.omr.tests.pins_2714 import OLD_TIP_READERS  # ROADMAP 2.714
 
 
 @_pytest_2_162.fixture(autouse=True)
@@ -252,6 +253,7 @@ class TestTheRowCarriesTheCount(unittest.TestCase):
         top = _file(img)["top"]
         self.assertIs(top.value, True)
 
+    @OLD_TIP_READERS
     def test_POSITIVE_CONTROL_no_ink_files_no_count(self):
         """Not found -> no count keys at all (the count is read only where a
         hook is seen), so a clean tip can never carry a stale one."""
@@ -261,6 +263,7 @@ class TestTheRowCarriesTheCount(unittest.TestCase):
         self.assertFalse(rows["top"].value)
         self.assertNotIn("hooks", rows["top"].detail)
 
+    @OLD_TIP_READERS
     def test_a_head_at_the_end_is_not_a_tip_so_no_row_and_no_count(self):
         """The same ink asked at the HEAD'S end of the stem: this end is not
         a flag's tip. ROADMAP 2.83: it was filed as a found row whose count
