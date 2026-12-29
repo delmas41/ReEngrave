@@ -2624,24 +2624,31 @@ def render(res: Dict[str, Any], nat: Optional[Dict[str, Any]] = None, list_moves
 BEAT_KINDS = ("dynamic", "word")
 
 
-def _times_of(voices: List[List[dict]]) -> List[float]:
-    """The onsets of a bar's notes and rests, every voice, in order, each once."""
+def _times_of(voices: List[List[dict]], notes_only: bool = False) -> List[float]:
+    """The onsets of a bar's notes and rests (or of its notes alone), every voice, in order, each once."""
     out: List[float] = []
     for v in voices:
         for e, t in zip(v, onsets(v)):
-            if not e.get("hidden") and not any(_same_t(t, o) for o in out):
+            if not e.get("hidden") and not (notes_only and e["rest"]) and not any(_same_t(t, o) for o in out):
                 out.append(t)
     return sorted(out)
 
 
-def _beat_cause(his: List[float], ours: List[float], t: float, g: float) -> str:
-    """Why a mark stands at the wrong beat: `bar_lengths` where the file holds no note or rest at his beat, or where the mark stands at the same
-    note counted from the bar's start and only that note's time differs (a length or a note before it is wrong); else `place`."""
-    if not any(_same_t(t, o) for o in ours):
+def _beat_cause(his: List[List[dict]], ours: List[List[dict]], t: float, g: float) -> str:
+    """Why a mark stands at the wrong beat: `bar_lengths` where it stands at the same note as his (the same one counted among the bar's onsets, or among
+    its sounding notes) and only that note's time differs -- a length or a rest before it is wrong --, or where his bar has a note or rest at his beat and
+    the file has none; else `place`."""
+    nth = lambda ts, x: next((k for k, o in enumerate(ts) if _same_t(x, o)), None)      # noqa: E731
+    notes = lambda vs: _times_of(vs, True)      # noqa: E731
+    if nth(_times_of(his), t) is None:
+        return "place"                 # printed along a held note: no note of his own bar stands there
+    if nth(_times_of(ours), t) is None:
         return "bar_lengths"
-    i = next((k for k, o in enumerate(his) if _same_t(t, o)), None)
-    j = next((k for k, o in enumerate(ours) if _same_t(g, o)), None)
-    return "bar_lengths" if i is not None and i == j else "place"
+    for f in (_times_of, notes):
+        i, j = nth(f(his), t), nth(f(ours), g)
+        if i is not None and i == j:
+            return "bar_lengths"
+    return "place"
 
 
 def score_mark_beats(xml: str, plate: str, pages: Optional[Iterable[int]] = None, truth: Optional[Dict[Tuple[str, int], List[dict]]] = None,
@@ -2668,7 +2675,7 @@ def score_mark_beats(xml: str, plate: str, pages: Optional[Iterable[int]] = None
             ours_m = [(n, t) for n, t in (got.get("marks_t") or [] if got else []) if mark_kind(n) in BEAT_KINDS and not n.endswith("?")]
             joined = {_hyphenless(n): n for n, _t in his_m}
             ours_m = [(joined.get(_hyphenless(n), n), t) for n, t in ours_m]
-            ht, ot = _times_of(parse_bar(b["events"])), _times_of(got["voices"]) if got else []
+            hv, ov = parse_bar(b["events"]), got["voices"] if got else []
             take: Dict[int, Optional[float]] = {}
             pairs = sorted((abs((t or 0.0) - g), i, k) for i, (n, t) in enumerate(his_m) for k, (m, g) in enumerate(ours_m) if m == n and g is not None)
             used: set = set()
@@ -2681,7 +2688,7 @@ def score_mark_beats(xml: str, plate: str, pages: Optional[Iterable[int]] = None
                 verdict = "not_written" if g is None else "no_beat" if t is None else "right" if _same_t(t, g) else "wrong"
                 rows.append(dict(kind=mark_kind(n), name=n, page=page, system=pl["system"], staff=pl["staff"], cell=pl["cell"], bar=pl.get("bar"),
                                  staff_name=pl.get("staff_name"), n=sum(1 for m, _t in his_m[:i] if m == n), his=t, ours=g, verdict=verdict,
-                                 cause=_beat_cause(ht, ot, t, g) if verdict == "wrong" else None, red_bar=bool(got and got.get("red_marks"))))
+                                 cause=_beat_cause(hv, ov, t, g) if verdict == "wrong" else None, red_bar=bool(got and got.get("red_marks"))))
     return rows
 
 

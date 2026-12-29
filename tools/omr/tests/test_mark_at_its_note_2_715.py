@@ -16,6 +16,7 @@ from collections import Counter
 from types import SimpleNamespace
 from unittest import mock
 
+from tools.omr.staged import bar_truth as BT
 from tools.omr.staged import export as E
 from tools.omr.staged import lilypond as LY
 from tools.omr.staged import mark_place as MP
@@ -132,6 +133,19 @@ class TestTheNevers(unittest.TestCase):
         beats, why, _n = _beats("f_under_the_rest_before_it", drop=(Q.DYNAMIC_LETTER, Q.DYNAMIC_PAGE_READ))
         self.assertEqual((beats["f"], why["f"]), (0.0, "mark_has_no_place"))
 
+    def test_a_note_without_a_place_before_the_next_note_is_not_jumped_over(self):
+        """Clarinet 70 without its F's place on the page: the `mf` may not go on to the A after it."""
+        rec, run, cell, lanes, two = _bar("mf_and_a2_clarinet_70")
+        f3 = [e for e in lanes[0] if e["kind"] == "chord"][1]
+        gone = {h["glyph"] for h in f3["noteheads"]}
+        rec.observations = [o for o in rec.observations if o["subject"] not in gone]
+        rec.abstentions = [o for o in rec.abstentions if o["subject"] not in gone]
+        cell.directions = [d for d in cell.directions if d[1] == "dynamics"]
+        cell.dropped_heads = []
+        del MP.LOG[:]
+        head, at = MP.place(rec, run, cell, lanes[0], lanes if two else None)
+        self.assertEqual((len(head), at, MP.LOG[0]["why"]), (1, {}, "a_note_before_it_has_no_place"))
+
     def test_no_mark_is_lost_or_made(self):
         for name in CASES:
             rec, run, cell, lanes, two = _bar(name)
@@ -183,6 +197,33 @@ class TestTheWriters(unittest.TestCase):
         self.assertEqual(got[id(rest)], "")
         self.assertTrue(re.search(r"\\f\b", got[id(note)]))
         self.assertNotIn(id(note), LY._dyns_of([rest, note], 2, "", Counter()))      # not the voice it was hung on
+
+
+class TestTheMeasure(unittest.TestCase):
+    """`bar_truth beats`: the score that asks at which beat a mark stands, and why it stands wrong."""
+
+    HIS = "r/4 r/8 G3+G4/8 r/8 r/8"                                       # Brahms p4 Trumpet 68; his f@1.5
+
+    def _cause(self, ours, t, g, his=None):
+        return BT._beat_cause(BT.parse_bar(his or self.HIS), BT.parse_bar(ours), t, g)
+
+    def test_a_right_bar_with_the_mark_at_its_start_is_the_marks_place(self):
+        self.assertEqual(self._cause(self.HIS, 1.5, 0.0), "place")
+
+    def test_a_missed_rest_before_the_right_note_is_the_bars_lengths(self):
+        self.assertEqual(self._cause("r/8 G3+G4/8 r/8 r/8", 1.5, 0.5), "bar_lengths")
+        self.assertEqual(self._cause("Ab4/8*3", 0.5, 0.0, his="r/8 Ab4/8*3"), "bar_lengths")       # Litolff p1 Violin I 25
+
+    def test_a_mark_printed_along_a_held_note_is_a_place_not_a_length(self):
+        self.assertEqual(self._cause("C6~+En6/2.", 1.5, 0.0, his="C6~+En6/2."), "place")           # Brahms p25 Flute 490, his dim.@1.5
+
+    def test_the_table_keeps_a_2_apart_and_names_each_right_to_wrong(self):
+        row = dict(page=4, system=0, staff=7, cell=9, bar="68", staff_name="Trumpet", n=0, red_bar=False)
+        was = [dict(row, kind="dynamic", name="f", his=0.0, ours=0.0, verdict="right", cause=None), dict(row, kind="word", name="a2", his=1.0, ours=0.0, verdict="wrong", cause="place")]
+        now = [dict(was[0], ours=1.5, verdict="wrong", cause="place"), dict(was[1], ours=1.0, verdict="right", cause=None)]
+        lines = BT.beat_lines(now, was)
+        self.assertEqual([ln.split()[0] for ln in lines], ["dynamics", "dynamics", "words", "words", "a", "a", "RIGHT->WRONG"])
+        self.assertIn("a 2       after  right beat   1", lines[5])
 
 
 class TestTheSwitch(unittest.TestCase):

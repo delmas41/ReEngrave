@@ -267,6 +267,7 @@ def place(rec: Any, run: Any, cell: Any, events: Sequence[Dict[str, Any]], strea
     spots: List[Tuple[float, float, Optional[Dict[str, Any]], str, int]] = []       # x0, x1, event (None: seen, not written), ink|box, lane
     seen: set = set()
     unplaced_events = 0
+    no_place: set = set()                # written notes whose place on the page is not known
     for li, lane in enumerate(lanes):
         for e in lane:
             if id(e) in seen or e.get("kind") not in ("chord", "rest"):
@@ -275,6 +276,8 @@ def place(rec: Any, run: Any, cell: Any, events: Sequence[Dict[str, Any]], strea
             ext = _event_extent(ix, e)
             if ext is None:
                 unplaced_events += 1
+                if e.get("kind") == "chord":
+                    no_place.add(id(e))
                 continue
             spots.append((ext[0], ext[1], None if id(e) in out_ids else e, ext[2], li))
     for d in list(getattr(cell, "dropped_heads", ()) or ()) + list(getattr(cell, "unplaced", ()) or ()):
@@ -325,6 +328,8 @@ def place(rec: Any, run: Any, cell: Any, events: Sequence[Dict[str, Any]], strea
                     g = groups[k]
                     ev = next((m[2] for m in sorted(g, key=lambda m: ((m[2] or {}).get("kind") != "chord", m[4])) if m[2] is not None), None)
                     why = "its_note_is_not_written" if ev is None else choice.relation
+                    if choice.relation == "next_onset" and any(id(e) in no_place and lane[n + 1] is ev for lane in lanes for n, e in enumerate(lane[:-1])):
+                        ev, why = None, "a_note_before_it_has_no_place"        # the next note may be that one: not chosen for it
         if ev is not None and ext is not None and kind in ("dynamics", "dynamics_guess"):
             before = (ext, ev, k)
         if ev is None or any(ev is f for f in firsts):
