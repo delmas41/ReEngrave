@@ -146,6 +146,20 @@ class TestTheNevers(unittest.TestCase):
         head, at = MP.place(rec, run, cell, lanes[0], lanes if two else None)
         self.assertEqual((len(head), at, MP.LOG[0]["why"]), (1, {}, "a_note_before_it_has_no_place"))
 
+    def test_an_a_2_goes_to_the_note_its_own_reader_names(self):
+        """2.710 r3's "a 2" carries the head it was found over: that note, whatever the marking's box says; a head the bar does not write is not replaced."""
+        for f3, why in ((True, "its_reader_names_the_note"), (False, "its_note_is_not_written")):
+            rec, run, cell, lanes, two = _bar("mf_and_a2_clarinet_70")
+            chords = [e for e in lanes[0] if e["kind"] == "chord"]
+            last = chords[-1]
+            key = last["noteheads"][0]["glyph"] if f3 else "glyph/4/1/2/0/999"
+            guess = {"text": "a 2", "guess": {"rule": "letter_mold_players", "witness": {"head": key}}}
+            cell.directions = [(0.0, "words_guess", json.dumps(guess))]             # its x says the bar's start: not asked
+            del MP.LOG[:]
+            head, at = MP.place(rec, run, cell, lanes[0], lanes if two else None)
+            self.assertEqual(MP.LOG[0]["why"], why)
+            self.assertEqual((list(at), len(head)), ([id(last)], 0) if f3 else ([], 1))
+
     def test_no_mark_is_lost_or_made(self):
         for name in CASES:
             rec, run, cell, lanes, two = _bar(name)

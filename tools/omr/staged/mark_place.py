@@ -308,6 +308,11 @@ def place(rec: Any, run: Any, cell: Any, events: Sequence[Dict[str, Any]], strea
         why, ev, ext, k = None, None, None, None
         if kind not in PLACED_KINDS:
             why = "not_a_mark_of_the_page"
+        elif named_head(kind, text) is not None:
+            head_key = named_head(kind, text)
+            ext, _ = mark_extent(rec, ix, run, cell.index, x, kind, text)
+            ev = next((e for lane in lanes for e in lane if id(e) not in out_ids and any(h.get("glyph") == head_key for h in e.get("noteheads") or ())), None)
+            why = "its_note_is_not_written" if ev is None else "its_reader_names_the_note"
         elif not cols:
             why = "no_note_with_a_place"
         else:
@@ -344,6 +349,15 @@ def place(rec: Any, run: Any, cell: Any, events: Sequence[Dict[str, Any]], strea
                     "at_the_start": ev is None or any(ev is f for f in firsts), "columns": [(round(c.x0, 1), round(c.x1, 1), [m[2] is not None for m in g]) for c, g in zip(cols, groups)],
                     "column": None if ev is None else k})
     return head, at
+
+
+def named_head(kind: str, text: str) -> Optional[str]:
+    """The note head a mark's own reader found it printed over (ROADMAP 2.710 r3's "a 2": GATHER asked every note, `witness.head`), or None: such a mark
+    is not measured a second time -- its reader knows its note."""
+    if kind != "words_guess":
+        return None
+    w = (json.loads(text).get("guess") or {}).get("witness")
+    return w.get("head") if isinstance(w, dict) else None
 
 
 def attach(rec: Any, run: Any, cell: Any, events: Sequence[Dict[str, Any]], streams: Optional[Sequence[Sequence[Dict[str, Any]]]],
