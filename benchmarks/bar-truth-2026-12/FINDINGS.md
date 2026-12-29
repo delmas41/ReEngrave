@@ -609,3 +609,45 @@ Sean, shown one large tile (`out/print/2715-r3/litolff_p1_bar18_basso_p.png`) an
 first note after their eighth rest. `Basso@0` and `cresc.@0` stay as he recorded them. A compare of every
 generated truth file against the tree before: one beat moved in the pocket bar and the same in its full-size
 carry, no other change.
+
+### Brahms p4 Flute 78 "a 2"; Litolff p1 Flutes 24 fermata (2026-12-29)
+
+Two answers Sean gave the manager session, each on one large tile of the print with the mark boxed
+(`out/print/questions-1229/` in the manager's worktree; no DECISIONS line yet):
+
+- Brahms p4 bar 78, "Whose 'a 2' is this? Oboe only / Flute and Oboe": *"Oboe only"*. Flute tile 120 loses
+  `a2@1.5` by a later answer; the Oboe (tile 129) keeps it. Nothing else in either bar changes.
+- Litolff p1 (full-size) bar 24, "Should I add the fermata in the red box to the Flutes?": *"Yes"*. Pocket p2
+  tile 7 gets `fermata@0` and is carried to full-size page 1. The bar's marks were unknown before (the 12-28
+  two-voice correction left them so); they are now written complete, which is OURS from the same tile (no other
+  mark in the bar; the tie from bar 23 is in the events), labelled in the row's interpretation.
+
+A compare of every generated truth file against the tree before: those three bars, nothing else.
+
+### Brahms staccatos: only the printed dots (2026-12-29)
+
+Sean, asked by the manager session "Should your recorded answers hold only the dots that are printed?" (or also
+record a dot the music clearly wants but the page doesn't show), told it settles twelve places: *"Only what is
+printed"* (no DECISIONS line yet; pictures `benchmarks/marks-by-ink-2719-2026-12/pictures/`). He saw one of the
+twelve on a tile (p25 Contrabass 480); the other eleven are OURS from the print under his rule, each checked here on
+the pictures and against the bar's events before it was entered, and labelled in the row's interpretation. All
+twelve hold (p25 Viola 475 at beat 1.5: the dot to its right is the full stop of "pizz.", not a staccato).
+
+- Out (recorded, not printed): p4 Bassoon 60 @0, Timpani 78 @2.5; p19 Flute 355 @1; p25 Viola 475 @1.5,
+  Contrabass 480 @0 and 481 @0.
+- In (printed, not recorded): p4 Viola 70 @2.5, Contrabass 76 @2.5, Clarinet 78 @0, Cello 78 @0; p5 Viola 86 @0,
+  Contrabass 86 @0.
+
+A compare of the four rebuilt pages against the tree before: those twelve marks, nothing else (four rows whose
+marks came from the tile shown now carry them in the answer).
+
+### Brahms p25 Oboe 490: the "dim." is the Clarinets' (2026-12-29)
+
+Sean, to the manager session (no DECISIONS line yet), on the "dim." between Clarinet and Bassoon: *"It belongs to
+the upper voice of the bassoon. ... The clarinets have one above it that belong to both voices because they work
+together in thirds."* So the "dim." between Oboe and Clarinet is the Clarinets'. He was told it would come off the
+Oboe unless he said otherwise and did not object; that is recorded as told-and-not-objected, not as his words. Asked
+whose the "p" beside it is: *"Oboe only"*. Tile 111 (Oboe) keeps `p@0` and loses `dim.@1.5` by a later answer.
+Clarinet and Bassoon stay `p@0 dim.@1.5`; the notation cannot say which voice a mark belongs to, so the Bassoon's
+dim. (upper voice only, by his words) is not written as such. The Flute was not asked about. Compare against the
+tree before: that one mark, nothing else.
