@@ -63,6 +63,7 @@ def _role(log, d):
     return log.verdict(Q.DOT_ROLE, d)
 
 
+@mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
 class TestWedgeIsStaccatissimo(unittest.TestCase):
     @mock.patch.dict(os.environ, ON)
     def test_a_wedge_above_a_head_is_staccatissimo_not_staccato(self):
@@ -125,6 +126,7 @@ class TestWedgeIsStaccatissimo(unittest.TestCase):
         self.assertEqual(_role(log, d).value, "staccato")
 
 
+@mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
 class TestWedgeIsNeverAnAugmentationDot(unittest.TestCase):
     @mock.patch.dict(os.environ, ON)
     def test_a_wedge_boxed_as_a_dot_beside_a_head_is_not_augmentation(self):

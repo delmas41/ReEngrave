@@ -596,7 +596,7 @@ def look_around(P: Page, q: Dict[str, Any]) -> Dict[str, Any]:
     return f
 
 
-def refuse(q: Dict[str, Any], f: Dict[str, Any]) -> Optional[str]:
+def why_not_a_mark(q: Dict[str, Any], f: Dict[str, Any]) -> Optional[str]:
     """What this small piece is instead of a staccato (the first never that holds), or None: it is one."""
     for name in _nevers(q, f):
         if name not in _DISABLED:
@@ -756,7 +756,7 @@ def read_staccatos(P: Page, dot: Optional[float] = None) -> Tuple[List[Dict[str,
         if q.get("part") and id(e) in held:
             return                                      # the note has its dot already; this is the round of something else
         f = look_around(P, q)
-        q["why"] = refuse(q, f)
+        q["why"] = why_not_a_mark(q, f)
         q["around"] = f
         if q["why"]:
             refused.append(q)

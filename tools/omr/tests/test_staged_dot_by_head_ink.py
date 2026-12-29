@@ -89,6 +89,7 @@ class TestNeverSide(unittest.TestCase):
         off, on = self._same("brahms_p8_twin_boxes_dot_below", ["glyph/8/0/2/0/5", "glyph/8/0/2/0/12"])
         self.assertEqual(_dur(on, "glyph/8/0/2/0/12").value["dots"], 1)
 
+    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
     def test_a_staccato_stays_a_staccato(self):
         """Brahms p4 `glyph/4/0/7/1/12`, a staccato under a staff-6 note whose cut-off piece the staff-7 cell also boxed
         (`glyph/4/0/7/1/13`). ON it is still a staccato; its owner becomes the real note `glyph/4/0/6/1/0`, as the

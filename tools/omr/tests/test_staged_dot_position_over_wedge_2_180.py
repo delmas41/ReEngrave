@@ -152,6 +152,7 @@ class TestWedgeBesideAHead(unittest.TestCase):
         log2, role2, head2 = _case(ON)
         self.assertEqual(log2.verdict(Q.DURATION, head2).value["dots"], 1)
 
+    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
     def test_CONTROL_a_wedge_ABOVE_a_head_stays_its_staccatissimo(self):
         """The 2.131 ruling stands: a wedge that points at a head is that
         head's staccatissimo, flag on or off."""

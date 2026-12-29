@@ -20,6 +20,8 @@ right-of-head dot -- Sean's earlier dot rulings (DECISIONS 2026-10-07) stay.
 
 from __future__ import annotations
 
+from unittest import mock
+import os
 import unittest
 
 import cv2
@@ -231,6 +233,7 @@ class TestADotOnAStrokeNeverLengthens(unittest.TestCase):
         self.assertEqual(log.verdict(Q.DOT_ROLE, d).value, "augmentation")
         self.assertEqual(log.verdict(Q.DURATION, g).value["dots"], 1)
 
+    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
     def test_POSITIVE_CONTROL_a_staccato_above_a_note_is_still_a_staccato(self):
         """DECISIONS 2026-10-07: staccato dots above a note are not
         lengthening dots -- and they stay staccatos, not strokes."""

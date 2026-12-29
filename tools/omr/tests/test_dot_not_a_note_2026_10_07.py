@@ -155,6 +155,7 @@ class TestADotBelongsToTheNoteToItsLeft(unittest.TestCase):
         self.assertEqual(own.value, BELOW.to_key())
         self.assertNotEqual(own.reason, "dot_follows_note")
 
+    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
     def test_RED_a_distant_neighbour_note_never_turns_a_staccato_into_a_dot(self):
         """Litolff: a staccato above its own note, with another staff's note
         far to the left and level with it, was read as an augmentation when

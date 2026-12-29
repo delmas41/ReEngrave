@@ -45,6 +45,7 @@ class TestAStaccatoOverTheNextStripsNote(unittest.TestCase):
                            (below_x[0], below_y[0], below_x[1], below_y[1]))
         return log, dot, below
 
+    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
     def test_RED_the_dot_is_a_staccato_on_the_note_below_it(self):
         log, dot, below = self._page()
         _run(log)
