@@ -325,6 +325,8 @@ machine-readable form.
   **The one accent printed between Violin II and Viola at Brahms p5 bar 89 is Violin II's, not both parts'** (Sean, 2026-12-29:
   *"No wait. It is violin 2"*, replacing his first answer minutes before, the viola; SCOPE: that place). The staff-below
   convention above does NOT decide an accent there: both chords stand near it, and it is the upper staff's.
+  **The one accent between Trumpets and Timpani at Brahms p5 bars 84 and 85 is the Trumpets'** (Sean, 2026-12-29: *"Trumpets"*;
+  SCOPE: those two places): right under the trumpets' note, above the timpani's *tr*; the upper staff's again.
   **An expression word between two staves is NOT always the upper staff's** (Sean, 2026-12-19, shown five
   `pesante` in the gap between two staves on Brahms p4 and asked whether each belongs to the staff above or below:
   *"1-3 look like they belong to staff below them. 4-5 look like they are underneath their staff."* SCOPE: those
