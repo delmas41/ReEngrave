@@ -45,6 +45,7 @@ import numpy as np
 from tools.omr.staged import gather
 from tools.omr.staged import record as R
 from tools.omr.staged.record import ABSTAIN, Log, Q
+from tools.omr.tests.pins_2714 import OLD_TIP_READERS  # ROADMAP 2.714
 
 SP = 20.0
 STEM_X0, STEM_X1 = 190.0, 194.0
@@ -166,6 +167,7 @@ class TestWhatBlocksTheWindow(unittest.TestCase):
         ledger = _Det("ledgerLine", 170, 125, 60, 10)
         self.assertEqual(len(gather._stem_tip_blockers([], [ledger], SP)), 1)
 
+    @OLD_TIP_READERS
     def test_a_short_ledger_line_no_longer_than_the_bands_is_not_read_as_a_flag(self):
         """The failure the test above guards: a stem tip with a short thick ledger
         line standing on one side only is NOT a flag -- through the observer, with
@@ -182,6 +184,7 @@ class TestWhatBlocksTheWindow(unittest.TestCase):
         abst = {a.detail["end"]: a for a in log.refusals(Q.STEM_TIP_INK, SUB)}
         self.assertEqual(abst["top"].reason, ABSTAIN.OCCUPIED)
 
+    @OLD_TIP_READERS
     def test_a_box_that_only_touches_the_window_edge_does_not_abstain(self):
         """`arpeggiato` over the stem's own ink, 1 px into the window."""
         log = Log()
@@ -195,6 +198,7 @@ class TestWhatBlocksTheWindow(unittest.TestCase):
         self.assertIn("top", rows)
         self.assertTrue(rows["top"].value)
 
+    @OLD_TIP_READERS
     def test_CONTROL_a_box_that_really_overlaps_still_abstains_occupied(self):
         log = Log()
         real = (150.0, 100.0, STEM_X1 + 10.0, 300.0)        # half a space in

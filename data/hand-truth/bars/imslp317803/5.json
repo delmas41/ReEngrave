@@ -3426,7 +3426,7 @@
     ]
    },
    "events": "F#3/8 r/8 G3/8 C4/4 Eb4/8",
-   "marks": "slur-stop@0 staccato@1 staccato@1.5 staccato@2.5",
+   "marks": "slur-stop@0 staccato@0 staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3441,11 +3441,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p5.jsonl",
-    "sheets": "batch-02 cfd761493",
+    "sheets": "manager session chat 2026-12-29, the twelve staccato places (pictures benchmarks/marks-by-ink-2719-2026-12/pictures/ on main; no DECISIONS line yet)",
     "n": 79,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "Asked \"Should your recorded answers hold only the dots that are printed?\" (choices \"Only what's printed\" / \"Keep the missing dots: also record a dot where the music clearly wants one but the page doesn't show it\"), told it settles 12 places (six recorded but not printed coming out, six printed but not recorded going in) -- Sean: \"Only what is printed\". He saw this bar only in the count, not on a tile."
+   }
   },
   {
    "place": {
@@ -3997,7 +3996,7 @@
     ]
    },
    "events": "F#3/8 r/8 G3/8 C4/4 Eb4/8",
-   "marks": "slur-stop@0 staccato@1 staccato@1.5 staccato@2.5",
+   "marks": "slur-stop@0 staccato@0 staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4012,11 +4011,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p5.jsonl",
-    "sheets": "batch-03 cfd761493",
+    "sheets": "manager session chat 2026-12-29, the twelve staccato places (pictures benchmarks/marks-by-ink-2719-2026-12/pictures/ on main; no DECISIONS line yet)",
     "n": 95,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "Asked \"Should your recorded answers hold only the dots that are printed?\" (choices \"Only what's printed\" / \"Keep the missing dots: also record a dot where the music clearly wants one but the page doesn't show it\"), told it settles 12 places (six recorded but not printed coming out, six printed but not recorded going in) -- Sean: \"Only what is printed\". He saw this bar only in the count, not on a tile."
+   }
   },
   {
    "place": {

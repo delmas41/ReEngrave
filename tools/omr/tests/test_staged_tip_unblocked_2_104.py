@@ -23,6 +23,7 @@ import numpy as np
 from tools.omr.staged import gather
 from tools.omr.staged import record as R
 from tools.omr.staged.record import ABSTAIN, Log, Q
+from tools.omr.tests.pins_2714 import OLD_TIP_READERS  # ROADMAP 2.714
 
 SP = 20.0
 STEM_X0, STEM_X1 = 190.0, 194.0
@@ -70,6 +71,7 @@ def _observe(img, blockers, env):
 
 class TestAFlagUnderABoxIsReadByItsShape(unittest.TestCase):
 
+    @OLD_TIP_READERS
     def test_ON_a_flag_under_a_covering_box_is_found(self):
         """⚠️ THE FAULT: the flag is plainly there and a box that is not a flag makes the tip occupied."""
         img = _paper()
@@ -91,6 +93,7 @@ class TestAFlagUnderABoxIsReadByItsShape(unittest.TestCase):
             os.environ.pop("OMR_TIP_UNBLOCKED", None)
             self.assertTrue(gather.tip_unblocked_enabled())
 
+    @OLD_TIP_READERS
     def test_OFF_the_same_tip_is_still_occupied(self):
         """An explicit off-word (default is ON since 2026-10-13) restores the shipped reader."""
         img = _paper()
@@ -115,6 +118,7 @@ class TestWhatTheUnblockedReadingMustNotDo(unittest.TestCase):
         self.assertEqual(obs, [])
         self.assertEqual([a.reason for a in ab], [ABSTAIN.OCCUPIED])
 
+    @OLD_TIP_READERS
     def test_a_wedge_with_no_arm_stays_occupied(self):
         img = _paper()
         _draw(img, STEM_X0, TOP_Y, STEM_X1, BOTTOM_Y)
@@ -133,6 +137,7 @@ class TestWhatTheUnblockedReadingMustNotDo(unittest.TestCase):
         self.assertIs(obs[0].value, False)
         self.assertNotEqual(obs[0].detail.get("witness"), "shape_unblocked")
 
+    @OLD_TIP_READERS
     def test_an_uncovered_flag_is_read_by_the_ordinary_path(self):
         img = _paper()
         _up_stem_with_flag(img)

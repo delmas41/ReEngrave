@@ -60,6 +60,7 @@ from tools.omr.staged import adjudicators  # noqa: F401  registers them
 from tools.omr.staged import record as R
 from tools.omr.staged.adjudicators import rhythm
 from tools.omr.staged.record import Log, Outcome, Q, READERS
+from tools.omr.tests.pins_2714 import BOX_GIVES_THE_COUNT  # ROADMAP 2.714
 
 CELL = R.cell(0, 0, 0, 0)
 STAFF = R.staff(0, 0, 0)
@@ -628,6 +629,7 @@ class TestAFlagsStemDirectionIsTheStems(unittest.TestCase):
         self.assertEqual(v.detail["flag_class_says"], ["up"])
         self.assertTrue(v.detail["detector_role_disagrees"])
 
+    @BOX_GIVES_THE_COUNT
     def test_the_disagreeing_flag_still_COUNTS_AS_A_FLAG(self):
         """⚠️⚠️ A FLAG IS A FLAG WHATEVER WAY IT POINTS. Its SHAPE claim — a
         flag of N hooks stands on this stem — is what sets the duration, and
@@ -643,6 +645,7 @@ class TestAFlagsStemDirectionIsTheStems(unittest.TestCase):
         self.assertEqual(v.detail["flag_levels"], 1)
         self.assertEqual(v.value["beats"], 0.5)
 
+    @BOX_GIVES_THE_COUNT
     def test_agreement_is_DECIDED_and_records_NO_disagreement(self):
         """POSITIVE CONTROL. Without it the battery passes by calling every
         flag a disagreement, which would be a 3,299-row claim off a 48-row
@@ -669,6 +672,7 @@ class TestAFlagsStemDirectionIsTheStems(unittest.TestCase):
         self.assertEqual(v.detail["flag_direction"], "up")
         self.assertTrue(v.detail["detector_role_disagrees"])
 
+    @BOX_GIVES_THE_COUNT
     def test_a_sixteenth_flags_HOOK_COUNT_is_untouched_by_the_direction(self):
         """⚠️ THE TWO HALVES OF ONE NAME, READ SEPARATELY. A `flag16thUp` on a
         down stem contributes TWO levels and the stem's direction; the audit's

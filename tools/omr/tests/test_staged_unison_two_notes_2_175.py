@@ -20,13 +20,15 @@ from tools.omr.staged.record import Kind, Log, Outcome, Q, READERS
 from tools.omr.tests.test_staged_duration import _flag, _staff_space
 from tools.omr.tests.test_staged_rhythm_leftovers import _head, _real_stem
 from tools.omr.tests.test_staged_unison_both_stems_2_141h import _reach, _unison
+from tools.omr.tests.pins_2714 import BOX_GIVES_THE_COUNT  # ROADMAP 2.714
 
 FLAG = unison_two.ENV
 
 
 def _run(build, on):
     # pinned OFF: this file tests the 2.175 rule; 2.368 (a) OMR_TWO_STEMS_ONE_VALUE (ON since 2026-11-29) overturns one_voice_unmarked
-    p = mock.patch.dict(os.environ, {FLAG: "1" if on else "0", "OMR_TWO_STEMS_ONE_VALUE": "0"})
+    # and 2.687's head-stem join at 0: these hand-built rows hold no page and no note-stem row, so with it on every head abstains `no_note_stem_row`
+    p = mock.patch.dict(os.environ, {FLAG: "1" if on else "0", "OMR_TWO_STEMS_ONE_VALUE": "0", "OMR_HEAD_STEM_FROM_THE_NOTE_STEM": "0"})
     p.start()
     try:
         os.environ.pop("OMR_STEM_FINDER", None)
@@ -74,6 +76,7 @@ class TestTheSecondVoiceIsRead(unittest.TestCase):
         self.assertEqual(v.value["voices"]["up"]["source"], "beam")
         self.assertFalse(v.value["agree"])
 
+    @BOX_GIVES_THE_COUNT
     def test_flag_ON_a_flag_on_each_stem_is_two_eighths(self):
         log, g = _run(_flagged, True)
         v = log.verdict(Q.UNISON_VOICES, g)
@@ -124,6 +127,7 @@ class TestOneEventHereTwoVoicesThere(unittest.TestCase):
         self.assertEqual(len(events), 1)
         self.assertEqual(events[0]["unison"], {"up": 0.5, "down": 0.25})
 
+    @BOX_GIVES_THE_COUNT
     def test_flag_ON_voices_that_sum_alike_are_two_voices_each_on_its_own_value(self):
         log, g = _run(lambda l: self._frame(l, _flagged(l)), True)
         vo = log.verdict(Q.VOICES, g.at(Kind.CELL))
@@ -161,6 +165,7 @@ class TestWhichHeadsAreUnisons(unittest.TestCase):
         _reach(log, g, "down")
         return g
 
+    @BOX_GIVES_THE_COUNT
     def test_OFF_the_touching_stem_leaves_two_stems_and_flag_ON_reads_the_unison_RED(self):
         log, g = _run(self._tile3, False)
         self.assertEqual(log.verdict(Q.HEAD_STEM, g).reason, "two_stems")

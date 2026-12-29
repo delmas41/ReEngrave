@@ -346,6 +346,18 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "strokes' angle and thickness, the letters' fit) are on the row, and one score over them would be a second opinion of the same numbers. Consumed by "
         "`adjudicate_note_mark_binding`, `adjudicate_dot_role` and EXPORT's red word.",
         None),
+    "NOTE_STEM": (
+        DERIVED_FIT,
+        "ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, default ON): one stem of the page read from its ink -- the upright, the heads its ink "
+        "touches and how, its free end and what hangs there. An interpretation of the page's ink with no score of its own (every cut is a "
+        "fraction of the page's own staff space, line, stem or beam thickness); its sibling `NOTE_STEM_AT` is what ADJUDICATE reads.",
+        None),
+    "NOTE_STEM_AT": (
+        DERIVED_FIT,
+        "ROADMAP 2.687 move 1: what a detector box is to the page's stems -- a head and the stems whose ink touches it (each with the cell's stem "
+        "row that is that ink), or a box whose own ink is mostly one stem's. Scoreless for the same reason as `NOTE_STEM`. Consumed by "
+        "`adjudicate_head_stem` (OMR_HEAD_STEM_FROM_THE_NOTE_STEM) and the rest / sign refusals (OMR_BOX_ON_A_STEM_IS_THE_STEMS).",
+        None),
     "FAR_CHORD_STEM_WALK": (
         DERIVED_FIT,
         "ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, ON since landing run 11, 2026-12-27): along the stem of a column of heads beyond the staff, the lines the bare "
@@ -1147,6 +1159,8 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     # ROADMAP 2.653. The page's RAW raster (`pws.page.binary`, staff lines left in): the staff lines are marked from each cell's eraser, never
     # taken out; each sign's shape is learned from this page's own clean examples.
     "INK_SHAPE_LAYER": ("staged/sign_before_note_ink.py", "gather_signs_before_notes"),
+    # ROADMAP 2.687. The page's ORIGINAL raster (`pws.page.rgb`, staff lines left in), Otsu-thresholded once per page (`note_stems.binarise`).
+    "NOTE_STEM_INK": ("staged/note_stems.py", "binarise"),
     # ⚠️ ROADMAP 2.56b. Same function, same raster, the same crop: one more
     # reading of it, toward each candidate staff.
     "LEDGER_OWNER_NOTE_FIRST": ("staged/gather.py",

@@ -115,7 +115,9 @@ class _OwnerEv:
 
 def test_r3_a_copy_owned_by_another_staff_takes_no_part_in_this_staffs_split(monkeypatch):
     """ROADMAP 2.306 r3 (the cause of r1's new red bars: 533 Brahms / 454 Litolff padded-cell copies gained a stem direction and split this staff's chords).
-    The owner test is EXPORT's own (`is_relocated_copy` on the decided `Q.GLYPH_OWNER`); with the flag off nothing changes."""
+    The owner test is EXPORT's own (`is_relocated_copy` on the decided `Q.GLYPH_OWNER`); with the flag off nothing changes.  ROADMAP 2.687 round 4:
+    the same never rides 2.687's move 2 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`), so "nothing changes" is asked with BOTH switches off, and the rule
+    is asked again with move 2 alone on."""
     from types import SimpleNamespace as NS
     from tools.omr.staged.adjudicators import rhythm as R
     from tools.omr.staged.record import Subject
@@ -127,7 +129,12 @@ def test_r3_a_copy_owned_by_another_staff_takes_no_part_in_this_staffs_split(mon
     assert R.owned_by_another_staff(_OwnerEv(home), sub) is False
     assert R.owned_by_another_staff(_OwnerEv(None), sub) is False
     assert R.owned_by_another_staff(_OwnerEv(NS(outcome="abstained", value=None)), sub) is False
+    from tools.omr.staged import note_stems as NST
     monkeypatch.setenv(PS.ENV, "0")
+    monkeypatch.setenv(NST.ENV_JOIN, "1")
+    assert R.owned_by_another_staff(_OwnerEv(elsewhere), sub) is True       # 2.687 move 2 alone
+    assert R.owned_by_another_staff(_OwnerEv(home), sub) is False
+    monkeypatch.setenv(NST.ENV_JOIN, "0")
     assert R.owned_by_another_staff(_OwnerEv(elsewhere), sub) is False
 
 

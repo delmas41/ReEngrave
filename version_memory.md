@@ -10,6 +10,15 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-29 -- Shared landing run 19: 2.687 a note is put together by its ink, 2.714 flags counted from the flag's own ink, both ON by default
+
+ON by default now (deny-list; 0/false/no/off turns each off): `OMR_NOTE_STEMS_BY_INK`, `OMR_HEAD_STEM_FROM_THE_NOTE_STEM`,
+`OMR_BOX_ON_A_STEM_IS_THE_STEMS` (2.687), `OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK` (2.714). Together: 2.687 says which stem and which end is
+free, 2.714 alone counts the flags. Real reads: Brahms p5 right 2237 -> 2272, p4 2052 -> 2092, Litolff p3 1681 -> 1691; right->wrong 0,
+right->gone 0, judged wrong 0. Numbers and what is left: `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` "LANDING RUN 19".
+Landed with 2.714 round 2 (a flag seen with white paper above and below its one stroke is one flag; a stem ends where its own ink ends): blue lengths
+that were right are written plain, no other change (FINDINGS "2.714 ROUND 2"). Fast tier on the merged tree fec1c79a6: 16,632 passed, 0 failed, 31m07s.
+
 ## 2026-12-29 -- Shared landing run 18: 2.715 marks written at their note, 2.719 staccatos, accents and trills read from the ink, both ON by default
 
 ON by default now (deny-list; 0/false/no/off turns each off): 2.715 `OMR_MARK_WRITTEN_AT_ITS_NOTE` (STAGED EXPORT, both writers), 2.719 `OMR_NOTE_MARKS_BY_INK` (STAGED GATHER, ADJUDICATE, EXPORT; with it ON the box reader's staccato, accent and trill answers are silent). Real reads on the merged tree against main: Brahms p5 right 2164 -> 2237 (staccatos 130 -> 177, accents 33 -> 57, trills 0 -> 2; "a 2" on the right beat 2 -> 10, dynamics 4 -> 15); Litolff p1 1491 -> 1492 (dynamics on the right beat 69 -> 87). Red bars and notes not written unchanged; Brahms p5 blue 79 -> 94. Right -> wrong: four Brahms p5 "extra" marks on the right note in a bar with wrong rhythm, and Litolff p1 bar 18 `p` (answered 2026-12-29: it starts on their first note, so ours is right). Landing fixes: `note_mark_ink.refuse` renamed (it took `arc_strip.refuse`'s name in the frame survey); the claim order says the note-mark claimant is ON; twelve old box-reader tests now guard, with the ink reader ON, that the box lengthens no note. Lane 2.687 is not in this landing.

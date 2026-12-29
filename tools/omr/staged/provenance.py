@@ -112,6 +112,10 @@ HEAD_STEM_REASONS: Dict[str, str] = {
     "stem_of_a_second": BOX, "unison_two_voices": BOX, "two_stems": BOX,
     # 2.375 `_head_stem_by_ink`: the stem whose ink touches the head's ink; 2.306 the page's one stem reading (its ink)
     "stem_by_head_ink": INK, "page_stem": INK, "page_stem_of_a_second": INK,
+    # 2.687 (OMR_HEAD_STEM_FROM_THE_NOTE_STEM, default ON): the page's one reading of its stems from their ink (`note_stems.head_stem_ruling`)
+    "stem_ink_touches_the_head": INK, "stem_meets_the_head_by_a_weaker_sign": INK, "two_stems_touch_the_head": INK,
+    "stem_beside_a_sign_leg_set_aside": INK, "no_stem_ink_touches_the_head": INK,
+    "the_upper_head_of_two_voices_takes_the_up_stem": INK, "the_lower_head_of_two_voices_takes_the_down_stem": INK,
 }
 OWNER_REASONS: Dict[str, str] = {
     # ownership.adjudicate_glyph_owner: `distance` is the box's distance to the staff band; the ledger tiers read the rungs' ink
@@ -174,8 +178,8 @@ REGISTRY: Tuple[Entry, ...] = (
           note="`flag`: the count came from a flag (the flag entry answers); `reader_declined`: no beam reader answered"),
     Entry("flag", "a note's flag",
           "rhythm.adjudicate_duration (_attached_flags by box tolerance, _flags_on_ink_stem, _flag_from_its_ink_at_joined_stem)",
-          "duration", "detail.flags_attached / flag_on_ink_stem / flag_read_from_its_ink",
-          {"flags_attached": BOX, "flag_on_ink_stem": BOTH, "flag_read_from_its_ink": INK}, "said", "box",
+          "duration", "detail.flags_attached / flag_on_ink_stem / flag_read_from_its_ink / flags_by_ink (2.714, default OFF)",
+          {"flags_attached": BOX, "flag_on_ink_stem": BOTH, "flag_read_from_its_ink": INK, "flags_counted_by_ink": INK, "flag_seen_not_counted": BOTH}, "said", "box",
           note="a flag box joined to the stem within a pixel tolerance is a box answer; on an ink stem the box's class still sets the level"),
     Entry("length", "a note's length (its kind, beams or flag, together)", "rhythm.adjudicate_duration", "duration",
           "the weakest of head_kind, beam_count and flag", {}, "partly", None,
@@ -312,6 +316,8 @@ def head_kind_word(detail: Mapping[str, Any]) -> Optional[str]:
 def flag_word(detail: Mapping[str, Any]) -> Optional[str]:
     if detail.get("flag_read_from_its_ink"):
         return "flag_read_from_its_ink"
+    if isinstance(detail.get("flags_by_ink"), dict):          # ROADMAP 2.714: the count is the ink's or it is not a count
+        return "flags_counted_by_ink" if detail["flags_by_ink"].get("counted") is not None else "flag_seen_not_counted"
     if detail.get("flag_on_ink_stem"):
         return "flag_on_ink_stem"
     if int(detail.get("flags_attached") or 0) > 0:

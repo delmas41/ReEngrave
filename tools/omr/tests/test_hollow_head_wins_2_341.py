@@ -25,6 +25,7 @@ from tools.omr.staged.adjudicators import rhythm
 from tools.omr.staged.record import READERS, Log, Outcome, Q
 from tools.omr.tests.stroke_map_fixture import file_note_ink
 from tools.omr.tests.test_staged_head_fill_first_2_148 import _head
+from tools.omr.tests.pins_2714 import OLD_TIP_ROWS  # ROADMAP 2.714
 
 FIX = json.loads((pathlib.Path(__file__).parent / "fixtures" / "hollow_head_wins_2_341.json").read_text())["cases"]
 FLAG = rhythm.HOLLOW_HEAD_WINS_ENV
@@ -183,11 +184,13 @@ class AFlagInABeamlessCell(unittest.TestCase):
         self.assertEqual((v.outcome, v.reason, v.value["written"]), (Outcome.DECIDED, "head_and_marks", 1.0))
         self.assertEqual(v.detail["beam_evidence"], "reader_declined")
 
+    @OLD_TIP_ROWS
     def test_on_a_counted_shaped_flag_at_a_free_tip_is_an_eighth(self):
         v = _b(tip=True, detail=TIP_FLAG)
         self.assertEqual((v.outcome, v.reason, v.value["written"]), (Outcome.DECIDED, "flag_ink_in_beamless_cell", 0.5))
         self.assertIsNone(_guess(v))
 
+    @OLD_TIP_ROWS
     def test_NEVER_a_ledger_run_on_or_a_stroke_across_both_sides_makes_an_eighth_it_is_held_blue(self):
         """The r5 cases: the quarter is written, GUESSED, with the eighth beside it -- never a plain eighth, never a plain quarter."""
         for d in (TIP_RUNS_ON, TIP_CROSSES, None):

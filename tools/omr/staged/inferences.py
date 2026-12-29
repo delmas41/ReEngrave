@@ -23,10 +23,10 @@ rather than one with a branch, because:
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, FLAGS_FROM_INK_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -3144,6 +3144,84 @@ def choose_sharp_uprights_too_short(log: Log, staff: Subject) -> List[Proposal]:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Rule 17 -- a head on its chord-mates' stem by a weaker sign takes that stem's length (ROADMAP 2.687 round 4)
+# ─────────────────────────────────────────────────────────────────────────────
+
+#: The four parts of a length a stem carries for every head on it (page fact: on a wind staff every note on one stem shares one written value).
+_STEM_VALUE_KEYS = ("beats", "written", "dots", "beam_levels")
+
+
+def _length_of(v: Any) -> Optional[Tuple[Any, ...]]:
+    if not isinstance(v, Mapping) or v.get("is_rest"):
+        return None
+    try:
+        return tuple(float(v.get(k) or 0) for k in _STEM_VALUE_KEYS)
+    except (TypeError, ValueError):
+        return None
+
+
+@rule(
+    inference=Inference.HEAD_TAKES_ITS_CHORD_MATES_STEM_VALUE,
+    switch=HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH,
+    target=Q.DURATION,
+    reads=(Q.HEAD_STEM, Q.DURATION),
+    scope=Kind.CELL,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED length of a head whose `Q.HEAD_STEM` ruling names ONE stem without deciding it (the stem meets the head by "
+        "a weaker sign than a full touch, or stands beside a sign's leg that was set aside: `note_stems.one_narrowed_stem`) to the one length "
+        "every head of the same bar DECIDED on that same stem carries, and only where that length is one of the head's OWN candidates. It "
+        "never acts where no head is decided on that stem, where the heads decided on it disagree or one of their lengths is not decided, "
+        "on a rest, or on a head two stems touch; never overturns a DECIDED length; never reads `support`."),
+    why_witnesses_are_independent=(
+        "It counts no independent witnesses: the chord-mates' length is read off the same stem's ink at its tip, which is the very ink the "
+        "head shares. The choice rests on a convention (one stem, one value: Sean 2026-10-09, ROADMAP 2.78) applied to a head whose place "
+        "on that stem is only the likelier reading -- which is why it is INFER's, labelled (blue in the file), with the head's own "
+        "candidates carried beside it."),
+)
+def head_takes_its_chord_mates_stem_value(log: Log, cell: Subject) -> List[Proposal]:
+    """The stem's length, for a head the stem meets by a weaker sign, as a labelled guess.
+
+    ROADMAP 2.687 round 4. Which stage, and why: where the stem's ink TOUCHES a head, the head is on the stem and its length FOLLOWS from the
+    stem (EVALUATE `share_stem_value`). Where the stem meets the head only by a hair, its rim, its end or across a break, the head is on that
+    stem only most LIKELY (the cut is measured on two plates and may only narrow until a third confirms it, [4.7]) -- so the length it takes
+    from the stem is INFER's, bounded to the head's own candidates; EXPORT writes the head in its chord-mates' chord (round 4 change 3).
+    Litolff page 2 Flutes bar 51 (his "D6+F6/4"): D6 meets its chord's stem by a hairline and a nearby dot left its own length open."""
+    from . import note_stems as _NS
+    heads: Dict[str, Tuple[Verdict, Optional[Verdict]]] = {}
+    for h in log.verdicts(Q.HEAD_STEM, cell, scope=Scope.SELF_AND_DESCENDANTS):
+        cur = log.verdict(Q.HEAD_STEM, h.subject)
+        if cur is None or cur.id != h.id:
+            continue
+        heads[h.subject.to_key()] = (cur, log.verdict(Q.DURATION, h.subject))
+    on_stem: Dict[str, List[Tuple[Verdict, Optional[Verdict]]]] = {}
+    for hs, du in heads.values():
+        if hs.outcome is Outcome.DECIDED and hs.value:
+            on_stem.setdefault(str(hs.value), []).append((hs, du))
+    out: List[Proposal] = []
+    for key, (hs, du) in sorted(heads.items()):
+        if du is None or du.outcome is not Outcome.NARROWED:
+            continue
+        stem = _NS.one_narrowed_stem(hs.outcome, hs.reason, [c.value for c in (hs.candidates or ())], dict(hs.detail or {}))
+        mates = on_stem.get(stem or "") or []
+        if not stem or not mates:
+            continue
+        lengths = {_length_of(m.value) if (m is not None and m.outcome is Outcome.DECIDED) else None for _h, m in mates}
+        if len(lengths) != 1 or None in lengths:
+            continue
+        want = next(iter(lengths))
+        own = [c.value for c in (du.candidates or ()) if _length_of(c.value) == want]
+        if len(own) != 1:
+            continue
+        out.append(Proposal(subject=hs.subject, value=own[0], reason=Inference.HEAD_TAKES_ITS_CHORD_MATES_STEM_VALUE.value,
+                            basis=(hs.id,) + tuple(m.id for _h, m in mates if m is not None) + tuple(h.id for h, _m in mates),
+                            witnesses=(),
+                            detail={"stem": stem, "head_stem_reason": hs.reason, "mates": sorted(h.subject.to_key() for h, _m in mates),
+                                    "own_candidates": [dict(c.value) if isinstance(c.value, Mapping) else c.value for c in (du.candidates or ())]}))
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Rule -- a gap dynamic to the part coming in below (ROADMAP 2.694, switch OMR_ONE_DYNAMIC_READ_WHOLE)
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -3176,3 +3254,40 @@ def gap_dynamic_to_the_part_coming_in(log: Log, cell: Subject) -> List[Proposal]
         return []
     return [Proposal(subject=cell, value=list(want), reason="gap_dynamic_to_the_part_coming_in", basis=tuple(v.basis or ()),
                      witnesses=(), detail={"marks": (v.detail or {}).get("marks"), "read_from": "ink and the bar's voices"})]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule -- a flag seen and not counted is written with the fewest flags seen (ROADMAP 2.714, switch OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.WRITE_FEWEST_FLAGS_SEEN,
+    switch=FLAGS_FROM_INK_SWITCH,
+    target=Q.DURATION,
+    reads=(Q.DURATION,),
+    scope=Kind.CELL,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED duration whose reason is `flag_seen_not_counted` -- a flag's ink leaves the stem and its strokes could not be "
+        "counted -- to the candidate with the fewest flags, which is one of that verdict's OWN candidates, every one of them at least one flag, "
+        "and nothing else. It never writes the value without a flag, never reads a box, a class name or the bar's sum, never acts on a length "
+        "narrowed for another reason, and never overturns a DECIDED one (a decided note on the same stem has already settled it in EVALUATE)."),
+    why_witnesses_are_independent=(
+        "It counts no witnesses: the evidence is one reading of one flag's ink, which shows at least this many flags and leaves more open. The "
+        "choice is labelled a guess (blue in the file) and the other counts are carried beside it."),
+)
+def write_fewest_flags_seen(log: Log, cell: Subject) -> List[Proposal]:
+    """The fewest flags the ink shows, for every length of the bar left open only on how many flags its stem carries (ROADMAP 2.714)."""
+    from .adjudicators.rhythm import FLAG_NOT_COUNTED_REASON
+    from .consequences import _standing
+    out: List[Proposal] = []
+    for v in _standing(log, cell, Q.DURATION):
+        if v.outcome is not Outcome.NARROWED or v.reason != FLAG_NOT_COUNTED_REASON:
+            continue
+        flagged = [c.value for c in (v.candidates or ()) if isinstance(c.value, dict) and (c.value.get("beam_levels") or 0) >= 1]
+        if flagged:
+            best = min(flagged, key=lambda c: c["beam_levels"])
+            out.append(Proposal(subject=v.subject, value=dict(best), reason="fewest_flags_seen", basis=(), witnesses=(),
+                                detail={"flags_seen_at_least": best["beam_levels"], "read_from": "the flag's own ink"}))
+    return out

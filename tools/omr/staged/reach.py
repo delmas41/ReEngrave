@@ -355,6 +355,8 @@ STAGE_OF_FILE = {
     # ROADMAP 2.260a M1 / M2: files `Q.BARLINE_COLUMN_FIT` / `Q.PAGE_STROKE` from their hook lines in `gather.gather()`.
     "barline_columns.py": "GATHER",
     "page_strokes.py": "GATHER",
+    # ROADMAP 2.714: counts the flags of a stem for `gather._observe_flag_strokes` (`Q.STEM_TIP_INK`); reads no quantity of its own.
+    "flag_strokes.py": "GATHER",
     # ROADMAP 2.260c M4a: files `Q.PAGE_BEAM` / `Q.PAGE_BEAM_TIP` from its hook line in `gather.gather()`.
     "page_beams.py": "GATHER",
     # ROADMAP 2.402: files `Q.PAGE_BEAM_INK` / `Q.BEAM_INK_AT_STEM` from its hook line in `gather.gather()`; its `join_count` / `reading_for` are pure
@@ -389,6 +391,9 @@ STAGE_OF_FILE = {
     "sign_before_note_ink.py": "GATHER",
     # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON): files `Q.NOTE_MARK` and its `Q.CLAIMED_AREA` rows, the last step of the page-wide pass.
     "note_mark_ink.py": "GATHER",
+    # ROADMAP 2.687 (switch OMR_NOTE_STEMS_BY_INK, default ON): files `Q.NOTE_STEM` / `Q.NOTE_STEM_AT` and the stems' `owner: stem` page-ink claims from its
+    # hook line in `gather.gather()` (after the page-wide pass); `head_stem_ruling` / `box_on_stem` are pure functions ADJUDICATE calls.
+    "note_stems.py": "GATHER",
     # ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, ON since landing run 11, 2026-12-27): files `Q.FAR_CHORD_STEM_WALK` from its hook line in `gather.gather()` (after the
     # page-wide pass); its `rule` is a pure function ADJUDICATE's `adjudicate_notehead_position` calls.
     "far_chord_stem_walk.py": "GATHER",
@@ -916,6 +921,11 @@ NOT_A_STAGE = frozenset({
     # row -- `adjudicators/part_transposition` files `Q.TRANSPOSITION_NAMED`, `consequences.carry_part_transposition` files
     # `Q.PART_TRANSPOSITION`, behind OMR_PART_TRANSPOSITION_FROM_ITS_NAME (default ON, landed 2026-12-26).
     "part_transposition.py",
+    # ROADMAP 2.687. `note_ink.py` is PURE (a page's ink, its staves, its barline columns and the boxes kept as heads in; each
+    # note put together by its ink out -- the stem, the heads whose ink it touches, what hangs at its free end, and every other
+    # box whose ink is that stem's): it reads no record, no file and no switch, files no row and names no quantity --
+    # `note_stems.file_page` calls it and files `Q.NOTE_STEM` / `Q.NOTE_STEM_AT`, behind OMR_NOTE_STEMS_BY_INK (round 2, default ON).
+    "note_ink.py",
     # ROADMAP 2.669 rule 3. `sign_height_ink.py` is PURE (rows in, one height out; the flag): it files no row --
     # `adjudicators/ownership._sign_height_of` reads `Q.SIGN_BEFORE_NOTE_INK` and calls it, behind OMR_SIGN_HEIGHT_FROM_INK (built OFF).
     "sign_height_ink.py",

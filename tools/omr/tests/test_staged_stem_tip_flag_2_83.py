@@ -31,6 +31,7 @@ import numpy as np
 from tools.omr.staged import gather
 from tools.omr.staged import record as R
 from tools.omr.staged.record import ABSTAIN, Log, Q
+from tools.omr.tests.pins_2714 import OLD_TIP_READERS  # ROADMAP 2.714
 
 SP = 20.0                         # one staff space, canonical px
 STEM_X0, STEM_X1 = 190.0, 194.0   # a 4px-wide stem
@@ -283,6 +284,7 @@ class TestABrokenFlagIsStillAFlag(unittest.TestCase):
         self.assertIsNone(m["found"], m)
         self.assertEqual(m["why"], "occupied", m)
 
+    @OLD_TIP_READERS
     def test_a_box_over_PART_of_the_fragment_makes_the_tip_occupied(self):
         """The fragment is ink of the flag the reader claims, so a detection covering part of it (less than half: the rest of it is the
         flag's) blocks, as one covering the wedge does."""
@@ -441,6 +443,7 @@ class TestTheObserver(unittest.TestCase):
         log.freeze()
         return log
 
+    @OLD_TIP_READERS
     def test_a_flag_files_a_true_row_for_the_top_end_and_a_false_row_for_the_bottom(self):
         img = _paper()
         _stem(img)
@@ -453,6 +456,7 @@ class TestTheObserver(unittest.TestCase):
         for key in ("out", "arm", "area"):
             self.assertIn(key, rows["top"].detail)
 
+    @OLD_TIP_READERS
     def test_ink_that_is_not_flag_shaped_is_an_ABSTENTION_with_its_reason_never_a_false_row(self):
         """Rule 8: a tip with a beam's end on it is not 'no flag'."""
         img = _paper()
@@ -466,6 +470,7 @@ class TestTheObserver(unittest.TestCase):
         rows = {r.detail["end"]: r for r in log.rows(Q.STEM_TIP_INK, SUB)}
         self.assertNotIn("top", rows)
 
+    @OLD_TIP_READERS
     def test_a_blocker_over_the_ink_at_the_tip_itself_abstains_occupied(self):
         """The reader now starts at the tip: a beam stroke box standing over the flag's ROOT (0.3 spaces in) blocks it --
         under the old window (1.0 back) the same box did not overlap it at all."""
@@ -490,6 +495,7 @@ class TestTheObserver(unittest.TestCase):
         rows = {r.detail["end"]: r for r in log.rows(Q.STEM_TIP_INK, SUB)}
         self.assertTrue(rows["top"].value)
 
+    @OLD_TIP_READERS
     def test_CONTROL_a_box_over_the_ink_attached_to_the_tip_still_blocks(self):
         img = _paper()
         _stem(img)
@@ -532,6 +538,7 @@ class TestTheObserver(unittest.TestCase):
         rows = {r.detail["end"]: r for r in log.rows(Q.STEM_TIP_INK, SUB)}
         self.assertTrue(rows["top"].value)
 
+    @OLD_TIP_READERS
     def test_the_end_a_head_stands_at_is_not_read_as_a_flag(self):
         """A head at this end of the stem is the head's own ink, not a hook: abstains occupied, with the reason said."""
         img = _paper()
@@ -574,6 +581,7 @@ class TestTheTipReaderAddsAWitnessAndNeverRemovesOne(unittest.TestCase):
         self.assertIsNone(m["found"], m)
         self.assertEqual(m["why"], "runs_on", m)
 
+    @OLD_TIP_READERS
     def test_cannot_tell_plus_a_window_hook_is_a_TRUE_row_with_the_window_as_its_witness_RED(self):
         img = _paper()
         _stem(img)
@@ -585,6 +593,7 @@ class TestTheTipReaderAddsAWitnessAndNeverRemovesOne(unittest.TestCase):
         self.assertTrue(rows["top"].detail["window_found"])
         self.assertIn("hooks_reason", rows["top"].detail)           # the hook counter ran under it, as 2.69 did
 
+    @OLD_TIP_READERS
     def test_CONTROL_cannot_tell_with_NO_window_hook_is_still_an_abstention(self):
         """A bar running out of the tip with nothing in the window (a beam, not a flag): the same `runs_on`, no True row."""
         img = _paper()
@@ -596,6 +605,7 @@ class TestTheTipReaderAddsAWitnessAndNeverRemovesOne(unittest.TestCase):
         abst = {a.detail["end"]: a for a in log.refusals(Q.STEM_TIP_INK, SUB)}
         self.assertEqual(abst["top"].reason, ABSTAIN.AMBIGUOUS)
 
+    @OLD_TIP_READERS
     def test_a_box_over_the_window_means_the_window_is_not_read_and_the_tip_stays_cannot_tell(self):
         """2.18c's own guard stays: ANY detection box overlapping the window makes it `occupied`, so it cannot witness."""
         img = _paper()
@@ -606,6 +616,7 @@ class TestTheTipReaderAddsAWitnessAndNeverRemovesOne(unittest.TestCase):
         rows = {r.detail["end"]: r for r in log.rows(Q.STEM_TIP_INK, SUB)}
         self.assertNotIn("top", rows)
 
+    @OLD_TIP_READERS
     def test_the_shape_reader_positively_empty_and_a_window_hook_is_a_DISPUTE_RED(self):
         """Nothing is attached to the tip (the shape reader's `empty`), but 0.5 spaces out a detached blob fills the window: the two
         witnesses disagree. A True row marked `tip_disagree` (the hook counter's own reading is carried), never a plain True and never False."""
@@ -637,6 +648,7 @@ class TestTheTipReaderAddsAWitnessAndNeverRemovesOne(unittest.TestCase):
         self.assertTrue(rows["top"].value)
         self.assertFalse(rows["top"].detail.get("tip_disagree"))
 
+    @OLD_TIP_READERS
     def test_the_end_a_head_stands_at_is_NOT_given_to_the_window(self):
         """A head's own ink in the window must not become a hook: the head_at_this_end abstention stands, window or not."""
         img = _paper()

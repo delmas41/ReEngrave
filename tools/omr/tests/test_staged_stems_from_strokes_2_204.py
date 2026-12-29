@@ -427,7 +427,10 @@ class TestTheRetiredScansAreUnreachable(unittest.TestCase):
         # ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, landed ON 2026-12-27) adds a fifth, `_page_one_hook_flag_length`: the page's own
         # one-hook flags measured where the tip reader counted one hook. Where the tip rows are retired it finds none and returns None (the
         # rule falls silent), so it never reads a retired scan's answer.
-        self.assertEqual(len(reads), 5, reads)
+        # ROADMAP 2.714 (`OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK`, default OFF) adds two in `flags_by_ink`, reached only behind that switch; where the tip
+        # rows are retired it finds none and says a flag seen by a box is not counted -- never a retired scan's answer.
+        self.assertEqual(len(reads), 7, reads)
+        self.assertIn("def flags_by_ink", src)
         self.assertIn("def _page_one_hook_flag_length", src)
         self.assertIn("def _tip_obs", src)
         # HEAD_STEM_REACH: both reads are the gated `() if stems_from_strokes_enabled() else ev.rows(...)` form
