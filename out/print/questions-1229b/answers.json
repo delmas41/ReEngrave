@@ -1,3 +1,24 @@
 [
- {"n": 1, "date": "2026-12-29", "tile": "brahms_p1_viola_bar8_second_slur.png", "asked": "Brahms page 1, Viola, bar 8. Your recorded bar has one slur; the print looks to us like two. Is the boxed curve under the staff a second slur for the lower notes: yes or no?", "sean": "Yes a slur under also", "means": "add the lower slur to Viola bar 8 in the bar truth (Brahms p1); the upper slur stays", "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made", "filed": "DECISIONS 2026-12-29", "from": "Probe DZ, ROADMAP 2.725"}
+ {
+  "n": 1,
+  "date": "2026-12-29",
+  "tile": "brahms_p1_viola_bar8_second_slur.png",
+  "asked": "Brahms page 1, Viola, bar 8. Your recorded bar has one slur; the print looks to us like two. Is the boxed curve under the staff a second slur for the lower notes: yes or no?",
+  "sean": "Yes a slur under also",
+  "means": "add the lower slur to Viola bar 8 in the bar truth (Brahms p1); the upper slur stays",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ, ROADMAP 2.725"
+ },
+ {
+  "n": 2,
+  "date": "2026-12-29",
+  "tile": "brahms_p5_cello_bar96_last_note.png",
+  "asked": "Brahms page 5, bar 96, the Cello's second note (red box). Your recorded bar has F, in the Cello and the Contrabass; to us the head sits in the space under the F line. E-flat or F? If E-flat, I take it the Contrabass note under it is the same, unless you say otherwise.",
+  "sean": "Eb",
+  "means": "Cello bar 96 second note F3 -> Eb3 in the bar truth (imslp317803 p5); the Contrabass's same note F3 -> Eb3 is OURS, told to him and not objected to, to be checked on the print",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DY, ROADMAP 2.723"
+ }
 ]
