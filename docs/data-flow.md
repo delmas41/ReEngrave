@@ -838,7 +838,7 @@ Which edition and movement this is; scanned or engraved.
 - `cell_staff_space` read by GATHER: `gather.py:_gather_keysig_markers`
 - `cell_staff_space` read by ADJUDICATE: `adjudicators/aug_dot_join.py:dot_is_a_speck`, `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_cell_staff_space`, `adjudicators/family_precision.py:_rest_on_a_slashed_stem_refusal`, `adjudicators/header.py:_cell0_space`, `adjudicators/key_slots.py:cell_space`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/narrow_rest.py:adjudicate_narrow_box_is_an_eighth_rest`, `adjudicators/notehead_precision.py:_cell_staff_space`, `adjudicators/notehead_precision.py:_cell_staff_space_at`, `adjudicators/ownership.py:_head_extent`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_long_chord_stem_tip`, `adjudicators/ownership.py:_sign_goes_with_its_note`, `adjudicators/ownership.py:_tall_end_step`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/rhythm.py:_join_tolerance`, `adjudicators/rhythm.py:_meter_digit_witness_cells`, `adjudicators/rhythm.py:_one_flag_one_stroke`, `adjudicators/rhythm.py:_page_one_hook_flag_length`, `adjudicators/rhythm.py:_rest_ruling`, `adjudicators/rhythm.py:_staccato_on_its_own`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/sign_by_its_ink.py:adjudicate_sign_by_its_ink`, `adjudicators/stem_value.py:adjudicate_head_stem`, `adjudicators/stem_value.py:adjudicate_stem_value`
 - `cell_staff_space` read by EXPORT: `export.py:_plan_relocation`
-- `cell_staff_space` read only OFF by default: `adjudicators/family_precision.py:_key_slot_refusal`
+- `cell_staff_space` read only OFF by default: `adjudicators/family_precision.py:_key_slot_refusal`, `adjudicators/rhythm.py:_at_the_free_tip`
 - `cell_staff_space` belongs to: `--mark notehead`
 
 ### `claimed_area` (Q.CLAIMED_AREA) -- LIVE
@@ -2094,7 +2094,7 @@ Which edition and movement this is; scanned or engraved.
 - `stem_tip_ink` abstained by (not a producer): `gather.py:_observe_flag_strokes`, `gather.py:_observe_stem_tip_ink`
 - `stem_tip_ink` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_unison_voices`
 - `stem_tip_ink` read by ADJUDICATE: `adjudicators/rhythm.py:_page_one_hook_flag_length`, `adjudicators/rhythm.py:_tips_honouring_claims`
-- `stem_tip_ink` read only OFF by default: `adjudicators/rhythm.py:_tip_abs`, `adjudicators/rhythm.py:_tip_obs`, `adjudicators/rhythm.py:flags_by_ink`
+- `stem_tip_ink` read only OFF by default: `adjudicators/rhythm.py:_tip_abs`, `adjudicators/rhythm.py:_tip_obs_filed`, `adjudicators/rhythm.py:flags_by_ink`
 - `stem_tip_ink` belongs to: `--mark stem`
 
 ### `stem_value` (Q.STEM_VALUE) -- LIVE
