@@ -26,7 +26,8 @@ FLAG = unison_two.ENV
 
 def _run(build, on):
     # pinned OFF: this file tests the 2.175 rule; 2.368 (a) OMR_TWO_STEMS_ONE_VALUE (ON since 2026-11-29) overturns one_voice_unmarked
-    p = mock.patch.dict(os.environ, {FLAG: "1" if on else "0", "OMR_TWO_STEMS_ONE_VALUE": "0"})
+    # and 2.687's head-stem join at 0: these hand-built rows hold no page and no note-stem row, so with it on every head abstains `no_note_stem_row`
+    p = mock.patch.dict(os.environ, {FLAG: "1" if on else "0", "OMR_TWO_STEMS_ONE_VALUE": "0", "OMR_HEAD_STEM_FROM_THE_NOTE_STEM": "0"})
     p.start()
     try:
         os.environ.pop("OMR_STEM_FINDER", None)

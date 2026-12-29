@@ -6,6 +6,7 @@ each never has a control that takes the never away and loses the real reading.
 """
 from __future__ import annotations
 
+import collections
 import gzip
 import json
 import os
@@ -164,3 +165,25 @@ def test_a_real_octave_keeps_both_its_heads(cases, monkeypatch):
     monkeypatch.setattr(NI, "DEEPER_THAN_A_HEAD_SP", 0.0)
     _p, res, _n = _read(case)
     assert "glyph/8/0/2/4/3" in res["on_a_blot"] or "glyph/8/0/2/4/4" in res["on_a_blot"]
+
+
+# ------------------------------------------- the pins of the landing of 2026-12-28
+
+@pytest.mark.parametrize("name,beats", [("brahms_bar_with_one_open_value", [0.5] * 6), ("litolff_three_scraps_and_open_value", [0.5] * 4)])
+def test_a_bar_2_633_refused_is_placed_where_both_players_notes_fill_it(monkeypatch, name, beats):
+    """Two real bars `test_cut_off_piece_is_another_bars_2_633` keeps refused (a value left open on a box): Brahms page 1 Flute bar 12 and full-size Litolff
+    page 8 Flute bar 250.  His bar truth gives six eighths in each of two voices, and a rest and three eighths for both: with 2.687 on they are placed so,
+    which is why that file is pinned to its own rule alone.  CONTROL: at 0 they stay refused.  NEVER Brahms Oboe 9 or a Litolff bar with one player's notes:
+    those do not fill, and stay refused with the switch on."""
+    from tools.omr.staged import export as EX
+    from tools.omr.tests import test_cut_off_piece_is_another_bars_2_633 as T
+    fx = T._fixtures()
+
+    def place(n, on):
+        monkeypatch.setenv(NS.ENV_JOIN, "1" if on else "0")
+        f = fx[n]
+        return EX._place_items_in_time([(e, v) for e, v in f["items"]], f["judged"], f["divisions"], f["unplaced"], collections.Counter(), family=f["family"])
+    upper, lower = place(name, True)
+    assert [e["duration_beats"] for e in upper] == beats and len(lower) == len(beats)
+    assert place(name, False) is None
+    assert place("brahms_oboe_9_scrap_and_open_value", True) is None and place("litolff_scrap_and_open_rest_value", True) is None
