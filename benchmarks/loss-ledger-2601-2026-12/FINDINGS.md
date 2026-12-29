@@ -12783,7 +12783,7 @@ Eight of 12-28's nine pages are here (Litolff 1 3 7 9, Brahms 1 14 19 25): 12-28
 | C12a sf: the s not read | 3+0 | 5+0 | 8+0 | 8 | 7 | 3+0 (5+0) | 1+0 (1+0) |
 | C02c sign bound to another note / left open | 2+1 | 2+2 | 4+3 | 7 | 7 | 2+1 (1+1) | 1+0 (0+0) |
 | C16 slash | 1+0 | 6+0 | 7+0 | 7 | 2 | 0+0 (2+0) | 6+0 (6+0) |
-| C13 grace / accent / fermata / trill | 5+0 | 12+0 | 17+0 | 17 | 11 | 3+0 (7+0) | 6+0 (11+0) |
+| C13 grace / accent / fermata / trill | 5+0 | 12+0 | 17+0 | 17 | 11 | 3+0 (5+0) | 6+0 (11+0) |
 
 On the meter-read pages alone (Brahms 1 19 25) the largest are C11 25, C14 24, C01 13, C08a 10, C04 11, C05 8, C06 8.
 C14 holds 6 of our own red range warnings ("octave lower by range: ...", Brahms 4 and 5) that the scorer counts as extra words.
