@@ -586,3 +586,17 @@ Brahms p25 bar 472 `cresc.@0` on Violin I, Violin II and Viola (first note at 0.
 Contrabass 145 `pizz.@0` (first note at 1; its `p` is among the 45). The rehearsal letter at Brahms p14 Flute 273
 and `Basso@0` are bar-level and not counted. This check sees only bars whose first note comes after beat 0; a
 mark printed at a later note of a bar that starts with a note cannot be found from the data.
+
+## 2026-12-29 -- Brahms p5 bar 89: the accent between Violin II and Viola is Violin II's
+
+Sean, shown one large tile with the accent boxed and asked both / second violins only / violas only, first said
+*"Accent belongs to viola"*, then *"No wait. It is violin 2"* (DECISIONS main 37c536388, corrected in 525fb0a82;
+ROADMAP 2.719). Both his tiles of 12-17/12-27 carried `accent@1.5` (174 Violin II, 184 Viola). Later answers:
+tile 184 loses the accent (keeps `staccatissimo@0`, his chord corrections and our interpretation); tile 174 was
+first taken off on his first word and is restored as he judged it. Violin I keeps its own accent, printed under
+it.
+
+Bars 84 and 85, the accent between Trumpets and Timpani in each bar: *"Trumpets"* (DECISIONS main b06dd7ada).
+Tiles 53 and 54 (Timpani, "good" on 12-17) lose `accent@1.5` by later answers; their `f` and `tr` stay, and the
+Trumpets keep theirs. A compare of every generated truth file against the tree before tonight: three marks
+removed (Timpani 84, Timpani 85, Viola 89 `accent@1.5`), no other change.

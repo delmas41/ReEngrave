@@ -2495,8 +2495,8 @@
     ]
    },
    "events": "C3/8 r/8*2 C3/4.",
-   "marks": "f@1.5 tr@1.5 accent@1.5",
-   "note": null,
+   "marks": "f@1.5 tr@1.5",
+   "note": "the accent at 1.5 is the Trumpets' and is taken off this staff; every other mark stays (his good of 12-17 was to a tile that showed it here)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -2510,11 +2510,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p5.jsonl",
-    "sheets": "batch-02 cfd761493",
+    "sheets": "large tile out/print/2719-r1/brahms_p5_bars84_85_accent_trumpet_or_timpani.png in the manager session chat 2026-12-29 (DECISIONS main b06dd7ada)",
     "n": 53,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "Shown one large tile of Brahms p5 bars 84 and 85 (the staff above, Trumpets, Timpani, Violin I; a thin red box round each accent printed between Trumpets and Timpani) and asked whose they are (trumpets / timpani / both) -- Sean: \"Trumpets\""
+   }
   },
   {
    "place": {
@@ -2531,8 +2530,8 @@
     ]
    },
    "events": "C3/8 r/8*2 C3/4.",
-   "marks": "tr@1.5 accent@1.5",
-   "note": null,
+   "marks": "tr@1.5",
+   "note": "the accent at 1.5 is the Trumpets' and is taken off this staff; every other mark stays (his good of 12-17 was to a tile that showed it here)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -2546,11 +2545,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p5.jsonl",
-    "sheets": "batch-02 cfd761493",
+    "sheets": "large tile out/print/2719-r1/brahms_p5_bars84_85_accent_trumpet_or_timpani.png in the manager session chat 2026-12-29 (DECISIONS main b06dd7ada)",
     "n": 54,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "Shown one large tile of Brahms p5 bars 84 and 85 (the staff above, Trumpets, Timpani, Violin I; a thin red box round each accent printed between Trumpets and Timpani) and asked whose they are (trumpets / timpani / both) -- Sean: \"Trumpets\""
+   }
   },
   {
    "place": {
@@ -7698,7 +7696,7 @@
    },
    "events": "G3+Eb4+C5/8 r/8*2 G3+D4~+Bn4~/4.",
    "marks": "staccatissimo@0 accent@1.5",
-   "note": null,
+   "note": "the accent at 1.5 is this staff's (he changed his answer from the viola to violin 2); replaces the two rows of 2026-12-29 that took it off, so the bar is as he judged it on 12-17",
    "kinds_complete": [
     "notes",
     "rests",
@@ -7712,9 +7710,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p5.jsonl",
-    "sheets": "batch-05 cfd761493",
+    "sheets": "large tile out/print/2719-r1/brahms_p5_bar89_accent_between_violin2_and_viola.png in the manager session chat 2026-12-29 (DECISIONS main 525fb0a82)",
     "n": 174,
-    "said": "good"
+    "said": "Shown one large tile of Brahms p5 bar 89 (Timpani and all five string staves, a thin red box round the accent printed between Violin II and Viola) and asked \"Whose is the boxed accent?\" (both / second violins only / violas only) -- Sean: \"Accent belongs to viola\", then: \"No wait. It is violin 2\""
    }
   },
   {
@@ -8052,8 +8050,8 @@
     ]
    },
    "events": "G3+Eb4+C5/8 r/8*2 G3+D4~+Bn4~/4.",
-   "marks": "staccatissimo@0 accent@1.5",
-   "note": null,
+   "marks": "staccatissimo@0",
+   "note": "the accent at 1.5 is Violin II's and is taken off this staff; everything else stands as he corrected it on 12-27",
    "kinds_complete": [
     "notes",
     "rests",
@@ -8067,9 +8065,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p5.jsonl",
-    "sheets": "batch-05 cfd761493",
+    "sheets": "large tile out/print/2719-r1/brahms_p5_bar89_accent_between_violin2_and_viola.png in the manager session chat 2026-12-29 (DECISIONS main 525fb0a82)",
     "n": 184,
-    "said": "184. The first chord is missing a note. There's also a note on the second space above the staff on the first chord. And the lowest note in the second chord doesn't have a tie."
+    "said": "Shown one large tile of Brahms p5 bar 89 (Timpani and all five string staves, a thin red box round the accent printed between Violin II and Viola) and asked \"Whose is the boxed accent?\" (both / second violins only / violas only) -- Sean: \"Accent belongs to viola\", then: \"No wait. It is violin 2\""
    }
   },
   {
