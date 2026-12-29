@@ -21,6 +21,7 @@ from tools.omr.staged import adjudicate
 from tools.omr.staged import adjudicators  # noqa: F401
 from tools.omr.staged import record as R
 from tools.omr.staged.record import Log, Outcome, Q, READERS
+from tools.omr.tests.test_staged_dot_role import assert_no_dot_for_it, hold_as_ink_mark
 
 from tools.omr.tests.test_dot_not_a_note_2026_10_07 import (
     X, SPACE, _log, _pnote, _pdot)
@@ -45,14 +46,11 @@ class TestAStaccatoOverTheNextStripsNote(unittest.TestCase):
                            (below_x[0], below_y[0], below_x[1], below_y[1]))
         return log, dot, below
 
-    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
     def test_RED_the_dot_is_a_staccato_on_the_note_below_it(self):
         log, dot, below = self._page()
+        hold_as_ink_mark(log, dot)
         _run(log)
-        role = log.verdict(Q.DOT_ROLE, dot)
-        self.assertEqual(role.outcome, Outcome.DECIDED)
-        self.assertEqual(role.value, "staccato")
-        self.assertEqual(role.detail.get("owner"), below.to_key())
+        assert_no_dot_for_it(self, log, dot, below)
 
     def test_a_staccato_is_never_lengthening(self):
         log, dot, _ = self._page()

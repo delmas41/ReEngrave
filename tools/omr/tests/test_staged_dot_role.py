@@ -253,6 +253,23 @@ class TestAttachedDotsRespectsADecidedOwner(unittest.TestCase):
         self.assertEqual(log.verdict(Q.DURATION, far).value["dots"], 0)
 
 
+def hold_as_ink_mark(log, dot, kind="staccato"):
+    """ROADMAP 2.719: the ink reader holds the ink in `dot`'s box as a mark of its own (the row `note_mark_ink` files)."""
+    log.observe(R.page(0), Q.NOTE_MARK, kind, reader=READERS.CV_NOTE_MARKS, frame="page", mark=0, bbox_page_px=[0, 0, 4, 4],
+                standing="READ", candidates=[kind], near=[], boxes=[dot.to_key()])
+
+
+def assert_no_dot_for_it(case, log, dot, *notes, held=True):
+    """ROADMAP 2.719: where a staccato or a wedge stands, the box names nothing (the ink reader does) and no note near it is lengthened."""
+    role = log.verdict(Q.DOT_ROLE, dot)
+    case.assertEqual((role.outcome, role.value, role.reason),
+                     (Outcome.ABSTAINED, None, "ink_of_a_read_staccato" if held else "not_a_staccato_by_its_ink"))
+    for note in notes:
+        d = log.verdict(Q.DURATION, note)
+        if d is not None and d.value is not None:
+            case.assertEqual(d.value["dots"], 0, note.to_key())
+
+
 class TestDotRoleComesFromPosition(unittest.TestCase):
     def test_RED_a_staccato_class_box_right_of_the_head_is_an_augmentation(self):
         """43 + 9 measured on the acceptance records (FINDINGS Sec.2.12c):

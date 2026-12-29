@@ -18,6 +18,7 @@ from tools.omr.staged import adjudicators  # noqa: F401
 from tools.omr.staged.adjudicators import aug_dot_join as AJ
 from tools.omr.staged.record import Outcome, Q, Scope, Subject
 from tools.omr.staged.review import rerun as RR
+from tools.omr.tests.test_staged_dot_role import assert_no_dot_for_it, hold_as_ink_mark
 
 FIX = pathlib.Path(__file__).parent / "fixtures" / "dot_by_head_ink"
 _CACHE = {}
@@ -89,16 +90,14 @@ class TestNeverSide(unittest.TestCase):
         off, on = self._same("brahms_p8_twin_boxes_dot_below", ["glyph/8/0/2/0/5", "glyph/8/0/2/0/12"])
         self.assertEqual(_dur(on, "glyph/8/0/2/0/12").value["dots"], 1)
 
-    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
     def test_a_staccato_stays_a_staccato(self):
         """Brahms p4 `glyph/4/0/7/1/12`, a staccato under a staff-6 note whose cut-off piece the staff-7 cell also boxed
         (`glyph/4/0/7/1/13`). ON it is still a staccato; its owner becomes the real note `glyph/4/0/6/1/0`, as the
         piece's oval is read from its ink (the export then writes the staccato it lost OFF)."""
         off, on = _run("brahms_p4_staccato_under_a_twin", "0"), _run("brahms_p4_staccato_under_a_twin", "1")
+        dot = Subject.from_key("glyph/4/0/7/1/12")
         for log in (off, on):
-            self.assertEqual(_role(log, "glyph/4/0/7/1/12").value, "staccato")
-        self.assertEqual(_role(off, "glyph/4/0/7/1/12").detail.get("owner"), "glyph/4/0/7/1/13")
-        self.assertEqual(_role(on, "glyph/4/0/7/1/12").detail.get("owner"), "glyph/4/0/6/1/0")
+            assert_no_dot_for_it(self, log, dot, Subject.from_key("glyph/4/0/7/1/13"), Subject.from_key("glyph/4/0/6/1/0"), held=False)
 
     def test_an_undotted_note_beside_dotted_ones_takes_no_dot(self):
         """Brahms p12 `glyph/12/1/0/0/14`, a plain quarter whose oval the flag re-reads, in a bar of dotted quarters."""

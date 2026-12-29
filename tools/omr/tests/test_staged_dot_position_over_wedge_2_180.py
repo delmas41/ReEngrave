@@ -21,6 +21,7 @@ from tools.omr.staged.record import Outcome, Q, READERS
 from tools.omr.tests.test_staged_dot_position_2_128 import JOIN_SPACE, _dot, _jlog, _role
 from tools.omr.tests.test_staged_dot_position_2_128 import _head as _head_box
 from tools.omr.tests.stroke_map_fixture import file_strokes
+from tools.omr.tests.test_staged_dot_role import assert_no_dot_for_it, hold_as_ink_mark
 
 
 def _head(log, gi, pos, x=100, cls="noteheadHalf"):
@@ -45,13 +46,15 @@ def _shape(log, glyph, m):
 
 
 def _case(env, *, dot_pos=5.0, head_pos=5.0, shape=WEDGE, x=112, y=4,
-          second_head=None, cls="noteheadBlack"):
+          second_head=None, cls="noteheadBlack", held_as=None):
     log = _jlog()
     head = _head(log, 0, head_pos, cls=cls)
     if second_head is not None:
         _head(log, 2, second_head[0], x=second_head[1], cls=cls)
     d = _dot(log, 1, x=x, y=y, pos=dot_pos, w=6, h=9)
     _shape(log, d, shape)
+    if held_as:
+        hold_as_ink_mark(log, d, held_as)
     with mock.patch.dict(os.environ, env):
         adjudicate.run(log)
     return log, _role(log, 1), head
@@ -152,13 +155,11 @@ class TestWedgeBesideAHead(unittest.TestCase):
         log2, role2, head2 = _case(ON)
         self.assertEqual(log2.verdict(Q.DURATION, head2).value["dots"], 1)
 
-    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
     def test_CONTROL_a_wedge_ABOVE_a_head_stays_its_staccatissimo(self):
         """The 2.131 ruling stands: a wedge that points at a head is that
         head's staccatissimo, flag on or off."""
-        _log, role, head = _case(ON, x=97, y=-17)
-        self.assertEqual(role.value, "staccatissimo")
-        self.assertEqual(role.detail["owner"], head.to_key())
+        log, role, head = _case(ON, x=97, y=-17, held_as="staccatissimo")
+        assert_no_dot_for_it(self, log, role.subject, head)
 
 
 if __name__ == "__main__":

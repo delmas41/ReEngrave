@@ -22,6 +22,7 @@ from tools.omr.staged import adjudicate
 from tools.omr.staged import adjudicators  # noqa: F401
 from tools.omr.staged import record as R
 from tools.omr.staged.record import Log, Outcome, Q, READERS
+from tools.omr.tests.test_staged_dot_role import assert_no_dot_for_it, hold_as_ink_mark
 
 FLAG = {"OMR_DOT_FOLLOWS_NOTE": "1"}
 CELL = R.cell(0, 0, 0, 0)
@@ -155,7 +156,6 @@ class TestADotBelongsToTheNoteToItsLeft(unittest.TestCase):
         self.assertEqual(own.value, BELOW.to_key())
         self.assertNotEqual(own.reason, "dot_follows_note")
 
-    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads this mark from its ink instead
     def test_RED_a_distant_neighbour_note_never_turns_a_staccato_into_a_dot(self):
         """Litolff: a staccato above its own note, with another staff's note
         far to the left and level with it, was read as an augmentation when
@@ -165,11 +165,10 @@ class TestADotBelongsToTheNoteToItsLeft(unittest.TestCase):
         ghost = _note(log, 1, "noteheadBlack", x=X - 50, y=-18)
         _contest(log, ghost, winner=BELOW, loser=HOME)
         dot = _dot(log, 2, x=X - 2, y=-14)
+        hold_as_ink_mark(log, dot)
         with mock.patch.dict(os.environ, FLAG, clear=False):
             adjudicate.run(log)
-        role = log.verdict(Q.DOT_ROLE, dot)
-        self.assertEqual(role.value, "staccato")
-        self.assertEqual(role.detail["owner"], home_note.to_key())
+        assert_no_dot_for_it(self, log, dot, home_note, ghost)
 
     def test_RED_a_dot_stacked_over_a_notes_column_is_not_guessed_an_augmentation(self):
         """Litolff, 6 of 6 first-version flips: the dot hangs over the NEXT
