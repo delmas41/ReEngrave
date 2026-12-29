@@ -27,9 +27,11 @@ from __future__ import annotations
 
 import os
 import unittest
+from unittest import mock
 
 from tools.omr.line_detection import STEM_FINDER_ENV
 from tools.omr.staged import adjudicate
+from tools.omr.staged import note_stems as NS
 from tools.omr.staged import adjudicators  # noqa: F401
 from tools.omr.staged import record as R
 from tools.omr.staged.record import Log, Outcome, Q, READERS
@@ -66,7 +68,13 @@ def _space(log):
 
 
 class _Base(unittest.TestCase):
+    """THE OLD BOX JOIN's tie-breaks among box-touching stems (ROADMAP 2.687 move 2 retires them): pinned to the old path; goes
+    with the old code when the lane lands ON. The ink join's two-voice cases are real ink in `test_note_stems_2687.py`."""
+
     def setUp(self):
+        p = mock.patch.dict(os.environ, {NS.ENV_JOIN: "0"})
+        p.start()
+        self.addCleanup(p.stop)
         self._old = os.environ.get(STEM_FINDER_ENV)
         os.environ[STEM_FINDER_ENV] = "one_stem_per_head"
 

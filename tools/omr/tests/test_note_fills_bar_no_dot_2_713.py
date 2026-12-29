@@ -24,7 +24,9 @@ ENV = C.NO_DOT_ON_A_FULL_BAR_NOTE_ENV
 def _bar(name, num, den, on=True, outcome=Outcome.DECIDED):
     """(the rule's new verdicts, the log, the standing durations before it) for one saved bar under `num/den`."""
     rec = json.loads(gzip.decompress((HERE / ("data_no_dot_full_bar_2_713_%s.json.gz" % name)).read_bytes()))
-    with mock.patch.dict(os.environ, {ENV: ""}):
+    # the saved bars were gathered before ROADMAP 2.687's page stem reader, so they hold no note-stem rows: a head's stem is read the way their gather
+    # filed it, whatever 2.687's join switch says (with it ON and no rows every head abstains `no_note_stem_row`, and no stem-mate shares a dot)
+    with mock.patch.dict(os.environ, {ENV: "", "OMR_HEAD_STEM_FROM_THE_NOTE_STEM": "0"}):
         log, _ = RR.rebuild_gather(rec)
         RR.run_stages(log)
     cell = Subject.from_key({"cello292": "cell/9/1/10/4", "litolff_14_0_3_9": "cell/14/0/3/9", "brahms_25_1_0_9": "cell/25/1/0/9"}[name])

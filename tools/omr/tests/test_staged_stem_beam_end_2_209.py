@@ -41,8 +41,12 @@ def build(*, false_head_strokes=None, real_head_row=True, strokes=STROKES, false
     """The real head (top, two beam levels, decided) and the box on the beam's end (bottom, one level, decided)."""
     st = Stem(direction=direction)
     st.log.observe(R.cell(0, 0, 0, 0), Q.CELL_STAFF_SPACE, SP, reader=READERS.GEOMETRY, frame="cell:0")
-    real = st.head(0, "noteheadBlackOnLine", 0, decided=(0.25, 0, 2), x=82)
-    false = st.head(1, false_cls, false_y, decided=(0.5, 0, 1), x=82)
+    # ROADMAP 2.687: both boxes' ink touches the stem, as GATHER's `note_stems` read the Brahms p0 place before round 5 (the box on the beam
+    # touched the stem like a head); read only with `OMR_HEAD_STEM_FROM_THE_NOTE_STEM` on. Round 5 takes such a box off the stem at GATHER
+    # (`note_ink._boxes_on_the_beam_at_a_stems_end`, real ink in `test_note_stems_2687.py`); this guard stays the second line behind it.
+    ink = ((st.row, direction or "down"),)
+    real = st.head(0, "noteheadBlackOnLine", 0, decided=(0.25, 0, 2), x=82, ink=ink)
+    false = st.head(1, false_cls, false_y, decided=(0.5, 0, 1), x=82, ink=ink)
     for i, s in enumerate(strokes):
         st.log.observe(R.glyph(0, 0, 0, 0, STROKE_GLYPH_BASE + i), Q.STROKE, s["kind"], reader=READERS.CV_STROKE, frame="cell:0",
                        stroke_box=list(s["box"]), length_spaces=s["L"], angle_deg=0.0, thickness_spaces=s["T"],

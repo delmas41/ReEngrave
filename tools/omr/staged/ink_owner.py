@@ -37,6 +37,12 @@ DERIVED_CHECK = False
 OWNING_STATES = ("decided", "merged")
 #: the page-claim owners that are not a mark's own ink but a spanner's trace over other marks (they MARK ink, never take it: CLAUDE section 3)
 TRACE_OWNERS = ("arc", "hairpin", "arc_trace", "hairpin_trace")
+#: ROADMAP 2.687: claim sources this gate never asks, because ONE rule of their own asks the box (a note stem's claim, `note_stems`: a box on a
+#: stem's ink is refused by `family_precision._box_on_a_note_stem` under `box_is_the_ink_of_a_note_stem`, behind its own switch, by the share of the
+#: box's ink on the stem's own columns and what is left beside it -- never by whole page strokes here, and never under a second reason). No row of
+#: that source exists with `OMR_NOTE_STEMS_BY_INK` unset, so nothing changes then. (Found on the first page read: Litolff page 9, Violin bar 297 --
+#: this gate took a natural for a stem's ink and the bar lost its natural.)
+ASKED_BY_THEIR_OWN_RULE = ("note_stems",)
 
 
 class Owner(NamedTuple):
@@ -467,6 +473,8 @@ def claims_by_page_stroke(claim_rows: Iterable[Any], *, own: Sequence[str] = ())
         rid = r.get("id") if isinstance(r, dict) else getattr(r, "id", "")
         owner = str(d.get("owner") or "")
         if not owner or owner in TRACE_OWNERS or owner in own or d.get("standing", "READ") != "READ":
+            continue
+        if d.get("source") in ASKED_BY_THEIR_OWN_RULE:
             continue
         for x in d.get("page_strokes") or ():
             o = int(x[0] if isinstance(x, (list, tuple)) else x)

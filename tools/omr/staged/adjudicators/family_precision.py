@@ -2033,6 +2033,31 @@ def _ink_under_the_rung(ev: Evidence) -> Optional[Dict[str, Any]]:
             "background_windows": d.get("ink_background_windows")}
 
 
+#: ROADMAP 2.687 move 4 (switch `OMR_BOX_ON_A_STEM_IS_THE_STEMS`, built OFF): the ONE reason a rest box or a sign box whose own ink is a note's
+#: stem is refused under; the verdict names the stem, its heads, what the box was called and the share of its ink that is the stem's ([4.2]).
+BOX_IS_A_NOTE_STEM = "box_is_the_ink_of_a_note_stem"
+
+
+def _box_on_a_note_stem(ev: Evidence, detail: Dict[str, Any], used: Tuple[str, ...]) -> Optional[Ruling]:
+    """ROADMAP 2.687 move 4: a box the detector called a rest or a sign whose own ink is mostly ONE joined note stem's, with too little ink left
+    beside the stem to be a mark of its own, is that stem -- GATHER marked it (`Q.NOTE_STEM_AT`, role `ink_of_a_stem`, `note_stems.file_page`) and
+    `note_stems.box_on_stem` is the rule. Asked right after the human, before every other refusal of the family. NEVER a sign or a rest with ink of
+    its own beside the stem (a flat's bowl, a quarter rest's hooks): the left-over share keeps it. None: switch off, no mark, or the rule declines."""
+    from .. import note_stems as _NS
+    if not _NS.box_enabled():
+        return None
+    rows = ev.rows(Q.NOTE_STEM_AT)
+    if not rows:
+        return None
+    got = _NS.box_on_stem(rows[-1].detail or {})
+    if got is None:
+        return None
+    v = rows[-1].value
+    detail.update(note_stem=v[0] if isinstance(v, (list, tuple)) and v else v, stem_heads=got["heads"], was=got["was"],
+                  stem_share=got["share"], left_over_share=got["left_over_share"])
+    return Ruling(value=True, reason=BOX_IS_A_NOTE_STEM, used=tuple(used) + (rows[-1].id,), detail=detail)
+
+
 @decision(
     quantity=Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL,
     composed_from=(Q.GLYPH_BOX, Q.HUMAN_BOX_VERDICT,
@@ -2040,11 +2065,13 @@ def _ink_under_the_rung(ev: Evidence) -> Optional[Dict[str, Any]]:
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.HUMAN_BOX_VERDICT,
            Q.GLYPH_BAND_DISTANCE, Q.STROKE_OWNER, Q.UNBOXED_REST_SHAPE,
-           Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_STAFF_SPACE),     # 2.389 r2: the double-sharp rule reads the cell's staff space; ROADMAP 2.373: the one gate, asked by ink
+           Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_STAFF_SPACE,      # 2.389 r2: the double-sharp rule reads the cell's staff space; ROADMAP 2.373: the one gate, asked by ink
+           Q.NOTE_STEM_AT),                                                                        # ROADMAP 2.687 move 4: GATHER's mark "this box's ink is a note's stem"
     subjects_from=Q.GLYPH_BOX,
     subjects_classed=("accidental",),
     reasons=_human_only_reasons(Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL) + ("claimed_by:barline", "claimed_by:page_claim",
-                                                                      "eighth_rest_shaped_ink", "double_sharp_has_no_head_beside"),
+                                                                      "eighth_rest_shaped_ink", "double_sharp_has_no_head_beside",
+                                                                      BOX_IS_A_NOTE_STEM),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_accidental_is_not_an_accidental(ev: Evidence) -> Ruling:
@@ -2060,6 +2087,9 @@ def adjudicate_accidental_is_not_an_accidental(ev: Evidence) -> Ruling:
     refused = _refused_by_a_human(ev, detail)
     if refused is not None:
         return refused
+    on_stem = _box_on_a_note_stem(ev, detail, used)      # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, built OFF)
+    if on_stem is not None:
+        return on_stem
     cf_row = _ledger_finding(ev, "accidental")          # ROADMAP 2.277 / 2.284 r5 (the ONE consult under OMR_PAGE_LEDGER_OWNS): claimed ink is final
     if cf_row is not None:
         return _rest_claim_final_refusal(cf_row, None, detail)
@@ -2169,6 +2199,7 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
            Q.CELL_STAFF_SPACE, Q.STEM, Q.STEM_SLASH, Q.STEM_HEAD_CONTACT,
            Q.LETTER_LOOK_COVER, Q.REST_INK_CONTACT, Q.CLAIMED_AREA, Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER,
            Q.GLYPH_STROKES,
+           Q.NOTE_STEM_AT,     # ROADMAP 2.687 move 4: GATHER's mark "this box's ink is a note's stem"
            Q.PAGE_STROKE),     # ROADMAP 2.373: the one gate, asked by ink; ROADMAP 2.567: `Q.PAGE_STROKE`, the page strokes `rest_flag.measure` joins by ink (OMR_REST_NEVER_ON_A_FLAG)
     subjects_from=Q.REST,
     reasons=HUMAN_REFUSAL_REASONS + (_OK[Q.REST_IS_NOT_A_REST],
@@ -2196,7 +2227,8 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
                                      "rest_narrower_than_its_class",
                                      "rest_stroke_into_a_head",
                                      "rest_owner_refused", "rest_holds_a_stem",
-                                     "rest_is_an_accidentals_ink"),
+                                     "rest_is_an_accidentals_ink",
+                                     BOX_IS_A_NOTE_STEM),     # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, built OFF)
     mode=Mode.ADDITIVE,
 )
 def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
@@ -2252,6 +2284,9 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
     refused = _refused_by_a_human(ev, detail)
     if refused is not None:
         return refused
+    on_stem = _box_on_a_note_stem(ev, detail, used)      # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, built OFF)
+    if on_stem is not None:
+        return on_stem
     box_row = _glyph_box_row(ev)
     if box_row is not None:
         # ROADMAP 2.340 (`OMR_ACCIDENTAL_BOXED_AS_OTHER`, default ON): a sharp or natural stands just left of its note at its height; whatever the

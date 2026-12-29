@@ -61,6 +61,7 @@ from .. import export as _legacy
 from . import export_unison as _export_unison
 from ..voicing import group_chords_in_measure, split_events_into_voices
 from . import one_chord
+from . import note_stems as _NSTEMS
 from . import red_bar_reasons as _RBR
 from . import adjudicate as A
 from . import arc_claim as _arc_claim
@@ -2542,6 +2543,37 @@ def _sounding_pitch(pitch: str, alteration: str) -> str:
     return f"{letter}{spelled}{octave}"
 
 
+#: ROADMAP 2.687 round 4 change 3: the detection key of a head whose `Q.HEAD_STEM` is narrowed to one stem ({stem, reason}), and the GUESSED rule word
+#: it is written under when it joins its chord.
+NARROWED_STEM_KEY = "narrowed_to_one_stem"
+NARROWED_STEM_RULE = "head_on_its_chord_mates_stem"
+
+
+def _join_narrowed_heads_to_their_stem(runs: Dict[str, Any]) -> int:
+    """ROADMAP 2.687 round 4, change 3 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF). A head whose stem is only NARROWED to one stem -- the stem
+    meets it by a weaker sign than a full touch, or stands beside a sign's leg that was set aside -- is written in the chord of the heads DECIDED on
+    that same stem, GUESSED (blue), carrying the stem as its one candidate.  Never where no chord-mate is decided on that stem (then the head keeps
+    no stem, as before: held, never guessed into a chord nobody read); never a head that two stems touch; never a DECIDED head moved.  The head's
+    own value is untouched: the chord's value rules (2.375) judge it beside its mates as any head on the stem.  Returns the heads joined."""
+    from . import note_stems as _NS_
+    if not _NS_.join_enabled():
+        return 0
+    n = 0
+    for run in runs.values():
+        for cell in run.cells.values():
+            decided = {d.get("stem_id") for d in cell.detections if d.get("stem_id")}
+            for d in cell.detections:
+                ns = d.get(NARROWED_STEM_KEY)
+                if not ns or d.get("stem_id") or ns["stem"] not in decided:
+                    continue
+                d["stem_id"] = ns["stem"]
+                _add_guess(d, {"stage": "EXPORT", "rule": NARROWED_STEM_RULE, "quantity": Q.HEAD_STEM,
+                               "candidates": [{"value": ns["stem"], "support": 1.0}], "chosen": {"stem": ns["stem"]}, "why": ns["reason"]},
+                           NARROWED_STEM_RULE)
+                n += 1
+    return n
+
+
 def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
     """ROADMAP 2.90. A head's DECIDED stem direction and stem identity, for
     `voicing.group_chords_in_measure`'s divisi guard (STAGED export only).
@@ -2569,7 +2601,19 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
         out["stem_direction_read"] = d["value"]
     h = rec.verdict(Q.HEAD_STEM, sub)
     if h and h.get("outcome") == "decided" and h.get("value"):
-        out["stem_id"] = str(h["value"])
+        from . import note_stems as _NS_
+        dd = d if d and d.get("outcome") == "decided" else {}
+        out["stem_id"] = _NS_.stem_name_of(str(h["value"]), dd.get("reason"), dd.get("value"))      # ROADMAP 2.687 r5: two stems in one line
+    elif h and _NSTEMS.join_enabled():
+        # ROADMAP 2.687 round 4 change 3: a head narrowed to ONE stem (it meets the stem by a weaker sign, or beside a sign's leg) carries that one
+        # stem; `_join_narrowed_heads_to_their_stem` writes it into its chord, GUESSED, only where a chord-mate is DECIDED on that stem.  The
+        # record keeps a single survivor as an abstention (`adjudicate.run`: "a single survivor is not a narrowing"), so the one stem is the
+        # ruling's own `detail.stem` (the cell row the head's ink join named) -- never a stem the ruling did not name (`note_stems.one_narrowed_stem`,
+        # the one reading INFER's `head_takes_its_chord_mates_stem_value` makes too).
+        one = _NSTEMS.one_narrowed_stem(h.get("outcome"), h.get("reason"),
+                                        [c.get("value") for c in (h.get("candidates") or ()) if isinstance(c, dict)], h.get("detail"))
+        if one:
+            out[NARROWED_STEM_KEY] = {"stem": one, "reason": h.get("reason")}
     if second_touching_one_stem_one_beat_enabled():
         # ROADMAP 2.581: every stem the stem reader found touching this head -- its decided stem, or each candidate of a narrowed
         # `Q.HEAD_STEM` (two stems touch it). Read by `_join_seconds_touching_one_stem` only.
@@ -3746,6 +3790,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
         if relocated is not None:
             relocated["heads"] = relocated.get("heads", 0) + 1
     _place_found_whole_rests(rec, runs, held_out, relocated, fates)
+    _join_narrowed_heads_to_their_stem(runs)      # ROADMAP 2.687 round 4 change 3 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF: sets nothing)
     # ⚠️ ROADMAP 2.90, AFTER relocation (a relocated head joins a chord too) and
     # BEFORE 2.89's refusal: which bars keep the heads' decided stem directions.
     _export_unison.expand(runs)           # ROADMAP 2.175: the second voice's note joins its bar
@@ -5153,6 +5198,26 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     return dict(dropped)
 
 
+def _written_as_one_voice(rec: Record, run: StaffRun, cell_index: int, cell) -> bool:
+    """ROADMAP 2.687 round 5 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF). The record reads two voices, but the writer cannot part the bar
+    (`_settle_divisi_pairs` took its directions off: the two streams carry unequal time) and writes every note `<voice>1`: its notes are numbered as
+    they are WRITTEN, so a tie or slur into the next bar is not refused as crossing voices the file does not have. Brahms p1 Bassoon 15 -> 16 (his
+    F-flat 3 tied over the barline). Never where the writer does part the bar: a tie across two written voices is still refused."""
+    from . import note_stems as _NS_
+    one = _NS_.join_enabled() and _voice_split(rec, run, cell_index, _events(cell), []) is None
+    for d in cell.detections if one else ():
+        d["written_one_voice"] = True               # both players' notes: read by `_either_voice`
+    return one
+
+
+def _either_voice(first: Any, last: Any) -> bool:
+    """ROADMAP 2.687 round 5: A BAR WRITTEN AS ONE VOICE HOLDS BOTH PLAYERS' NOTES, so a tie or slur between it and either voice of a neighbour bar
+    does not cross voices (Brahms p1: Bassoon 14 -> 15, his D-flat 3 tied out of the lower voice; Flute 11 -> 12, his slur into the upper).
+    NEVER where both bars are written in two voices, and never inside one bar: `written_one_voice` is set on a whole bar, only by
+    `_written_as_one_voice`."""
+    return bool(first.get("written_one_voice")) != bool(last.get("written_one_voice"))
+
+
 def _voice_of_notehead(rec: Record, part: Sequence[StaffRun]
                        ) -> Dict[int, int]:
     """`id(detection) -> voice number`, for every note of this part.
@@ -5219,6 +5284,8 @@ def _voice_of_notehead(rec: Record, part: Sequence[StaffRun]
                 continue
             if v.get("reason") == PLAYERS_APART_AT_A_REST:
                 continue        # ROADMAP 2.572: an untagged bar is written as before the rule (`_recorded_voice_split`), so numbered as before
+            if _written_as_one_voice(rec, run, cell_index, cell):
+                continue
             # ⚠️ A REST IS IN EVERY STREAM and is deliberately NOT given a
             # voice here: this map exists to refuse an arc crossing streams,
             # and a rest binds no arc. Assigning it one would make it look
@@ -6021,7 +6088,7 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             # Brahms p5 Vl.II bars 42-43 (`5/1/10/6/3` F#5 -> `5/1/10/7/0`), a tie from the upper stream of a split bar into a
             # one-voice bar, was refused as two voices though both ends are written `<voice>1` -- and with it the tie's carried
             # accidental (page-facts, Sean 2026-10-30), writing F5/Ab4 under a printed tie from F#5/A4.
-            if (voice_of.get(id(f_det), 0) or 1) != (voice_of.get(id(l_det), 0) or 1):
+            if (voice_of.get(id(f_det), 0) or 1) != (voice_of.get(id(l_det), 0) or 1) and not (_either_voice(f_det, l_det) and abs(tm - sm) <= 1):
                 if not tie_follows_its_head_enabled() or abs(tm - sm) > 1:
                     # with the flag on, still never a tie whose notes stand more than one barline apart (page-facts: a tie joins two ADJACENT
                     # notes of one pitch; Mozart 40 p13 bars 177 -> 179, a whole bar between, was the one such pair on the three movements)
@@ -6153,7 +6220,7 @@ def _slur_in_one_voice(voice_of: Dict[int, int], first: Any, last: Any) -> bool:
     (`wind_split`) is one voice. Only that: a bar another rule split (a unison pair, Litolff p2 Bassoons 48) keeps the refusal flag OFF writes
     (ROADMAP 2.519 round 2)."""
     a, b = voice_of.get(id(first), 0), voice_of.get(id(last), 0)
-    if a == b:
+    if a == b or _either_voice(first, last):
         return True
     if not wind_notes_together_are_voices_enabled():
         return False
@@ -12194,6 +12261,39 @@ def _glyphs_of_this_bar_not_written(unplaced: Sequence[Any]) -> Tuple[Sequence[A
     return own, len(unplaced) - len(own)
 
 
+def _players_fill_the_bar(items: Sequence[Tuple[Dict[str, Any], Optional[int]]], want: int, divisions: int, unplaced: Sequence[Any],
+                          family: Optional[str]) -> bool:
+    """ROADMAP 2.687 round 5 (with `OMR_HEAD_STEM_FROM_THE_NOTE_STEM` only; OFF: always False, as before). A refused box stops a two-voice bar being
+    placed in time, because it may be a note we did not write. THE RULE, as a musician says it: where each player's own notes, with the one rest
+    printed for both, fill the bar exactly, no note is missing from it -- there is no time left for one.
+    NEVER where any stretch of a player's time is unexplained (a `<forward>`), where a NOTE is carried for both players (the refused box may be the
+    other player's note there), nor where a refused box stands at that rest's own place (it may be the note the other player has under it).
+    Brahms p14 Violas bar 277 ("F#4/4 r/8 G4/4." over "D4/4 s/8 Eb4/4."): a "head" box on the sharp's top and a slur's end, refused, had the lower
+    player's D written an eighth late."""
+    from . import note_stems as _NS
+    if not _NS.join_enabled() or not unison_kept_for_both_enabled():
+        return False
+    placed = _place_columns(list(items), want, divisions, keep_unison=True, family=family)
+    if isinstance(placed, str):
+        return False
+    for st in placed:
+        for e in st:
+            if e.get("kind") == FORWARD_KIND:
+                return False
+            if e.get("kind") != UNISON_COPY_KIND:
+                continue
+            if (e.get("of") or {}).get("kind") != "rest":
+                return False
+            a, b = _x_span(e["of"], 0.0)
+            for u in unplaced:
+                if not isinstance(u, dict) or u.get("x") is None:
+                    return False
+                half = float(u.get("w") or 0.0) / 2.0
+                if float(u["x"]) - half < b and float(u["x"]) + half > a:
+                    return False
+    return True
+
+
 def _place_items_in_time(items: List[Tuple[Dict[str, Any], Optional[int]]], judged: Optional[Dict[str, Any]], divisions: int,
                          unplaced: Sequence[Any], counters, family: Optional[str] = None) -> Optional[List[List[Dict[str, Any]]]]:
     """`_place_voices_in_time`'s guards, walk and counters over (event, voice) items (voice None = a rest, or under ROADMAP 2.439 a note
@@ -12205,7 +12305,7 @@ def _place_items_in_time(items: List[Tuple[Dict[str, Any], Optional[int]]], judg
     why = None
     want = int(round(want_q * divisions))
     unplaced, _cut_off = _glyphs_of_this_bar_not_written(unplaced)
-    if unplaced:
+    if unplaced and not _players_fill_the_bar(items, want, divisions, unplaced, family):
         why = "a_glyph_of_the_bar_was_not_written"
     elif not all(_event_duration_certain(e) for e, _v in items):
         why = "a_value_was_not_read"
@@ -13079,6 +13179,9 @@ _NOT_A_GAP_REASONS = frozenset({
     "not_a_notehead:is_a_meter_digit", "not_a_rest:rest_is_a_meter_digit",
     "not_a_notehead:is_a_clef", "not_a_notehead:is_a_dot",
     "not_a_notehead:is_a_beam_piece", "not_a_notehead:on_a_barline",
+    "not_a_notehead:less_than_half_a_heads_ink",
+    "not_a_notehead:is_the_flag_at_a_stems_end",
+    "not_a_notehead:is_the_beam_at_a_stems_end",      # ROADMAP 2.687 round 5: the beam's ink at a stem's end, not a head
     "not_a_notehead:is_a_rest_twin", "not_a_notehead:is_a_rest_shape",
     "not_a_rest:rest_is_a_barline",
     "not_a_notehead:tremolo_slash_crosses_stem",
@@ -13293,7 +13396,7 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 REFUSED_HEAD_LEAVES_A_MARK_ENV = "OMR_REFUSED_HEAD_LEAVES_A_MARK"
 #: refusals whose ink another reader of another kind read and claims -- never a note's mark
 _REFUSED_HEAD_OTHER_INK = tuple("not_a_notehead:" + r for r in (
-    "claimed_by", "on_a_dynamic_letter", "on_a_read_meter", "is_an_arc_tail", "is_a_beam_piece", "is_a_dot", "is_a_meter_digit",
+    "claimed_by", "on_a_dynamic_letter", "on_a_read_meter", "is_an_arc_tail", "is_a_beam_piece", "is_the_beam_at_a_stems_end", "is_the_flag_at_a_stems_end", "less_than_half_a_heads_ink", "is_a_dot", "is_a_meter_digit",
     "is_a_time_signature_digit", "is_a_rest_shape", "is_a_rest_twin", "stem_end_ink_claimed",
     # the refusal itself says the head is ANOTHER staff's: a mark here would stand in the wrong part (its owner's drop is 2.351's path)
     "belongs_to_a_nearer_staff"))

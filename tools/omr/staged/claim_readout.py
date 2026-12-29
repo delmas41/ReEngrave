@@ -1266,8 +1266,11 @@ def page_stroke_claims(rows: Dict[str, List[dict]]) -> List[Dict[str, Any]]:
             continue
         mine = [i for i in ids if taken.setdefault(i, owner) == owner]
         if mine:
+            w = d.get("within")
             out.append({"owner": owner, "kind": fine_of(named_owner(d)), "ids": mine, "weak": d.get("standing", "READ") != "READ", "source": d.get("source"),
-                        "cls": d.get("cls"), "subject": o.get("subject"), "row": o.get("id")})
+                        "cls": d.get("cls"), "subject": o.get("subject"), "row": o.get("id"),
+                        # ROADMAP 2.687 round 4: a claim that names the rows of its strokes it claims (the stem's own column) holds only those pixels
+                        **({"within": [int(t) for t in w]} if isinstance(w, list) and len(w) == 4 else {})})
     return out
 
 
@@ -1474,13 +1477,31 @@ class LedgerInk:
         `pfam`, a GUESSED / NARROWED one in `pweak`. Returns the number of claimed strokes that own no dark pixel here (named, never silently dropped)."""
         top = max([int(max(c["ids"])) for c in claims] + [int(ids.max()) if ids.size else 0]) + 1
         rbits, wbits = np.zeros(top, np.uint32), np.zeros(top, np.uint32)
+        bounded = [c for c in claims if c.get("within")]
         for c in claims:
+            if c.get("within"):
+                continue
             for i in c["ids"]:
                 if 0 <= i < top:
                     (wbits if c["weak"] else rbits)[i] |= FINE_BIT[c["kind"]]
         if ids.size:
             self.pfam[ys, xs] |= rbits[ids]
             self.pweak[ys, xs] |= wbits[ids]
+        if bounded and ids.size:
+            # ROADMAP 2.687 round 4: a claim bounded to its own rows (a stem's column) paints only the pixels of its strokes inside that box
+            idimg = np.full(self.shape, -1, np.int64)
+            idimg[ys, xs] = ids
+            H, W = self.shape
+            for c in bounded:
+                x0, y0, x1, y1 = c["within"]
+                x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+                if x1 <= x0 or y1 <= y0:
+                    continue
+                sub = idimg[y0:y1, x0:x1]
+                m = np.isin(sub, np.asarray(c["ids"], np.int64))
+                tgt = self.pweak if c["weak"] else self.pfam
+                tgt[y0:y1, x0:x1][m] |= np.uint32(FINE_BIT[c["kind"]])
+            del idimg
         seen = set(np.unique(ids).tolist()) if ids.size else set()
         self.stroke_claim_res = {"how": how, "claims": len(claims), "strokes": sum(len(c["ids"]) for c in claims),
                                  "strokes_with_ink": sum(1 for c in claims for i in c["ids"] if i in seen)}

@@ -61,6 +61,7 @@ from .. import beam_strokes as _BS
 from .. import beam_ink as _BI
 from .. import stem_group_ink as _SGI
 from .. import note_mark_ink as _NMI                     # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON)
+from .. import note_stems as _NST
 
 
 #: Notehead class -> written value in beats, before dots and beams.
@@ -4015,6 +4016,52 @@ def _head_is_open(base: Optional[float], ev: Evidence) -> bool:
     return False
 
 
+class _PageTipRow:
+    """ROADMAP 2.687 round 4: the page stem's tip reading in the shape `_stem_tip_hook_count` reads (`value`: a hook seen; `detail.hooks`)."""
+    __slots__ = ("id", "value", "detail")
+
+    def __init__(self, tc: Dict[str, Any]) -> None:
+        self.id = (tc.get("rows") or [None])[0]
+        self.value = tc["hooks"] > 0
+        self.detail = {"hooks": int(tc["hooks"]) if tc["hooks"] > 0 else None, "hooks_min": tc["hooks"] or None, "hooks_max": tc["hooks"] or None,
+                       "page_stem_tip": tc.get("kind")}
+        if tc.get("kind") == "flag" and tc["hooks"] > 0 and not tc.get("runs_on"):
+            # ROUND 4 (Brahms page 4, Contrabass bar 77: a flagged eighth written a blue quarter): the page read a FLAG at the decided stem's free
+            # end -- a hook on the side away from the head, its hooks counted from its shape, the stem's line not running on past the end (a
+            # ledger line, a word). That is what the cell's 2.18c rows call a sure flag (`why` shaped, `witness` shape); held as unsure, the
+            # count read from the stem's own ink was overruled by nothing at all.
+            self.detail.update(why="shaped", witness="shape")
+
+
+def _page_stems(ev: Evidence):
+    """ROADMAP 2.687 round 4: the head's move-2 ruling and its page stems (`note_stems.page_stems_of_head`): the head's `Q.NOTE_STEM_AT` row and the
+    page's `Q.NOTE_STEM` rows of the stems it names -- the stem read once on the page from its ink."""
+    if not _NST.join_enabled():
+        return None, []
+    got, pairs = _NST.page_stems_of_head(ev.rows(Q.NOTE_STEM_AT), ev.refusals(Q.NOTE_STEM_AT),
+                                         # read off the log by the stems' numbers: only the rows THIS head stands on enter the basis
+                                         ev.log.rows(Q.NOTE_STEM, ev.subject.at(Kind.PAGE)))
+    used = [r.id for _j, r in pairs if r is not None]
+    if used:
+        ev.considered_from_another_frame(used)
+    return got, pairs
+
+
+def _page_stem_tips(ev: Evidence, whole: bool = False):
+    """ROADMAP 2.687 round 4, change 1 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): `note_stems.tip_count` for this head, or None (switch off, no page
+    row, a stem only narrowed, an end the page could not tell). `whole=True`: {"count": that or None} wherever the head's stem is DECIDED on the page
+    (or it is one head of two voices), else None -- so a caller can tell "the page could not tell" from "the page has no say"."""
+    if not _NST.join_enabled():
+        return None
+    got, stems = _page_stems(ev)
+    tc = _NST.tip_count(got, stems)
+    if not whole:
+        return tc
+    if got is None or not (got.get("outcome") == "decided" or got.get("reason") == "unison_two_voices"):
+        return None
+    return {"count": tc}
+
+
 def _stem_tip_flag_ink(ev: Evidence, cell, own_stems, side: Optional[str]
                        ) -> Tuple[Optional[bool], tuple]:
     """Does THIS head's own stem tip carry flag-shaped ink the detector
@@ -4030,6 +4077,18 @@ def _stem_tip_flag_ink(ev: Evidence, cell, own_stems, side: Optional[str]
     the fault `_own_stem_side` (2.18) exists to keep out of the beam join,
     asked again here of a different reader.
     """
+    if _NST.join_enabled():
+        page = _page_stem_tips(ev, whole=True)
+        if page is not None:
+            # ROADMAP 2.687 round 4, change 1: the head's stem was decided from its ink -- what hangs at ITS free end, as the page read it once, is
+            # the only answer (the cell's tip rows are not a second source). An end the page could not tell is "no evidence" (None), never "bare";
+            # 2.686 (b) (one flag, one stroke) is then the fallback, as everywhere.
+            tc = page.get("count")
+            if tc is None or tc.get("kind") == "beam":
+                # a band at the tip is a beam's reading, not a flag's: it says nothing about a hook (where the beam count was set aside --
+                # another mark's ink at the tip -- "no flag" would be "cannot tell" made an answer)
+                return None, ()
+            return tc["hooks"] > 0, (_PageTipRow(tc),)
     if side not in ("up", "down") or not own_stems:
         return None, ()
     end = "top" if side == "up" else "bottom"
@@ -5384,7 +5443,9 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
            # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
            Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE,
            # ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, ON since landing run 11, 2026-12-27): each dot box's own ink height, and the page's own dots
-           Q.MARK_SHAPE),
+           Q.MARK_SHAPE,
+           # ROADMAP 2.687 round 4 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): the head's page stem and what hangs at its free end (`note_stems.tip_count`)
+           Q.NOTE_STEM_AT, Q.NOTE_STEM),
     reasons=("no_stem_joined", "whole_class_filled_or_stemmed", "whole_class_on_a_stem", "whole_class_filled_on_a_stem", "open_head_flag_contradiction", "second_hollow_confirmed", "second_hollow_unclear", "second_only_hollow", "second_hollow_refuted_by_ink",
              "second_hollow_contradicted_by_marks", "second_only_no_independent_evidence",
              "head_and_marks", "beams_ambiguous", "flags_disagree",
@@ -5559,6 +5620,10 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     # gathered (916 rows on a three-page fixture) and the association that
     # needs them was being made on the notehead's centre instead.
     stems = ev.rows(Q.STEM, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
+    if _NST.join_enabled():
+        # ROADMAP 2.687 round 4: a view of a page stem filed in the cell (reader `note_stem_ink`) is the page stem's NAME, so a chord's heads carry one
+        # stem; it is never read again by a box (the page read that stem once, `_page_stem_tips` below) -- [4.10]
+        stems = tuple(r for r in stems if getattr(r, "reader", None) != READERS.NOTE_STEM_INK)
     head_box = None
     if box:
         hb = _xywh_head(box[-1].value)
@@ -5731,6 +5796,33 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                 if one_value is not None:
                     one_beam = {**one_beam, "state": "read", "certain": one_value["levels"], "possible": one_value["levels"],
                                 "one_head_one_value": one_value}
+        page_tips = _page_stem_tips(ev)
+        if page_tips is not None and int(page_tips["levels"]) > 0 and _NST.tip_meets_claimed_ink(one_beam, list(page_tips.get("voices") or {})):
+            # ROUND 4 (Brahms page 4, Contrabass bar 78: a slur from the next note runs across this stem's free end; the stem reader took the
+            # slur's ink for a beam and the quarter was written an eighth). The page's beam reader, which reads ink an earlier page-wide mark
+            # claimed, found that mark's ink at this very tip (`claimed_ink_at_tip`): there the page's two readings of the one tip disagree and
+            # the page cannot tell -- it gives no count, and the cell's own count stands as it stood before the lane. Never a beam taken from
+            # another mark's ink; never "no beam" made of it either.
+            page_tips = None
+        if page_tips is not None:
+            # ROADMAP 2.687 round 4, change 1 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`): ONE READER PER STEM. Where the head's stem is decided from its ink and
+            # the page read what hangs at its free end, that is the count -- beams here, the hooks through `_stem_tip_flag_ink`. The cell's own count
+            # is kept beside it in the detail; it decides nothing.
+            used.extend(page_tips["rows"])
+            one_beam = {"state": "read", "certain": int(page_tips["levels"]), "possible": int(page_tips["levels"]), "why": "",
+                        # each voice's stem, its own count (a head of two voices: `beam_voices`, what `unison_two` reads per voice)
+                        # ...each beside the cell's own reading of that stem (its beam ink, its stem row: what 2.634 reads to keep a beamed head
+                        # black), the count the page's tip; a side the cell did not read carries the count alone
+                        "stems": [{**next((dict(st) for st in (one_beam.get("stems") or ()) if st.get("side") == sd), {}),
+                                   "side": sd, "certain": c, "possible": pz}
+                                  for sd, (c, pz) in sorted((page_tips.get("voices") or {}).items())],
+                        "rows": [], "page_stem_tip": page_tips,
+                        # ...and WHICH notes share a beam is still read where 2.319 reads it: the beam ink the cell's count found at this stem
+                        # (`beam_rows`, the strokes its ink meets; EXPORT groups neighbouring stems that hang on the same ink).  Kept only where the
+                        # page's tip carries a beam: a stem the page reads bare or flagged is in no group, whatever the cell saw.  (Round 4 c4:
+                        # dropping it wrote every beamed eighth of the ON arm flagged -- Litolff p1 194 beam groups -> 94.)
+                        "beam_rows": list(one_beam.get("beam_rows") or ()) if int(page_tips["levels"]) > 0 else [],
+                        "cell_count": {k: v for k, v in one_beam.items() if k not in ("rows",)}}
         if one_beam["state"] == "silent":
             one_beam_pending = 0 if hollow else 1         # the map has no stem: it says NOTHING about beams (the flag reader still speaks)
         else:
@@ -7368,6 +7460,9 @@ def _second_evidence(ev: Evidence, head_ids) -> Dict[int, Any]:
                       staff=ev.subject.staff, cell=ev.subject.cell, glyph=g)
         hs = ev.verdict(Q.HEAD_STEM, subject=sub)
         sid = hs.value if (hs is not None and hs.outcome is Outcome.DECIDED) else None
+        way = ev.verdict(Q.STEM_DIRECTION, subject=sub)
+        if way is not None and way.outcome is Outcome.DECIDED:
+            sid = _NST.stem_name_of(sid, way.reason, way.value)         # ROADMAP 2.687 r5: two stems in one line are two stems
         out[g] = full[g] + (sid,)
     return out
 
@@ -10673,9 +10768,15 @@ def owned_by_another_staff(ev: Evidence, sub) -> bool:
     """ROADMAP 2.306 r3 (flag `OMR_PAGE_STEMS`, default OFF): this head is a copy whose owner is ANOTHER staff -- the `Q.GLYPH_OWNER` verdict EXPORT already
     honours (`is_relocated_copy`, the same test that drops the copy from the file). One owner per head; the ledger lines name the owner (2.216 B). Such a
     head takes no part in THIS staff's chord or voice split: its stem direction is not read by the divisi guard (`adjudicate_event`) or the voice
-    streams (`adjudicate_voices`). With the flag off: False (today's behaviour)."""
+    streams (`adjudicate_voices`). With the flag off: False (today's behaviour).
+
+    ROADMAP 2.687 round 4 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): the same never rides move 2. There every head on a page stem has its
+    stem, and so a direction, read from the stem's ink -- a head of the staff below standing in this staff's bar on its ledger lines included
+    (Litolff p1 Flutes 40/41: the oboe's head, its stem down, split the flutes' bar into two voices and the second flute's whole rest was not
+    sized to the bar)."""
     from .. import page_stems as _PS
-    if not _PS.enabled():
+    from .. import note_stems as _NST
+    if not (_PS.enabled() or _NST.join_enabled()):
         return False
     v = ev.verdict(Q.GLYPH_OWNER, subject=sub)
     if v is None or v.outcome != "decided":
@@ -10742,10 +10843,12 @@ def _stems_on(head_box, stems):
     # only for quantities actually queried -- so it cannot be told from one
     # that is read and always present. `inventory --check` fails on it.
     wants=(Q.STEM, Q.GLYPH_BOX, Q.BEAM_STROKE, Q.STROKE, Q.STROKE_OWNER, Q.PAGE_STEM,
-           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),            # 2.386 r7 (`OMR_STEM_GROUP_BY_INK` on only): a box already refused as a head joins no stem's group
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,             # 2.386 r7 (`OMR_STEM_GROUP_BY_INK` on only): a box already refused as a head joins no stem's group
+           Q.NOTE_STEM_AT, Q.NOTE_STEM),             # 2.687 round 4 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): the head's page stem and its free end
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("stem_projection", "beam_mate", "no_stem", "stems_disagree",
-             "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads", "stem_has_no_head"),
+             "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads", "stem_has_no_head",
+             "note_stem_free_end", "two_stems_in_one_line", "note_stem_has_no_free_end", "no_one_note_stem", "every_upright_at_the_head_runs_one_way"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_stem_direction(ev: Evidence) -> Ruling:
@@ -10784,6 +10887,31 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
         return Ruling.abstain("no_evidence")
 
     cell = ev.subject.at(Kind.CELL)
+    if _NST.join_enabled():
+        # ROADMAP 2.687 round 4, change 2 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`): THE DIRECTION IS THE PAGE STEM'S, READ ONCE FROM ITS INK, AND EVERY HEAD
+        # ON THAT STEM TAKES IT -- the way its free end runs from the heads (up / down).  Never by a box ([4.10]); never a direction for a head whose
+        # stem is only narrowed or that two stems touch (the page has no ONE stem for it); a stem with heads at both ends has no free end: abstain.
+        got, pst = _page_stems(ev)
+        if got is not None:
+            if got.get("outcome") != "decided" or not pst:
+                if got.get("outcome") == "abstained":
+                    return Ruling.abstain("no_stem", used=(box[-1].id,), note_stems=got.get("reason"))
+                way = _NST.way_beside_a_sign_leg(got)
+                if way is not None:            # round 6: the sign's leg and the stem leave the head the same way, so the way follows whichever is the stem
+                    return Ruling(value=way, reason="every_upright_at_the_head_runs_one_way", used=(box[-1].id,) + tuple(r.id for _j, r in pst if r is not None),
+                                  detail={"note_stem": got["stems"][0].get("stem"), "set_aside": [a["note_stem"] for a in got["set_aside"]]})
+                return Ruling.abstain("no_one_note_stem", used=(box[-1].id,), note_stems=got.get("reason"))
+            j, prow = pst[0]
+            free = ((prow.detail or {}).get("free") if prow is not None else None)
+            two = _NST.way_of_two_stems_in_line((prow.detail or {}).get("heads") or (), ev.subject.to_key()) if free == "both" else None
+            if two is not None:
+                return Ruling(value=two, reason="two_stems_in_one_line", used=(box[-1].id, prow.id),
+                              detail={"note_stem": j.get("stem"), "free": free, "side": j.get("side"), "by": j.get("by")})
+            if free not in ("top", "bottom"):
+                return Ruling.abstain("note_stem_has_no_free_end", used=(box[-1].id,) + ((prow.id,) if prow is not None else ()),
+                                      note_stem=j.get("stem"))
+            return Ruling(value="up" if free == "top" else "down", reason="note_stem_free_end", used=(box[-1].id, prow.id),
+                          detail={"note_stem": j.get("stem"), "free": free, "side": j.get("side"), "by": j.get("by")})
     stems = ev.rows(Q.STEM, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
 
     # ROADMAP 2.306 r5 (flag `OMR_PAGE_STEMS`): where the page read this head's stem, its direction IS the page's answer (the engraving side the

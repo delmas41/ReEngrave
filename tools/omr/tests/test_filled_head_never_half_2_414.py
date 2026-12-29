@@ -37,7 +37,7 @@ FLAG = rhythm.FILLED_HEAD_NEVER_A_HALF_ENV
 def _verdict(fix, key, on):
     sub = Subject.from_key(key.split("|")[1])
     with mock.patch.dict(os.environ, {FLAG: "1" if on else "0"}):
-        log, _ = RR.rebuild_gather(fix[key])
+        log = _gather(fix[key]) if fix is F414 else RR.rebuild_gather(fix[key])[0]      # (a) reads no stem join; (b) does
         adjudicate.run(log)
     return log.verdict(Q.DURATION, sub)
 
@@ -50,11 +50,42 @@ def _w(fix, key, on):
     return _written(_verdict(fix, key, on))[2]
 
 
+def _gather(rec):
+    """The cell's GATHER rows. ROADMAP 2.687 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`): with move 2 on, a head's stem is the stem whose INK touches
+    it (`Q.NOTE_STEM_AT`, filed by GATHER's `note_stems`, move 1). These cells were gathered before move 1 from the pocket Litolff, which is not
+    read again (Sean 12-26), so the scene DECLARES the ink join's rows: each head's stem as the box join reads it on these same cells (the same
+    stem, the way its stem direction gives), never a stem of its own. Same expectation; only where the join is read from changes."""
+    from tools.omr.staged import note_stems as NST
+    from tools.omr.staged import record as R
+    from tools.omr.staged.record import Kind, READERS
+    log, _ = RR.rebuild_gather(rec)
+    if not NST.join_enabled():
+        return log
+    with mock.patch.dict(os.environ, {NST.ENV_JOIN: "0"}):
+        off, _ = RR.rebuild_gather(rec)
+        adjudicate.run(off)
+    for g in off.subjects(Kind.GLYPH):
+        hs = off.verdict(Q.HEAD_STEM, g)
+        if hs is None:
+            continue
+        sd = off.verdict(Q.STEM_DIRECTION, g)
+        way = sd.value if sd is not None and sd.outcome == Outcome.DECIDED else None
+        ids = [hs.value] if hs.outcome == Outcome.DECIDED else [c.value for c in (hs.candidates or ())] if hs.outcome == Outcome.NARROWED else []
+        ids = [i for i in ids if isinstance(i, str)]
+        if not ids:
+            log.abstain(g, Q.NOTE_STEM_AT, reader=READERS.NOTE_STEM_INK, frame="page", reason=R.ABSTAIN.NO_STEM_INK_AT_THE_HEAD, role="head")
+            continue
+        joins = [dict(stem=int(i.split(":")[-1]), side="left" if way == "down" else "right", by="touch", cell_stem=i, cell_stem_rows=[i],
+                      past_up=0.0 if way == "down" else 60.0, past_down=60.0 if way == "down" else 0.0, reach=1.0) for i in ids]
+        log.observe(g, Q.NOTE_STEM_AT, [j["stem"] for j in joins], reader=READERS.NOTE_STEM_INK, frame="page", role="head", joins=joins)
+    return log
+
+
 def _stem(fix, key, on):
     """The stem's written value (`Q.STEM_VALUE`; `share_stem_value` then writes it over the head's own duration)."""
     sub = Subject.from_key(key.split("|")[1])
     with mock.patch.dict(os.environ, {FLAG: "1" if on else "0"}):
-        log, _ = RR.rebuild_gather(fix[key])
+        log = _gather(fix[key])
         adjudicate.run(log)
     v = log.verdict(Q.STEM_VALUE, sub)
     return v.value.get("written") if v is not None and isinstance(v.value, dict) else None
@@ -108,7 +139,14 @@ class AGuessNeverOutvotesAFilledHead(unittest.TestCase):
     KEY = "litolff|glyph/1/0/9/6/0"          # print: page 1, bar 7, three black heads on a beam; written a half
 
     def test_control_fails_off(self):
-        self.assertEqual(_stem(F414, self.KEY, False), 2.0)
+        # the bug lived on the box join; ROADMAP 2.687 move 2 (the ink join, its rows declared in `_gather`) never reaches it -- there the stem's own
+        # beam already refuses the half with this flag off (`hollow_head_on_a_beamed_stem`): never a half, but no control. So the control is
+        # asked on the box join, and the ink join is held to "never a half" with the flag off too.
+        from tools.omr.staged import note_stems as NST
+        with mock.patch.dict(os.environ, {NST.ENV_JOIN: "0"}):
+            self.assertEqual(_stem(F414, self.KEY, False), 2.0)
+        with mock.patch.dict(os.environ, {NST.ENV_JOIN: "1"}):
+            self.assertNotEqual(_stem(F414, self.KEY, False), 2.0)
 
     def test_the_filled_head_keeps_its_own_value_on(self):
         self.assertEqual(_stem(F414, self.KEY, True), 0.5)

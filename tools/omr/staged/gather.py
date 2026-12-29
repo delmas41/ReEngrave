@@ -20724,6 +20724,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _far_chord_stem_walk.gather_far_chord_stem_walk(
                 log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "rgb", None),
                 {local[st.staff_index]: [float(v) for v in st.line_ys] for st in pws.staves if st.staff_index in local}, progress=progress)
+        # ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, built OFF: files nothing unset): every stem of the page read ONCE from its ink -- the heads
+        # its ink touches and how, its free end and what hangs there, the boxes drawn on its own ink -- and its ink claimed (owner `stem`). AFTER the
+        # page-wide pass (the heads are read and claimed, [3.4]; the barlines are claimed: a stroke on a barline's own column is the barline's).
+        from . import note_stems as _note_stems
+        _note_stems.gather_note_stems(log, pws, cells, local, progress=progress)
         # ⚠️ AFTER EVERYTHING, AND THAT IS A HARD EDGE OF ITS OWN. Two of the
         # ten position rows are PROMOTED off rows already on the record -- the
         # CV hairpins and the direction words, whose ink no detection carries

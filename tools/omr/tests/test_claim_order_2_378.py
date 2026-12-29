@@ -69,7 +69,7 @@ def test_the_plain_words_list_prints_every_claimant_and_every_gap(capsys):
 def test_names_are_unique_and_every_default_matches_its_flag():
     assert len(set(CO.NAMES)) == len(CO.NAMES)
     off = {c.name for c in CO.CLAIM_ORDER if not c.default_on}
-    assert off == {"claim_names", "page_stems", "page_beams"}      # 2.402: beam_ink landed ON 2026-12-10; 2.707: the two text claims ON since landing run 16
+    assert off == {"claim_names", "page_stems", "page_beams", "note_stems"}      # 2.402: beam_ink landed ON 2026-12-10; 2.707: the two text claims ON since landing run 16; 2.687 note_stems built OFF
     for c in CO.CLAIM_ORDER:
         if c.flag:
             assert CO.default_of(c.flag) == c.default_on, c.name
@@ -88,7 +88,8 @@ def test_a_the_derived_sequence_holds_the_readers_at_their_real_relative_positio
             "gather_text_meter_claims", "gather_clef_pagewide", "gather_claimed_register", "gather_key_signature_claim", "gather_key_object", "gather_key_change", "gather_clef_slot_claim",
             "gather_page_claims", "gather_text_word_echo_claims", "gather_page_claim_names", "gather_page_claim_boxes", "gather_page_tremolo", "gather_page_accidental_ink",
             "gather_not_a_note_first", "file_one_claims", "gather_page_stems", "gather_page_beams", "gather_beam_ink", "gather_page_arcs",
-            "gather_note_marks"]                       # ROADMAP 2.719: the last step, after every mark one of them could be mistaken for
+            "gather_note_marks",                                  # ROADMAP 2.719: the last step of the pass, after every mark one of them could be mistaken for
+            "gather_note_stems"]                                  # 2.687: the stems read once from their ink, after the page-wide pass
     assert got == want
 
 

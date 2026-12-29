@@ -136,9 +136,18 @@ class TestTheDriversPlanIsTheCallOrder:
         for c in CO.CLAIM_ORDER:                                                   # stage 6g: the arc and hairpin claims are on the driver too (as early steps); nothing is "left off"
             if c.reader in (CO.SETTLE, ""):
                 continue
-            assert c.reader in PP.CALLS, c.name
+            assert c.reader in PP.CALLS or c.reader in PP.AFTER_THE_PASS, c.name      # 2.687 r5: or a claim gather() files after the pass (below)
             if c.reads:
                 assert c.reads in PP.CALLS, (c.name, c.reads)                     # and the read each claim stands on (the slur trace, the wedge read)
+
+    def test_a_claim_after_the_pass_is_one_the_replay_re_runs_there(self):
+        """ROADMAP 2.687 round 5: a claim reader off the driver is one `gather()` calls after the pass (the replay's POST_PASS, pinned to the
+        call lines), never one left off. Fails when `AFTER_THE_PASS` names a reader the replay does not re-run after the pass, or one that
+        is also a step of the pass."""
+        from tools.omr.staged import claim_order_replay as COR
+        assert set(PP.AFTER_THE_PASS) <= set(COR.POST_PASS)
+        assert not set(PP.AFTER_THE_PASS) & set(PP.CALLS)
+        assert all(any(c.reader == r for c in CO.CLAIM_ORDER) for r in PP.AFTER_THE_PASS)
 
     def test_finds_stand_where_the_call_lines_have_them(self, monkeypatch):
         seq = _driver_order(False, monkeypatch)

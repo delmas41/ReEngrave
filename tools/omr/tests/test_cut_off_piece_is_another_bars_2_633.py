@@ -33,6 +33,9 @@ def _place(name, switch):
     # switch "0" = OFF; "1" = ON; None = unset, which since 2026-12-23 is ON
     counters = collections.Counter()
     with mock.patch.dict(os.environ, clear=False):
+        # this file tests the 2.633 rule ALONE: 2.687's own rule (`export._players_fill_the_bar`: each player's own notes fill the bar, so no note is missing)
+        # places some of these bars for another reason, so its switch is at 0 here.  What it does with them: `test_note_stems_round7_2687.py`
+        os.environ["OMR_HEAD_STEM_FROM_THE_NOTE_STEM"] = "0"
         if switch is None:
             os.environ.pop(FLAG, None)
         else:
