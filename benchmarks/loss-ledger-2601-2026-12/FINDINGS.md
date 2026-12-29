@@ -12989,11 +12989,11 @@ By round 1's causes: 18 + 6 + 1 + 7 + 3 (not a curve) + 35 = 70, the 35 being pi
 
 **A. The end is the note whose head the tip stands over (end one note off, 8: B 1, L 7).** The tip was read right in 6 of the 8; it is not Litolff's merged ink. The binder then chose the neighbour, or refused as "two columns".
 His 12-27 convention (*"Second note"*) misleads in one place: a short slur over two eighths whose tip drops into the gap before a note with a STACCATO DOT. There his slur ends on the earlier note, 9 of 9 (7 right, 2 lost, all L).
-Where a tip stands over one head, that note is his in 593 of 596 slur ends (`r2/an1.py`, by box). The 3 exceptions: 2 where one traced curve was matched to two staves (Litolff p3 bar 104, a dotted note), and row 35.
+Where a tip stands over one head, that note is his in 592 of 595 slur ends (`r2/an1.py`, by box). The 3 exceptions: 2 where one traced curve was matched to two staves (Litolff p3 bar 104, a dotted note), and row 35.
 
-1. Situation: B 0 lost, about 220 right; L 6 lost, about 117 right (337 written curves agree, both publishers).
+1. Situation: B 0 lost, 201 right; L 6 lost, 65 right (337 curves agree with today in all; the other 71 are not his slurs or have no answered bar).
 2. *"A slur ends on the note its tip stands over. Where the tip has not passed the middle of a note with its own staccato dot, it ends on the note before. Never where that leaves two neighbours of one pitch; never a curve with no bend; never an end that goes on in another curve."*
-3. Reads **6** (Litolff 46, 50, 54, 55, 58, 68), changes 0 right of 337, invents 0 (`r2/dryn2.py`, on the heads' own ink). It also moves one Brahms end (p4 bar 71, Bassoon) onto the stop his bar records.
+3. Reads **6** (Litolff 46, 50, 54, 55, 58, 68), changes 0 of his 266 right, invents 0 (`r2/dryn2.py`, on the heads' own ink). It also moves one Brahms end (p4 bar 71, Bassoon) onto the stop his bar records.
 
 This is not the dead "nearest note" rule of 2.702: it is silent when the tip is in a gap, except before the dot. Without the dot clause it changes 2 right slurs.
 Not reached: 61 (tip exactly between, 0.69 and 0.70 spaces: his own "we don't choose"), 35 (the tip stands over the first note, his bar says the second).
@@ -13052,7 +13052,7 @@ Tiles in `out/print/questions-1229b/` (not committed). In all seven Probe DZ's o
 
 ### 5. Still unexplained or unreached
 
-23 of the 70: the six above; 9 at the page edge is separate. 51, 56 (ledger lines traced as curves); 35, 61; 57 (only the middle traced, through a staff line and *ff*); 8, 28, 67; and the nine small ones.
+23 of the 70 (row 9 at the page edge and the seven questions are apart): the six above; 51, 56 (ledger lines traced as curves); 35, 61; 57 (only the middle traced, through a staff line and *ff*); 8, 28, 67; and the nine small ones.
 **Untried:** at a system end, letting the one end that has a note name the staff (10, 41); following a piece's bend through the mark that hides it (57; 2.595's trace through a crossing read 0 of 25).
 
 **Not checked.** The four rules were not run together, nor with 2.726's. `claim_readout ink` still cannot run on these records. Dots are read by box place. Rule D and the dot clause rest on Litolff alone.
