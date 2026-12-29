@@ -11,7 +11,7 @@ from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 from ..adjudicate import (Candidate, Checkable, Evidence, Mode, Ruling,
                           decision, is_relocated_copy)
 from ..record import ABSTAIN, Kind, Outcome, Q, Scope, Subject
-from .. import small_rules as _small_rules                # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default OFF)
+from .. import small_rules as _small_rules                # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON)
 from . import structure as _structure
 
 
@@ -2205,7 +2205,7 @@ def _near_miss_words(ev: Evidence, mine: str) -> List[Dict[str, Any]]:
     wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS,
            Q.SLOT_INDEX, Q.CLEF, Q.GLYPH_BOX, Q.CELL_BOX, Q.LETTER_MOLD_FILL,
            Q.GLYPH_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST),
-    # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default OFF): the last three name the notes at an "a 2" (`_part_words_by_the_line`)
+    # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON): the last three name the notes at an "a 2" (`_part_words_by_the_line`)
     # ROADMAP 2.710 (LETTER_MOLD_FILL: `_letter_mold_words`, switch OMR_LETTER_MOLDS_FILL)   # ROADMAP 2.602 r2 (CELL_BOX: a near-miss word never crosses its barline)       # ROADMAP 2.588 r2 (GLYPH_BOX: a window that holds a note); ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
     # ⚠️ The subjects are the cells `Q.DIRECTION_WORD` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
@@ -2689,7 +2689,7 @@ def _rests_the_whole_bar(ev: Evidence, cell: Subject, events: Sequence[Dict[str,
     scope=Kind.CELL,
     wants=(Q.DYNAMIC_IN_A_GAP, Q.DYNAMIC_PAGE_READ, Q.VOICES, Q.GLYPH_BOX, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST,
-           Q.DURATION),       # ROADMAP 2.721 (OMR_SMALL_PRINT_RULES, OFF): is the rest above read as a whole rest
+           Q.DURATION),       # ROADMAP 2.721 (OMR_SMALL_PRINT_RULES, ON): is the rest above read as a whole rest
     subjects_from=Q.DYNAMIC_IN_A_GAP,
     reasons=("every_gap_dynamic_stays_above", "a_part_comes_in_below", _small_rules.STAFF_ABOVE_RESTS_REASON),
     mode=Mode.ADDITIVE,

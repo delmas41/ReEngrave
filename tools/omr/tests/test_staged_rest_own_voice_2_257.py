@@ -174,8 +174,8 @@ class TestSizeRestAloneInItsVoice(_Env):
         self.assertIsNone(streams)
 
     def test_no_meter_in_force_is_unchanged(self):
-        # ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, default OFF) gives this rest its own voice without a meter: this holds what 2.257 does alone, so it
-        # runs with 2.721 off; 2.721's side is test_small_rules_2_721.py `test_with_no_meter_...`.
+        # ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, default ON since 2026-12-29) gives this rest its own voice without a meter: this holds what 2.257 does alone, so it
+        # runs with 2.721 explicitly OFF; 2.721's side is test_small_rules_2_721.py `test_with_no_meter_...`.
         events = [_chord(), _chord(), _chord(), _chord(), _hang_rest()]
         with unittest.mock.patch.dict(os.environ, {"OMR_SMALL_PRINT_RULES": "0"}):
             (_, streams), _ = self._size(events, judged=None)

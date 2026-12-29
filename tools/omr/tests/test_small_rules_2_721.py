@@ -1,4 +1,4 @@
-"""ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, default OFF): six small engraving rules, each with its never.
+"""ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, default ON since 2026-12-29): six small engraving rules, each with its never.
 
 Every bar here is REAL: a bar of Sean's answered pages (`data/hand-truth/bars`, cited by edition page and bar) or a bar of the same prints we looked at,
 said so where it is used. `data_small_rules_2721.json` holds the page rows of those bars, cut from the saved reads."""
@@ -45,14 +45,15 @@ def _ev(rows, glyph, quantity):
 
 # ── the switch ──────────────────────────────────────────────────────────
 
-def test_the_switch_is_off_unless_asked_and_can_name_one_rule(monkeypatch):
+def test_the_switch_is_on_unless_turned_off_and_can_name_one_rule(monkeypatch):
     monkeypatch.delenv(SR.ENV, raising=False)
-    assert not any(SR.on(r) for r in SR.RULES)
-    for v in ("", "0", "off"):
+    assert all(SR.on(r) for r in SR.RULES)
+    for v in ("", "1", "on"):
+        monkeypatch.setenv(SR.ENV, v)
+        assert all(SR.on(r) for r in SR.RULES), v
+    for v in ("0", "false", "no", " OFF "):
         monkeypatch.setenv(SR.ENV, v)
         assert not any(SR.on(r) for r in SR.RULES), v
-    monkeypatch.setenv(SR.ENV, "1")
-    assert all(SR.on(r) for r in SR.RULES)
     monkeypatch.setenv(SR.ENV, "fermata, rest_dot")
     assert [r for r in SR.RULES if SR.on(r)] == ["rest_dot", "fermata"]
     with pytest.raises(ValueError):

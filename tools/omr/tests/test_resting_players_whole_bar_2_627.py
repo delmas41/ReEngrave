@@ -73,8 +73,10 @@ def _line_and_side(glyph: str, on: bool, family_from_run: bool = False):
 class RestClaimIsTheRestsOwnInk(unittest.TestCase):
     LOST = ("glyph/5/1/0/8/4", "glyph/7/0/0/17/4")       # Litolff Flute 166 `D6/4 r/4 || R`, Flute 223 `D6/2 || R`
 
-    # ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, default OFF) reads the rest in these two tests' bars: his truth has a whole rest in each (Flute 166, 223, 284;
-    # Brahms p4 Contrabassoon 77). They hold what 2.627 does alone, so they run with 2.721 unset; its own controls are in test_small_rules_2_721.py.
+    # ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, default ON since 2026-12-29) also reads the rest in these bars. This test holds what 2.627 does when it is
+    # OFF, so it runs with 2.721 explicitly OFF; 2.721's own controls are in test_small_rules_2_721.py. (Its twin, "never ink another reader owns", was
+    # retired on landing run 20: its two cases, Litolff p9 Flute 284 and Brahms p4 Contrabassoon 77, are whole rests in his truth, and
+    # `test_a_block_the_page_claims_as_a_whole_rest_is_not_taken_by_a_bars_crop` asserts both readings, the old refusal with 2.721 off.)
     @mock.patch.dict(os.environ, {"OMR_SMALL_PRINT_RULES": "0"})
     def test_off_the_rests_own_claim_is_read_as_another_marks_ink(self):
         for g in self.LOST:
@@ -88,15 +90,6 @@ class RestClaimIsTheRestsOwnInk(unittest.TestCase):
             self.assertIsNotNone(got, (g, m))
             self.assertEqual(got.reason, "rest_hangs_from_own_line", g)
             self.assertEqual(m["side"], "hangs", g)
-
-    @mock.patch.dict(os.environ, {"OMR_SMALL_PRINT_RULES": "0"})
-    def test_never_ink_another_reader_owns(self):
-        """Flute 284 (a dynamic) and a Brahms block an arc owns: both blocks HANG, and both stay refused with the flag on."""
-        for g in ("glyph/9/0/0/10/8", "glyph/4/1/4/7/0"):
-            got, m = _line_and_side(g, on=True, family_from_run=True)
-            self.assertIsNone(got, g)
-            self.assertEqual(m.get("why"), "ink_owned_by:" + FX["ink"][g]["run_family"], g)
-            self.assertEqual(m.get("side"), "hangs", g)
 
     def test_never_another_owners_claim(self):
         """Only the page-box rest claim's owner becomes its family; a head, arc or clef claim keeps today's family exactly."""

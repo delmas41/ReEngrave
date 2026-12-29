@@ -83,7 +83,7 @@ from .record import Q, meter_at
 from . import staccato_ink as _staccato_ink        # ROADMAP 2.629 rule C (one printed dot written once)
 from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what this module files of every mark, bar and decision of its own (no byte of the file depends on it)
 from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default ON): a dynamic or word is written at the note it is printed with
-from . import small_rules as _small_rules           # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default OFF)
+from . import small_rules as _small_rules           # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON)
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
 
 
@@ -2317,7 +2317,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
     # would make the note-accounting control raise about a different family.
     fermatas_dropped = _place_fermatas(rec, runs)
     if _small_rules.on("fermata"):
-        _mark_missing_fermatas(rec, runs)                      # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default OFF)
+        _mark_missing_fermatas(rec, runs)                      # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON)
     ornaments_dropped = _place_ornaments(rec, runs)
     slash_tremolos = _place_slash_tremolos(rec, runs)          # ROADMAP 2.458 (flag OFF: nothing placed, the file is as before)
     note_marks = _place_note_marks(rec, runs)                  # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON; OFF: {} and nothing placed)

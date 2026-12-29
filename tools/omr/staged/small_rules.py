@@ -1,4 +1,4 @@
-"""ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, default OFF): small engraving rules Sean's answered pages almost never break, CONNECTED where the value is
+"""ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, default ON since 2026-12-29, landing run 20): small engraving rules Sean's answered pages almost never break, CONNECTED where the value is
 already decided. Pure rules and the switch only: this module reads no record and files no row. Counts below are his 13 answered pages (Litolff 1 2 3 5 7
 8 9, Brahms 1 4 5 14 19 25).
 
@@ -32,13 +32,15 @@ RULES = ("gap_dynamic", "beat_place", "rest_dot", "whole_rest", "fermata", "part
 
 
 def on(rule: str) -> bool:
-    """`OMR_SMALL_PRINT_RULES`, default OFF. `1/true/yes/on` = every rule; a comma list of rule names = only those (a dry run of one rule alone)."""
+    """`OMR_SMALL_PRINT_RULES`, default ON (deny-list: only `0/false/no/off` turns every rule off; unset and empty are ON). A comma list of rule names
+    turns only those on (a dry run of one rule alone)."""
     if rule not in RULES:
         raise ValueError("no small rule named %r" % (rule,))
     v = os.environ.get(ENV, "").strip().lower()
-    if v in ("", "0", "false", "no", "off"):
+    if v in ("0", "false", "no", "off"):
         return False
-    return v in ("1", "true", "yes", "on") or rule in {p.strip() for p in v.split(",")}
+    named = {p.strip() for p in v.split(",")} & set(RULES)
+    return rule in named if named else True
 
 
 # ── gap_dynamic ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
