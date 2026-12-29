@@ -8501,8 +8501,8 @@
     }
    },
    "events": "Bn3/8*4 || r/8 Bn2/8*3",
-   "marks": "Basso@0 p@0 cresc.@0",
-   "note": "'Basso' printed at the start: the staff divides, cello above, bass below; cresc. begins here and runs into bar 19",
+   "marks": "Basso@0 p@0.5 cresc.@0",
+   "note": "'Basso' printed at the start: the staff divides, cello above, bass below; cresc. begins here and runs into bar 19; p moved from beat 0 to 0.5 (the basses' first note, Sean 2026-12-29)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -8516,9 +8516,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
-    "sheets": "round2 bcbdba8c0",
+    "sheets": "large tile out/print/2715-r3/litolff_p1_bar18_basso_p.png (DECISIONS main 5dbb41bf1, manager session chat 2026-12-29)",
     "n": 99,
-    "said": "Tile 99 close. On the lower voice, the first note is an 8th note rest. All the rest of the notes are correct. The P is correct. It starts a crescendo, a C-R-E. The rest of it goes into the next bar. And it also says basso at the very beginning of it, implying that this line would now be divided between the cello up above and the contrabass below. So it needs to say basso, P, which it does, and then cres, C-R-E-S-C, and then just the 8th note on that first lower voice. But those stems should go in opposite directions because it is 2 voices, not 1 beam. It needs a beam above and a beam below."
+    "said": "Shown one large tile of the full-size print (page 1 bar 18) and asked where the \"p\" after \"Basso\" starts (the basses' first note, after their eighth rest, or the first beat of the bar) -- Sean: \"On the basses first note\". The p moves from beat 0 to 0.5; Basso and cresc. stay as he recorded them (tile 99, round2)."
    }
   },
   {
