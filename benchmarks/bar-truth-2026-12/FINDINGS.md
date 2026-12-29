@@ -553,3 +553,10 @@ no DECISIONS line yet). The pocket rows (tiles 5-7 of the first sheets) were one
 later answers -- `r/8 Ab5/8*3 || r/8 Ab5/8*3`, `F5/2~ || F5/2~`, `F5/2 || F5/2` -- and the full-size page is
 re-carried. Only these three bars changed on either printing. Their marks stay not judged: the ff under the
 first eighth of bar 22 and the fermata over bar 24 are the manager's look at the print, not his answer.
+
+## 2026-12-28 -- Brahms p4 Flute bar 75: the "a 2" belongs to the second note
+
+Sean, in the manager session's chat with the "a 2" boxed on the print (DECISIONS main d60410e3f): it says both
+players still play the one line where the writing goes from two voices to one, and *"It belongs over the second
+note"*. Tile 117 (batch-03) is replaced by a later answer that moves only that mark, `a2@0` -> `a2@1` (the F6);
+the notes and staccatos stand as he judged them on 12-17.
