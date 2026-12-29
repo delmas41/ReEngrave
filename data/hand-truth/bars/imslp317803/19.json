@@ -163,7 +163,7 @@
     ]
    },
    "events": "Ab5+Cb6/4 Gb5+Bb5/8 Ab5+Cb6/4.~",
-   "marks": "slur-stop@1 staccato@1 slur-start@1.5",
+   "marks": "slur-stop@1 slur-start@1.5",
    "note": "the last chord's Cb6: the reading has it; the old sheet (drawn before the tie-accidental fix f8b64ba6d) dropped the sign on a note struck again after a tied one",
    "kinds_complete": [
     "notes",
@@ -178,9 +178,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p19.jsonl",
-    "sheets": "batch-01 46c425fab",
+    "sheets": "manager session chat 2026-12-29, the twelve staccato places (pictures benchmarks/marks-by-ink-2719-2026-12/pictures/ on main; no DECISIONS line yet)",
     "n": 5,
-    "said": "Note. We have C natural, but I see a flat. Looks like a C flat."
+    "said": "Asked \"Should your recorded answers hold only the dots that are printed?\" (choices \"Only what's printed\" / \"Keep the missing dots: also record a dot where the music clearly wants one but the page doesn't show it\"), told it settles 12 places (six recorded but not printed coming out, six printed but not recorded going in) -- Sean: \"Only what is printed\". He saw this bar only in the count, not on a tile."
    }
   },
   {
