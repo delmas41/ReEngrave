@@ -369,7 +369,7 @@ A printed word in the music: legato, Allegro con brio.
 - **read by ADJUDICATE** (15): `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/text.py:_a_word_holds_it`, `adjudicators/text.py:_catalog_near_miss_words`, `adjudicators/text.py:_direction_of_the_bar`, `adjudicators/text.py:_ink_echo_words`, `adjudicators/text.py:_letter_mold_bar_reading` +7 more
 - **read by EVALUATE** (3): `consequences.py:_marking_words`, `consequences.py:_missed_rest_witness`, `rule pair_word_and_dynamic`
 - **read by INFER** (1): `infer rule gap_dynamic_to_the_part_coming_in`
-- **read by EXPORT** (3): `export.py:_other_mark_boxes`, `export.py:_place_direction_words`, `export.py:to_musicxml`
+- **read by EXPORT** (4): `export.py:_other_mark_boxes`, `export.py:_place_direction_words`, `export.py:_words_of_the_staff_below`, `export.py:to_musicxml`
 - **read by tools** (2): `mark_place.py:mark_extent`, `seen_not_written.py:_unwritten_marks`
 - **written** (declared): `<words>`: plain, blue when GUESSED, red when UNREAD.
 - **flags on its readers' paths** (as the code resolves them today): `gather.direction_text_enabled()=ON`, `page_pass.ledger_enabled()=ON`, `positions.positions_enabled()=OFF`
@@ -901,7 +901,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `direction` decided by: ADJUDICATE `adjudicators/text.py:adjudicate_direction`
 - `direction` read by EVALUATE: `rule pair_word_and_dynamic`
-- `direction` read by EXPORT: `export.py:_place_direction_words`, `export.py:to_musicxml`
+- `direction` read by EXPORT: `export.py:_place_direction_words`, `export.py:_words_of_the_staff_below`, `export.py:to_musicxml`
 - `direction` read by tools: `mark_place.py:mark_extent`
 - `direction` belongs to: `--mark word`
 
