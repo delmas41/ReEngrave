@@ -12485,3 +12485,45 @@ Clarinet 71's spare blue arc as before; Litolff p1 no move either way; Brahms p1
 two voice reasons were passed as a variable, now spelled out). The lane's tests ask for the old arm with `0`, so they hold under either default.
 NOTE FOR THE LANDING: a record gathered before this lane holds no note-stem rows, and with the join ON every head on it abstains `no_note_stem_row`. An old saved gather must have
 its stems filed first (`note_stems.file_page`, as `r6/arm4.py` does) or be gathered again; the case book too.
+
+### ROUND 6, PART 2 (2026-12-28 night): THE PAGE READS, AND FOUR CAUSES THEY SHOWED
+
+**CAUSE AND LESSON.** Three of the four causes are one: the page-wide pass had already read a mark from its own ink (a slur, a tremolo slash) and the later flag reader
+did not ask it, so it took that ink as the note's flag. LESSON: a reader that names what stands at a stem's tip must first ask who owns that ink ([3.4]). The two tremolo
+notes were found only because every bar of the cut was compared, not the judged answers alone.
+
+**THE PAGES, against Sean's bars** (merged tree of run 16, both arms of one code; scorer `bar_truth`, tiles `judged`). "Code A" = 72cdc8ac0, before the four fixes below.
+
+| page | arms | gained | right->wrong | right->gone | tiles moved off right |
+|---|---|---|---|---|---|
+| Litolff p1 | whole page, code A | 1 | 0 | 0 | 0 |
+| Brahms p14 | whole page, code A | 21 | 0 | 1: Bassoon 263 beat 0 (right by chance before; on the ledger) | 0 |
+| Brahms p19 | whole page, code A | 5 | 0 | 0 | 0 |
+| Brahms p25 | whole page, code A | 23 | 0 | 2 staccatos (Clarinet 473, Bassoon 472): both kept on the fixed code, bar cut | 0 |
+| Brahms p15 | bar cut, code A, then the fixed code less the slash fix | - | Cello 286 (his "dotted quarter") lost on code A, right again on the fixed code | 0 | 0 |
+
+Brahms p25 also: one tie at Flute 491, the page's last bar, unwritten->wrong (a one-page read has no next bar: the test's limit).
+
+**THE FOUR FIXES** (all inside the lane's switches, OFF; each with its real case, a control that fails without it, and its nevers):
+- P `note_ink._free_end_past_a_box_on_a_head_and_its_flag`: a tall box over a head AND its flag does not hide the stem's free end (p25 Bassoon 472). Fires on 5 stems of 18 pages; all 5 agree with the print.
+- Q `note_stems.way_beside_a_sign_leg`: where a sign's leg and the stem leave the head the same way, the way is that way whichever is the stem (p25 Clarinet 473). 23 heads on
+  18 pages, all "down": 22 are down-stemmed notes on the print; the other (p14 `0/0/0/50`) is a letter of an ff boxed as a head.
+- R `note_stems.curve_at_the_flag`: a slur the page read, starting at the stem where the "flag" is rooted, with only a stub of it beside the stem, is no flag (p15 Cello 286).
+  Fires 12 times on 18 pages (Brahms p15 6, p16 5, p21 1; Litolff 0), all 12 slurs on the print. First two wordings were wrong and the dry run caught them: "passes the flag's rows" took 4 real flags on p19 and 8 on
+  p1; "starts at the flag's root" still took 5 on p1, 2 on p4, 3 on p21. What separates them is how far the ink stands out from the stem: slurs 0.29-0.55 spaces, those real flags
+  0.86-1.28. `CURVE_STUB_SP` 0.7, measured on Breitkopf only, so it says "cannot tell", never a value ([4.7]).
+- S `note_stems.slash_at_the_flag`: a tremolo slash the page claimed, crossing this stem on the "flag's" rows, is no flag (p15 Violin 302 and 303: dotted quarters written dotted eighths by
+  this lane, right on main). No number. Fires 3 times on the 18 pages (Brahms p15 twice, Litolff p9 once, a half note with a slash), all 3 slashes on the print.
+All crop looks here are OURS, not Sean's.
+
+**BETTER ON THE PRINT BEYOND HIS ANSWERS** (p15 bar cut): Contrabassoon 299, 303, 305 and Cello 299, 303 are dotted quarters again; main writes them dotted eighths from the same slur starts.
+STILL WRONG IN BOTH ARMS: Contrabass 303 (dotted eighth for a dotted quarter): the lane's tip says "cannot tell" and the older flag count still answers. For the ledger / 2.714.
+
+**INK OR BOX.** Stem place, length and free end: ink. Head on the stem: ink touching ink; the box only says where to look. Flag: ink. Slur and slash: the page-wide pass's own traced ink. Direction: ink.
+
+**TESTS on the final code** (0b62652d3): the wide set 4126 passed, 4 skipped, three times: unset, ON, and with the three switches ON by default (the prepared patch, not on the branch);
+`staged.check` 254 all three ways, the same as main.
+
+**NOT CHECKED.** (1) No fresh GATHER with everything ON: Brahms p1 and p5 were planned; the pairing with 2.698 (ON by default now) is untested, every read above files its stems onto a saved
+gather. (2) The slash fix has a real-case test and a dry run, no page read after it. (3) Brahms p14, p19 and Litolff p1 were not read again on the fixed code: P, R and S fire nowhere on them, Q gives a way to 7,
+1 and 0 heads. (4) Brahms p18 and p21 were not read; p16 only unset.
