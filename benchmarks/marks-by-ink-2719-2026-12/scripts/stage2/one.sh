@@ -11,4 +11,4 @@ python3 $L/arm.py $pl $f $p $S/$pl.p$p.slice.json.gz $L/arms $arm $sw > $L/log.$
 # both arms there: score, then drop the two mini-records (coordinator, 2026-12-28)
 if [ "$arm" = on ] || [ "$arm" = base ]; then o=on; [ "$arm" = on ] && o=base
   if [ -s $L/arms/$pl.p$p.$arm.nm.json ] && [ -s $L/arms/$pl.p$p.$o.nm.json ] && [ -s $L/arms/$pl.p$p.$o.symbols.json ] && mkdir $L/tidy.$pl.$p.d 2>/dev/null; then
-    cd /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-af6bf10a8e1ff65b1; python3 $L/score.py $pl:$p > $L/truth/score.$pl.p$p.txt 2>&1; $L/tidy.sh $pl $p base on; rmdir $L/tidy.$pl.$p.d; fi; fi
+    cd /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-af6bf10a8e1ff65b1; PYTHONPATH=$PWD python3 $L/score.py $pl:$p > $L/truth/score.$pl.p$p.txt 2>&1; $L/tidy.sh $pl $p base on; rmdir $L/tidy.$pl.$p.d; fi; fi
