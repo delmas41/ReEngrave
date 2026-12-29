@@ -16872,6 +16872,61 @@ def gather_letter_mold_players(log: Log, state: Any, *, progress: bool = False) 
     return filed
 
 
+def gather_page_word_fills(log: Log, state: Any, molds: Any, *, progress: bool = False) -> int:
+    """ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF), AFTER the page loop: the score's own sure words, of every page of this
+    gather call, are the patterns that find the rest (`page_words.guessed_words`, its nevers there). One `Q.LETTER_MOLD_FILL` row of kind `word` per word
+    on its SYSTEM, read at ADJUDICATE by `adjudicators/text._letter_mold_words` as 2.710's are: GUESSED, written blue, claiming nothing. A place where the
+    reader spells another word, or another letter stands against the fit, is abstained with its `why`. BEFORE `gather_letter_mold_fills`, whose looks
+    (`molds`) are told these places are read, so one printed word is filled once. PATH: STAGED GATHER. Returns the number of words observed."""
+    from . import letter_molds as LM
+    from . import page_words as PW
+    if not PW.enabled() or state is None or not state.pages:
+        return 0
+    cs = PW.copies(state.pages)
+    pats, printed = PW.patterns(cs), PW.printed_forms(cs)
+    n_copies = {k: max(n for q, _m, n in pats if q == k) for k in {q for q, _m, _n in pats}}
+    looks = {lk.page: lk for lk in (molds.pages if molds is not None else ())}
+    filed = 0
+    for look in state.pages:
+        if not look.staves:
+            continue
+        p, sp = look.page, look.staves[0].sp
+        words, refused = PW.guessed_words(look, pats, printed)
+        read = looks[p].unpack("read") if p in looks else None
+        for w in words:
+            own = PW.owner_of(w, look.staves)
+            if own is None:
+                continue
+            at, why_staff = own[0], None
+            if _word_admission.basso_enabled() and all(k in _word_admission.LOWEST_STAFF_NAMES for k in w.words):
+                system = next(s.system for s in look.staves if s.index == at)
+                at, why_staff = [s.index for s in look.staves if s.system == system][-1], "basso_names_the_lowest_staff"
+            key, m = look.keys.get(at), PW.bar_of(w, look, at)
+            if key is None or m is None:
+                continue
+            log.observe(R.system(p, key[0]), Q.LETTER_MOLD_FILL, w.text, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, standing="GUESSED",
+                        why_guessed="read by its shape against this score's own copies, not by its spelling", kind="word", mold="word:" + " ".join(w.words),
+                        copies=min((n_copies.get(k, 0) for k in w.words), default=0), owner=R.cell(p, key[0], key[1], m).to_key(), staff=[key[0], key[1]],
+                        bbox_page_px=[float(v) for v in w.box], place_by=w.place_by, placement=own[1], R=w.fit, how=w.how, read_as=w.read_as,
+                        space_page_px=sp, source=PW.SOURCE, **({"why_staff": why_staff} if why_staff else {}))
+            filed += 1
+            if read is not None:
+                x0, y0, x1, y1 = (int(round(v)) for v in w.box)
+                read[max(0, y0 - 2):y1 + 2, max(0, x0 - 2):x1 + 2] = True
+        if read is not None and words:
+            looks[p].read_bits = LM.pack(read & looks[p].unpack("ink"))
+        for q in refused:
+            y = (q["b"][1] + q["b"][3]) / 2.0
+            near = min(look.staves, key=lambda s: abs((s.top + s.bottom) / 2.0 - y))
+            if near.index in look.keys:
+                log.abstain(R.system(p, look.keys[near.index][0]), Q.LETTER_MOLD_FILL, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, reason=ABSTAIN.OUT_OF_SCOPE,
+                            kind="word", why=q["why"], text=printed.get(q["k"], q["k"]), bbox_page_px=[round(float(v), 1) for v in q["b"]], R=q["fit"],
+                            spelled=q.get("spelled"), source=PW.SOURCE)
+        if progress:
+            print(f"  gather page words p{p}: {len(look.sure)} sure, {len(words)} by their shape, {len(refused)} refused")
+    return filed
+
+
 def _lm_letter(value: Any) -> str:
     """ROADMAP 2.710: the letter a detector dynamic-letter class names (`dynamicP` -> `p`); '' for anything else."""
     v = str(value[0] if isinstance(value, (list, tuple)) and value else value or "")
@@ -19627,9 +19682,14 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
     involved. A letter needs `Q.GLYPH_OWNER` because it arrives through a
     per-measure cell whose padding reaches into the neighbour; a direction
     word never does.
+
+    ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF): with it ON none of the reader above runs. The words are read off
+    the untouched page (`page_words.for_gather`; its module doc is the rule), and only what is filed, and the four states, are this function's.
     """
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     page_sub = R.page(p)
+    from . import page_words as _page_words
+    _off_the_page = _page_words.enabled()                      # ROADMAP 2.722
 
     try:
         from .. import direction_text as DT
@@ -19656,7 +19716,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
 
     page_dict = _direction_page_dict(pws, cells, local, detections)
     from . import hairpin_reach as _hairpin_reach
-    if _hairpin_reach.enabled():
+    if _hairpin_reach.enabled() and not _off_the_page:         # 2.722: nothing is erased before the words are read
         # ROADMAP 2.254 r2 (flag OMR_HAIRPIN_REACH): a hairpin the CV reach reader read (and claimed, `gather_hairpin_claim`) is page-wide ink
         # claimed BEFORE the words are read; its arms are erased from the word reader's mask as every detection is, so the OCR neither reads
         # them as a letter ('a dim', Brahms p8) nor grows its box over them.
@@ -19670,8 +19730,14 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
 
     try:
         dt_ink: Dict[str, Any] = {}      # ROADMAP 2.220c: handed to read_directions below, which would rebuild it
-        candidates = DT.find_candidates(pws, page_dict, refine_boxes=True, _ink_out=dt_ink)
-        readers = DT.default_readers(pws.page)
+        if _off_the_page:
+            readers = [(n, None) for n in _page_words.readers_available()]
+            candidates, _pw_found, _pw_info, _pw_look = (
+                _page_words.for_gather(pws, page_dict, key_of_page_staff, _direction_lexicon_scope(log, roster, work_id)) if readers else ([], [], {}, None))
+            pws.page_words_look = _pw_look                     # read again after the page loop (`gather_page_word_fills`)
+        else:
+            candidates = DT.find_candidates(pws, page_dict, refine_boxes=True, _ink_out=dt_ink)
+            readers = DT.default_readers(pws.page)
     except Exception as exc:                                  # noqa: BLE001
         log.abstain(page_sub, Q.DIRECTION_WORD, reader=READERS.SURYA,
                     frame=FRAME_PAGE, reason=ABSTAIN.READER_UNAVAILABLE,
@@ -19707,10 +19773,13 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
 
     scope = _direction_lexicon_scope(log, roster, work_id)
     try:
-        found, info = DT.read_directions(pws, page_dict, readers=readers,
-                                         scan_order=True,
-                                         lexicon_scope=scope,
-                                         candidates=candidates, ink=dt_ink)
+        if _off_the_page:
+            found, info = _pw_found, _pw_info
+        else:
+            found, info = DT.read_directions(pws, page_dict, readers=readers,
+                                             scan_order=True,
+                                             lexicon_scope=scope,
+                                             candidates=candidates, ink=dt_ink)
     except Exception as exc:                                  # noqa: BLE001
         log.abstain(page_sub, Q.DIRECTION_WORD, reader=READERS.SURYA,
                     frame=FRAME_PAGE, reason=ABSTAIN.READER_UNAVAILABLE,
@@ -19790,7 +19859,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             # split is recoverable. ⚠️ Making it per-crop means returning the
             # per-rung readings from `read_directions`, which is a change to
             # the reader and is NOT a wiring change.
-            log.abstain(g, Q.DIRECTION_WORD, reader=READERS.SURYA,
+            log.abstain(g, Q.DIRECTION_WORD, reader=READERS.PAGE_WORDS if _off_the_page else READERS.SURYA,
                         frame=FRAME_PAGE, reason=ABSTAIN.NO_READING,
                         page_n_read=n_read,
                         page_n_candidates=len(candidates),
@@ -19802,8 +19871,15 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         # ROADMAP 2.602 r2 (flag OMR_WORD_NEAR_MISS_CATALOG, ON since 2026-12-19): the languages this score's words are read in, for the catalog near miss.
                         **({"scope_languages": (sorted(scope.languages) if scope is not None and scope.languages is not None else None)}
                            if _word_near_miss.catalog_near_miss_enabled() else {}),
+                        # ROADMAP 2.722: what the reader saw there. Not `readings`: a misspelling is a word only where its shape agrees, and the near-spelling rules
+                        # of ADJUDICATE (2.588, 2.602) read `readings` on spelling alone.
+                        **({"page_readings": list(info["page_readings"].get(ci, ()))} if _off_the_page else {}),
                         **shared)
             continue
+        if _off_the_page:
+            shared["place_by"] = info["place_by"].get(ci)
+            if ci in info["letters"]:
+                shared["ink_boxes"] = info["letters"][ci]      # other ink stands in the word's box: it claims its letters' own pieces, never the box
         if hits and page_dict.get("erase_ink"):
             # ROADMAP 2.254 r3 (flag OMR_HAIRPIN_REACH; `erase_ink` is only filled under it): where a hairpin read runs through the OCR box,
             # the word READ its own ink only -- `ink_boxes`, the box cut round the hairpin's arms (`hairpin_reach.word_ink_boxes`).
@@ -19820,6 +19896,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             _echoes = _word_ink_echoes(pws, page_dict, cand, d, key_of_page_staff, p, _echo_state) \
                 if _word_near_miss.echoes_wanted() else None   # the echo, and the two copies confirmed by the same ink test
             reader = (READERS.TESSERACT if d.reader == "tesseract"
+                      else READERS.APPLE_TEXT if d.reader == "apple"
                       else READERS.SURYA)
             log.observe(g, Q.DIRECTION_WORD, d.text, reader=reader,
                         frame=FRAME_PAGE,
@@ -20290,6 +20367,9 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
     _deferred_owners: List[Any] = []         # ROADMAP 2.240 step 3: page owners waiting for their pages' far-head readings
     from . import letter_molds as _letter_molds_mod
     _letter_molds = _letter_molds_mod.LetterMoldState() if _letter_molds_mod.active() else None     # ROADMAP 2.710: the copies and looks pooled over the pages
+
+    from . import page_words as _page_words_mod
+    _page_words_state = _page_words_mod.State()                 # ROADMAP 2.722: the pages' sure words, pooled into patterns after the last page
 
     for pws, cells in pws_and_cells:
         # ⚠️ EXTERNAL FACTS FIRST. Not an ordering preference: anything
@@ -20805,10 +20885,13 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER every claim reader of the page -- this page's clean copies of each read dynamic and word,
         # and its look (ink, the ink its claim rows hold, the readings' places) for the fill after the page loop. Files nothing.
         gather_letter_mold_page(log, int(getattr(pws.page, "page_index", 0)), _lm_gray(pws), _letter_molds, progress=progress)
+        if getattr(pws, "page_words_look", None) is not None:      # ROADMAP 2.722 (switch OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE, default OFF): kept for the fills after the last page
+            _page_words_state.pages.append(pws.page_words_look)
         _positions.gather_family_positions(log, pws, cells, local, detections)
 
     finish_far_head_ledger_positions(log, far_head_state)
     # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER the page loop -- the molds from every page's clean copies, fitted where the readers wrote nothing.
+    gather_page_word_fills(log, _page_words_state, _letter_molds, progress=progress)      # ROADMAP 2.722 (default OFF): BEFORE the mold fills, so a word is filled once
     gather_letter_mold_fills(log, _letter_molds, progress=progress)
     gather_letter_mold_players(log, _letter_molds, progress=progress)     # its own switch OMR_LETTER_MOLDS_TWO_PLAYERS (ON since landing run 16): "a 2"
     if _deferred_owners:
