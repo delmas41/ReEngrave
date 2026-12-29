@@ -5674,8 +5674,8 @@
     ]
    },
    "events": "C5+En5/4 r/8 r/4 r/8",
-   "marks": "p@0 dim.@1.5",
-   "note": null,
+   "marks": "p@0",
+   "note": "dim.@1.5 removed: the dim. between Oboe and Clarinet is the Clarinets' (from his words on the Clarinet dim.; its removal from the Oboe was told to him and not objected to, not said by him)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -5689,11 +5689,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p25.jsonl",
-    "sheets": "batch-03 cbdeecaad",
+    "sheets": "manager session chat 2026-12-29, the dynamics between the woodwind staves at bar 490 (no DECISIONS line yet)",
     "n": 111,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "Asked about the \"dim.\" printed between Clarinet and Bassoon -- Sean: \"It belongs to the upper voice of the bassoon. The lower voice only has the P dynamic and doesn't need the diminuendo. But the upper voice does. The clarinets have one above it that belong to both voices because they work together in thirds. So even though there's two notes, they're really functioning as one unit. So the dynamic above them belongs to both.\" So the \"dim.\" printed between Oboe and Clarinet is the Clarinets'. He was told it would come off the Oboe unless he said otherwise, and did not object, but did not say so in his own words. Then asked whose the \"p\" beside it is -- Sean: \"Oboe only\". The Oboe keeps p@0 and loses dim.@1.5."
+   }
   },
   {
    "place": {
