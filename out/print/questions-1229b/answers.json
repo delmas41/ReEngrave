@@ -20,5 +20,16 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe DY, ROADMAP 2.723"
+ },
+ {
+  "n": 3,
+  "date": "2026-12-29",
+  "tile": "1_brahms_p4_oboe_bar73.png",
+  "asked": "Brahms p4, Oboe, bar 73 into 74: does the boxed slur start on the E-natural right after the first quarter, or on the last eighth of the bar? Your bar has the last eighth; our file the E-natural.",
+  "sean": "On the E Nat",
+  "means": "Oboe bar 73: the slur's start moves from the last eighth (beat 2.5) to the E-natural (beat 1) in the bar truth, Brahms p4",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
  }
 ]
