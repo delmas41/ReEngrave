@@ -11303,6 +11303,7 @@ Litolff p14 unset vs ON, tiles moved 0 (`$S/r5/merged/`). BRAHMS p14: 20 gained,
   writes D4 at 0 and the later notes on their beats; the first chord's B3 was never boxed (GATHER). For the ledger.
 HORN 78 (Brahms p4): Sean 2026-12-28, "C octaves": C3+C4, so the C3 written ON is right (truth corrected on main, c1ac230c4). His Litolff p1 Flutes 22-24 are two voices in unison
 (fc47ef093): re-score p1 and p4 with those truths.
+N and O on a small cut of p14 (7 columns, every staff): the three bars put right, no other bar changed; full page owed.
 HANDOVER for the agent that finishes: `$S/r5/HANDOVER.md`.
 
 At the end delete `$S/r5/` code-frozen, main-tree, jr/keep.
