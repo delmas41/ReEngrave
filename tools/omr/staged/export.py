@@ -12294,29 +12294,108 @@ def _players_fill_the_bar(items: Sequence[Tuple[Dict[str, Any], Optional[int]]],
     return True
 
 
+#: ROADMAP 2.724 (a). THE RULE, as a musician says it: where the only thing in the way of the second player's line is a length we GUESSED, and with
+#: that guess each player's line fills the bar exactly, the second player's notes are written, in blue. Sean 2026-12-29, shown Litolff p3 Clarinets
+#: bar 110 and asked "Yes, in blue" or "No, leave them out, as we do now": "Yes".
+#: NEVER where a length was not read at all; never where a player's line comes out short or long; never plain; never a length chosen here (the
+#: guess stands on the note already, with its candidates); never a read note moved.
+SECOND_PLAYER_OVER_A_GUESSED_LENGTH_ENV = "OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH"
+SECOND_PLAYER_OVER_A_GUESSED_LENGTH_RULE = "second_player_over_a_guessed_length"
+
+
+def second_player_over_a_guessed_length_enabled() -> bool:
+    """ROADMAP 2.724 (a), `OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH`, default OFF (only 1/true/yes/on enables)."""
+    return os.environ.get(SECOND_PLAYER_OVER_A_GUESSED_LENGTH_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _length_guesses(e: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Every guess standing on this mark's LENGTH (a rest's, or any of its heads'), first guesses and `also` alike."""
+    marks = [e.get("rest") or {}] if e.get("kind") == "rest" else list(e.get("noteheads") or ())
+    gs = [g for m in marks if m.get("guess") for g in [m["guess"], *(m["guess"].get("also") or ())]]
+    return [g for g in gs if isinstance(g, dict) and g.get("quantity") == Q.DURATION]
+
+
+def _every_length_read_or_guessed(items: Sequence[Tuple[Dict[str, Any], Optional[int]]]) -> bool:
+    """True where each mark's length is READ, or GUESSED upstream with the candidates it was chosen from. A note standing beside one whose value
+    nobody read (`unread_mate_beside`), a mark with no length, or a guess that names no candidates is not that."""
+    for e, _v in items:
+        if e.get("unread_mate_beside") or not e.get("duration_beats"):
+            return False
+        gs = _length_guesses(e)
+        if not _event_duration_certain(e) and not (gs and all(g.get("candidates") for g in gs)):
+            return False
+    return True
+
+
+def _copies_come_out_blue(divisions: int) -> bool:
+    """Does the writer of a second player's not-printed note keep the guess put on it? Asked of the writer itself, so that no such note can be
+    written plain: `_unison_copy_lines` drops every guess today (`_UNISON_COPY_HEAD_KEYS`), and until it keeps `ev["guess"]` a bar that needs
+    one is left as it is."""
+    of = {"kind": "chord", "x_position": 0.0, "noteheads": [{"pitch": "C4", "duration_beats": 1.0, "duration_type": "quarter", "dots": 0}]}
+    ev = _unison_copy_event(of, divisions, 0.0, divisions)
+    ev["guess"] = {"rule": SECOND_PLAYER_OVER_A_GUESSED_LENGTH_RULE, "quantity": Q.DURATION, "candidates": []}
+    sink, _COLUMN["bar"] = _COLUMN["bar"], None          # asked, not written: the witness pass (2.630) must not see it
+    try:
+        return GUESS_COLOR in "".join(_unison_copy_lines(ev, divisions, 2))
+    finally:
+        _COLUMN["bar"] = sink
+
+
+def _second_player_in_blue(placed: List[List[Dict[str, Any]]], items: Sequence[Tuple[Dict[str, Any], Optional[int]]],
+                           divisions: int) -> Optional[str]:
+    """`placed` rests on a guessed length: put the guess on each note carried for the second player, or say why the bar is not written so.
+    A `<forward>` is a stretch of one player's time nobody accounts for, so his line does not fill the bar -- except the one that carries a lone
+    mark speaking for both players across a staff whose instrument is not known or has one player (`unison_left`)."""
+    made = [e for st in placed for e in st if e.get("kind") in _NOT_A_PRINTED_MARK]
+    if any(e["kind"] == FORWARD_KIND and not e.get("unison_left") for e in made):
+        return "a_players_line_comes_out_short"
+    if made and not _copies_come_out_blue(divisions):
+        return "its_copy_would_be_written_plain"
+    guessed = [e for e, _v in items if not _event_duration_certain(e)]
+    for c in made:
+        if c["kind"] != UNISON_COPY_KIND:
+            continue
+        on = [c["of"]] if any(c["of"] is e for e in guessed) else guessed
+        g = _length_guesses(on[0])[0]
+        c["guess"] = {"stage": "EXPORT", "rule": SECOND_PLAYER_OVER_A_GUESSED_LENGTH_RULE, "quantity": Q.DURATION,
+                      "candidates": [dict(x) if isinstance(x, dict) else x for x in g["candidates"]], "chosen": g.get("chosen"),
+                      "rests_on": [k for e in on for k in _glyphs_of_events([e])]}
+    return None
+
+
 def _place_items_in_time(items: List[Tuple[Dict[str, Any], Optional[int]]], judged: Optional[Dict[str, Any]], divisions: int,
                          unplaced: Sequence[Any], counters, family: Optional[str] = None) -> Optional[List[List[Dict[str, Any]]]]:
     """`_place_voices_in_time`'s guards, walk and counters over (event, voice) items (voice None = a rest, or under ROADMAP 2.439 a note
     whose player the page does not name -- it takes the voice that is free at its place). Same refusals, same counters.
-    ROADMAP 2.633 (`OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`): a refusal cut by the strip's edge is not a glyph of this bar (see above)."""
+    ROADMAP 2.633 (`OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`): a refusal cut by the strip's edge is not a glyph of this bar (see above).
+    ROADMAP 2.724 (`OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH`): a length guessed upstream no longer stops a bar both players' lines then fill."""
     want_q = _bar_quarters(judged)
     if want_q is None:
         return None
     why = None
+    over_a_guess = False
     want = int(round(want_q * divisions))
     unplaced, _cut_off = _glyphs_of_this_bar_not_written(unplaced)
     if unplaced and not _players_fill_the_bar(items, want, divisions, unplaced, family):
         why = "a_glyph_of_the_bar_was_not_written"
-    elif not all(_event_duration_certain(e) for e, _v in items):
+    elif (over_a_guess := not all(_event_duration_certain(e) for e, _v in items)) and not (
+            second_player_over_a_guessed_length_enabled() and _every_length_read_or_guessed(items)):
         why = "a_value_was_not_read"
     elif any(e.get("kind") == "rest" and ((e.get("rest") or {}).get("class") == "restWhole"
                                           or (e.get("rest") or {}).get("measure_rest")) for e, _v in items):
         why = "a_whole_rest_beside_notes"
     if why is None:
         placed = _place_columns(items, want, divisions, keep_unison=unison_kept_for_both_enabled(), family=family)
+        refused = _second_player_in_blue(placed, items, divisions) if over_a_guess and not isinstance(placed, str) else None
+        if refused:
+            counters["two_voice_bars_over_a_guessed_length_left_" + refused] += 1
         if isinstance(placed, str):
             why = placed
+        elif refused:
+            why = "a_value_was_not_read"
         else:
+            if over_a_guess:
+                counters["two_voice_bars_placed_over_a_guessed_length"] += 1
             counters["two_voice_bars_placed_in_time"] += 1
             if _cut_off:                                        # ROADMAP 2.633: counted, never silent -- a bar placed past a cut-off piece
                 counters["two_voice_bars_placed_past_a_cut_off_piece"] += 1
