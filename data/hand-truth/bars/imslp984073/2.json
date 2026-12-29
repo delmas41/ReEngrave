@@ -261,8 +261,8 @@
     ]
    },
    "events": "F5/2 || F5/2",
-   "marks": null,
-   "note": "two flutes in unison, each tied from bar 23",
+   "marks": "fermata@0",
+   "note": "two flutes in unison, each tied from bar 23; fermata over the note (Sean 2026-12-29)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -271,13 +271,14 @@
     "dots",
     "ties",
     "accidentals_in_force",
-    "stem_slash"
+    "stem_slash",
+    "marks"
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
-    "sheets": "full-size print page 1 (manager session chat 2026-12-28, relayed to the bar-truth session; no DECISIONS line yet)",
+    "sheets": "large tile q2_fermata_bar_24.png of the full-size print (manager session out/print/questions-1229, answer 2, 2026-12-29; no DECISIONS line yet)",
     "n": 7,
-    "said": "Shown the full-size print and asked \"Should I have the Flutes in bars 22-24 corrected to two voices in unison, like the Oboes and Clarinets?\" (choices \"Yes, correct them\" / \"No, one voice\") -- Sean: \"Yes\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it."
+    "said": "Shown the full-size print, bars 22-25, with the fermata over the Flutes boxed, and asked \"Litolff page 1, bar 24. Should I add the fermata in the red box to the Flutes? Yes, add it / No\" -- Sean: \"Yes\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it."
    }
   },
   {
