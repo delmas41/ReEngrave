@@ -231,7 +231,7 @@ replay through all five stages is what shows it.
 | stage | what | value from |
 |---|---|---|
 | GATHER | `note_mark_ink.gather_note_marks`, last step of the page-wide pass: files `Q.NOTE_MARK` (one row per mark, one per refused look-alike with its reason, one census) and claims the mark's page strokes, surest first | ink |
-| ADJUDICATE | `adjudicate_note_mark_binding`, one verdict per page: each mark to one note, never a head another decision refused, never two of one kind on a note | ink to ink |
+| ADJUDICATE | `adjudicate_note_mark_binding`, one verdict per page: each mark to one note, never a head another decision refused, never two of one kind on a note, never another staff's note because its own was refused | ink to ink |
 | EXPORT | `_place_note_marks`; a doubtful mark is blue on the mark itself, its candidates with it; a mark with no written note gets a red word at its spot; `note_mark_balance` | the decision |
 
 **Doubtful, so blue.** A trill whose letters fit between .70 and .82 with a wavy line after it (the best false one with a
@@ -267,16 +267,58 @@ being taken for a lengthening dot.
 | noteheads | the head's own ink; the box, cut to its ink, only where the head-ink reader read no single head |
 | clefs, time signatures, words, dynamics | the ink their claims hold; the box where no claim holds ink |
 
-What is still a box, per page (census rows): heads 22 to 50 of 489 to 939 on Litolff; areas 0 to 9 of 46 to 142, and 47 of
-149 on Litolff p7.
+What is still a box, per page (census rows): Litolff heads 22 to 50 of 489 to 939, areas 0 to 9 of 46 to 142 and 47 of 149 on
+p7. Brahms p1, 4, 5, 14: heads 93 to 155 of 826 to 1,109; areas 17 of 140, 8 of 130, 0 of 65, 36 of 116.
 
 ## The nevers, each on real ink
 
-`tools/omr/tests/test_note_marks_by_ink_2719.py`, 77 tests on 59 pieces of his plates (one bit a pixel). For each never the
+`tools/omr/tests/test_note_marks_by_ink_2719.py`, 84 tests on 61 pieces of his plates (one bit a pixel). For each never the
 look-alike is refused, and with that never switched off the reader takes it for a mark, so each control can fail. In 42 pages
 these acted ALONE (the only thing refusing the place): end of a slur 97, dot of a fermata 48, part of a letter 46, swelling of
 a line 23, full stop 20, dot of an i 7, joined to other ink 4, a lengthening dot 1. The lengthening dot is Brahms p26, a page Sean has
 NOT judged: the half note's dot over the head of the next note, our look.
+
+## One accent between two staves
+
+Sean, 2026-12-29: Brahms p5 bar 89 *"No wait. It is violin 2"*; bars 84 and 85 *"Trumpets"*. With p4 bar 60 (his truth: the
+cello) the four go to the upper staff three times and to the lower once, so neither "upper" nor "below" is the rule.
+
+**Cause of our wrong answer at bar 89.** Two things we had added: an allowance for a slur that starts at the accent's point, and
+a tie-break to the staff below. Both are gone.
+
+Counted alone, on every accent, dot and wedge of his 13 pages with a note on both sides (66 accents, 42 dots or wedges). "Known" = his
+truth has it on one of the two notes only, or his column holds as many marks as notes. Stems are walked in ink. The first count
+is `scripts/stage2/both2.py`, the steps `abc.py`, the wired rule `both4.py`.
+
+| rule, alone | accents known: right / wrong / silent | dots and wedges known: right / wrong / silent |
+|---|---|---|
+| nearest ink (slur side left out) | 20 / 1 / 0 | 7 / 0 / 0 |
+| notehead side first, then nearest | 17 / 4 / 0 | 7 / 0 / 0 |
+| staff below | 16 / 5 / 0 | 5 / 2 / 0 |
+| A: a note whose stem side faces the mark is refused | 9 / 1 / 11 | 7 / 0 / 0 |
+| B: a mark outside a *tr* is not the trill note's | 2 / 0 / 19 | silent |
+| C: same stem direction, same printed column | 19 / 1 / 1 | 7 / 0 / 0 |
+| C with the bars beside it | 18 / 2 / 1 | 7 / 0 / 0 |
+
+- **A is not wired**: wrong at Brahms p4 (4856, 2549), an accent over the end of a violin's stem. B is not wired: the two it
+  decides (p5 bars 84, 85) are right by distance already, so it would change nothing.
+- **C is wired, on the printed column only, and only where the two notes are about as near** (within .2 of a space). The bars beside it
+  break bar 89. C's one miss is a place where one note is plainly nearer, so it is never asked there.
+- About as near, his answer known: nearest alone 3 of 4 accents, with C 4 of 4 (p4 bars 60, 61 and the accent at (4420, 3085);
+  p5 bar 89). Not known: three on p19, given to the lower staff; by our look at the print that is right.
+- **They stay blue.** All four known are right, but two of the four are the places the rule was found on, all are Brahms, and he has
+  not judged p19. Plain would be 4 right, 0 wrong, 3 unknown.
+- Three accents that seemed to be on the timpani (p5 bars 84, 85, 96) are Violin I's: its high note is boxed in the timpani's bar. It was our
+  counting script that named the staff wrongly, not the reader.
+
+**A mark whose own note was refused.** The violas' wedge at p5 bar 89 went to the second violins because the violas' top head had been
+refused. Now the place is measured on every head seen; the chord keeps the mark if any of its heads stands, else the mark is red
+there. Dry run, 41 saved pages, 3,644 marks: 3 go to their own chord, 1 (the second violins' own wedge) is freed, 9 had no note and
+still have none. None moves off a note he gave it.
+
+**A new never.** One of those 3 was false: on Litolff p12 the end of a half note's stem, through a tremolo slash, was read as a dot. Past
+the slash the stem runs on in the same line; past the head a real dot touches there is paper. The never removes exactly the four on that page
+and changes no mark on eleven others. Litolff p12 is not judged by Sean; our look.
 
 ## What moves in the written file (replay, switch ON against unset, his truth)
 
@@ -299,10 +341,7 @@ moves on any of the eight pages.
 - Horn bar 68, a staccato lost. Two dots, one just over the lower note's stem end and under the upper staff's head (.50 against
   .51 of a space). Each dot chose alone, both chose the lower note, one was dropped. Now, of two dots on one note, the one with
   another note about as near goes there. It moves two pairs in the 17 pages, both in bars where he has the staccatos.
-- Cello bar 60, an accent given to the viola. This is the accent between two staves. HELD for Sean: today's owner is kept (the note
-  under it), written blue. Of 103 accents 66 have a note on each side; the rule changes the choice only where the note over is
-  nearer by at most .2 of a space: this one, and one on p19 he has not judged. The other accents of the same printed row (bars
-  59, 61, 62) are the cello's.
+- Cello bar 60, an accent given to the viola: see "One accent between two staves".
 
 Lost for good so far: two unread wedges on Brahms p25, whose note's head ink reads as not one head.
 
