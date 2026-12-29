@@ -22,6 +22,7 @@ Q1 = {"beats": 1.0, "written": 1.0, "dots": 0, "beam_levels": 0}
 Q15 = {"beats": 1.5, "written": 1.5, "dots": 1, "beam_levels": 0}
 H2 = {"beats": 2.0, "written": 2.0, "dots": 0, "beam_levels": 0}
 ON = {"OMR_HEAD_STEM_FROM_THE_NOTE_STEM": "1"}
+OFF = {"OMR_HEAD_STEM_FROM_THE_NOTE_STEM": "0"}
 
 
 def _v(log, sub, q, outcome, value=None, reason="r", cands=(), detail=None, decider="d"):
@@ -46,15 +47,13 @@ def _log(*, mate_len=Q1, d6_cands=(Q1, Q15), d6_reason="stem_meets_the_head_by_a
 
 def _run(log, env):
     with mock.patch.dict(os.environ, env):
-        if not env:
-            os.environ.pop("OMR_HEAD_STEM_FROM_THE_NOTE_STEM", None)
         infer.run(log, evaluate.Report([], [], []))
     return log.verdict(Q.DURATION, Subject.from_key(D6))
 
 
-def test_control_switch_unset_the_head_stays_open():
-    """The control must be able to fail: unset, D6's length stays open (the round-4 file: not written)."""
-    v = _run(_log(), {})
+def test_control_switch_off_the_head_stays_open():
+    """The control must be able to fail: switch off, D6's length stays open (the round-4 file: not written)."""
+    v = _run(_log(), OFF)
     assert v.outcome is Outcome.NARROWED
 
 

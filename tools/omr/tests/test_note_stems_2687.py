@@ -54,7 +54,7 @@ def _log_of(case):
 def _filed(case, monkeypatch, *on):
     """the place with the GATHER step run on it under the switches `on`"""
     for k in SWITCHES:
-        monkeypatch.delenv(k, raising=False)
+        monkeypatch.setenv(k, "0")
     for k in on:
         monkeypatch.setenv(k, "1")
     log, ink, staves = _log_of(case)
@@ -95,7 +95,7 @@ def test_the_three_switches_are_off_unless_set_to_one(monkeypatch):
 def test_unset_the_gather_step_files_nothing(cases, monkeypatch):
     """Fails when the GATHER hook files a row, or touches its page, with the switch unset (the unset arm must be the file as it was)."""
     for k in SWITCHES:
-        monkeypatch.delenv(k, raising=False)
+        monkeypatch.setenv(k, "0")
     log, _ink, _staves = _log_of(cases["litolff_p9_bassoon_279"])
     before = len(log.all_rows())
     assert NS.gather_note_stems(log, None, (), {}) is None          # returns before it looks at the page
@@ -551,7 +551,7 @@ def test_a_head_met_by_a_weaker_sign_carries_its_one_stem_only_with_the_switch(m
     sub = "glyph/2/0/0/2/5"
     rec = _Rec({(Q.HEAD_STEM, sub): {"outcome": outcome, "value": None, "reason": "stem_meets_the_head_by_a_weaker_sign", "candidates": cands,
                                       "detail": {"stem": "obs:9"}}})
-    monkeypatch.delenv(NS.ENV_JOIN, raising=False)
+    monkeypatch.setenv(NS.ENV_JOIN, "0")
     assert E.NARROWED_STEM_KEY not in E._stem_facts_of(rec, sub)
     monkeypatch.setenv(NS.ENV_JOIN, "1")
     assert E._stem_facts_of(rec, sub)[E.NARROWED_STEM_KEY]["stem"] == "obs:9"
@@ -764,7 +764,7 @@ def test_a_bar_written_as_one_voice_is_numbered_as_one_voice(monkeypatch):
     monkeypatch.setattr(EX, "_events", lambda cell: [])
     for on, split, last in (("1", None, 0), ("1", [[1], [2]], 2), (None, None, 2)):
         monkeypatch.setattr(EX, "_voice_split", lambda *a, _s=split: _s)
-        monkeypatch.delenv(NS.ENV_JOIN, raising=False)
+        monkeypatch.setenv(NS.ENV_JOIN, "0")
         if on:
             monkeypatch.setenv(NS.ENV_JOIN, on)
         for d in dets:
@@ -932,7 +932,7 @@ def test_a_refused_box_does_not_unplace_two_players_whose_own_notes_fill_the_bar
     from tools.omr.staged import export as EX
     judged = {"numerator": 6, "denominator": 8}
     for on in (True, False):
-        monkeypatch.delenv(NS.ENV_JOIN, raising=False)
+        monkeypatch.setenv(NS.ENV_JOIN, "0")
         if on:
             monkeypatch.setenv(NS.ENV_JOIN, "1")
         items, box = _viola_277()
