@@ -42,5 +42,16 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 5,
+  "date": "2026-12-29",
+  "tile": "3_brahms_p1_bassoon_bar18.png",
+  "asked": "Brahms p1, Bassoon: does the long slur end on the last eighth before the final barline, or on the first note after it (over the pp)? Your bar has the last eighth; our file the note after the barline.",
+  "sean": "the note after the bar line.",
+  "means": "Bassoon: the long slur's end moves from the last eighth of the bar to the first note of the next bar in the bar truth, Brahms p1",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
  }
 ]
