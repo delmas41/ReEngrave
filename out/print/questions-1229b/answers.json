@@ -53,5 +53,16 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 6,
+  "date": "2026-12-29",
+  "tile": "4_brahms_p1_violin2_bar18.png",
+  "asked": "Brahms p1, Violin II, bar 18: is the short curve inside the longer one a slur of its own, in addition to the longer one: yes or no? Your bar does not have it; our file writes it.",
+  "sean": "It is",
+  "means": "Violin II bar 18 gains the short inner slur in the bar truth, Brahms p1",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
  }
 ]
