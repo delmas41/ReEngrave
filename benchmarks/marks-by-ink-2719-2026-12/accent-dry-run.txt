@@ -1,0 +1,14 @@
+   extra 5 94 [('Horn', 1.0, 1.09, 'head')] (4376, 5078, 4424, 5103)
+   extra 5 89 [('Contrabass', 1.0, 1.02, 'head')] (2096, 7186, 2147, 7210)
+   no note 5 None None (3951, 5957, 4003, 5982)
+   extra 5 84 [('Horn', 2.0, 0.62, 'head')] (4058, 1841, 4108, 1867)
+MISS 5 84 Horn 1.5 unread []
+MISS 5 84 Timpani 1.5 unread [(0.68, 0.97, None)]
+MISS 5 85 Timpani 1.5 unread []
+MISS 5 94 Horn 1.5 unread []
+MISS 5 96 Violin 1.5 unread []
+MISS 5 89 Violin 1.5 right [(0.77, 0.46, {'su': 0.46, 'sd': 0.36, 'ru': 0.08, 'rd': 0.01, 'tu': 0.29, 'td': 0.18, 'nu': 0.46, 'nd': 0.93, 'open': 0.13, 'len': 1.29, 'ends': [0.0, 0.86], 'hid': 0.65, 'few': 0.28, 'stag': 1.25, 'b': [2102, 6157, 2137, 6161]}), (0.66, 0.54, None)]
+MISS 5 93 Violin 1.5 unread []
+MISS 5 89 Contrabass 1.5 unread []
+Counter({('bra', 'right'): 51, ('bra', 'unread'): 29, ('bra', 'not judged'): 17, ('bra', 'extra'): 3, ('bra', 'head not written'): 2, ('bra', 'no note'): 1})
+acc3.png 24

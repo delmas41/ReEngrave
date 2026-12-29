@@ -75,7 +75,7 @@ def feats(q,ctx):
         if txt is not None and not any(c_ in 'ijäöüùúìíèéàòJ' for c_ in txt): L=Rr=u=[]
         comp=any(c_ is not q and abs(c_['cy']-q['cy'])<.35*sp and .3*sp<abs(c_['cx']-q['cx'])<1.3*sp and c_['h']<.8 and c_['w']<.7 for c_ in ctx['P'])
         if (comp or txt is not None or not(q['zone']=='head' and q['dx']<.2)) and n_>=2 and L and Rr and near_ and feet and max(feet)-min(feet)<.35*sp: f['i']=1
-        elif Rr and any(l_[2]<=.62*sp and l_[3]<1.5*sp and l_[1]-y1<.3*sp for l_ in u): f['i']=1
+        elif Rr and any(l_[2]<=.72*sp and l_[3]<1.5*sp and l_[1]-y1<.3*sp for l_ in u): f['i']=1
     ct,_=cv2.findContours(cv2.resize((lab[y0:y1,x0:x1]==q['lab']).astype(np.uint8),None,fx=4,fy=4,interpolation=cv2.INTER_NEAREST),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
     f['solid']=1 if q.get('part') else float((lab[y0:y1,x0:x1]==q['lab']).sum()*16/max(1,cv2.contourArea(cv2.convexHull(np.vstack(ct)))))
     # inside the outline of one letter-sized piece: a broken-off bit of it
