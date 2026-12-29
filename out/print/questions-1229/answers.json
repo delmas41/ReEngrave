@@ -1,0 +1,90 @@
+[
+ {
+  "n": 1,
+  "date": "2026-12-29",
+  "tile": "q1_a2_bar_78.png",
+  "asked": "Brahms page 4, bar 78. Whose \"a 2\" is this, in the red box? Oboe only / Flute and Oboe",
+  "sean": "Oboe only",
+  "means": "remove a2@1.5 from Flute bar 78 in the bar truth (imslp317803 p4, system 0 staff 0 cell 8); the Oboe keeps it",
+  "truth_corrected": "bar-truth session 282ccfec8, checked by the manager",
+  "filed": "DECISIONS 2026-12-29"
+ },
+ {
+  "n": 2,
+  "date": "2026-12-29",
+  "tile": "q2_fermata_bar_24.png",
+  "asked": "Litolff page 1, bar 24. Should I add the fermata in the red box to the Flutes? Yes, add it / No",
+  "sean": "Yes",
+  "means": "add fermata@0 to Flutes bar 24 in the bar truth (imslp575951 p1, system 0 staff 0 cell 7)",
+  "truth_corrected": "bar-truth session 282ccfec8, checked by the manager",
+  "filed": "DECISIONS 2026-12-29"
+ },
+ {
+  "n": 3,
+  "date": "2026-12-29",
+  "tile": "q3_blot_on_stem_bar_7.png",
+  "asked": "Does a stem always stick out past its notes at one end, on single notes and chords alike? Yes, always / Not always (shown Litolff first page, Bassoons bar 7, the down stem running into a lump of ink, boxed)",
+  "sean": "Yes it does",
+  "means": "confirms note_ink._boxes_on_a_blot_at_a_stems_end (2.687 round 7, rule V); page-facts + DECISIONS line owed",
+  "filed": "DECISIONS 2026-12-29"
+ },
+ {
+  "n": 4,
+  "date": "2026-12-29",
+  "tile": "q4_dot_not_printed_bar_480.png",
+  "asked": "Should your recorded answers hold only the dots that are printed? Only what's printed / Keep the missing dots (also record a dot where the music clearly wants one but the page doesn't show it). Told it settles 12 places: six recorded but not printed come out, six printed but not recorded go in either way.",
+  "sean": "Only what is printed",
+  "means": "bar truth = the print. OUT: Brahms p4 bar 60 Bassoon @0, bar 78 Timpani @2.5; p19 bar 355 Flute @1; p25 bar 475 Viola @1.5, bar 480 Contrabass @0, bar 481 Contrabass @0. IN: p4 bar 70 Viola @2.5, bar 76 Contrabass @2.5, bar 78 Clarinet @0, bar 78 Cello @0; p5 bar 86 Viola @0, bar 86 Contrabass @0",
+  "truth_corrected": "bar-truth session 05cbdf4df, checked by the manager",
+  "filed": "DECISIONS 2026-12-29"
+ },
+ {
+  "n": 5,
+  "date": "2026-12-29",
+  "tile": "q5_bassoon_dim_490.png",
+  "asked": "Brahms page 25, bar 490. Whose \"dim.\" is this, in the red box (printed between Clarinet and Bassoon)? Clarinet only / Clarinet and Bassoon",
+  "sean": "Bassoon only",
+  "means": "Boxed \"dim.\" = Bassoon UPPER voice; the Bassoon lower voice has only the \"p\" under the staff. The Clarinets' \"dim.\" is the one ABOVE their staff (printed between Oboe and Clarinet) and is for both players. So both recorded dims (Clarinet, Bassoon) stand. OURS, not said by him: the Oboe's recorded dim. is then the Clarinets' and the Oboe rests after its first beat. page-facts + DECISIONS line owed",
+  "asked_again": "Told it would leave the Clarinet with no \"dim.\" in that bar and that it did not fit two earlier rulings; asked whether it is the Bassoon's only, and if so what shows it",
+  "sean_2": "It belongs to the upper voice of the bassoon. The lower voice only has the P dynamic and doesn't need the diminuendo. But the upper voice does. The clarinets have one above it that belong to both voices because they work together in thirds. So even though there's two notes, they're really functioning as one unit. So the dynamic above them belongs to both.",
+  "filed": "DECISIONS 2026-12-29"
+ },
+ {
+  "n": "5b",
+  "date": "2026-12-29",
+  "tile": "q5b_oboe_p_490.png",
+  "asked": "Whose \"p\" is this, in the red box (printed between Oboe and Clarinet, Brahms page 25 bar 490)? Both the Oboe and the Clarinets / Clarinets only / Oboe only. Told in the same message that the \"dim.\" beside it is the Clarinets' and would come off the Oboe unless he says otherwise.",
+  "sean": "Oboe only",
+  "means": "Oboe keeps p@0, loses dim.@1.5 (he did not object); Clarinet and Bassoon unchanged. One printed pair, two owners: the p is the upper staff's, the dim. the lower staff's. His reason, sent unprompted after question 6 was put: a staff that already has its own dynamic underneath does not take the one printed above it. SCOPE as said: this bar's \"p\"; as a general rule it is OURS until put back to him. page-facts + DECISIONS line owed",
+  "sean_why": "The other staffs have a dynamic marking already underneath them. So that would rule it out from going to any of those.",
+  "truth_corrected": "bar-truth session 2628173af, checked by the manager",
+  "filed": "DECISIONS 2026-12-29"
+ },
+ {
+  "n": 6,
+  "date": "2026-12-29",
+  "tile": null,
+  "asked": "May word reading rely on the text reader built into your Mac? Yes, use the Mac's (247 of the 257 printed words on his 13 pages, only runs on a Mac) / No, it should work on any computer (205 of 257). Told today's reader finds 189, that it is a study and not in the program, that Apple's reader runs on his computer and sends nothing out, and that we would say yes with the version for any computer as the backup elsewhere.",
+  "sean": "Yes",
+  "means": "The 2.716 word design may use Apple's reader, the any-computer version as the backup. NOT a go-ahead to start building: a new building lane is still named to him first",
+  "filed": "DECISIONS 2026-12-29"
+ },
+ {
+  "n": 7,
+  "date": "2026-12-29",
+  "tile": "q7_clarinets_bar_110.png",
+  "asked": "If one length in a bar is only our best guess, but the bar then adds up exactly, should we write out the second player's notes in blue? Yes, in blue / No, leave them out, as we do now (shown Litolff page 3 Clarinets bar 110)",
+  "sean": "Yes",
+  "means": "export._place_items_in_time: where only blue (INFER) lengths stand in the way and the bar then fills exactly, place the two players and write the second player's copy blue. Not built; a small build owed to a lane",
+  "filed": "DECISIONS 2026-12-29"
+ },
+ {
+  "n": 8,
+  "date": "2026-12-29",
+  "tile": null,
+  "asked": "For a 19th-century score, may we assume the old way (a horn in bass clef written a fourth below where it sounds)? Yes, marked as a guess (unless the range or a printed instruction says otherwise, with a note on the part) / Keep holding it. Told what the research found and that no horn or trumpet staff read so far is in bass clef.",
+  "sean": "French horn engraving transitioned from \"old notation\" (bass clef written a fourth below concert pitch) to \"new notation\" (bass clef written a fifth above concert pitch) gradually between roughly 1900 and the 1940s, with 1920 serving as the standard historical dividing line.\nNote that this shift only applied to the bass clef; treble clef horn parts have consistently been written a fifth above concert pitch. So I would say any score pre-1900 that has a bass clef for the French horn, assume fourth down.",
+  "means": "Pre-1900 score + horn in bass clef = written a fourth below sounding (horn in F). 1900 and later: not ruled; he gives the change as gradual to the 1940s with 1920 as the usual dividing line. Replaces the 12-25 hold",
+  "filed": "DECISIONS 2026-12-29"
+ }
+]
