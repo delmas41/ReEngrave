@@ -12304,4 +12304,4 @@ Real default-settings reads against main's behaviour, `bar_truth beats` (his 45 
 | Brahms p5 | 4 -> 15 (wrong 12 -> 1, not written 5) | 1 -> 1 | 2 -> 10 (wrong 8 -> 0) |
 | Litolff p1 | 69 -> 87 (wrong 20 -> 2) | 9 -> 12 (wrong 3 -> 0) | none printed |
 
-One right -> wrong: Litolff p1 Cello & Bass bar 18 `p`, his beat 0, written at 0.5. Asked of Sean.
+One right -> wrong: Litolff p1 Cello & Bass bar 18 `p`, his recorded beat 0, written at 0.5. Answered 2026-12-29: it starts on their first note, so the written beat is right (DECISIONS).
