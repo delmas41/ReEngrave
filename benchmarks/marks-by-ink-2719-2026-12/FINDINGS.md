@@ -277,3 +277,40 @@ look-alike is refused, and with that never switched off the reader takes it for 
 these acted ALONE (the only thing refusing the place): end of a slur 97, dot of a fermata 48, part of a letter 46, swelling of
 a line 23, full stop 20, dot of an i 7, joined to other ink 4, a lengthening dot 1. The lengthening dot is Brahms p26, a page Sean has
 NOT judged: the half note's dot over the head of the next note, our look.
+
+## What moves in the written file (replay, switch ON against unset, his truth)
+
+| page | wrong to right | not written, now right | right to wrong | written file |
+|---|---|---|---|---|
+| Litolff p1 | staccato 1, trill 1 | staccato 1 | 0 | articulation +1 -1, trill -1, red word +1 |
+| Litolff p2 | 0 | 0 | 0 | nothing |
+| Litolff p3 | trill 1 | staccato 4 | 0 | articulation +4, one kind changed, trill -1, red words +2 -1 |
+| Litolff p5 | staccato 3 | 0 | 0 | articulation -3 |
+| Litolff p7 | staccato 2, trill 1 | 0 | 0 | articulation -2, trill -1 |
+| Litolff p8 | staccato 2, dynamic 1 | trill 2 | 0 | articulation -2, dynamic -1, trill +2 |
+| Litolff p9 | staccato 1 | 0 | 0 | articulation -1 |
+| Brahms p4, FIRST code | 0 | staccato 8, accent 2, trill 1 | staccato 1, accent 1 (see below) | articulation +17 -8, trill +1, red words +1 -1 |
+
+Red bars, notes not written: unchanged on all eight. His other judged answers (`judged score`, 221 on each Litolff page): none
+moves on any of the eight pages.
+
+**The two right-to-wrong on Brahms p4, their cause, and the cure (dry-run on 17 pages; p4's own replay on the cured code is NOT yet in).**
+
+- Horn bar 68, a staccato lost. Two dots, one just over the lower note's stem end and under the upper staff's head (.50 against
+  .51 of a space). Each dot chose alone, both chose the lower note, one was dropped. Now, of two dots on one note, the one with
+  another note about as near goes there. It moves two pairs in the 17 pages, both in bars where he has the staccatos.
+- Cello bar 60, an accent given to the viola. This is the accent between two staves. HELD for Sean: today's owner is kept (the note
+  under it), written blue. Of 103 accents 66 have a note on each side; the rule changes the choice only where the note over is
+  nearer by at most .2 of a space: this one, and one on p19 he has not judged. The other accents of the same printed row (bars
+  59, 61, 62) are the cello's.
+
+Lost for good so far: two unread wedges on Brahms p25, whose note's head ink reads as not one head.
+
+## Checks
+
+| check | result |
+|---|---|
+| unset, exported file | byte-identical to main's code on Litolff p9 |
+| registry, flag, reach, flow map, claim order, seen-not-written tests | 637 pass, ON and unset |
+| with 2.715 (cf89624fb) merged in a scratch tree | both lanes' tests pass, unset, 2.719 ON, both ON; one text clash, two neighbouring rows of the flags table |
+| `staged.check` | 257, ON and unset; main 254. The 3 are "read only behind an OFF flag". With the default flipped in a scratch copy they go, and what is left over main is the wording "built OFF" (21 comments, one list field) |
