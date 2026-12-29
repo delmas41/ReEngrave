@@ -294,3 +294,9 @@ claim row of its own in the second arm. Script: `scripts/order_sharps_or_heads_f
 By our look at the print, 9 signs on his 13 pages are kept from being notes by the first order and 1 real note is lost by it; but without that order other
 rules already refuse most of the 9. So the DATA DOES NOT CHOOSE an order. What it does show: Litolff p3 breaks his 2026-12-02 ruling (ink that touches a note is
 the note's), and that is a defect in the present order, one note with three hanging on it. It goes to the loss ledger; the order is left as it runs.
+
+CORRECTION (manager, 2026-12-28 night): the paragraph above calls Litolff p3 a break of Sean's 2026-12-02 ruling. That ruling's SCOPE is a printed word or
+dynamic against a note's ink, not a sharp or flat against a note. For signs and notes only his general principle there applies (contested ink goes to the mark
+that would be harder to read without it). Sean tonight, not yet decided: *"when they touch ink they share ink. That way an accidental doesn't lose what it needs
+to be read - thoughts?"* Prior evidence: `ink-ownership-study-2026-12-24.md` (head + sign: 59 touching places on 11 pages, 48 bars right, 11 with a loss); the
+sign side already reads through other marks' ink (`OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, ON since 12-25); the notehead side does not.
