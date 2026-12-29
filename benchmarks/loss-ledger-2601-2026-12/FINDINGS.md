@@ -12699,3 +12699,73 @@ and the bar then fills exactly, place the players and write the copy blue. ANSWE
 **Left blue:** Brahms p1 0/0/3 and 0/0/4 (a slur through the flag), p4 1/9/3 and p5 0/11/3 (letters at the tip), p4 1/11/4 (named a slash); Litolff p7 1/3/14 and
 p8 1/8/11/5 (the flag is broken from its root); the upstream ones. For the loss ledger, not a refusal: Brahms p4 1/13/8/1 Contrabass F2, his eighth,
 is written a plain sixteenth: the beam reader reads two levels in a slur that crosses the flag.
+
+## PROBE DY (ROADMAP 2.723), PART 1 -- EVERY ATTEMPT AT "A NOTE WRITTEN A STEP OR MORE OFF ITS LINE OR SPACE" (filed 2026-12-29; read-only; STAGED unless a row says otherwise; written BEFORE any page or crop was looked at)
+
+Asked for by Sean, 2026-12-29: *"We have spent a lot of turns on trying to figure out notes placed a step or more off. Make sure the probe knows all that we have done before. So that it knows how to start looking."* The numbers are the lanes' own, read from ROADMAP, this file and DECISIONS, not measured again here. The fate column WAS checked against the tree on 2026-12-29 (`test_flag_default_direction.default_on_flags` for a switch, `git grep` on origin/main, `merge-base --is-ancestor` for a branch). "N read, M broken" = lost notes put right, right notes made wrong. Lit = Litolff, Bra = Breitkopf Brahms.
+
+**Where the place is read today.** Inside the staff: the head's own ink (`head_place_ink.head_place`), hollow heads also by the walk along the stem and the page's own pictures; where the ink cannot tell, THE BOX'S MIDDLE. At the staff's edge: `first_ledger_ink`. Beyond the staff: a count of ledger lines (`far_head_reader` -> `ledger_grid.derive_note_first_step`); a refused count is written BLUE at THE BOX'S MIDDLE. `adjudicate_notehead_position` decides, `consequences.restate_pitch` names the pitch. So the box still answers in two places, both fallbacks.
+
+| # | what it tried, as a musician would say it | what it measured | fate, and why | what it left open |
+|---|---|---|---|---|
+| 1 | 2.6d/2.6g: see ledger lines in the ink, not only where the detector boxed them | 345 far notes with no owner: 0 credited | on main (owner only) | says nothing of place |
+| 2 | 2.39/2.39b/2.41: one standard box, moved onto the head's ink | place: old and new split about evenly | box size on main; place NOT wired | head-sized boxes off their head |
+| 3 | 2.50/2.212: put a hollow head at the middle of its white | box "almost always right and better" (Sean 10-01); 2.212 broke 2 far heads | REJECTED; narrow form is row 11 | -- |
+| 4 | 2.48: trace the five lines along the whole staff | 11 read, 134 broken | REJECTED/PARKED; each bar's own five lines used instead (2.57, ON) | -- |
+| 5 | 2.44 and the Sept study: carry the staff's spacing outward | Lit far 31 right of 47; Lit ledger lines 1.03-1.14 of a space, Bra 1.00 | DEAD: hand-drawn lines, a step wrong by the 4th | -- |
+| 6 | 2.44d: spacing and count together, agree = take it | Lit 28/8/8 | REJECTED (Sean 10-27, ledger lines only); not wired | -- |
+| 7 | 2.44e/2.56/2.57c/2.59: start at the note, find its own line, count in to the staff | Lit truth set 25/14/5 -> 40/3/1; Bra 11/0/0 | ON (`OMR_FARHEAD_LEDGER`): today's reader | heads whose ink is not one head |
+| 8 | head pictures and ovals for far heads | Lit 16/20/8 against the count's 25/14/5 | REJECTED 10-02/04 | -- |
+| 9 | 2.217: count ledger lines from the stroke map | wrong 9 of 9 on Sean's tiles | PARKED, not on main | -- |
+| 10 | 2.248, ink extent for every head | in-staff moves: 4 of 6 were not heads | OFF (`OMR_HEAD_INK_EXTENT`); its blue mark for an unread count is ON | the blue mark is at the box's middle |
+| 11 | 2.252: a hollow head stands where its one hole stands | 11 of 11 tiles | ON; in the staff only | refuses most stacked uppers |
+| 12 | 2.255/2.312/2.388/2.480: make the count succeed; count to the head's ink; size from the page | 2.255 tiles 6 -> 11 of 12; 2.312 about 12 pitches | ON. Refusing the head outright NOT landed: *"Stay blue"* (12-03) | one head fused with ledger stubs, or a stack |
+| 13 | 2.454/2.469/2.494/2.502-2.505: re-place every head, or stacked uppers, from ink | best: 9 read, 5 broken | stopped; 2.461/2.469 (a chord's half-seen note) ON | each acted on every head |
+| 14 | 2.516: the two stacked heads share the ink between them | 5 of 8 read, 0 of 36 broken | ON | 9 stacked heads |
+| 15 | 2.515/2.579: retrain the part that places the box | upper box -0.23 against -0.21 | CLOSED | -- |
+| 16 | 2.557/2.576: a hollow head on its last ledger, or in the space beyond | 3 of 7 read, 2 broken | parked, NOT on main | touching heads each need their own ink |
+| 17 | 2.582/2.584: read the stack as one shape by its two ends | not clean twice | CLOSED | -- |
+| 18 | 2.575: why is the count so often unread? | 246 of 305 right by count; the 8 blue ones all right | trace; not a cause | heads one line off with a DECIDED count |
+| 19 | **2.593: a head's place from its own ink against its own lines** (16 rounds) | Lit 37 pitches read, 1 broken (Horn 94, blue) | ON 12-19 | ink not its own: fused heads, a line through a hollow head |
+| 20 | Probes AA, AC, BM: read place at the far head by ink | 7 of 54; 6 of 46 with 39 broken; 9 of 37 with 44 broken | FAILED | needs the head's own ink first |
+| 21 | 2.604 / 2.603: keep a far hollow head its ledgers name; find an unboxed one | +9 notes; 22 of 30 | ON; add notes, move none | -- |
+| 22 | Probes AM, AZ, BB, BA: wider hole limit; re-measured staff lines; own line thickness; hollow size | 2 broken a scan; 0; 0; 6 read (2.616) | first three DEAD; 2.616 ON | hollow heads ARE bigger; a bigger oval alone reads 0 |
+| 23 | 2.609/AS/AT/AU -> 2.610: match a hollow head to the page's own half notes | in staff 35 pitches, 0 broken; beyond it 5 of 32, 23 broken | ON in staff; DEAD beyond | -- |
+| 24 | AY -> 2.614: ask each line and space along the stem "is a half note here?" | 41 of 42 read, 0 of 312 broken | ON; hollow, in staff and at its edge | black heads and far heads failed |
+| 25 | 2.626: a half note's place read but not decided is blue | honesty, not place | ON | -- |
+| 26 | **2.631 rounds 1-8: a finder of the head's own ink and its own ledger lines** | right heads 969 agree / 0 differ / 247 silent; lost: reads 22 of 41 | PROVED, NEVER BUILT; not on main except row 27 | reads only what stage shows; 19 silent |
+| 27 | 2.635 A: is a head at the staff's edge on a ledger, touching, or clear | 13 read, 0 broken | ON 12-24 | C (the edge line only touches the head) stopped: reads 3 of 7, moved 1 right head later explained by row 31 |
+| 28 | Probe CC: a head RESTING on its last ledger is written on the next one out | 14 lost against 315 right; second-witness finder reads 3, 0 of 1,151 broken; its staff-edge rule 2 of 2 (Trumpet 288, Viola 293) | not opened: too few | ready second witness |
+| 29 | Probes CG, CT, CX | 3 right 1 wrong; 3 read with 3 invented a page; no reach | CLOSED | -- |
+| 30 | 2.662: count lines first, then erase them (Sean's idea) | (d) 14 read 8 broken; (d2) 14 read 0 broken, tuned on the same pages; "off the counted line = wrong box" 16 caught, 53 right ones thrown out | study | a speck or tie tip joined across white to a ledger row |
+| 31 | **2.667 A: a ledger line is taken away only when neither side shows it** | 14 pitches moved, 12 of 12 with truth right | ON 12-26 | page owner drops the ink candidate (19 far notes) |
+| 32 | 2.667 B (streak in the white) / part 2 (guess at the ink, not the box) | 0 reach / about 2, once wrong | on main, OFF | -- |
+| 33 | DF 1-3, 5-9: chord's top and bottom; each hole; ink past the last ledger; the along-stem question beyond the staff; a line needs a real end; widest gap | 74-215, 19, 88, 4, 89 broken, 1 broken | DEAD | -- |
+| 34 | DF 10-11: white cut in two along a slant = on a line | 187 of 187 on three publishers; reads 2, then 0 | true fact, NOT BUILT | reach |
+| 35 | DF 12, 14, 15 -> 2.685: count the lines the STEM crosses; heads a third apart | 8 read, 0 broken | ON 12-27, blue | whole re-gather owed |
+| 36 | DF 13: two touching heads on one stem are a third | 287 of 287; reads 4 | partly in row 35 | pairs whose stem gives no walk |
+| 37 | 2.688: a refusal test measures ONE head's ink | 5 read | ON 12-27 | Flutes 51 one off, blue |
+| 38 | DK, DM, DN, 2.720: is it the carry, the chord, touching heads, a sign's ink? | carry clean; Lit chord note lost 6.6% against 1.8%; touching heads refuted; 1 real loss | not lanes for place | -- |
+| 39 | 2.651 / 2.625 / ties-and-slurs study / DV: use the tie or curve | 6 pitches by the far tie; curve shape as witness DEAD | 2.651, 2.625 ON | chain vote sets 3 (dry run) |
+
+**Two earlier counts were partly not losses.** 2.532: 5 of 13; 2.631 round 7: 12 of 53. The truth file, or a bar whose notes had slid. Any "step off" list is cleaned for those first.
+
+### (a) SETTLED -- his conventions, never to be asked again
+- No far note without a ledger line; it touches the outer line, touches a ledger, or has one through it (09-29). The line named as its own is the ink's: *"It can only be an ink read for the lines"* (10-01). A wide gap is a place to look, never a line to assume (10-01, 10-07).
+- *"yes, a line through the head means it's on the line"* (10-04). A ledger showing at the head's staff side beats one hidden inside it (10-06). A line on one side of the head is enough (10-01). A head touching the outer line with no ledger is in the first space out (10-01).
+- Ledger lines are the only witness of a far place: *"I lean towards just focusing on ledger lines"* (10-27); and of its staff (09-28, 10-28). Counts, not distances: *"measurements don't work"* (12-23). *"scans will shift the geometry ... measuring locally"* (09-30).
+- An unread far place: *"Stay blue"* (12-03). Boxes only identify; the read comes from the ink (12-16).
+- Two heads straight above one another and touching are a third: *"I think so. I can't imagine. 4th touching"* (12-23). Heads a step apart stand on opposite sides of the stem (12-22). Size is per kind of head (12-21). A worn or open ring is still a hollow head (12-16).
+- Where one box covers two heads no line runs through a head, it falls between them; count the lines first, and a box off the counted line is a wrong box (12-25).
+
+### (b) DEAD -- do not rebuild
+Carrying the staff's spacing or the ledgers' own spacing outward (5, 33, 36: hand-drawn). Geometry joined to the count (6). Head pictures or ovals beyond the staff (8, 23). A hollow head's middle or a chord's top and bottom as the place (3, 17, 33: ink is shared). The count from the stroke map (9). One staff line traced end to end (4). Retraining the box (15). Any reader that re-places EVERY head (13, 20). The curve's shape as a witness of place (39). Turning every box fallback blue or red (18, DF 8: 179 right notes for a few).
+
+### (c) NEVER TRIED, or stopped short of a verdict
+1. The 2.631 finder as a second witness beyond the staff's edge (26): 0 of 969 right heads contradicted, never wired.
+2. CC's resting-head witness and its staff-edge rule (28): Trumpet 288 and Viola 293 read, 0 broken, not built for size alone.
+3. 2.635 C (27): its one broken right head was later explained; never replayed after 2.667 A.
+4. The white cut on a slant (34) and the touching third where no stem walk exists (36): true facts with small reach.
+5. The page owner dropping the ink place when it gives a note to another staff (31): named, never fixed.
+6. A speck or tie tip joined to a ledger row (30): one case proved by experiment; no rule for ink claimed by another mark before the count.
+7. Inside the staff, BLACK heads whose ink is not theirs alone (19, 24): only hollow heads have the along-the-stem question.
