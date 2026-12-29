@@ -680,3 +680,20 @@ slur for the lower notes, he said *"Yes a slur under also"*. Tile 49 gets a late
 becomes `slur2-start@0 slur2-stop@4`, one slur per player. The upper slur he recorded stays. OURS from the print:
 the lower slur starts under the first chord and ends under the last note, the same span as the upper. A compare of
 page 1 against the tree before: that one bar's marks, nothing else. Brahms has no full-size carry.
+
+### Brahms p19 tiles 161-200 answered (2026-12-29)
+
+Sheets 17-20 (batch 5, sheets 46c425fab). Thirty-three good, including tiles 170-172, where the slur is drawn on
+the wrong side. Changes:
+
+- Tile 181 (Horn 367): he saw *"a number 3 over the top of it"* and did not know what it meant. Written as `3.@1.5`,
+  like the `1.` he named before. OURS, not confirmed: it is a player number, so the third horn plays alone (this staff
+  holds the third and fourth horns).
+- Tiles 187-190 (Violin 364-367): the unisons he named, stems both ways, with ties above and below, written as a
+  second voice: 187 `|| s/4. En5/4.~`; 188 and 189 `|| E5/4 s/8 En5/4.~`; 190 `|| E5/4 s/8 s/4.`, whose last
+  note he kept as one voice.
+- Tiles 192 and 193 (Violin 369-370): the naturals he saw on the B's are already in the reading (`Bn4`). The old
+  sheets were drawn before the tie-accidental drawing fix (f8b64ba6d) and dropped the sign on a note struck again
+  after a tied one. The events are unchanged, and the row says so.
+
+Page 19 now has 200 of 271 bars judged.

@@ -20,5 +20,82 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe DY, ROADMAP 2.723"
+ },
+ {
+  "n": 3,
+  "date": "2026-12-29",
+  "tile": "1_brahms_p4_oboe_bar73.png",
+  "asked": "Brahms p4, Oboe, bar 73 into 74: does the boxed slur start on the E-natural right after the first quarter, or on the last eighth of the bar? Your bar has the last eighth; our file the E-natural.",
+  "sean": "On the E Nat",
+  "means": "Oboe bar 73: the slur's start moves from the last eighth (beat 2.5) to the E-natural (beat 1) in the bar truth, Brahms p4",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 4,
+  "date": "2026-12-29",
+  "tile": "2_brahms_p4_contrabass_bar72.png",
+  "asked": "Brahms p4, Contrabass, bar 72 into 73: does the longer curve start on the D-flat, or on the eighth rest before it? Your bar has the rest's beat; our file the D-flat.",
+  "sean": "On the D flat",
+  "means": "Contrabass bar 72: the slur's start moves from beat 1 (the rest) to the D-flat (beat 1.5) in the bar truth, Brahms p4",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 5,
+  "date": "2026-12-29",
+  "tile": "3_brahms_p1_bassoon_bar18.png",
+  "asked": "Brahms p1, Bassoon: does the long slur end on the last eighth before the final barline, or on the first note after it (over the pp)? Your bar has the last eighth; our file the note after the barline.",
+  "sean": "the note after the bar line.",
+  "means": "Bassoon: the long slur's end moves from the last eighth of the bar to the first note of the next bar in the bar truth, Brahms p1",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 6,
+  "date": "2026-12-29",
+  "tile": "4_brahms_p1_violin2_bar18.png",
+  "asked": "Brahms p1, Violin II, bar 18: is the short curve inside the longer one a slur of its own, in addition to the longer one: yes or no? Your bar does not have it; our file writes it.",
+  "sean": "It is",
+  "means": "Violin II bar 18 gains the short inner slur in the bar truth, Brahms p1",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 7,
+  "date": "2026-12-29",
+  "tile": "5_brahms_p1_viola_bar18.png",
+  "asked": "Brahms p1, Viola, bar 18: is the short curve under the longer one a slur of its own, in addition to the longer one: yes or no? Your bar does not have it; our file writes it.",
+  "sean": "Yes it is",
+  "means": "Viola bar 18 gains the short inner slur in the bar truth, Brahms p1",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 8,
+  "date": "2026-12-29",
+  "tile": "6_litolff_p8_bassoon_bar260_upper.png",
+  "asked": "Litolff p8, Bassoons, bar 260 into 261: does the upper slur end on the first note after the barline, or on the second? Your bar has the first; our file the second.",
+  "sean": "On the second note",
+  "means": "Bassoons bar 260: the upper slur's end moves from the first note of bar 261 to the second in the bar truth, Litolff p8",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 9,
+  "date": "2026-12-29",
+  "tile": "7_litolff_p8_bassoon_bar260_lower.png",
+  "asked": "Litolff p8, Bassoons, bar 260 into 261: does the lower slur also end on the second note after the barline, or on the first? Your bar has the first; our file the second.",
+  "sean": "On the second note",
+  "means": "Bassoons bar 260: the lower slur's end moves from the first note of bar 261 to the second in the bar truth, Litolff p8",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
  }
 ]
