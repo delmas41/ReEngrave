@@ -5963,8 +5963,8 @@
     }
    },
    "events": "r/8 An3/8 A3/8*2",
-   "marks": "cresc.@0",
-   "note": null,
+   "marks": "cresc.@0.5",
+   "note": "cresc. moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -5978,9 +5978,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-03 267a2abbe",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 99,
-    "said": "99. It's just missing a natural sign in front of the first of those 3 eighth notes."
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -7433,8 +7433,8 @@
     }
    },
    "events": "r/8 An3/8 A3/8*2",
-   "marks": "cresc.@0",
-   "note": null,
+   "marks": "cresc.@0.5",
+   "note": "cresc. moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -7448,9 +7448,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-04 193a539ec",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 128,
-    "said": "128 should have a natural sign in front of the first of the eighth notes."
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {

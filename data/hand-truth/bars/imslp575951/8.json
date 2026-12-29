@@ -3758,8 +3758,8 @@
     }
    },
    "events": "r/8 G4+G5/8*3",
-   "marks": "ff@0",
-   "note": null,
+   "marks": "ff@0.5",
+   "note": "ff moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -3773,9 +3773,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-02 df4f646a5",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 54,
-    "said": "good"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -4493,8 +4493,8 @@
     }
    },
    "events": "r/8 G2/8*3",
-   "marks": "ff@0",
-   "note": null,
+   "marks": "ff@0.5",
+   "note": "ff moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -4508,9 +4508,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-02 df4f646a5",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 59,
-    "said": "good"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -5522,8 +5522,8 @@
     }
    },
    "events": "r/8 Ab4/8*3",
-   "marks": "p@0",
-   "note": null,
+   "marks": "p@0.5",
+   "note": "p moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -5537,9 +5537,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-02 df4f646a5",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 70,
-    "said": "good"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -6208,8 +6208,8 @@
     }
    },
    "events": "r/8 G4/8*3",
-   "marks": "p@0",
-   "note": null,
+   "marks": "p@0.5",
+   "note": "p moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -6223,9 +6223,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-03 ee57fe38d",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 83,
-    "said": "83 is correct"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -9736,8 +9736,8 @@
     }
    },
    "events": "G5/2 F5/4 Eb5/4 D5/2 F5/4 Eb5/4 D5/4 || R",
-   "marks": "free-time@0 f@0 Adagio.@0 fermata@0 fermata@8 fermata2@0 slur-start@2 slur-stop@8 hairpin-dim@0 hairpin-stop@4 grace-Eb5@6 grace-D5@6 grace-C5@6 grace-D5@6",
-   "note": null,
+   "marks": "free-time@0 f@0 Adagio.@2 fermata@0 fermata@8 fermata2@0 slur-start@2 slur-stop@8 hairpin-dim@0 hairpin-stop@4 grace-Eb5@6 grace-D5@6 grace-C5@6 grace-D5@6",
+   "note": "Adagio. moved from beat 0 to 2 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -9751,9 +9751,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "question-oboe-cadenza-bar-268 df4f646a5; batch-04 bae7f67dd",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 130,
-    "said": "The cadenza is free time so it has no specific meter. G half note F and E quarter notes D half note, grace 16th notes E D C D, quarter notes F E D. Adagio. fermatas over the first half note and the last quarter note. A second voice under that is just a whole rest with a fermata. f dynamic on first note and the decrescendo hairpin till the second half note. / 130 needs a long slur from the first quarter note to the very last quarter note. And it looks like the whole note rests with the fermata on the lower second voice is not displaying correctly."
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -12725,8 +12725,8 @@
     }
    },
    "events": "r/8 Ab4/8*3",
-   "marks": "p@0",
-   "note": null,
+   "marks": "p@0.5",
+   "note": "p moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -12740,9 +12740,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-04 2e2b66195",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 156,
-    "said": "correct"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -12921,8 +12921,8 @@
     }
    },
    "events": "Eb4/8 Ab4/8*3",
-   "marks": "cresc.@0",
-   "note": null,
+   "marks": "cresc.@0.5",
+   "note": "cresc. moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -12936,9 +12936,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-04 2e2b66195",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 160,
-    "said": "correct"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -13362,8 +13362,8 @@
     }
    },
    "events": "r/8 D4/8*3",
-   "marks": "p@0",
-   "note": null,
+   "marks": "p@0.5",
+   "note": "p moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -13377,9 +13377,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-05 75d3e031b",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 168,
-    "said": "good"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -13656,8 +13656,8 @@
     }
    },
    "events": "r/8 Eb3/8*2 F3/8",
-   "marks": "arco@0",
-   "note": null,
+   "marks": "arco@0.5",
+   "note": "arco moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -13671,9 +13671,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-05 75d3e031b",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 174,
-    "said": "good"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -13999,8 +13999,8 @@
     }
    },
    "events": "r/8 Ab3/8*3",
-   "marks": "p@0",
-   "note": null,
+   "marks": "p@0.5",
+   "note": "p moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -14014,9 +14014,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-05 75d3e031b",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 179,
-    "said": "good"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -14097,8 +14097,8 @@
     }
    },
    "events": "G3/8 Ab3/8*3",
-   "marks": "cresc.@0",
-   "note": null,
+   "marks": "cresc.@0.5",
+   "note": "cresc. moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -14112,9 +14112,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-05 75d3e031b",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 181,
-    "said": "good"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {
@@ -14636,8 +14636,8 @@
     }
    },
    "events": "r/8 G2/8*3",
-   "marks": "p@0",
-   "note": null,
+   "marks": "p@0.5",
+   "note": "p moved from beat 0 to 0.5 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -14651,9 +14651,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-05 75d3e031b",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 189,
-    "said": "good"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
    }
   },
   {

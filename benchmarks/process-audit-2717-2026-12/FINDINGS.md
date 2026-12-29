@@ -277,3 +277,26 @@ Not a question: whether stems, beams and flags come before sharps, rests and dot
   did, not that it reversed his 2026-10-28 and 2026-12-01 answers (searched by lane number and by "accidental"). A box-placed notehead was expected to cost pitches; it costs none
   of the 33 step losses.
 - Head refusals are on ten pages (Brahms 1 4 14, Litolff all 7); whether each refusal was right was not checked.
+
+## Boxed sharps and flats before the noteheads, or after: both orders on the same pages (2026-12-28, manager; Sean asked which the data favours)
+
+STAGED. Saved 12-27 gathers of four of his truth pages, re-decided on one tree in both orders: as it runs (`OMR_NOT_A_NOTE_CLAIMS_FIRST` rows kept) and with
+those claims taken out. LIMIT: a stand-in for a real read. No page-head row had to give ink back (0 strokes), so a head whose whole ink the sign held has no
+claim row of its own in the second arm. Script: `scripts/order_sharps_or_heads_first.py`.
+
+| page | bars that change | noteheads first, against as it runs |
+|---|---|---|
+| Litolff p3 | 1 | better: the lost note (touched by the flat printed after it) comes back, one red bar goes |
+| Litolff p9 | 0 | same file |
+| Brahms p14 | 1 (Viola 273) | mixed, better on balance: the later chord and its two slurs right, the first note lost, one false note |
+| Brahms p19 | 2 or 3 | worse: a flat written as a half note in a new red bar, one printed sharp lost, one unread mark |
+
+By our look at the print, 9 signs on his 13 pages are kept from being notes by the first order and 1 real note is lost by it; but without that order other
+rules already refuse most of the 9. So the DATA DOES NOT CHOOSE an order. What it does show: Litolff p3 breaks his 2026-12-02 ruling (ink that touches a note is
+the note's), and that is a defect in the present order, one note with three hanging on it. It goes to the loss ledger; the order is left as it runs.
+
+CORRECTION (manager, 2026-12-28 night): the paragraph above calls Litolff p3 a break of Sean's 2026-12-02 ruling. That ruling's SCOPE is a printed word or
+dynamic against a note's ink, not a sharp or flat against a note. For signs and notes only his general principle there applies (contested ink goes to the mark
+that would be harder to read without it). Sean tonight, not yet decided: *"when they touch ink they share ink. That way an accidental doesn't lose what it needs
+to be read - thoughts?"* Prior evidence: `ink-ownership-study-2026-12-24.md` (head + sign: 59 touching places on 11 pages, 48 bars right, 11 with a loss); the
+sign side already reads through other marks' ink (`OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, ON since 12-25); the notehead side does not.
