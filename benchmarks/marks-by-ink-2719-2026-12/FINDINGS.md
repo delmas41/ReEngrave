@@ -332,6 +332,14 @@ and changes no mark on eleven others. Litolff p12 is not judged by Sean; our loo
 | Litolff p8 | staccato 2, dynamic 1 | trill 2 | 0 | articulation -2, dynamic -1, trill +2 |
 | Litolff p9 | staccato 1 | 0 | 0 | articulation -1 |
 | Brahms p4, FIRST code | 0 | staccato 8, accent 2, trill 1 | staccato 1, accent 1 (see below) | articulation +17 -8, trill +1, red words +1 -1 |
+| Brahms p1 | trill 2, dynamic 1 | trill 1 | 0 | articulation +1 -1, one kind changed, dynamic -1, trill +1 -2, red words +4 |
+| Brahms p14 | 0 | accent 2 | 0 | articulation +2, red words +2 -1 |
+| Brahms p19 | staccato 2 | staccato 7 | 0 | articulation +44 -9, two kinds changed, red words +1 -5 |
+| Brahms p25 | staccato 1 | staccato 36 | 0 real; the scorer says 3 | articulation +39 -12, 14 kinds changed, red words +3 -1 |
+
+**The scorer's right-to-wrong that are not ours.** It matches a mark by its beat. Where a bar's rhythm is already wrong, unset and ON alike, a
+right mark on a note at a wrong beat is called "extra". Each was checked against his truth, note by note: Brahms p25 Contrabass bar 475, Violin bar 473,
+Cello bar 491 (three staccatos). They are not counted as gains either.
 
 Red bars, notes not written: unchanged on all eight. His other judged answers (`judged score`, 221 on each Litolff page): none
 moves on any of the eight pages.
