@@ -143,6 +143,8 @@ CALLS: Dict[str, Callable[[Ctx], Any]] = {
     "gather_page_beams": lambda c: _m("page_beams", "gather_page_beams")(c.log, c.pws, c.cells, c.local, c.page_map, c.detections, progress=c.progress),
     "gather_beam_ink": lambda c: _m("beam_ink", "gather_beam_ink")(c.log, c.pws, c.cells, c.local, c.page_map, progress=c.progress),    # ROADMAP 2.402 (OFF)
     "gather_page_arcs": lambda c: _m("page_arcs", "gather_page_arcs")(c.log, c.pws, c.cells, c.local, c.page_map, progress=c.progress),
+    # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON): the staccatos, accents and trills from the page's grey raster, after every mark they must not be taken for
+    "gather_note_marks": lambda c: _m("note_mark_ink", "gather_note_marks")(c.log, _page_no(c.pws), getattr(getattr(c.pws, "page", None), "rgb", None), progress=c.progress),
 }
 
 #: FIND steps (read, claim nothing) and where each stands. "first" = the prelude, in this table's order (they read the raster and the detector's boxes, no claim row);

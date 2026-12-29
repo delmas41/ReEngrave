@@ -1,4 +1,4 @@
-"""ROADMAP 2.715 (switch `OMR_MARK_WRITTEN_AT_ITS_NOTE`, default OFF), STAGED EXPORT: a dynamic or a word is written at the note it is printed with.
+"""ROADMAP 2.715 (switch `OMR_MARK_WRITTEN_AT_ITS_NOTE`, default ON), STAGED EXPORT: a dynamic or a word is written at the note it is printed with.
 
 THE CAUSE. The two page writers (`export._part_xml`, `lilypond._render_bar_body`) wrote every dynamic and word before the bar's first note, because the
 marks carry a PAGE x and the written events a CELL x. That reason no longer holds: every notehead and rest glyph now has its place on the page
@@ -36,7 +36,7 @@ MarkExtent = Tuple[float, float, str, float, float]  # the same for a mark, and 
 
 
 def enabled() -> bool:
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def words_in_order(words: Sequence[Any], detail: Dict[str, Any]) -> List[Optional[Dict[str, Any]]]:

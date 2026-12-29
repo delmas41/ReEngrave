@@ -453,6 +453,12 @@ class Q(_Vocab):
     #: the walk is silent (detail `why` / `box_why`). Filed by `far_chord_stem_walk.gather_far_chord_stem_walk`; read only by
     #: `adjudicate_notehead_position`. Decides nothing.
     FAR_CHORD_STEM_WALK = "far_chord_stem_walk"
+    #: ROADMAP 2.719 (switch `OMR_NOTE_MARKS_BY_INK`, default ON; filed only with it ON), on the PAGE: every staccato, wedge, accent and trill read from its own ink.
+    #: value: the kind, or `census`; detail: `standing` (READ | GUESSED, doubtful, with `candidates` | REFUSED, with `reason`: what the ink is instead | CENSUS),
+    #: `mark` (its number on the page, surest first), its ink outline and measures, the page strokes it holds, the detector boxes on it, `near` (the notes it could
+    #: belong to, by number; the census names each: its heads and stems, from ink). Filed by `note_mark_ink.gather_note_marks`; read by
+    #: `adjudicate_note_mark_binding` and EXPORT. Says nothing about which note a mark belongs to.
+    NOTE_MARK = "note_mark"
     #: ROADMAP 2.56. A head OUTSIDE its staff's first space, read from its own
     #: printed LEDGERS (`tools/omr/annotate/far_head_reader.py`: round 8 + the
     #: exclusion rules + the template-sized head box, Sean's accepted arm E3).
@@ -1113,6 +1119,11 @@ class Q(_Vocab):
     #: `heads_refused`), `slashes` (claim row ids), `strokes` (how many slashes), `heads` (every usable glyph key on the stem), `head` (the one key the tremolo
     #: is written on), `stem` (the stem's page stroke ordinals). EXPORT writes `<tremolo type="single">strokes</tremolo>` on `head`. Decides no note, value or pitch.
     TREMOLO_BINDING = "tremolo_binding"
+    #: ROADMAP 2.719 (switch `OMR_NOTE_MARKS_BY_INK`, default ON; OFF: nothing filed; `adjudicators/note_mark_binding`, the rule in `note_mark_binding`): ONE VERDICT PER PAGE,
+    #: AFTER the heads and stems are read: each `Q.NOTE_MARK` given its one note (Sean 2026-12-22 "Stacato and accents need to be attached to a specific note").
+    #: `value` = `{"marks": n, "bound": n}`; `detail["marks"]` one entry per mark: `mark`, `row`, `kind`, `status` (`bound` | `no_note` | `second_mark_on_its_note` | `its_note_was_refused`),
+    #: `heads` (the glyph keys of its note, nearest the mark first), `guessed`, `candidates`, the place and gap. EXPORT writes the mark on the first of `heads` it wrote.
+    NOTE_MARK_BINDING = "note_mark_binding"
     #: ROADMAP 2.672 (switch `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26; nothing filed with the switch at 0; `adjudicators/held_chord_ties.
     #: adjudicate_held_chord_tie`, the rule in `held_chord_ties`): ONE VERDICT PER PAGE that holds a `Q.PAGE_ARC_BINDING` verdict, AFTER the arc
     #: binding and `Q.HEAD_STEM`: Sean's 2026-12-25 held-chord tie (two notes on one stem, held into the next chord on the same two lines or
@@ -2588,6 +2599,8 @@ CLAIMS: "dict[str, str]" = {
     "PAGE_ARC_BINDING": CLAIM.INTERPRETATION,
     #: ROADMAP 2.458: which note a tremolo slash belongs to -- a reading of meaning (the stem it crosses, the head that stem touches).
     "TREMOLO_BINDING": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.719: which note a staccato, accent or trill belongs to -- a reading of meaning (what stands over or under what).
+    "NOTE_MARK_BINDING": CLAIM.INTERPRETATION,
     #: ROADMAP 2.672: the second tie of a held chord on one stem -- a reading of meaning (Sean's convention on a plain tie and a stem join).
     "HELD_CHORD_TIE": CLAIM.INTERPRETATION,
     "SIGN_BY_ITS_INK": CLAIM.INTERPRETATION,
@@ -2785,6 +2798,8 @@ CLAIMS: "dict[str, str]" = {
     #: ROADMAP 2.685: the lines a stem crosses to each head and whether a line leaves the head at its middle or its edge -- the crossings
     #: found and the on-a-line call are interpretations of the ink, as the ledger count's are.
     "FAR_CHORD_STEM_WALK": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.719: what kind of mark a small piece of ink is -- an interpretation of its shape and what stands round it.
+    "NOTE_MARK": CLAIM.INTERPRETATION,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
     #: found, kept or refused, and the line-or-space call are all
     #: interpretations of the ink, so unlike the geometry row it is not a
@@ -3259,6 +3274,9 @@ class READERS(_Vocab):
     CV_PAGE_HEADS = "cv_page_heads"
     #: `page_tremolo.gather_page_tremolo` -- ROADMAP 2.276. The page map's vertical strokes and the page canvas (the stem-crossing slash finder, once per page).
     CV_PAGE_TREMOLO = "cv_page_tremolo"
+    #: ROADMAP 2.719: `note_mark_ink.gather_note_marks` -- staccatos, wedges, accents and trills read from the page's raw grey raster (staff lines lifted here), never
+    #: from a detector box.
+    CV_NOTE_MARKS = "cv_note_marks"
     #: `page_accidental_ink.gather_page_accidental_ink` -- ROADMAP 2.285. The page map's strokes and the detector's boxes: unboxed accidental ink read once by the family reader.
     CV_PAGE_ACCIDENTAL_INK = "cv_page_accidental_ink"
     #: `not_a_note_first.gather_not_a_note_first` -- ROADMAP 2.404 r2. The page map's strokes, the detector's accidental and notehead boxes and the page head read:

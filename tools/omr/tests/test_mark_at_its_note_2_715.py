@@ -242,8 +242,8 @@ class TestTheMeasure(unittest.TestCase):
 
 class TestTheSwitch(unittest.TestCase):
 
-    def test_default_off_allow_list(self):
-        for value, want in ((None, False), ("", False), ("0", False), ("off", False), ("1", True), ("on", True)):
+    def test_default_on_deny_list(self):
+        for value, want in ((None, True), ("", True), ("0", False), ("false", False), ("no", False), ("off", False), ("1", True), ("on", True)):
             with mock.patch.dict(os.environ, {} if value is None else {MP.ENV: value}):
                 if value is None:
                     os.environ.pop(MP.ENV, None)

@@ -1108,6 +1108,9 @@ ORDER: Tuple[str, ...] = (
     # hole -- here the stem would read "unread" on every head. It used to stand
     # beside `Q.DOT_ROLE` because it read GATHER rows only; nothing else reads it.
     Q.ARTICULATION_OWNER,
+    # ROADMAP 2.719 (switch `OMR_NOTE_MARKS_BY_INK`, default ON), AFTER the heads and the stems: each staccato, accent and trill read from its own ink given its one
+    # note. With the switch on it stands in place of the box readers of those marks (`Q.ARTICULATION_OWNER` above is then asked about tenutos and marcatos only).
+    Q.NOTE_MARK_BINDING,
     # ⚠️ BEFORE THE DURATION AND THE EVENTS, though nothing in ADJUDICATE reads
     # its verdict today: this asks whether a glyph is a notehead AT ALL, and a
     # question about what a thing IS cannot honestly be settled after the
@@ -1425,6 +1428,11 @@ def run(log: Log, *, order: Sequence[str] = ORDER,
             # ROADMAP 2.653: OFF files nothing at all, so the record is what it was
             from . import sign_before_note_ink as _sbn
             if not _sbn.enabled():
+                continue
+        if quantity == Q.NOTE_MARK_BINDING:
+            # ROADMAP 2.719: OFF files nothing at all, so the record is what it was
+            from . import note_mark_ink as _nmi
+            if not _nmi.enabled():
                 continue
         if quantity == Q.TREMOLO_BINDING:
             # ROADMAP 2.458: OFF files nothing at all (not an abstention per page), so the record is what it was

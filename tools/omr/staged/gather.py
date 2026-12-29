@@ -38,6 +38,7 @@ from . import box_kind as _box_kind
 from . import accidental_shape as _acc_shape
 from . import accidental_family as _acc_family
 from . import sign_by_its_ink as _sign_ink              # ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24)
+from . import note_mark_ink as _note_mark_ink         # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON)
 from .. import natural_candidate as _natural_candidate
 from .page_own_hollow_heads import is_found as _POH_found
 from .geometry import standard_head_box as _standard_head_box_general
@@ -5377,6 +5378,11 @@ def gather_glyph_families(log: Log, detections: Dict[str, List[Any]],
                            y_center_page=(py0 + py1) / 2.0)
             common = dict(reader=READERS.DETECTOR, frame=frame,
                           score=float(d.confidence))
+
+            # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON): with it ON a staccato, accent or trill box is read by nobody -- the page's ink is
+            # (`note_mark_ink`), and that reader accounts for every such box. No old reader beside the new one.
+            if _note_mark_ink.reads_class(name):
+                continue
 
             # ⚠️ WEDGES AND DYNAMIC LETTERS ARE NOT GATHERED HERE, and the
             # omission is deliberate. `gather_wedge_boxes` and
@@ -20694,6 +20700,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing; step 2 (`page_arc_bind`, ROADMAP 2.305) reads the rows and binds them.
             from . import page_arcs as _page_arcs
             _page_arcs.gather_page_arcs(log, pws, cells, local, page_map_pre, progress=progress)
+            # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON): the staccatos, accents and trills, AFTER the slurs, heads, words, clefs and dynamics
+            _note_mark_ink.gather_note_marks(log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "rgb", None), progress=progress)
         # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): each dynamic's letters read from its own ink, AFTER the page-wide
         # pass (either driver): the word reader's rows (a read word's ink is cut out first) and the letter rows are on the log. Files
         # `Q.DYNAMIC_LETTERS_INK` only, claims nothing, decides nothing.

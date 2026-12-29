@@ -60,6 +60,7 @@ from .. import bar_length as _BL
 from .. import beam_strokes as _BS
 from .. import beam_ink as _BI
 from .. import stem_group_ink as _SGI
+from .. import note_mark_ink as _NMI                     # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON)
 
 
 #: Notehead class -> written value in beats, before dots and beams.
@@ -2405,9 +2406,10 @@ def _wedge_reading(shape_row):
                    Q.MARK_SHAPE, Q.GLYPH_STROKES, Q.STROKE_OWNER,
                    # lane-dot-by-ink (`OMR_DOT_BY_HEAD_INK`): where a dot
                    # stands is judged from the head's own oval of ink
-                   Q.HEAD_INK, Q.CLAIMED_AREA),      # 2.373 r2: the one gate
+                   Q.HEAD_INK, Q.CLAIMED_AREA,      # 2.373 r2: the one gate
+                   Q.NOTE_MARK),                    # 2.719 (default ON): a dot the staccato reader holds is no lengthening dot
     scope=Kind.GLYPH,
-    wants=(Q.AUG_DOT, Q.GLYPH_BOX, Q.NOTEHEAD_CLASS, Q.REST,
+    wants=(Q.NOTE_MARK, Q.AUG_DOT, Q.GLYPH_BOX, Q.NOTEHEAD_CLASS, Q.REST,
            Q.CELL_STAFF_SPACE, Q.GLYPH_OWNER, Q.CELL_BOX,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.DOT_STROKE_INK,
            Q.DOT_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION, Q.MARK_SHAPE,
@@ -2420,7 +2422,9 @@ def _wedge_reading(shape_row):
              "wedge_without_a_head", "wedge_points_away",
              "beside_a_head_in_its_dot_space", "ink_owned_by_another_mark",
              # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON): `staccato_ink.REASONS`
-             "one_piece_with_another_mark", "a_words_full_stop", "ink_of_a_read_dynamic"),
+             "one_piece_with_another_mark", "a_words_full_stop", "ink_of_a_read_dynamic",
+             # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON): the staccatos are `Q.NOTE_MARK`'s; this decision then only says "lengthens" or not
+             "ink_of_a_read_staccato", "not_a_staccato_by_its_ink"),
     mode=Mode.ADDITIVE,
     subjects_from=Q.AUG_DOT,
 )
@@ -2460,6 +2464,11 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
     rows = ev.rows(Q.AUG_DOT)
     if not rows:
         return Ruling.abstain("no_notehead_or_rest_in_cell")
+    if _NMI.enabled():
+        # ROADMAP 2.719 (default ON): the staccato reader looked at the page's ink first; a dot it holds is a staccato and lengthens nothing
+        held = _NMI.mark_on(ev.rows(Q.NOTE_MARK, scope=Scope.SELF_AND_ANCESTORS), ev.subject.to_key())
+        if held is not None:
+            return Ruling(value=None, reason="ink_of_a_read_staccato", used=(held.id,), detail={"note_mark": held.value})
     row = rows[-1]
     v = row.value
     if not (isinstance(v, (list, tuple)) and len(v) >= 2):
@@ -2634,6 +2643,8 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
             out = {**wdetail, "owner": owner, "articulation": "staccatissimo"}
             if foreign:
                 out["head_owned_elsewhere"] = True
+            if _NMI.enabled():      # ROADMAP 2.719 (default ON): the wedges are read by `note_mark_ink`; one it did not take is no wedge
+                return Ruling(value=None, reason="not_a_staccato_by_its_ink", used=wused, detail=wdetail)
             return Ruling(value="staccatissimo",
                           reason="wedge_pointing_at_a_head", used=wused,
                           detail=out)
@@ -2870,6 +2881,8 @@ def _staccato_heads(ev: Evidence, cell) -> list:
 def _staccato_on_its_own_if_on(ev: Evidence, r: Ruling) -> Ruling:
     """ROADMAP 2.629's switch at `adjudicate_dot_role`'s two staccato returns: unset, the ruling as it was built."""
     from .. import staccato_ink as _SI
+    if _NMI.enabled():      # ROADMAP 2.719 (default ON): the staccatos are read by `note_mark_ink`; a box it did not take is no staccato
+        return Ruling(value=None, reason="not_a_staccato_by_its_ink", used=r.used, detail=r.detail)
     return _staccato_on_its_own(ev, r) if _SI.enabled() else r
 
 
@@ -5483,7 +5496,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         why = _not_a_note_mark(ev, refusal)
         if why is not None:
             return Ruling.abstain("not_a_note_mark", why=why, head=str(head))
-        # ⚠️ ROADMAP 2.143 (flag `OMR_REFUSED_HEAD_NO_DURATION`, default OFF), RULE 8: a head ADJUDICATE refused as not a notehead
+        # ⚠️ ROADMAP 2.143 (flag `OMR_REFUSED_HEAD_NO_DURATION`, default ON), RULE 8: a head ADJUDICATE refused as not a notehead
         # for ANY other reason (too_narrow, is_a_beam_piece, a duplicate box, a clef...) is out of its bar, so it has no
         # duration either -- the verdict stays on the record only as "not a note", never as a value a tile, a report or a
         # chord-mate rule (`reconcile_chord_duration`) can read. Filed `refused_as_a_notehead`; decides nothing.

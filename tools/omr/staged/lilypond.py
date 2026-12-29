@@ -296,6 +296,14 @@ def _merge_dot_role_marks(events: Sequence[Dict[str, Any]]) -> None:
             for k in head.get("dot_role_articulations") or ():
                 if k not in marks:
                     marks.append(k)
+            for m in head.get("note_marks") or ():      # ROADMAP 2.719 (absent with the switch OFF): the MusicXML writer's own list, once per event
+                if m["kind"] == "trill":
+                    if not any((o or {}).get("kind") == "trill" for o in ev.get("ornaments") or ()):
+                        ev["ornaments"] = list(ev.get("ornaments") or ()) + [{"kind": "trill"}]
+                elif m["kind"] not in marks:
+                    marks.append(m["kind"])
+                if m["guessed"]:
+                    ev.setdefault("_lily_guessed_marks", set()).add(m["kind"])
         if marks:
             ev["articulations"] = marks
 
@@ -305,7 +313,7 @@ def _note_unwritten_marks(counters: Dict[str, int], held: Dict[str, int],
     """Articulation marks of events this file does NOT write as music
     (`SX._held_bar_marks`, the MusicXML side's own count), on the ledger."""
     n = int(held.get("articulations", 0)) + int(
-        held.get("dot_role_articulations", 0))
+        held.get("dot_role_articulations", 0)) + int(held.get("note_mark_articulations", 0))      # the last: ROADMAP 2.719 (absent with the switch OFF)
     counters["articulations_in_musicxml"] += n
     counters["articulations_dropped:" + reason] += n
 
@@ -908,6 +916,15 @@ _TWEAK = "\\tweak color #guessedColor "
 
 def _retouch_marks(ev: Dict[str, Any], dyn: str,
                    wedges: Dict[int, str]) -> str:
+    """`_retouch_marks_plain`, then ROADMAP 2.719 (absent with the switch OFF): a doubtful trill drawn blue on the mark, as the MusicXML draws it."""
+    text = _retouch_marks_plain(ev, dyn, wedges)
+    if "trill" in (ev.get("_lily_guessed_marks") or ()):
+        text = text.replace("\\trill", "-\\tweak color #guessedColor \\trill", 1)
+    return text
+
+
+def _retouch_marks_plain(ev: Dict[str, Any], dyn: str,
+                         wedges: Dict[int, str]) -> str:
     """`_legacy._lily_event` plus ROADMAP 2.109's two changes to it: the bar's
     dynamics (inserted BEFORE the hairpin suffix -- `c4\\p\\<`, never
     `c4\\<\\p`) and a BLUE articulation where the head carrying it is a
@@ -918,7 +935,8 @@ def _retouch_marks(ev: Dict[str, Any], dyn: str,
              if k in _legacy._LILY_ARTICULATION]
     guessed = any(h.get("guess") for h in (ev.get("noteheads") or ())
                   if SX._merged_articulations(h))
-    if not marks or not guessed or ev.get("kind") == "rest":
+    own = set() if guessed else set(ev.get("_lily_guessed_marks") or ()) & set(marks)      # ROADMAP 2.719: only the doubtful mark is blue, not its note's others
+    if not marks or not (guessed or own) or ev.get("kind") == "rest":
         if not dyn:
             return _legacy._lily_event(ev, wedges)
         return _legacy._lily_event(ev, None) + dyn + wsuf
@@ -931,7 +949,7 @@ def _retouch_marks(ev: Dict[str, Any], dyn: str,
     plain = "".join(_legacy._LILY_ARTICULATION[k] for k in marks)
     if a_len != len(plain) or core[i:i + a_len] != plain:
         return core + dyn + wsuf
-    blue = "".join("-\\tweak color #guessedColor " + _legacy._LILY_ARTICULATION[k]
+    blue = "".join(("" if own and k not in own else "-\\tweak color #guessedColor ") + _legacy._LILY_ARTICULATION[k]
                    for k in marks)
     return core[:i] + blue + core[i + a_len:] + dyn + wsuf
 

@@ -121,7 +121,7 @@ LAYERS: Tuple[Tuple[str, Tuple[str, ...], str], ...] = (
     ("stem_beam_flag", ("stem", "beam", "flag"), "plan §3 order head -> stem -> beam/flag; §2 row 5"),
     ("accidental", ("accidental",), "plan §2 row 3 open question 1"),
     ("rest", ("rest",), "plan §2 row 3 open question 1"),
-    ("dot_mark", ("dot", "mark"), "plan §2 row 3 open question 1"),
+    ("dot_mark", ("dot", "mark", "note_mark"), "plan §2 row 3 open question 1"),
 )
 LAYER_NAMES = tuple(n for n, _f, _c in LAYERS)
 FAMILY_LAYER: Dict[str, int] = {f: i for i, (_n, fams, _c) in enumerate(LAYERS) for f in fams}
@@ -316,6 +316,12 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
              asks_note="the OTHER arc reader (the system trace is `arc`): it runs after the hairpin read and claim and asks them -- `inputs_from_rows` takes the hairpin's "
                        "detector boxes and any hairpin claim row that carries a page box -- plus the rectangles of the header, word and bracket claims; it never asks the barline "
                        "or the slur claim, and files no `Q.CLAIMED_AREA` row"),
+    # ROADMAP 2.719 (default ON): staccatos, wedges, accents and trills, surest first, after everything one of them could be mistaken for
+    Claimant("note_marks", "(off) staccatos, accents and trills, read from their own ink", ("note_mark",), "gather_note_marks", "note_mark_ink", "ink", ("note_mark",), None, False,
+             flag="tools.omr.staged.note_mark_ink:enabled", filed_as="page_ink", key_kind="obs", row_reader="cv_note_marks",
+             asks=("clef", "meter", "word", "arc", "hairpin", "tremolo", "accidental_ink", "whole_rest", "rest", "head"),
+             needs=("page_heads", "page_arcs", "the page strokes"),
+             note="NO TIER: a mark takes only strokes no earlier claim holds (a dot touching its own note's head names it and takes nothing)"),
     Claimant("accidental", "accidental (the detector's box)", ("accidental",), SETTLE, SETTLE, "rect", ("accidental",), 3, True, key_kind="glyph", needs=("the detector",)),
     Claimant("arc_hairpin_box", "slur, tie or hairpin (the detector's box)", ("arc", "hairpin"), SETTLE, SETTLE, "rect", ("arc", "hairpin"), 4, True, key_kind="glyph",
              needs=("the detector",)),
@@ -365,6 +371,7 @@ MARKS: Dict[str, Tuple[str, bool, str]] = {
     "arc_hairpin_box": ("slur/tie or hairpin", False, "the detector's box: a witness of the slur readers, or of the hairpin"),
     "dynamic_text_box": ("letters", False, "the detector's box: a witness of word"),
     "mark_dot_box": ("articulation/dot", True, "the detector's box; the only reader of its mark"),
+    "note_marks": ("articulation/dot", False, "OFF (2.719): staccatos, accents and trills from their own ink; the reader of record of those marks once it lands"),
     "rest_box": ("rest", False, "the detector's box: a witness of page_rests"),
     "stem": ("stem", True, "consumer"),
     "beam": ("beam", True, "consumer"),

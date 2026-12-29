@@ -81,7 +81,7 @@ from .adjudicators.rhythm import (METER_RETURN_NOT_READ_REASON, PLAYERS_APART_AT
 from .record import Q, meter_at
 from . import staccato_ink as _staccato_ink        # ROADMAP 2.629 rule C (one printed dot written once)
 from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what this module files of every mark, bar and decision of its own (no byte of the file depends on it)
-from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default OFF): a dynamic or word is written at the note it is printed with
+from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default ON): a dynamic or word is written at the note it is printed with
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
 
 
@@ -2309,6 +2309,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
     fermatas_dropped = _place_fermatas(rec, runs)
     ornaments_dropped = _place_ornaments(rec, runs)
     slash_tremolos = _place_slash_tremolos(rec, runs)          # ROADMAP 2.458 (flag OFF: nothing placed, the file is as before)
+    note_marks = _place_note_marks(rec, runs)                  # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON; OFF: {} and nothing placed)
 
     # ── the join ────────────────────────────────────────────────────────────
     join = rec.value(Q.PART_PARTITION, "document") or {}
@@ -2473,6 +2474,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         "fragmented": used == "fragments",
         **provenance_extra,
         **({"slash_tremolos": slash_tremolos} if slash_tremolos else {}),       # ROADMAP 2.458 (absent with the flag OFF)
+        **({"note_marks": note_marks} if note_marks else {}),                   # ROADMAP 2.719 (absent with the switch OFF)
     }
     # ROADMAP 2.551 (flag turned off: None, the key is absent and nothing below changes): the held-out staves' systems, marked unread
     held_marked = _held_out_marked(rec, runs, parts, unidentified, notes_dropped_by_system)
@@ -7961,6 +7963,8 @@ def _merged_articulations(head: Dict[str, Any]) -> Optional[List[str]]:
     """
     merged = list(head.get("articulations") or ()) + list(
         head.get("dot_role_articulations") or ())
+    # ROADMAP 2.719 (absent with the switch OFF): the staccatos, wedges and accents read from their own ink
+    merged += [m["kind"] for m in head.get("note_marks") or () if m["kind"] in _legacy._MXL_ARTICULATION]
     return merged or None
 
 
@@ -8315,6 +8319,78 @@ def _place_ornaments(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     return dict(dropped)
 
 
+def _place_note_marks(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, Any]:
+    """ROADMAP 2.719 (switch `OMR_NOTE_MARKS_BY_INK`, default ON; OFF: nothing placed): every staccato, wedge, accent and trill read from its own ink
+    (`Q.NOTE_MARK`), onto the first written notehead of the note ADJUDICATE gave it (`Q.NOTE_MARK_BINDING`), as `note_marks` = `[{kind, guessed,
+    candidates}]`. Its OWN key, as `slash_tremolo` has: these marks are in no `Q.ARTICULATION_MARK` / `Q.AUG_DOT` / `Q.ORNAMENT_MARK` population. A mark
+    with no note, or whose note was not written, is COUNTED here with its reason and gets a red word at its spot (`seen_not_written`), never dropped."""
+    from . import note_mark_ink as _nmi
+    if not _nmi.enabled():
+        return {}
+    heads: Dict[str, Dict[str, Any]] = {}
+    for run in runs.values():
+        for cell in run.cells.values():
+            for det in cell.detections:
+                if det.get("category") == "notehead" and det.get("glyph"):
+                    heads[str(det["glyph"])] = det
+    dropped: Dict[str, int] = collections.Counter()
+    fates: Dict[str, str] = {}
+    n = attached = 0
+    for v in rec.verdicts_of(Q.NOTE_MARK_BINDING):
+        if rec.verdict(Q.NOTE_MARK_BINDING, v["subject"]) is not v or v.get("outcome") != "decided":
+            continue
+        for m in (v.get("detail") or {}).get("marks") or ():
+            n += 1
+            head = next((heads[k] for k in m["heads"] if k in heads), None)
+            why = None
+            if m["status"] != "bound":
+                why = "note_mark_" + str(m["status"])
+            elif head is None:
+                why = "note_mark_owning_note_not_written"
+            fates[m["row"]] = why or "written"
+            if why is not None:
+                dropped[why] += 1
+                continue
+            attached += 1
+            _decided("_place_note_marks", head.get("glyph"), "%s on this note" % m["kind"], None, "the mark's own ink, given to this note by ADJUDICATE")
+            head.setdefault("note_marks", []).append({"kind": m["kind"], "guessed": bool(m.get("guessed")), "candidates": list(m.get("candidates") or ())})
+    rec.__dict__["_note_mark_fates"] = fates            # read by `seen_not_written._unwritten_marks`
+    return {"marks": n, "attached": attached, "dropped": dict(dropped)}
+
+
+#: MusicXML's element for each mark of `Q.NOTE_MARK`
+_NOTE_MARK_ELEMENT = {"staccato": "staccato", "staccatissimo": "staccatissimo", "accent": "accent", "trill": "trill-mark"}
+
+
+def _guessed_marks_blue(xml: str, head: Dict[str, Any]) -> str:
+    """ROADMAP 2.719: a doubtful mark (`note_marks`, `guessed`) is drawn blue on the MARK, the note keeps its own colour, and its candidates ride the
+    note as `reengrave:mark-guessed {json}` (never `reengrave:guessed`, which says the NOTE is a guess). Anything else is returned unchanged."""
+    for m in head.get("note_marks") or ():
+        el = _NOTE_MARK_ELEMENT[m["kind"]]
+        if not m["guessed"] or "<%s/>" % el not in xml:
+            continue
+        body = json.dumps({"mark": m["kind"], "candidates": m["candidates"], "quantity": Q.NOTE_MARK}, sort_keys=True, separators=(",", ":"))
+        xml = xml.replace("<%s/>" % el, '<%s color="%s"/>' % (el, GUESS_COLOR), 1)
+        i = xml.rindex("</notations>")
+        xml = xml[:i] + '  <other-notation type="single">reengrave:mark-guessed %s</other-notation>\n        ' % body + xml[i:]
+    return xml
+
+
+def _count_note_marks(counters: Dict[str, int], head: Dict[str, Any], doubled: bool) -> None:
+    """ROADMAP 2.719: counted where the note is written; a condensed copy's is the same mark written twice."""
+    for m in head.get("note_marks") or ():
+        counters["note_marks_on_a_doubled_copy" if doubled else "note_marks"] += 1
+        if m["guessed"] and not doubled:
+            counters["note_marks_guessed"] += 1
+
+
+def _note_mark_balance(placed: Dict[str, Any], counters: Dict[str, int], held: Dict[str, int]) -> Dict[str, Any]:
+    """ROADMAP 2.719: every mark the reader read is written, held in a held-out bar, or counted with its reason (and a red word)."""
+    w, h = int(counters.get("note_marks", 0)), int((held or {}).get("note_marks", 0))
+    return dict(placed, written=w, written_guessed=int(counters.get("note_marks_guessed", 0)), held_in_a_bar=h,
+                balanced=placed["marks"] == w + h + sum(placed["dropped"].values()))
+
+
 def _place_slash_tremolos(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     """ROADMAP 2.458 (flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default ON): every tremolo slash ADJUDICATE bound to its note (`Q.TREMOLO_BINDING`, rule in
     `tremolo_note`) onto that notehead as `slash_tremolo` = the number of slashes on its stem; `_head_ornaments` writes it as `<tremolo type="single">N</tremolo>`.
@@ -8359,6 +8435,7 @@ LETTER_MOLD_EVIDENCE = {
 def _head_ornaments(head: Dict[str, Any]) -> List[Dict[str, Any]]:
     """The head's `<ornaments>` entries: its decided ornaments, then (ROADMAP 2.458) the tremolo its stem's slashes make (`_place_slash_tremolos`). Pure."""
     out = list(head.get("ornaments") or ())
+    out += [{"kind": m["kind"]} for m in head.get("note_marks") or () if m["kind"] in _legacy._MXL_ORNAMENT]      # ROADMAP 2.719 (absent with the switch OFF)
     if head.get("slash_tremolo"):
         out.append({"kind": "tremolo", "strokes": int(head["slash_tremolo"])})
     return out
@@ -10936,7 +11013,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                 # carries one frame for both. ⚠️ Placement is also exactly
                 # what stops a correctly recovered `sf` from PAIRING with a
                 # truth, so do not read a flat metric here as this being free.
-                # ROADMAP 2.715 (switch `OMR_MARK_WRITTEN_AT_ITS_NOTE`, default OFF): the frame reason above no longer holds -- every head and rest has
+                # ROADMAP 2.715 (switch `OMR_MARK_WRITTEN_AT_ITS_NOTE`, default ON): the frame reason above no longer holds -- every head and rest has
                 # its place on the PAGE now -- so each mark is written just before the note or rest it is printed with (`mark_place.attach` hangs it
                 # there, `_measure_events_xml` writes it); only a mark no note of its bar answers stays here, counted with its reason.
                 _at_start = _mark_place.attach(rec, run, cell_here, events, split[0]) if (_mark_place.enabled() and directions) else directions
@@ -12865,6 +12942,9 @@ def _held_bar_marks(events: Sequence[Dict[str, Any]]) -> Dict[str, int]:
             out["ornaments"] += len(
                 _legacy._mxl_ornament_elements(head.get("ornaments") or []))
             out["slash_tremolos"] += int(bool(head.get("slash_tremolo")))       # ROADMAP 2.458
+            if head.get("note_marks"):
+                out["note_marks"] += len(head["note_marks"])                    # ROADMAP 2.719 (absent with the switch OFF)
+                out["note_mark_articulations"] += sum(1 for m in head["note_marks"] if m["kind"] in _legacy._MXL_ARTICULATION)     # the LilyPond ledger's part of them
             if head.get("tied_to_next"):
                 out["ties"] += 1
         if any(h.get("fermata") for h in heads):
@@ -13490,6 +13570,7 @@ def _file_seen_not_written(rec: Record, parts: Sequence[Sequence[StaffRun]], fer
     rep = _snw.file_marks(rec, parts, rec.__dict__.get("_snw_fates") or {})
     bad = _snw.check_tallies(rep, {"fermata": dict(fermatas_dropped), "articulation": dict(artics_dropped),
                                    "ornament": dict(ornaments_dropped), "hairpin": dict(wedges_dropped)})
+    bad += _snw.check_note_marks(rec, rep)          # ROADMAP 2.719 (nothing to check with the switch OFF)
     if bad:
         raise Unbalanced("2.640: the per-mark reading of what was not written disagrees with the place functions' counts: " + "; ".join(bad))
     if _FILED is not None:      # ROADMAP 2.656 r2: each mark whose red word was filed at a bar
@@ -14675,6 +14756,9 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             # Counted in its own bucket -- the shape `accidentals_printed_on_
             # a_doubled_copy` has -- so `dot_role_balance` stays an equality.
             # The FILE is deliberately unchanged: the copy is the same music.
+            if head.get("note_marks"):      # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON; OFF: no head carries the key)
+                out[-1] = _guessed_marks_blue(out[-1], head)
+                _count_note_marks(counters, head, doubled)
             _dot_marks = len(head.get("dot_role_articulations") or ())
             if doubled:
                 counters["dot_role_articulations_on_a_doubled_copy"] += (
@@ -15404,6 +15488,8 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     }
     # ROADMAP 2.458: the tremolos bound from the page's slashes -- an equality like the ornaments': every bound note's tremolo is written, held in a
     # held-out bar, or its head never reached a cell.
+    if provenance.get("note_marks"):        # ROADMAP 2.719 (absent with the switch OFF)
+        report["note_mark_balance"] = _note_mark_balance(provenance["note_marks"], counters, held_marks)
     slash_tremolos = provenance.get("slash_tremolos") or {}
     if slash_tremolos:
         _st_written = int(counters.get("slash_tremolos", 0))
