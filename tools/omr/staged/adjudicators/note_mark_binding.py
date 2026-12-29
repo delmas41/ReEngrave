@@ -61,6 +61,8 @@ def bind_page(rows: List[Dict[str, Any]], columns: Dict[str, Any], sp: float, re
             order = sorted(c["heads"], key=lambda h: h["box"][1], reverse=not a["over"])
             e.update(status=SECOND if a.get("second") else BOUND, heads=[k for h in order for k in h["members"]], zone=a["zone"], gap=a["gap"],
                      side=a["side"], over=a["over"], note=nums[a["note"]], others=[[nums[i], c_] for i, c_ in a["others"]])
+            if a.get("either_or") is not None:           # about as near to another note, which has no accent: written, and blue
+                e.update(guessed=True, either_or=nums[a["either_or"]])
         out.append(e)
     return out
 

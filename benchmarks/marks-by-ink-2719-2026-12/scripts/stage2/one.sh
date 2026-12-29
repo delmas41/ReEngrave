@@ -1,7 +1,7 @@
 #!/bin/bash
 # one.sh ARM SWITCHES PLATE:PAGE   (a brahms page waits for one of the shared read slots)
 L=/private/tmp/claude-501/s/939606582134/scratchpad/l2719; S=$L/../proof-run-1227/slices; ED=/Users/seanjohnson/Desktop/ReEngrave/library/editions
-export PYTHONPATH=${TREE:-/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-af6bf10a8e1ff65b1}
+export PYTHONPATH=${TREE:-/private/tmp/claude-501/s/939606582134/scratchpad/l2719/frozen}
 arm=$1; sw=$2; pl=${3%%:*}; p=${3##*:}; got=
 if [ $pl = bra ]; then f=$ED/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf
   until [ -n "$got" ]; do if [ "$(df -g / | tail -1 | awk '{print $4}')" -lt 35 ]; then sleep 30; continue; fi; for n in 2 3; do k=$L/../read-slot-$n.lock.d; if mkdir $k 2>/dev/null; then got=$k; echo "lane 2.719 replay bra p$p $arm ($(date))" > $k/who; echo $$ > $k/pid; break; fi; done; [ -n "$got" ] || sleep 15; done

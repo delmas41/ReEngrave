@@ -2,7 +2,8 @@
 
 Sean (2026-12-22): "Stacato and accents need to be attached to a specific note. It doesn't matter what pitch they are or how many heads are on the
 stem." An accent is only ever for one note, above or below. THE RULE, in our words (not confirmed by Sean): a staccato belongs to the note it stands
-just over or under -- its heads first, the end of its stem next, beside the stem last; of two notes the nearer. A wedge's point looks at its note. An
+just over or under -- its heads first, the end of its stem next, beside the stem last; of two notes the nearer. Of two dots on one
+note, the one with another note about as near goes to that one. A wedge's point looks at its note. An
 accent goes to one note and a note takes one accent, shared out over the whole page so that the nearest pairs win. A trill belongs to the nearest note
 under it. NEVER a note no reader kept; NEVER two marks of one kind on one note.
 Every distance is from ink to ink, in staff spaces.
@@ -19,7 +20,12 @@ PENALTY = dict(head=0.0, tip=.5, stem=.3)
 ACCENT_REACH, ACCENT_SIDE = 4.5, .95
 #: leaving an accent on no note costs this much (so it is bound wherever a note is in reach)
 ACCENT_ALONE = 5.0
+#: a note over an accent and a note under it, this nearly as far (spaces): which one it is for is not told by the distance. HELD for Sean's answer (ROADMAP 2.719):
+#: it goes to the note under it, as today, and is doubtful where the other note is the nearer and wears no accent of its own
+ACCENT_TIE = .2
 TRILL_REACH, TRILL_SIDE = 7.0, 1.6
+#: of two dots on one note, one may go to its other note where that is no more than this much farther (spaces)
+SHARE_COST = .5
 
 
 def area_shared(a: Sequence[float], b: Sequence[float]) -> float:
@@ -142,7 +148,7 @@ def columns_near(q: Dict[str, Any], ev: Sequence[Dict[str, Any]], sp: float) -> 
 
 def bind(marks: Sequence[Dict[str, Any]], ev: Sequence[Dict[str, Any]], sp: float) -> List[Dict[str, Any]]:
     """Each mark's note. One result per mark, in the marks' order: `{note: index into ev or None, zone, gap, side, over, cost, others}`; a mark whose note
-    already holds a nearer one of its kind gets `second=True` with that note."""
+    already holds a nearer one of its kind gets `second=True` with that note; an accent that could as well be another note's carries that note as `either_or`."""
     at = {id(e): i for i, e in enumerate(ev)}
     res: List[Dict[str, Any]] = []
     all_seats = [seats_of(q, ev, sp) for q in marks]
@@ -159,6 +165,14 @@ def bind(marks: Sequence[Dict[str, Any]], ev: Sequence[Dict[str, Any]], sp: floa
     if A and len(ev):
         import numpy as np
         from scipy.optimize import linear_sum_assignment
+        tied: Dict[int, int] = {}                       # an accent -> the note over it, a hair nearer than the one under it
+        for i in A:
+            under = next((s for s in all_seats[i] if s[1][2]), None)        # `over` True: the mark stands over the note
+            over = next((s for s in all_seats[i] if not s[1][2]), None)
+            if under and over and under[2] is not over[2] and abs(under[0] - over[0]) <= ACCENT_TIE:
+                if under[0] >= over[0]:                # the distance alone would give it to the other one
+                    tied[i] = at[id(over[2])]
+                    all_seats[i] = sorted([(over[0] - .01,) + tuple(under[1:])] + [s for s in all_seats[i] if s is not under], key=lambda t: t[0])
         C = np.full((len(A), len(ev) + len(A)), 50.0)
         S: Dict[Tuple[int, int], Any] = {}
         for r, i in enumerate(A):
@@ -169,6 +183,24 @@ def bind(marks: Sequence[Dict[str, Any]], ev: Sequence[Dict[str, Any]], sp: floa
                     C[r, j], S[(r, j)] = s[0], s
         for r, j in zip(*linear_sum_assignment(C)):
             res[A[r]] = answer(S.get((int(r), int(j))), all_seats[A[r]])
+        worn = {res[i]["note"] for i in A}
+        for i, j in tied.items():
+            if res[i]["note"] is not None and res[i]["note"] != j and j not in worn:
+                res[i]["either_or"] = j
+    # two dots claim one note: the one that has another note about as near goes to that one (Brahms p4, horn bar 68: a dot over one note's stem end and under the
+    # next staff's head), so neither is lost
+    short = [i for i, q in enumerate(marks) if q["kind"] in ("staccato", "staccatissimo")]
+    for _ in short:
+        wearer: Dict[int, List[int]] = {}
+        for i in short:
+            if res[i]["note"] is not None:
+                wearer.setdefault(res[i]["note"], []).append(i)
+        moves = [(s[0] - res[i]["cost"], i, s) for n, w in wearer.items() if len(w) > 1 for i in w for s in all_seats[i] if at[id(s[2])] not in wearer]
+        moves = [m for m in moves if m[0] <= SHARE_COST]
+        if not moves:
+            break
+        _c, i, s = min(moves, key=lambda m: (m[0], m[1]))
+        res[i] = answer(s, all_seats[i])
     # a dot and a wedge are one kind: a note is short once
     best: Dict[Tuple[str, int], int] = {}
     for i, (q, a) in enumerate(zip(marks, res)):

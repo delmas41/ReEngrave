@@ -98,6 +98,34 @@ def test_a_staccato_goes_to_one_note_and_never_to_a_refused_head(name):
     assert not set(again["heads"]) & set(e["heads"])          # the refused heads are no note; the mark has another or none
 
 
+def _p4(name):
+    """The real places (ink outlines, heads, stems) the reader filed on Brahms p4 around one judged spot, bound; `{(x, y) of the mark: its entry}`."""
+    from tools.omr.staged.adjudicators import note_mark_binding as AB
+    with open(os.path.join(os.path.dirname(__file__), "data", "note_mark_binding_2719_brahms_p4.json")) as fh:
+        d = json.load(fh)[name]
+    return {tuple(e["box"][:2]): e for e in AB.bind_page(d["rows"], d["columns"], d["space"], lambda k: False)}
+
+
+def test_two_dots_near_one_note_each_get_a_note(monkeypatch):
+    """Brahms p4, bar 68, his staccatos on the horn's two staves: one dot stands between the upper staff's head and the lower note's stem end (.51 against
+    .50), the other under the lower note's head. Without the sharing the second is left with no note, as the first replay left it."""
+    got = _p4("horn_68")
+    assert {e["status"] for e in got.values()} == {"bound"} and len({e["note"] for e in got.values()}) == 2
+    monkeypatch.setattr(NB, "SHARE_COST", -1)
+    assert sorted(e["status"] for e in _p4("horn_68").values()) == ["bound", "second_mark_on_its_note"]
+
+
+def test_an_accent_between_two_staves_stays_with_the_note_under_it_and_is_doubtful(monkeypatch):
+    """Brahms p4, bar 60: his accent is the cello's, a hair nearer the viola over it; the same printed row has the cello's accents of bars 59, 61, 62,
+    which are plain. HELD for Sean's answer: today's owner is kept, in blue."""
+    got = _p4("accent_60")
+    e = got[(1452, 3281)]
+    assert "glyph/4/0/12/1/7" in e["heads"] and e["over"] and e["guessed"] and e["either_or"] is not None
+    assert all(not got[k]["guessed"] and got[k]["over"] for k in ((1141, 3285), (1819, 3282), (2181, 3282)))
+    monkeypatch.setattr(NB, "ACCENT_TIE", -1)
+    assert "glyph/4/0/12/1/7" not in _p4("accent_60")[(1452, 3281)]["heads"]
+
+
 def test_two_staccatos_never_stand_on_one_note():
     name = next(n for n in READ if "staccato" in n)
     (e,), row, cols, sp, AB = _bind(name)
