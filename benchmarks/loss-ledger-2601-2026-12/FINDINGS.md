@@ -11831,12 +11831,18 @@ the unset night pages re-decided on the same code.
 - **Brahms p25**, ten right: the crescendo at 472 on Flute, Oboe, Clarinet, Bassoon, Contrabassoon and Horn; the diminuendo at 488 on Flute
   and Oboe; Violin 479 and 483.
 - **Brahms p19**, five hairpins written that were not (Bassoon 359, Violin 352, 353, 358, 359), none in a bar
-  he has marked, so no truth move. One written diminuendo goes (Bassoon 361): it was an accent and a slur, and he has no hairpin there. Oboe
+  he has marked, so no truth move. One written diminuendo goes (Bassoon 361): by our look it is an accent and a slur; he has not marked that bar. Oboe
   358 is now READ but not written: that whole bar is red "unread" in both arms.
 - **Litolff p2**: written file identical. Horns 62 is read at its full length and stays red; it cannot be written because its ink reaches
   into the box of the "sf" before it (`inside_a_word`).
 - On all of these: right -> wrong 0, right -> gone 0, no judged answer moves, no red mark goes without a reading.
-- Brahms p4 and Litolff p8: still to run.
+- **Brahms p4**, one right: the crescendo at Clarinet 73. **Litolff p8**: the same music, only row numbers differ.
+- For the manager, not this lane: the four wind ties at Brahms 78 (Flute, Oboe, Clarinet, Bassoon) read "not tied" on today's main in both
+  arms, and "tied" (right) in unset reads of p4 from before landing run 13. It is the last bar of a one-page read; the cause is not traced.
+
+**In all**, against his bars on the six Brahms and seven Litolff truth pages (Litolff 1, 3, 5, 7 and 9 have the same hairpin rows in both
+arms and were not re-decided): 24 hairpins right that were not written (p1 8, p4 1, p5 1, p14 4, p25 10), right -> wrong 0, right -> gone 1
+(Viola 16 "cresc.").
 
 **The short wedges against Sean's bars.** On p5 all 15 stand where he has an accent (own staff or the next one down), and so does p14 Horn
 265. None stands on a hairpin of his. p19 Bassoon 357 has no accent in his marks: red, not explained.
