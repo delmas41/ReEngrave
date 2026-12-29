@@ -1210,7 +1210,7 @@
     ]
    },
    "events": "Bb3+Db4/4 r/8 r/4 r/8",
-   "marks": "staccato@0",
+   "marks": "",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1225,9 +1225,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-01 5ebb0b3c2",
+    "sheets": "manager session chat 2026-12-29, the twelve staccato places (pictures benchmarks/marks-by-ink-2719-2026-12/pictures/ on main; no DECISIONS line yet)",
     "n": 31,
-    "said": "1-37 good"
+    "said": "Asked \"Should your recorded answers hold only the dots that are printed?\" (choices \"Only what's printed\" / \"Keep the missing dots: also record a dot where the music clearly wants one but the page doesn't show it\"), told it settles 12 places (six recorded but not printed coming out, six printed but not recorded going in) -- Sean: \"Only what is printed\". He saw this bar only in the count, not on a tile."
    }
   },
   {
@@ -6320,7 +6320,7 @@
     ]
    },
    "events": "D5+F#5/8 r/8*2 G4+G5/4.~",
-   "marks": "slur-start@1.5",
+   "marks": "staccato@0 slur-start@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6335,9 +6335,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-04 b2be87153",
+    "sheets": "manager session chat 2026-12-29, the twelve staccato places (pictures benchmarks/marks-by-ink-2719-2026-12/pictures/ on main; no DECISIONS line yet)",
     "n": 138,
-    "said": "138 missing slur out of last note"
+    "said": "Asked \"Should your recorded answers hold only the dots that are printed?\" (choices \"Only what's printed\" / \"Keep the missing dots: also record a dot where the music clearly wants one but the page doesn't show it\"), told it settles 12 places (six recorded but not printed coming out, six printed but not recorded going in) -- Sean: \"Only what is printed\". He saw this bar only in the count, not on a tile."
    }
   },
   {
@@ -8210,7 +8210,7 @@
     ]
    },
    "events": "C3/8 r/8*2 C3/8 r/8 C3/8",
-   "marks": "mf@2 key=0@0 staccato@0 staccato@1.5 staccato@2.5",
+   "marks": "mf@2 key=0@0 staccato@0 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8225,9 +8225,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-05 bd9f2f94b",
+    "sheets": "manager session chat 2026-12-29, the twelve staccato places (pictures benchmarks/marks-by-ink-2719-2026-12/pictures/ on main; no DECISIONS line yet)",
     "n": 164,
-    "said": "163 -164 needs stac"
+    "said": "Asked \"Should your recorded answers hold only the dots that are printed?\" (choices \"Only what's printed\" / \"Keep the missing dots: also record a dot where the music clearly wants one but the page doesn't show it\"), told it settles 12 places (six recorded but not printed coming out, six printed but not recorded going in) -- Sean: \"Only what is printed\". He saw this bar only in the count, not on a tile."
    }
   },
   {
@@ -8875,7 +8875,7 @@
     ]
    },
    "events": "G3+Eb4/8 r/8*2 r/4 Eb3+G3/8",
-   "marks": "staccato@0 p@2.5",
+   "marks": "staccato@0 staccato@2.5 p@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -8890,9 +8890,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-05 bd9f2f94b",
+    "sheets": "manager session chat 2026-12-29, the twelve staccato places (pictures benchmarks/marks-by-ink-2719-2026-12/pictures/ on main; no DECISIONS line yet)",
     "n": 183,
-    "said": "good"
+    "said": "Asked \"Should your recorded answers hold only the dots that are printed?\" (choices \"Only what's printed\" / \"Keep the missing dots: also record a dot where the music clearly wants one but the page doesn't show it\"), told it settles 12 places (six recorded but not printed coming out, six printed but not recorded going in) -- Sean: \"Only what is printed\". He saw this bar only in the count, not on a tile."
    }
   },
   {
@@ -9470,7 +9470,7 @@
     ]
    },
    "events": "C2+G2+En3+C4/8 r/8 F2/8 Ab2/4 F3/8",
-   "marks": "f@1 hairpin-cresc@1 slur-start@1 slur-stop@2.5",
+   "marks": "staccato@0 f@1 hairpin-cresc@1 slur-start@1 slur-stop@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -9485,9 +9485,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-05 bd9f2f94b",
+    "sheets": "manager session chat 2026-12-29, the twelve staccato places (pictures benchmarks/marks-by-ink-2719-2026-12/pictures/ on main; no DECISIONS line yet)",
     "n": 200,
-    "said": "good"
+    "said": "Asked \"Should your recorded answers hold only the dots that are printed?\" (choices \"Only what's printed\" / \"Keep the missing dots: also record a dot where the music clearly wants one but the page doesn't show it\"), told it settles 12 places (six recorded but not printed coming out, six printed but not recorded going in) -- Sean: \"Only what is printed\". He saw this bar only in the count, not on a tile."
    }
   },
   {
@@ -9715,7 +9715,7 @@
     ]
    },
    "events": "F3/4.~ F3/4 F#3/8",
-   "marks": "",
+   "marks": "staccato@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -9730,9 +9730,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-06 22ffacb69",
+    "sheets": "manager session chat 2026-12-29, the twelve staccato places (pictures benchmarks/marks-by-ink-2719-2026-12/pictures/ on main; no DECISIONS line yet)",
     "n": 207,
-    "said": "good"
+    "said": "Asked \"Should your recorded answers hold only the dots that are printed?\" (choices \"Only what's printed\" / \"Keep the missing dots: also record a dot where the music clearly wants one but the page doesn't show it\"), told it settles 12 places (six recorded but not printed coming out, six printed but not recorded going in) -- Sean: \"Only what is printed\". He saw this bar only in the count, not on a tile."
    }
   },
   {
