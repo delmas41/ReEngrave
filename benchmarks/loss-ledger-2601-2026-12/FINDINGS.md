@@ -12788,3 +12788,53 @@ Litolff 3 and Brahms 4 (the same gather decided and exported on both trees), and
 
 **Not proved.** Four "look at beat 1" words on Brahms p19 stand in bars that are not in the truth, so they are unchecked. The whole fast tier (one run, at the shared landing). A page GATHERED with this lane and 2.714 together (only 2.714's gathers decided again). Rules 1, 3 and 6 rest on one bar each, so their nevers are tested more than their reach; rule 5 adds nothing on his
 13 pages; the convention behind rule 3 is ours (`small_rules.py`). Files, on this machine only: `/private/tmp/claude-501/s/939606582134/scratchpad/l2721/` (`rec/` real reads ON; `rout/unset`, `rout/on`, `tog/unset`, `tog/on` the two files of each read; `fin.sh`, `pagediff.py`).
+
+## LANDING RUN 20 (2026-12-29): 2.721 ON by default (branch `land-run-20`)
+
+Sean, asked "land now on its own, or together with the small builds": **"Now"** (16:06, to the manager session then). `OMR_SMALL_PRINT_RULES` is ON
+by default, deny-list (`0/false/no/off` turns every rule off; a comma list of rule names still runs only those). No extra page read (6.9): the lane
+changes ADJUDICATE and EXPORT only, and its real reads with the first page loaded and 2.714's saved gathers decided again already show
+right->wrong 0. The files compared below are the lane's, made before the flip with the switch unset against ON; nothing was measured anew.
+
+**Gate on the merged tree.** Fast tier GATE_TIER. `staged.check` 255 open (main 255). `docindex --check` 0/0/0. Data-flow page current. Lane test
+set (with the arc-ink controls) 89 passed with the switch unset and 89 with it at 0; registry and flag tests 111 passed.
+
+**Three tests that were pinned to the switch off.** `test_resting_players_whole_bar_2_627`: "off, the rest's own claim is read as another mark's
+ink" stays, explicitly OFF (it holds what 2.627 alone does); "never ink another reader owns" is RETIRED (its two cases, Litolff p9 Flute 284 and
+Brahms p4 Contrabassoon 77, are whole rests in his truth, and `test_a_block_the_page_claims_as_a_whole_rest_is_not_taken_by_a_bars_crop` asserts
+both the new reading and, with the switch off, the old refusal). `test_staged_rest_own_voice_2_257.test_no_meter_in_force_is_unchanged` stays,
+explicitly OFF (a made-up bar holding what 2.257 alone does; the reading with no meter is `test_with_no_meter_...`, on real bars).
+
+**What moved, reads WITH a meter** (the lane's five-stage reads, first page loaded; Litolff p0, p3, p5, p8, p9 and Brahms p0, p1, p4; no 2.714).
+Page p0 of each is not in his bars. right->wrong 0, right->gone 0 on every page.
+
+| | Litolff: right / wrong / not checked | Brahms: right / wrong / not checked |
+| --- | --- | --- |
+| red bars | 2 cleared (p8 Trumpet 250, p9 Flute 284) / 0 / 1 new (`fermata unread`, p0 Bassoons) | none moved (the count is the same; some red bars now say "look at beat N": Flute 9, Viola 11 checked, p0 one not) |
+| unread, now written | pitch 4, value 5, rest 3 / pitch 1, rest 1 (Clarinet 163, a red bar) / 0 | dynamic 1, word 1 / 0 / 0 |
+| blue | 0 / 0 / +2 events (p5, p8) | none |
+| notes | 466 -> 463 on p8, the Trumpet 250 split gone (right) / 0 / 0 | none |
+| rests | 4 whole rests (p5 Flute 160, Clarinet 163; p9 Clarinet 277, Flute 284) / 0 / 0 | none |
+| dynamics | none | Horn 22 `pp` on the playing staff (right) / 0 / 0 |
+| words | none | "a 2" at Oboe 78, not Flute 78 (right) / 0 / 0 |
+
+**What moved, 2.714's saved gathers decided again** (all 13 answered pages; Litolff with NO meter, so is Brahms p4). right->wrong 0, right->gone 0.
+
+| | Litolff p1 2 3 7 8 9: right / wrong / not checked | Brahms p1 4 5 14 19 25: right / wrong / not checked |
+| --- | --- | --- |
+| wrong, now right | pitch 30, rest 9, extra 80, slur 5 | pitch 2, extra 2, dynamic 1, word 1 |
+| unread, now written | pitch 11, value 11 / rest 79 (below) / 0 | tie 2, dynamic 1, word 1 / rest 2 (p4) / 0 |
+| red bars | 1 cleared (p9 Flute 284) / 0 / 0 | none moved; "look at beat N" added: p1 and p25 Cello 485 checked, 4 on p19 not |
+| blue | +9 events, the moved rests (not scored as blue) | none |
+| rests in the file | +10, of the rests above | none moved in count |
+| notes, dynamics, words | Trumpet 250 as above; no dynamic or word moved | Horn 22 `pp`, "a 2" as above; nothing on p5, p14 |
+
+**Known limit of one-page reads.** The whole rests that score "unwritten->wrong" above (Litolff p1 9, p2 8, p3 13, p7 24, p8 15, p9 10; Brahms
+p4 2) stand in reads with no `<time>`: the rest gets its own voice and keeps its written length, which the scorer counts as four beats. With a
+meter the real reads show unwritten->wrong only on Litolff p5: 2, both in the red-marked Clarinet 163 bar (the scorer pairs the same notes with
+other notes of his; the printed eighth rest is still unread). The pages p1, p2, p7 have no read with a meter; that is not shown here.
+
+**Two leftovers for the loss ledger.** (a) The false "a 2" at Brahms page index 23, first system, Bassoons (the word reader read a ledger line and a
+notehead), which rule 6 moves to the staff below. (b) Litolff page index 0: the Bassoons' printed second fermata is not read; rule 5 only says so
+with a red word.
+

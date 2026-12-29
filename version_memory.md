@@ -10,6 +10,15 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-29 -- Shared landing run 20: 2.721 six small engraving rules, ON by default
+
+`OMR_SMALL_PRINT_RULES` ON by default (deny-list; 0/false/no/off turns it off). STAGED ADJUDICATE and EXPORT, no GATHER change. A resting player's
+whole rest is his bar; a dynamic under a resting staff is the playing staff's; a dot beside a rest is set aside (blue); "a 2" / "1." go to the
+single line; a missing fermata gets a red word; a red bar says which beat to look at. On Sean's bars right->wrong 0, right->gone 0: 4 lost whole
+rests, Litolff p8 Trumpet 250, Brahms p1 Horn 22 `pp`, p4 bar 78 "a 2". Known limit: on one-page reads with no meter the moved whole rests score
+"unwritten->wrong" (a whole rest is then counted as four beats). One old test retired, two pinned to the switch off. Fast tier on the merged tree:
+GATE_TIER. `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` "LANDING RUN 20".
+
 ## 2026-12-29 -- Sean's eight answers filed; 15 marks corrected in his recorded bars; handover to a new manager
 
 Records only, no code. DECISIONS, page-facts and the question register: his recorded bars hold only what is printed; a stem always sticks out past its
