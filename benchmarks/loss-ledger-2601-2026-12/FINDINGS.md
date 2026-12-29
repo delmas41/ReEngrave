@@ -12669,16 +12669,27 @@ answers identical, notes the same on every page; flags seen and not counted 52 -
 
 Clarinet 110 comes back as printed: A4+F5 and three A5 eighths, the hidden "a 2" copy of F5 written, the bar no longer red; the one extra note goes.
 
-**Real five-stage page reads**, default settings, final code, against landing run 19's own reads of the same pages. The only lines that move are the lengths
-below, from blue to plain, each an eighth as printed:
+**Real five-stage page reads**, default settings, final code, all 11 pages. Before = landing run 19's own reads (Litolff p3, Brahms p4, p5), or this read's own
+gathered rows with only the changed flag counts put back to run 19's and the later stages run again (Litolff p1, p2; Brahms p1, p19, p25). That second way was checked on Litolff
+p3: row numbers aside it gives run 19's real file. Nothing moves but lengths, from blue to plain, each an eighth:
 
-| page | blue (file) | written plain now | right->wrong | right->gone | judged wrong |
-| --- | --- | --- | --- | --- | --- |
-| Litolff p3 | 157 -> 153 | Clarinet 101 (G4, C5), 110 (A4, F5) | 0 | 0 | 0 |
-| Brahms p4 | 92 -> 88 | Clarinet 73 (F4, F5), Trumpet 78 (C4), Cello 78 (F2) | 0 | 0 | 0 |
-| Brahms p5 | 92 -> 90 | Bassoon 93 (D4), Violin 83 (A4) | 0 | 0 | 0 |
+| page | blue on the page | notes made plain | right->wrong | right->gone |
+| --- | --- | --- | --- | --- |
+| Litolff p1 | 74 -> 72 | 2 | 0 | 0 |
+| Litolff p2 | 68 -> 67 | 1 | 0 | 0 |
+| Litolff p3 | 93 -> 89 | 4: Clarinet 101 (G4, C5), 110 (A4, F5) | 0 | 0 |
+| Brahms p4 | 58 -> 54 | 4: Clarinet 73 (F4, F5), Trumpet 78 (C4), Cello 78 (F2) | 0 | 0 |
+| Brahms p5 | 51 -> 49 | 2: Bassoon 93 (D4), Violin 83 (A4) | 0 | 0 |
+| Brahms p1 | 44 -> 41 | 3 | 0 | 0 |
+| Brahms p19 | 98 -> 96 | 2 | 0 | 0 |
+| Brahms p25 | 64 -> 58 | 6 | 0 | 0 |
 
-A page read alone does not know the meter printed on the first page, so no bar is placed for two players and the "a 2" copy shows in the replay only.
+Judged answers are the same before and after on each. Litolff p7, p8, p9 have no like-with-like real compare: they were read, the five notes the replays change are written
+plain eighths there too, and right->wrong 0 rests on the replays. Control, Brahms p14 read on both trees: the exported file is byte-identical, though three uprights of key flats
+now count "one flag"; no head uses them.
+
+A page read alone does not know the meter printed on the first page, so no bar is placed for two players: in the real read Clarinet 110 has its A4 and F5 plain eighths, and the
+"a 2" copy is seen in the replay only.
 
 **Late settling and the "a 2" copy (described, not changed).** `export._place_items_in_time` refuses a bar's two-player placement when any length in it
 was settled by INFER (`a_value_was_not_read`), so INFER's blue value is written on the note but never reaches the copy or the split into two players. Brahms p4
