@@ -12281,3 +12281,10 @@ Real default-settings reads of the merged tree (all five stages), against the sa
 
 **NOT CHECKED.** Truth pages other than these three were not read with all lanes together (the lanes' own reads cover them apart). No whole-movement run.
 
+
+## CORRECTION 2026-12-28: the staccato row counts a neighbour's box (2.718)
+
+`loss_ledger.staccato_fate` calls a lost staccato "boxed, then dropped" when ANY staccato box stands in the same column. Tested on the ink by 2.718, only 2 of
+the 34 it named stand on the lost mark itself; 31 stand on another note's mark. True first causes of the 128 lost staccatos: never boxed 106, boxed then
+dropped 10, its note not written at its beat 12. Until the function asks whether the box stands ON the lost ink, its staccato row ranks nothing. The process
+audit (2.717) repeated the count; it is corrected in the ROADMAP row.
