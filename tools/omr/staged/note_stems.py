@@ -298,7 +298,7 @@ def read_page(ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], b
 
 
 def _tip_short(tip: Dict[str, Any]) -> Dict[str, Any]:
-    out = {k: tip[k] for k in ("kind", "why", "levels", "full", "hooks", "line_runs_on", "ragged_px", "curve", "slash") if k in tip}
+    out = {k: tip[k] for k in ("kind", "why", "levels", "full", "hooks", "line_runs_on", "ragged_px", "curve", "slash", "run_together") if k in tip}
     bands = []
     for side in ("left", "right"):
         for b in tip.get(side, ()):
@@ -495,6 +495,9 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
         if h["key"] in res.get("on_a_flag", {}):
             extra["on_a_flag"] = res["on_a_flag"][h["key"]]          # round 5: the box stands on the flag at a stem's end
             summary["boxes_on_a_flag"] = summary.get("boxes_on_a_flag", 0) + 1
+        if h["key"] in res.get("on_a_blot", {}):
+            extra["on_a_blot"] = res["on_a_blot"][h["key"]]          # round 7: the stem runs into a mass deeper than a head there and never comes out
+            summary["boxes_on_a_blot"] = summary.get("boxes_on_a_blot", 0) + 1
         if h["key"] in res.get("no_head", {}):
             extra["no_head"] = res["no_head"][h["key"]]              # round 5: beside another head of the stem, less than half a head of ink
             summary["boxes_with_no_head"] = summary.get("boxes_with_no_head", 0) + 1

@@ -874,6 +874,8 @@ ON_A_BEAM_AT_A_STEMS_END_REASON = "is_the_beam_at_a_stems_end"
 ON_A_FLAG_AT_A_STEMS_END_REASON = "is_the_flag_at_a_stems_end"
 #: the same move, `note_ink._boxes_with_less_than_half_a_head`: beside another head of the stem, less than half a head of ink
 HALF_A_HEAD_REASON = "less_than_half_a_heads_ink"
+#: round 7, `note_ink._boxes_on_a_blot_at_a_stems_end`: the stem runs into a mass deeper than a head there and never comes out
+ON_A_BLOT_AT_A_STEMS_END_REASON = "is_a_blot_at_a_stems_end"
 
 
 def _box_on_the_beam_at_a_stems_end(ev: Evidence, detail: Dict[str, Any]) -> Optional[Ruling]:
@@ -899,6 +901,10 @@ def _box_on_the_beam_at_a_stems_end(ev: Evidence, detail: Dict[str, Any]) -> Opt
         if none:
             detail.update(no_head=none)
             return Ruling(value=True, reason=HALF_A_HEAD_REASON, used=(ab[-1].id,), detail=detail)
+        blot = (ab[-1].detail or {}).get("on_a_blot")
+        if blot:
+            detail.update(on_a_blot=blot)
+            return Ruling(value=True, reason=ON_A_BLOT_AT_A_STEMS_END_REASON, used=(ab[-1].id,), detail=detail)
         return None
     detail.update(on_a_beam=mark)
     return Ruling(value=True, reason=ON_A_BEAM_AT_A_STEMS_END_REASON, used=(ab[-1].id,), detail=detail)
@@ -4293,6 +4299,7 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                                      ON_A_BEAM_AT_A_STEMS_END_REASON,
                                      ON_A_FLAG_AT_A_STEMS_END_REASON,
                                      HALF_A_HEAD_REASON,
+                                     ON_A_BLOT_AT_A_STEMS_END_REASON,
                                      REST_TWIN_REASON,
                                      "on_a_read_meter", "on_a_rest", "inside_the_meter",
                                      "claimed_by:meter", "claimed_by:clef", "claimed_by:leading_column", "claimed_by:key_signature",

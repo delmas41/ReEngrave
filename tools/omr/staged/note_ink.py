@@ -748,6 +748,7 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
             sids.remove(sid)
             was = page.not_stems.setdefault(sid, {"head": key, "why": "a_weaker_sign_beside_a_stem_that_touches_the_head", "heads": []})
             was["heads"].append(key)
+    _uprights_out_of_the_middle_of_a_head(page, by_head)
     # A HAIRLINE OR A STUB BESIDE A STEM IS NOT A STEM (round 2; Litolff page 1: Horns bar 46, the rim of a hollow head beside its stem --
     # an upright three pixels thick where the page's stems are six -- and the stubs of 1.5 to 2 spaces at a slur's end or a letter's edge).
     # Sized from the page's own stems: an upright thinner than `LESSER_THICK_STEMS` of the page's stem thickness, or shorter than
@@ -865,6 +866,7 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
                     if o in by_head.get(k_, ()):
                         by_head[k_].remove(o)
     on_a_beam = _boxes_on_the_beam_at_a_stems_end(page, notes, by_head, spans)
+    on_a_blot = _boxes_on_a_blot_at_a_stems_end(page, notes, by_head, spans)
     on_a_flag = _boxes_on_the_flag_at_a_stems_end(page, notes, by_head, spans, heads)
     _free_end_past_a_box_on_a_head_and_its_flag(page, notes, spans, heads)
     no_head = _boxes_with_less_than_half_a_head(page, notes, by_head, spans, heads)
@@ -877,10 +879,11 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
         for n_ in notes:
             if any(b_["kind"] != "slab" and b_["rows"][1] - b_["rows"][0] + 1 > SLAB_BEAMS * page.beam_thick for b_ in n_.tip.get("left", []) + n_.tip.get("right", [])):
                 n_.tip = read_tip(page, page.strokes[n_.stroke], n_.free, spans[n_.stroke][0], spans[n_.stroke][1], page.beam_thick)
+    _beams_run_together_read_at_the_next_stem(page, notes)
     loose = [h["key"] for h in heads if not by_head.get(h["key"])]
     orphans = [s.id for s in page.strokes if not s.heads and not s.held]
     return {"notes": notes, "head": {k_: v_ for k_, v_ in by_head.items() if v_}, "loose": loose, "orphans": orphans, "boxes": boxes_on_notes(page, notes, boxes),
-            "crowded": set_aside, "not_stems": dict(page.not_stems), "on_a_beam": on_a_beam, "no_head": no_head, "on_a_flag": on_a_flag}
+            "crowded": set_aside, "not_stems": dict(page.not_stems), "on_a_beam": on_a_beam, "no_head": no_head, "on_a_flag": on_a_flag, "on_a_blot": on_a_blot}
 
 
 def _join_across_a_hair(page: Page, heads: Sequence[Dict[str, Any]], by_head: Dict[str, List[int]]) -> None:
@@ -1052,6 +1055,15 @@ def _own_ink(page: Page, s: Stroke, box: Sequence[float], sp: float) -> float:
 
 
 #: a box this tall or taller (in spaces) with no solid square of `A_SOLID_HEAD_SP` in it, off the stem, holds no filled head
+#: Round 7 (`_uprights_out_of_the_middle_of_a_head`): an upright comes out of the MIDDLE of its head where the head's own ink stands on both sides of it, each side at
+#: least this share of the ink's width there.  Fourteen pages, 246 heads with an upright each way: a stem leaves 0-0.19 of its head on the far side, the letter 0.37.
+MIDDLE_SHARE_MIN = 0.25
+#: ... and that width is ONE head's, in spaces: more is the next note's head or a sign standing against the stem, less is a rim or a ledger stub.
+ONE_HEAD_WIDE_SP = (0.9, 1.6)
+#: Round 7 (`_boxes_on_a_blot_at_a_stems_end`), in spaces: ink too wide for a stem running on this far past the stem's end is deeper than one head (one head 1.0-1.2).
+DEEPER_THAN_A_HEAD_SP = 1.6
+#: Round 7 (`_beams_run_together_read_at_the_next_stem`), in beams: the slab is as thick as the beams the next stem shows, their paper filled, within this.
+SAME_BEAMS_WITHIN = 0.5
 A_HEAD_AND_A_HALF_SP = 1.5
 A_SOLID_HEAD_SP = 0.5
 
@@ -1071,6 +1083,153 @@ def _largest_solid(page: Page, s: Stroke, box: Sequence[float], sp: float) -> fl
                 cur[j + 1] = 1 + min(prev[j], prev[j + 1], cur[j])
         best, prev = max(best, max(cur)), cur
     return best / sp
+
+
+def _uprights_out_of_the_middle_of_a_head(page: Page, by_head: Dict[str, List[int]]) -> None:
+    """ROUND 7 -- TWO VOICES ON ONE HEAD HAVE TWO STEMS, EACH AT ITS OWN SIDE OF THE HEAD.  AN UPRIGHT THAT COMES OUT OF THE MIDDLE OF THE HEAD IS NOT A STEM.
+
+    Brahms page 5, Horn bar 82: the c of "cresc." is printed against the underside of the C4, so head and letter make one straight run of ink down through
+    the middle of the head.  It was filed as a second stem, the C4 became two voices on one head, and the bar got an eighth and a rest too many.  Read
+    on the ink: over the rows where the head's ink meets the upright, the head stands on BOTH sides of it (`MIDDLE_SHARE_MIN`), and the two sides
+    together are one head wide (`ONE_HEAD_WIDE_SP`).  Asked only where another upright leaves the same head the other way, touching it at its side: that one is the stem.
+
+    NEVER the head's only upright; never two uprights that leave the head the same way; never an upright that runs on past the head both ways (Brahms page 19, Cello
+    bar 362: the stem of a chord with a sharp against the head on its other side); never where the ink on the far side is more than this head (the note before
+    standing against the stem, Litolff page 8 Flute bar 247); never where another head of the upright stands on that side (a second)."""
+    def sides_of(s: Stroke, h: Dict[str, Any], sp: float) -> Optional[Tuple[float, float, float]]:
+        """(near side, far side, whole width) of the solid ink at the upright over the rows the head's ink meets it, medians, in spaces"""
+        lim, rows = int(round(ONE_HEAD_WIDE_SP[1] * sp)), []
+        for y in range(max(int(h["span"][0]), s.y0), min(int(h["span"][1]), s.y1) + 1):
+            a, b = s.cols(y)
+            rows.append((_reach(page.solid[y], a, -1, lim), _reach(page.solid[y], b, 1, lim), b - a + 1))
+        if not rows:
+            return None
+        left, right, own = (float(np.median([r[i] for r in rows])) / sp for i in range(3))
+        near, far = (left, right) if h["side"] == "left" else (right, left)
+        return near, far, left + right + own
+
+    for key, sids in list(by_head.items()):
+        if len(sids) < 2:
+            continue
+        got = {}
+        for sid in sids:
+            s = page.strokes[sid]
+            h = next(h_ for h_ in s.heads if h_["key"] == key)
+            sp = page.space_at((h["box"][0] + h["box"][2]) / 2.0, (h["box"][1] + h["box"][3]) / 2.0)
+            up, down = h["past_up"] >= PAST_HEAD_SP * sp, h["past_down"] >= PAST_HEAD_SP * sp
+            w = sides_of(s, h, sp) if h.get("span") else None
+            if up == down or w is None:
+                continue                                     # past the head both ways, or no way of its own: not asked
+            near, far, whole = w
+            middle = ONE_HEAD_WIDE_SP[0] <= whole <= ONE_HEAD_WIDE_SP[1] and min(near, far) >= MIDDLE_SHARE_MIN * whole \
+                and not any(o["side"] != h["side"] for o in s.heads)
+            got[sid] = ("up" if up else "down", middle, h["by"] == "touch" and far < MIDDLE_SHARE_MIN * whole <= near)
+        for sid, (way, middle, _side) in got.items():
+            if not middle or not any(o_way != way and at_side for o_way, _m, at_side in got.values()):
+                continue
+            s = page.strokes[sid]
+            s.heads = [h_ for h_ in s.heads if h_["key"] != key]
+            by_head[key].remove(sid)
+            was = page.not_stems.setdefault(sid, {"head": key, "why": "out_of_the_middle_of_the_head", "heads": []})
+            was["heads"].append(key)
+
+
+def _stops_before_the_middle(s: Stroke, end: str, mid: float) -> bool:
+    """the stem's own line ends before it reaches the middle of the box at that end"""
+    return s.y1 < mid if end == "bottom" else s.y0 > mid
+
+
+def _boxes_on_a_blot_at_a_stems_end(page: Page, notes: List["Note"], by_head: Dict[str, List[int]], spans: Dict[int, Tuple[float, float]]) -> Dict[str, Dict[str, Any]]:
+    """ROUND 7 -- A STEM COMES OUT PAST ITS LAST HEAD.  A BOX WHERE THE STEM GOES INTO A MASS OF INK DEEPER THAN A HEAD AND NEVER COMES OUT IS NOT A HEAD OF THAT STEM.
+
+    Full-size Litolff page 0, Bassoon bar 7: one half note with a stem up and a stem down, and the down stem ends in a blot two and a half spaces
+    deep.  The blot was boxed as a black head: the down stem had "heads" at both ends and no free end, the box took the first voice as a quarter beside the
+    half, and the two were held for disagreeing -- the printed half note was not written.  Read on the ink: every head of the stem stands on ONE side of it, and
+    that side gives its way (page fact: stem up, the head left of it; stem down, right); the box is the last at the end that way leaves free; the stem's
+    line stops before the box's middle, and ink too wide for a stem runs on from there deeper than one head (`DEEPER_THAN_A_HEAD_SP`).
+    CONVENTION ASSUMED: a stem always shows past its last head.  WHAT WOULD FALSIFY IT: a printed chord whose stem stops inside its last head.  NOT CONFIRMED.
+
+    NEVER the stem's only head; never a stem with heads on both sides (a second, two stems in one line); never where the stem shows past the box, however
+    little (Litolff page 8, Oboe bar 249, a real octave); never where two boxes stand in the mass (two heads a third apart are that deep)."""
+    out: Dict[str, Dict[str, Any]] = {}
+    for n_ in notes:
+        if n_.free is not None or len(n_.heads) < 2 or len({h["side"] for h in n_.heads}) != 1:
+            continue
+        s = page.strokes[n_.stroke]
+        end = "bottom" if n_.heads[0]["side"] == "right" else "top"
+        h = max(n_.heads, key=lambda h_: h_["box"][3]) if end == "bottom" else min(n_.heads, key=lambda h_: h_["box"][1])
+        same = [o for o in n_.heads if o is h or _iou(o["box"], h["box"]) >= SAME_HEAD_IOU]
+        rest = [o for o in n_.heads if not any(o is x for x in same)]
+        if not rest or _free_end(page, s, rest) != end:
+            continue
+        sp, mid = page.space_at(s.xc, (h["box"][1] + h["box"][3]) / 2.0), (h["box"][1] + h["box"][3]) / 2.0
+        deep = (s.ext1 if end == "bottom" else s.ext0) / sp
+        if deep < DEEPER_THAN_A_HEAD_SP or not _stops_before_the_middle(s, end, mid):
+            continue
+        n_.heads = rest
+        s.heads = rest
+        for o in same:
+            by_head[o["key"]] = [x for x in by_head.get(o["key"], ()) if x != s.id]
+            if not by_head[o["key"]]:
+                del by_head[o["key"]]
+                out[o["key"]] = {"why": "a_box_on_a_blot_at_the_stems_end", "stroke": s.id, "deep_sp": round(deep, 2), "end": end}
+        top, bot = min(o["box"][1] for o in rest), max(o["box"][3] for o in rest)
+        n_.free, n_.convention_ok = end, True
+        n_.tip = dict(kind="cannot_tell", why="a_blot_at_the_tip")                # what hangs there is under the blot: never "bare" ([2.8])
+        spans[s.id] = (top, bot)
+    return out
+
+
+def _beams_run_together_read_at_the_next_stem(page: Page, notes: Sequence["Note"]) -> None:
+    """ROUND 7 -- A BEAM IS THE SAME BEAM AT BOTH ITS STEMS.  WHERE TWO BEAMS HAVE RUN TOGETHER INTO ONE THICK BAR AT THIS STEM AND STAND APART AT THE NEXT, THEY ARE TWO HERE TOO.
+
+    Brahms page 5, Oboe bar 84 (three sixteenths after a dotted eighth, two beams): at the C5's stem the paper between the beams has closed on the right, so the
+    tip was "a slab: cannot tell" and the note fell between an eighth and a sixteenth and was not written -- while the next stem, one note on, shows the two beams
+    apart, both running to this stem.  Read on the ink: the next stem the slab reaches shows two or more beams, each running to THIS stem; from the outer edge of
+    the first to the inner edge of the last they are as thick as the slab (`SAME_BEAMS_WITHIN`).  This stem's count is then the larger of its two sides
+    (a level is full where a beam runs on to a stem on either side).
+
+    NEVER from a next stem that shows a slab itself or whose own tip was not read; never one beam (a single thick bar may be two worn into one: cannot
+    tell); never where the thicknesses differ (a third beam, a letter or a head in the mass); never where anything but beams hangs on this stem's other side; never
+    where the slab does not start at the outer beam of that side."""
+    by = {n_.stroke: n_ for n_ in notes}
+    read = {}
+    for n_ in notes:
+        if n_.tip.get("why") != "a_slab_at_the_tip":
+            continue
+        levels, how, edge = {}, [], {}
+        s = page.strokes[n_.stroke]
+        sp = page.space_at(s.xc, s.y0 if n_.free == "top" else s.y1)
+        outer = (lambda bs: min(b["rows"][0] for b in bs)) if n_.free == "top" else (lambda bs: -max(b["rows"][1] for b in bs))
+        for side, back in (("left", "right"), ("right", "left")):
+            bands = n_.tip.get(side) or []
+            if not any(b["kind"] == "slab" for b in bands):
+                if all(b["kind"] == "beam" for b in bands):
+                    levels[side] = len(bands)
+                    if bands:
+                        edge[side] = outer(bands)
+                continue
+            nxt = by.get(bands[0]["met"][0]) if len(bands) == 1 and bands[0].get("met") else None
+            if nxt is None or nxt.free != n_.free or nxt.tip.get("kind") != "beam":
+                continue
+            theirs = [b for b in nxt.tip.get(back) or [] if n_.stroke in b["met"]]
+            if len(theirs) < 2 or any(b["kind"] != "beam" for b in theirs) or any(b["kind"] == "slab" for b in nxt.tip.get(back)):
+                continue
+            one = float(np.median([b["rows"][1] - b["rows"][0] + 1 for b in theirs]))
+            whole = max(b["rows"][1] for b in theirs) - min(b["rows"][0] for b in theirs) + 1
+            if abs(whole - (bands[0]["rows"][1] - bands[0]["rows"][0] + 1)) > SAME_BEAMS_WITHIN * one:
+                continue
+            levels[side], edge[side] = len(theirs), outer(bands)
+            how.append({"side": side, "next": nxt.stroke, "beams": len(theirs), "beam_px": round(one, 1), "whole_px": int(whole)})
+        if len(levels) < 2 or not how or (len(edge) == 2 and abs(edge["left"] - edge["right"]) > SAME_BEAMS_WITHIN * how[0]["beam_px"]):
+            continue
+        out_edge = min(edge.values()) if n_.free == "top" else -min(edge.values())
+        if (out_edge - s.y0 if n_.free == "top" else s.y1 - out_edge) >= PAST_THE_BEAM_SP * sp:
+            continue                                         # the stem runs on past the mass: not the beams at its end
+        read[n_.stroke] = (max(levels.values()), how)
+    for sid, (count, how) in read.items():                   # filed after every stem is asked: a count read here is never the witness for the next stem
+        t = {k: v for k, v in by[sid].tip.items() if k != "why"}
+        by[sid].tip = dict(t, kind="beam", levels=count, full=count, run_together=how)
 
 
 def _boxes_on_the_flag_at_a_stems_end(page: Page, notes: List["Note"], by_head: Dict[str, List[int]], spans: Dict[int, Tuple[float, float]],
