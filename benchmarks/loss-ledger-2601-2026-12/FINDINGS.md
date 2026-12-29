@@ -11703,3 +11703,17 @@ the four ties come back; default: none. Nothing else was toggled.
 With both pages loaded: 11 wrong to right, 0 right to wrong (2.703's reads).
 **RULE FOR TEST READS (ours).** A tie over a page turn is judged with both pages open, ink as well as notes; never counted "not tied" when the next page was not looked at. A one-page slice must carry the next page's first-system `page_stroke` and `claimed_area` rows. No fallback to the old box reading.
 **LEFT, OLDER.** Of each two-note chord at bar 78 only one note is tied in every one of these reads; his bars tie both.
+
+## How much we get right on Sean's 13 truth pages (manager, 2026-12-28 evening, answering Sean's question)
+
+- MEASURE: `bar_truth.score_file` on the saved plain-main files (`$S/r5/jr/*.unset`, Brahms 25 `$S/l2710r2/arms/bra.p25.unset`; made before landing
+  run 15's dot rules), Brahms 1 4 5 14 19 25 and full-size Litolff 1 2 3 5 7 8 9. A note is ONE item, right only if pitch and length both are;
+  right / (right + wrong + unread); blue counts as right when it is right; invented notes counted apart. Script `$S/inkq/score.py`.
+- TODAY: 12,826 of 13,702 = 93.6% (Brahms 91.9%, Litolff 95.5%); 86 invented notes and rests beside them. By kind: notes 96.8, rests 98.4,
+  ties 89.5, slurs 80.8, dynamics 88.4, words 69.7, hairpins 75.8, staccato 81.8, all other marks 70.6.
+- WITH THE LANES, each lane's own arm less its own unset arm, added up (not one read with all of them on): 2.698 +24, 2.707 with 2.710 +17,
+  "a 2" +13, 2.687 +69 (not final) = 94.5%. 2.714 has no result. 2.715 cannot show here: this count ignores the beat of a mark.
+- LIMITS: the pages are the ones the lanes were built and tested on, so an unseen page will be lower; marks at the wrong beat count as right.
+- INK CLAIMED (`claim_readout`, night 2026-12-26, Brahms 1 5 14 25): 7.3% of all dark ink is unclaimed, of which 3.9 is `residue:horizontal`,
+  leftover staff line (`claim_readout.py`: "it is the staff's"). The other 3.4% is about 6% of the ink that is not staff line: about 94% of the
+  music's ink has an owner. Claimed is not the same as read right. Full-size Litolff cannot be measured: it has no cell map.
