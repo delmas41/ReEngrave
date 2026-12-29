@@ -1,10 +1,12 @@
 """ROADMAP 2.686 -- the three note-length rules through ALL FIVE STAGES on REAL cut rows (case-book fixtures, `case_book fixture`), switch ON
-against unset. Each fixture is the union of its cases' book slices (real saved GATHER rows of the 12-25 fresh gathers); the unset arm must
-reproduce each case's whole-read expectation (else the fixture is stale: re-cut it), and each switch moves only its own bars.
+against switched off (all three are ON by default, so off is set to 0). Each fixture is the union of its cases' book slices (real saved GATHER rows of the 12-25 fresh gathers); with the three off, each
+bar's note lengths must be the whole read's (else the fixture is stale: re-cut it), and each switch alone moves only its own bars.
 
 (a) `OMR_BAR_FILLS_WITH_EITHER`: Brahms Timpani 8 (a rest box that is the stem of the eighth before), Cello 78 (the voices reader open only for
     this note's line); Litolff Violin I 156 / 168 / 152. Never: Litolff Viola 168 (a read chord-mate on the stem); Brahms Violin II 12, whose
     guards all open but whose grouping, voices and meter verdicts each rest on the note's own length (the cycle check) -- (b) reads it instead.
+    Violin I 152: since 2.713 `OMR_SPECK_IS_NOT_A_DOT` reads that note a plain quarter before the bar is asked, so (a) has nothing to do there
+    unless that rule is off too; the case is run with it off.
 (b) `OMR_ONE_FLAG_ONE_STROKE`: Brahms Oboe 9 G5 and B4 (the tip filled by the f below), Violin II 12 F4 (no stem joined) -- one hook, blue.
 (c) `OMR_DOT_TAIL_IS_NOT_A_DOT`: Brahms Viola 63 (his dotted quarter, written double-dotted); the twin-dot notes of the same page stay as they are.
 """
@@ -20,7 +22,7 @@ import pytest
 
 from tools.omr.staged import case_book as CB
 
-# about ten minutes (three real fixtures, each decided under up to five switch settings): slow tier, never the fast one
+# about a quarter of an hour (three real fixtures, each decided under up to six switch settings): slow tier, never the fast one
 pytestmark = pytest.mark.slow
 
 FIX = pathlib.Path(__file__).resolve().parent / "fixtures"
@@ -28,6 +30,7 @@ EITHER = "OMR_BAR_FILLS_WITH_EITHER"
 FLAG = "OMR_ONE_FLAG_ONE_STROKE"
 TAIL = "OMR_DOT_TAIL_IS_NOT_A_DOT"
 MINE = (EITHER, FLAG, TAIL)
+SPECK = "OMR_SPECK_IS_NOT_A_DOT"        # 2.713, a later rule that now reads Violin I 152 on its own
 
 _CACHE: dict = {}
 
@@ -37,15 +40,14 @@ def _load(name):
         return json.load(fh)
 
 
-def _decide(fx, on=()):
-    """Every case of the fixture, re-decided by the real stages with these switches ON and the other two unset."""
-    k = (fx["read"], tuple(sorted(fx["cases"])), tuple(sorted(on)))
+def _decide(fx, on=(), also_off=()):
+    """Every case of the fixture, re-decided by the real stages with these switches ON and the other two OFF (`also_off`: later rules too)."""
+    k = (fx["read"], tuple(sorted(fx["cases"])), tuple(sorted(on)), tuple(also_off))
     if k not in _CACHE:
-        env = {e: "1" for e in on}
+        # all three are ON by default since landing run 11 (2026-12-27), so "off" is said with 0, never by unsetting
+        env = {e: "1" if e in on else "0" for e in MINE}
+        env.update({e: "0" for e in also_off})
         with mock.patch.dict(os.environ, env, clear=False):
-            for e in MINE:
-                if e not in on:
-                    os.environ.pop(e, None)
             j, xml, _ = CB.decide(fx["record"])
         _CACHE[k] = {cid: CB.bar_outcome(j, xml, tuple(c["key"])) for cid, c in fx["cases"].items()}
     return _CACHE[k]
@@ -79,19 +81,30 @@ CELLO78, VIOLA63 = "br014.p4.s1.st12.c8", "br014.p4.s0.st11.c4"
 VN156, VN168, VN152, VIOLA168 = "f0259.p5.s0.st6.c11", "f0259.p5.s1.st8.c10", "f0259.p5.s0.st5.c7", "f0259.p5.s1.st9.c10"
 
 
-def _unset_reproduces(fx, skip=()):
-    got = _decide(fx)
+def _lengths(written):
+    """What was written less the pitch: these rules decide lengths (a later landing reads Violin I 168's A natural where the whole read had A flat)."""
+    return {g: [kind, value, blue, onset] for g, (kind, _pitch, value, blue, onset) in written.items()}
+
+
+@pytest.mark.parametrize("name,also_off", [("p1", ()), ("p4", ()), ("l5", (SPECK,))])
+def test_off_reproduces_the_whole_read(request, name, also_off):
+    fx = request.getfixturevalue(name)
+    got = _decide(fx, also_off=also_off)
     for cid, c in fx["cases"].items():
-        if cid in skip:
-            continue
-        assert got[cid]["written"] == c["page_decided"]["written"], (
-            "%s: the unset arm no longer reproduces the whole read's bar (fixture cut on tree %s): re-cut it" % (cid, fx["expectation_tree"][:10]))
+        assert _lengths(got[cid]["written"]) == _lengths(c["page_decided"]["written"]), (
+            "%s: with the three off the bar is no longer the whole read's (fixture cut on tree %s): re-cut it" % (cid, fx["expectation_tree"][:10]))
 
 
-def test_unset_reproduces_the_whole_read(p1, p4, l5):
-    _unset_reproduces(p1, skip=(OBOE9,))      # Oboe 9's slice differs from the page by one far-head speck (refused at admission), not its notes
-    _unset_reproduces(p4)
-    _unset_reproduces(l5)
+@pytest.mark.parametrize("switch,name,mine", [
+    (EITHER, "p1", {TIMP8}), (EITHER, "p4", {CELLO78}), (EITHER, "l5", {VN156, VN168, VN152}),
+    (FLAG, "p1", {OBOE9, VN12}), (FLAG, "p4", set()), (FLAG, "l5", set()),
+    (TAIL, "p1", set()), (TAIL, "p4", {VIOLA63}), (TAIL, "l5", set())])
+def test_each_switch_alone_moves_only_its_own_bars(request, switch, name, mine):
+    fx = request.getfixturevalue(name)
+    off, on = _decide(fx), _decide(fx, (switch,))
+    for cid in fx["cases"]:
+        if cid not in mine:
+            assert on[cid]["written"] == off[cid]["written"], cid
 
 
 # ───────────────────────────── (a) whichever fills, only blue ─────────────────────────────
@@ -112,10 +125,11 @@ def test_a_brahms_cello_78(p4):
     assert v[3] == "bar_fills_with_either" and _value(v)["beats"] == 0.5
 
 
-@pytest.mark.parametrize("cid,glyph,beats", [(VN156, "glyph/5/0/6/11/2", 0.5), (VN168, "glyph/5/1/8/10/3", 0.5), (VN152, "glyph/5/0/5/7/1", 1.0)])
-def test_a_litolff_p5(l5, cid, glyph, beats):
-    assert _dur(_decide(l5)[cid], glyph)[0] == "narrowed"
-    v = _dur(_decide(l5, (EITHER,))[cid], glyph)
+@pytest.mark.parametrize("cid,glyph,beats,also_off", [(VN156, "glyph/5/0/6/11/2", 0.5, ()), (VN168, "glyph/5/1/8/10/3", 0.5, ()),
+                                                       (VN152, "glyph/5/0/5/7/1", 1.0, (SPECK,))])
+def test_a_litolff_p5(l5, cid, glyph, beats, also_off):
+    assert _dur(_decide(l5, also_off=also_off)[cid], glyph)[0] == "narrowed"
+    v = _dur(_decide(l5, (EITHER,), also_off)[cid], glyph)
     assert v[3] == "bar_fills_with_either" and _value(v)["beats"] == beats and _value(v)["dots"] == 0
 
 
@@ -150,13 +164,6 @@ def test_c_viola_63_one_dot(p4):
     g = "glyph/4/0/11/4/0"
     assert _value(_dur(off, g))["dots"] == 2
     assert _value(_dur(on, g))["dots"] == 1
-
-
-def test_c_twin_dots_stay(p4):
-    off, on = _decide(p4), _decide(p4, (TAIL,))
-    for cid in p4["cases"]:
-        if cid != VIOLA63:
-            assert on[cid]["written"] == off[cid]["written"], cid
 
 
 def test_all_three_together_move_only_their_own_bars(p1, p4, l5):

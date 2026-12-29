@@ -95,6 +95,14 @@ def _m(mod: str, fn: str) -> Callable[..., Any]:
     return getattr(importlib.import_module("%s.%s" % (__package__, mod)), fn)
 
 
+def _page_no(pws: Any) -> int:
+    return int(getattr(getattr(pws, "page", None), "page_index", 0))
+
+
+def _page_ink(pws: Any) -> Any:
+    return getattr(getattr(pws, "page", None), "binary", None)
+
+
 # How each step is CALLED: the arguments `gather.gather()` passes today (one line each; the order is NOT here). A new reader on the pass is one entry here and one claimant in CLAIM_ORDER.
 CALLS: Dict[str, Callable[[Ctx], Any]] = {
     # ROADMAP 2.378 stage 6g: the four page-wide readers that stand EARLY in `gather()` (see `EARLY`); each is called on its own call line through `run_early`
@@ -111,6 +119,9 @@ CALLS: Dict[str, Callable[[Ctx], Any]] = {
     "gather_meter_at_bars": lambda c: _g("gather_meter_at_bars")(c.log, c.cells, c.local, c.detections),
     "gather_meter_ocr_at_bars": lambda c: _g("gather_meter_ocr_at_bars")(c.log, c.cells, c.local, c.detections),
     "gather_meter_object": lambda c: _g("gather_meter_object")(c.log, c.pws, c.cells, c.local, c.detections),
+    # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): the numerals at a system's head, right after the meter object; an echoed word's letters, right after the words
+    "gather_text_meter_claims": lambda c: _g("gather_text_meter_claims")(c.log, _page_no(c.pws), _page_ink(c.pws), progress=c.progress),
+    "gather_text_word_echo_claims": lambda c: _g("gather_text_word_echo_claims")(c.log, _page_no(c.pws), _page_ink(c.pws), progress=c.progress),
     "gather_clef_pagewide": lambda c: _g("gather_clef_pagewide")(c.log, c.pws, c.cells, c.local, c.detections, stroke_cells=c.stroke_cells),
     "gather_claimed_register": lambda c: _g("gather_claimed_register")(c.log, c.pws, c.cells, c.local, c.detections, stroke_cells=c.stroke_cells),
     "gather_key_signature_claim": lambda c: _g("gather_key_signature_claim")(c.log, c.pws, c.cells, c.local, c.detections),
@@ -148,10 +159,12 @@ FIND_PLACE: Dict[str, Any] = {
     "gather_wedge_boxes": ("before", "gather_hairpin_claim"),        # the hairpin read, then the hairpin claims its ink
 }
 #: the finds a claim step READS the rows of (a true dependency, checked against the readers' `log.rows(Q.X)` calls: `gather_meter_object` reads the meter template / OCR rows;
-#: `gather_page_claims` reads the direction words and the margin labels). The per-cell key reader and the clef seed are read by nothing on the pass (ADJUDICATE reads them).
+#: `gather_page_claims` reads the direction words and the margin labels; the text marks' two claims read the header meter reads and the direction words). The per-cell key reader and the clef seed are read by nothing on the pass (ADJUDICATE reads them).
 NEEDS_FIND: Dict[str, Tuple[str, ...]] = {
     "gather_meter_object": ("gather_meter", "gather_meter_at_bars", "gather_meter_ocr_at_bars"),
     "gather_page_claims": ("gather_margin_labels", "gather_direction_words"),
+    "gather_text_meter_claims": ("gather_meter",),                  # ROADMAP 2.707: the header's template / OCR reads are its witness
+    "gather_text_word_echo_claims": ("gather_direction_words",),    # ROADMAP 2.707: the echoes ride on the direction words' rows
     "gather_arc_claim": ("gather_system_arcs",),                    # ROADMAP 2.378 stage 6g: the arc claim reads the curves the trace returned
     "gather_hairpin_claim": ("gather_wedge_boxes",),                # the hairpin claim reads the wedge read's rows
     "gather_direction_words": ("gather_wedge_boxes",),              # the direction words subtract every detection, the wedge boxes among them: the wedge read stays before them

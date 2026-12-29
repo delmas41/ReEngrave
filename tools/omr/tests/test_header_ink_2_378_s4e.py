@@ -175,8 +175,8 @@ class TestTheOrderIsOnTheCodeAndOnTheList:
 
     def test_the_claim_order_data_agrees_with_the_code_and_the_default_list_still_describes_today(self):
         assert not [k for k in CO.findings() if k.startswith("a2")]
-        assert [c.name for c in CO.CLAIM_ORDER][4:6] == ["meter_object", "clef"]    # today: the time signature, then the clef
-        assert CO.HEADER_ORDER_WITH[1][0] == "clef" and CO.HEADER_ORDER_WITH[1][-1] == "meter_object"
+        assert [c.name for c in CO.CLAIM_ORDER][4:7] == ["meter_object", "text_meter", "clef"]    # today: the time signature (2.707: its numerals where no box was drawn), then the clef
+        assert CO.HEADER_ORDER_WITH[1][0] == "clef" and CO.HEADER_ORDER_WITH[1][-2:] == ("meter_object", "text_meter")
 
     def test_the_check_fails_when_the_list_puts_the_time_signature_before_the_key(self, monkeypatch):
         """PLANTED: HEADER_ORDER_WITH with the meter first."""
@@ -195,8 +195,8 @@ class TestTheOrderIsOnTheCodeAndOnTheList:
         off = RP.reader_order()
         monkeypatch.setenv(HI.ENV, "1")
         on = RP.reader_order()
-        tail = ["gather_page_claims", "gather_page_arcs"]                       # stage 5: the word / bracket claims and the page arcs come after the header, flag or no flag
-        assert off[-2:] == tail and on[-2:] == tail
-        header_on = on[:-2]
-        assert off[:2] == ["gather_barline_claim", "gather_meter_object"] and header_on[-1] == "gather_meter_object" and on[0] == "gather_barline_claim"
+        tail = ["gather_page_claims", "gather_text_word_echo_claims", "gather_page_arcs"]                       # stage 5: the word / bracket claims (2.707: and the echoed words') and the page arcs come after the header, flag or no flag
+        assert off[-3:] == tail and on[-3:] == tail
+        header_on = on[:-3]
+        assert off[:3] == ["gather_barline_claim", "gather_meter_object", "gather_text_meter_claims"] and header_on[-2:] == ["gather_meter_object", "gather_text_meter_claims"] and on[0] == "gather_barline_claim"
         assert sorted(off) == sorted(on)

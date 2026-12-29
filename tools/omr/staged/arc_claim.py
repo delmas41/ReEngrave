@@ -223,8 +223,8 @@ def claim_pixels(res: Any, cell_box: Sequence[float], up: float, trace: Dict[int
 
 
 def claim_pixels_on(res: Any, cell_box: Sequence[float], up: float, on_fn: Any, mark_boxes: Sequence[Tuple[str, Sequence[float]]],
-                    share_min: float = ON_TRACE_SHARE_MIN, line_boxes_free: bool = True, line_box_keys: Optional[Sequence[str]] = None
-                    ) -> Dict[str, Any]:
+                    share_min: float = ON_TRACE_SHARE_MIN, line_boxes_free: bool = True, line_box_keys: Optional[Sequence[str]] = None,
+                    refuse: Optional[Any] = None) -> Dict[str, Any]:
     """PURE. ROADMAP 2.284b (flag `OMR_PAGE_LEDGER_OWNS`): a page-wide line mark's claim (the arc's traced curve; the hairpin's arms,
     `hairpin_reach`) on ONE cell's strokes, pixel-honest. `on_fn(px, py)` -> bool array: the pixels (page px) that lie on the mark's own line.
 
@@ -239,7 +239,9 @@ def claim_pixels_on(res: Any, cell_box: Sequence[float], up: float, on_fn: Any, 
         `BOX_ON_LINE_MIN` on the mark's own line is that line's ink (`line_boxes_free`, ROADMAP 2.284b r2; False = r6's rule, the control): it
         protects nothing, is no crossing;
       * every other candidate is claimed whole (the register's unit is the stroke); its pixels inside a mark box, if any, are counted
-        (`claimed_px_in_marks`), so the residue is visible.
+        (`claimed_px_in_marks`), so the residue is visible;
+      * `refuse(ordinal)` (ROADMAP 2.698 round 4, the hairpin's: None = as before, the arc never passes one): a candidate it answers with a
+        dict holds another mark's ink by the mark's own reading of the stroke -- a CROSSING, marked (`box` = the dict's `why`), never taken.
 
     Returns `{"claimed": [(ordinal, share)], "crossings": [{"stroke", "own_px", "box", "box_share"}], "own_px": on-curve pixels of the claimed
     strokes outside every mark box, "crossing_own_px", "claimed_px", "claimed_px_in_marks"}` (pixels in the stroke map's REDUCED frame)."""
@@ -330,6 +332,13 @@ def claim_pixels_on(res: Any, cell_box: Sequence[float], up: float, on_fn: Any, 
         if cross is not None:
             out["crossings"].append({"stroke": i, "own_px": int(own.sum()), "box": boxes[cross[0]][0], "box_share": round(cross[1], 3),
                                      "box_on_line": round(on_line_share(cross[0]), 3)})
+            out["crossing_own_px"] += int(own.sum())
+            continue
+        other = refuse(i) if refuse is not None else None
+        if other:
+            # ROADMAP 2.698 round 4: the stroke carries another mark's ink off the line (a beam, a slur, a word): marked, never taken
+            out["crossings"].append({"stroke": i, "own_px": int(own.sum()), "box": str(other.get("why", "other_mark")),
+                                     "box_share": float(other.get("long_sp", 0.0)), "box_on_line": float(other.get("thick_sp", 0.0))})
             out["crossing_own_px"] += int(own.sum())
             continue
         out["claimed"].append((i, round(sh, 3)))
