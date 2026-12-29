@@ -12288,3 +12288,9 @@ Real default-settings reads of the merged tree (all five stages), against the sa
 the 34 it named stand on the lost mark itself; 31 stand on another note's mark. True first causes of the 128 lost staccatos: never boxed 106, boxed then
 dropped 10, its note not written at its beat 12. Until the function asks whether the box stands ON the lost ink, its staccato row ranks nothing. The process
 audit (2.717) repeated the count; it is corrected in the ROADMAP row.
+
+## First cause "a sign's claim refuses a real head" (2026-12-29, from probe 2.720)
+
+Three real heads on his 13 pages, all on Litolff: p3 Violin bar 95 B flat 5 (the flat after it touches it; the A flat after it falls with it), and p9 Viola bar 295 E flat 3 and C3
+(two stacked heads claimed as a sharp; no sign is printed). Brahms none. Four notes come right in the dry run. Also traced there: Brahms p14 Viola 273, first cause an eighth rest printed
+against the treble clef with no box. `benchmarks/shared-ink-signs-2720-2026-12/FINDINGS.md`.
