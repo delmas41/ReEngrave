@@ -538,6 +538,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.640: pure rules and the switch (`OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD`, LANDED ON 2026-12-24) for the exporter's red word at the spot of a mark seen
     # and not written (`export._file_seen_not_written`, the LilyPond twin `lilypond._attach_seen_mark_words`); files no row of its own.
     "seen_not_written.py",
+    # ROADMAP 2.715: the pure placement and the switch (`OMR_MARK_WRITTEN_AT_ITS_NOTE`, default OFF) for a dynamic or word written at the note it is printed with
+    # (`export._part_xml`, the LilyPond twin `lilypond._collect_bars`); reads page rows, files no row of its own.
+    "mark_place.py",
     # ROADMAP 2.594: pure helpers and the switches (`OMR_NOT_DROPPED_*`, default ON since 2026-12-17) for the exporter's 'nothing we had in hand is dropped without a trace'; files no row.
     "not_dropped.py",
     # ROADMAP 2.458: pure helpers for `adjudicators/tremolo_binding.adjudicate_tremolo_binding` and the exporter's slash tremolos (the flag, the binder, the plan); files no row.
