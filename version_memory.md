@@ -16,6 +16,8 @@ ON by default now (deny-list; 0/false/no/off turns each off): `OMR_NOTE_STEMS_BY
 `OMR_BOX_ON_A_STEM_IS_THE_STEMS` (2.687), `OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK` (2.714). Together: 2.687 says which stem and which end is
 free, 2.714 alone counts the flags. Real reads: Brahms p5 right 2237 -> 2272, p4 2052 -> 2092, Litolff p3 1681 -> 1691; right->wrong 0,
 right->gone 0, judged wrong 0. Numbers and what is left: `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` "LANDING RUN 19".
+Landed with 2.714 round 2 (a flag seen with white paper above and below its one stroke is one flag; a stem ends where its own ink ends): blue lengths
+that were right are written plain, no other change (FINDINGS "2.714 ROUND 2"). Fast tier on the merged tree fec1c79a6: 16,632 passed, 0 failed, 31m07s.
 
 ## 2026-12-29 -- Shared landing run 18: 2.715 marks written at their note, 2.719 staccatos, accents and trills read from the ink, both ON by default
 
