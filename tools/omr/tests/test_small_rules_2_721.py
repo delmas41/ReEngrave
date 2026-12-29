@@ -100,8 +100,8 @@ def test_never_a_claim_that_is_guessed_or_contested_or_another_marks(change, mon
 
 # ── gap_dynamic ─────────────────────────────────────────────────────────
 
-def _gap_owner(name, cell, change=None):
-    """`adjudicate_dynamic_gap_owner` through `adjudicate_one` on the bar's own rows and verdicts, and the id of the mark's page row in this log."""
+def _case_log(name, change=None):
+    """The bar's own rows and verdicts in a `Log`, and {row id in the saved read: row id here}."""
     case, log, new = json.loads(json.dumps(CASES[name])), Log(), {}
     if change:
         change(case)
@@ -114,6 +114,12 @@ def _gap_owner(name, cell, change=None):
         log.record(Verdict(id=v["id"], subject=Subject.from_key(v["subject"]), quantity=v["quantity"], outcome=Outcome(v["outcome"]), value=v["value"],
                            decider=v["decider"], reason=v["reason"], detail=v["detail"]))
     A._ensure_decisions()
+    return case, log, new
+
+
+def _gap_owner(name, cell, change=None):
+    """`adjudicate_dynamic_gap_owner` through `adjudicate_one`, and the id of the mark's page row in this log."""
+    case, log, new = _case_log(name, change)
     mark = next(o for o in case["observations"] if o["quantity"] == "dynamic_in_a_gap" and o["subject"] == cell)
     return A.adjudicate_one(log, A.REGISTRY[Q.DYNAMIC_GAP_OWNER], Subject.from_key(cell)), new[mark["detail"]["page_read_row"]]
 
@@ -182,3 +188,50 @@ def test_the_part_word_moves_only_onto_a_single_line_from_a_double_one():
     assert SR.part_word_is_the_staff_belows(2, 1)
     for above, below in ((1, 1), (2, 2), (1, 2), (None, 1), (2, None), (3, 1)):
         assert not SR.part_word_is_the_staff_belows(above, below), (above, below)
+
+
+FLUTE_78, OBOE_78 = "cell/4/1/0/8", "cell/4/1/1/8"
+
+
+def _direction(change=None):
+    _case, log, _new = _case_log("flute_78", change)
+    return A.adjudicate_one(log, A.REGISTRY[Q.DIRECTION], Subject.from_key(FLUTE_78))
+
+
+def test_the_a_2_between_two_staves_goes_to_the_single_line_below(switch):
+    """Brahms p4 bar 78: "a 2" between the Flutes' `Ab5+F6` and the Oboes' single `F5` is the Oboes' (his words 2026-12-28; the flute's "a 2" in his
+    truth for this bar is a known slip). The Oboes' bar holds no word of its own, so the ONE verdict says where the word went."""
+    v = _direction()
+    given = (v.detail or {}).get("words_of_the_staff_below") or []
+    if not switch:
+        assert v.value == ["a 2"] and not given, v
+        return
+    assert v.outcome is Outcome.DECIDED and v.value == [] and v.reason == "no_words", v
+    assert [(w["cell"], w["text"], w["rule"]) for w in given] == [(OBOE_78, "a 2", SR.PART_WORD_RULE)]
+    assert [c["support"] for c in given[0]["guess_candidates"]] == [1.0, 0.0]
+
+
+@pytest.mark.parametrize("name", ["the staff below is not read", "the staff below has its own"])
+def test_never_moved_onto_a_staff_that_is_not_read_or_has_its_own(name, monkeypatch):
+    monkeypatch.setenv(SR.ENV, "1")
+
+    def change(c):
+        if "own" in name:
+            row = next(o for o in c["observations"] if o["quantity"] == "direction_word")
+            c["observations"].append(dict(row, id="obs:own", subject="glyph/4/1/1/8/90099"))
+        else:
+            c["observations"] = [o for o in c["observations"] if not (o["quantity"] == "glyph_box" and o["subject"].startswith("glyph/4/1/1/8/"))]
+    v = _direction(change)
+    assert v.value == ["a 2"] and not (v.detail or {}).get("words_of_the_staff_below"), v
+
+
+def test_export_writes_the_moved_word_below_and_never_loses_it():
+    """EXPORT: on the receiving bar; where the file has no such bar, in the bar it is printed under."""
+    from types import SimpleNamespace as NS
+    from tools.omr.staged import export as E
+    w = {"cell": OBOE_78, "text": "a 2", "x_page": 5195.0, "rule": SR.PART_WORD_RULE}
+    v = {"id": "vrd:1", "quantity": "direction", "subject": FLUTE_78, "value": [], "outcome": "decided", "detail": {"words_of_the_staff_below": [w]}}
+    rec = E.Record({"record": {"observations": [], "verdicts": [v], "abstentions": []}})
+    staff = lambda s: NS(page=4, system=1, staff=s, n_measures=9)  # noqa: E731
+    assert E._words_of_the_staff_below(rec, {"a": staff(0), "b": staff(1)}) == {OBOE_78: [w]}
+    assert E._words_of_the_staff_below(rec, {"a": staff(0)}) == {FLUTE_78: [w]}

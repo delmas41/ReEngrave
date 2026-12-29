@@ -2270,46 +2270,47 @@ def adjudicate_direction(ev: Evidence) -> Ruling:
     """
     if not _small_rules.on("part_word"):
         return _direction_of_the_bar(ev, frozenset())
-    # ROADMAP 2.721: an "a 2" / "1." printed between a staff striking two notes there and one striking a single note is the single line's
-    here, away = _part_words_by_the_line(ev)
-    ruling = _direction_of_the_bar(ev, frozenset(away))
-    if here:
-        ruling.detail["guessed_words"] = list(ruling.detail.get("guessed_words") or ()) + here
+    # ROADMAP 2.721: an "a 2" / "1." printed between a staff striking two notes there and one striking a single note is the single line's. ONE
+    # verdict says both that it left this bar and which bar has it: the receiving bar may hold no word of its own and is then never asked.
+    away = _part_words_by_the_line(ev)
+    ruling = _direction_of_the_bar(ev, frozenset(w["witness"]["row"] for w in away))
+    if not away:
+        return ruling
+    if ruling.reason == "no_detections":          # its only words were the staff below's: it carries none
+        ruling = Ruling(value=[], reason="no_words", detail=ruling.detail)
+    ruling.detail["words_of_the_staff_below"] = away
     return ruling
 
 
-def _part_words_by_the_line(ev: Evidence) -> Tuple[List[Dict[str, Any]], List[str]]:
-    """ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, rule `part_word`): (the words of the staff above that are THIS bar's, the row ids of this bar's words
-    that are the staff below's). INK OR BOX: where the word stands -- ink (its line's own components); how many notes a staff strikes there -- the
-    heads kept as heads, counted by their boxes (where to look), so the answer is written GUESSED (blue) with both owners."""
+def _part_words_by_the_line(ev: Evidence) -> List[Dict[str, Any]]:
+    """ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, rule `part_word`): this bar's part words that are the staff below's, each with the bar it goes to
+    (`cell`). INK OR BOX: where the word stands -- ink (its line's own components); how many notes a staff strikes there -- the heads kept as heads,
+    counted by their boxes (where to look), so the answer is written GUESSED (blue) with both owners."""
     me, system = ev.subject, ev.subject.at(Kind.SYSTEM)
-    every = ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system)
-    words = [r for r in every
-             if _small_rules.is_part_word(r.value) and (r.detail or {}).get("placement") == "below" and (r.detail or {}).get("bbox_page_px")
-             and (r.subject.staff == me.staff - 1 or (r.subject.staff == me.staff and r.subject.cell == me.cell))]
+    words = [r for r in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS)
+             if _small_rules.is_part_word(r.value) and (r.detail or {}).get("placement") == "below" and (r.detail or {}).get("bbox_page_px")]
     if not words:
-        return [], []
-    events, here, away = _gap_staff_events(ev, system), [], []
+        return []
+    below, events, away = Subject(Kind.STAFF, page=me.page, system=me.system, staff=me.staff + 1), _gap_staff_events(ev, system), []
+    theirs = [o.detail["bbox_page_px"] for o in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=below)
+              if (o.detail or {}).get("bbox_page_px") and _small_rules.is_part_word(o.value)]
     for r in words:
         box = [float(v) for v in r.detail["bbox_page_px"]]
-        below = Subject(Kind.STAFF, page=me.page, system=me.system, staff=r.subject.staff + 1)
         cell = next((c.subject.cell for c in ev.rows(Q.CELL_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=below)
                      if isinstance(c.value, (list, tuple)) and len(c.value) == 4 and c.value[0] <= (box[0] + box[2]) / 2 < c.value[2]), None)
-        n_above = _heads_struck_at(events.get(r.subject.at(Kind.STAFF).to_key(), ()), r.subject.cell, box)
-        n_below = _heads_struck_at(events.get(below.to_key(), ()), cell, box) if cell is not None else None
-        own_below = any(o.id != r.id and o.subject.staff == below.staff and (o.detail or {}).get("bbox_page_px") and _small_rules.is_part_word(o.value)
-                        and abs(o.detail["bbox_page_px"][0] - box[0]) <= 2 * (box[2] - box[0]) for o in every)
-        if own_below or not _small_rules.part_word_is_the_staff_belows(n_above, n_below):
+        if cell is None or any(abs(b[0] - box[0]) <= 2 * (box[2] - box[0]) for b in theirs):
             continue          # NEVER a second "a 2" on a staff that has its own there
-        if r.subject.staff == me.staff:
-            away.append(r.id)
-        elif cell == me.cell:
-            here.append({"x_page": r.detail.get("x_page"), "box": box, "text": str(r.value), "rule": _small_rules.PART_WORD_RULE,
-                         "witness": {"row": r.id, "staff": r.subject.at(Kind.STAFF).to_key(), "box": box, "text": str(r.value)},
-                         "guess_candidates": [{"value": str(r.value), "owner": "this staff: a single line at the word", "support": 1.0},
-                                              {"value": str(r.value), "owner": "the staff above, under which it is printed: two notes at the word",
-                                               "support": 0.0}]})
-    return here, away
+        n_above = _heads_struck_at(events.get(me.at(Kind.STAFF).to_key(), ()), r.subject.cell, box)
+        n_below = _heads_struck_at(events.get(below.to_key(), ()), cell, box)
+        if not _small_rules.part_word_is_the_staff_belows(n_above, n_below):
+            continue
+        away.append({"cell": Subject(Kind.CELL, page=me.page, system=me.system, staff=me.staff + 1, cell=cell).to_key(),
+                     "x_page": r.detail.get("x_page"), "box": box, "text": str(r.value), "rule": _small_rules.PART_WORD_RULE,
+                     "witness": {"row": r.id, "staff": me.at(Kind.STAFF).to_key(), "box": box, "text": str(r.value)},
+                     "guess_candidates": [{"value": str(r.value), "owner": "this staff: a single line at the word", "support": 1.0},
+                                          {"value": str(r.value), "owner": "the staff above, under which it is printed: two notes at the word",
+                                           "support": 0.0}]})
+    return away
 
 
 def _heads_struck_at(events: Sequence[Dict[str, Any]], cell: Optional[int], box: Sequence[float]) -> Optional[int]:

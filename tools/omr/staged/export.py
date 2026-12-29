@@ -8928,6 +8928,17 @@ def _dynamic_guess_xml(payload: str, indent: str) -> str:
             f"{indent}</direction>")
 
 
+def _words_of_the_staff_below(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, List[Dict[str, Any]]]:
+    """ROADMAP 2.721 (rule `part_word`): {bar: the "a 2" / "1." words ADJUDICATE gave it from the staff above}. The word is never lost: where the
+    staff below has no such bar in the file it is written in the bar it is printed under, the same blue."""
+    here = {f"cell/{run.page}/{run.system}/{run.staff}/{i}" for run in runs.values() for i in range(run.n_measures)}
+    out: Dict[str, List[Dict[str, Any]]] = collections.defaultdict(list)
+    for sub in sorted({v["subject"] for v in rec.verdicts_of(Q.DIRECTION)}):
+        for w in (((rec.verdict(Q.DIRECTION, sub) or {}).get("detail") or {}).get("words_of_the_staff_below") or ()):
+            out[w["cell"] if w["cell"] in here else sub].append(w)
+    return dict(out)
+
+
 def _place_direction_words(rec: Record, runs: Dict[str, StaffRun]) -> None:
     """Every decided direction word, in the cell its DECISION filed it on.
 
@@ -8964,6 +8975,7 @@ def _place_direction_words(rec: Record, runs: Dict[str, StaffRun]) -> None:
     over this bar", and inventing one would be the fabrication this family is
     built to avoid.
     """
+    given = _words_of_the_staff_below(rec, runs)          # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, rule part_word): {} unless ADJUDICATE moved one
     for key, run in runs.items():
         for cell_index in range(run.n_measures):
             sub = f"cell/{run.page}/{run.system}/{run.staff}/{cell_index}"
@@ -8972,7 +8984,7 @@ def _place_direction_words(rec: Record, runs: Dict[str, StaffRun]) -> None:
             detail = verdict.get("detail") or {}
             # ROADMAP 2.303 PART 1 (flag OMR_UNREAD_WORD_SIBLING, default ON; the keys exist only where the flag filed them): an unread text line written as its sibling staff's word, GUESSED
             # (blue, carrying its candidate and witness), or marked UNREAD (red) where nothing could say what it is. Neither is ever plain.
-            for g in (detail.get("guessed_words") or ()):
+            for g in list(detail.get("guessed_words") or ()) + given.get(sub, []):
                 cell = run.cells.setdefault(cell_index, Cell(run.page, run.system, run.staff, cell_index))
                 cell.directions.append((float(g.get("x_page") or 0.0), "words_guess", json.dumps(
                     {"text": g["text"], "guess": {
