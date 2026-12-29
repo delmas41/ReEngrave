@@ -253,6 +253,23 @@ class TestAttachedDotsRespectsADecidedOwner(unittest.TestCase):
         self.assertEqual(log.verdict(Q.DURATION, far).value["dots"], 0)
 
 
+def hold_as_ink_mark(log, dot, kind="staccato"):
+    """ROADMAP 2.719: the ink reader holds the ink in `dot`'s box as a mark of its own (the row `note_mark_ink` files)."""
+    log.observe(R.page(0), Q.NOTE_MARK, kind, reader=READERS.CV_NOTE_MARKS, frame="page", mark=0, bbox_page_px=[0, 0, 4, 4],
+                standing="READ", candidates=[kind], near=[], boxes=[dot.to_key()])
+
+
+def assert_no_dot_for_it(case, log, dot, *notes, held=True):
+    """ROADMAP 2.719: where a staccato or a wedge stands, the box names nothing (the ink reader does) and no note near it is lengthened."""
+    role = log.verdict(Q.DOT_ROLE, dot)
+    case.assertEqual((role.outcome, role.value, role.reason),
+                     (Outcome.ABSTAINED, None, "ink_of_a_read_staccato" if held else "not_a_staccato_by_its_ink"))
+    for note in notes:
+        d = log.verdict(Q.DURATION, note)
+        if d is not None and d.value is not None:
+            case.assertEqual(d.value["dots"], 0, note.to_key())
+
+
 class TestDotRoleComesFromPosition(unittest.TestCase):
     def test_RED_a_staccato_class_box_right_of_the_head_is_an_augmentation(self):
         """43 + 9 measured on the acceptance records (FINDINGS Sec.2.12c):
@@ -272,6 +289,7 @@ class TestDotRoleComesFromPosition(unittest.TestCase):
         self.assertEqual(duration.value["dots"], 1)
         self.assertEqual(duration.value["beats"], 3.0)   # 2.0 + half
 
+    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "0"})      # the box reader's own answer: ROADMAP 2.719 reads the staccato from its ink instead
     def test_a_dot_class_box_directly_above_the_head_is_a_staccato(self):
         """The mirror: a dot-CLASSED box sitting where a staccato sits must
         NOT lengthen the note."""
@@ -290,6 +308,25 @@ class TestDotRoleComesFromPosition(unittest.TestCase):
         duration = log.verdict(Q.DURATION, g)
         self.assertEqual(duration.value["dots"], 0)
         self.assertEqual(duration.value["beats"], 2.0)   # unchanged
+
+    def _dot_above_the_head(self, held):
+        log = Log()
+        g = _note(log, 0, "noteheadHalf")
+        _staff_space(log)
+        _mark(log, gi=1, cls="augmentationDot", x=X - 2, y=-16, w=4, h=4)
+        if held:
+            log.observe(R.page(0), Q.NOTE_MARK, "staccato", reader=READERS.CV_NOTE_MARKS, frame="page", mark=0, bbox_page_px=[0, 0, 4, 4],
+                        standing="READ", candidates=["staccato"], near=[], boxes=[R.glyph(0, 0, 0, 0, 1).to_key()])
+        adjudicate.run(log)
+        return log.verdict(Q.DOT_ROLE, R.glyph(0, 0, 0, 0, 1)), log.verdict(Q.DURATION, g)
+
+    @mock.patch.dict(os.environ, {"OMR_NOTE_MARKS_BY_INK": "1"})
+    def test_with_the_ink_reader_on_a_box_names_no_staccato_and_never_lengthens_the_note(self):
+        """ROADMAP 2.719: the box where a staccato stands says only that it does not lengthen the note; whose staccato it is comes from the ink."""
+        for held, why in ((True, "ink_of_a_read_staccato"), (False, "not_a_staccato_by_its_ink")):
+            role, duration = self._dot_above_the_head(held)
+            self.assertEqual((role.outcome, role.value, role.reason), (Outcome.ABSTAINED, None, why))
+            self.assertEqual((duration.value["dots"], duration.value["beats"]), (0, 2.0))
 
     def test_POSITIVE_CONTROL_a_correctly_classed_and_placed_dot_stays_a_dot(self):
         """A real augmentation dot, classed and placed as one, must still

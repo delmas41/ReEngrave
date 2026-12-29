@@ -155,7 +155,7 @@ LEAN_GROUPS: Dict[str, Tuple[str, ...]] = {
     "words": ("direction_word",),
     "ink_reads": ("ink", "head_ink", "cell_ink_pieces", "unboxed_rest_shape", "empty_bar_rest_search"),
     "arc_trace": ("page_arc", "page_span", "system_arc"),
-    "articulation": ("dot_role", "fermata_owner"),
+    "articulation": ("dot_role", "fermata_owner", "note_mark", "note_mark_binding"),   # the last two: ROADMAP 2.719 (none filed with its switch off)
     "slash": ("stem_slash", "tremolo_binding"),   # 2.601 r4: the binder's page verdict (Probe I)
     "clef": ("clef",),
     "rest_refusal": ("rest_is_not_a_rest",),
@@ -166,7 +166,7 @@ LEAN_DROP = ("considered", "used", "correlated", "basis", "excluded", "basis_fro
 #: A detail value longer than this (as JSON) is dropped and its name listed under `detail["_dropped"]`.
 LEAN_DETAIL_CHARS = 400
 #: Detail keys kept whole whatever their length (ROADMAP 2.601 r4): the binder's per-stem list is the only record of which stem a slash bound to, or why not.
-LEAN_DETAIL_WHOLE = {"tremolo_binding": ("stems",)}
+LEAN_DETAIL_WHOLE = {"tremolo_binding": ("stems",), "note_mark_binding": ("marks",)}      # the second: ROADMAP 2.719
 #: Modules whose code runs in GATHER: a flag named in one of them cannot show in an ADJUDICATE-only replay.
 GATHER_MODULES = ("gather.py", "positions.py", "arcs_system.py", "detector_views.py", "second_hollow.py",
                   "stem_end_heads.py", "legacy.py", "page_marks.py", "page_owner.py", "barline_columns.py", "page_strokes.py", "page_heads.py",

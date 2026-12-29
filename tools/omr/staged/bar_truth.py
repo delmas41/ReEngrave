@@ -30,6 +30,7 @@ the kinds a bar's answer does not sweep, and everything on every page he has not
 
     python3 -m tools.omr.staged.bar_truth score FILE.musicxml --plate litolff-fullsize|brahms [--page 2]
     python3 -m tools.omr.staged.bar_truth compare OFF.musicxml ON.musicxml --plate litolff-fullsize|brahms [--json OUT]
+    python3 -m tools.omr.staged.bar_truth beats OFF.musicxml [ON.musicxml] --plate ...   # 2.715: dynamics and words at his BEAT (apart)
     python3 -m tools.omr.staged.bar_truth naturals SYMBOLS.json            # the 12 naturals against an arm's written notes
     python3 -m tools.omr.staged.bar_truth refresh                          # re-copy the answered bars from the 2.448 session's branch
 """
@@ -2615,6 +2616,103 @@ def render(res: Dict[str, Any], nat: Optional[Dict[str, Any]] = None, list_moves
     return "\n".join(L)
 
 
+# ───────────────────────────── ROADMAP 2.715: is a dynamic or word written AT THE BEAT he gave it? (read-only, apart) ─────────────────────────────
+
+#: ROADMAP 2.715. `score_marks` matches a dynamic or a word by its NAME in its bar and never asks at which beat it stands, so a file that writes
+#: every one of them before the bar's first note scored them right. This asks the beat, APART: it reads the same written file and the same truth,
+#: adds nothing to `score_file` / `compare_files` (their results stay byte-identical) and is run by its own command (`beats`).
+BEAT_KINDS = ("dynamic", "word")
+
+
+def _times_of(voices: List[List[dict]], notes_only: bool = False) -> List[float]:
+    """The onsets of a bar's notes and rests (or of its notes alone), every voice, in order, each once."""
+    out: List[float] = []
+    for v in voices:
+        for e, t in zip(v, onsets(v)):
+            if not e.get("hidden") and not (notes_only and e["rest"]) and not any(_same_t(t, o) for o in out):
+                out.append(t)
+    return sorted(out)
+
+
+def _beat_cause(his: List[List[dict]], ours: List[List[dict]], t: float, g: float) -> str:
+    """Why a mark stands at the wrong beat: `bar_lengths` where it stands at the same note as his (the same one counted among the bar's onsets, or among
+    its sounding notes) and only that note's time differs -- a length or a rest before it is wrong --, or where his bar has a note or rest at his beat and
+    the file has none; else `place`."""
+    nth = lambda ts, x: next((k for k, o in enumerate(ts) if _same_t(x, o)), None)      # noqa: E731
+    notes = lambda vs: _times_of(vs, True)      # noqa: E731
+    if nth(_times_of(his), t) is None:
+        return "place"                 # printed along a held note: no note of his own bar stands there
+    if nth(_times_of(ours), t) is None:
+        return "bar_lengths"
+    for f in (_times_of, notes):
+        i, j = nth(f(his), t), nth(f(ours), g)
+        if i is not None and i == j:
+            return "bar_lengths"
+    return "place"
+
+
+def score_mark_beats(xml: str, plate: str, pages: Optional[Iterable[int]] = None, truth: Optional[Dict[Tuple[str, int], List[dict]]] = None,
+                     record: Any = None) -> List[dict]:
+    """ROADMAP 2.715. One row for each of his dynamics and words on the pages the file holds: `verdict` is `right` (a mark of that name written in
+    his bar at his beat), `wrong` (written in his bar at another beat; `cause`), `not_written`, or `no_beat` (his answer names no beat: counted,
+    never judged). A name written more often than he gives it takes the nearest beats first; an extra mark is `score_marks`' business, not this."""
+    truth = load_truth(plate) if truth is None else truth
+    w = read_written(xml)
+    want = set(pages) if pages is not None else None
+    tp = {pg: tb for (pl_, pg), tb in truth.items() if pl_ == plate and (want is None or pg in want) and pg in w.pages}
+    if record is not None:
+        w.pairing = build_pairing(w, glyph_boxes(record, tp, w.glyphs), tp)
+    rows: List[dict] = []
+    for page in sorted(tp):
+        for b in tp[page]:
+            if "marks" not in (b.get("kinds_complete") or []):
+                continue
+            pl = b["place"]
+            his_m = [(n, t) for tok, t in parse_marks(b.get("marks") or "") for n in canon([tok]) if mark_kind(n) in BEAT_KINDS]
+            if not his_m:
+                continue
+            got, _pr = bar_at(w, page, pl["system"], pl["staff"], pl["cell"])
+            ours_m = [(n, t) for n, t in (got.get("marks_t") or [] if got else []) if mark_kind(n) in BEAT_KINDS and not n.endswith("?")]
+            joined = {_hyphenless(n): n for n, _t in his_m}
+            ours_m = [(joined.get(_hyphenless(n), n), t) for n, t in ours_m]
+            hv, ov = parse_bar(b["events"]), got["voices"] if got else []
+            take: Dict[int, Optional[float]] = {}
+            pairs = sorted((abs((t or 0.0) - g), i, k) for i, (n, t) in enumerate(his_m) for k, (m, g) in enumerate(ours_m) if m == n and g is not None)
+            used: set = set()
+            for _d, i, k in pairs:
+                if i not in take and k not in used:
+                    take[i] = ours_m[k][1]
+                    used.add(k)
+            for i, (n, t) in enumerate(his_m):
+                g = take.get(i)
+                verdict = "not_written" if g is None else "no_beat" if t is None else "right" if _same_t(t, g) else "wrong"
+                rows.append(dict(kind=mark_kind(n), name=n, page=page, system=pl["system"], staff=pl["staff"], cell=pl["cell"], bar=pl.get("bar"),
+                                 staff_name=pl.get("staff_name"), n=sum(1 for m, _t in his_m[:i] if m == n), his=t, ours=g, verdict=verdict,
+                                 cause=_beat_cause(hv, ov, t, g) if verdict == "wrong" else None, red_bar=bool(got and got.get("red_marks"))))
+    return rows
+
+
+def beat_lines(rows: Sequence[dict], before: Optional[Sequence[dict]] = None) -> List[str]:
+    """The table of `score_mark_beats`: dynamics, words and "a 2" apart; with `before`, each mark right->wrong is named."""
+    group = lambda r: "a 2" if r["name"] == "a2" else "dynamics" if r["kind"] == "dynamic" else "words"      # noqa: E731
+    out = []
+    for g in ("dynamics", "words", "a 2"):
+        for label, rs in ([("before", before)] if before is not None else []) + [("after" if before is not None else "file", rows)]:
+            c = Counter(r["verdict"] if r["verdict"] != "wrong" else "wrong:" + r["cause"] for r in rs if group(r) == g)
+            out.append("  %-9s %-6s right beat %3d | wrong beat %3d (the bar's own lengths %d, the place %d) | not written %3d | he gave no beat %d" % (
+                g, label, c["right"], c["wrong:bar_lengths"] + c["wrong:place"], c["wrong:bar_lengths"], c["wrong:place"], c["not_written"], c["no_beat"]))
+    if before is not None:
+        key = lambda r: (r["page"], r["system"], r["staff"], r["cell"], r["name"], r["n"])      # noqa: E731
+        was = {key(r): r for r in before}
+        for r in rows:
+            o = was.get(key(r))
+            if o and o["verdict"] == "right" and r["verdict"] != "right":
+                out.append("  RIGHT->%s p%d %s bar %s (system %d staff %d cell %d) %s: his beat %g, now %s [%s]" % (
+                    r["verdict"].upper(), r["page"], r["staff_name"], r["bar"], r["system"], r["staff"], r["cell"], r["name"], r["his"],
+                    "-" if r["ours"] is None else "%g" % r["ours"], r["cause"]))
+    return out
+
+
 # ───────────────────────────── refresh from the session's branch ─────────────────────────────
 
 def refresh(branch: str = SESSION_BRANCH, dest: Optional[pathlib.Path] = None, fetch: bool = True) -> List[str]:
@@ -2671,6 +2769,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     n = sub.add_parser("naturals")
     n.add_argument("symbols")
     n.add_argument("--plate", default="brahms")
+    e = sub.add_parser("beats", help="ROADMAP 2.715: is each of his dynamics and words written at the beat he gave it? (apart from every other score)")
+    e.add_argument("file")
+    e.add_argument("on", nargs="?", help="a second file: before -> after, every right->wrong named")
+    e.add_argument("--plate", required=True)
+    e.add_argument("--page", type=int, action="append")
+    e.add_argument("--json")
     r = sub.add_parser("refresh")
     r.add_argument("--no-fetch", action="store_true")
     a = ap.parse_args(argv)
@@ -2732,6 +2836,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if a.json:
             pathlib.Path(a.json).write_text(json.dumps(dict(res, naturals=nat), default=str))
         return 0 if res["pages_both"] else 1
+    if a.cmd == "beats":
+        rows = [score_mark_beats(pathlib.Path(f).read_text(), a.plate, a.page, record=sibling_record(f)) for f in (a.file, a.on) if f]
+        print("\n".join(beat_lines(rows[-1], rows[0] if a.on else None)))
+        if a.json:
+            pathlib.Path(a.json).write_text(json.dumps(rows))
+        return 0
     if a.cmd == "naturals":
         hosts = json.loads(pathlib.Path(a.symbols).read_text())["hosts"]
         r_ = score_naturals(hosts, a.plate)

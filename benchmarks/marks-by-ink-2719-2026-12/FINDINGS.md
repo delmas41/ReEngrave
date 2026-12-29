@@ -203,3 +203,203 @@ trill's wavy line should be written. Whether the mark lands on the right beat wh
 `scripts/` (they read the saved pages in the session's scratch directory): `run.py all` and `kinds.py`, `controls.py` for
 staccatos; `accent.py`, `accm.py x`, `accr.py`, `acctrace.py` for accents; `trill.py` then `trill2.py` for trills;
 `fresh.py`, `accfresh.py` for unjudged pages. Output: `staccato-dry-run.txt`, `accent-dry-run.txt`.
+
+---
+
+# Stage 2: built OFF behind `OMR_NOTE_MARKS_BY_INK` (ON since landing run 18, at the end)
+
+STAGED path only. The wording of the rules is still OURS, not confirmed by Sean. Every number below says whether it is a
+replay (the 2026-12-26 night's saved GATHER rows of one page, with the new reader's rows added, then every later stage run
+again) or a real page read.
+
+## The cause, and the lesson
+
+**Cause of what stage 1 could not see.** Built into the record, the reader first lost 16 staccatos the dry run kept. Three
+causes, none in the dot's own ink: the note under it had a weak head box and was left out of the notes to measure from; the
+dot stood inside the OUTLINE of a word or dynamic, though not in its ink; two heads of a chord a third apart were taken for
+one head. Each was cured by reading the neighbour's ink too, not its box.
+
+**The one false mark the replay found.** Litolff p1, bassoon bar 40: a broken-off bit of the "s" of an "sf", under a stem's
+end, read as a staccato. The dynamic's claim says "sf" but holds only the ink of the f. The rule now: at a stem's end, ink
+that all but touches a dynamic's letters is the letter's.
+
+**Lesson.** A dry run counts a mark against the notes his truth has; the pipeline has to find those notes itself first. The
+replay through all five stages is what shows it.
+
+## What was built
+
+| stage | what | value from |
+|---|---|---|
+| GATHER | `note_mark_ink.gather_note_marks`, last step of the page-wide pass: files `Q.NOTE_MARK` (one row per mark, one per refused look-alike with its reason, one census) and claims the mark's page strokes, surest first | ink |
+| ADJUDICATE | `adjudicate_note_mark_binding`, one verdict per page: each mark to one note, never a head another decision refused, never two of one kind on a note, never another staff's note because its own was refused | ink to ink |
+| EXPORT | `_place_note_marks`; a doubtful mark is blue on the mark itself, its candidates with it; a mark with no written note gets a red word at its spot; `note_mark_balance` | the decision |
+
+**Doubtful, so blue.** A trill whose letters fit between .70 and .82 with a wavy line after it (the best false one with a
+wavy line fits .68, without one .77; both kept in its row). A wedge on a staff line, where the line hides part of its shape.
+
+### Lines added inside the two shared functions
+
+`_measure_events_xml` (3 lines): `if head.get("note_marks"):` / `out[-1] = _guessed_marks_blue(out[-1], head)` /
+`_count_note_marks(counters, head, doubled)`.
+`to_musicxml` (2 lines, before the slash-tremolo balance): `if provenance.get("note_marks"):` /
+`report["note_mark_balance"] = _note_mark_balance(provenance["note_marks"], counters, held_marks)`.
+With the switch unset no head and no provenance carries the key, so neither runs.
+
+### What goes quiet with the switch ON, and what a landing deletes
+
+| function | with the switch ON | at landing |
+|---|---|---|
+| `gather.gather_glyph_families` | files no accent, wedge or trill box | delete those three branches; tenuto, marcato, turn, mordent stay |
+| `rhythm.adjudicate_dot_role` | says only whether a dot lengthens a note | delete the staccato and wedge answers, `_staccato_on_its_own` and its helpers |
+| `ownership.adjudicate_articulation_owner`, `reconcile_articulation_twins`, `_same_ink_twins`, `adjudicate_ornament_owner` | no row of these kinds reaches them (not edited: 2.687 owns them) | the staccato, accent and trill parts |
+| `family_precision.adjudicate_articulation_is_not_an_articulation`, `neighbour_staff_owner.articulation_on_the_neighbouring_staff` | no row of these kinds | same |
+| `export._place_dot_role_marks` | places no staccato | delete |
+
+Kept on purpose: a dot box is still filed in `Q.AUG_DOT` (it may lengthen a note), and `Q.MARK_SHAPE` still keeps a wedge from
+being taken for a lengthening dot.
+
+## Ink or box, for each value (item 3)
+
+| value | from |
+|---|---|
+| the mark: place, size, kind, doubt | ink |
+| stems, staff lines | ink |
+| noteheads | the head's own ink; the box, cut to its ink, only where the head-ink reader read no single head |
+| clefs, time signatures, words, dynamics | the ink their claims hold; the box where no claim holds ink |
+
+What is still a box, per page (census rows): Litolff heads 22 to 50 of 489 to 939, areas 0 to 9 of 46 to 142 and 47 of 149 on
+p7. Brahms p1, 4, 5, 14, 25: heads 93 to 155 of 749 to 1,109; areas 17 of 140, 8 of 130, 0 of 65, 36 of 116, 28 of 154.
+
+## The nevers, each on real ink
+
+`tools/omr/tests/test_note_marks_by_ink_2719.py`, 84 tests on 61 pieces of his plates (one bit a pixel). For each never the
+look-alike is refused, and with that never switched off the reader takes it for a mark, so each control can fail. In 42 pages
+these acted ALONE (the only thing refusing the place): end of a slur 97, dot of a fermata 48, part of a letter 46, swelling of
+a line 23, full stop 20, dot of an i 7, joined to other ink 4, a lengthening dot 1. The lengthening dot is Brahms p26, a page Sean has
+NOT judged: the half note's dot over the head of the next note, our look.
+
+## One accent between two staves
+
+Sean, 2026-12-29: Brahms p5 bar 89 *"No wait. It is violin 2"*; bars 84 and 85 *"Trumpets"*. With p4 bar 60 (his truth: the
+cello) the four go to the upper staff three times and to the lower once, so neither "upper" nor "below" is the rule.
+
+**Cause of our wrong answer at bar 89.** Two things we had added: an allowance for a slur that starts at the accent's point, and
+a tie-break to the staff below. Both are gone.
+
+Counted alone, on every accent, dot and wedge of his 13 pages with a note on both sides (66 accents, 42 dots or wedges). "Known" = his
+truth has it on one of the two notes only, or his column holds as many marks as notes. Stems are walked in ink. The first count
+is `scripts/stage2/both2.py`, the steps `abc.py`, the wired rule `both4.py`.
+
+| rule, alone | accents known: right / wrong / silent | dots and wedges known: right / wrong / silent |
+|---|---|---|
+| nearest ink (slur side left out) | 20 / 1 / 0 | 7 / 0 / 0 |
+| notehead side first, then nearest | 17 / 4 / 0 | 7 / 0 / 0 |
+| staff below | 16 / 5 / 0 | 5 / 2 / 0 |
+| A: a note whose stem side faces the mark is refused | 9 / 1 / 11 | 7 / 0 / 0 |
+| B: a mark outside a *tr* is not the trill note's | 2 / 0 / 19 | silent |
+| C: same stem direction, same printed column | 19 / 1 / 1 | 7 / 0 / 0 |
+| C with the bars beside it | 18 / 2 / 1 | 7 / 0 / 0 |
+
+- **A is not wired**: wrong at Brahms p4 (4856, 2549), an accent over the end of a violin's stem. B is not wired: the two it
+  decides (p5 bars 84, 85) are right by distance already, so it would change nothing.
+- **C is wired, on the printed column only, and only where the two notes are about as near** (within .2 of a space). The bars beside it
+  break bar 89. C's one miss is a place where one note is plainly nearer, so it is never asked there.
+- About as near, his answer known: nearest alone 3 of 4 accents, with C 4 of 4 (p4 bars 60, 61 and the accent at (4420, 3085);
+  p5 bar 89). Not known: three on p19, given to the lower staff; by our look at the print that is right.
+- **They stay blue.** All four known are right, but two of the four are the places the rule was found on, all are Brahms, and he has
+  not judged p19. Plain would be 4 right, 0 wrong, 3 unknown.
+- Three accents that seemed to be on the timpani (p5 bars 84, 85, 96) are Violin I's: its high note is boxed in the timpani's bar. It was our
+  counting script that named the staff wrongly, not the reader.
+
+**A mark whose own note was refused.** The violas' wedge at p5 bar 89 went to the second violins because the violas' top head had been
+refused. Now the place is measured on every head seen; the chord keeps the mark if any of its heads stands, else the mark is red
+there. Dry run, 41 saved pages, 3,644 marks: 3 go to their own chord, 1 (the second violins' own wedge) is freed, 9 had no note and
+still have none. None moves off a note he gave it.
+
+**A new never.** One of those 3 was false: on Litolff p12 the end of a half note's stem, through a tremolo slash, was read as a dot. Past
+the slash the stem runs on in the same line; past the head a real dot touches there is paper. The never removes exactly the four on that page
+and changes no mark on eleven others. Litolff p12 is not judged by Sean; our look.
+
+## What moves in the written file (replay, switch ON against unset, his truth)
+
+| page | wrong to right | not written, now right | right to wrong | written file |
+|---|---|---|---|---|
+| Litolff p1 | staccato 1, trill 1 | staccato 1 | 0 | articulation +1 -1, trill -1, red word +1 |
+| Litolff p2 | 0 | 0 | 0 | nothing |
+| Litolff p3 | trill 1 | staccato 4 | 0 | articulation +4, one kind changed, trill -1, red words +2 -1 |
+| Litolff p5 | staccato 3 | 0 | 0 | articulation -3 |
+| Litolff p7 | staccato 2, trill 1 | 0 | 0 | articulation -2, trill -1 |
+| Litolff p8 | staccato 2, dynamic 1 | trill 2 | 0 | articulation -2, dynamic -1, trill +2 |
+| Litolff p9 | staccato 1 | 0 | 0 | articulation -1 |
+| Brahms p4 | 0 | staccato 8, accent 2, trill 1 | 0 | articulation +15 -5, trill +1, red words +1 -1 |
+| Brahms p5 | staccato 1, accent 1, a mark he does not have 1 | staccato 49, accent 23, trill 2 | 0 real; the scorer says 5 | articulation +79 -9, trill +2, red words +1 -16 |
+| Brahms p1 | trill 2, dynamic 1 | trill 1 | 0 | articulation +1 -1, one kind changed, dynamic -1, trill +1 -2, red words +4 |
+| Brahms p14 | 0 | accent 2 | 0 | articulation +2, red words +2 -1 |
+| Brahms p19 | staccato 2 | staccato 7 | 0 | articulation +44 -9, two kinds changed, red words +1 -5 |
+| Brahms p25 | staccato 1 | staccato 36 | 0 real; the scorer says 3 | articulation +39 -12, 14 kinds changed, red words +3 -1 |
+
+**The scorer's right-to-wrong that are not ours.** It matches a mark by its beat. Where a bar's rhythm is already wrong, unset and ON alike, a
+right mark on a note at a wrong beat is called "extra". Each was checked against his truth, note by note: Brahms p25 Contrabass bar 475, Violin bar 473,
+Cello bar 491 (three staccatos); Brahms p5 Violin II bar 93, Contrabass bar 89, Horn bar 94 (three accents), Cello bar 92, Contrabass
+bar 90 (two staccatos). They are not counted as gains either.
+
+Red bars, notes not written: unchanged on all thirteen pages. Blue marks, unset to ON: Brahms p4 387 to 391, p5 404 to 418, p14 394 to 394,
+p19 435 to 455, p25 398 to 423. Every balance is true; on p5 one mark of 249 has no written note. His other judged answers (`judged score`, 221 on each Litolff page): none
+moves on any of the thirteen (about 400 on p4 and p5, of which 28 and 40 can be scored as right).
+
+**The places asked about, read in the written file (final code).** p5 bar 89: the accent is on Violin II, none on the viola, and the
+violas' own mark is on the violas (written as a dot; a wedge or dot is the open question of stage 1). Bars 84, 85: one accent each, on the
+Trumpets, none on the timpani. p4 bar 60: on the Cello.
+
+### Real page reads, default settings, ON against unset
+
+| page | wrong to right | not written, now right | right to wrong | written file | peak memory, ON |
+|---|---|---|---|---|---|
+| Litolff p8 (before the last three rule changes) | staccato 2 | trill 2 | 0 | articulation -2, trill +2, red words +1 | 9 GB |
+| Brahms p4 (final code) | 0 | staccato 9, accent 2, trill 1 | 0 | articulation +16 -5, trill +1, red words +1 | 10 GB |
+
+On p4 all 206 marks read are written, 4 of them blue. The one dot more than the replay is Horn bar 77, which the replay has right in both arms.
+
+**The two right-to-wrong the first code had on Brahms p4, and the cure. Both are right in the final replay and in the real read.**
+
+- Horn bar 68, a staccato lost. Two dots, one just over the lower note's stem end and under the upper staff's head (.50 against
+  .51 of a space). Each dot chose alone, both chose the lower note, one was dropped. Now, of two dots on one note, the one with
+  another note about as near goes there. It moves two pairs in the 17 pages, both in bars where he has the staccatos.
+- Cello bar 60, an accent given to the viola: see "One accent between two staves".
+
+Lost for good so far: two unread wedges on Brahms p25, whose note's head ink reads as not one head.
+
+## Checks
+
+| check | result |
+|---|---|
+| unset, exported file | byte-identical to main's code on Litolff p9, final code; NOT checked on a Brahms page (both read places were in use) |
+| registry, flag, reach, flow map, claim order, seen-not-written tests | 644 pass, 4 skipped, ON and unset, final code |
+| with 2.715 (cf89624fb) merged in a scratch tree | 110 tests pass, unset, 2.719 ON, both ON; one text clash, two neighbouring rows of the flags table |
+| `staged.check` | 257, ON and unset; main 254. The 3 are "read only behind an OFF flag". With the default flipped in a scratch copy they go, and what is left over main is the wording "built OFF" (21 comments, one list field) |
+
+## Not checked in stage 2
+
+Accents on Litolff: none is printed on his pages. A third publisher. The three near-tie accents on Brahms p19, which he has not judged.
+Tenuto, marcato, turns and mordents still come from boxes. The remaining pages' real reads wait for the manager's word.
+
+## LANDING RUN 18 (2026-12-29): ON by default
+
+STAGED path, all five stages. Real default-settings reads of the merged tree (with 2.715 also ON) against main's behaviour (landing run 16's files; no code under
+`tools/omr/staged` changed on main since). His bar truth, `bar_truth score` / `compare`.
+
+| page | right | wrong | unwritten | red bars | blue | notes unwritten |
+|---|---|---|---|---|---|---|
+| Brahms p5 | 2164 -> 2237 | 115 -> 117 | 140 -> 67 | 0 -> 0 | 79 -> 94 | 623 -> 623 |
+| Litolff p1 | 1491 -> 1492 | 16 -> 14 | 16 -> 15 | 12 -> 12 | 199 -> 199 | 272 -> 272 |
+
+Marks right on p5: staccato 130/186 -> 177/187, accent 33/66 -> 57/67, trill 0/3 -> 2/3. In the file: staccato and staccatissimo 137 -> 184, accent 37 -> 62,
+trill 0 -> 2; red "... unread" words -18 +1. Judged answers: none moves (record score p5 15 right, 0 wrong both ways; the file score moves no answer on either page;
+the two wrong on the Litolff record, a notehead refusal and a dynamic kept as a head, are the same on landing run 17's tree without this reader).
+
+**Right to wrong, four, all "extra" on a mark he has:** Violin II bar 93 and Contrabass bar 89 (accent), Cello bar 92 and Contrabass bar 88 (staccato). Each is on
+the note he gave it, in a bar whose rhythm was already wrong. Contrabass bar 88: the print has a wedge over the G2, his truth staccatissimo@1.5, the file puts it on
+that G2; the bar holds one eighth rest too many, seven eighths in 6/8, and **carries no red mark, on main as well**: an old fault, not this landing's.
+
+Left behind: the box reader's staccato, accent and trill code (silent with the switch ON, still the OFF path; the table above names it). Not read: the other 11
+truth pages on the merged tree; no byte-identity check of the switches set to 0.

@@ -55,7 +55,8 @@ def enabled() -> bool:
 
 
 #: the kinds this rule marks (the dry run's choice; see the module docstring for the kinds left out and why)
-KINDS_IN = ("fermata", "articulation", "ornament", "hairpin", "rest", "claimed_head")
+NOTE_MARK = "note_mark"         # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON; OFF: no such mark is ever listed)
+KINDS_IN = ("fermata", "articulation", "ornament", "hairpin", "rest", "claimed_head", NOTE_MARK)
 UNKNOWN_WORD = "mark unread"
 _WRITTEN = ("written", "written_relocated")
 #: claimants that are always written when the page is written (page-wide marks the file writes as structure)
@@ -81,6 +82,8 @@ def word_of(fam: str, cls: Optional[str]) -> str:
             if c.startswith(pre):
                 return w + " unread"
         return "ornament unread"
+    if fam == NOTE_MARK:            # ROADMAP 2.719 (default ON): `cls` is the mark's kind, read from its ink
+        return c.replace("Below", "") + " unread"
     if fam == "fermata":
         return "fermata unread"
     if fam == "hairpin":
@@ -150,7 +153,7 @@ def nevers_of(mark: Dict[str, Any], idx: Dict[str, Any]) -> List[Tuple[str, str]
                 break
         if fam in ("rest", "claimed_head") and any(_overlap(b, wb) for wb in idx.get("written_glyphs", {}).get(k[0], ())):
             add("written_note_or_rest_on_its_ink", "a written note or rest holds its ink")
-        if fam in ("articulation", "ornament", "rest"):
+        if fam in ("articulation", "ornament", "rest", NOTE_MARK):
             for label, ob in idx.get("other_ink", {}).get(k[0], ()):
                 if fam == "rest" and not label.startswith("word"):
                     continue        # a rest is printed beside a dynamic, often inside its detector box (p9 Flute 284): only a word's letters hold it
@@ -172,7 +175,7 @@ def spot_of(mark: Dict[str, Any], heads_by_system: Dict[Tuple[int, int], List[Tu
     head under it (over it, for a `...Below` mark), in its column, on its own staff or the next; else the mark's own bar. Returns (bar key, "box")."""
     k = mark["key"]
     b = mark.get("box")
-    if mark["fam"] not in ("articulation", "fermata", "ornament") or not b:
+    if mark["fam"] not in ("articulation", "fermata", "ornament", NOTE_MARK) or not b:
         return k, "box"
     cx = (b[0] + b[2]) / 2.0
     below = not str(mark.get("cls") or "").endswith("Below")
@@ -308,6 +311,12 @@ def _unwritten_marks(rec: Any, parts: Sequence[Sequence[Any]], fates: Dict[str, 
                 continue
         tallies["hairpin"][r] += 1
         _lost("hairpin", sub, r, box)
+    for m in _note_marks_unwritten(rec, heads_by_system):       # ROADMAP 2.719 (nothing with the switch OFF)
+        if m["reason"] == "written":
+            written_same[NOTE_MARK].append((tuple(m["key"][:3]), m["box"]))
+            continue
+        tallies.setdefault(NOTE_MARK, collections.Counter())[m["reason"]] += 1
+        out.append(m)
     written_glyphs: Dict[int, List[List[float]]] = collections.defaultdict(list)
     for sub, f in fates.items():
         if f in _WRITTEN and sub in page_box and _key(sub):
@@ -338,6 +347,51 @@ def _unwritten_marks(rec: Any, parts: Sequence[Sequence[Any]], fates: Dict[str, 
     idx = {"written_same": dict(written_same), "written_glyphs": dict(written_glyphs), "other_ink": dict(other_ink),
            "heads_by_system": dict(heads_by_system), "tallies": {f: dict(c) for f, c in tallies.items()}}
     return out, idx
+
+
+def _note_marks_unwritten(rec: Any, heads_by_system: Dict[Tuple[int, int], List[Any]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.719 (switch `OMR_NOTE_MARKS_BY_INK`, default ON; OFF: empty): every staccato, wedge, accent and trill read from its own ink, with what
+    `export._place_note_marks` did with it (`reason` = "written" or why not), and each accent or trill BOX the ink reader found no such mark in
+    (`no_such_mark_in_its_ink`: the detector saw something there), and each box whose ink stands over or under no note we read. Its bar: the note it was given or could belong to, else its box's, else the
+    nearest written note's."""
+    from . import note_mark_ink as NMI
+    from .record import Q
+    if not NMI.enabled():
+        return []
+    fates = rec.__dict__.get("_note_mark_fates") or {}
+    rows = rec.obs_of(Q.NOTE_MARK)
+    columns = {o["subject"]: (o.get("detail") or {}).get("columns") or {} for o in rows if o.get("value") == "census"}
+    given = {m["row"]: m for v in rec.verdicts_of(Q.NOTE_MARK_BINDING) for m in (v.get("detail") or {}).get("marks") or ()}
+    out: List[Dict[str, Any]] = []
+    for o in rows:
+        d = o.get("detail") or {}
+        if o["id"] in fates:
+            reason = fates[o["id"]]
+        elif d.get("standing") == "REFUSED" and d.get("reason") == NMI.R_NO_MARK and o["value"] in (NMI.ACCENT, NMI.TRILL):
+            reason = NMI.R_NO_MARK
+        elif d.get("standing") == "REFUSED" and d.get("reason") == NMI.R_NO_NOTE:       # its ink is a mark's; the note it stands at was never read
+            reason = NMI.R_NO_NOTE
+        else:
+            continue
+        b = [float(t) for t in d["bbox_page_px"]]
+        g = given.get(o["id"]) or {}
+        subs = list(g.get("heads") or ()) + list(g.get("stands_at") or ()) + [k for i in d.get("near") or () for h in (columns.get(o["subject"], {}).get(str(i)) or {}).get("heads") or ()
+                                             for k in h["members"]] + list(d.get("boxes") or ())
+        key = next((k for k in map(_key, subs) if k), None)
+        if key is None:
+            page = int(str(o["subject"]).split("/")[1])
+            near = [(abs((hb[0] + hb[2]) / 2 - (b[0] + b[2]) / 2) + abs((hb[1] + hb[3]) / 2 - (b[1] + b[3]) / 2), hk)
+                    for (p, _s), hs in heads_by_system.items() if p == page for hk, hb in hs]
+            key = min(near)[1] if near else None
+        out.append({"fam": NOTE_MARK, "sub": o["id"], "cls": o["value"] + ("Below" if g.get("over") is False else ""), "reason": reason, "box": b, "key": key})
+    return [m for m in out if m["key"] is not None or m["reason"] != "written"]
+
+
+def check_note_marks(rec: Any, report: Dict[str, Any]) -> List[str]:
+    """ROADMAP 2.719: every mark `export._place_note_marks` did not write is listed here under the same reason. Empty = equal (and always with the switch OFF)."""
+    theirs = collections.Counter(r for r in (rec.__dict__.get("_note_mark_fates") or {}).values() if r != "written")
+    mine = {r: n for r, n in (report["tallies"].get(NOTE_MARK) or {}).items() if r.startswith("note_mark_")}
+    return [] if mine == dict(theirs) else ["note marks: per mark %s, place function %s" % (sorted(mine.items()), sorted(theirs.items()))]
 
 
 def _page_x_to_cell(cell: Any, canon: Dict[str, Any], page_x: float) -> Optional[Tuple[float, float]]:

@@ -1105,6 +1105,7 @@ FINE_OF_FAMILY = {
     "arc": "arc", "arc_trace": "arc", "hairpin": "hairpin", "hairpin_trace": "hairpin", "stem": "stem", "beam": "beam", "flag": "flag",
     "dynamic": "dynamic", "word": "word", "text": "mark", "mark": "mark", "bracket": "bracket", "leading_column": "bracket",
     "barline": "barline", "clef": "clef", "meter": "meter", "key_signature": "key", "tremolo": "tremolo",
+    "note_mark": "mark",                 # 2.719's staccatos, wedges, accents and trills from their own ink (`note_mark_ink.OWNER`)
     "accidental_ink": "accidental",      # 2.285's own-ink accidental claim (`page_accidental_ink.OWNER`); unnamed here it was filed under `other` (2.295b)
 }
 #: the print order, and the bit of each kind in the canvas (an owner name not listed gets `other`)

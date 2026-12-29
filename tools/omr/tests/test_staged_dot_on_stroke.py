@@ -20,6 +20,8 @@ right-of-head dot -- Sean's earlier dot rulings (DECISIONS 2026-10-07) stay.
 
 from __future__ import annotations
 
+from unittest import mock
+import os
 import unittest
 
 import cv2
@@ -30,6 +32,7 @@ from tools.omr.staged import adjudicators  # noqa: F401
 from tools.omr.staged import gather
 from tools.omr.staged import record as R
 from tools.omr.staged.record import ABSTAIN, Log, Outcome, Q, READERS
+from tools.omr.tests.test_staged_dot_role import assert_no_dot_for_it, hold_as_ink_mark
 
 SP = 40.0
 
@@ -193,11 +196,13 @@ def _mark(log, *, gi, cls, x, y, w=4, h=8, stroke=None):
 
 class TestADotOnAStrokeNeverLengthens(unittest.TestCase):
 
-    def _run(self, stroke, cls="augmentationDot", x=X + 12, y=4):
+    def _run(self, stroke, cls="augmentationDot", x=X + 12, y=4, held_as=None):
         log = Log()
         g = _note(log, 0, "noteheadHalf")
         _staff_space(log)
         d = _mark(log, gi=1, cls=cls, x=x, y=y, stroke=stroke)
+        if held_as:
+            hold_as_ink_mark(log, d, held_as)
         adjudicate.run(log)
         return log, g, d
 
@@ -234,10 +239,8 @@ class TestADotOnAStrokeNeverLengthens(unittest.TestCase):
     def test_POSITIVE_CONTROL_a_staccato_above_a_note_is_still_a_staccato(self):
         """DECISIONS 2026-10-07: staccato dots above a note are not
         lengthening dots -- and they stay staccatos, not strokes."""
-        log, g, d = self._run(0.0, cls="augmentationDot", x=X - 2, y=-16)
-        role = log.verdict(Q.DOT_ROLE, d)
-        self.assertEqual(role.value, "staccato")
-        self.assertEqual(log.verdict(Q.DURATION, g).value["dots"], 0)
+        log, g, d = self._run(0.0, cls="augmentationDot", x=X - 2, y=-16, held_as="staccato")
+        assert_no_dot_for_it(self, log, d, g)
 
     def test_the_gate_reads_the_dots_OWN_row_not_another_dots(self):
         """A second, real dot on the same note with its own low row is

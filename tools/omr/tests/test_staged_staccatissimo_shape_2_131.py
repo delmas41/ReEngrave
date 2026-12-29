@@ -26,6 +26,7 @@ from tools.omr.staged import record as R
 from tools.omr.staged.record import Log, Outcome, Q, READERS
 from tools.omr.tests.test_staged_dot_role import (
     X, _mark, _note, _obs, _page, _staff_space, _vrd)
+from tools.omr.tests.test_staged_dot_role import assert_no_dot_for_it, hold_as_ink_mark
 
 ON = {"OMR_STACCATISSIMO_SHAPE": "1"}
 SPACE = 16.0
@@ -68,22 +69,24 @@ class TestWedgeIsStaccatissimo(unittest.TestCase):
     def test_a_wedge_above_a_head_is_staccatissimo_not_staccato(self):
         log = Log()
         d = _above(log, WEDGE_ABOVE)
-        r = _role(log, d)
-        self.assertEqual((r.outcome, r.value), (Outcome.DECIDED, "staccatissimo"))
-        self.assertEqual(r.detail["owner"], R.glyph(0, 0, 0, 0, 0).to_key())
-        self.assertEqual(r.detail["candidates"], ["staccatissimo", "staccato"])
+        hold_as_ink_mark(log, d, "staccatissimo")
+        adjudicate.run(log)
+        assert_no_dot_for_it(self, log, d, R.glyph(0, 0, 0, 0, 0))
 
     @mock.patch.dict(os.environ, ON)
     def test_a_wedge_below_a_head_is_staccatissimo(self):
         log = Log()
         d = _below(log, WEDGE_BELOW)
-        self.assertEqual(_role(log, d).value, "staccatissimo")
+        hold_as_ink_mark(log, d, "staccatissimo")
+        adjudicate.run(log)
+        assert_no_dot_for_it(self, log, d, R.glyph(0, 0, 0, 0, 0))
 
     @mock.patch.dict(os.environ, {"OMR_STACCATISSIMO_SHAPE": "0"})
-    def test_FLAG_OFF_the_same_wedge_stays_staccato(self):
+    def test_FLAG_OFF_the_same_wedge_still_lengthens_nothing(self):
         log = Log()
         d = _above(log, WEDGE_ABOVE)
-        self.assertEqual(_role(log, d).value, "staccato")
+        adjudicate.run(log)
+        assert_no_dot_for_it(self, log, d, R.glyph(0, 0, 0, 0, 0), held=False)
 
     def test_DEFAULT_is_ON_and_off_word_turns_it_off(self):
         env = {k: v for k, v in os.environ.items()
@@ -100,7 +103,9 @@ class TestWedgeIsStaccatissimo(unittest.TestCase):
     def test_CONTROL_a_round_staccato_stays_staccato(self):
         log = Log()
         d = _above(log, ROUND_STACC)
-        self.assertEqual(_role(log, d).value, "staccato")
+        hold_as_ink_mark(log, d)
+        adjudicate.run(log)
+        assert_no_dot_for_it(self, log, d, R.glyph(0, 0, 0, 0, 0))
 
     @mock.patch.dict(os.environ, ON)
     def test_CONTROL_no_shape_row_changes_nothing(self):
@@ -108,7 +113,8 @@ class TestWedgeIsStaccatissimo(unittest.TestCase):
         _staff_space(log)
         _note(log, 0)
         d = _mark(log, gi=1, cls="articStaccatoAbove", x=X - 3, y=-17, w=6, h=9)
-        self.assertEqual(_role(log, d).value, "staccato")
+        adjudicate.run(log)
+        assert_no_dot_for_it(self, log, d, R.glyph(0, 0, 0, 0, 0), held=False)
 
     @mock.patch.dict(os.environ, ON)
     def test_a_wedge_pointing_AWAY_from_the_head_is_not_called_anything(self):
@@ -122,7 +128,8 @@ class TestWedgeIsStaccatissimo(unittest.TestCase):
     def test_a_speck_is_not_a_wedge(self):
         log = Log()
         d = _above(log, (1.5, 2, 1, 0.09))        # real junk box, 0.09 sp tall
-        self.assertEqual(_role(log, d).value, "staccato")
+        adjudicate.run(log)
+        assert_no_dot_for_it(self, log, d, R.glyph(0, 0, 0, 0, 0), held=False)
 
 
 class TestWedgeIsNeverAnAugmentationDot(unittest.TestCase):
@@ -144,7 +151,9 @@ class TestWedgeIsNeverAnAugmentationDot(unittest.TestCase):
     def test_a_dot_class_wedge_over_a_head_is_staccatissimo(self):
         log = Log()
         d = _above(log, WEDGE_ABOVE, cls="augmentationDot")
-        self.assertEqual(_role(log, d).value, "staccatissimo")
+        hold_as_ink_mark(log, d, "staccatissimo")
+        adjudicate.run(log)
+        assert_no_dot_for_it(self, log, d, R.glyph(0, 0, 0, 0, 0))
 
     @mock.patch.dict(os.environ, ON)
     def test_CONTROL_a_round_dot_beside_a_head_is_still_augmentation(self):
