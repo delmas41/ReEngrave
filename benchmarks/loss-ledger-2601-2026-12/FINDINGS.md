@@ -12699,3 +12699,105 @@ and the bar then fills exactly, place the players and write the copy blue. ANSWE
 **Left blue:** Brahms p1 0/0/3 and 0/0/4 (a slur through the flag), p4 1/9/3 and p5 0/11/3 (letters at the tip), p4 1/11/4 (named a slash); Litolff p7 1/3/14 and
 p8 1/8/11/5 (the flag is broken from its root); the upstream ones. For the loss ledger, not a refusal: Brahms p4 1/13/8/1 Contrabass F2, his eighth,
 is written a plain sixteenth: the beam reader reads two levels in a slur that crosses the flag.
+
+## PROBE DZ (ROADMAP 2.725), 2026-12-29: the slurs still lost with their notes right
+
+Read-only, STAGED path, no page read and no gather. Data: the 12-29 recount's twelve pages (Litolff 1, 2, 3, 7, 8, 9; Brahms 1, 4, 5, 14, 19, 25), scored against the truth on main.
+L = Litolff, B = Brahms (Breitkopf). Sean's words are in italics and in quotes; every other reading is ours.
+
+### Part 1. The history
+
+**Why 70 stand after Probe DV said "little is left to join" (2.705, 12-28) and 2.709 landed.** The losses are old, not new.
+
+1. *Different pages.* The 12-28 recount's published row (58) covers nine pages; the 12-29 row (70) covers twelve: Litolff 2 and 8 and Brahms 4 and 5 are added, Litolff 5 is
+   dropped. On the eight pages in both it went 54 to 51 (L 16 to 17, B 38 to 34).
+2. *A narrower question.* DV asked how many slurs a joiner that only FILLS IN could still write, on Litolff 1, 2, 3, 5, 7, 8, 9 and Brahms 1, 4, after setting aside a curve at a
+   system end, a note not written, and any place where the file already has a curve on those notes. A slur written with a wrong end, a slur whose notes already carry a tie, and
+   a slur given to another staff were outside its count. The ledger of the same evening still stood at 50 (L) and 29 (B) slur first losses.
+3. *2.709 took its share and stops by design at the rest.* It never moves a slur already written with a wrong end, never touches a curve bound as a tie, two neighbouring
+   notes of one pitch, a piece of a longer curve, or a curve at a system end. Those nevers describe most of the 70.
+
+Page by page, every slur item not right (own losses and those hanging on another), same twelve pages: 101 on 12-28, 96 on 12-29.
+
+| page | 12-28 | 12-29 | new on 12-29 |
+| --- | --- | --- | --- |
+| Brahms 1 / 4 / 5 | 21 / 6 / 10 | 19 / 7 / 7 | none (p4 Clarinet 71 is the same curve scored at another end; the p4 Cello 75 item is a tie) |
+| Brahms 14 / 19 / 25 | 15 / 1 / 8 | 12 / 1 / 8 | none |
+| Litolff 1 / 2 / 3 | 3 / 9 / 16 | 2 / 10 / 17 | p2 Flutes 71, Bassoons 74, Oboes 67; p3 Flute 91: far end moved to a beat past the bar |
+| Litolff 7 / 8 / 9 | 0 / 6 / 6 | 0 / 7 / 6 | p8 Oboe 262, the same |
+
+The five new ones end at beat 5 or 5.5 of a two-beat bar: the page was read without its meter, so a whole rest was written four beats long. They hang on the meter and are not among the 70.
+
+**Every attempt.** "On main" was checked with `git merge-base --is-ancestor`, the switch state by calling the code with an empty environment.
+
+| when, item | what was tried, in a musician's words | what it measured | fate, and why | left open |
+| --- | --- | --- | --- | --- |
+| 09-04, rounds 6-7 | teach the detector more curves | 260 of 268 taught curves were not curves | DEAD: false labels | - |
+| 09-04, rounds 8-9 (`OMR_ARC_CV`) | find curves by shape and by what they touch | shape stops 0 of 72 false by the staff lines, place stops 38 of 188 | never on main; claim withdrawn | replaced by the page tracer |
+| 09 (`OMR_ARC_RECLASS`, LEGACY) | tell tie from slur by pitch | wrong wherever the pitch was wrong | default OFF, dead | ties need the pitch right |
+| 2.54, 2.75, 2.344, 2.460 | a tie is two neighbouring notes of one pitch, else a slur | - | ON | - |
+| 2.60, 2.74, 2.170 | a staff line or a straight beam is never a curve | - | ON | - |
+| 2.166, 2.205-2.305 (`OMR_PAGE_ARCS`, `OMR_PAGE_ARC_WRITE`, `OMR_ARC_MEETING_AT_HEAD`) | read curves once over the whole page, then hang them on the notes | ties +34 L, +70 B; slurs +92 L, +142 B | ON since 11-16 | the binder names a head by the detector's box, then by ink |
+| 2.258, 2.271-2.274 | trace the curve on the page's own ink | 88.3% traced whole | ON | the pieces |
+| 2.271 / CF round 2 (`OMR_ARC_CLOSEST_HEAD`) | the end belongs to the closest head | 27 right ends changed for 5 gained | dead as a replacement | - |
+| 2.338, 2.369 | an end may touch the stem; a whole end by its stem | - | stem ends ON; whole-end form OFF | - |
+| 2.343 | a tie with its other note missing is marked | - | ON | - |
+| 2.358 | tiles: 72 curves | *"pretty straightforward"* for 69 | evidence | the unread curves are ours, not the plate's |
+| 2.379 | split a curve that is really two | 0 splits found | dead | - |
+| 2.429, 2.252 | a tip that runs along a staff line | - | ON | - |
+| 2.484 | curves lost across a break | 7 of 18 cross none; about 67 wait on a note | stopped after the trace | - |
+| 2.586, 2.591 | a tie names its other note | no clean boundary | not built | - |
+| 2.595 r1-r10 | two curves at one place; the edge to the next first note (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`); the end where its ink ends (`OMR_ARC_END_WHERE_ITS_INK_ENDS`); trace through a crossing | ties 196 to 202; ink-end 8 wrong for 4 right; crossings 0 of 25 | first two ON, ink-end OFF, crossings dead | which head, from head ink alone: no rule |
+| 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`) | follow the curve's own line to its open end | 53 slurs (B 6, L 47), 0 right changed | ON 12-22 | ties; an end between two notes equally near |
+| 2.620 | what is left on Brahms 1, 4 | 67: 38 a note's fault, 10 off the page, 3 truth or scorer, 16 the curve's own, 10 of those a slur and a tie at one note. Column rule: B +3 -1, L +13, 2 invented, 3 wrong | stopped, FAILED | the ten |
+| 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`) | a curve seen and not joined is drawn blue | 57 drawn, 0 notes moved | ON | the kind stays open |
+| 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`) | tie or slur from the heads' ink places | L p9 +2 ties +2 slurs; B nothing | ON | silent ink keeps the old answer |
+| 2.651 | ties, held notes | L 9 ties | ON 12-24 | - |
+| 2.659 (3 rounds), Probe DA | study: slurs right B 86 of 115, L 73 of 115; 44 the slur's own | 23 two notes at the end, 10 end past the note, 6 step conflict | study; no new rule beyond what was ON | the 23 |
+| 2.668 | scorer sets aside a curve whose other end is on a page not loaded | - | ON | see Part 2 |
+| 2.669, Probe DB | the twin staff | accidentals only | no lane | never asked of slurs |
+| 2.670, Probe DC, Trace DE | the end's beat, from its own staff's columns | right slurs reproduced L 53 of 74, B 84 of 87; lost slurs L 21 of 30, B 11 of 13; added to the file: B 5 clean, L 17 with 1 wrong | lane closed 12-25, switch never on main; the idea returned as 2.709 | - |
+| 2.672, 2.696, 2.697 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`) | a held chord is tied whole or not at all | 4 ties, then L 11 ties | ON 12-26, 12-27 | ties only |
+| 2.702, Probe DT | replace the end by the note nearest the tip's ink | would change 21 of 88 right (L), 22 of 102 (B); fill-only +10, 6 changed, 8 invented | no lane | - |
+| 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`) | join the two halves of a curve over a system end | 11 made right, mostly ties | ON 12-28 | silent where a note of another player follows |
+| 2.704, Probe DU | ties by their thickness and place | 3 right, 2 invented | no lane | - |
+| 2.705, Probe DV | fill-in joiner | round 1: 0; round 2: 0, 0, 1 | closed | see above |
+| 2.708, 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`) | write a slur from beat to beat | probe +23 (L 16, B 7), 0 changed, 2 invented; landed 17 | ON 12-28 | its nevers |
+
+**The twelve slur angles of 2.666, and the ties'.** A search of ROADMAP, DECISIONS and this file after 12-25 finds no later try of an angle marked "never".
+
+| angle | since tried? |
+| --- | --- |
+| S1 write it first, name the note last | partly: 2.709, not for a curve bound as a tie |
+| S2 chain the pieces over their gaps | never |
+| S3 an end names a moment, not a head | yes: 2.708/2.709, fill-only |
+| S4 the same slur on another staff | never for slurs (2.669 asked it of accidentals) |
+| S5 the same slur a bar earlier | never |
+| S6 the page's own habit of slurs | never |
+| S7 ties first, then slurs from what is left | never |
+| S8 which note does it land on, compared | yes: 2.702, 2.705; failed |
+| S9 one smooth curve through the pieces | never |
+| S10 trace from both ends | never |
+| S11 the plate's habit at the tip | partly: Probe DC round 2, offsets per page, no gain |
+| S12 two curves for one slur | never |
+| T3 both ties or neither | yes: 2.672, 2.697, ON |
+| T8 the tie's own shape | yes: 2.704, no lane |
+| T1, T2, T4-T7, T9-T12 | never |
+
+**(a) Settled; do not ask again.** Sean's words with their dates, all in `docs/page-facts.md` or DECISIONS.
+
+- A slur is right when it lands on the right beats, *"just landing on the correct beat is enough"*, and is written even where a pitch is off (12-27).
+- A tie is exactly two neighbouring notes of one pitch; anything else is a slur (10-29, 11-03, 11-24).
+- The curve ends at the closest note standing where its ink ends (11-05, 11-13; *"Perfect"* 11-15); *"Where two notes are about equally close, we don't choose"* (11-15).
+- The tie is nearest the notes, the slur outside it (12-25). A tie and a slur often stand together (12-17). A slur ending at a tied group ends on its FIRST note, *"The one small convention is good"* (12-25).
+- A held chord on one stem is tied whole or not at all (12-25). A curve under belongs to the lower note, over to the upper (12-27); two voices bend away from the middle (12-12). The side never decides the kind (12-12).
+- A slur running past one stem ends on the next note, *"Second note"* (12-27). A short slur over two eighths covers those two (12-20).
+- A curve cut by a system end is one curve in two pieces (11-13), and it points at its note, *"No, trust it"* (12-19, 12-20).
+- A crossing belongs to both curves (12-01). A seen curve that joins nothing is drawn blue (12-22). A right slur is written plain, blue only if it may be wrong (12-27).
+
+**(b) Dead, with the reason.** Teaching the detector (false labels). Tie or slur by pitch in LEGACY (pitch not right enough). The closest head as a replacement, and the nearest
+note to the tip's ink as a replacement (each changes more right slurs than it gains). The end where the head's ink ends (8 wrong for 4 right). Tracing through a crossing (0 of 25). Splitting
+curves (0 found). The column rule for open ends of ties (invents). Ties by thickness (invents).
+
+**(c) Never tried, or stopped short of a verdict.** S2, S4 for slurs, S5, S6, S7, S9, S10, S12; T1, T2, T4-T7, T9-T12. The slur and the tie at one note (2.620's ten, named and not
+built). A slur already written with one end on the neighbouring note (every rule so far only fills in). A curve hung on the wrong STAFF (no lane has counted it).
