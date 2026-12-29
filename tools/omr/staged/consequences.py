@@ -3185,7 +3185,10 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
     never from the instrument's name alone except an instrument built in one key on a staff of its own. Where a woodwind's own key
     differs from what the name says: abstain and mark. The interval is `part_transposition.INTERVALS`' row or an abstention.
 
-    A horn whose row leaves the OCTAVE open (no alto/basso word on "in C"/"in B"; any bass-clef horn) is closed HERE, after `restate_pitch`
+    A horn in BASS clef (Sean 2026-12-29, ROADMAP 2.724): in a score from before 1900 it is written a fourth below where it sounds; the
+    score's date is the plate's year in the catalog (`Q.DOCUMENT_IDENTITY`), and with no such year, or one from 1900 on, it stays held.
+
+    A horn whose row leaves the OCTAVE open (no alto/basso word on "in C"/"in B") is closed HERE, after `restate_pitch`
     has decided the written pitches (Sean 2026-12-25, "One way would be able to look at the range"): the part's own plainly read notes
     (DECIDED `Q.PITCH` from position and clef, no candidates -- never a guessed head) on every staff of the part in that same crook and
     clef, sounded under each reading, against the instrument's sounding range (`part_transposition.octave_by_range`). One reading fits:
@@ -3217,7 +3220,14 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
         clef = _standing_decided(log, Q.CLEF, st, used)
         kw = _standing_decided(log, Q.KEY_SIGNATURE, st, used)
         inside = [k for _x, k, _r in _clef_changes(log, st)]
-        return PT.decide_staff(named=named_of.get(st), instrument=_instrument_of_staff(log, st, used), clef=clef if isinstance(clef, str) else None,
+        instrument, era = _instrument_of_staff(log, st, used), None
+        if instrument == "Horn" and clef == "bass":
+            ident = log.rows(Q.DOCUMENT_IDENTITY, R.DOCUMENT)
+            if ident:
+                used.append(ident[-1].id)
+                d = ident[-1].detail or {}
+                era = PT.score_era(PT.edition_year(d.get("publisher"), d.get("publisher_year")))
+        return PT.decide_staff(named=named_of.get(st), instrument=instrument, era=era, clef=clef if isinstance(clef, str) else None,
                                here=(st.page or 0, st.system or 0), mates=mates, key_written=kw if isinstance(kw, int) else None,
                                system_concert=_system_concert_key(log, st, used), shared=shared, clefs_inside=inside)
     value, reason, detail = base(subject)
