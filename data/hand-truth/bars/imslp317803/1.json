@@ -2730,8 +2730,8 @@
     ]
    },
    "events": "En4+G4/8 F4+Ab4/8 Eb4+C5/8~ Eb4+C5/8 D4+Bn4/8 Eb4+C5/8~ Eb4+C5/8 D4+Bb4/8 C4+Ab4/8",
-   "marks": "hairpin-cresc@0 slur-start@0 slur-stop@4",
-   "note": null,
+   "marks": "hairpin-cresc@0 slur2-start@0 slur2-stop@4",
+   "note": "two slurs, one over the upper notes and one under the lower, a slur per player (Sean 2026-12-29); the upper slur he recorded stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -2745,9 +2745,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
-    "sheets": "batch-02 160af9983",
+    "sheets": "manager session question tile out/print/questions-1229b/brahms_p1_viola_bar8_second_slur.png (DECISIONS 2026-12-29 BRAHMS p1 VIOLA BAR 8 HAS TWO SLURS)",
     "n": 49,
-    "said": "49 looks great."
+    "said": "49 looks great. [Later, 2026-12-29, told his recorded bar has one slur and the print looks like two, asked on the boxed tile: \"Is the boxed curve under the staff a second slur for the lower notes: yes or no?\"] \"Yes a slur under also\""
    }
   },
   {
