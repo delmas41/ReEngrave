@@ -26,6 +26,14 @@ HOW IT IS READ, in the stem's own frame (row 0 stands `TOP` above the free tip, 
   6. a stroke is a flag where it falls away from the tip; level or rising ink is a line, a slur or a beam;
   7. the strokes must stand in a stack as flags do, or the count is refused (`WHY_*`).
 
+ROUND 2, for the flags seen and not counted (every one on Sean's pages that he answered is an eighth, one flag):
+  8. WHITE PAPER UNDER THE FLAG (`_stands_alone`): two flags stand one above the other with white paper between them on their way out. Where a flag is already
+     seen, and one stroke alone goes out from the stem with white paper above and below it, it is one flag, however a staff line has torn or thickened its
+     root. NEVER where a letter, a slur or a second stroke stands in that place; never more than one; never a flag where none was seen.
+  9. A STEM ENDS WHERE ITS OWN INK ENDS (`_off_another_head`, `GOES_ON_STRAIGHT`): a head it has run into at its free tip is another note's, and the tip is
+     where the stem leaves that head; past a hairline break the stem goes on where a whole flag hangs from what goes on. NEVER the stem's own head (a chord is
+     deeper than one head), a staff line, a repeat stroke, or a letter printed under the stem.
+
 CONVENTION ASSUMED: a flag hangs from the free tip on the right and curves toward the head; stacked flags leave the stem about a staff space apart or less.
 WHAT WOULD FALSIFY IT: a plate whose flags are straight and level (some modern hand-copied scores). NOT CONFIRMED by Sean for three or four flags: his truth
 pages hold none. Measured on four publishers (Litolff, Breitkopf, Simrock, the Berlioz edition); the numbers are in the lane's report, ROADMAP 2.714."""
@@ -78,6 +86,16 @@ FIRST = 1.45                # the first flag starts within this far of the tip
 CLEAR_MAX = 0.75            # two flags have no more clear stem than this between them: more, and one of the stack was not read
 ROOT_MAX = 1.42             # one flag's root is no taller than this
 THICK_ROOT = 0.3            # a root this thick, standing in the stack and followed only a little way out, may be one more flag
+ALONE_FROM, ALONE_TO = 0.12, 0.70      # the way out over which white paper is looked for above and below a flag already seen
+ALONE_LINE = 0.12           # ink standing off a staff line by less than this is the line's own swelling
+ALONE_STACK = 1.2           # the next stroke of a stack starts within this of the last one's end
+ALONE_TWO = 0.20            # a second stroke on more of the way out than this is not white paper
+ALONE_TALL = 1.35           # one flag is no taller than this once it has left its root
+ALONE_TORN = 1.0            # ... and no taller than this where it was seen only on the second look (an accidental's upright and its side: 1.32)
+ALONE_DROP, ALONE_DROP_TO = 1.4, 1.25  # with other ink on the stem's left, the stroke must also come down this far (a repeat stroke: 1.27 at most), followed this far out
+HEAD_WIDE, HEAD_DEEP, HEAD_ONE = 0.9, 0.7, 1.5       # ink across the free tip this wide over this many rows together is another note's head, which the stem has run into
+#                             (a repeat stroke is shallower); no deeper than one head: a chord is
+GOES_ON_STRAIGHT = 0.30     # past a break the stem's left edge may wander this far, where a whole flag then hangs from what goes on
 
 WHY_NONE = "nothing_leaves_the_stem"            # a positive reading: no flag
 WHY_ROOM = "no_room"                            # the head (or a beam's solid ink) stands at this end
@@ -90,6 +108,7 @@ WHY_TORN = "torn_at_a_staff_line"               # one stroke, seen only when it 
 WHY_HIDDEN = "runs_into_other_ink"              # one stroke, its lower side lost in other ink: another flag could stand there
 WHY_TOUCHED = "a_mark_touches_the_stem"         # one stroke, and a short mark on the stem's other side
 WHY_EDGE = "tip_at_the_edge_of_the_picture"     # the stem goes to the edge of the crop: its tip, and what hangs there, may lie beyond
+WHY_COUNTED = "counted"
 #: at least one flag is there and the count is refused; the other refusals say nothing about a flag
 FLAG_SEEN = (WHY_UNRESOLVED, WHY_SPACING, WHY_TORN, WHY_HIDDEN, WHY_TOUCHED)
 
@@ -159,7 +178,7 @@ def stem_beside(raw: Any, box: Tuple[float, float, float, float], sp: float) -> 
     return float(lo), float(a), float(hi + 1 - lo), float(b - a)
 
 
-def _real_tip(raw: Any, x0: float, x1: float, tip: float, into: float, sp: float) -> Tuple[float, float]:
+def _real_tip(raw: Any, x0: float, x1: float, tip: float, into: float, sp: float, straight: Optional[float] = None) -> Tuple[float, float]:
     """`(tip, how far it moved)`: past a hairline break the stem goes on, only where its left edge goes on straight -- a letter's does not."""
     H, W = raw.shape
     a, b = max(0, int(x0)), min(W, int(-(-x1 // 1)) + 1)
@@ -199,7 +218,7 @@ def _real_tip(raw: Any, x0: float, x1: float, tip: float, into: float, sp: float
             edges.append(c)
     edges.sort()
     n = len(edges)
-    if (n < TIP_PAST_MIN * sp or edges[int(.95 * (n - 1))] - edges[int(.05 * (n - 1))] > TIP_STRAIGHT * sp
+    if (n < TIP_PAST_MIN * sp or edges[int(.95 * (n - 1))] - edges[int(.05 * (n - 1))] > (TIP_STRAIGHT if straight is None else straight) * sp
             or abs(edges[n // 2] - x0) > .15 * sp or sum(q[:end]) < TIP_PAST_MIN * sp):
         return tip, 0.0
     return tip - into * end, end / sp
@@ -337,8 +356,54 @@ def count(erased: Any, raw: Any, x0: float, x1: float, tip: float, into: float, 
 
     Returns `{"count": int or None, "lo", "hi", "why", "strokes", "head_at", ...}`. `count` 0 with `why` `nothing_leaves_the_stem` is a READ no-flag. `count`
     None is a refusal: with `why` in `FLAG_SEEN` at least `lo` (>= 1) and at most `hi` flags are there; any other reason says nothing about a flag."""
-    tip, moved = _real_tip(raw, x0, x1, tip, into, sp)
-    length += moved
+    at, moved = _real_tip(raw, x0, x1, tip, into, sp)
+    out = _count_from(erased, raw, x0, x1, at, into, sp, length + moved)
+    if out["why"] == WHY_PAST:
+        back = _off_another_head(raw, x0, x1, at, into, sp)
+        if back:
+            again = _count_from(erased, raw, x0, x1, at + into * back, into, sp, length + moved - back / sp)
+            if again["count"] and all(d[3] >= STEEP for d in again["strokes"]):
+                out, moved = {**again, "off_a_head": round(back / sp, 2)}, moved - back / sp
+    elif out["count"] == 0 and not moved:
+        on, further = _real_tip(raw, x0, x1, tip, into, sp, GOES_ON_STRAIGHT)
+        if further:
+            again = _count_from(erased, raw, x0, x1, on, into, sp, length + further)
+            if again["count"] and not again["left"] and again["paper"][2] >= ALONE_DROP:
+                out, moved = again, further
+    out.pop("paper", None)
+    return {**out, "tip_moved": round(moved, 2)}
+
+
+def _off_another_head(raw: Any, x0: float, x1: float, tip: float, into: float, sp: float) -> int:
+    """How many rows of the filed stem, from its free tip, lie in ANOTHER note's head: a stem ends where its own ink ends, and a head it has run into is not
+    part of it. 0 where the ink across the tip is not a head's, or never narrows to the stem again. The caller asks only where what hangs from the stem
+    starts too far from the filed tip to be a flag's, and takes the answer only where a flag then hangs at the new tip."""
+    H, W = raw.shape
+    mid, wide, first = int(round((x0 + x1) / 2)), 0, int(round(tip - (1 if into < 0 else 0)))
+    for i in range(int(HEAD_ONE * sp)):
+        y = first + int(into) * i
+        if not (0 <= y < H and 0 <= mid < W):
+            return 0
+        if not raw[y, mid]:
+            if wide or i > .3 * sp:
+                return 0
+            continue                            # the head's rim is round: a row or two of paper before it
+        a = b = mid
+        while a > 0 and raw[y, a - 1]:
+            a -= 1
+        while b + 1 < W and raw[y, b + 1]:
+            b += 1
+        if b - a + 1 >= HEAD_WIDE * sp:
+            wide += 1
+        elif wide < HEAD_DEEP * sp:
+            wide = 0
+        elif b - a + 1 <= (x1 - x0) + .25 * sp:
+            return i
+    return 0
+
+
+def _count_from(erased: Any, raw: Any, x0: float, x1: float, tip: float, into: float, sp: float, length: float) -> Dict[str, Any]:
+    """`count` at a settled tip; `paper` is `_paper_beside`, for the caller."""
     ink, s0, s1 = _stem_frame(erased, x0, x1, tip, into, sp, length)
     whole, _a, _b = _stem_frame(raw, x0, x1, tip, into, sp, length)
     s0, s1 = _own_edges(ink, s0, s1, sp, length)
@@ -349,10 +414,85 @@ def count(erased: Any, raw: Any, x0: float, x1: float, tip: float, into: float, 
         again = _look(ink, whole, s0, s1, sp, length, True)
         if again["count"] == 1 and again["strokes"][0][0] >= 0:
             out = {**again, "count": None, "lo": 1, "hi": 2, "why": WHY_TORN}      # seen, not sure enough to be written plain
+    if out["count"] is None and (out["why"] in FLAG_SEEN or (out["why"] == WHY_CROSSES and len(out["strokes"]) == 1)):
+        if _stands_alone(ink, whole, s0, s1, sp, length, out):
+            out.update(count=1, lo=1, hi=1, settled=out["why"], why=WHY_COUNTED)
     edge = tip if into > 0 else erased.shape[0] - tip
     if out["count"] == 0 and edge <= AT_THE_EDGE * sp:
         out.update(count=None, lo=1, hi=2, why=WHY_EDGE)
-    return {**out, "tip_moved": round(moved, 2)}
+    if out["count"]:
+        out["paper"] = _paper_beside(ink, whole, s0, s1, sp, length)
+    return out
+
+
+def _stands_alone(ink: Any, whole: Any, s0: int, s1: int, sp: float, length: float, seen: Dict[str, Any]) -> bool:
+    """WHITE PAPER UNDER THE FLAG. Asked only where a flag is already seen and only its number is in doubt. Two flags stand one above the other with white paper
+    between them on their way out; where the page shows one stroke and white paper above and below it, all the way out, it is ONE flag, however its root is
+    torn or thickened at a staff line. NEVER where a second stroke, a letter or a slur stands in that place; never more than one; never a flag by itself.
+
+    `seen`: the look that refused. Where ink also stands on the stem's left, the stroke must come well down, as a slash does not."""
+    if seen["strokes"] and max(d[1] - d[0] for d in seen["strokes"]) < THICK_ROOT:
+        return False                            # a flag leaves the stem from a thick root; a slur's end is thin there
+    two, tall, drop = _paper_beside(ink, whole, s0, s1, sp, length)
+    if two > ALONE_TWO or tall > (ALONE_TORN if seen["why"] == WHY_TORN else ALONE_TALL) or not (drop or seen["strokes"]):
+        return False
+    return drop >= ALONE_DROP or not (seen["why"] == WHY_CROSSES or (seen["why"] == WHY_HIDDEN and seen["left"]))
+
+
+def _paper_beside(ink: Any, whole: Any, s0: int, s1: int, sp: float, length: float) -> Tuple[float, float, float]:
+    """What stands beside the stem on the flag's way out, on the RAW ink, so nothing the line eraser took or left can stand for a flag: the share of the way
+    with two strokes in one stack, the tallest stroke once it has left its root, and how far the stroke comes down (staff spaces)."""
+    import numpy as np
+    spare = ink.copy()
+    end = min(_stop_at_the_head(ink, spare, s0, s1, sp, length), int((REACH + TOP) * sp))
+    top, W = int((TOP - .1) * sp), ink.shape[1]
+    page = whole[:end]
+    if end <= top:
+        return 1., 0., 0.
+    th = sorted(b - a for x in range(0, W, 3) for a, b in _runs((whole & ~ink)[:, x]) if b - a <= .45 * sp)
+    thick = th[len(th) // 2] if th else .15 * sp
+    # the rows of a staff or ledger line: it runs on past the flag, or comes through from the stem's other side
+    wide = page | np.vstack([page[1:], page[-1:]]) | np.vstack([page[:1], page[:-1]])
+    lit = lambda a, b: wide[:, max(0, int(a)):max(0, int(b))].mean(1) >= .85
+    near, far, left = lit(s1 + .1 * sp, s1 + .5 * sp), lit(s1 + .9 * sp, s1 + 1.3 * sp), lit(s0 - .6 * sp, s0 - .1 * sp)
+    line = (near & (far | left)) | (left & far)
+
+    def strokes(x: int) -> List[Tuple[int, int]]:
+        got = []
+        for a, b in _runs(page[top:, x]):
+            a, b = a + top, b + top
+            if line[a:b].any() and (b - a) - max(q - p for p, q in _runs(line[a:b])) < ALONE_LINE * sp:
+                continue
+            if ink[a:b, x].sum() < THIN * sp and b - a <= LINE_KEEP * thick + THIN * sp:
+                continue
+            if b >= end - .02 * sp and b - a <= .6 * sp:
+                continue                        # what stands on the head is the head's
+            got.append((a, b))
+        return got
+
+    cols = [strokes(x) for x in range(s1 + int(ALONE_FROM * sp), min(W, s1 + int(ALONE_DROP_TO * sp) + 1))]
+    out = cols[:int(ALONE_TO * sp) - int(ALONE_FROM * sp) + 1]
+    if not out:
+        return 1., 0., 0.
+    stacked = [any(q[0] - p[1] <= ALONE_STACK * sp for p, q in zip(r, r[1:])) for r in out]
+    body = [max((b - a for a, b in r), default=0) for r in out[int(.08 * sp):int(.38 * sp) + 1]]
+    drop = 0.
+    for i, r in enumerate(cols[:int((BORN_BY - ALONE_FROM) * sp) + 1]):
+        for root in r:
+            if root[1] - root[0] < THICK_ROOT * sp:
+                continue
+            at, low, lost = root, root[1], 0
+            for r2 in cols[i + 1:]:
+                q = [v for v in r2 if v[0] <= at[1] + .05 * sp and v[1] >= at[0] - .05 * sp]
+                if not q:
+                    lost += 1
+                    if lost > .25 * sp:
+                        break
+                    continue
+                at, lost = max(q, key=lambda v: v[1]), 0
+                low = max(low, at[1])
+            drop = max(drop, (low - root[0]) / sp)
+    return sum(stacked) / len(out), max(body, default=0) / sp, drop
 
 
 def _look(ink: Any, whole: Any, s0: int, s1: int, sp: float, length: float, through: bool) -> Dict[str, Any]:
@@ -447,7 +587,7 @@ def _look(ink: Any, whole: Any, s0: int, s1: int, sp: float, length: float, thro
         foreign = any(d[0] in ("level_or_rising", "wedge") and d[1] < flags[0][0] and _may_be_a_flag(d, flags, left, shared) for d in refused)
         out.update(why=WHY_UNRESOLVED, lo=1 if foreign else n, hi=min(n + 1, MAX_FLAGS))
     else:
-        out.update(count=n, lo=n, hi=n, why="counted")
+        out.update(count=n, lo=n, hi=n, why=WHY_COUNTED)
     return out
 
 

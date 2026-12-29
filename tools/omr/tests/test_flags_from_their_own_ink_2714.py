@@ -2,7 +2,7 @@
 
 Sean 2026-12-28: "Don't let the box and the ink interfere, and make sure you're just counting the ink."
 
-THE CONTROLS ARE REAL PIXELS (CLAUDE.md rule 7): `data_flag_strokes_2714.json` holds the raw and the staff-erased ink round forty-four stems of printed pages
+THE CONTROLS ARE REAL PIXELS (CLAUDE.md rule 7): `data_flag_strokes_2714.json` holds the raw and the staff-erased ink round the stems of fifty-odd printed notes
 (Litolff, Breitkopf, Simrock, the Berlioz edition), with the stem reader's own edges. Each case's `who` says whose eyes the answer is: Sean's (his bar truth, or
 Cello 491 by name) or OURS -- his truth pages hold no unbeamed stem with two or more flags, so every two-, three- and four-flag case is our look at the crop.
 
@@ -41,12 +41,19 @@ def _count(name):
 
 COUNTED = {"cello_491": 1, "quarter_oboes_42": 0, "flag_on_a_line": 1, "flag_and_a_late_stroke": 1, "flag_with_a_line_at_its_root": 1,
            "rough_stem": 0, "slur_meets_a_line": 0, "slur_on_the_second_look": 0, "ink_above_the_tip": 0, "slash": 0, "letters_ff_at_the_stem": 0,
-           "slur_carried_through_a_line": 0, "slur_falling_away": 0, "slur_end": 0,
+           "slur_carried_through_a_line": 0, "slur_falling_away": 0, "slur_end": 0, "letters_past_a_sound_tip": 0,
+           # round 2: a flag already seen, with white paper above and below it on its way out, is one flag
+           "root_too_tall": 1, "flag_torn_on_a_line": 1, "flag_parted_by_a_line": 1, "slur_touches_the_stem": 1, "flag_swollen_on_a_line": 1,
+           "letter_touches_a_flagged_stem": 1,
+           # ... and the stem's own end: past a hairline break, and short of the head it has run into
+           "flag_past_a_hairline_break": 1, "head_of_the_staff_below": 1,
            "two_flags": 2, "two_flags_at_a_sound_tip": 2, "three_flags": 3, "three_flags_thin": 3, "three_flags_near_the_head": 3, "four_flags": 4}
 #: name -> (reason, fewest, most); the flags in the print (our look) lie between
-SEEN = {"middle_flag_not_read": ("spacing", 2, 3), "root_too_tall": ("spacing", 1, 2), "thick_root": ("unresolved", 2, 3), "stroke_that_thickens": ("unresolved", 1, 2),
-        "letters_and_one_flag": ("unresolved", 1, 3), "flag_torn_on_a_line": ("runs_into_other_ink", 1, 2), "flag_parted_by_a_line": ("torn_at_a_staff_line", 1, 2),
-        "flag_with_its_lower_side_hidden": ("runs_into_other_ink", 1, 2), "slur_touches_the_stem": ("a_mark_touches_the_stem", 1, 2)}
+SEEN = {"middle_flag_not_read": ("spacing", 2, 3), "slur_under_a_flag": ("spacing", 1, 2), "thick_root": ("unresolved", 2, 3), "stroke_that_thickens": ("unresolved", 1, 2),
+        "letters_and_one_flag": ("unresolved", 1, 3), "flag_with_its_lower_side_hidden": ("runs_into_other_ink", 1, 2),
+        # no flag is printed at these four; the first look takes them for one, and the white-paper rule must not make a number of it
+        "slur_from_a_dotted_half": ("torn_at_a_staff_line", 1, 2), "slash_and_white_paper": ("runs_into_other_ink", 1, 2),
+        "upright_of_a_natural": ("torn_at_a_staff_line", 1, 2), "upright_of_a_sharp": ("runs_into_other_ink", 1, 2)}
 
 
 @pytest.mark.parametrize("name,flags", sorted(COUNTED.items()))
@@ -65,6 +72,7 @@ def test_a_flag_seen_and_not_counted_says_so_with_at_least_one_flag(name):
                                       ("stroke_far_down", "starts_past_the_tip"), ("letter_on_the_tip", "crosses_both_sides"),
                                       ("letters_past_the_tip", "crosses_both_sides"), ("letter_p_on_the_stem", "crosses_both_sides"),
                                       ("letters_sf_on_the_stem", "crosses_both_sides"), ("tall_ink_on_the_left", "crosses_both_sides"),
+                                      ("slash_through_a_stem", "crosses_both_sides"), ("halves_and_a_line_near_the_tip", "starts_past_the_tip"),
                                       ("stem_to_the_edge", "tip_at_the_edge_of_the_picture"), ("slur_end_at_a_quarter", "tip_at_the_edge_of_the_picture"),
                                       ("ledger_line_and_a_dot", "tip_at_the_edge_of_the_picture")])
 def test_ink_that_says_nothing_about_a_flag_is_an_abstention(name, why):
@@ -92,7 +100,7 @@ def test_ink_that_says_nothing_about_a_flag_is_an_abstention(name, why):
     ("ROOM", 0.2, "no_room", 0),                                 # "nothing hangs here" said where there was no room to look
     ("HEAD_SOLID_SHARE", 1.1, "no_room", 0),                     # the head's own ink not seen
     ("CLEAR_MAX", 9.0, "middle_flag_not_read", 2),               # three printed flags counted two
-    ("ROOT_MAX", 9.0, "root_too_tall", 1),
+    ("ROOT_MAX", 9.0, "slur_under_a_flag", 1),
     ("THICK_ROOT", 9.0, "thick_root", 2),                        # three printed flags counted two
     ("JUMP", 9.0, "stroke_that_thickens", 2),
     ("FIRST", 9.0, "stroke_far_down", 1),
@@ -100,15 +108,46 @@ def test_ink_that_says_nothing_about_a_flag_is_an_abstention(name, why):
     ("REACH", 9.0, "four_flags", "unresolved"),
     ("THIN", 0.02, "three_flags_thin", "unresolved"),
     ("HEAD_SOLID_TALL", 0.1, "three_flags_near_the_head", "no_room"),
+    ("ALONE_TWO", 9.0, "middle_flag_not_read", 1),               # three printed flags counted one
+    ("ALONE_STACK", 0.0, "middle_flag_not_read", 1),
+    ("ALONE_TALL", 9.0, "upright_of_a_sharp", 1),                # an accidental's side would be a flag
+    ("ALONE_TORN", 9.0, "upright_of_a_natural", 1),
+    ("ALONE_DROP", 0.0, "slash_through_a_stem", 1),              # ... and a repeat stroke
+    ("THICK_ROOT", 0.05, "slur_from_a_dotted_half", 1),          # ... and a slur's start on his dotted half
+    ("HEAD_DEEP", 0.1, "halves_and_a_line_near_the_tip", 1),     # ... and his half note's own head, a staff line taken for a head at the tip
+    ("HEAD_WIDE", 9.0, "head_of_the_staff_below", "starts_past_the_tip"),        # his eighth, Clarinet 110, would stay unread
+    ("GOES_ON_STRAIGHT", 0.0, "flag_past_a_hairline_break", 0),  # his eighth would be a plain quarter
     ("TIP_STRAIGHT", 9.0, "two_flags_at_a_sound_tip", "crosses_both_sides")])
 def test_each_refusing_cut_holds_a_real_case(cut, loose, name, then):
     def reads():
-        got = _count(name)
+        with mock.patch.object(FS, "ALONE_TWO", FS.ALONE_TWO if cut.startswith("ALONE") or cut in ("THICK_ROOT", "HEAD_DEEP") and then == 1 else -1.0):
+            got = _count(name)                                   # the first look's own cuts are tried without the white-paper rule behind them
         return got["why"] if got["count"] is None else got["count"]
     before = reads()
     with mock.patch.object(FS, cut, loose):
         after = reads()
     assert after == then and after != before
+
+
+@pytest.mark.parametrize("name", ["two_flags", "two_flags_at_a_sound_tip", "three_flags", "three_flags_thin", "three_flags_near_the_head", "four_flags",
+                                  "middle_flag_not_read", "thick_root"])
+def test_two_or_more_printed_flags_never_have_white_paper_between_the_tip_and_the_head(name):
+    """The rule asked straight of real stacks, as if the first look had refused each of them: it says "one" of none."""
+    d = DATA[name]
+    ink, s0, s1 = FS._stem_frame(_ink(name, "erased"), d["x0"], d["x1"], d["tip"], d["into"], d["space"], d["length"])
+    whole, _a, _b = FS._stem_frame(_ink(name, "raw"), d["x0"], d["x1"], d["tip"], d["into"], d["space"], d["length"])
+    seen = {"why": "unresolved", "strokes": [(.2, 1., .7, 1.)], "left": []}
+    assert not FS._stands_alone(ink, whole, *FS._own_edges(ink, s0, s1, d["space"], d["length"]), d["space"], d["length"], seen)
+    with mock.patch.object(FS, "ALONE_TWO", 9.0):
+        assert FS._stands_alone(ink, whole, *FS._own_edges(ink, s0, s1, d["space"], d["length"]), d["space"], d["length"], seen)
+
+
+def test_letters_past_the_tip_are_refused_by_the_ink_they_have_on_the_stems_left():
+    d = DATA["letters_past_a_sound_tip"]
+    ink, raw = _ink("letters_past_a_sound_tip", "erased"), _ink("letters_past_a_sound_tip", "raw")
+    on, further = FS._real_tip(raw, d["x0"], d["x1"], d["tip"], d["into"], d["space"], FS.GOES_ON_STRAIGHT)
+    got = FS._count_from(ink, raw, d["x0"], d["x1"], on, d["into"], d["space"], d["length"] + further)
+    assert further and got["count"] == 1 and got["left"]        # without that ink the f of `ff` would be a flag on his dotted quarter
 
 
 def test_without_the_first_flag_cut_a_stroke_far_down_would_be_a_flag_seen():
