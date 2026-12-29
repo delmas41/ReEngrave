@@ -31,5 +31,16 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 4,
+  "date": "2026-12-29",
+  "tile": "2_brahms_p4_contrabass_bar72.png",
+  "asked": "Brahms p4, Contrabass, bar 72 into 73: does the longer curve start on the D-flat, or on the eighth rest before it? Your bar has the rest's beat; our file the D-flat.",
+  "sean": "On the D flat",
+  "means": "Contrabass bar 72: the slur's start moves from beat 1 (the rest) to the D-flat (beat 1.5) in the bar truth, Brahms p4",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
  }
 ]
