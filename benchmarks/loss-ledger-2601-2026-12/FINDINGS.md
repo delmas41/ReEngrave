@@ -12242,3 +12242,27 @@ the four ties come back; default: none. Nothing else was toggled.
 With both pages loaded: 11 wrong to right, 0 right to wrong (2.703's reads).
 **RULE FOR TEST READS (ours).** A tie over a page turn is judged with both pages open, ink as well as notes; never counted "not tied" when the next page was not looked at. A one-page slice must carry the next page's first-system `page_stroke` and `claimed_area` rows. No fallback to the old box reading.
 **LEFT, OLDER.** Of each two-note chord at bar 78 only one note is tied in every one of these reads; his bars tie both.
+
+## LANDING RUN 16 (2026-12-28; 2.698, 2.707, 2.710 with both switches, fix-2.686-real-tests) -- LANDED, RIGHT->WRONG 0 ON THREE PAGES
+
+Real default-settings reads of the merged tree (all five stages), against the same page with the lanes off. On Sean's answered bars:
+
+| page | right | right->wrong | right->gone | wrong->right / unwritten->right | red bars | blue marks | notes unwritten |
+|---|---|---|---|---|---|---|---|
+| Brahms p1 | 1778 -> 1797 | 0 | 1 | 10 / 16 | 6 -> 5 | 139 -> 131 | 599 -> 600 |
+| Litolff p1 | 1491 -> 1491 | 0 | 0 | 1 / 0 | 12 -> 12 | 199 -> 199 | 272 -> 272 |
+| Brahms p5 (one-page read) | 2160 -> 2165 | 0 | 0 | 0 / 5 | 0 -> 0 | 75 -> 79 | 623 -> 623 |
+
+- Brahms p1: the gone item is Viola 16 "cresc." (accepted by Sean). Counts before are from lane 2.707's earlier unset read of the same page; the moves against it are the same 10 / 16 / 1.
+- Litolff p1: one extra note gone at Horns 18; "ff" at Flute 22 and "cresc." at Violin I 34 written blue. The bar 48 page-end ties (other end not loaded, 11) are the known one-page test artifact.
+- Brahms p5: four "a 2" and one crescendo hairpin, all his. Judged answers identical with the lanes on and off (15 right, 0 wrong). The one-page read finds no meter, with the lanes on and off alike, so the Oboe 86 pitch, the extra notes at Violin 93 and Contrabass 88 and the Horn 94 ties do not move with these switches.
+
+**LOSSES LANDED.**
+- Brahms p1 Cello 16, under 2.698: the "e" of "cresc." is written as a half note D4. Main has it wrong today too, so nothing gets worse. 2.707 alone mends it; in the landed tree 2.698's false second hairpin over the Viola 16 "cresc." is erased before the OCR, so 2.707's matching has no word to copy. Manager's decision: land all.
+- Brahms p1 Viola 16 "cresc.", under 2.698 (accepted by Sean).
+
+**A SWITCH NOTE.** 2.710's "a 2" switch (`OMR_LETTER_MOLDS_TWO_PLAYERS`) alone does nothing in a real read: `gather.py:_lm_gray` returns no page image unless the word-fill switch (`OMR_LETTER_MOLDS_FILL`) is on. Both are ON by default.
+
+**NOT PROVEN in run 16: needs a longer read.** Litolff p1 Cello & Bass 34 "Cresc.": a mold needs three clean copies from the pages read and a two-page read has too few. Main does not write it either.
+
+**NOT CHECKED.** Truth pages other than these three were not read with all lanes together (the lanes' own reads cover them apart). No whole-movement run.

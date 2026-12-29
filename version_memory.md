@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-28 -- Shared landing run 16: 2.698 hairpins, 2.707 text-mark claims, 2.710 letter molds and "a 2" ON by default; 2.686 real-row tests
+
+ON by default now (deny-list; 0/false/no/off turns each off): 2.698 `OMR_HAIRPIN_READ_BY_TWO_STROKES` (STAGED GATHER page-wide + ADJUDICATE), 2.707 `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK` (STAGED GATHER), 2.710 `OMR_LETTER_MOLDS_FILL` and `OMR_LETTER_MOLDS_TWO_PLAYERS` (STAGED GATHER; the "a 2" switch alone does nothing in a real read). `fix-2.686-real-tests` merged (test file only). On Sean's bars, right->wrong 0 on the three pages read: Brahms p1 right 1778 -> 1797 (right->gone 1, Viola 16 "cresc.", accepted), Brahms p5 2160 -> 2165, Litolff p1 1491 -> 1491 (one wrong note gone). Known loss: Brahms p1 Cello 16, already wrong on main. Measurements: ledger FINDINGS "LANDING RUN 16".
+
 ## 2026-12-28 -- 2.698 round 5: the two-stroke hairpin reader, ready and still OFF (branch lane-2698-hairpin)
 
 `hairpin_strokes.py`: one stroke is one arm; a bent arm is a slur; tilt is judged by the two arms; the hairpin is seen from mouth to point;
