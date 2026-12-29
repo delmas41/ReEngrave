@@ -12457,3 +12457,31 @@ Real default-settings reads of the merged tree (all five stages), against the sa
 
 **NOT CHECKED.** Truth pages other than these three were not read with all lanes together (the lanes' own reads cover them apart). No whole-movement run.
 
+
+## LANE 2.687, ROUND 6 (2026-12-28 evening) -- THE BAR-FILLING RULE REPLAYED ALONE ON HIS 13 TRUTH PAGES: IT NEVER HID A MISSING NOTE
+
+Opus, isolated worktree; STAGED; branch `lane-2.687`; switches still built OFF. Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/r6/`.
+
+**RULE O ALONE** (`export._players_fill_the_bar`, from Violas 277). The rule, as a musician says it: where each player's own notes, with the one rest printed
+for both, fill the bar exactly, no note is missing from it, so a refused box does not stop the two players being placed in time. Its weak side: a note missed AND
+another misread long by just that much. Every column of all 13 pages was cut from the saved 12-26 gather, all three switches ON, and each cut was written twice from one
+decided record: without the rule and with it (`replayO.py`, `anO.py`; the same cut written twice without it is the same file, every time).
+
+| | asked | fires | his answer there | a note or rest of his missing | put right by the rule | made worse |
+|---|---|---|---|---|---|---|
+| Litolff p1 2 3 5 7 8 9 | 63 | 60 | 60 | 0 | 1 bar (p1 Horns 18, an extra E5 gone) | 0 |
+| Brahms p1 4 5 14 19 25 | 47 | 30 | 26 | 0 | 2 bars (p14 Violas 277, and the slur into it from 276) | 0 |
+
+- In the 86 fired bars he answered, every note, length and rest is right but one sign (Brahms p19 Flute 357, B-flat for his B natural: a pitch, not the rule's). The other
+  4 (Brahms p19 Bassoon 361, Flute, Oboe, Horn in system 2) were looked at on the page: nothing is missing. OUR LOOK, not his.
+- Where the rule was asked and REFUSED (20 bars, 18 with his answer), 6 do miss a note or rest of his (Litolff p1 one bar, Brahms p1 three, p5 two). It lets none of them through.
+- CONTROL, can it fail: in 51 of the fired bars (8 pages) each note was taken out in turn and handed over as the refused box; the rule fired 0 times.
+- So the rule stays. It changes no length and adds no note ([4.3]); on these pages it moved where three things START and nothing else.
+
+**RE-SCORED WITH HIS CORRECTED TRUTHS** (arms of round 5, code 6f9501b44; main's scorer): Brahms p4 14 gained, right->wrong 0, unwritten->wrong 0 (Horn 78's C3 is right),
+Clarinet 71's spare blue arc as before; Litolff p1 no move either way; Brahms p19 (read finished this evening, same code) 5 gained, right->wrong 0, right->gone 0, tiles 0.
+
+**TESTS** on landing run 16's tree: the wide set 4122 passed unset, ON, and with the three switches ON by default; `staged.check` 254 = main (it stood one above: `head_stem`'s
+two voice reasons were passed as a variable, now spelled out). The lane's tests ask for the old arm with `0`, so they hold under either default.
+NOTE FOR THE LANDING: a record gathered before this lane holds no note-stem rows, and with the join ON every head on it abstains `no_note_stem_row`. An old saved gather must have
+its stems filed first (`note_stems.file_page`, as `r6/arm4.py` does) or be gathered again; the case book too.
