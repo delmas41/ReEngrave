@@ -12742,8 +12742,8 @@ not refused, it is set aside: the rest is blue and carries the dotted length (CO
 never a claim that is guessed, contested or another mark's; Sean's judged tie (Litolff p11 `glyph/11/0/2/4/5`) stays refused. Rule 5: a red word, never a
 fermata. Rule 6: blue, both owners kept; never where the staff below is unread or prints its own.
 
-**Two old controls held the loss in place.** `test_resting_players_whole_bar_2_627` asserted that Flute 284 and Brahms p4 Contrabassoon 77 stay refused; his truth
-has a whole rest in both. They now run with this switch unset, and the new tests assert the reading.
+**Three old tests are pinned to this switch OFF.** `test_resting_players_whole_bar_2_627` asserted that Flute 284 and Brahms p4 Contrabassoon 77 stay refused; his truth
+has a whole rest in both. `test_staged_rest_own_voice_2_257` asserted, on a made-up bar, that no meter means no voice for the rest. All three hold what 2.627 and 2.257 do alone; the new tests assert the reading.
 
 **Beyond his pages.** Litolff page index 0, second fermata: all twelve staves print it, eleven were read, the Bassoons' was missing with no mark (seen on the print by us, not
 by Sean). Rule 5 marks it. A lone fermata where no other staff has one (Litolff p3 Flute 109, not printed) is left alone: the rule says only that others are
@@ -12763,7 +12763,7 @@ with the switch unset, so nothing but this lane differs: on Brahms p4 3 verdicts
 | Litolff 3 (control) | nothing | no change | 28 -> 28 | 94 -> 94 |
 | Litolff 5 | Flute 160 and Clarinet 163 whole rests | unwritten->right 2, two extra events gone; see below | 12 -> 12 | 74 -> 75 |
 | Brahms 1 | Horn 22 `pp` moves to the playing staff; Flute 9, Viola 11 "look at beat 2" | unwritten->right 1, wrong->right 1 | 47 -> 47 | 40 -> 40 |
-| Brahms 4 | "a 2" moves from Flute 78 to Oboe 78, blue | unwritten->right 1, right->gone 1 (the known slip in the truth, which gives the word to the Flute too) | 18 -> 18 | 29 -> 29 |
+| Brahms 4 | "a 2" moves from Flute 78 to Oboe 78, blue | unwritten->right 1, wrong->right 1 | 18 -> 18 | 29 -> 29 |
 
 On Litolff 5 the scorer also says "unwritten->wrong 2" (Clarinet 163), and so fails its strict check. No note changed there: with the rest in its own voice the scorer pairs the same three
 notes with other notes of his; the bar's printed eighth rest is still unread and the bar stays red.
@@ -12776,13 +12776,15 @@ notes' line, the very thing the rule forbids: 4 right items went wrong with no r
 that read (Litolff 7 8 9). Now, switch ON, the rest gets its own voice without a meter and keeps its written length (`_resting_players_whole_bar`; 2.98: never an invented meter), under 2.627's own nevers. Lesson: prove a rule
 on a read without a meter too; every read made for this lane held page index 0 and could not show it.
 
-**With lane 2.714** (its saved reads of 2026-12-29, no meter, decided again on the merged tree, unset against ON; the truth as it stood before 2026-12-29 14:41): right->wrong 0 on Litolff 1 2 7 8 9 and Brahms 4. The scorer still
-says "unwritten->wrong" for the rests that moved to their own voice: their length cannot be known without a meter; before, the same rests counted as extra events in the notes' line.
+**The truth.** Every score in this section is against the truth as corrected on 2026-12-29 (main bd40aa808, 15 marks), both arms alike. Only one count moved from the first scoring: Brahms p4's word, from "right->gone" to "wrong->right" (Flute 78 "a 2" is
+now the Oboe's in the truth too).
 
-**Checks.** `staged.check` 255 open unset and ON, main's own number (an earlier build of this lane had raised it by 11: rule 6 had pushed `adjudicate_direction`'s body one call deeper than the check follows; the body is
-back). `docindex --check` 0/0/0. Unset, the record, the file and the report are byte-identical to main's on Litolff 3 (gather decided and exported on both trees); the exported file alone on Brahms 4, Litolff 1-2.
+**With lane 2.714** (its saved reads of 2026-12-29, decided again on the merged tree, unset against ON; no `<time>` in them except Brahms 1/19/25): right->wrong 0 on Litolff 1 2 3 7 8 9 and Brahms 1 4 5 14 19 25, his 13 pages; Sean's judged answers the same on each.
+Litolff 1 2 3 7 8 9 score 79 "unwritten->wrong" rests: the whole rests that moved from inside the notes' line to their own voice, whose length cannot be known without a meter. Before, 80 extra events stood in the notes' line there.
 
-**CHECKPOINT 2026-12-29, NOT PROVED YET:** the scores above use the truth BEFORE main's correction bd40aa808 (15 marks; it removes the Flute 78 "a 2" and adds the Flutes 24 fermata) and are to be made again on the saved files; the 2.714 reads of
-Brahms 1 5 19 25 with the switch ON; the whole fast tier (one run, at the shared landing). No page read is still to come. Files, on this machine only: `/private/tmp/claude-501/s/939606582134/scratchpad/l2721/`: `rec/` real reads ON
-(lit089, lit035, bra01, bra4), `rout/unset` and `rout/on` their two files, `tog/unset` and `tog/on` the 2.714 reads, `fin.sh` and `pagediff.py` score and show them.
+**Checks, final tree** (main merged, landing run 19 and the corrected truth in it). Touched, registry and flag tests 1,011 passed unset and 1,011 ON. `staged.check` 255 open unset and ON, main's own number (an earlier build of
+this lane had raised it by 11: rule 6 had pushed `adjudicate_direction`'s body one call deeper than the check follows; the body is back). `docindex --check` 0/0/0. Unset, the record, the file and the report are byte-identical to main's on
+Litolff 3 and Brahms 4 (the same gather decided and exported on both trees), and the exported file on Litolff 1-2.
 
+**Not proved.** Four "look at beat 1" words on Brahms p19 stand in bars that are not in the truth, so they are unchecked. The whole fast tier (one run, at the shared landing). A page GATHERED with this lane and 2.714 together (only 2.714's gathers decided again). Rules 1, 3 and 6 rest on one bar each, so their nevers are tested more than their reach; rule 5 adds nothing on his
+13 pages; the convention behind rule 3 is ours (`small_rules.py`). Files, on this machine only: `/private/tmp/claude-501/s/939606582134/scratchpad/l2721/` (`rec/` real reads ON; `rout/unset`, `rout/on`, `tog/unset`, `tog/on` the two files of each read; `fin.sh`, `pagediff.py`).
