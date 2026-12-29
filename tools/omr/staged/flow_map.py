@@ -1568,7 +1568,7 @@ MARKS: Tuple[Mark, ...] = (
          ("adjudicate_ledger_is_not_a_ledger",), ("ledger",), (),
          "no element of its own: it places a far head (plain where the count decides, blue where it abstains)."),
     Mark("stem", "Stem", "The vertical line on a head; up on the right, down on the left.",
-         {G + "gather_cv_lines": "ink:only=stem,vertical_run", G + "_stub_cv_lines": "record:only=stem", G + "_observe_stem_tip_ink": "ink",
+         {G + "gather_cv_lines": "ink:only=stem,vertical_run", G + "_stub_cv_lines": "record:only=stem", G + "_observe_stem_tip_ink": "ink", G + "_observe_flag_strokes": "ink",
           G + "_emit_vertical_runs": "ink", "page_stems.py:gather_page_stems": "ink", "page_stems.py:_cell_row_for": "ink",
           G + "beam_stem_levels_for": "ink"},
          ("adjudicate_stem_direction", "adjudicate_stem_head_contact", "adjudicate_head_stem", "adjudicate_stem_value"),

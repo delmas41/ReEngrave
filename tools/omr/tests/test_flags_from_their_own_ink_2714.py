@@ -1,0 +1,189 @@
+"""ROADMAP 2.714 (`OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK`, default OFF): how many flags a stem carries is counted from the flag's own ink and nothing else.
+
+Sean 2026-12-28: "Don't let the box and the ink interfere, and make sure you're just counting the ink."
+
+THE CONTROLS ARE REAL PIXELS (CLAUDE.md rule 7): `data_flag_strokes_2714.json` holds the raw and the staff-erased ink round nineteen stem ends of printed pages
+(Litolff, Breitkopf, Simrock, the Berlioz edition), with the stem reader's own edges. Each case's `who` says whose eyes the answer is: Sean's (his bar truth, or
+Cello 491 by name) or OURS -- his truth pages hold no unbeamed stem with two or more flags, so every two-, three- and four-flag case is our look at the crop.
+
+A CONTROL MUST BE ABLE TO FAIL: each refusing cut is loosened in turn and the case it guards then reads otherwise."""
+
+import base64
+import json
+import os
+import pathlib
+import types
+import zlib
+from unittest import mock
+
+import numpy as np
+import pytest
+
+from tools.omr.staged import adjudicate, adjudicators, consequences, evaluate, infer  # noqa: F401
+from tools.omr.staged import flag_strokes as FS
+from tools.omr.staged import gather as G
+from tools.omr.staged import record as R
+from tools.omr.staged.record import ABSTAIN, Log, Outcome, Q
+from tools.omr.tests.test_staged_duration import X, _flag, _note, _staff_space, _stem, _stem_tip_ink
+
+DATA = {d["name"]: d for d in json.loads((pathlib.Path(__file__).resolve().parent / "data_flag_strokes_2714.json").read_text())}
+
+
+def _ink(name, key):
+    h, w = DATA[name]["shape"]
+    return np.unpackbits(np.frombuffer(zlib.decompress(base64.b64decode(DATA[name][key])), np.uint8))[:h * w].reshape(h, w).astype(bool)
+
+
+def _count(name):
+    d = DATA[name]
+    return FS.count(_ink(name, "erased"), _ink(name, "raw"), d["x0"], d["x1"], d["tip"], d["into"], d["space"], d["length"])
+
+
+COUNTED = {"cello_491": 1, "slur_end_at_a_quarter": 0, "quarter_oboes_42": 0, "flag_on_a_line": 1, "flag_and_a_late_stroke": 1, "flag_torn_on_a_line": 1,
+           "two_flags": 2, "two_flags_at_a_sound_tip": 2, "three_flags": 3, "three_flags_thin": 3, "three_flags_near_the_head": 3, "four_flags": 4}
+#: name -> (reason, fewest, most); the flags in the print (our look) lie between
+SEEN = {"middle_flag_not_read": ("spacing", 2, 3), "root_too_tall": ("spacing", 1, 2), "thick_root": ("unresolved", 2, 3), "stroke_that_thickens": ("unresolved", 1, 2)}
+
+
+@pytest.mark.parametrize("name,flags", sorted(COUNTED.items()))
+def test_the_strokes_are_counted(name, flags):
+    got = _count(name)
+    assert (got["count"], got["lo"], got["hi"]) == (flags, flags, flags), got
+
+
+@pytest.mark.parametrize("name", sorted(SEEN))
+def test_a_flag_seen_and_not_counted_says_so_with_at_least_one_flag(name):
+    got = _count(name)
+    assert got["count"] is None and (got["why"], got["lo"], got["hi"]) == SEEN[name] and got["why"] in FS.FLAG_SEEN, got
+
+
+@pytest.mark.parametrize("name,why", [("no_room", "no_room"), ("slur_through_the_tip", "crosses_both_sides"), ("starts_too_far_down", "starts_past_the_tip")])
+def test_ink_that_says_nothing_about_a_flag_is_an_abstention(name, why):
+    got = _count(name)
+    assert got["count"] is None and got["why"] == why and why not in FS.FLAG_SEEN
+
+
+@pytest.mark.parametrize("cut,loose,name,then", [
+    ("FALL", 0.40, "slur_end_at_a_quarter", 1),                  # a slur's end would be a flag on Sean's quarter
+    ("WELL_OUT", 0.15, "quarter_oboes_42", 1),                   # so would the stem's own swelling at a staff line
+    ("LINE_KEEP", 99.0, "flag_on_a_line", 0),                    # the eraser would take his eighth's flag with the line
+    ("BORN_BY", 0.80, "flag_and_a_late_stroke", 2),              # ink met later on would be a second flag on his eighth
+    ("ROOM", 0.2, "no_room", 0),                                 # "nothing hangs here" said where there was no room to look
+    ("HEAD_SOLID_SHARE", 1.1, "no_room", 0),                     # the head's own ink not seen
+    ("CLEAR_MAX", 9.0, "middle_flag_not_read", 2),               # three printed flags counted two
+    ("ROOT_MAX", 9.0, "root_too_tall", 1),
+    ("THICK_ROOT", 9.0, "thick_root", 2),                        # three printed flags counted two
+    ("JUMP", 9.0, "stroke_that_thickens", 2),
+    ("LONG_ENOUGH", 0.03, "slur_through_the_tip", 2),
+    ("REACH", 9.0, "four_flags", None),
+    ("THIN", 0.02, "three_flags_thin", None),
+    ("HEAD_SOLID_TALL", 0.1, "three_flags_near_the_head", None),
+    ("TIP_STRAIGHT", 9.0, "two_flags_at_a_sound_tip", None),
+    ("LINE_SHARE", 1.1, "flag_torn_on_a_line", 0)])
+def test_each_refusing_cut_holds_a_real_case(cut, loose, name, then):
+    before = _count(name)["count"]
+    with mock.patch.object(FS, cut, loose):
+        after = _count(name)["count"]
+    assert after == then and after != before
+
+
+def test_without_the_first_flag_cut_a_stroke_far_down_would_be_a_flag_seen():
+    with mock.patch.object(FS, "FIRST", 9.0):
+        assert _count("starts_too_far_down")["why"] in FS.FLAG_SEEN
+
+
+# --- GATHER ---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+def _observed(name, on=True, heads=(), blockers=()):
+    d, log = DATA[name], Log()
+    cell = types.SimpleNamespace(image_no_staff=np.where(_ink(name, "erased"), 0, 255).astype(np.uint8), binary=np.where(_ink(name, "raw"), 0, 255).astype(np.uint8))
+    h = d["length"] * d["space"]
+    box = (d["x0"], d["tip"] if d["into"] > 0 else d["tip"] - h, d["x1"] - d["x0"], h)
+    sub = R.cell(0, 0, 0, 0)
+    with mock.patch.dict(os.environ, {FS.FLAG_STROKES_ENV: "1" if on else ""}):
+        G._observe_stem_tip_ink(log, sub, "cell:0", cell, "obs:stem", box, list(blockers), d["space"], heads=list(heads))
+    end = "top" if d["into"] > 0 else "bottom"
+    return ([r for r in log.rows(Q.STEM_TIP_INK, sub) if r.detail["end"] == end], [r for r in log.refusals(Q.STEM_TIP_INK, sub) if r.detail["end"] == end])
+
+
+def test_gather_files_the_count_the_range_the_no_and_the_abstention():
+    rows, _ = _observed("cello_491")
+    assert [(r.value, r.detail["hooks"]) for r in rows] == [(True, 1)]
+    rows, _ = _observed("middle_flag_not_read")
+    assert [(r.value, r.detail["hooks"], r.detail["hooks_min"], r.detail["hooks_max"], r.detail["hooks_reason"]) for r in rows] == [(True, None, 2, 3, "spacing")]
+    rows, _ = _observed("slur_end_at_a_quarter")
+    assert [r.value for r in rows] == [False]
+    rows, refusals = _observed("no_room")
+    assert not rows and [r.reason for r in refusals] == [ABSTAIN.OCCUPIED]
+
+
+def test_no_box_reaches_the_count_in_gather():
+    """A head box or any other box laid right over the flag: the switch ON reads the same; the control, the old reader, does not (it can fail)."""
+    d = DATA["cello_491"]
+    over = [(d["x0"], d["tip"] - 3.0 * d["space"], 1.5 * d["space"], 3.0 * d["space"])]
+    want = _observed("cello_491")[0][0].detail["hooks"]
+    assert want == 1 and _observed("cello_491", heads=over, blockers=over)[0][0].detail["hooks"] == want
+    clear, covered = _observed("cello_491", on=False), _observed("cello_491", on=False, heads=over, blockers=over)
+    assert [(r.value, r.detail.get("hooks")) for r in clear[0]] != [(r.value, r.detail.get("hooks")) for r in covered[0]]
+
+
+# --- ADJUDICATE, INFER ----------------------------------------------------------------------------------------------------------------------------------
+
+
+def _run(on, boxes, hooks="none", lo=1, hi=2):
+    """A black head on its own down stem; `boxes`: the class names of the flag boxes at its tip; `hooks`: the ink's count, None = seen and not counted."""
+    log = Log()
+    _staff_space(log)
+    g = _note(log, 0, "noteheadBlack", x=X, ink=True)
+    stem = _stem(log, x=X - 10, y=8, h=60)
+    if hooks != "none":
+        _stem_tip_ink(log, stem_row_id=stem.id, end="bottom", found=hooks != 0, hooks=hooks, hooks_min=hooks if hooks is not None else lo,
+                      hooks_max=hooks if hooks is not None else hi, hooks_reason=None if hooks is not None else "spacing", why="counted" if hooks else "spacing")
+    for i, cls in enumerate(boxes):
+        _flag(log, gi=50 + i, cls=cls, x=X - 7, y=40)
+    with mock.patch.dict(os.environ, {FS.FLAG_STROKES_ENV: "1" if on else ""}):
+        adjudicate.run(log)
+        v = log.verdict(Q.DURATION, g)
+        infer.run(log, evaluate.Report([], [], []))
+        return v, log.verdict(Q.DURATION, g)
+
+
+@pytest.mark.parametrize("hooks", [1, 2, 3])
+@pytest.mark.parametrize("boxes", [("flag8thDown",), ("flag16thDown",), ("flag32ndDown",), ("flag8thDown", "flag16thDown")])
+def test_the_box_name_never_changes_the_count(hooks, boxes):
+    v, _ = _run(True, boxes, hooks)
+    assert v.outcome is Outcome.DECIDED and v.value["beam_levels"] == hooks and v.value["beats"] == 0.5 ** hooks
+
+
+def test_the_control_unset_the_box_name_does_change_it():
+    assert _run(False, ("flag8thDown",))[0].value["beam_levels"] == 1
+    assert _run(False, ("flag16thDown",))[0].value["beam_levels"] == 2
+
+
+@pytest.mark.parametrize("boxes", [("flag8thDown",), ("flag16thDown",), ("flag8thDown", "flag16thDown")])
+def test_a_flag_seen_and_not_counted_is_written_blue_with_the_fewest_flags_and_never_a_quarter(boxes):
+    for hooks, lo, hi in ((None, 1, 2), (None, 2, 3), (0, 1, 2), ("none", 1, 2)):          # 0 / no row: a box says look, and the ink counted nothing there
+        v, w = _run(True, boxes, hooks, lo, hi)
+        assert v.outcome is Outcome.NARROWED and v.reason == "flag_seen_not_counted"
+        assert sorted(c.value["beam_levels"] for c in v.candidates) == list(range(lo, hi + 1))
+        assert w.outcome is Outcome.DECIDED and infer.is_inferred(w) and w.decider == "infer:write_fewest_flags_seen" and w.value["beam_levels"] == lo
+
+
+def test_infer_leaves_a_length_narrowed_for_another_reason_alone():
+    log = Log()
+    g = R.glyph(0, 0, 0, 0, 0)
+    q = {"beats": 1.0, "written": 1.0, "dots": 0, "beam_levels": 0}
+    e = {"beats": 0.5, "written": 0.5, "dots": 0, "beam_levels": 1}
+    from tools.omr.staged import inferences as I
+    for reason, n in (("beams_ambiguous", 0), ("flag_seen_not_counted", 1)):
+        v = types.SimpleNamespace(outcome=Outcome.NARROWED, reason=reason, subject=g, candidates=[R.Candidate(value=q, support=9.0), R.Candidate(value=e, support=1.0)])
+        with mock.patch.object(consequences, "_standing", return_value=[v]):
+            got = I.write_fewest_flags_seen(log, g.at(R.Kind.CELL))
+        assert len(got) == n and all(p.value["beam_levels"] == 1 for p in got)             # never the value without a flag, whatever its support
+
+
+def test_the_switch_is_off_unless_asked_for():
+    for value, want in (("", False), ("0", False), ("off", False), ("maybe", False), ("1", True), ("on", True), ("TRUE", True)):
+        with mock.patch.dict(os.environ, {FS.FLAG_STROKES_ENV: value}):
+            assert FS.enabled() is want

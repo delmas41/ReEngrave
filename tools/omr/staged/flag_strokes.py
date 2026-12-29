@@ -59,21 +59,24 @@ HEAD_SOLID_TALL = 0.40
 REACH = 4.4                 # flags hang within this far of the tip
 ROOM = 1.2                  # less room than this between tip and head (or a beam's solid ink): nothing can be counted
 THIN = 0.10                 # a run thinner than this is not a stroke
-GAP = 0.06                  # a break thinner than this does not part a stroke
 OUT_FROM, OUT_TO, BORN_BY = 0.08, 0.80, 0.30       # strokes are followed over these columns, and start by the third
 JUMP = 0.18                 # a stroke that thickens by more than this from one column to the next has met something else
-LONG_ENOUGH = 0.15          # a stroke shorter than this outward is a stub
+LONG_ENOUGH = 0.15          # a stroke followed for less than this before it met other ink is a stub
+GOES_OUT = 0.30             # ... and one standing alone that ended by itself within this: a slur's end or a swelling at the stem, not a flag
 WELL_OUT = 0.45             # ... and on the second look (carried through a staff line) shorter than this
+STEEP = 1.0                 # ... or falling less steeply than this: what lies along the line is a slur or a hairpin
 FALL = 0.55                 # a flag's middle falls at least this much toward the head per unit outward (515 true first flags: .64 and up; a slur's end: .46)
+UNDERSIDE = 0.05            # the lower edge of a flag standing alone goes down at least this far from where it leaves the stem
 SETTLED = 0.12              # ... read once the stroke is this far out and this far down
+UPPER_OUT, UPPER_FALL, UPPER_UNDER = 0.70, 0.82, 0.20      # a stroke whose lower side runs into other ink: its UPPER edge alone, all the way out, falling this
+#                             steeply, with the lower side going down too (real flags .89 and up; a slur or a repeat stroke .75 and under)
+TOUCH_TALL, TOUCH_ABOVE = 0.50, -0.35      # a mark that only touches the stem's left: no taller than this, and it does not go up past the tip
+AT_THE_EDGE = 0.10          # a tip this near the edge of the picture may go on past it
 LINE_SHARE = 0.75           # a stroke with this share of its rows on a staff or ledger line is the line
 FIRST = 1.45                # the first flag starts within this far of the tip
-TOPS_APART = 0.35           # two flags leave the stem at least this far apart
-CLEAR_MAX = 0.75            # ... with no more clear stem than this between them
+CLEAR_MAX = 0.75            # two flags have no more clear stem than this between them: more, and one of the stack was not read
 ROOT_MAX = 1.42             # one flag's root is no taller than this
-THICK_ROOT = 0.45           # a root this thick, standing in the stack and not followed, may be one more flag
-THICK_ROOT_SHORT = 0.3      # ... or this thick, where it was followed a little way out
-CROSSER_THIN = 0.4          # a stroke this thin, level with ink on the stem's other side, goes through the stem
+THICK_ROOT = 0.3            # a root this thick, standing in the stack and followed only a little way out, may be one more flag
 
 WHY_NONE = "nothing_leaves_the_stem"            # a positive reading: no flag
 WHY_ROOM = "no_room"                            # the head (or a beam's solid ink) stands at this end
@@ -81,9 +84,13 @@ WHY_NO_STEM = "no_stem_ink"
 WHY_CROSSES = "crosses_both_sides"              # what is at the tip goes through the stem: a slur, a slash, a letter
 WHY_PAST = "starts_past_the_tip"                # the first stroke starts too far from the tip to be a flag's
 WHY_UNRESOLVED = "unresolved"                   # strokes run together, or a thick root that could not be followed
-WHY_SPACING = "spacing"                         # strokes that do not stand as a stack of flags
+WHY_SPACING = "spacing"                         # strokes that do not stand as a stack of flags, or a root too tall to be one flag's
+WHY_TORN = "torn_at_a_staff_line"               # one stroke, seen only when it is carried through the staff line that tore it
+WHY_HIDDEN = "runs_into_other_ink"              # one stroke, its lower side lost in other ink: another flag could stand there
+WHY_TOUCHED = "a_mark_touches_the_stem"         # one stroke, and a short mark on the stem's other side
+WHY_EDGE = "tip_at_the_edge_of_the_picture"     # the stem goes to the edge of the crop: its tip, and what hangs there, may lie beyond
 #: at least one flag is there and the count is refused; the other refusals say nothing about a flag
-FLAG_SEEN = (WHY_UNRESOLVED, WHY_SPACING)
+FLAG_SEEN = (WHY_UNRESOLVED, WHY_SPACING, WHY_TORN, WHY_HIDDEN, WHY_TOUCHED)
 
 
 def _runs(v: Any) -> List[Tuple[int, int]]:
@@ -234,22 +241,13 @@ def _stop_at_the_head(ink: Any, kept: Any, s0: int, s1: int, sp: float, length: 
 def _follow(comp: Any, line: Any, s1: int, sp: float, through: bool = False) -> List[Tuple[List[Tuple[int, int, int]], Optional[int], bool]]:
     """Every stroke that leaves the stem's right side, followed outward column by column: `(columns, where its own reading ends, it met another)`."""
     W = comp.shape[1]
-    tmin, gmin = max(2, int(round(THIN * sp))), max(2, int(round(GAP * sp)))
-
-    def runs(x: int) -> List[Tuple[int, int]]:
-        out: List[Tuple[int, int]] = []
-        for a, b in _runs(comp[:, x]):
-            if out and a - out[-1][1] < gmin:
-                out[-1] = (out[-1][0], b)
-            else:
-                out.append((a, b))
-        return [q for q in out if q[1] - q[0] >= tmin]
+    tmin = max(2, int(round(THIN * sp)))
     chains: List[List[Tuple[int, int, int]]] = []
     live: List[int] = []
     cut: Dict[int, int] = {}
     met = set()
     for x in range(s1 + max(2, int(OUT_FROM * sp)), min(W - 1, s1 + int(OUT_TO * sp)) + 1):
-        here, nxt, taken = runs(x), [], {}
+        here, nxt, taken = [q for q in _runs(comp[:, x]) if q[1] - q[0] >= tmin], [], {}
         for ci in live:
             p = chains[ci][-1]
             q = [v for v in here if v[0] < p[2] and v[1] > p[1]]
@@ -286,6 +284,18 @@ def _fall(c: Sequence[Tuple[int, int, int]], sp: float) -> Optional[float]:
                 if q[0] - x >= SETTLED * sp and max(q[1] - a, q[2] - b) >= SETTLED * sp), default=None)
 
 
+def _wedge(c: Sequence[Tuple[int, int, int]], sp: float) -> bool:
+    """Its lower edge never goes down: a slur leaving the stem or meeting a staff line, where only the upper edge comes down to the rest."""
+    return max(q[2] for q in c) - c[0][2] < UNDERSIDE * sp
+
+
+def _upper_edge_falls(c: Sequence[Tuple[int, int, int]], sp: float) -> bool:
+    """A flag whose lower side has run into other ink (a line, a slur, a neighbour): its upper edge still falls away all the way out."""
+    out = c[-1][0] - c[0][0] + 1
+    return bool(out >= UPPER_OUT * sp and -.1 <= c[0][1] / sp - TOP <= FIRST and (c[-1][1] - c[0][1]) >= UPPER_FALL * out
+                and max(q[2] for q in c) - c[0][2] >= UPPER_UNDER * sp)
+
+
 def count(erased: Any, raw: Any, x0: float, x1: float, tip: float, into: float, sp: float, length: float) -> Dict[str, Any]:
     """The flags at one end of one stem. `erased` / `raw`: boolean ink (True = ink) with and without the staff lines, one frame. `x0`, `x1`: the stem's edges;
     `tip`: its free end's row; `into`: +1 where the tip is the TOP, -1 the bottom; `length`: the stem's length in spaces.
@@ -302,8 +312,11 @@ def count(erased: Any, raw: Any, x0: float, x1: float, tip: float, into: float, 
         # The line eraser can part a flag from its root where the two meet ON a line. Before "nothing leaves the stem" is said, look once more with the
         # stroke carried through the line; only a stroke that goes well out counts there (a stem's own swelling at a line never does).
         again = _look(ink, whole, s0, s1, sp, length, True)
-        if again["count"] == 1:
-            out = {**again, "second_look": True}
+        if again["count"] == 1 and again["strokes"][0][0] >= 0:
+            out = {**again, "count": None, "lo": 1, "hi": 2, "why": WHY_TORN}      # seen, not sure enough to be written plain
+    edge = tip if into > 0 else erased.shape[0] - tip
+    if out["count"] == 0 and edge <= AT_THE_EDGE * sp:
+        out.update(count=None, lo=1, hi=2, why=WHY_EDGE)
     return {**out, "tip_moved": round(moved, 2)}
 
 
@@ -333,10 +346,13 @@ def _look(ink: Any, whole: Any, s0: int, s1: int, sp: float, length: float, thro
 
     flags: List[Tuple[float, float, float, Optional[float]]] = []
     refused: List[Tuple[str, float, float, float, Optional[float]]] = []
+    hidden, weak = False, {}
     for c, cut, met in _follow(comp, line, s1, sp, through):
+        hidden = hidden or _upper_edge_falls(c, sp)
         if cut:
             c2 = c[:cut]
-            if met or (c[cut - 1][0] - c[0][0] + 1) >= .25 * sp or (len(c2) >= LONG_ENOUGH * sp and (_fall(c2, sp) or 0) >= FALL):
+            if met or (c[cut - 1][0] - c[0][0] + 1) >= .25 * sp or (len(c2) >= LONG_ENOUGH * sp and (_fall(c2, sp) or 0) >= FALL
+                                                                     and not _wedge(c2, sp)):
                 c = c2
         far, fall = (c[-1][0] - c[0][0] + 1) / sp, _fall(c, sp)
         on_line = np.concatenate([line[q[1]:q[2]] for q in c]).mean()
@@ -345,12 +361,20 @@ def _look(ink: Any, whole: Any, s0: int, s1: int, sp: float, length: float, thro
             refused.append(("beyond",) + d)                     # wholly above the free tip
         elif on_line >= LINE_SHARE:
             refused.append(("line",) + d)
-        elif far < (LONG_ENOUGH if not through else WELL_OUT):
+        elif far < (WELL_OUT if through else LONG_ENOUGH):
             refused.append(("stub",) + d)
-        elif fall is None or fall < FALL:
+        elif fall is None or fall < (STEEP if through else FALL):
             refused.append(("level_or_rising",) + d)
         else:
             flags.append(d)
+            if _wedge(c, sp):
+                weak[d] = "wedge"
+            elif not cut and far < GOES_OUT:
+                weak[d] = "stub"
+    if flags and all(d in weak for d in flags):
+        # nothing well formed stands here: a slur leaving the stem, its end, a swelling. In a stack with a well-formed flag the same shape is one more flag.
+        refused += [(weak[d],) + d for d in flags]
+        flags = []
     flags.sort()
 
     def shared(p: Sequence[float], q: Sequence[float]) -> float:
@@ -359,26 +383,29 @@ def _look(ink: Any, whole: Any, s0: int, s1: int, sp: float, length: float, thro
     other = comp[:, max(0, s0 - int(.32 * sp)):max(0, s0 - int(.12 * sp))]
     lit = other.mean(1) >= .6 if other.size else np.zeros(1, bool)
     left = [(a / sp - TOP, b / sp - TOP) for a, b in _runs(lit) if b - a >= .1 * sp and line[a:b].mean() < LINE_SHARE]
-    crossed = False
-    if flags:
-        flags = [d for i, d in enumerate(flags) if i == 0 or d[1] - d[0] > CROSSER_THIN
-                 or not any(shared(d, q) >= .5 * min(d[1] - d[0], q[1] - q[0]) for q in left)]
-        crossed = any(not (q[0] > flags[0][0] + .25 or q[1] <= 0)
-                      and not any(shared(d[1:3], q) >= -.35 for d in refused if d[0] in ("level_or_rising", "beyond")) for q in left)
+    crossed = bool(flags) and any(not (q[0] > flags[0][0] + .25 or q[1] <= 0)
+                                  and not any(shared(d[1:3], q) >= -.35 for d in refused if d[0] in ("level_or_rising", "beyond")) for q in left)
     out["strokes"], out["refused"], n = flags, refused, len(flags)
+    out["left"] = [(round(q[0], 2), round(q[1], 2)) for q in left]
     if not n:
-        out.update(count=0, lo=0, hi=0, why=WHY_NONE)
+        out.update(**(dict(why=WHY_HIDDEN) if hidden and not through else dict(count=0, lo=0, hi=0, why=WHY_NONE)))
     elif crossed:
-        out["why"] = WHY_CROSSES
+        # one flag, well formed, with one short mark on the stem's left (a slur's end, a dot): the flag is seen. A slash or a letter is taller, stands past
+        # the tip, or comes with level or rising strokes of its own.
+        touched = (n == 1 and flags[0][3] >= STEEP and flags[0][0] <= FIRST and flags[0][1] - flags[0][0] <= ROOT_MAX and len(left) == 1
+                   and left[0][1] - left[0][0] <= TOUCH_TALL and left[0][0] > TOUCH_ABOVE and not any(d[0] in ("level_or_rising", "wedge") for d in refused))
+        out["why"] = WHY_TOUCHED if touched else WHY_CROSSES
     elif flags[0][0] > FIRST:
         out["why"] = WHY_PAST
     elif any(q[0] < p[1] - .12 for p, q in zip(flags, flags[1:])):          # two strokes out of one root: two flags run together, or one split
-        out.update(why=WHY_UNRESOLVED, hi=min(n, MAX_FLAGS))
+        out.update(why=WHY_UNRESOLVED, lo=min(n - 1, MAX_FLAGS), hi=min(n, MAX_FLAGS))
     elif (n > MAX_FLAGS or any(d[1] - d[0] > ROOT_MAX for d in flags)
-          or any(q[0] - p[0] < TOPS_APART or q[0] - p[1] > CLEAR_MAX for p, q in zip(flags, flags[1:]))):
-        out.update(why=WHY_SPACING, hi=min(max(n, 2), MAX_FLAGS))
+          or any(q[0] - p[1] > CLEAR_MAX for p, q in zip(flags, flags[1:]))):
+        out.update(why=WHY_SPACING, lo=min(n, MAX_FLAGS), hi=min(n + 1, MAX_FLAGS))       # a flag of the stack was not read, or two are one root
     elif any(_may_be_a_flag(d, flags, left, shared) for d in refused):
-        out.update(why=WHY_UNRESOLVED, hi=min(n + 1, MAX_FLAGS))
+        # a level or rising stroke at the very tip is other ink on the stem (a letter): then any of the strokes may be its, and only one flag is sure
+        foreign = any(d[0] in ("level_or_rising", "wedge") and d[1] < flags[0][0] and _may_be_a_flag(d, flags, left, shared) for d in refused)
+        out.update(why=WHY_UNRESOLVED, lo=1 if foreign else n, hi=min(n + 1, MAX_FLAGS))
     else:
         out.update(count=n, lo=n, hi=n, why="counted")
     return out
@@ -402,7 +429,7 @@ def _may_be_a_flag(d: Tuple[Any, ...], flags: Sequence[Any], left: Sequence[Any]
     """A thick root standing in the stack that could not be followed out: one more flag, or not one -- the count is refused."""
     kind, a, b, far, _fall_ = d
     tall = b - a
-    return bool(kind != "line" and (tall >= THICK_ROOT or (tall >= THICK_ROOT_SHORT and far >= .09))
+    return bool(kind != "line" and tall >= THICK_ROOT and far >= .09
                 and flags[0][0] - 1.2 <= a <= flags[-1][0] + 1.6
                 and (a >= -.15 or (kind == "beyond" and b >= -.05))
                 and not any(shared((a, b), f) >= .8 * tall for f in flags)

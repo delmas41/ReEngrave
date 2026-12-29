@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 174 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 442 flag predicates; 34 record calls this map cannot resolve.
+Today: 174 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 443 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -176,7 +176,7 @@ The short line above or below the staff that names a far note's pitch.
 The vertical line on a head; up on the right, down on the left.
 
 - **found from**: ink, record
-- **readers** (GATHER): `gather.py:gather_cv_lines` [ink stem,vertical_run] runs; `gather.py:_stub_cv_lines` [record stem] runs; `gather.py:_observe_stem_tip_ink` [ink] runs; `gather.py:_emit_vertical_runs` [ink] runs; `page_stems.py:gather_page_stems` [ink] OFF by default; `page_stems.py:_cell_row_for` [ink] OFF by default; `gather.py:beam_stem_levels_for` [ink] runs
+- **readers** (GATHER): `gather.py:gather_cv_lines` [ink stem,vertical_run] runs; `gather.py:_stub_cv_lines` [record stem] runs; `gather.py:_observe_stem_tip_ink` [ink] runs; `gather.py:_observe_flag_strokes` [ink] OFF by default; `gather.py:_emit_vertical_runs` [ink] runs; `page_stems.py:gather_page_stems` [ink] OFF by default; `page_stems.py:_cell_row_for` [ink] OFF by default; `gather.py:beam_stem_levels_for` [ink] runs
 - **claims**: `stem` (stroke-owner tier 8 of 8, claim order 10 of 13 (stem_beam_flag)) a consumer: reads only ink no earlier claim took; off by default: `page_stems.py:gather_page_stems`
 - **hands on** (facts): `beam_stem_levels` (FILED-BUT-NEVER-READ), `head_stem`, `page_stem` (ONLY-BEHIND-AN-OFF-FLAG), `stem`, `stem_direction`, `stem_head_contact`, `stem_tip_ink`, `stem_value`, `vertical_run` (FILED-BUT-NEVER-READ)
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
@@ -187,7 +187,7 @@ The vertical line on a head; up on the right, down on the left.
 - **read by INFER** (3): `infer rule collapse_narrowed_by_bar`, `inferences.py:_is_guessed_length`, `inferences.py:_stemless_black_head`
 - **read by EXPORT** (8): `export.py:_half_note_heads_seen_again.stemmed`, `export.py:_kept_heads_seen_again`, `export.py:_kept_heads_seen_again.stem_of`, `export.py:_one_head_boxed_twice_by_pictures`, `export.py:_stem_boxes_by_cell`, `export.py:_stem_facts_of`, `export.py:claim_guess_of`, `export.py:no_stem_guess_of`
 - **written** (declared): `<stem>` direction; every note on one stem shares one value.
-- **flags on its readers' paths** (as the code resolves them today): `gather.stems_from_strokes_retires_scans()=OFF`, `page_pass.ledger_enabled()=ON`, `page_stems.enabled()=OFF`
+- **flags on its readers' paths** (as the code resolves them today): `flag_strokes.enabled()=OFF`, `gather.stems_from_strokes_retires_scans()=OFF`, `page_pass.ledger_enabled()=ON`, `page_stems.enabled()=OFF`
 - **open gaps** (3):
   - UNREAD: `beam_stem_levels` is filed and read by no stage
   - OFF_FLAG: `page_stem` is filed only by code off by default, and nothing reads it
@@ -205,7 +205,7 @@ The thick bar joining stems; each beam halves the value.
 - **read by GATHER** (2): `gather.py:gather_notehead_stem_cross_ink`, `page_beams.py:views_filed`
 - **read by ADJUDICATE** (12): `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/beam_piece_ink.py:refusal`, `adjudicators/notehead_precision.py:_beam_piece_refusal`, `adjudicators/rhythm.py:_bar_lengths_for`, `adjudicators/rhythm.py:_beam_state`, `adjudicators/rhythm.py:_direction_from_a_beam_mate`, `adjudicators/rhythm.py:_rest_own_voice_split`, `adjudicators/rhythm.py:_stroke_views` +4 more
 - **read by EVALUATE** (17): `consequences.py:_bar_total_excluding`, `consequences.py:_chord_duration_also_reads`, `consequences.py:_dot_rows_used`, `consequences.py:_group_length`, `consequences.py:_no_dot_also_reads`, `consequences.py:_read_duration`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stem_value_also_reads` +9 more
-- **read by INFER** (13): `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_either_length_guesses`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_refusal_left_in_bar`, `inferences.py:_two_length_guesses_2597` +5 more
+- **read by INFER** (14): `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_either_length_guesses`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_refusal_left_in_bar`, `inferences.py:_two_length_guesses_2597` +6 more
 - **read by EXPORT** (9): `export.py:_adjudicated_duration_detail`, `export.py:_own_voice_2257`, `export.py:_place_dot_role_marks`, `export.py:_place_notes`, `export.py:_resting_players_whole_bar`, `export.py:_unattached_dot_fate`, `export.py:guess_of`, `export.py:head_ink_guess_of` +1 more
 - **read by tools** (1): `red_bar_reasons.py:classify.verdict_of`
 - **written** (declared): `<beam>` groups (2.319: notes whose stems hang on the same beam ink of the one beam count) and the note values; a note the count cannot settle is narrowed and marked.
@@ -227,7 +227,7 @@ The hook on a lone stem; each hook halves the value.
 - **decided by** (ADJUDICATE): `adjudicate_duration` -> `duration`; `adjudicate_flag_is_not_a_flag` -> `flag_is_not_a_flag`
 - **read by ADJUDICATE** (10): `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/rhythm.py:_attached_flags`, `adjudicators/rhythm.py:_bar_lengths_for`, `adjudicators/rhythm.py:_flags_on_ink_stem`, `adjudicators/rhythm.py:_flags_on_reach_stem`, `adjudicators/rhythm.py:_rest_own_voice_split`, `adjudicators/rhythm.py:_sum_beats`, `adjudicators/stem_value.py:_member_of` +2 more
 - **read by EVALUATE** (17): `consequences.py:_bar_total_excluding`, `consequences.py:_chord_duration_also_reads`, `consequences.py:_dot_rows_used`, `consequences.py:_group_length`, `consequences.py:_no_dot_also_reads`, `consequences.py:_read_duration`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stem_value_also_reads` +9 more
-- **read by INFER** (13): `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_either_length_guesses`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_refusal_left_in_bar`, `inferences.py:_two_length_guesses_2597` +5 more
+- **read by INFER** (14): `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_either_length_guesses`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_refusal_left_in_bar`, `inferences.py:_two_length_guesses_2597` +6 more
 - **read by EXPORT** (9): `export.py:_adjudicated_duration_detail`, `export.py:_own_voice_2257`, `export.py:_place_dot_role_marks`, `export.py:_place_notes`, `export.py:_resting_players_whole_bar`, `export.py:_unattached_dot_fate`, `export.py:guess_of`, `export.py:head_ink_guess_of` +1 more
 - **read by tools** (1): `red_bar_reasons.py:classify.verdict_of`
 - **written** (declared): the note value (an eighth or shorter); a flagged note is never put in a beam group.
@@ -967,7 +967,7 @@ Which edition and movement this is; scanned or engraved.
 - `duration` declared in `wants` (not a read): `adjudicate_head_stem`, `adjudicate_meter`, `adjudicate_stem_value`, `adjudicate_unison_voices`, `adjudicate_voices`
 - `duration` read by ADJUDICATE: `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/rhythm.py:_bar_lengths_for`, `adjudicators/rhythm.py:_rest_own_voice_split`, `adjudicators/rhythm.py:_sum_beats`, `adjudicators/stem_value.py:_member_of`, `adjudicators/stem_value.py:_stem_of_a_second`, `adjudicators/unison_two.py:adjudicate_unison_voices`
 - `duration` read by EVALUATE: `consequences.py:_bar_total_excluding`, `consequences.py:_chord_duration_also_reads`, `consequences.py:_dot_rows_used`, `consequences.py:_group_length`, `consequences.py:_no_dot_also_reads`, `consequences.py:_read_duration`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stem_value_also_reads`, `consequences.py:_white_guess_settled_by_the_stem`, `consequences.py:no_dot_on_a_note_that_fills_the_bar`, `consequences.py:reconcile_chord_duration`, `consequences.py:reconcile_duration`, `consequences.py:share_stem_value`, `consequences.py:size_head_ink_rest`, `consequences.py:size_measure_rest`, `consequences.py:size_reinstated_rest`, `consequences.py:size_unboxed_rest`
-- `duration` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_either_length_guesses`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_refusal_left_in_bar`, `inferences.py:_two_length_guesses_2597`, `inferences.py:_walk`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline`, `inferences.py:solve_bare_stem_bar`, `inferences.py:two_lengths_decline`
+- `duration` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_either_length_guesses`, `inferences.py:_event_beats`, `inferences.py:_missed_dot_guesses`, `inferences.py:_refusal_left_in_bar`, `inferences.py:_two_length_guesses_2597`, `inferences.py:_walk`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline`, `inferences.py:solve_bare_stem_bar`, `inferences.py:two_lengths_decline`, `inferences.py:write_fewest_flags_seen`
 - `duration` read by EXPORT: `export.py:_adjudicated_duration_detail`, `export.py:_own_voice_2257`, `export.py:_place_dot_role_marks`, `export.py:_place_notes`, `export.py:_resting_players_whole_bar`, `export.py:_unattached_dot_fate`, `export.py:guess_of`, `export.py:head_ink_guess_of`, `export.py:no_stem_guess_of`
 - `duration` read by tools: `red_bar_reasons.py:classify.verdict_of`
 - `duration` read only OFF by default: `consequences.py:_left_the_bar`
@@ -2090,10 +2090,11 @@ Which edition and movement this is; scanned or engraved.
 ### `stem_tip_ink` (Q.STEM_TIP_INK) -- LIVE
 
 - `stem_tip_ink` filed by: GATHER `gather.py:_observe_stem_tip_ink`
-- `stem_tip_ink` abstained by (not a producer): `gather.py:_observe_stem_tip_ink`
-- `stem_tip_ink` declared in `wants` (not a read): `adjudicate_duration`
+- `stem_tip_ink` filed OFF by default: `gather.py:_observe_flag_strokes` (called only from gather.py:_observe_stem_tip_ink where if _FS.enabled() is False by default)
+- `stem_tip_ink` abstained by (not a producer): `gather.py:_observe_flag_strokes`, `gather.py:_observe_stem_tip_ink`
+- `stem_tip_ink` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_unison_voices`
 - `stem_tip_ink` read by ADJUDICATE: `adjudicators/rhythm.py:_page_one_hook_flag_length`, `adjudicators/rhythm.py:_tips_honouring_claims`
-- `stem_tip_ink` read only OFF by default: `adjudicators/rhythm.py:_tip_abs`, `adjudicators/rhythm.py:_tip_obs`
+- `stem_tip_ink` read only OFF by default: `adjudicators/rhythm.py:_tip_abs`, `adjudicators/rhythm.py:_tip_obs`, `adjudicators/rhythm.py:flags_by_ink`
 - `stem_tip_ink` belongs to: `--mark stem`
 
 ### `stem_value` (Q.STEM_VALUE) -- LIVE

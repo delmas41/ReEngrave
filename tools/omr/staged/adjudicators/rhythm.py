@@ -304,7 +304,7 @@ _HOLLOW_BAND = {"raw.center": (HEAD_RAW_CENTER_FLOOR, HEAD_FILL_HOLLOW_CENTER_MA
 HEAD_BOX_MIN_SPACES = 0.9
 HEAD_BOX_MAX_WIDTH_SPACES = 1.9
 TIP_UNREAD_REASONS = ("crosses_both_sides", "no_room", "ink_not_flag_shaped", "runs_on", "ink_past_the_tip", "occupied", "head_at_this_end",
-                      "starts_past_the_tip")      # the last word: ROADMAP 2.714, `flag_strokes`
+                      "starts_past_the_tip", "tip_at_the_edge_of_the_picture")      # the last two: ROADMAP 2.714, `flag_strokes`
 
 
 def _hollow_readings(ink_detail: Dict[str, Any], gap_min: float = HEAD_FILL_HOLLOW_RING_GAP_MIN) -> int:

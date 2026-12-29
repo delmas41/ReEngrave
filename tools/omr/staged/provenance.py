@@ -174,8 +174,8 @@ REGISTRY: Tuple[Entry, ...] = (
           note="`flag`: the count came from a flag (the flag entry answers); `reader_declined`: no beam reader answered"),
     Entry("flag", "a note's flag",
           "rhythm.adjudicate_duration (_attached_flags by box tolerance, _flags_on_ink_stem, _flag_from_its_ink_at_joined_stem)",
-          "duration", "detail.flags_attached / flag_on_ink_stem / flag_read_from_its_ink",
-          {"flags_attached": BOX, "flag_on_ink_stem": BOTH, "flag_read_from_its_ink": INK}, "said", "box",
+          "duration", "detail.flags_attached / flag_on_ink_stem / flag_read_from_its_ink / flags_by_ink (2.714, default OFF)",
+          {"flags_attached": BOX, "flag_on_ink_stem": BOTH, "flag_read_from_its_ink": INK, "flags_counted_by_ink": INK, "flag_seen_not_counted": BOTH}, "said", "box",
           note="a flag box joined to the stem within a pixel tolerance is a box answer; on an ink stem the box's class still sets the level"),
     Entry("length", "a note's length (its kind, beams or flag, together)", "rhythm.adjudicate_duration", "duration",
           "the weakest of head_kind, beam_count and flag", {}, "partly", None,
@@ -312,6 +312,8 @@ def head_kind_word(detail: Mapping[str, Any]) -> Optional[str]:
 def flag_word(detail: Mapping[str, Any]) -> Optional[str]:
     if detail.get("flag_read_from_its_ink"):
         return "flag_read_from_its_ink"
+    if isinstance(detail.get("flags_by_ink"), dict):          # ROADMAP 2.714: the count is the ink's or it is not a count
+        return "flags_counted_by_ink" if detail["flags_by_ink"].get("counted") is not None else "flag_seen_not_counted"
     if detail.get("flag_on_ink_stem"):
         return "flag_on_ink_stem"
     if int(detail.get("flags_attached") or 0) > 0:
