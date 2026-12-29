@@ -550,6 +550,9 @@ NOT_A_STAGE = frozenset({
     "chord_tie_pair.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",
+    # ROADMAP 2.698. A hairpin read as two strokes meeting at a point (switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, built OFF; ON it replaces the one-piece
+    # reader): pure readers called from `gather.gather_wedge_boxes`, whose rows (`Q.WEDGE_BOX`) carry what they read; files no row of its own.
+    "hairpin_strokes.py",
     # ROADMAP 2.188. The shared lane report: replays a saved record OFF vs ON and counts the exported file; runs no stage of
     # its own, files no row, decides nothing.
     "lane_report.py",

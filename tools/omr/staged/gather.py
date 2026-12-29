@@ -6058,11 +6058,26 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
         reach_on = _hairpin_reach.enabled()
         _beam_refused: list = []
         _one_stroke: list = []          # ROADMAP 2.366 (a), flag OMR_HAIRPIN_TWO_ARMS (OFF: stays empty, the call is unchanged)
-        found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
-                                no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
-                                two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
-                                straight_arms=_hairpin_reach.straight_arms_enabled(),   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
-                                reach_iso_without_points=_hairpin_reach.reach_isolated_without_point_marks_enabled())   # ROADMAP 2.589 (flag OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS, ON)
+        # ROADMAP 2.698 (switch OMR_HAIRPIN_READ_BY_TWO_STROKES, built OFF): a hairpin is two thin straight lines meeting at a point, read
+        # from its strokes, so one touched by a slur, a beam, a stem, a barline or the next hairpin is still read. ON it REPLACES the
+        # one-piece reader: `detect_hairpins` is not called, so none of its passes runs (OMR_HAIRPIN_REACH's reach pass, OMR_HAIRPIN_NOT_A_BEAM,
+        # OMR_HAIRPIN_TWO_ARMS, OMR_HAIRPIN_STRAIGHT_ARMS, OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS) and none of its refusals is filed;
+        # the strokes reader files its own (a find with a stem at both ends, as the old not-a-beam refusal). OFF the call is unchanged.
+        from . import hairpin_strokes as _hairpin_strokes
+        _short_ids: set = set()
+        if _hairpin_strokes.enabled():
+            _short_wedges: list = []
+            found = _hairpin_strokes.read_page(page_ink, blanked, staff_rows, refused=_beam_refused, short=_short_wedges)
+            # an accent or a very short hairpin, never read as either: filed as seen (no ink claimed, no `reach`), its anchor abstains
+            # `one_note_wedge` and the page keeps its red mark (CLAUDE.md [4.2])
+            _short_ids = {id(h) for h in _short_wedges}
+            found = found + _short_wedges
+        else:
+            found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
+                                    no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
+                                    two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
+                                    straight_arms=_hairpin_reach.straight_arms_enabled(),   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
+                                    reach_iso_without_points=_hairpin_reach.reach_isolated_without_point_marks_enabled())   # ROADMAP 2.589 (flag OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS, ON)
     except Exception as exc:                                  # noqa: BLE001
         for st_key in sorted(bands):
             log.abstain(Subject.from_key(st_key), Q.WEDGE_BOX,
@@ -6127,7 +6142,8 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
                     open_spaces=float(h.open_spaces),
                     outline_rms_spaces=float(h.outline_rms_spaces),
                     page_staff_index=int(h.staff_index),
-                    **({"reach": True} if reach_on else {}))
+                    **({"under_the_floor": True} if id(h) in _short_ids else {"reach": True} if reach_on else {}),
+                    **_hairpin_strokes.row_detail(h))      # ROADMAP 2.698: {} for a piece-of-ink read (OFF: always {})
 
     for page_st, (key, _band) in sorted(by_page_index.items()):
         if per_staff.get(page_st):
@@ -17175,9 +17191,15 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
 
     ROADMAP 2.378 stage 6m: a wedge met by two staves' cells is filed as two rows (one per staff's cell crop); its page strokes are named on ONE of them (`hairpin_page_ink_fields`)."""
     from . import hairpin_reach as HR
+    from . import hairpin_strokes as _HS
     counts = {"hairpins": 0, "rows": 0, "strokes": 0, "no_stroke": 0, "no_map_cells": 0}
     if not HR.enabled() or not stroke_cells:
         return counts
+    # ROADMAP 2.698 round 4 (with OMR_HAIRPIN_READ_BY_TWO_STROKES only; OFF the claim is exactly today's): a stroke holding ink off the arms
+    # that is another mark's (`hairpin_strokes.other_mark_piece`: a beam, a slur, a word the arm touches) is marked, never taken
+    refuse_others = _HS.claim_refuses_other_marks()
+    if refuse_others:
+        counts.update(shared_with_other_mark=0, hairpins_all_strokes_shared=0)
     page_ink_on = hairpin_page_ink_enabled()                  # ROADMAP 2.378 stage 6k
     staff_above_on = HR.staff_above_enabled()                 # ROADMAP 2.378 stage 6n
     if staff_above_on:
@@ -17199,7 +17221,7 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
             if r.reader != READERS.CV_HAIRPINS or not d.get("reach") or not (isinstance(bb, (list, tuple)) and len(bb) == 4):
                 continue
             counts["hairpins"] += 1
-            segs = HR.arms(r.value, bb)
+            segs = HR.arms(r.value, bb, d)
             band = HR.band_px(d.get("staff_spacing_px") or 0.0)
             per_staff: Dict[Tuple[int, int, int], List[List[int]]] = {}
             shares: Dict[Tuple[int, int, int], List[float]] = {}
@@ -17225,7 +17247,15 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
                     if mark_boxes is None:
                         mark_boxes = _arc_mark_boxes_page(detections, by_cell)
                     near = [(k, b_) for k, b_ in mark_boxes.get(p, ()) if b_[0] <= cb[2] and b_[2] >= cb[0] and b_[1] <= cb[3] and b_[3] >= cb[1]]
-                    px_res = _AC.claim_pixels_on(res, cb, float(up), HR.on_arms_fn(segs, bb, band), near, HR.ON_ARMS_SHARE_MIN)
+                    refuse = None
+                    if refuse_others:
+                        def refuse(i, _res=res, _cb=cb, _up=float(up)):
+                            m_, x0_, y0_ = _res.masks[i]
+                            got_ = _HS.other_mark_piece(m_, x0_, y0_, _res.scale, _cb, _up, segs, float(d.get("staff_spacing_px") or 0.0))
+                            return dict(got_, why="ink_off_the_arms") if got_ else None
+                    px_res = _AC.claim_pixels_on(res, cb, float(up), HR.on_arms_fn(segs, bb, band), near, HR.ON_ARMS_SHARE_MIN, refuse=refuse)
+                    if refuse_others:
+                        counts["shared_with_other_mark"] += sum(1 for cr in px_res["crossings"] if cr["box"] == "ink_off_the_arms")
                     got_c = px_res["claimed"]
                     for kk in ("own_px", "crossing_own_px", "claimed_px", "claimed_px_in_marks"):
                         px_tot.setdefault(ck[:3], {})[kk] = px_tot.setdefault(ck[:3], {}).get(kk, 0) + int(px_res[kk])
@@ -17233,12 +17263,33 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
                         crossings.setdefault(ck[:3], []).append([ck[3], cr["stroke"], cr["own_px"], cr["box"], cr["box_share"], cr["box_on_line"]])
                 else:
                     got_c = HR.claim_strokes(res, cb, float(up), segs, bb, band)
+                    if refuse_others:
+                        kept = []
+                        for i, sh in got_c:
+                            m_, x0_, y0_ = res.masks[i]
+                            got_ = _HS.other_mark_piece(m_, x0_, y0_, res.scale, cb, float(up), segs, float(d.get("staff_spacing_px") or 0.0))
+                            if got_:
+                                counts["shared_with_other_mark"] += 1
+                                crossings.setdefault(ck[:3], []).append([ck[3], i, None, "ink_off_the_arms", got_["long_sp"], got_["thick_sp"]])
+                            else:
+                                kept.append((i, sh))
+                        got_c = kept
                 for i, sh in got_c:
                     per_staff.setdefault(ck[:3], []).append([ck[3], i])
                     shares.setdefault(ck[:3], []).append(sh)
             if not per_staff:
                 counts["no_stroke"] += 1
                 ws = r.subject
+                shared = [cr for v in crossings.values() for cr in v if cr[3] == "ink_off_the_arms"] if refuse_others else []
+                if shared:
+                    # ROADMAP 2.698 round 4: every stroke along the arms is shared with another mark: the hairpin is still read and written
+                    # (its `Q.WEDGE_BOX` row); its claim abstains, naming the shared strokes (CLAUDE.md [4.2]: nothing seen is dropped)
+                    counts["hairpins_all_strokes_shared"] += 1
+                    log.abstain(R.staff(ws.page, ws.system, ws.staff), Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame="page",
+                                reason=ABSTAIN.NO_INK, owner=HR.OWNER, unit="ink", why="arms_share_every_stroke_with_another_mark",
+                                source="wedge_box", owner_row=r.id, owner_glyph=ws.to_key(),
+                                crossings={"%d/%d/%d" % h: v for h, v in sorted(crossings.items())})
+                    continue
                 log.abstain(R.staff(ws.page, ws.system, ws.staff), Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame="page",
                             reason=ABSTAIN.NO_INK, owner=HR.OWNER, unit="ink", why="arms_run_along_no_filed_stroke", source="wedge_box",
                             owner_row=r.id, owner_glyph=ws.to_key())

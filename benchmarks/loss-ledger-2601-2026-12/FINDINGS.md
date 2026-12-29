@@ -12033,3 +12033,193 @@ and its note's length could differ. After the last read one more line changed, i
 and files it, but in the file the "a 2" stands at the bar's start. The scorer matches a word by bar, so it cannot see this.
 **LEFTOVERS BY CAUSE** (to the ledger): "a 2" read and given to the staff above (Oboe 78, 352); the page-heading claim holds an "a 2" over the top staff (Brahms p9, 10, 16, 18, 19, 24); a dynamic's letter box holds the "2" (p10, 11, 13, 19, 24, 25, 26);
 a false head on an "ff" (p3); no mold where a score has fewer than three clean copies (Litolff); words and dynamics written at the head of the bar, not on their note (EXPORT, every word).
+
+## LANE 2.698, ROUND 4 (filed 2026-12-28) -- THE HAIRPIN CLAIM NEVER TAKES ANOTHER MARK'S INK: FLUTE 8'S EIGHTHS COME BACK, THE SIX GAINS STAY
+
+Opus, isolated worktree; branch `lane-2698-hairpin` (`OMR_HAIRPIN_READ_BY_TWO_STROKES`, OFF). Scratch
+`/private/tmp/claude-501/s/939606582134/scratchpad/hp2698r4/`. Counts are the lane's.
+- CAUSE: the hairpin claim (`arc_claim.claim_pixels_on`, STAGED) takes a cell stroke WHOLE once half its pixels lie along the arms. At
+  Brahms p1 Flute 8 the new crescendo's arms are ONE stroke with the third eighth group's beam and a long slur under it (stroke 40,
+  on-arm share 0.56); the hairpin took all of it, and 2.365 releases a beam stroke from every claimant except a hairpin trace, so the
+  beam level fell to 0 and six eighths were written quarters. The round-3 readout's "8,702 beam px taken" are NOT this beam: they are
+  hairpin arms at three other places the detector had boxed as beams (still held in round 4, correctly); Flute 8's beam was a refused
+  claim in unset, so no kind counted it. PROCESS LESSON: a pixel count by kind misses ink whose owner was refused -- trace the stroke
+  that carries the lost value, not the kind totals.
+- RULE: a hairpin's arm is a thin line opening from a point; a stroke is the hairpin's only when its ink lies along the arms. NEVER take
+  a stroke that also carries a piece off the arms half a space long or more (a beam, a slur, a word the arm touches): it is filed as a
+  crossing, marked, never taken. Read from the stroke's own ink (distance to the arm lines, the off-arm piece's length and thickness),
+  never a box. Measured on every claimed stroke of Brahms p1/p4, Litolff p8, Novello p8 (277): four carry an off-arm piece >= 0.75 sp
+  (Flute 8, Viola 15 slur, Clarinet 73 slurs x2); every other <= 0.25 sp (arm ends).
+- OFFLINE (round-3 ON record, claim rows re-made by the tree's code, rule off reproduces them row for row): Brahms p1 hairpin pixels
+  taken from a beam or arc reader: beam block at Flute 8 2,946 -> 0; arc 1,202 -> 1,087 (the remainder is the arms of Viola 15-16's
+  `<>` above "cresc.", not a slur -- crop arc_taken_r4.png). p4: beam 2,610 -> 0, arc 3,533 -> 0. Litolff p8, Novello p8 unchanged.
+  Re-adjudicated and exported vs round-3 unset: p1 right -> wrong 0 (was 9), right -> gone 1 (Viola 16 "cresc.", was 5), unwritten ->
+  right 6 (kept); p4 right -> wrong 1 (Clarinet 73 hairpin, printed; still a question for Sean -- the rule leaves the hairpin and
+  takes none of its slur ink). Judged values: right -> marked 0 (round 3: 1, Flute 8 eighth). Control: the unmodified ON record
+  re-adjudicates byte-identical to round 3's ON file.
+- VIOLA 16 "cresc." (its own cause, not the claim): ON reads a second hairpin (a dim mouth-to-mouth with the crescendo) above the word
+  and the OCR mask erases both arms; with that, surya's line reader returns no line for the word (unset: surya-lines "cresc"; ON:
+  only crop reads "CTESC." rejected by the lexicon). The letters are untouched in both arms (viola16.png). For the loss ledger:
+  first cause the word's line detection after an erase, not hairpin ink.
+- TESTS: 259 symbol tests unset and ON (hairpin, arc claim, page claims, registry, flags, staged.check); 5 new real-pixel tests (the
+  Flute 8 control is claimed without the rule and refused with it). `staged.check` 254 ON and unset. judged_claims Brahms 8 agree / 0
+  contradict both arms.
+- REAL READ (one GATHER, Brahms pages 0,1, ON, tree eee27e79c, 13.0 GB; scored as round 3's runner did against round 3's unset
+  bra014 file): p1 right -> wrong 0 (round 3: 9), right -> gone 1 (Viola 16 "cresc.", above; round 3: 5), wrong -> right 0,
+  unwritten -> right 6 (Flute 8, Viola 8, Violin 12 crescendos; Viola 15, Violin 16, Violin 18 diminuendos), p1 blue 51 -> 51;
+  same moves as the offline arm. Flute 8's claim is filed `arms_share_every_stroke_with_another_mark` (stroke 40, 21.6 sp off the
+  arms). Judged answers: right -> wrong 0, right -> marked 0 (the 7 "other changes" are page-4 answers this read does not hold). Whole
+  file red 11 -> 6 and the lost clef/key/meter/rests (page-less) are the base's page-4 movement start, not p1: not comparable.
+
+## LANE 2.698, PRE-LANDING CHECK (filed 2026-12-28) -- NOT READY: ON BRAHMS P5 THE SWITCH LOSES A CONFIRMED CRESCENDO AND WRITES A HAIRPIN SEAN SAYS IS NOT THERE
+
+(STAGED, `OMR_HAIRPIN_READ_BY_TWO_STROKES`, still OFF. No rule added, no reader code changed; the lane stopped here, as briefed.)
+
+**Cause and process lesson.** The rules were set on Brahms p1 and read on p0/p1 only. On the other pages printed hairpins tilt with the
+music, run long and thin, or stand between facing slurs. Lesson: replay a page-wide GATHER reader alone on every page (about 25 s a page)
+before its first full read; that replay found every fault below.
+
+**What decides it: Brahms p5, whole page re-decided, unset -> ON, same tree** (night 12-26 rows; scorer after 3c8f4149b, `_carries`):
+- right -> gone: Bassoon 82 crescendo (to 83). Sean: hairpin-cresc.
+- right -> wrong: Oboe 90, a diminuendo written. Sean: none there.
+- unwritten -> wrong: Clarinet 82, a diminuendo written. Sean: hairpin-cresc.
+- gains 0. Judged answers: no moves. Staccato: 182 same, 4 wrong -> wrong, no moves. Red bars 57 -> 57, blue 383 -> 383. Three red
+  "hairpin unread" marks go (they stood at accents, not hairpins).
+Sean's yes covers Brahms p1 Viola 16 "cresc." only; neither break is covered.
+
+**First causes** (`read_band` replayed line by line on the page's own ink):
+- Bassoon 82: refused by "each arm seen apart for half of where the arms stand apart" (`ARMS_HALF_OF_APART`). The arms run together for a
+  third of the hairpin; the lines fitted to the rest meet far left of the printed point, so the length asked for is too long.
+- Clarinet 82: a joined arm is paired with ONE OF ITS OWN PIECES (`KEEP_JOIN_PARTS_MAX` offers both), so one stroke is both arms, against
+  the rule's own never. The real crescendo is refused by the ink-at-the-point share.
+- Oboe 90: two slurs bending toward each other are cut into straight halves and pass the mouth-to-mouth corner rule.
+
+**Litolff p2, whole page re-decided:** the written file differs in one place. The red "hairpin unread" at Horns 62 goes and nothing
+replaces it; Sean confirmed a decrescendo there. The reader never offers it (2.1 spaces, under the 3-space floor) and files no refusal. The scorers call
+it wrong -> wrong; it is a seen mark dropped silently, against CLAUDE.md [4.2]. Truth and judged answers: no moves.
+
+**Every page of both movements, the hairpin read alone** (43 pages, merged tree; unset equals the night's rows except one refusal row on
+Brahms p18). Same 545, added 112, moved 17, removed 26. OUR look at a crop of each, not Sean's:
+- added 112: 96 printed hairpins, 16 not (slurs or ties): Brahms p2 x3, p5 x2, p11, p13, p14, p15, p18, p25 x2; Litolff p10, p14 x3.
+- removed 26: 14 PRINTED hairpins, 12 rightly gone (8 accents, 4 other ink).
+- moved 17: at least two turn a printed hairpin into the other kind from a slur (Brahms p21 Oboe staff cell 6, and system 1 staff 2
+  cell 9); two on p21 are cut short at a barline.
+- the 14 by first cause: tilted with the music 6 (p6 x2, p26 x4: the 8-degree or the near-level test); arms not apart for half 4
+  (p5, p7, p8, p19); an arm running past the computed point 2 (p13); ink at the point under 80%, 1 (p22); under three spaces 1 (Litolff p2).
+- p19 is a second confirmed loss in waiting: Oboe 359 diminuendo (Sean: hairpin-dim) is not read ON. A file saved by lane 2.710 on an
+  older tree writes it; p19 was not re-decided here.
+
+**Brahms p1 and p4, saved files re-scored with the fixed scorer:** as before. p1 real read (round 4 code): six hairpin gains, right -> gone 1
+(Viola 16 "cresc."), right -> wrong 0. p4 offline: one gain (Clarinet 73). Staccato: 14 (p1) and 191 (p4) same, no moves; those files
+hold no `<staccatissimo/>`, so the old fault hid nothing in them.
+
+**Whose ink changes hands.** Hairpin claims per page: strokes newly taken / let go p1 17/5, p2 60/0, p5 8/14, p14 19/3, p16 66/1, p19 31/7,
+p25 71/1, p26 64/6. Beams, slurs and word crops were replayed on Brahms p1 only: no beam or slur reading changes, one word crop is added
+under the Viola staff at bar 8.
+
+**The merge.** `gather.py` merged without conflict and the call order is main's: hairpins are read and claimed, then the header, then
+direction words, then 2.694's dynamics (`gather_page_claims`). [3.4]'s plan puts words and dynamics BEFORE hairpins; that difference is
+main's accepted gap and is unchanged (`claim_order.check()` empty). 2.707 is not on main (run 14 refused it) and is not merged.
+
+**Old reader.** ON replaces `detect_hairpins` in `gather_wedge_boxes`: none of its passes runs and none of its refusals is filed. At a
+landing that call and its STAGED passes stay only behind the OFF switch, to be removed after. `hairpin_reach` stays (the new reader's claims use
+it), `hairpin_detection` stays (frozen LEGACY, and the band, point-mark and stem-join helpers), and the detector's own boxes are still filed.
+
+**Tests.** Symbol, flag and registry set: ON 583 passed; unset 580 passed, 3 failed on the stale `docs/ink-rules.md`, which passes
+since it was regenerated (the whole unset set was not re-run). `staged.check` 254 open, both ways. After the scorer merge the bar-truth and
+ink-rules tests pass both ways.
+
+**Not checked.** No real read was made: Brahms p1 on the merged tree was not re-read. Truth and judged answers were scored after a
+re-decide on Litolff p2 and Brahms p5 only; p14, p19, p25 and the other changed pages were not re-decided. The p5 re-decide swaps in the hairpin
+rows and claims only, not beams, slurs or words. Words were not re-read (the OCR server gave no answer).
+
+## LANE 2.698, ROUND 5 (filed 2026-12-28) -- every named fault read right; the real gather of Brahms p1 and p5 loses only the word Sean accepted
+
+(STAGED, GATHER page-wide pass, `hairpin_strokes.read_band`; switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, still OFF.)
+
+**Cause.** Round 4 never asked whether the two arms are SEEN from the mouth to the point. It asked four substitutes: apart for half the
+length, ink at the point at 80%, nearly level, and nearest to level of two reads. Each substitute refused some printed hairpins and let some
+slurs in. One question replaces them, and most of the named faults go with it.
+
+**Process lesson.** Replaying the reader alone on all 43 saved pages takes 20 seconds. With that, each rule was removed one at a time over a
+list of every hairpin on both movements, so a rule that only moved the fault elsewhere showed at once. Build that list before the first rule.
+
+**The rules, each as a musician says it, with its never** (constants of the same names in `hairpin_strokes.py`)
+1. *A stroke is one arm, never both* (`ONE_STROKE_ONE_ARM`).
+2. *A hairpin's arms are straight; a slur bends* (`BOW_SHARE_OF_PEN`, `BOW_SHARE_OF_LENGTH`): never an arm that bends more than a third of
+   its own thickness and a hundredth of its length, measured on the whole line it goes on into, not on the cut half. Never two lines that
+   both go on past the mouth bending and still parting (`CURVES_ON`: two crossing slurs).
+3. *A hairpin may tilt with the music*: the arms are judged by each other. The only limit left is 20 degrees (`AXIS_MAX_DEG`); the steepest
+   printed one lies at 10.
+4. *The hairpin is seen from its mouth to its point* (`WHOLE_SHARE`, three quarters of the columns): each arm's own thin ink, or one stroke
+   no thicker than both. Stems, barlines, blots and ink taken away with a neighbour's box are neither ink nor paper. Never two lines whose
+   ink stops before they meet (`TIP_MEET_SP`).
+5. *The kind comes from its own two arms*: of two readings that want the same ink, the one more of whose length is seen (`SEEN_WINS`).
+6. *An arm's own ink taken with a letter's box is given back* (`GIVE_BACK`). This is Litolff p2 Horns 62: the boxes of `f` and `p` had cut a
+   three-space diminuendo to two. Its lines run 3.04 spaces and close at half an accent's angle, so it passes the ordinary floor.
+7. *Nothing seen is dropped*: a wedge under three spaces that no accent box holds is filed (`under_the_floor`), claims no ink, and its anchor
+   abstains `one_note_wedge`, so it stays red. Never a wedge taller than an accent, never the rim of a half note beside its ledger line.
+The nevers 1, 2, 5 and "ends at the point" rest on Sean's words for a hairpin (11-27). The shares are tuned on these two publishers;
+Novello p4, p5 and p8 (no truth) read the same 47 hairpins in round 4 and round 5; 2 short wedges are filed red at p8.
+
+**Length against accent.** Measured to where the lines meet, the 27 unboxed accents run 1.9 to 2.2 spaces and close by .42 to .54 (rise over
+run); every hairpin read runs 3.04 or more and closes by .35 or less. One short crescendo (Brahms p2 staff 14, 2.7 spaces, our look) falls
+between and stays red. The accents the detector boxed are not in this count: their ink is taken away before the reader looks.
+
+**The 43 pages, reader alone** (night rows, unset arm equal to the night row for row; OUR look, not Sean's)
+
+| | round 4 | round 5 |
+|---|---|---|
+| added | 112, of which 16 slurs or ties | 110, none a slur; and 21 short wedges filed red |
+| moved | 17, at least 2 into the other kind | 10, none into the other kind; and 1 short wedge |
+| removed | 26, of which 14 printed hairpins | 4, none a hairpin (an `ff`, ledger lines, a slur, an accent whose boxes the detector has) |
+
+Against our list of 687 printed hairpins: right 683, an end off by more than half a space 3, wrong kind 0, not read 1 (Brahms p19 staff 2,
+x 1812: the upper arm lies on the staff line). Round 4 on the same list: right 641, ends 15, wrong kind 4, not read 23, false 14.
+
+**Each rule taken away, on the final code** (right / ends / wrong kind / not read / invented): all rules 683/3/0/1/0; without the
+seen-whole share 666/7/6/8/9; without the reach to the point 679/5/0/3/20; without the bend 682/3/1/1/7; without the crossing-slurs never
+683/3/0/1/3; without "more seen wins" 679/5/1/2/0; without seeing past erased ink 678/6/0/3/0; without giving ink back 682/3/0/2/0. Rule 1
+changes nothing now that the others stand; it is kept as the convention.
+
+**The proof: one real default-settings gather, all five stages, Brahms p0, p1 and p5 in one job, switch ON** (tree 72c4beee7; no hairpin changes on p0, which was not exported). Compared with
+the unset night pages re-decided on the same code.
+- **p1**, eight hairpins unwritten -> right: Flute 8, Violin 8, Viola 8, Violin 12, Viola 15, first Violin 16 (its two diminuendos), Violin 18. Round
+  4's six hold; Violin 8 and one of the Violin 16 pair are new. Right -> gone 1: Viola 16 "cresc.", the word Sean accepted. Bassoon 16 and
+  Violin 16 "cresc." stay right but turn blue, and one red "unread text" joins them, exactly as in round 4. The red "hairpin unread" at
+  Violin 19 goes because its hairpin is now written (the diminuendo 18-19, which is in his bars).
+- **p5**, one unwritten -> right (Clarinet 82 crescendo, which was a diminuendo in round 4); right -> gone 0. Bassoon 82's crescendo stands
+  and no diminuendo is written at Oboe 90. Twelve red "hairpin unread" marks are new, at accents no box holds. No red mark goes.
+- Judged answers in the written file, both pages: right -> wrong 0, right -> not written 0.
+- Not this lane: the blue horn note "octave lower by range" (p1 bars 8 and 15, p5 bars 79 and 87). It is written in every job of a few
+  pages, unset too, and in none of a single page. The Horn 22 ties on p1 likewise need the next page in the job.
+
+**The other truth pages, re-decided from the night, unset -> ON**
+- **Brahms p14**, four right: Cello 269, Violin 276, Violin 279 (both violin staves), all diminuendos.
+- **Brahms p25**, ten right: the crescendo at 472 on Flute, Oboe, Clarinet, Bassoon, Contrabassoon and Horn; the diminuendo at 488 on Flute
+  and Oboe; Violin 479 and 483.
+- **Brahms p19**, five hairpins written that were not (Bassoon 359, Violin 352, 353, 358, 359), none in a bar
+  he has marked, so no truth move. One written diminuendo goes (Bassoon 361): by our look it is an accent and a slur; he has not marked that bar. Oboe
+  358 is now READ but not written: that whole bar is red "unread" in both arms.
+- **Litolff p2**: written file identical. Horns 62 is read at its full length and stays red; it cannot be written because its ink reaches
+  into the box of the "sf" before it (`inside_a_word`).
+- On all of these: right -> wrong 0, right -> gone 0, no judged answer moves, no red mark goes without a reading.
+- **Brahms p4**, one right: the crescendo at Clarinet 73. **Litolff p8**: the same music, only row numbers differ.
+- For the manager, not this lane: the four wind ties at Brahms 78 (Flute, Oboe, Clarinet, Bassoon) read "not tied" on today's main in both
+  arms, and "tied" (right) in unset reads of p4 from before landing run 13. It is the last bar of a one-page read; the cause is not traced.
+
+**In all**, against his bars on the six Brahms and seven Litolff truth pages (Litolff 1, 3, 5, 7 and 9 have the same hairpin rows in both
+arms and were not re-decided): 24 hairpins right that were not written (p1 8, p4 1, p5 1, p14 4, p25 10), right -> wrong 0, right -> gone 1
+(Viola 16 "cresc.").
+
+**The short wedges against Sean's bars.** On p5 all 15 stand where he has an accent (own staff or the next one down), and so does p14 Horn
+265. None stands on a hairpin of his. p19 Bassoon 357 has no accent in his marks: red, not explained.
+
+**Whose ink changes hands** (strokes newly taken by a hairpin / let go): p1 19/1, p5 8/12, p14 19/3, p19 34/3, p25 77/1, p4 0/0.
+
+**Tests** on main as of landing run 15 (symbol, flag, registry and page-claim files): 588 passed unset, 588 passed ON, 604 with the default
+flipped (the flow-map tests added); `staged.check` 254 open all three ways. Not run: the
+whole fast tier (the shared landing's).
+
+**Not checked.** This lane together with 2.707 and 2.710, which are to land with it: every page above was read with both OFF. The 43-page counts are our look; Sean has seen none of them. The words, slurs and beams near a hairpin were read again only
+on p0, p1 and p5; on the other pages they are the night's.

@@ -10,6 +10,12 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-28 -- 2.698 round 5: the two-stroke hairpin reader, ready and still OFF (branch lane-2698-hairpin)
+
+`hairpin_strokes.py`: one stroke is one arm; a bent arm is a slur; tilt is judged by the two arms; the hairpin is seen from mouth to point;
+its kind comes from its own arms; ink taken with a letter's box is given back. A wedge under three spaces that no accent box holds is filed
+and stays red (`gather_wedge_boxes`, `adjudicate_wedge_anchor`). Results: FINDINGS "LANE 2.698, ROUND 5".
+
 ## 2026-12-28 -- Landing run 15: 2.713, two augmentation-dot rules ON by default
 
 ON by default now (deny-list; 0/false/no/off turns each off): `OMR_SPECK_IS_NOT_A_DOT` (2.663 rule C, STAGED ADJUDICATE, a speck is not an augmentation dot) and `OMR_NOTE_THAT_FILLS_THE_BAR_TAKES_NO_DOT` (STAGED EVALUATE, Sean 2026-12-28). Known loss: Litolff p4 Horn `4/1/0/8` to `/10`, a blue guessed slur no longer written and a red unread slur one bar earlier (ledger FINDINGS "LANE 2.713"). Proof is the lane's; the landing measured nothing new.
