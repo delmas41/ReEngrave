@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 175 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 28 gaps; 450 flag predicates; 34 record calls this map cannot resolve.
+Today: 175 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 8 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 29 gaps; 450 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -389,7 +389,7 @@ A staccato dot, accent or tenuto on a note.
 - **read by tools** (1): `seen_not_written.py:_unwritten_marks`
 - **flags on its readers' paths** (as the code resolves them today): `gather.mark_shape_enabled()=ON`, `gather.mark_shape_line_removed_enabled()=OFF`, `note_mark_ink.enabled()=OFF`, `page_pass.ledger_enabled()=ON`
 - **open gaps** (2):
-  - STARVED: `note_mark` is read and every row that would file it is behind an off flag: note_mark_ink.py:gather_note_marks (after `if not enabled() or gray is None: return` (True by default))
+  - STARVED: `note_mark` is read and every row that would file it is behind an off flag: note_mark_ink.py:gather_note_marks (after `if not enabled(): return` (True by default))
   - UNREAD: `note_mark_binding` is filed and read by no stage
 
 ### Fermata -- `--mark fermata`
@@ -849,7 +849,7 @@ Which edition and movement this is; scanned or engraved.
 ### `claimed_area` (Q.CLAIMED_AREA) -- LIVE
 
 - `claimed_area` filed by: GATHER `bracket_ink.py:gather_bracket_claim._file`, GATHER `gather.py:gather_barline_claim`, GATHER `gather.py:gather_meter_object`, GATHER `gather.py:gather_text_meter_claims`, GATHER `gather.py:gather_text_word_echo_claims`, GATHER `gather.py:_file_ink_claim`, GATHER `gather.py:gather_arc_claim`, GATHER `gather.py:gather_hairpin_claim`, GATHER `gather.py:gather_claimed_register`, GATHER `gather.py:gather_key_signature_claim`, GATHER `gather.py:gather_key_object`, GATHER `gather.py:gather_key_change`, GATHER `gather.py:gather_clef_slot_claim`, GATHER `gather.py:gather_clef_pagewide`, GATHER `gather.py:_gather_clef_header_by_ink`, GATHER `gather.py:gather_page_claims._file`, GATHER `header_ink.py:after`, GATHER `not_a_note_first.py:gather_not_a_note_first`, GATHER `page_accidental_ink.py:gather_page_accidental_ink`, GATHER `page_claim_names.py:gather_page_claim_boxes`, GATHER `page_heads.py:file_one_claims`, GATHER `slash_in_order.py:_gather_in_order`
-- `claimed_area` filed OFF by default: `note_mark_ink.py:gather_note_marks` (after `if not enabled() or gray is None: return` (True by default)); `page_claim_names.py:gather_page_claim_names` (after `if not enabled(): return` (True by default)); `page_stems.py:gather_page_stems` (after `if not enabled() or page_map is None or one_heads is None or (not getattr(page_map, 'strokes': return` (True by default)); `page_tremolo.py:gather_page_tremolo` (after `if in_order_enabled(): return` (True by default))
+- `claimed_area` filed OFF by default: `note_mark_ink.py:gather_note_marks` (after `if not enabled(): return` (True by default)); `page_claim_names.py:gather_page_claim_names` (after `if not enabled(): return` (True by default)); `page_stems.py:gather_page_stems` (after `if not enabled() or page_map is None or one_heads is None or (not getattr(page_map, 'strokes': return` (True by default)); `page_tremolo.py:gather_page_tremolo` (after `if in_order_enabled(): return` (True by default))
 - `claimed_area` abstained by (not a producer): `bracket_ink.py:gather_bracket_claim`, `gather.py:_file_ink_claim`, `gather.py:_gather_clef_header_by_ink`, `gather.py:gather_arc_claim`, `gather.py:gather_barline_claim`, `gather.py:gather_claimed_register`, `gather.py:gather_clef_pagewide`, `gather.py:gather_clef_slot_claim`, `gather.py:gather_hairpin_claim`, `gather.py:gather_key_object`, `gather.py:gather_meter_object`, `gather.py:gather_page_claims`, `gather.py:gather_text_meter_claims`, `page_claim_names.py:gather_page_claim_names`
 - `claimed_area` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_accidental_owner`, `adjudicate_arc_is_not_an_arc`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_articulation_is_not_an_articulation`, `adjudicate_clef`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_dynamic_is_not_a_dynamic`, `adjudicate_empty_bar_whole_rest`, `adjudicate_flag_is_not_a_flag`, `adjudicate_key_signature`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_movement_start`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_slot_index`, `adjudicate_stroke_owner`, `adjudicate_system_key`, `adjudicate_tremolo_binding`, `adjudicate_tuplet_marker_is_not_a_marker`, `adjudicate_wedge_anchor`
 - `claimed_area` read by GATHER: `beam_ink.py:_claimed_mask`, `gather.py:_gather_clef_header_by_ink`, `gather.py:_lm_held`, `gather.py:gather_claimed_register`, `gather.py:gather_clef_pagewide`, `gather.py:gather_clef_slot_claim`, `gather.py:gather_key_object`, `gather.py:gather_key_signature_claim`, `gather.py:gather_page_claims`, `gather.py:gather_page_claims._own_ink`, `gather.py:gather_text_meter_claims`, `gather.py:gather_text_word_echo_claims`, `header_ink.py:_companions`, `header_ink.py:after`, `not_a_note_first.py:earlier_held`, `page_accidental_ink.py:earlier_claims`, `page_accidental_ink.py:earlier_owners`, `page_accidental_ink.py:header_claims`, `page_accidental_ink.py:word_rects`, `page_arcs.py:gather_page_arcs`, `page_claim_names.py:gather_page_claim_boxes`, `page_heads.py:file_one_claims`, `page_stems.py:head_claimed_boxes`, `page_stems.py:held_strokes`, `slash_in_order.py:_gather_in_order`, `slash_in_order.py:_heads_claimed_ink`, `slash_in_order.py:earlier_claimed_ink`
@@ -1597,7 +1597,7 @@ Which edition and movement this is; scanned or engraved.
 
 ### `note_mark` (Q.NOTE_MARK) -- ONLY-BEHIND-AN-OFF-FLAG
 
-- `note_mark` filed OFF by default: `note_mark_ink.py:gather_note_marks` (after `if not enabled() or gray is None: return` (True by default))
+- `note_mark` filed OFF by default: `note_mark_ink.py:gather_note_marks` (after `if not enabled(): return` (True by default))
 - `note_mark` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_note_mark_binding`
 - `note_mark` read by ADJUDICATE: `adjudicators/note_mark_binding.py:adjudicate_note_mark_binding`
 - `note_mark` read only OFF by default: `adjudicators/rhythm.py:adjudicate_dot_role`, `seen_not_written.py:_note_marks_unwritten`
@@ -2345,7 +2345,7 @@ Every line is derived from the code. What the code cannot show (a rule that read
 
 - `dynamic_band_position` is read and every row that would file it is behind an off flag: positions.py:gather_band_positions (called only from positions.py:gather_family_positions where after `if not positions_enabled(): return` (True by default)) -- at `adjudicators/text.py:adjudicate_dynamic`
 - `meter_ocr_at_bar` is read and every row that would file it is behind an off flag: gather.py:gather_meter_ocr_at_bars (after `if not _meter_ocr_at_bar_enabled(): return` (True by default)) -- at `adjudicators/notehead_precision.py:_meter_read_at_this_cell`, `adjudicators/rhythm.py:_ocr_at_bar_candidates`, `gather.py:gather_meter_object`
-- `note_mark` is read and every row that would file it is behind an off flag: note_mark_ink.py:gather_note_marks (after `if not enabled() or gray is None: return` (True by default)) -- at `adjudicators/note_mark_binding.py:adjudicate_note_mark_binding`
+- `note_mark` is read and every row that would file it is behind an off flag: note_mark_ink.py:gather_note_marks (after `if not enabled(): return` (True by default)) -- at `adjudicators/note_mark_binding.py:adjudicate_note_mark_binding`
 - `second_hollow` is read and every row that would file it is behind an off flag: gather.py:gather_second_hollow (called only from gather.py:gather where if detector is not None and _SH.enabled() is False by default) -- at `adjudicators/rhythm.py:_second_hollow_row`, `gather.py:_is_second_only_head`
 
 ### OLD READER BESIDE A NEW ONE: an old reader still runs and a later step still reads what it files (7)
@@ -2363,9 +2363,10 @@ Every line is derived from the code. What the code cannot show (a rule that read
 - `export.py:_arc_follows_guess_index` meets the tie and slur from the old path (`tie_pair`) and from the new one (`page_arc_binding`) through the functions it calls
 - `export.py:_arc_reading` meets the tie and slur from the old path (`arc_kind`, `tie_pair`) and from the new one (`page_arc_binding`)
 
-### DEAD REASON WORD: a consumer tests a reason word no decider can return under the default flags (1)
+### DEAD REASON WORD: a consumer tests a reason word no decider can return under the default flags (2)
 
 - reason `no_such_mark_in_its_ink` is tested and returned only behind an off flag (note_mark_ink.py:gather_note_marks.why_none, seen_not_written.py:_note_marks_unwritten) -- at `seen_not_written.py:_note_marks_unwritten`
+- reason `over_or_under_no_note` is tested and returned only behind an off flag (note_mark_ink.py:gather_note_marks.why_none, note_mark_ink.py:read_staccatos.put, seen_not_written.py:_note_marks_unwritten) -- at `seen_not_written.py:_note_marks_unwritten`
 
 ### DETAIL KEY READ, NEVER FILED: a stage reads a detail key no code files (1)
 

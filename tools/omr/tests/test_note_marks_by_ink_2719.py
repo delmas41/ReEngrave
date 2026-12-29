@@ -5,7 +5,8 @@ Every picture here is the REAL ink of a place in a bar Sean has judged (Brahms /
 pixel), with the staff lines, the noteheads and the ink the earlier readers claimed there. `his` holds what his truth has in that bar
 (name, bar, its marks, its notes). Nothing is drawn. A `read` case is a mark he has there; every other case is a look-alike in a bar where he
 has no mark of that kind, named after the never that refuses it -- and with that never removed the reader takes it for a mark, so each control
-can fail. The wording of the nevers is ours, not confirmed by Sean.
+can fail. One place is NOT judged by Sean and says so in `his` (Brahms p26, a half note's lengthening dot over the next note's head: our look; the
+only place in 42 pages where that never acts alone). The wording of the nevers is ours, not confirmed by Sean.
 """
 import json
 import os
