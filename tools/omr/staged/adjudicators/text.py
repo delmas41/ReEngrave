@@ -2268,18 +2268,107 @@ def adjudicate_direction(ev: Evidence) -> Ruling:
     `read_directions`, a change to the reader itself. That is not a wiring
     change and is deliberately not made here.
     """
-    if not _small_rules.on("part_word"):
-        return _direction_of_the_bar(ev, frozenset())
     # ROADMAP 2.721: an "a 2" / "1." printed between a staff striking two notes there and one striking a single note is the single line's. ONE
     # verdict says both that it left this bar and which bar has it: the receiving bar may hold no word of its own and is then never asked.
-    away = _part_words_by_the_line(ev)
-    ruling = _direction_of_the_bar(ev, frozenset(w["witness"]["row"] for w in away))
-    if not away:
-        return ruling
-    if ruling.reason == "no_detections":          # its only words were the staff below's: it carries none
-        ruling = Ruling(value=[], reason="no_words", detail=ruling.detail)
-    ruling.detail["words_of_the_staff_below"] = away
-    return ruling
+    away = _part_words_by_the_line(ev) if _small_rules.on("part_word") else []
+    moved: Dict[str, Any] = {"words_of_the_staff_below": away} if away else {}
+    given_below = frozenset(w["witness"]["row"] for w in away)
+    # ⚠️ SELF_AND_DESCENDANTS, AND THE DEFAULT WOULD HAVE READ NOTHING. A
+    # word is gathered on the CANDIDATE's own glyph subject -- one row per
+    # piece of word-shaped ink -- while the page-wide states are filed on the
+    # CELL. `Scope.EXACT` sees only the second, so with the default this
+    # decision would have reported `no_words` on every bar that HAS a word:
+    # the "declared input that could never answer" shape, which this path has
+    # now hit three times (`Q.STEM`'s 916 unread rows, `arc_owner`'s frame,
+    # `wedge_anchor`'s ORDER position).
+    rows = [r for r in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS) if r.id not in given_below]
+    if rows:
+        # ⚠️ ORDERED BY PAGE x, the only frame these carry. It is used to
+        # order marks WITHIN one bar and is never compared against a notehead
+        # box: `Q.GLYPH_BOX` carries a CANONICAL x, and mixing the two frames
+        # is the fault that made `Q.ONSET_COLUMN` report 1,062 columns of
+        # nothing.
+        words = []
+        for row in rows:
+            d = row.detail or {}
+            words.append({
+                "text": str(row.value),
+                "category": d.get("category"),
+                "placement": d.get("placement"),
+                "x_page": d.get("x_page"),
+                "reader": d.get("winning_reader"),
+                # ONE marking: the word and the dynamic glyph(s) it includes
+                # (`più f`); the export writes them as one direction and the
+                # dynamic reader does not write the glyph a second time.
+                "includes_dynamic_glyphs": list(
+                    d.get("includes_dynamic_glyphs") or ()),
+                "dynamics": list(d.get("dynamics") or ()),
+            })
+        words.sort(key=lambda w: (w["x_page"] if w["x_page"] is not None
+                                  else 0.0, w["text"]))
+        # ROADMAP 2.67b: a word printed where its kind is never printed is
+        # HELD BACK -- out of the value, counted as unread (Sean 2026-10-12)
+        # -- and only on POSITIVE evidence of the wrong place: a staff whose
+        # instrument is not decided holds nothing back (rule 8).
+        held = []
+        kept = []
+        for w in words:
+            why = _held_back(ev, w)
+            if why is None:
+                kept.append(w)
+            else:
+                held.append({**w, **why})
+        if not kept:
+            return Ruling.abstain("held_back", held_back=held,
+                                  n_held_back=len(held), **moved)
+        return Ruling(value=[w["text"] for w in kept], reason="in_lexicon",
+                      used=tuple(r.id for r in rows),
+                      detail={"words": kept, "n_words": len(kept),
+                              "held_back": held, "n_held_back": len(held),
+                              **_unread_line_extras(ev), **moved})
+
+    blocked = [a for a in ev.refusals(Q.DIRECTION_WORD,
+                       scope=Scope.SELF_AND_DESCENDANTS)
+               if a.reason in (ABSTAIN.READER_UNAVAILABLE,
+                               ABSTAIN.NOT_IMPLEMENTED)]
+    if blocked:
+        # ⚠️ AN ABSTENTION, NOT AN EMPTY VALUE. This is the one branch the
+        # whole family is built around; see the docstring.
+        return Ruling.abstain(ABSTAIN.READER_UNAVAILABLE,
+                              blocked_rows=len(blocked),
+                              note=(blocked[0].detail or {}).get("note"), **moved)
+    off = [a for a in ev.refusals(Q.DIRECTION_WORD,
+                       scope=Scope.SELF_AND_DESCENDANTS)
+           if a.reason == ABSTAIN.OUT_OF_SCOPE]
+    if off:
+        return Ruling.abstain(ABSTAIN.OUT_OF_SCOPE, blocked_rows=len(off), **moved)
+
+    refusals = ev.refusals(Q.DIRECTION_WORD,
+                       scope=Scope.SELF_AND_DESCENDANTS)
+    if not refusals and moved:                    # ROADMAP 2.721: its only words were the staff below's; it carries none
+        return Ruling(value=[], reason="no_words", detail=moved)
+    if not refusals:
+        # No row of any kind. `subjects_from` means this cannot be reached
+        # from a real gather -- a subject EXISTS because a row named it -- so
+        # this is the unreachable-by-construction case, reported rather than
+        # assumed away. ⚠️ `NO_DETECTIONS` and not a new word: the vocabulary
+        # already names "this reader produced no row here", and inventing a
+        # second spelling for it would make a typo indistinguishable from an
+        # absent reading, which is what the closed vocabulary is for.
+        return Ruling.abstain(ABSTAIN.NO_DETECTIONS)
+    reasons: Dict[str, int] = {}
+    for a in refusals:
+        reasons[str(a.reason)] = reasons.get(str(a.reason), 0) + 1
+    # ⚠️ A DECISION, and it is entitled to be one: the rungs RAN over this
+    # bar's bands and either found no word-shaped ink or read nothing the
+    # lexicon names. That is a reading of the page, not a missing rung.
+    return Ruling(value=[], reason="no_words",
+                  detail={"refusals": reasons,
+                          "candidates_refused": sum(
+                              n for r, n in reasons.items()
+                              if r in (ABSTAIN.NO_READING,
+                                       ABSTAIN.NOT_IN_LEXICON)),
+                          **_unread_line_extras(ev), **moved})
 
 
 def _part_words_by_the_line(ev: Evidence) -> List[Dict[str, Any]]:
@@ -2329,104 +2418,6 @@ def _heads_struck_at(events: Sequence[Dict[str, Any]], cell: Optional[int], box:
     if best is None:
         best = next((o for o in over if o[1][0]["x0"] >= box[2] and o[1][0]["x0"] - box[2] <= box[2] - box[0]), None)
     return len({round(e["cy"]) for e in best[1]}) if best else None
-
-
-def _direction_of_the_bar(ev: Evidence, given_below: frozenset) -> Ruling:
-    """`adjudicate_direction`'s own reading of one bar. `given_below`: row ids of words ROADMAP 2.721 gives the staff below."""
-    # ⚠️ SELF_AND_DESCENDANTS, AND THE DEFAULT WOULD HAVE READ NOTHING. A
-    # word is gathered on the CANDIDATE's own glyph subject -- one row per
-    # piece of word-shaped ink -- while the page-wide states are filed on the
-    # CELL. `Scope.EXACT` sees only the second, so with the default this
-    # decision would have reported `no_words` on every bar that HAS a word:
-    # the "declared input that could never answer" shape, which this path has
-    # now hit three times (`Q.STEM`'s 916 unread rows, `arc_owner`'s frame,
-    # `wedge_anchor`'s ORDER position).
-    rows = [r for r in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS) if r.id not in given_below]
-    if rows:
-        # ⚠️ ORDERED BY PAGE x, the only frame these carry. It is used to
-        # order marks WITHIN one bar and is never compared against a notehead
-        # box: `Q.GLYPH_BOX` carries a CANONICAL x, and mixing the two frames
-        # is the fault that made `Q.ONSET_COLUMN` report 1,062 columns of
-        # nothing.
-        words = []
-        for row in rows:
-            d = row.detail or {}
-            words.append({
-                "text": str(row.value),
-                "category": d.get("category"),
-                "placement": d.get("placement"),
-                "x_page": d.get("x_page"),
-                "reader": d.get("winning_reader"),
-                # ONE marking: the word and the dynamic glyph(s) it includes
-                # (`più f`); the export writes them as one direction and the
-                # dynamic reader does not write the glyph a second time.
-                "includes_dynamic_glyphs": list(
-                    d.get("includes_dynamic_glyphs") or ()),
-                "dynamics": list(d.get("dynamics") or ()),
-            })
-        words.sort(key=lambda w: (w["x_page"] if w["x_page"] is not None
-                                  else 0.0, w["text"]))
-        # ROADMAP 2.67b: a word printed where its kind is never printed is
-        # HELD BACK -- out of the value, counted as unread (Sean 2026-10-12)
-        # -- and only on POSITIVE evidence of the wrong place: a staff whose
-        # instrument is not decided holds nothing back (rule 8).
-        held = []
-        kept = []
-        for w in words:
-            why = _held_back(ev, w)
-            if why is None:
-                kept.append(w)
-            else:
-                held.append({**w, **why})
-        if not kept:
-            return Ruling.abstain("held_back", held_back=held,
-                                  n_held_back=len(held))
-        return Ruling(value=[w["text"] for w in kept], reason="in_lexicon",
-                      used=tuple(r.id for r in rows),
-                      detail={"words": kept, "n_words": len(kept),
-                              "held_back": held, "n_held_back": len(held),
-                              **_unread_line_extras(ev)})
-
-    blocked = [a for a in ev.refusals(Q.DIRECTION_WORD,
-                       scope=Scope.SELF_AND_DESCENDANTS)
-               if a.reason in (ABSTAIN.READER_UNAVAILABLE,
-                               ABSTAIN.NOT_IMPLEMENTED)]
-    if blocked:
-        # ⚠️ AN ABSTENTION, NOT AN EMPTY VALUE. This is the one branch the
-        # whole family is built around; see the docstring.
-        return Ruling.abstain(ABSTAIN.READER_UNAVAILABLE,
-                              blocked_rows=len(blocked),
-                              note=(blocked[0].detail or {}).get("note"))
-    off = [a for a in ev.refusals(Q.DIRECTION_WORD,
-                       scope=Scope.SELF_AND_DESCENDANTS)
-           if a.reason == ABSTAIN.OUT_OF_SCOPE]
-    if off:
-        return Ruling.abstain(ABSTAIN.OUT_OF_SCOPE, blocked_rows=len(off))
-
-    refusals = ev.refusals(Q.DIRECTION_WORD,
-                       scope=Scope.SELF_AND_DESCENDANTS)
-    if not refusals:
-        # No row of any kind. `subjects_from` means this cannot be reached
-        # from a real gather -- a subject EXISTS because a row named it -- so
-        # this is the unreachable-by-construction case, reported rather than
-        # assumed away. ⚠️ `NO_DETECTIONS` and not a new word: the vocabulary
-        # already names "this reader produced no row here", and inventing a
-        # second spelling for it would make a typo indistinguishable from an
-        # absent reading, which is what the closed vocabulary is for.
-        return Ruling.abstain(ABSTAIN.NO_DETECTIONS)
-    reasons: Dict[str, int] = {}
-    for a in refusals:
-        reasons[str(a.reason)] = reasons.get(str(a.reason), 0) + 1
-    # ⚠️ A DECISION, and it is entitled to be one: the rungs RAN over this
-    # bar's bands and either found no word-shaped ink or read nothing the
-    # lexicon names. That is a reading of the page, not a missing rung.
-    return Ruling(value=[], reason="no_words",
-                  detail={"refusals": reasons,
-                          "candidates_refused": sum(
-                              n for r, n in reasons.items()
-                              if r in (ABSTAIN.NO_READING,
-                                       ABSTAIN.NOT_IN_LEXICON)),
-                          **_unread_line_extras(ev)})
 
 
 def _term_groups(text: str):

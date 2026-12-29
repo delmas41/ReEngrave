@@ -12731,7 +12731,7 @@ show whether a rule fires, not what the file becomes).
 | 2 a note over the beat names the place | EXPORT `export._bar_holds_out` | names a beat in 15 red bars of the 12-27 exports; 4 bars on this tree | 0 | 0 | kept, reworded |
 | 3 a rest carries no dot | ADJUDICATE `rhythm._rest_ruling` | 1 bar, 13 items (Litolff p8 Trumpet 250); 5 more dotted "rests" are boxes already refused | 0 | 0 | kept |
 | 4 a whole rest is the resting player's bar | EXPORT `_place_notes`, `_size_rest_alone_in_its_voice_core`; ADJUDICATE `rhythm.rest_is_arc_ink`, `_rest_by_line_and_side` | 4 of the 4 lost | 0 | 0 | kept |
-| 5 a fermata stands on every staff | EXPORT `export._mark_missing_fermatas` (after `_place_fermatas`) | marks Litolff p1 Flutes 24, which the print has | 0 | 0 | kept |
+| 5 a fermata stands on every staff | EXPORT `export._mark_missing_fermatas` (after `_place_fermatas`) | none on his 13 pages (Litolff p1 Flutes 24, printed and not read, already has its red word on main); one beyond them, below | 0 | 0 | kept |
 | 6 "a 2" and "1." go to the single line | ADJUDICATE `text.adjudicate_direction` | 1 (Brahms p4 bar 78) of 15 part words under a staff | 0 (see the slip) | 0 | kept |
 
 **What each rule never does.** Rule 1: never on a rest that is unread, open, missing or not a whole rest (tests). Rule 2: never a value, never a colour on a
@@ -12753,7 +12753,7 @@ missing, never that one is false.
 the staff below. The word is false before the rule sees it: for the ledger (word reader, ink a head owns).
 
 **The page reads, last and once** (all six rules ON, through all five stages, gathered 2026-12-29 on this branch's code with main's landing run 18 in it). The base is the SAME gather decided and exported again
-with the switch unset, so nothing but this lane differs: on Brahms p4 3 verdicts of 21,990 change. These trees do not hold lane 2.714; the code merges with it cleanly, the two have not been read together.
+with the switch unset, so nothing but this lane differs: on Brahms p4 3 verdicts of 21,990 change. These reads do not hold lane 2.714; the two together are the next table.
 
 | page | what changed in the file | bar truth | red words | blue notes |
 |---|---|---|---|---|
@@ -12769,7 +12769,20 @@ On Litolff 5 the scorer also says "unwritten->wrong 2" (Clarinet 163), and so fa
 notes with other notes of his; the bar's printed eighth rest is still unread and the bar stays red.
 
 Right->wrong 0 on every page. Sean's judged answers: the same with the switch ON and unset on every read, right->wrong 0.
-Replayed only, not read: Brahms p25 ("look at beat 1" at Cello 485, nothing else), Litolff p1 (Flutes 24 gets its red word on a read of 2026-12-29; the 12-26 slice does not show it).
+Replayed only, not read: Brahms p25 ("look at beat 1" at Cello 485, nothing else), Litolff p1 (no change).
 
-**Checks.** The touched, registry and flag tests: 1,003 passed unset and 1,003 with the switch ON. `staged.check` 265 open unset and ON, as before the lane. `docindex --check` 0/0/0. Unset, the exported file and its
-report are byte-identical to main's on three saved reads (Brahms 4, Litolff 3, Litolff 0-1). The whole fast tier was not run: it runs once, at the shared landing.
+**The fault the second look found.** Read with no meter in force (a page read without page index 0), rule 4 as first built let the block at Litolff p9 Flute 284 and Clarinet 277 through and wrote it INSIDE the
+notes' line, the very thing the rule forbids: 4 right items went wrong with no red mark. Cause: the voice was proved by the bar sum, which needs a meter. The same fault stood on main in 49 bars of
+that read (Litolff 7 8 9). Now, switch ON, the rest gets its own voice without a meter and keeps its written length (`_resting_players_whole_bar`; 2.98: never an invented meter), under 2.627's own nevers. Lesson: prove a rule
+on a read without a meter too; every read made for this lane held page index 0 and could not show it.
+
+**With lane 2.714** (its saved reads of 2026-12-29, no meter, decided again on the merged tree, unset against ON; the truth as it stood before 2026-12-29 14:41): right->wrong 0 on Litolff 1 2 7 8 9 and Brahms 4. The scorer still
+says "unwritten->wrong" for the rests that moved to their own voice: their length cannot be known without a meter; before, the same rests counted as extra events in the notes' line.
+
+**Checks.** `staged.check` 255 open unset and ON, main's own number (an earlier build of this lane had raised it by 11: rule 6 had pushed `adjudicate_direction`'s body one call deeper than the check follows; the body is
+back). `docindex --check` 0/0/0. Unset, the record, the file and the report are byte-identical to main's on Litolff 3 (gather decided and exported on both trees); the exported file alone on Brahms 4, Litolff 1-2.
+
+**CHECKPOINT 2026-12-29, NOT PROVED YET:** the scores above use the truth BEFORE main's correction bd40aa808 (15 marks; it removes the Flute 78 "a 2" and adds the Flutes 24 fermata) and are to be made again on the saved files; the 2.714 reads of
+Brahms 1 5 19 25 with the switch ON; the whole fast tier (one run, at the shared landing). No page read is still to come. Files, on this machine only: `/private/tmp/claude-501/s/939606582134/scratchpad/l2721/`: `rec/` real reads ON
+(lit089, lit035, bra01, bra4), `rout/unset` and `rout/on` their two files, `tog/unset` and `tog/on` the 2.714 reads, `fin.sh` and `pagediff.py` score and show them.
+
