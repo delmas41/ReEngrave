@@ -11693,3 +11693,13 @@ dynamics and all but 45 of 6,496 words stand at the bar's start (that file holds
 **SIZE, on his own bars** (names p, f, sf, "a 2", cresc., arco and the like, counted by a quick pattern, not by the scorer): Brahms 194 of 310 stand later in the bar, Litolff 28 of 409. Hairpins and slurs were not counted here.
 **HIS RULING IT BREAKS.** 2026-12-28, "a 2": *"It belongs over the second note"*. The record knows that note; the file does not say it.
 NOT CHECKED: whether the placed x is good enough on the marks already read; the rule and a dry run are owed before a lane (rule 6.8).
+
+## Brahms p4 bar 78, four wind ties read "not tied" (2026-12-28 evening; read-only probe, filed by the manager): THE ONE-PAGE TEST READ, NOT THE READER
+
+**CAUSE.** `OMR_ARC_SYSTEM_END_JOIN_BY_INK` (2.703, EXPORT, ON since landing run 13b) finds the first note of the next system from that note's own ink. The saved one-page slice holds the next page's note boxes and no ink of it, so the join refuses (`edge_to_first_note_no_first_note`). Same slice, join set to 0:
+the four ties come back; default: none. Nothing else was toggled.
+**WHOLE RUNS.** The 12-26 night record holds the page-level ink of all 27 pages, and 2.703's own read of pages 4 and 5 together writes the tie on all four staves. No whole-movement run has been made on today's main, so this is expected, not proven.
+**REACH ON ONE-PAGE READS**, saved files before and after run 13: right to wrong 10 (Brahms p1 Horn 22 two notes, Brahms p4 four, full-size Litolff p1 bar 48 four), wrong to right 0. Only Brahms p4 is proven by the switch. Litolff p3 bar 112 probably adds 3. Not looked at: Brahms p0, p5, Litolff p5.
+With both pages loaded: 11 wrong to right, 0 right to wrong (2.703's reads).
+**RULE FOR TEST READS (ours).** A tie over a page turn is judged with both pages open, ink as well as notes; never counted "not tied" when the next page was not looked at. A one-page slice must carry the next page's first-system `page_stroke` and `claimed_area` rows. No fallback to the old box reading.
+**LEFT, OLDER.** Of each two-note chord at bar 78 only one note is tied in every one of these reads; his bars tie both.
