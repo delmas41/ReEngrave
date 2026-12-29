@@ -983,6 +983,26 @@ def test_a_slur_that_starts_at_a_stem_is_not_its_flag(cases, monkeypatch):
     assert tip(name, "glyph/15/0/9/3/0")[0]["kind"] == "flag"
 
 
+def test_a_claimed_tremolo_slash_across_the_stem_is_not_its_flag(cases, monkeypatch):
+    """Brahms page 15, Violin bar 303, by the print a dotted quarter with two slashes (our look, not Sean's): the upper slash stands just under the stem's
+    tip and its right half was read as a flag.  The page-wide pass had claimed that slash before the stems ([3.4]).  ON: the tip cannot be told.
+    CONTROL (the claims taken off the record): the flag is back.  THE NEVER: a slash that crosses the stem below the flag's rows leaves the flag."""
+    name = "brahms_p15_violin_303_tremolo_slash_at_the_tip"
+    page_of = Subject.from_key("page/%d" % cases[name]["page"])
+
+    def tip():
+        log, summary = _filed(cases[name], monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+        sid = _at(log, "glyph/15/1/9/8/1")[0].detail["joins"][0]["stem"]
+        return [r for r in log.rows(Q.NOTE_STEM, page_of) if r.value == sid][-1].detail["tip"]
+    got = tip()
+    assert (got["kind"], got["why"]) == ("cannot_tell", "a_slash_crosses_the_stem")
+    real = NS.slashes_from_log
+    monkeypatch.setattr(NS, "slashes_from_log", lambda log, page: [c for c in real(log, page) if c["id"] != got["slash"]])
+    assert tip()["kind"] == "flag"                                  # the lower slash of the same stem is still claimed: it takes no flag
+    monkeypatch.setattr(NS, "slashes_from_log", lambda log, page: [])
+    assert tip()["kind"] == "flag"
+
+
 def test_an_accent_over_one_head_with_a_stem_each_way_is_that_heads(cases, monkeypatch):
     """Brahms page 14, Horns bar 263 (his "Bb4/4.~ || Bb4/4.~", accent at 1.5): one head, a stem up and a stem down (Sean 2026-10-10: "When one note has
     stems going up and down it is always 2 voices"), the accent over it.  With the join ON the two stems are said as `unison_two_voices`, which the

@@ -298,7 +298,7 @@ def read_page(ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], b
 
 
 def _tip_short(tip: Dict[str, Any]) -> Dict[str, Any]:
-    out = {k: tip[k] for k in ("kind", "why", "levels", "full", "hooks", "line_runs_on", "ragged_px", "curve") if k in tip}
+    out = {k: tip[k] for k in ("kind", "why", "levels", "full", "hooks", "line_runs_on", "ragged_px", "curve", "slash") if k in tip}
     bands = []
     for side in ("left", "right"):
         for b in tip.get(side, ()):
@@ -353,6 +353,34 @@ def curve_at_the_flag(pg: Any, note: Any, arcs: Sequence[Tuple[int, List[Tuple[f
     return None
 
 
+def slashes_from_log(log: Any, page: int) -> List[Dict[str, Any]]:
+    """The tremolo slashes the page-wide pass claimed before the stems, each by its own centre line and the stem it crosses."""
+    from . import record as R
+    from .record import Q
+    return [dict(id=o.id, line=[float(v) for v in o.detail["centreline"]]) for o in log.rows(Q.CLAIMED_AREA, R.page(page))
+            if (o.detail or {}).get("owner") == "tremolo" and len((o.detail or {}).get("centreline") or ()) == 4]
+
+
+def slash_at_the_flag(pg: Any, note: Any, slashes: Sequence[Dict[str, Any]]) -> Optional[str]:
+    """ROUND 6 -- A TREMOLO SLASH CROSSES THE STEM; A FLAG HANGS FROM ONE SIDE OF IT.  THE SLASH'S INK IS THE SLASH'S.
+
+    Brahms page 15, Violin bar 303, a dotted quarter with two slashes: the upper slash stands just under the stem's tip, and its right half was read as a
+    flag.  The page-wide pass had claimed that slash before the stems ([3.4]: a later reader may mark claimed ink, never take it).  Where a claimed
+    slash's own centre line crosses THIS stem on the rows of the "flag", the id of the claim is returned and the caller says "cannot tell".
+    NEVER a slash lower on the stem than the flag's rows (a flagged note with a tremolo keeps its flag); never a slash on another stem."""
+    if note.tip.get("kind") != "flag":
+        return None
+    s = pg.strokes[note.stroke]
+    hooks = [b for b in note.tip.get("right", ()) if b.get("kind") == "hook" and (b.get("hook") or {}).get("ok")]
+    for c in slashes:
+        x0, y0, x1, y1 = c["line"]
+        for b in hooks:
+            edge = float(s.cols(int(b["rows"][0]))[1])
+            if x0 < float(s.xc) and edge < x1 and b["rows"][0] <= y0 + (y1 - y0) * (edge - x0) / (x1 - x0) <= b["rows"][1]:
+                return c["id"]
+    return None
+
+
 def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Sequence[float]], *, cells: Optional[Sequence[Any]] = None,
               local: Optional[Dict[int, Tuple[int, int]]] = None, progress: bool = False, ink: Optional[np.ndarray] = None) -> Dict[str, Any]:
     """Read the page's stems from its ink and file them (module doc, move 1).  Used by the GATHER hook and, on a log rebuilt from a
@@ -378,12 +406,17 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
             cells_by_key[(c.page_index, key[0], key[1], c.measure_index)] = c
     notes = {n.stroke: n for n in res["notes"]}
     arcs = arc_runs_from_log(log, page)
-    curves = 0
+    slashes = slashes_from_log(log, page)
+    curves = slashed = 0
     for n in notes.values():
         curve = curve_at_the_flag(pg, n, arcs)
         if curve is not None:
             n.tip = dict(n.tip, kind="cannot_tell", why="a_curve_starts_at_the_stem", curve=curve)
             curves += 1
+        slash = slash_at_the_flag(pg, n, slashes)
+        if slash is not None:
+            n.tip = dict(n.tip, kind="cannot_tell", why="a_slash_crosses_the_stem", slash=slash)
+            slashed += 1
     signs = [b for b in boxes if is_sign_box(b["cls"])]
     marked: Dict[int, List[Dict[str, Any]]] = {}
     for k, b in res["boxes"].items():
@@ -391,7 +424,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
             marked.setdefault(int(b["stroke"]), []).append(dict(key=k, cls=box_of[k]["cls"], share=b["stem_share"], left_over_share=b.get("left_over_share"),
                                                                  stem_rows_share=b.get("stem_rows_share")))
     summary = dict(stems=0, heads_joined=0, heads_no_stem=0, heads_two_stems=0, boxes_marked=0, claims=0, claim_strokes=0, views=0, crowded=len(res["crowded"]),
-                   not_stems=len(res["not_stems"]), by={}, **({"flags_on_a_curve": curves} if curves else {}))
+                   not_stems=len(res["not_stems"]), by={}, **({"flags_on_a_curve": curves} if curves else {}), **({"flags_on_a_slash": slashed} if slashed else {}))
     per_head: Dict[str, List[Dict[str, Any]]] = {}
     views: Dict[Tuple[str, int], Tuple[str, List[float]]] = {}
     for sid, n in sorted(notes.items()):
