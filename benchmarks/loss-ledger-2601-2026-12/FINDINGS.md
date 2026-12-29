@@ -12603,3 +12603,29 @@ but its REASON was not: those bars are placed by round 6's bar-filling rule, not
 now says so.
 
 **NOT CHECKED.** (1) No other page gathered or re-decided: the dry run fires nowhere else on his pages. (2) Pages outside the 14 were not dry-run. (3) The whole fast tier was not run (the landing's). (4) Not tried with 2.715, 2.714 or 2.712 ON.
+
+## LANDING RUN 19 (2026-12-29): 2.687 (rounds 6-7) and 2.714 ON by default together (branch `land-run-19`, on top of landing run 18)
+
+The two lanes had never run together. One reader per question: 2.687 says which stem is a head's and which end of it is free; 2.714
+(`flag_strokes`) alone counts the flags. With both ON the page stem reader's own hook count no longer answers a flag question, a stem only the
+page reader named (a view) has its flags counted too, and `adjudicate_unison_voices` asks the same page stem.
+
+Real five-stage page reads, default settings, against his bar truth (baselines: Brahms p5 landing run 18's read; Brahms p4 and Litolff p3 lane
+2.714's unset reads of main before run 18, so their staccato, accent and trill moves are run 18's):
+
+| page | right | wrong | unread | right->wrong | right->gone | blue marks | notes unwritten |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Brahms p5 | 2237 -> 2272 | 117 -> 98 | 67 -> 42 | 0 | 0 | 94 -> 92 | 623 -> 620 |
+| Brahms p4 | 2052 -> 2092 | 133 -> 116 | 70 -> 40 | 0 | 0 | 77 -> 92 | n/a -> 393 |
+| Litolff p3 | 1681 -> 1691 | 95 -> 93 | 51 -> 41 | 0 | 0 | 160 -> 157 | n/a -> 265 |
+
+Judged answers, wrong: 0 on all three. Litolff p3 also against a real read of the same tree with the four switches at 0: right->wrong 0. Its one
+`unwritten->wrong` (Bassoon bar 110, Eb3) is the scorer pairing his Eb3 with a G4 that was written before too, once the Eb4 beside it is read.
+
+Replays of the bars each lane's own replays fired on (Litolff p1,2,3,5,7,8,9; Brahms p1,4,5,14,19,25), both ON against 2.687 alone: judged
+identical; bar truth right->wrong 0 on every page but Litolff p3, and +1 to 2 red bars a page. Litolff p3 Clarinet bar 110 (replay of a 12-26
+record only): 2.714 leaves two flags "seen, not counted", the length is settled late (blue), and the hidden "a 2" copy of F5 that 2.687 alone
+writes there is not written -- the bar shows A5 a half beat early, marked red. Neither real read (switches at 0 or default) writes that copy.
+
+Pins (`tests/pins_2714.py`, 63 tests at the switch OFF): 10 hold a musical NEVER and are now also asked of the ink reader
+(`test_flag_nevers_on_the_ink_reader_2714.py`); by our reading the other 53 check the old readers' own counting, reason words or windows.
