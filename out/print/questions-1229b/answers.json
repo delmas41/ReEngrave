@@ -86,5 +86,16 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 9,
+  "date": "2026-12-29",
+  "tile": "7_litolff_p8_bassoon_bar260_lower.png",
+  "asked": "Litolff p8, Bassoons, bar 260 into 261: does the lower slur also end on the second note after the barline, or on the first? Your bar has the first; our file the second.",
+  "sean": "On the second note",
+  "means": "Bassoons bar 260: the lower slur's end moves from the first note of bar 261 to the second in the bar truth, Litolff p8",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe DZ round 2, ROADMAP 2.725"
  }
 ]
