@@ -106,6 +106,30 @@ def test_two_staccatos_never_stand_on_one_note():
     assert a["status"] == AB.BOUND and b["status"] in (AB.SECOND, AB.NO_NOTE)
 
 
+def test_the_decision_runs_on_the_record_only_with_the_switch_on(monkeypatch):
+    """The real decision, through the real stage loop, on the rows of one of his staccatos: one `Q.NOTE_MARK_BINDING` verdict with the switch ON, none unset."""
+    from tools.omr.staged import adjudicate, adjudicators  # noqa: F401
+    from tools.omr.staged import record as R
+    from tools.omr.staged.record import Log, Outcome, Q, READERS
+    name = next(n for n in READ if "staccato" in n)
+    (want,), row, cols, sp, _ = _bind(name)
+    key = {k: R.glyph(0, 0, 0, 0, int(k.split("/")[1])).to_key() for c in cols.values() for h in c["heads"] for k in h["members"]}
+    cols = {i: dict(c, heads=[dict(h, members=[key[k] for k in h["members"]]) for h in c["heads"]]) for i, c in cols.items()}
+
+    def verdict():
+        log = Log()
+        log.observe(R.page(0), Q.NOTE_MARK, row["kind"], reader=READERS.CV_NOTE_MARKS, frame="page", **row["detail"])
+        log.observe(R.page(0), Q.NOTE_MARK, "census", reader=READERS.CV_NOTE_MARKS, frame="page", standing="CENSUS", columns=cols, space_page_px=sp)
+        adjudicate.run(log)
+        return log.verdict(Q.NOTE_MARK_BINDING, R.page(0))
+    monkeypatch.delenv("OMR_NOTE_MARKS_BY_INK", raising=False)
+    assert verdict() is None
+    monkeypatch.setenv("OMR_NOTE_MARKS_BY_INK", "1")
+    v = verdict()
+    assert v.outcome is Outcome.DECIDED and v.reason == "bound" and v.value == {"marks": 1, "bound": 1}
+    assert v.detail["marks"][0]["heads"] == [key[k] for k in want["heads"]]
+
+
 # ── the switch, and the file ───────────────────────────────────────────────────────────────────────────────────────────
 
 def test_the_switch_is_off_unless_asked_for(monkeypatch):
