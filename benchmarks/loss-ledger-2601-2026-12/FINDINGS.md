@@ -12527,3 +12527,55 @@ STILL WRONG IN BOTH ARMS: Contrabass 303 (dotted eighth for a dotted quarter): t
 **NOT CHECKED.** (1) No fresh GATHER with everything ON: Brahms p1 and p5 were planned; the pairing with 2.698 (ON by default now) is untested, every read above files its stems onto a saved
 gather. (2) The slash fix has a real-case test and a dry run, no page read after it. (3) Brahms p14, p19 and Litolff p1 were not read again on the fixed code: P, R and S fire nowhere on them, Q gives a way to 7,
 1 and 0 heads. (4) Brahms p18 and p21 were not read; p16 only unset.
+
+
+## LANE 2.687, ROUND 7 (filed 2026-12-29) -- THE THREE LOSSES LANDING RUN 17 STOPPED ON: A LETTER READ AS A SECOND STEM, TWO BEAMS RUN TOGETHER, A BLOT BOXED AS A HEAD; ALL THREE REPAIRED, STILL OFF
+
+**CAUSE AND LESSON.** All three are one likeness: ink printed AGAINST a note was taken as part of the note, and the step that took it asked only "does it touch?", never "does it look like what it is
+called?". LESSON: a join by touching ink needs the page fact of the thing joined asked at the same moment (a stem stands at the head's side; a beam is the same beam at both its stems; a stem comes out
+past its last head). Loss 3 was put down to `head_cut_piece`; that is the name on two duplicate boxes, not the cause: the first name on an unread bar is not its cause.
+
+| loss | cause, from the ink |
+|---|---|
+| Brahms p5 Horn 82, an extra eighth and rest | "cresc." is printed against the underside of the C4. Head and letter c are one upright through the MIDDLE of the head (0.47 of its width); it was filed as a second stem, so the C4 became two voices |
+| Brahms p5 Oboe 84, the C5 sixteenth not written | at its stem the paper between the two beams has closed on the right: "a slab, cannot tell". The older cell count then answered "one or two" and the note was held |
+| Litolff p0 Bassoon 7, the C half not written | IS this lane's (replayed off and on, whole page and bar cut). One half note, a stem up and a stem down, both bassoons. The down stem runs into a blot 2.4 spaces deep, boxed as a black head: "heads" at both ends, no free end, and the box, a quarter in the first voice's column, held the half note for disagreeing with it |
+
+**THE THREE RULES** (`note_ink.py`, inside the lane's switches, OFF):
+- T `_uprights_out_of_the_middle_of_a_head`: two voices on one head have two stems, each at its own side of the head; an upright that comes out of the middle of the head is not a stem. NEVER the head's only
+  upright; never two uprights the same way; never one that runs past the head both ways; never where only a thin stub stands on the far side (a flag's tail, Litolff p7 Oboe 243) or more ink than one head is wide (Litolff p1 Bassoon 17).
+- U `_beams_run_together_read_at_the_next_stem`: a beam is the same beam at both its stems; where two beams have run together at this stem and stand apart at the next, they are two here too. NEVER from a next stem that
+  shows a slab itself; never one beam; never where the thicknesses differ; never where the slab does not start at the outer beam.
+- V `_boxes_on_a_blot_at_a_stems_end`: a stem comes out past its last head; a box where the stem goes into a mass deeper than a head and never comes out is not a head of that stem (refused `is_a_blot_at_a_stems_end`).
+  What hangs under the blot is "cannot tell", never "bare". NEVER the stem's only head; never heads on both sides; never where the stem shows past the box (Litolff p8 Oboe 249, a real octave).
+  CONVENTION ASSUMED (a stem always shows past its last head) / WHAT WOULD FALSIFY IT: a printed chord whose stem stops inside its last head / NOT CONFIRMED.
+
+**DRY RUN, 14 pages** (Litolff 0 1 2 3 5 7 8 9; Brahms 1 4 5 14 19 25; every stem read, off against on): the rules fire FIVE times: T once (Horn 82), V once (Bassoon 7), U three times, all on Brahms p5 (Oboe 84's C5; the
+clarinets' sixteenth under it; the last sixteenth of the flutes' bar 86). All five looked at on the print, OUR LOOK: all right. On Litolff's truth pages nothing fires, so nothing there can move.
+So V rests on ONE real blot, and T on one letter: narrow by design, not proved general.
+Each number loosened alone, what it would add: `MIDDLE_SHARE_MIN` 0.25 -> 0.15 six more, of which two real stems (Litolff p1 Bassoon 17, p7 Oboe 243) and four not stems (head ink, a sign's leg); `ONE_HEAD_WIDE_SP` to 0.5-3.0 six more, of which one real stem (Litolff p1 Bassoon 17); `SAME_BEAMS_WITHIN` 0.5 -> 1.0 none, -> 2.0 one;
+`DEEPER_THAN_A_HEAD_SP` 1.6 -> 0 none (the stem coming out past the box carries that rule, not the number). The letter's thinner side is 0.37 of the width.
+ALREADY TRIED: rounds 2-6 set aside a sign's leg, a hairline and a stub beside a stem, a box on a beam, on a flag, and half a head; none asked where on the head the upright stands, and none covered a slab or a blot.
+
+**RE-DECIDED, Brahms p5** (landing run 17's record, stems filed again): against run 17's ON file two bars differ, Horn 82 (extra eighth and rest gone) and Oboe 84 (C5 and C6 sixteenths written): 1 unwritten->right, 1 extra gone,
+nothing else. Against the lane OFF on the same record: wrong->right 3 pitches, 5 lengths, 9 extras, 1 slur; unwritten->right 9 notes, 6 ties, 2 accents; right->wrong 0, right->gone 0.
+Litolff p0 bar 7 (cut of three bars): main `C4 half + A-flat quarter` -> run 17 `nothing` -> now `C4 half, C4 half` (the two bassoons, as printed). The whole of page 0 replayed on the saved 12-26 gather: that bar is the
+only one this round moves.
+
+**REAL GATHER, Brahms p5** (default settings, the lane ON, all five stages, 22 min, 10.8 GB; code c278b6d05) against landing run 16's file of the same page, his bars:
+
+| wrong->right | unwritten->right | right->wrong | right->gone | red marks | blue marks |
+|---|---|---|---|---|---|
+| 3 pitches, 5 lengths, 9 extra notes or rests gone, 1 slur | 9 notes, 6 ties, 2 accents | 0 | 0 | 73 -> 60 | 79 -> 74 |
+
+His judged answers: 0 moved. Horn 82 and Oboe 84 read as his bars. This also closes round 6's OWED fresh gather with the lane ON (2.698 is ON by default in it).
+
+**INK OR BOX.** Where the upright stands on the head, the head's width there: ink. Beams, their rows and thickness, which stem they run to: ink. Where the stem stops and how deep the mass is: ink. Which end of the stem the box
+stands at, and the box's middle that the stem stops short of: BOX (it says where to look; the refusal is the ink's).
+
+**TESTS.** New file `test_note_stems_round7_2687.py`, real ink, 14 tests: each rule with a control that brings the loss back, each never with its real place. The lane's files, registry and flag checks: 253 passed unset, 253 ON.
+`staged.check` 254 = before. Unset, the Litolff cut's file is byte-identical to the one before this round. Landing run 17's two test pins were checked before they were taken. 2.175's is honest (hand-built rows, no page, no stem rows). 2.633's was right
+but its REASON was not: those bars are placed by round 6's bar-filling rule, not left unread for want of stem rows. Two of them (Brahms p1 Flute 12, Litolff p8 Flute 250) come out in the rhythm and voices of his bars, and a test
+now says so.
+
+**NOT CHECKED.** (1) No other page gathered or re-decided: the dry run fires nowhere else on his pages. (2) Pages outside the 14 were not dry-run. (3) The whole fast tier was not run (the landing's). (4) Not tried with 2.715, 2.714 or 2.712 ON.
