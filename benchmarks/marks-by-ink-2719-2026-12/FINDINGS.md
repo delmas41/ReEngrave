@@ -206,7 +206,7 @@ staccatos; `accent.py`, `accm.py x`, `accr.py`, `acctrace.py` for accents; `tril
 
 ---
 
-# Stage 2: built OFF behind `OMR_NOTE_MARKS_BY_INK`
+# Stage 2: built OFF behind `OMR_NOTE_MARKS_BY_INK` (ON since landing run 18, at the end)
 
 STAGED path only. The wording of the rules is still OURS, not confirmed by Sean. Every number below says whether it is a
 replay (the 2026-12-26 night's saved GATHER rows of one page, with the new reader's rows added, then every later stage run
@@ -382,3 +382,24 @@ Lost for good so far: two unread wedges on Brahms p25, whose note's head ink rea
 
 Accents on Litolff: none is printed on his pages. A third publisher. The three near-tie accents on Brahms p19, which he has not judged.
 Tenuto, marcato, turns and mordents still come from boxes. The remaining pages' real reads wait for the manager's word.
+
+## LANDING RUN 18 (2026-12-29): ON by default
+
+STAGED path, all five stages. Real default-settings reads of the merged tree (with 2.715 also ON) against main's behaviour (landing run 16's files; no code under
+`tools/omr/staged` changed on main since). His bar truth, `bar_truth score` / `compare`.
+
+| page | right | wrong | unwritten | red bars | blue | notes unwritten |
+|---|---|---|---|---|---|---|
+| Brahms p5 | 2164 -> 2237 | 115 -> 117 | 140 -> 67 | 0 -> 0 | 79 -> 94 | 623 -> 623 |
+| Litolff p1 | 1491 -> 1492 | 16 -> 14 | 16 -> 15 | 12 -> 12 | 199 -> 199 | 272 -> 272 |
+
+Marks right on p5: staccato 130/186 -> 177/187, accent 33/66 -> 57/67, trill 0/3 -> 2/3. In the file: staccato and staccatissimo 137 -> 184, accent 37 -> 62,
+trill 0 -> 2; red "... unread" words -18 +1. Judged answers: none moves (record score p5 15 right, 0 wrong both ways; the file score moves no answer on either page;
+the two wrong on the Litolff record, a notehead refusal and a dynamic kept as a head, are the same on landing run 17's tree without this reader).
+
+**Right to wrong, four, all "extra" on a mark he has:** Violin II bar 93 and Contrabass bar 89 (accent), Cello bar 92 and Contrabass bar 88 (staccato). Each is on
+the note he gave it, in a bar whose rhythm was already wrong. Contrabass bar 88: the print has a wedge over the G2, his truth staccatissimo@1.5, the file puts it on
+that G2; the bar holds one eighth rest too many, seven eighths in 6/8, and **carries no red mark, on main as well**: an old fault, not this landing's.
+
+Left behind: the box reader's staccato, accent and trill code (silent with the switch ON, still the OFF path; the table above names it). Not read: the other 11
+truth pages on the merged tree; no byte-identity check of the switches set to 0.

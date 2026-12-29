@@ -12294,3 +12294,14 @@ audit (2.717) repeated the count; it is corrected in the ROADMAP row.
 Three real heads on his 13 pages, all on Litolff: p3 Violin bar 95 B flat 5 (the flat after it touches it; the A flat after it falls with it), and p9 Viola bar 295 E flat 3 and C3
 (two stacked heads claimed as a sharp; no sign is printed). Brahms none. Four notes come right in the dry run. Also traced there: Brahms p14 Viola 273, first cause an eighth rest printed
 against the treble clef with no box. `benchmarks/shared-ink-signs-2720-2026-12/FINDINGS.md`.
+
+## LANDING RUN 18 (2026-12-29): 2.715 ON by default, with 2.719
+
+Real default-settings reads against main's behaviour, `bar_truth beats` (his 45 corrected beats are in the truth files). Right beat, before -> after:
+
+| page | dynamics | words | "a 2" |
+|---|---|---|---|
+| Brahms p5 | 4 -> 15 (wrong 12 -> 1, not written 5) | 1 -> 1 | 2 -> 10 (wrong 8 -> 0) |
+| Litolff p1 | 69 -> 87 (wrong 20 -> 2) | 9 -> 12 (wrong 3 -> 0) | none printed |
+
+One right -> wrong: Litolff p1 Cello & Bass bar 18 `p`, his beat 0, written at 0.5. Asked of Sean.
