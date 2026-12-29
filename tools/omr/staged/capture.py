@@ -304,6 +304,13 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "for the ruler's reason (the detector's confidence is on each letter's row); how close each call came is in its detail. Consumed "
         "by `adjudicate_dynamic`.",
         None),
+    "LETTER_MOLD_FILL": (
+        DERIVED_FIT,
+        "ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): which dynamic or word an unread mark's own ink shows, by a mold of this "
+        "score's own clean copies -- an interpretation of the ink. Scoreless: how close the fit came (R, O, the free share and its margin "
+        "against the cut) is in its detail. Consumed by `adjudicators/text._letter_mold_words` (words) and, as a `Q.DYNAMIC_PAGE_READ` row, by "
+        "`adjudicate_dynamic` (dynamics); kind `players` (\"a 2\", its own switch OMR_LETTER_MOLDS_TWO_PLAYERS, ON since landing run 16) by `_letter_mold_players`.",
+        None),
     "DYNAMIC_PAGE_READ": (
         DERIVED_FIT,
         "ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, built OFF): which dynamic one printed mark's own ink shows, read once "
@@ -1110,6 +1117,8 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     # ROADMAP 2.220: the PAGE raster, staff lines in (bare line runs left out at the head's own x).
     "CV_HEAD_INK": ("staged/gather.py", "gather_head_ink"),
     "CV_CLAIMED_AREA": ("staged/gather.py", "gather_meter_object"),
+    "CV_TEXT_MARKS_METER": ("staged/gather.py", "gather_text_meter_claims"),
+    "CV_TEXT_MARKS_WORD": ("staged/gather.py", "gather_text_word_echo_claims"),
     "CV_CLAIMED_REGISTER": ("staged/gather.py", "gather_claimed_register"),
     "CV_KEY_SIGNATURE_CLAIM": ("staged/gather.py", "gather_key_signature_claim"),
     "CV_KEY_OBJECT": ("staged/gather.py", "gather_key_object"),
@@ -1133,6 +1142,8 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     # ROADMAP 2.644. The page's ORIGINAL raster (`pws.page.rgb`), grey below 128 is ink; staff lines lifted at their measured thickness.
     "DYNAMIC_LETTERS_INK": ("staged/dynamic_letters_ink.py", "file_page"),
     "DYNAMIC_PAGE_READ": ("staged/dynamic_page_read.py", "file_page"),
+    # ROADMAP 2.710. The page's ORIGINAL raster (`pws.page.rgb`), grey below 128 is ink (`dynamic_page_read.gray_of`); every claim row's own ink set aside.
+    "LETTER_MOLDS": ("staged/gather.py", "gather_letter_mold_page"),
     # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13). The page's ORIGINAL raster (`pws.page.rgb`), grey below 128 is ink; staff lines
     # lifted at their measured thickness; each mark read once, whole, from its own ink.
     "DYNAMIC_MARK": ("staged/dynamic_mark.py", "file_page"),

@@ -10891,6 +10891,66 @@ Opus (fresh; the first agent was stopped by the interrupt), read-only, scratch `
   contradiction the page itself shows (11-03: a tie joins two notes of the same pitch), a place for EVALUATE to flag, not to choose; the
   unclaimed words and rehearsal box (with Probes DS, DW: the claim map).
 
+## LANE 2.707, ROUNDS 1-4 (filed 2026-12-27) -- TEXT MARKS CLAIM THEIR OWN INK, BUILT OFF (`OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`): TWO OF PROBE DW'S FOUR WERE REAL CLAIM GAPS, TWO WERE THE READOUT'S BLINDNESS; NO REAL GATHER YET
+
+**CAUSE.** Of Probe DW's four letters written as notes, two had NO claim on the register:
+- Brahms p1 system 0: the 9/8 printed at the system's head. The template reads 9/8 on 13 of 14 staves and a stacked pair stands in one column on all 14, but `gather_meter_object` claims a header meter only with two detector `timeSig*` witnesses (none: the detector boxed the numerals as heads), and it reads from what the key leaves -- the key object counted the numerals as a fourth piece ("sharp" after three flats, out of the fixed order [4.5]) on 9 staves and named their strokes, leaving 5/14 free, under the 40% column consensus. The Horn's 9 was written a half note D5.
+- Brahms p1 Cello 16: "cresc." refused by the OCR lexicon ("CTESC."), found again only by its ink (`ink_echoes`, the Viola's "Cresc.", score 0.92) and written blue at ADJUDICATE, but nothing claims that ink in GATHER. Its "e" was written a half note D4.
+The other two were not register gaps: `claim_readout ink` (the claim map the probes read) does not read a word's nested `own_ink.page_strokes` nor a dynamic's `letter_ink_runs`. Litolff p3 Violin 102: the READ ff claim holds the "G4" box at 0.95; it is NARROWED (blue), not refused, because the A5's stem ends on the f's hook (`_stemmed`, a box test) -- joining a stem to its head by ink is lane 2.687's. Brahms p1 Violin 11 "o" of arco (Probe DU): named by the READ arco claim.
+
+**PROCESS LESSON.** A count of "unclaimed ink" must come from the register ADJUDICATE consults, not from a readout that sees only part of it: half of DW's gaps were the readout's.
+
+**RULES** (each with its never; cuts ours, may only narrow):
+1. A time signature at a system's head that two thirds of the staves read alike (template/OCR) claims each staff's stacked numeral pair standing in one column (`meter_object.find_column`, located with only the clef's area set aside). Never a pair outside the column, never a head a stem touches (the consult skips a stemmed head for owner meter, 2.177), never ink an earlier header claim holds (`header_ink.after` names only free strokes), never a system the meter object already claimed. Value from INK (the column and area from the numerals' own pixels; held share = `ink_inside`).
+2. A word found again by its ink (the echo's own gates) claims its letters as LETTERS (owner word, READ; the text stays GUESSED). Never an ink piece bigger than a letter (2.7 x 2.6 sp, `word_ink`), never one mostly outside the echo's place, never where a READ word already claims the place. Value from INK (letter pieces, 8-connected, bare staff-line runs removed; held share per box on its own ink). The place comes from the echo's box (where to look only).
+
+**BUILT** (commit on `lane-2.707`): `tools/omr/staged/text_marks_claim.py` (pure) and `gather.gather_text_meter_claims` / `gather.gather_text_word_echo_claims` (rows and the page raster only, so a saved slice can be re-decided with them), called from `gather.gather` after `gather_meter_object` (before its `header_ink.after` companion) and after `gather_page_claims`. ADJUDICATE unchanged: the one register consult reads the rows. Controls: `tools/omr/tests/test_text_marks_claim_2707.py` on the page's real pixels (Brahms p1 9/8 header: the Horn's 9 held 1.0 by the meter claim; Cello "cresc.": the e held 1.0 by the word's letters); both fail unset.
+
+**ROWS FILED ON THE TRUTH PAGES (switch ON, rebuilt slice logs):** Litolff p1: 3 echo claims (the "r" of cresc. boxed as an eighth rest on two staves; a trill box on cresc. letters); p5: 1 (holds nothing); p2, 3, 7, 8, 9: none (meter claims 0: no unclaimed header meter there). Brahms p1: 14 meter claims (the 9/8 on every staff of system 0, holding 26 head/rest boxes inside the numerals at share 1.0, the Horn's 9 among them) and 6 echo claims (cresc. on the Cello holds the e; an arco on staff 8 holds a "head" boxed on its a); Brahms p4: 1 echo (più, holding only dynamic boxes, which no word claim refuses).
+
+**FRONT-END DRY RUN (slice re-decide, all five stages, unset beside ON; bar truth via the shared `bt.py compare`):** Litolff p1 wrong->right 1 (Horns bar 18 extra E5 gone; the three beamed eighths now written beamed), right->wrong 0, right->gone 0, red 16->16, blue 276->274; p5 byte-identical. Judged replay (score-file, OFF then ON): p1, p5 RIGHT->WRONG 0. Brahms p1/p4, Litolff p3 (control) and Brahms p1 each rule alone: QUEUED behind lane 2.698's real gathers (coordinator's lock order), `scratchpad/l2707/run_rest2.sh`, unattended; results land in `scratchpad/l2707/SUMMARY.txt` and `JUDGED.txt`.
+
+**Symbol test set** (24 files: meter object, header ink, claims register, page claims, word ink, echo, judged claims, claim order): 307 passed unset and ON. `staged.check`: 257 open unset and ON (not risen). Flag/registry tests pass.
+
+**LEFTOVERS BY CAUSE** (back to the loss ledger): (1) the key object reads a meter numeral after the flats as a fourth key piece (first cause of the 9/8 loss; this lane claims the numerals' FREE ink, the key keeps what it took); (2) a stem joined to a head by its box, so another note's stem ending on an f's hook makes a letter "stemmed" (Litolff p3 Vn 102; lane 2.687's joining); (3) no rehearsal-letter reader (2.639 list F); (4) "ten." with no word reader (Litolff p8 Timp 252); (5) `claim_readout ink` blind to `own_ink.page_strokes` and `letter_ink_runs`.
+
+## LANE 2.710, ROUND 1 (filed 2026-12-28) -- LETTER MOLDS FILL, BUILT OFF (`OMR_LETTER_MOLDS_FILL`, on top of lane 2.707): DRY RUN READS 9 (LITOLFF 4 DYNAMICS + 3 WORDS, BRAHMS 2 DYNAMICS), CHANGES 0 RIGHT, INVENTS 0; NO REAL GATHER YET
+
+**CAUSE.** A printed dynamic or word that no reader boxed, read or claimed leaves its ink unaccounted for and its bar without the mark (Probe DS r1-4). The type of one score repeats, so the mark can be read whole from its own ink against the score's own clean copies -- but only where the ink is nobody else's. Building it in GATHER, three things the probe's offline arm did not show came out of the dry run on the 12-26 night pages: (1) the claim register alone does not hold a note's ink -- a head with its stem fit a p (Litolff p3, 7 inventions and 7 changes to judged bars before the detector's note, rest and sign boxes held their ink); (2) a detector letter box the page reader wrote nothing for is not a reading -- treating it as one lost two of the lost dynamics the lane exists for (Litolff p5 Bassoon 146 p, p9 Flute 284 sf); (3) a mold fits PART of a larger printed mark -- the f of an mf (Brahms p4 Violin 74), the first p of a pp a barline cuts (Brahms p1 system 1 staff 8 bar 5), one f of an ff (Litolff p3 Clarinet 94).
+
+**PROCESS LESSON.** The probe's held map included the claim readout's canvas, which a GATHER reader cannot have; the same rule over the register alone invented 7. A probe's "held" must be built from what the stage that runs the rule can see.
+
+**THE RULE** (a musician's words). Where the reader wrote nothing, a dynamic or a word is read whole from its own ink in this score's own type (molds from this score's clean copies, sized by the local staff space), accepted only if at least three quarters of its ink is held by no claim (the register's claim rows, 2.707's meter and word claims, the detector's note/rest/sign boxes' ink). NEVER over a reading (a page-read dynamic, a text-reader word); never a second copy of a word in the bar, nor of a dynamic the page reader read there; never a shape with fewer than three clean copies; never a dot; never a piece of a larger mark (letter-sized free ink within a letter's gap beside it on its line); never a part name or tempo word (page fact 2026-12-19: "Vcl." between two staves has no fixed side -- the probe's two "Vcl" reads were written on the staff above). Every cut is ours and only narrows: free share 0.75, over-a-reading 0.25, beside 0.10.
+
+**READ OR GUESSED.** A word fill is GUESSED (blue, one candidate). A dynamic fill is handed on as a page-read row (reader `letter_molds`, covering the detector letter boxes whose centre stands on its ink); its level is READ only where those boxes spell it letter by letter (2.694's bar), else GUESSED. On this tree (no 2.694) 2.665's page-read ruling decides: blue unless the bar's box rules also spell it. Argument: one witness, a cut tuned on two plates, no bar sum for dynamics or words, and a wrong fill is a mark the player obeys.
+
+**INK OR BOX.** What it is, its place, how much is free, which staff: ink. Which bar: the cell box (the bar's box, not the mark's). The note-box hold reads the ink inside the detector's box (the box says where to look).
+
+**BUILT** (branch `lane-2.710` on `lane-2.707`; fenced by function name -- no `text_marks_claim` function, no 2.694 dynamics function changed): `tools/omr/staged/letter_molds.py` (pure); `gather.gather_letter_mold_page` (each page, after every claim reader: the page's clean copies and its look; `_lm_held`, `_lm_gray`, `_LM_NOTE_BOXES`) and `gather.gather_letter_mold_fills` (after the page loop: `Q.LETTER_MOLD_FILL` rows, and a `Q.DYNAMIC_PAGE_READ` row of reader `letter_molds` per filled dynamic; `_lm_letter`); `adjudicators/text._letter_mold_words` (a filled word is a `guessed_words` entry; nevers: this staff's own READ word or a guess there, a second copy of the word in the bar, pizz./arco off a string staff, `_held_back`). Registered: record (Q, READERS, CLAIM), capture, reach, flow_map, flags doc. The matcher prunes by an exact free-ink bound and computes its maps only where a fit can pass (identical fills on Litolff p9 against the plain matcher; the Litolff p1 file is byte-identical before and after; about 3x faster).
+
+**DRY RUN** (the lane's own fill code on the saved 12-26 night page images and 2.707's claims; molds pooled from all 16 Litolff / 27 Brahms pages; classed against Sean's truth through the baseline file's bar_truth items; only the bars it fires on):
+- Litolff (pages 1,2,3,5,7,8,9): dynamics lost->right 4 (p5 Bassoon 146 p; p9 Flute 283, 284, 286 sf), words lost->right 3 (p1 Violin I 34 cresc., Cello & Bass 34 Cresc.; p5 Flute 167 cresc.); right changed 0; invented 0. Also filed: 4 copies of a dynamic already written (same text), 1 beside a wrong reading (p3 Violin 94 f beside fff, his ff), 2 in bars he did not answer (p1 system 0 Flute bars 2 and 5: a real f and ff, crops). Stopped: 2 "Vcl." (part name), 1 second copy (p7 Flute 233 p), 1 piece of a larger mark (p3 Clarinet 94, one f of ff).
+- Brahms (pages 1,4): dynamics lost->right 2 (p1 Oboe 9 p; p4 Flute 63 f, his "più f"); right changed 0; invented 0; 2 copies of written dynamics; stopped as pieces of larger marks: p4 Violin 74 (f of mf, his mf), p1 system 1 staff 8 bar 5 (first p of a pp a barline cuts).
+- [6.8] line 3: reads 9, changes 0 right, invents 0.
+
+**MARGINS** (both sides, Sean's truth): free share -- Litolff at a 0.60 cut adds no new true fill and one false p (p3 Clarinet 102, 0.61) plus copies of written marks (0.63-0.74); lowest real fill 0.76 (a word), 0.83 (a dynamic); the probe's nearest false heads 0.58 / 0.69 now held by the note boxes. Beside -- pieces of larger marks 0.18-0.23, real fills at most 0.05 (cut 0.10).
+
+**FRONT-END ARMS** (one page slice re-decided, all five stages, base = 2.707 ON, on = + this switch; `bt.py compare`; byte-identical unset check):
+- Litolff p1: unwritten->right 2 (Violin I 34 cresc., Cello & Bass 34 Cresc., blue); also gained in bars Sean did not answer: system 0 Flute bar 2 f (written plain: the detector's two f boxes on its ink and the bar's box rules spell it -- 2.665's second witness) and bar 5 ff (blue); red 16->16, blue 274->277.
+- Litolff p5: unwritten->right 1 (Flute 167 cresc.); p9: unwritten->right 2 (Flute 283, 286 sf, blue). Litolff p3 and p7 byte-identical (their fills are copies of written marks or did not reach ADJUDICATE).
+- Brahms p1 and p4: byte-identical. The two lost dynamics the dry run reads (Oboe 9 p, Flute 63 f) do not reach the file: their bars hold no detector letter box, and `adjudicate_dynamic` returns `no_letters` before it reads the page-read rows (a 2.694-fenced function; Litolff p5 Bassoon 146 and p9 Flute 284 fail the same way or on an uncovered letter).
+- Unset arm byte-identical to lane 2.707's ON file (Litolff p1). Right->wrong 0 on every page.
+
+**JUDGED REPLAY** (`judged score-file`, base then on): Litolff 1, 3, 5, 7, 9 and Brahms 1, 4: RIGHT->WRONG 0, nothing else moved among his answers.
+
+**TESTS.** `tools/omr/tests/test_letter_molds_2710.py`: 21, from real pixels (Litolff p9 Flute 283 sf, p1 Violin I 34 cresc., p5 "Vcl.", p3 head with stem, p3 one f of ff; molds from this score's copies); each rule and never fails without it. Symbol test set (72 files: dynamics, direction, words, echo, letters, claims, capture, reach, flags): 1096 passed unset and ON. `staged.check`: 258 unset and ON (2.707 filed 257; the +1 is flow_map's `off_flag` gap for `letter_mold_fill`, filed only behind the OFF switch; `staged.wiring` "broken" is 2.707's three echo-claim details named nowhere else). `docs/data-flow.md` regenerated (flow_map MARKS also gained 2.707's two GATHER functions, which it lacked).
+
+**COSTS AND RISKS.** Memory: a Brahms page re-decided with the switch ON peaked 13.2-13.9 GB (base 11.4 GB). Time: the fill adds about 2.5-3 minutes per Brahms page after the page loop (about 25 s a Litolff page). Molds are pooled over the pages of one gather call: a page read of only a few pages has fewer copies (Litolff "Vcl." has 4 over 16 pages; "brio" 3), so the final real read may fill less than the dry run.
+
+**LEFTOVERS BY CAUSE** (to the loss ledger): (1) a filled dynamic in a bar with no detector letter box never reaches ADJUDICATE (`adjudicate_dynamic` returns `no_letters` first; 2.694 owns that function) -- Brahms 2 of 2, Litolff 2 of 4; (2) p3 Violin 94 f filed beside the written fff (his ff), not written today; (3) the f of Litolff p1 Flute bar 2 is written READ through 2.665's box-rule agreement -- two readings of the same ink [4.7]; it stays READ under 2.694's letter-by-letter level too (its two f boxes spell it). A question for Sean only if he wants such fills blue.
+
+**NOT DONE (manager):** the final real page read (Litolff 1, 5, 9 where it moves; control 7; Brahms 1).
+
 ## PROBE DV (ROADMAP 2.705), ROUND 2 (filed 2026-12-27 18:43) -- FILL-ONLY, DEDUPLICATED, BOTH ENDS: LITTLE LEFT TO JOIN (X 3-5, 0 RIGHT CHANGED, 1 INVENTION OURS); CLOSED. THE LOST TIES ARE MOSTLY NOTES WRITTEN AT A WRONG PITCH -- A PITCH CAUSE, NOT A JOINING ONE
 
 Same agent; scratch `probe-dv/` (`dv2.py`, `du_back.py`, `crops-r2/`); empty checkpoint on `probe-dv`. Counts are the probe's.
@@ -11128,8 +11188,8 @@ SCORE.c6.txt, truth/cmp.bra4.c6f.txt).
   OTHER pages, which get no stem rows in a one-page run (the lane's reading; target pages lose none).
 - Queue cut per rules 6.12: 25 queued runs dropped (unset re-runs, ON reads of pages that do not change, nine each-rule-alone arms, done
   offline instead).
-- TO THE LEDGER: Brahms Horn 78 now written C3 against his D3 (pitch, not this lane's value); Litolff p8 Flute 250 wrong pitch uncovered.
-  Question for Sean (queued): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
+- TO THE LEDGER: Brahms Horn 78 now written C3 against his D3 (pitch, not this lane's value) -- ANSWERED 2026-12-28: C3 is right, "C octaves"; Litolff p8 Flute 250 wrong pitch uncovered.
+  Answered by Sean 2026-12-28 (DECISIONS: two voices, bars 22-24): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
 - BEFORE LANDING: 56 synthetic tests of the old box join (which move 2 retires) fail ON -- retire or rewrite them; staged.check 256 vs
   main 254 (two flow-map marks a built-OFF reader carries).
 
@@ -11349,6 +11409,126 @@ branch `lane-2.707` ebb8a0b35, switches OFF. Unset -> ON, scored against his bar
   marked->right (rhythm-leftover tile 3, eighth A4).
 - NOT YET: Brahms p0 (his 42 judged answers there; landing run 13 showed a lane's proof pages can miss it). 2.710 round 2 runs it for
   both lanes in one read.
+
+## LANE 2.707, LAST CHECK (filed 2026-12-28) -- MERGED WITH MAIN (2.694, 2.703, 2.711); BRAHMS p0 JUDGED REPLAY: 2.707 FILES NOTHING THERE, FILE BYTE-IDENTICAL, 0 MOVED; JUDGED RIGHT->WRONG 0 ON EVERY PAGE; STILL OFF
+
+Run inside lane 2.710's round 2 (ledger FINDINGS on branch `lane-2.710`, "LANE 2.710, ROUND 2 + LANE 2.707'S LAST CHECK"); scratch
+`/private/tmp/claude-501/s/939606582134/scratchpad/l2710r2/`. Merge: one conflict, this file (both appended; both kept).
+
+- WHERE IT FIRES on the merged tree (every page of both movements, the 12-26 night slices re-read; 2.665's page-read rows replaced by
+  2.694's reader): Litolff p1 (3 word-echo claims), p5 (1, holding no box), p10 (1); Brahms p1 (14 meter, 6 echo), echo only on p2, 4, 5,
+  6, 7, 8, 12, 14, 18, 19, 22, 25, 26; **nothing on Brahms p0** (meter 0, echo 0).
+- BRAHMS p0, his judged answers (`judged score-file`, unset -> 2.707 ON): the written file is byte-identical; 60 right / 0 wrong / 48 not
+  written / 3 marked in both -- 0 moved.
+- JUDGED REPLAY on every judged page (rules 6.12: only the bars a claim acts on): Litolff 2 judged answers stand in an acted bar (p1),
+  Brahms 0; read arms Litolff p1, 3, 5, 6, 7, 9, 10, 13, 14 and Brahms p0, p1, 14, 19, 25: RIGHT->WRONG 0, right->marked 0, right->not
+  written 0; Brahms p1 marked->right 1 (rhythm-leftover tile 3), as round 4.
+- FINAL READ by plate (slice re-decides, unset -> 2.707 ON): Litolff p1 wrong->right 1 (Horns 18, extra E5 gone), red 16->16, blue
+  266->264; Litolff p3, 5, 6, 7, 9, 10, 13, 14 byte-identical. Brahms p1 wrong->right 15 + unwritten->right 12 (Horn 8 meter numerals,
+  Cello 16 echo), red 49->47, blue 354->344; Brahms p0, 14, 19, 25 byte-identical. right->wrong 0, right->gone 0 everywhere.
+- TESTS: the lane's symbol set with 2.710's (91 files) 1229-1230 passed unset and ON; flag/registry tests 99 passed unset and ON;
+  `staged.check` 258 ON (main 254; +3 `staged.wiring` = the three echo-claim details named nowhere else, as round 1).
+
+## LANE 2.710, ROUND 2 + LANE 2.707'S LAST CHECK (filed 2026-12-28) -- BOTH MERGED WITH MAIN (2.694 LANDED); 2.707'S LAST CHECK PASSES: BRAHMS p0 BYTE-IDENTICAL, JUDGED RIGHT->WRONG 0 ON EVERY PAGE; 2.710 NOT READY: DRY RUN READS 5 (LITOLFF), INVENTS 1 (BRAHMS p14 "marc." INSIDE "sempre") AND WRITES 1 WORD ON A STAFF HIS TRUTH SAYS HAS NONE (BRAHMS p25 arco); ROUND 3; BOTH STILL OFF
+
+Branches: `lane-2.707` d49dd44ce (main merged; its last check filed there too), `lane-2.710` (lane-2.707 merged at that head). Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/l2710r2/`
+(`fire.py`, `arm.py`, `score.py`, `meet.py`; `score.*.txt`, `truth/`).
+
+**CAUSE.** (1) Round 1's two Brahms gains never reached the file because `adjudicate_dynamic` returns `no_letters` for a system with no
+detector letter row before it reads any page-read row. (2) Litolff p1 Flute bar 2 f was written plain because the fill's level counted the
+detector's letter boxes on the fitted ink as agreement -- the same ink read twice [4.7]. (3) With 2.694 on main the ground moved: its one-read
+dynamics now read most of round 1's lost dynamics themselves (Litolff p5 Bassoon 146 p, p9 Flute 284 sf, p1 Flute 2 f; Brahms p1 Oboe 9 p),
+so the molds no longer fire there ("never over a reading"); Flute bar 2 f is 2.694's own reading, written blue on main with every switch unset;
+the other three are read by 2.694 and still not in the file (no dynamic written on their ink) -- 2.694's loss now, by its own cause.
+**PROCESS LESSON.** A lane built on a fenced function must re-run its dry run after the fence lifts: the landed lane changed which marks are
+"already read", and so what this lane may fill, more than the connection the lane was waiting for.
+
+**RULE CHANGES (switch `OMR_LETTER_MOLDS_FILL`, still built OFF).**
+- ADJUDICATE `adjudicators/text._letter_mold_bar_reading`, called from `adjudicate_dynamic` only where the system holds no detector letter row
+  (before `no_letters`): the bar's dynamics are the molds' page-read rows owned by it (`dynamic_page_read.bar_reading` over reader
+  `letter_molds` rows only, no letter rows). Never another reader's page-read row (2.665/2.694 untouched), never a fill owned by another bar,
+  never a token of a longer read word (`_a_word_holds_it`); switch unset: `no_letters` as today. Everything 2.694 decides is unchanged.
+- GATHER `gather_letter_mold_fills`: a filled dynamic's level is always `guessed` (blue). The boxes on its ink are the same ink; no witness from
+  another source exists in GATHER. `boxes_say` is still filed.
+- GATHER `letter_molds.page_fills` (found by the 2.710-alone arm on Brahms p1): a technique word (arco, pizz., ...) is its staff's where
+  it stands in that staff's empty top -- the first staff whose bottom line lies below the fitted shape's own ink centre (ink, not box).
+  Round 1 asked for a top line below the box centre and gave Violin II's, the Viola's and the Cello's bar-15 arco (each printed on its
+  staff's top line) to the staff under each: Contrabass 15 written arco, his truth none. Refilled Brahms p8, p12, p25 (every other page
+  with such a word): identical.
+- Tests `test_letter_molds_2710.py` +4 (25): a real-pixel sf whose own boxes spell it stays GUESSED; a fill in a system with no letter box is
+  written GUESSED (Brahms p1 Oboe 9 rows), unset `no_letters`; never another reader's row or another bar's fill. The first two fail on
+  round 1's code; the arco test (real pixels, Brahms p1 bar 15, this score's 24 arco copies,
+  `data_letter_molds_2710_arco.npz`) gives [10, 11, 12] on round 1's rule, [9, 10, 11] -- his three arcos -- now.
+
+**WHERE IT FIRES (rules 6.12: every page of both movements, the 12-26 night slices re-read on the merged tree, 2.665's page-read rows
+replaced by 2.694's reader as its own arms did, 2.707's claims from the render's binary; no gather).**
+- 2.707 (`OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`): Litolff p1 (3 word-echo claims), p5 (1, holding no box), p10 (1); no meter claim on
+  Litolff. Brahms p1 (14 meter claims, 6 echo claims), echo claims only on p2, 4, 5, 6, 7, 8, 12, 14, 18, 19, 22, 25, 26; nothing on p0.
+- 2.710 fills that pass every never (with 2.707 ON): Litolff 9 dynamics + 3 words on p1 (ff Flute bar 5, cresc. Violin I 34, Cresc.
+  Cello & Bass 34), p5 (cresc. Flute 167), p6 (f), p7 (p), p9 (sf Flute 283, 286), p13 (f), p14 (f, sf, sf); with 2.707 OFF one more
+  word each on p1 and p10, whose ink 2.707's echo claims hold. Brahms 30 dynamics + 11 words on p2, 6, 8-19, 22, 23, 25; none on p0, p1,
+  p4. Stopped: part name or tempo word (Litolff 2 "Vcl.", Brahms 5 "a 2"), piece of a larger mark (Litolff 2, Brahms 11).
+- The r2 connection (a system with no detector letter row) is needed by ONE fill in both movements on this tree: Brahms p8 system 0
+  staff 7 pp. Every other filled dynamic stands in a system with letter rows and reaches `adjudicate_dynamic` by 2.694's page-read path.
+- Round 1's lost dynamics are 2.694's now: its reader's row covers their ink, so the molds stop ("never over a reading"). Litolff p1 Flute
+  bar 2 f is written BLUE by 2.694 with both switches unset (`one_dynamic_read_whole`, "ink and boxes do not agree letter by letter"):
+  the [4.7] concern is closed on this tree by 2.694, and a mold fill can no longer be plain by construction. Brahms p1 Oboe 9 p: 2.694
+  reads a p there (its row covers 1689 of the 1765 ink pixels) but the file holds no p in that bar -- a 2.694 loss, not this lane's.
+
+**DRY RUN, [6.8] LINE 3** (both publishers' truth pages): on the merged tree, with 2.707 ON (what 2.710 lands on).
+  Litolff (truth pages 1, 2, 3, 5, 7, 8, 9): 7 fills; 5 read right where he had none written (p1 Violin I 34 cresc., Cello & Bass 34
+  Cresc.; p5 Flute 167 cresc.; p9 Flute 283, 286 sf), 1 in a bar he did not answer (p1 Flute bar 5 ff, blue), 1 the file already holds
+  (p7 p); changes 0 right, invents 0. Brahms (truth pages 1, 4, 5, 14, 19, 25): 4 fills reach a written file -- p14 "marc." (INVENTED: the mold fit the
+  "mpre" of "p dolce sempre"), p25 "arco" (printed; written on the Cello, his truth none -- see the final read), p14 p and p19 f (each where
+  the bar's own letters already spell pp / ff: file unchanged); p1, p4, p5 none (p1's four are 2.707's echo ink; p5's "a 2" stopped).
+  So: READS 5 + 0 (Brahms), CHANGES 0 RIGHT, INVENTS 1 (Brahms p14 "marc."), and 1 owner his truth calls wrong (Brahms p25 arco).
+
+**JUDGED REPLAY, EACH SWITCH ALONE AND BOTH** (`judged score-file`): every judged page of both plates (Litolff full size 221 answers on all 16 pages; Brahms 391 on all 27 pages).
+  Rules 6.12: a switch can move only the answers in a bar it acts on. Bars acted on (2.707's held boxes, 2.710's fills, both ON): Litolff 13
+  bars, 2 of them judged (p1 Cresc. bar and Flute bar 5, "8th note" / "Eighth") -- both replayed on p1's files: 0 moved, each switch alone
+  and both; Brahms 54 bars, 0 judged (36 old duration answers carry no page key; `judged score-file` replays them on p0/p1 below).
+  Read arms, `judged score-file` OFF -> ON: Litolff p1, 3, 5, 6, 7, 9, 10, 13, 14 and Brahms p0, p1, 14, 19, 25, each switch alone and both:
+  RIGHT->WRONG 0, right->marked 0, right->not written 0. Brahms p1 2.707: marked->right 1 (rhythm-leftover tile 3, eighth A4), as round 4.
+  **Brahms p0 (lane 2.707's last check): 2.707 files nothing there (meter 0, echo 0); the file is byte-identical unset -> ON; his p0
+  answers 60 right / 0 wrong / 48 not written / 3 marked in both -- 0 moved.** 2.707+2.710 on p0: byte-identical too.
+
+**FINAL READ** (one slice re-decide per arm, all five stages; unset / 2.707 ON / 2.707+2.710 ON; bar truth by `bt.py compare`;
+right->wrong / right->gone / wrong->right / unwritten->right; red; blue):
+(unset red/blue as main and 2.694's r5: Litolff p1 16/266.) Per plate, OFF -> ON:
+- Litolff p1: 2.707 wrong->right 1 (Horns 18, an extra E5 gone), red 16->16, blue 266->264; +2.710 unwritten->right 2 (Violin I 34 cresc.,
+  Cello & Bass 34 Cresc., blue in the file), blue 264->267; 2.710 alone the same 2; right->wrong 0, right->gone 0.
+- Litolff p5: 2.707 byte-identical; 2.710 (alone or on 2.707) unwritten->right 1 (Flute 167 cresc.), blue 252->253.
+- Litolff p9: 2.707 byte-identical; 2.710 unwritten->right 2 (Flute 283, 286 sf, blue), blue 318->320.
+- Litolff p3 (control, nothing fires), p6, p7, p10, p13, p14: byte-identical in every arm (p6, p13 fills unspellable at ADJUDICATE;
+  p7, p14 already written; p10's only fill is 2.707's echo ink).
+- Brahms p0: byte-identical in every arm. Brahms p1: 2.707 wrong->right 15, unwritten->right 12 (Horn 8 meter numerals, Cello 16 echo),
+  red 49->47, blue 354->344; +2.710 byte-identical (no fill: the four fills here are 2.707's echo ink). 2.710 ALONE (round-1 owner rule):
+  right->wrong 1 (Contrabass 15 arco, blue) -- the owner fix above; re-run on the
+  fixed code: the three arcos go to Violin II, Viola and Cello, each bar already holds its arco, file byte-identical to unset, 0 moved.
+- Brahms p14: 2.707 byte-identical; +2.710 RIGHT->WRONG 1: "marc." written blue at Violin bar 274 where he has none -- the mold fit the
+  "mpre" of "p dolce sempre" (crop: the p and "dolce" were stopped as pieces of a larger mark; the "se" stands 1.1 spaces from the "m",
+  beyond the 0.6-space letter gap the beside rule looks in), blue 371->372; the p fill
+  (system 1 staff 10, first bar) stands where the bar already spells pp: unchanged.
+- Brahms p19: byte-identical in every arm (the f fill stands where the bar spells ff).
+- Brahms p25: 2.707 byte-identical; +2.710 RIGHT->WRONG 1: "arco" written blue on the Cello, bar 478, where his truth has none. The word
+  is printed (crop): directly under the Viola's bottom line, the Viola's entry "p" beneath it, "p espr." above the Viola taken by the staff
+  above. Our above-staff rule gave it to the staff under it. His p25 truth carries no marks in these bars (217 of 260 bars have none, the
+  "p espr." and "p" included), so it cannot say whose; ours: the Viola's (a technique word on one line with a dynamic is that dynamic's
+  staff) -- NOT CONFIRMED, a real question for Sean if round 3 builds on it. blue 374->375.
+
+**TESTS AND CHECKS** (final code, after the owner fix). Symbol test sets of both lanes (91 files): 1230 passed, 8 skipped, unset and ON
+(2.707 alone: 1229 before the arco test). Flag/registry tests (99, with the data-flow page tests): pass unset and ON. `staged.check` 258 unset and ON (main 254: +3
+`staged.wiring` = 2.707's echo-claim details named nowhere else, +1 `flow_map` off_flag = `letter_mold_fill` filed only behind the OFF switch;
+both as round 1).
+
+**LEFTOVERS BY CAUSE** (to the loss ledger): (1) a word mold fits part of a longer word whose letters stand farther apart than the 0.6-space
+gap the beside never looks in (Breitkopf italic "sempre": "se" 1.1 spaces from "m") -- Brahms p14 "marc.", the only invention; round 3
+measures the gap on both plates' words (Litolff's own spacing included) before it widens; (2) a technique word printed on one line with a
+dynamic under a staff (Brahms p25 "arco p" under the Viola) -- our rule's owner is the staff below; (3) a dynamic 2.694 reads (its row covers the ink)
+and the file still holds nothing for -- Litolff p5 Bassoon 146 p, p9 Flute 284 sf, Brahms p1 Oboe 9 p -- 2.694's, by its own cause; (4) a filled word's written evidence string names
+`unread_word_sibling`'s text ("another staff's READ word ... another ink"), not the mold's -- an export wording slip, the witness block
+is right; (5) Brahms p14 and p25 bar truth carries no marks at all on most bars ("marks" listed complete but empty), so a mark lane is
+scored there against nothing -- worth one line to Sean before a mark lane leans on those two pages.
 
 ## LANE 2.698, THE ONE WORD IT LOSES (filed 2026-12-28 08:59) -- BRAHMS p1 VIOLA 16 "cresc.": THE WORDS READER FINDS NO LINE ONCE THE HAIRPIN ABOVE IT IS BLANKED; COUNTED AS A LOSS BY SEAN'S RULING
 
@@ -11841,3 +12021,400 @@ stands one bar earlier. The print has arcs at both places; no answer of Sean's r
 The print of `25/1/0/9/10` shows a half-note chord with two real dots (our look).
 
 **NOT CHECKED.** The whole fast tier; full pages other than the six; ties and slurs across a page break; answers outside the replayed bars (the rules do not reach them); the refused marks against Sean's own eye.
+
+## LANE 2.707, ROUND 2 (filed 2026-12-28) -- BOTH TEXT CLAIMS NOW RUN IN A DEFAULT GATHER; ITS GAINS HOLD ON REAL GATHERS: BRAHMS p1 +27 RIGHT, LITOLFF p1 +1, RIGHT->WRONG 0 AND RIGHT->GONE 0; STILL BUILT OFF
+
+STAGED GATHER; Opus; branch `lane-2.707`; switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`, OFF. Scratch `/private/tmp/claude-501/s/939606582134/scratchpad/l2707r2/` (SCORE.*.txt,
+rows.*.json, recdiff.py).
+
+- CAUSE: a reader written on the `else` call lines of `gather.gather` looks wired and is not. `OMR_GATHER_LEDGER` is ON, so the page-wide pass is
+  `page_pass.run_page_pass`, which runs only the steps in `page_pass.CALLS` that a claimant of `claim_order.CLAIM_ORDER` (or a `FIND_PLACE`) places. Neither step was in either.
+- PROCESS LESSON: call the PRODUCT, not the function. A test or an arm that calls a new reader itself proves what the reader does, never that a gather runs it. And two real gathers
+  differ by the OCR alone: before a lost word is laid on a switch, compare the word rows of the two arms.
+- WHAT WAS BUILT (no rule changed): claimants `text_meter` (right after `meter_object`) and `word_echo` (right after the words and brackets), their `CALLS` and `NEEDS_FIND`
+  entries, the meter claim's page-stroke companion (`header_ink.FILES`), a reader name each (`cv_text_marks_meter`, `cv_text_marks_word`: the claim-order check wants one reader per
+  claimant), and the same calls on the old lines. Three details nothing read are gone (`text_standing`, `echo_staff`, `echo_score`; the word row, named by `owner_row`, still holds them).
+- WHERE THEY STAND ([3.4]): both claim before every reader of rests, accidentals, slashes, heads, stems, beams and the page arcs. One reader is earlier: the system arc trace
+  and its claim, which the design runs before every header mark and word. A text mark does not go before that one.
+- TESTS THAT KEEP IT FIXED: `test_text_marks_claim_2707.test_a_default_gather_files_both_text_claims` runs `gather.gather()` itself at its defaults on the real fixture (0 rows on
+  d49dd44ce, so it fails there; passes now); `test_page_pass_2_378_s6a.test_no_reader_is_called_only_on_the_old_call_lines` names ANY reader left on the old lines (fails on
+  d49dd44ce, naming the two); `test_every_call_the_driver_lists_has_a_place_in_the_plan` catches the other half, a `CALLS` entry no claimant places.
+
+**REAL GATHERS** (all five stages, default settings, tree ac2937efc; scored with main's corrected scorer, 3c8f4149b), unset -> ON:
+
+- BRAHMS p1 (gather of pages 0, 1; the OCR read the same words in both arms): 15 wrong->right + 12 unwritten->right, the same 27 rows round 1's script gave (Horn 8, Cello 16);
+  right->wrong 0, right->gone 0. In the file: notes 3 gone, 1 gained; red bars (both pages) 6->4, blue 139->129, notes not written 599->601. His judged answers: 0 moved
+  from right, 1 marked->right (rhythm-leftover tile 3, eighth A4).
+- BRAHMS p0: no text claim is filed there, and one thing changes: the Horn's C4 in bar 7 had a red "tie or slur unread" slur running to the 9 of 9/8 (written D5); it is now a plain tie to bar 8's C4,
+  which his bar 8 calls tied. His judged answers on p0: 0 moved. (Round 1 read p0 alone and saw nothing: the tie needs both pages in one read.) No bar truth exists for p0.
+- LITOLFF p1, main -> ON (gather of pages 0, 1): 1 wrong->right (Horns 18, the extra E5), right->wrong 0, right->gone 0; judged 0 moved; red 12->12, blue 199->197. The file changes by kind exactly as the script's arm.
+- LITOLFF p1, the first unset gather -> ON shows one right->gone, and it is NOT the switch's: Violin I 34 "cresc." The OCR, which runs before both claims, read that word in the unset gather and not in the ON one.
+  Plain main (365317280, no such switch) misses it today, and so did the 12-26 night's gather: read in one of five gathers. The words' rows differ before any claim is filed; no claim lies on that system.
+  So the pair to judge by is main -> ON, whose GATHER rows differ by the three claims and by counters only.
+- MORE THAN THE SCRIPT SHOWED, because later readers now see the claims (Brahms p1): a numeral read as a sharp (staff 5) and the two numerals taken as heads' ink (staves 6, 7) are no longer
+  filed; the slur under "arco" (staff 9, bar 11) is traced as one whole curve where it had been two pieces and two copies, and the false red "tie or slur unread" beside the written slur is gone (looked at on the page).
+- UNSET: a real Litolff p1 gather of the lane tree with the switch unset writes a file BYTE-IDENTICAL to plain main's (365317280). A first unset gather differed from it by the one OCR word above and what follows from it.
+
+**THE ROWS A REAL GATHER FILES AGAINST THE ROWS THE SCRIPT MADE**
+- Litolff p1: 3 word claims, the same three places and the same boxes held, to the pixel.
+- Brahms p1: the same 14 numeral claims and the same 6 word claims, same places, same boxes held; one word claim more (an "espr." read on staff 10 and found again under staff 11, likeness 0.81;
+  the night's gather had no such echo; it covers 6% of one box's ink, so it refuses nothing). Brahms p0: none.
+- New in a real gather: 14 companion rows naming the numerals' own page strokes. On 9 of the 14 staves the list is EMPTY, because the key object had already named those strokes (it still
+  counts the numerals as a key piece); on 5 staves the meter names 8-13 strokes. The areas hold the boxes on all 14, so the notes are refused all the same. The script had filed no
+  companion and ran after every reader; here the readers after the header (rests, accidentals, heads, stems, beams, arcs) see the claims.
+
+**CHECKS**: symbol, claim-order, page-pass, header, flag, registry, wiring, reach and flow-map tests (43 files): 571 passed, 4 skipped, switch unset and ON alike. `staged.check`: 254 open,
+all ok, unset and ON (main 254; round 1's tree 257). The whole fast tier was not run (the landing's).
+
+**FOR THE LANDING**: the default flip is not on this branch. `/private/tmp/claude-501/s/939606582134/scratchpad/l2707r2/flip_default_on_2707.patch` applies on the branch tip (deny-list predicate, the two
+claimants' default, flag rows, comments, generated pages, tests; with it 502 symbol / flag / registry tests pass and `staged.check` stays 254, all ok); if main has moved the generated pages, run
+`flip.py` beside it in the tree's root instead (the same edits), then `python3 -m tools.omr.staged.flow_map` and `python3 benchmarks/rule-page/build_rule_page.py --write`.
+Write the run number where it says "landing run N".
+
+**NOT CHECKED**: the gathers ran before landing run 15 (2.713, two dot rules after GATHER) was merged in: no page was read with both; a real gather of any other page (the echo claim also fires on Litolff p5, p10 and Brahms p2, 4-8, 12, 14, 18, 19, 22, 25, 26, offline only); a third publisher; whether the key
+object should stop counting the numerals (it is the header's own fault and stands: ROADMAP 2.177).
+
+## Flags: box or ink (2026-12-28 evening; the manager's read-only trace, STAGED, after Sean's reply on Brahms p25 Cello bar 491; nothing built)
+
+**CAUSE FOR CELLO 491 (`glyph/25/1/10/9/15`, stem `obs:1655294`).** No flag box was drawn. The ink reader at the stem's tip (`gather.stem_tip_ink`) did see a flag shape there; `gather.stem_tip_hooks` could not count it: one stroke in every
+column, a second in half of them (`hooks_support` [1.0, 0.5], reason `unresolved`, bracket 1 to 2). It counts strokes in a narrow strip beside the stem, up to 3.4 staff spaces from the tip, and stops at the head's BOX. This stem is 4 spaces long, the head's box ends
+above the head's own lower edge, and a staff line runs just under the head. A re-run on the page's ink (staff lines taken out by a simple stand-in, not the pipeline's own) counts exactly ONE flag when the strip stops at the head's INK and two or cannot-tell when it stops
+at the box; with a weaker line removal it stays cannot-tell. So the false second stroke is the head's lower edge and the line under it; the share of each is NOT separated. `adjudicate_duration` then writes the uncounted flag as a blue QUARTER (`flag_ink_in_beamless_cell`),
+the one length his 2026-10-09 ruling excludes.
+
+**BOX OR INK TODAY.** A box finds the flag, ink checks the count. Brahms p25: of the note lengths read from a flag, 284 lean on a flag box and 10 on ink alone. Where both looked at the same stem on p25 they agree on one flag 241 times; three times the box said two flags and the ink one.
+On p19, 135 and eight.
+
+**SIZE.** Nine truth pages (Litolff 1 3 5 7 9, Brahms 1 14 19 25; files from before landing run 15): 2,603 eighths right. Eighth written a quarter: 9 (Brahms 6, Litolff 3); eighth written a sixteenth: 3; sixteenth written an eighth: 2; quarter written an eighth: 1. NOT all flags: some are beamed and were not
+separated here. The sure flag cases are Cello 478, 485, 491 and Violin 476 on p25 and those probe 2.713 names.
+
+**OURS, THE PROPOSAL.** Count the strokes leaving the stem from the flag's own ink: start at the free tip, stop at the head's ink, staff lines out. A mold second, made from the page's own sure single flags, only where the count still cannot tell. Never a level from a box's name. NOT MEASURED: any note with two flags
+(his truth pages hold 22 right sixteenths, beamed or flagged not separated), so the two-flag side has no proof yet.
+
+TO ASK SEAN: Count flags from their own ink, stopping at the notehead: send that lane out?
+
+## LANE 2.710, ROUND 3 (filed 2026-12-28) -- BOTH BRAHMS FAULTS CLOSED BY WHAT THE SHAPES ARE, NOT BY A DISTANCE; LITOLFF +5, BRAHMS +1 (THE VIOLA'S arco), PLUS "a 2" +11 ON BRAHMS UNDER ITS OWN SWITCH; JUDGED RIGHT->WRONG 0; READY FOR THE SHARED LANDING RUN, BOTH STILL OFF
+
+Branch `lane-2.710` (lane-2.707 round 2 merged). STAGED GATHER, fill-only, switch `OMR_LETTER_MOLDS_FILL`, still built OFF. Scratch
+`/private/tmp/claude-501/s/939606582134/scratchpad/l2710r3/`. Case book: no -- a GATHER reader.
+
+**CAUSE, FAULT 1 (Brahms p14 "marc." inside "sempre") -- round 2's own account was wrong.** The "se" does not stand 1.1 spaces from the "m".
+The "e" stands a normal letter's gap from it, but the detector boxed that "e" as a half note (`noteheadHalfInSpace`, glyph/14/1/8/1/18), so its
+ink was HELD, and the never looked for a letter beside the word only in FREE ink. 1.1 spaces is the distance to the next free letter, the "s". One cause,
+many marks: a claim on part of a mark hid that part from the test of what the mark IS. Our look at all 53 written fills of round 2 (crops, both movements;
+round 2 looked at truth pages only) found 13 wrong. Ten by this cause: an f written for a printed sf or ff (Litolff p13, p14; Brahms p2, p6, p18, p19),
+a p for a pp (Litolff p7, Brahms p14), "div." for "pizz." (Brahms p8), "marc.". Two are notes written as p (Brahms p16, p18: a sharp beside a
+head no detector box names -- INVENTIONS). The thirteenth is fault 2.
+**CAUSE, FAULT 2 (Brahms p25 "arco").** The rule asked which staff's empty top a technique word stands in, and never whether the word stands ON a
+staff's own line. Sean's restored truth (main 90ae1979c) now settles the owner: Viola bar 478 "staccato arco@1.5 p@1.5", Cello none. The word is the Viola's.
+**PROCESS LESSON.** (a) Two different questions had one mask: what a mark is (all the printed ink) and whether it may be written (only ink no
+claim holds). (b) A distance read off one failure was the distance to the wrong letter; look at who holds the ink between before naming a gap.
+(c) Crops of only the pages with truth hid 8 of the 13 wrong fills.
+
+**THE GAP CANNOT DECIDE** (letter gaps inside a word / between words, spaces, 5 / 50 / 95 pct, both plates' read words): inside -- Brahms italic
+.04 / .11 / .43, Brahms roman .04 / .18 / .34, Litolff italic .03 / .16 / .33, Litolff roman .10 / .23 / .45 (99 pct to 3.4: lost letters, spread syllables);
+between -- Brahms italic .14 / .65 / 3.74, Brahms roman .33 / .48 / .69, Litolff italic .24 / .81 / 1.43. They overlap on both plates; 0.6 was not moved.
+Why "marc." scored on "mpre": 0.85 of its ink is there and 0.19 of its surround, inside both cuts; over the whole word, this score's one clean
+"sempre" explains 1739 px of the ink there against 1521 for "marc.".
+
+**RULES (switch OFF: nothing runs).** What a mark is is read from all the printed ink; a claim only says whether it may be written.
+- A word is read whole: a letter-sized piece of ink standing beside it on its own line, WHOEVER HOLDS IT, stops the fill (`letter_beside`). Never on a
+  full stop, a stem or a barline. On words the reader read: fires on 2 of 204 whole ones (one is really cut), 327 of 408 with the first or last letter cut off (rounds 1-2: 201 of 414).
+- A shape stops a fill where it explains more of the ink printed there (`_explained_better`): the ff over its f, the sf over its f, the pp over its p. A shape
+  seen once may refuse, never write. Never a rival printed clearly worse than the fill itself: Brahms p17, a barline beside an sf stood in for the m of an mf (0.13 worse; true rivals at most 0.09: one case, a thin number, it leans to refusing).
+- The bowl of a p is open; a solid one is a notehead with its stem (`bowl_filled`). With NOTHING held, on five pages of both plates: 41 real p and pp at most 0.70
+  filled, 240 of 242 fits on a boxed head over 0.9 (the two others: a hollow half-note head, 0.58, and a head a pp sits half off). It also stops round
+  1's Litolff p3 invention without the note boxes. Its limit: it cannot tell a HOLLOW head from a p; only the note boxes' hold does.
+- A mold is not made from misread copies: Brahms' three "mp" copies are "espr." and its "pppp" is "cresc." (likeness 0.91 each; no true pair over 0.76).
+- A technique word whose own ink stands on a staff's own line is that staff's, else the staff under the gap (`technique_word_staff`; one rule, round 2's top-line arco is a case of it).
+  Written at the rule: CONVENTION ASSUMED / WHAT WOULD FALSIFY IT / NOT CONFIRMED (as a general rule; bar 478 itself is his). Replayed over all 63 technique words the page readers read on both
+  plates: 0 moved.
+INK OR BOX, for each value touched: text -- ink; whole or part -- ink; owner staff -- ink against that staff's local lines; which bar -- the ink's own
+centre against the bar's edges; free or held -- claim rows' ink, and the detector's note boxes (BOX, only as a hold).
+
+**CONTROLS, REAL PIXELS** (`data_letter_molds_2710_r3.npz`, 6 windows; 36 tests): on round 2's code (b8012704e) all six are written wrongly -- marc.,
+arco on the Cello, p, f, f, div.; now none is, and arco is the Viola's. Each never is lifted in its test and the wrong word comes back.
+
+**WHERE IT FIRES NOW** (slice runs: 12-26 night slices, both movements, every page): 41 fills, Litolff 9, Brahms 32 (round 2: 53 = 12 + 41). Every one looked at on the print: 41 of 41 are the
+printed mark (ours). The 5 Litolff gains stay.
+**[6.8].** READS 6 on truth pages: Litolff p1 Violin I 34 cresc., Cello & Bass 34 Cresc., p5 Flute 167 cresc., p9 Flute 283, 286 sf; Brahms p25 Viola 478 arco. CHANGES 0 RIGHT. INVENTS 0.
+**JUDGED REPLAY** (only the bars it acts on, every judged page): Litolff 9 bars, 2 of 221 answers stand in them (p1, both note values); Brahms 31 bars, 0 of 391, p0 none. The written files agree (below): judged right->wrong 0.
+
+**ROUND 2'S BRAHMS FILES RE-SCORED** (no new run) on his restored marks (main 90ae1979c) and with the scorer that reads a written wedge as his staccato (main 3c8f4149b), unset against ON: the
+same two moves as filed -- p14 Violin 274 marc. right->wrong (his truth: no word there), p25 Cello 478 arco right->wrong (his truth: the arco is the Viola's); p19 byte-identical; p1 only 2.707's
+27 gains. STACCATO MOVES: none, on any of p1, 14, 19, 25. So "Brahms brings nothing right" was not an effect of the empty truth.
+
+**ONE REAL GATHER** (Litolff p1, default settings, only the two lanes' switches ON, 24 min; `realg.record.json`): the lane files its rows through `gather()` itself -- one fill,
+"cresc." Violin I 34 (R 0.915), and one refusal, the f of the ff at Flute 5 -- and 2.707 files its 3 word echoes. The slice run held to p1's own copies gives the same two, to the
+pixel. It sees 2.707's claims: the same slice without the three echo boxes fills two more "cresc." (first system, staves 3 and 9), with them neither. A one-page gather makes its
+molds from one page's copies, so Cello & Bass 34 "Cresc." (one copy on p1) needs the whole movement; that run is not made here.
+
+**FINAL READ, THE WORDS AND DYNAMICS** (night gathers re-decided through all five stages, base = 2.707 ON; one gather at default settings beside it, below). Trimmed at the manager's word to pages where a fill stands AND his bars or answers
+cover it, plus one control. Litolff p1: three marks added, blue, nothing removed -- Violin I 34 cresc. and Cello & Bass 34 Cresc. unwritten->right; Flute 22 ff, which his truth does not cover (its marks are not in it), right by crop.
+Brahms p25: one mark added -- Viola 478 arco, unwritten->right; nothing on the Cello. Both pages: red and notes unchanged, judged right->wrong 0. Litolff p5 (Flute 167 cresc.) and p9 (Flute 283, 286 sf) were not read again: their fills are round 2's, unwritten->right there.
+CONTROL: Brahms p14 (round 2 wrote "marc." there): byte-identical to its unset file. Fault 1 is closed in the file.
+NOT READ AS WHOLE PAGES, settled by the slice runs and crops only: for words and dynamics, Litolff p6, 7, 13, 14 and Brahms p2, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 22, 23; for "a 2", Brahms p9, 10, 13, 16, 17, 18, 24, 26.
+IF THE OCR MISSES A WORD: Litolff p1 Violin I 34 "cresc." is read by the OCR in one gather of five (2.707's count). The fill writes it when the OCR misses it (seen twice: the real gather and the page read) and stays silent when the OCR reads it.
+Limit: a one-page gather of p1 has exactly three clean copies of "cresc.", the least a mold needs; one fewer and the fill is silent too. A whole movement has more.
+
+**WHY BRAHMS STILL GAINS LITTLE ON HIS TRUTH PAGES** (ours, not built). (i) The fills stand elsewhere: 31 of the 32 are on pages with no bar truth.
+(ii) What the file lacks there, p1, 14, 19, 25 with his restored marks: 6 dynamics and 20 words. By first cause: 13 are PLAYER NUMBERS -- "a 2" 7, "1" 6. "a 2" has a mold;
+it stands 4 to 6 spaces above the top staff and the molds look only 2 above (Flute p14 267, p19 358, p25 473: free, fit 0.76-0.83), or its ink is held (4); and where it is seen the fill is stopped as a part name.
+"1" is no word and has no mold. 9 are already READ and lost after GATHER, so a fill may not touch them (p1 4, p14 3, p25 2). 2 are beside another free mark: p14 Violin 273 p before "dolce" (free, fit
+0.99, stopped as a piece of a larger mark: a real p lost to the never) and its "sempre" (one clean copy). 1 is held (p25 Horn 486 poco), 1 is read this round (arco).
+"a 2" is part two of this round, below; "1" is still open. p4 and p5 were not sorted for the other marks.
+**2.698's lost word** (Brahms p1 Viola 16 "cresc.", offline, its reading and its claim taken away as 2.698 leaves them): the mold reads it, on the Viola, fit 0.80 (just over the 0.75 cut). To be seen in a file once both lanes share a tree.
+**SIDE FINDING** (ours): most of the read dynamics our whole-shape test contradicts are the reader's own misreads -- a printed sf, pp or ff written f, mf or p
+(most of 17 on Brahms, 2 on Litolff, seen on crops). 2.694's, by its own cause.
+**TESTS AND CHECKS.** Symbol tests of both lanes and the flag, registry, flow-map, wiring and claims-register tests: 225 pass, 1 fails, the same unset and with both rules ON; the one
+(`test_staged_wiring` ... `test_the_replay_and_the_bench_are_instruments_not_readers`, `Q.DIRECTION_WORD.gate` no longer unread) also fails on origin/main's own tree. `staged.check` 255 open, unset and with both rules ON. The whole fast tier is the landing's.
+
+**LEFTOVERS BY CAUSE** (to the loss ledger): player numbers above the top staff (13 of 26 on four Brahms pages); a free p before a free word, stopped as a piece of it (Brahms p14 Violin 273;
+also p8, p12; false stops the other way on p2, Litolff p6); dynamics and words already read and lost after GATHER (9 of the 26); a hollow head no detector box names could still read as a p (none seen).
+
+### ROUND 3, PART TWO: "a 2" OVER A LONE NOTE ON A STAFF TWO PLAYERS SHARE (its own rule and switch, `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF)
+
+Asked for by Sean 2026-12-28 (*"Yes"*, ROADMAP 2.710 row; lane 2.712 dropped). The rule is OURS; its cut-off was set on these same pages, so what it finds is GUESSED, written blue.
+**CAUSE.** His truth pages have "a 2" at 29 bars; the file writes 15. Of the 14 missing (Brahms p4 Flute 75 is a fifteenth: left out of the count until Sean ruled the same evening that it belongs to the second note, as printed):
+10 (11 with Flute 75) are printed in ink no reader holds or named (why the word reader passed each one by was not traced); 2 (Brahms Oboe 78, Oboe 352) are READ and given to
+the staff above; 1 (Brahms Bassoon 473) has its "2" inside a dynamic's letter box; 1 (Litolff Horns 59) is free, but this score has one clean copy of the marking and a mold needs three.
+**THE RULE, as a musician says it.** Over a lone note on a staff two wind players share, look for "a 2" over that note or a little left of it. Never on strings, timpani or a one-player staff; never where a second head stands under the
+same place, or the other player has a rest there; never where an "a 2" already read still holds; never on ink a dynamic, a number or another word has claimed; never where the ink does not show it.
+"Where 1. still holds" is read by his page fact of 2026-12-27 (a "1." holds until the part's NEXT marking): a printed "a 2" is that marking, so an earlier "1." does not refuse it.
+**WHERE EACH PART IS DECIDED [6.6].** GATHER measures the ink over every head and files one row for each place where it shows the marking, with what stands beside the note; it cannot know the staff's name. ADJUDICATE knows it
+(`_letter_mold_players`): shared, or refused with the reason filed. Likeness = mold ink present less surround filled; cut 0.50.
+**THE CUT, BOTH SIDES** (every head of all 43 pages): the 50 "a 2" the readers read score 0.50 or better; all 25 Brahms places in free ink score 0.64 or better and are the printed marking by crop; the best wrong place in free ink is 0.47
+("legato" p15), and 0.52 on held ink (a natural and a head, p3), which the claim refuses. One publisher only; Litolff's one free one scores 0.56 with Brahms' mold.
+INK OR BOX: the marking's text and place -- ink; the note under it, its place -- the head's own trimmed ink (box only where a head has no ink row); a rest for the other player -- BOX; the stem -- ink; the staff's name -- the decided name;
+a sign box (sharp, natural, flat) does not hide the marking, because a detector had boxed an "a" as a double sharp (Brahms Bassoon 352).
+**CONTROLS, REAL PIXELS** (`data_letter_molds_2710_a2.npz`, 7 windows): four real ones are read (free, broken, left of its note, one boxed as a sign); three are not written (a `p` letter box holds the "2"; a natural beside a head; "Allegro").
+One case taught the binding: the nearest note must be the one under the marking or right of it, a lower staff's note at Flute 358 had been taken.
+**SLICE RUNS, BOTH MOVEMENTS, EVERY PAGE.** Brahms: 25 places found, 24 written, 1 refused (p3 Horns, by a false head the detector drew on the "ff"). All 24 looked at: 24 of 24 are the printed "a 2" (ours). Litolff: none, for want of a mold. With Brahms' mold,
+for information only, it would find Horns 59 and p12 (0.56, 0.69).
+**[6.8].** READS 11 on his truth pages, all Brahms: p4 Flute 73, 75; p5 Flute 84, 91, Oboe 79, Clarinet 85; p14 Flute 267; p19 Flute 358, Clarinet 352, Bassoon 352; p25 Flute 473. CHANGES 0 RIGHT. INVENTS 0. NOT ON BOTH PUBLISHERS: Litolff 0 of 1.
+**JUDGED REPLAY, THIS RULE ALONE:** 24 acted bars, 1 of Sean's 391 Brahms answers stands in one (a dot, not touched).
+**ONE REAL GATHER** (Brahms p5, default settings, 2.707 and both rules ON; rows in `realg2.rows.txt`, the record deleted for disk): `gather()` itself files the same four "a 2" as the slice run, on the same notes, within a pixel or two, from a mold of this page's
+own five copies (likeness 0.85, 0.94, 0.94, 0.89 against 0.83, 0.90, 0.88, 0.93 with the movement's 45).
+**FINAL READ, THIS RULE ALONE** (its switch ON, the word fills OFF; all five stages):
+| Brahms page | added | on his truth | red bars, notes | judged right->wrong |
+|---|---|---|---|---|
+| p4 (merged tree, base from the same tree) | Flute 73, 75 | 2 unwritten->right | unchanged | 0 |
+| p5 (base = lane 2.698's unset file of the same day) | Flute 84, 91, Oboe 79, Clarinet 85 | 4 unwritten->right | unchanged | 0 |
+| p14 | Flute 267 | 1 unwritten->right | unchanged | 0 |
+| p19 | Flute 358, Clarinet 352, Bassoon 352 | 3 unwritten->right | unchanged | 0 |
+| p25 | Flute 473 | 1 unwritten->right | unchanged | 0 |
+Every one blue; nothing else in any of the five files changed. p5, p14, p19, p25 and the word reads were made before landing run 15 (2.713's two dot rules) was merged in: that merge touches no text, claim or gather code, so only an augmentation dot
+and its note's length could differ. After the last read one more line changed, in EXPORT: the note beside a filled word now says it was read from its own ink; it had said a neighbour staff's word gave it. Unit-tested, not page-read.
+**RIGHT MEANS RIGHT BAR AND STAFF, NOT YET THE NOTE.** EXPORT writes every word and dynamic, read or filled, at the head of its bar (`_place_direction_words`, a declared simplification). This rule knows the note -- Flute 75 is bound to the second one, as Sean says --
+and files it, but in the file the "a 2" stands at the bar's start. The scorer matches a word by bar, so it cannot see this.
+**LEFTOVERS BY CAUSE** (to the ledger): "a 2" read and given to the staff above (Oboe 78, 352); the page-heading claim holds an "a 2" over the top staff (Brahms p9, 10, 16, 18, 19, 24); a dynamic's letter box holds the "2" (p10, 11, 13, 19, 24, 25, 26);
+a false head on an "ff" (p3); no mold where a score has fewer than three clean copies (Litolff); words and dynamics written at the head of the bar, not on their note (EXPORT, every word).
+
+## LANE 2.698, ROUND 4 (filed 2026-12-28) -- THE HAIRPIN CLAIM NEVER TAKES ANOTHER MARK'S INK: FLUTE 8'S EIGHTHS COME BACK, THE SIX GAINS STAY
+
+Opus, isolated worktree; branch `lane-2698-hairpin` (`OMR_HAIRPIN_READ_BY_TWO_STROKES`, OFF). Scratch
+`/private/tmp/claude-501/s/939606582134/scratchpad/hp2698r4/`. Counts are the lane's.
+- CAUSE: the hairpin claim (`arc_claim.claim_pixels_on`, STAGED) takes a cell stroke WHOLE once half its pixels lie along the arms. At
+  Brahms p1 Flute 8 the new crescendo's arms are ONE stroke with the third eighth group's beam and a long slur under it (stroke 40,
+  on-arm share 0.56); the hairpin took all of it, and 2.365 releases a beam stroke from every claimant except a hairpin trace, so the
+  beam level fell to 0 and six eighths were written quarters. The round-3 readout's "8,702 beam px taken" are NOT this beam: they are
+  hairpin arms at three other places the detector had boxed as beams (still held in round 4, correctly); Flute 8's beam was a refused
+  claim in unset, so no kind counted it. PROCESS LESSON: a pixel count by kind misses ink whose owner was refused -- trace the stroke
+  that carries the lost value, not the kind totals.
+- RULE: a hairpin's arm is a thin line opening from a point; a stroke is the hairpin's only when its ink lies along the arms. NEVER take
+  a stroke that also carries a piece off the arms half a space long or more (a beam, a slur, a word the arm touches): it is filed as a
+  crossing, marked, never taken. Read from the stroke's own ink (distance to the arm lines, the off-arm piece's length and thickness),
+  never a box. Measured on every claimed stroke of Brahms p1/p4, Litolff p8, Novello p8 (277): four carry an off-arm piece >= 0.75 sp
+  (Flute 8, Viola 15 slur, Clarinet 73 slurs x2); every other <= 0.25 sp (arm ends).
+- OFFLINE (round-3 ON record, claim rows re-made by the tree's code, rule off reproduces them row for row): Brahms p1 hairpin pixels
+  taken from a beam or arc reader: beam block at Flute 8 2,946 -> 0; arc 1,202 -> 1,087 (the remainder is the arms of Viola 15-16's
+  `<>` above "cresc.", not a slur -- crop arc_taken_r4.png). p4: beam 2,610 -> 0, arc 3,533 -> 0. Litolff p8, Novello p8 unchanged.
+  Re-adjudicated and exported vs round-3 unset: p1 right -> wrong 0 (was 9), right -> gone 1 (Viola 16 "cresc.", was 5), unwritten ->
+  right 6 (kept); p4 right -> wrong 1 (Clarinet 73 hairpin, printed; still a question for Sean -- the rule leaves the hairpin and
+  takes none of its slur ink). Judged values: right -> marked 0 (round 3: 1, Flute 8 eighth). Control: the unmodified ON record
+  re-adjudicates byte-identical to round 3's ON file.
+- VIOLA 16 "cresc." (its own cause, not the claim): ON reads a second hairpin (a dim mouth-to-mouth with the crescendo) above the word
+  and the OCR mask erases both arms; with that, surya's line reader returns no line for the word (unset: surya-lines "cresc"; ON:
+  only crop reads "CTESC." rejected by the lexicon). The letters are untouched in both arms (viola16.png). For the loss ledger:
+  first cause the word's line detection after an erase, not hairpin ink.
+- TESTS: 259 symbol tests unset and ON (hairpin, arc claim, page claims, registry, flags, staged.check); 5 new real-pixel tests (the
+  Flute 8 control is claimed without the rule and refused with it). `staged.check` 254 ON and unset. judged_claims Brahms 8 agree / 0
+  contradict both arms.
+- REAL READ (one GATHER, Brahms pages 0,1, ON, tree eee27e79c, 13.0 GB; scored as round 3's runner did against round 3's unset
+  bra014 file): p1 right -> wrong 0 (round 3: 9), right -> gone 1 (Viola 16 "cresc.", above; round 3: 5), wrong -> right 0,
+  unwritten -> right 6 (Flute 8, Viola 8, Violin 12 crescendos; Viola 15, Violin 16, Violin 18 diminuendos), p1 blue 51 -> 51;
+  same moves as the offline arm. Flute 8's claim is filed `arms_share_every_stroke_with_another_mark` (stroke 40, 21.6 sp off the
+  arms). Judged answers: right -> wrong 0, right -> marked 0 (the 7 "other changes" are page-4 answers this read does not hold). Whole
+  file red 11 -> 6 and the lost clef/key/meter/rests (page-less) are the base's page-4 movement start, not p1: not comparable.
+
+## LANE 2.698, PRE-LANDING CHECK (filed 2026-12-28) -- NOT READY: ON BRAHMS P5 THE SWITCH LOSES A CONFIRMED CRESCENDO AND WRITES A HAIRPIN SEAN SAYS IS NOT THERE
+
+(STAGED, `OMR_HAIRPIN_READ_BY_TWO_STROKES`, still OFF. No rule added, no reader code changed; the lane stopped here, as briefed.)
+
+**Cause and process lesson.** The rules were set on Brahms p1 and read on p0/p1 only. On the other pages printed hairpins tilt with the
+music, run long and thin, or stand between facing slurs. Lesson: replay a page-wide GATHER reader alone on every page (about 25 s a page)
+before its first full read; that replay found every fault below.
+
+**What decides it: Brahms p5, whole page re-decided, unset -> ON, same tree** (night 12-26 rows; scorer after 3c8f4149b, `_carries`):
+- right -> gone: Bassoon 82 crescendo (to 83). Sean: hairpin-cresc.
+- right -> wrong: Oboe 90, a diminuendo written. Sean: none there.
+- unwritten -> wrong: Clarinet 82, a diminuendo written. Sean: hairpin-cresc.
+- gains 0. Judged answers: no moves. Staccato: 182 same, 4 wrong -> wrong, no moves. Red bars 57 -> 57, blue 383 -> 383. Three red
+  "hairpin unread" marks go (they stood at accents, not hairpins).
+Sean's yes covers Brahms p1 Viola 16 "cresc." only; neither break is covered.
+
+**First causes** (`read_band` replayed line by line on the page's own ink):
+- Bassoon 82: refused by "each arm seen apart for half of where the arms stand apart" (`ARMS_HALF_OF_APART`). The arms run together for a
+  third of the hairpin; the lines fitted to the rest meet far left of the printed point, so the length asked for is too long.
+- Clarinet 82: a joined arm is paired with ONE OF ITS OWN PIECES (`KEEP_JOIN_PARTS_MAX` offers both), so one stroke is both arms, against
+  the rule's own never. The real crescendo is refused by the ink-at-the-point share.
+- Oboe 90: two slurs bending toward each other are cut into straight halves and pass the mouth-to-mouth corner rule.
+
+**Litolff p2, whole page re-decided:** the written file differs in one place. The red "hairpin unread" at Horns 62 goes and nothing
+replaces it; Sean confirmed a decrescendo there. The reader never offers it (2.1 spaces, under the 3-space floor) and files no refusal. The scorers call
+it wrong -> wrong; it is a seen mark dropped silently, against CLAUDE.md [4.2]. Truth and judged answers: no moves.
+
+**Every page of both movements, the hairpin read alone** (43 pages, merged tree; unset equals the night's rows except one refusal row on
+Brahms p18). Same 545, added 112, moved 17, removed 26. OUR look at a crop of each, not Sean's:
+- added 112: 96 printed hairpins, 16 not (slurs or ties): Brahms p2 x3, p5 x2, p11, p13, p14, p15, p18, p25 x2; Litolff p10, p14 x3.
+- removed 26: 14 PRINTED hairpins, 12 rightly gone (8 accents, 4 other ink).
+- moved 17: at least two turn a printed hairpin into the other kind from a slur (Brahms p21 Oboe staff cell 6, and system 1 staff 2
+  cell 9); two on p21 are cut short at a barline.
+- the 14 by first cause: tilted with the music 6 (p6 x2, p26 x4: the 8-degree or the near-level test); arms not apart for half 4
+  (p5, p7, p8, p19); an arm running past the computed point 2 (p13); ink at the point under 80%, 1 (p22); under three spaces 1 (Litolff p2).
+- p19 is a second confirmed loss in waiting: Oboe 359 diminuendo (Sean: hairpin-dim) is not read ON. A file saved by lane 2.710 on an
+  older tree writes it; p19 was not re-decided here.
+
+**Brahms p1 and p4, saved files re-scored with the fixed scorer:** as before. p1 real read (round 4 code): six hairpin gains, right -> gone 1
+(Viola 16 "cresc."), right -> wrong 0. p4 offline: one gain (Clarinet 73). Staccato: 14 (p1) and 191 (p4) same, no moves; those files
+hold no `<staccatissimo/>`, so the old fault hid nothing in them.
+
+**Whose ink changes hands.** Hairpin claims per page: strokes newly taken / let go p1 17/5, p2 60/0, p5 8/14, p14 19/3, p16 66/1, p19 31/7,
+p25 71/1, p26 64/6. Beams, slurs and word crops were replayed on Brahms p1 only: no beam or slur reading changes, one word crop is added
+under the Viola staff at bar 8.
+
+**The merge.** `gather.py` merged without conflict and the call order is main's: hairpins are read and claimed, then the header, then
+direction words, then 2.694's dynamics (`gather_page_claims`). [3.4]'s plan puts words and dynamics BEFORE hairpins; that difference is
+main's accepted gap and is unchanged (`claim_order.check()` empty). 2.707 is not on main (run 14 refused it) and is not merged.
+
+**Old reader.** ON replaces `detect_hairpins` in `gather_wedge_boxes`: none of its passes runs and none of its refusals is filed. At a
+landing that call and its STAGED passes stay only behind the OFF switch, to be removed after. `hairpin_reach` stays (the new reader's claims use
+it), `hairpin_detection` stays (frozen LEGACY, and the band, point-mark and stem-join helpers), and the detector's own boxes are still filed.
+
+**Tests.** Symbol, flag and registry set: ON 583 passed; unset 580 passed, 3 failed on the stale `docs/ink-rules.md`, which passes
+since it was regenerated (the whole unset set was not re-run). `staged.check` 254 open, both ways. After the scorer merge the bar-truth and
+ink-rules tests pass both ways.
+
+**Not checked.** No real read was made: Brahms p1 on the merged tree was not re-read. Truth and judged answers were scored after a
+re-decide on Litolff p2 and Brahms p5 only; p14, p19, p25 and the other changed pages were not re-decided. The p5 re-decide swaps in the hairpin
+rows and claims only, not beams, slurs or words. Words were not re-read (the OCR server gave no answer).
+
+## LANE 2.698, ROUND 5 (filed 2026-12-28) -- every named fault read right; the real gather of Brahms p1 and p5 loses only the word Sean accepted
+
+(STAGED, GATHER page-wide pass, `hairpin_strokes.read_band`; switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, still OFF.)
+
+**Cause.** Round 4 never asked whether the two arms are SEEN from the mouth to the point. It asked four substitutes: apart for half the
+length, ink at the point at 80%, nearly level, and nearest to level of two reads. Each substitute refused some printed hairpins and let some
+slurs in. One question replaces them, and most of the named faults go with it.
+
+**Process lesson.** Replaying the reader alone on all 43 saved pages takes 20 seconds. With that, each rule was removed one at a time over a
+list of every hairpin on both movements, so a rule that only moved the fault elsewhere showed at once. Build that list before the first rule.
+
+**The rules, each as a musician says it, with its never** (constants of the same names in `hairpin_strokes.py`)
+1. *A stroke is one arm, never both* (`ONE_STROKE_ONE_ARM`).
+2. *A hairpin's arms are straight; a slur bends* (`BOW_SHARE_OF_PEN`, `BOW_SHARE_OF_LENGTH`): never an arm that bends more than a third of
+   its own thickness and a hundredth of its length, measured on the whole line it goes on into, not on the cut half. Never two lines that
+   both go on past the mouth bending and still parting (`CURVES_ON`: two crossing slurs).
+3. *A hairpin may tilt with the music*: the arms are judged by each other. The only limit left is 20 degrees (`AXIS_MAX_DEG`); the steepest
+   printed one lies at 10.
+4. *The hairpin is seen from its mouth to its point* (`WHOLE_SHARE`, three quarters of the columns): each arm's own thin ink, or one stroke
+   no thicker than both. Stems, barlines, blots and ink taken away with a neighbour's box are neither ink nor paper. Never two lines whose
+   ink stops before they meet (`TIP_MEET_SP`).
+5. *The kind comes from its own two arms*: of two readings that want the same ink, the one more of whose length is seen (`SEEN_WINS`).
+6. *An arm's own ink taken with a letter's box is given back* (`GIVE_BACK`). This is Litolff p2 Horns 62: the boxes of `f` and `p` had cut a
+   three-space diminuendo to two. Its lines run 3.04 spaces and close at half an accent's angle, so it passes the ordinary floor.
+7. *Nothing seen is dropped*: a wedge under three spaces that no accent box holds is filed (`under_the_floor`), claims no ink, and its anchor
+   abstains `one_note_wedge`, so it stays red. Never a wedge taller than an accent, never the rim of a half note beside its ledger line.
+The nevers 1, 2, 5 and "ends at the point" rest on Sean's words for a hairpin (11-27). The shares are tuned on these two publishers;
+Novello p4, p5 and p8 (no truth) read the same 47 hairpins in round 4 and round 5; 2 short wedges are filed red at p8.
+
+**Length against accent.** Measured to where the lines meet, the 27 unboxed accents run 1.9 to 2.2 spaces and close by .42 to .54 (rise over
+run); every hairpin read runs 3.04 or more and closes by .35 or less. One short crescendo (Brahms p2 staff 14, 2.7 spaces, our look) falls
+between and stays red. The accents the detector boxed are not in this count: their ink is taken away before the reader looks.
+
+**The 43 pages, reader alone** (night rows, unset arm equal to the night row for row; OUR look, not Sean's)
+
+| | round 4 | round 5 |
+|---|---|---|
+| added | 112, of which 16 slurs or ties | 110, none a slur; and 21 short wedges filed red |
+| moved | 17, at least 2 into the other kind | 10, none into the other kind; and 1 short wedge |
+| removed | 26, of which 14 printed hairpins | 4, none a hairpin (an `ff`, ledger lines, a slur, an accent whose boxes the detector has) |
+
+Against our list of 687 printed hairpins: right 683, an end off by more than half a space 3, wrong kind 0, not read 1 (Brahms p19 staff 2,
+x 1812: the upper arm lies on the staff line). Round 4 on the same list: right 641, ends 15, wrong kind 4, not read 23, false 14.
+
+**Each rule taken away, on the final code** (right / ends / wrong kind / not read / invented): all rules 683/3/0/1/0; without the
+seen-whole share 666/7/6/8/9; without the reach to the point 679/5/0/3/20; without the bend 682/3/1/1/7; without the crossing-slurs never
+683/3/0/1/3; without "more seen wins" 679/5/1/2/0; without seeing past erased ink 678/6/0/3/0; without giving ink back 682/3/0/2/0. Rule 1
+changes nothing now that the others stand; it is kept as the convention.
+
+**The proof: one real default-settings gather, all five stages, Brahms p0, p1 and p5 in one job, switch ON** (tree 72c4beee7; no hairpin changes on p0, which was not exported). Compared with
+the unset night pages re-decided on the same code.
+- **p1**, eight hairpins unwritten -> right: Flute 8, Violin 8, Viola 8, Violin 12, Viola 15, first Violin 16 (its two diminuendos), Violin 18. Round
+  4's six hold; Violin 8 and one of the Violin 16 pair are new. Right -> gone 1: Viola 16 "cresc.", the word Sean accepted. Bassoon 16 and
+  Violin 16 "cresc." stay right but turn blue, and one red "unread text" joins them, exactly as in round 4. The red "hairpin unread" at
+  Violin 19 goes because its hairpin is now written (the diminuendo 18-19, which is in his bars).
+- **p5**, one unwritten -> right (Clarinet 82 crescendo, which was a diminuendo in round 4); right -> gone 0. Bassoon 82's crescendo stands
+  and no diminuendo is written at Oboe 90. Twelve red "hairpin unread" marks are new, at accents no box holds. No red mark goes.
+- Judged answers in the written file, both pages: right -> wrong 0, right -> not written 0.
+- Not this lane: the blue horn note "octave lower by range" (p1 bars 8 and 15, p5 bars 79 and 87). It is written in every job of a few
+  pages, unset too, and in none of a single page. The Horn 22 ties on p1 likewise need the next page in the job.
+
+**The other truth pages, re-decided from the night, unset -> ON**
+- **Brahms p14**, four right: Cello 269, Violin 276, Violin 279 (both violin staves), all diminuendos.
+- **Brahms p25**, ten right: the crescendo at 472 on Flute, Oboe, Clarinet, Bassoon, Contrabassoon and Horn; the diminuendo at 488 on Flute
+  and Oboe; Violin 479 and 483.
+- **Brahms p19**, five hairpins written that were not (Bassoon 359, Violin 352, 353, 358, 359), none in a bar
+  he has marked, so no truth move. One written diminuendo goes (Bassoon 361): by our look it is an accent and a slur; he has not marked that bar. Oboe
+  358 is now READ but not written: that whole bar is red "unread" in both arms.
+- **Litolff p2**: written file identical. Horns 62 is read at its full length and stays red; it cannot be written because its ink reaches
+  into the box of the "sf" before it (`inside_a_word`).
+- On all of these: right -> wrong 0, right -> gone 0, no judged answer moves, no red mark goes without a reading.
+- **Brahms p4**, one right: the crescendo at Clarinet 73. **Litolff p8**: the same music, only row numbers differ.
+- For the manager, not this lane: the four wind ties at Brahms 78 (Flute, Oboe, Clarinet, Bassoon) read "not tied" on today's main in both
+  arms, and "tied" (right) in unset reads of p4 from before landing run 13. It is the last bar of a one-page read; the cause is not traced.
+
+**In all**, against his bars on the six Brahms and seven Litolff truth pages (Litolff 1, 3, 5, 7 and 9 have the same hairpin rows in both
+arms and were not re-decided): 24 hairpins right that were not written (p1 8, p4 1, p5 1, p14 4, p25 10), right -> wrong 0, right -> gone 1
+(Viola 16 "cresc.").
+
+**The short wedges against Sean's bars.** On p5 all 15 stand where he has an accent (own staff or the next one down), and so does p14 Horn
+265. None stands on a hairpin of his. p19 Bassoon 357 has no accent in his marks: red, not explained.
+
+**Whose ink changes hands** (strokes newly taken by a hairpin / let go): p1 19/1, p5 8/12, p14 19/3, p19 34/3, p25 77/1, p4 0/0.
+
+**Tests** on main as of landing run 15 (symbol, flag, registry and page-claim files): 588 passed unset, 588 passed ON, 604 with the default
+flipped (the flow-map tests added); `staged.check` 254 open all three ways. Not run: the
+whole fast tier (the shared landing's).
+
+**Not checked.** This lane together with 2.707 and 2.710, which are to land with it: every page above was read with both OFF. The 43-page counts are our look; Sean has seen none of them. The words, slurs and beams near a hairpin were read again only
+on p0, p1 and p5; on the other pages they are the night's.
+
+## Every dynamic and word is written at the START of its bar (2026-12-28 evening; the manager's read-only check, STAGED EXPORT; met through lane 2.710's note on Flute 75)
+
+**CAUSE.** `export.py`, the page writer's direction step ("AT THE HEAD OF THE BAR, AND THAT IS A DECLARED SIMPLIFICATION"): dynamics carry a page x and noteheads a cell x, so no mark is placed against its note; all are written before the bar's first note. In the plain-main Brahms p25 file all 799
+dynamics and all but 45 of 6,496 words stand at the bar's start (that file holds the whole slice, red words included).
+**HIDDEN BY THE SCORE.** `bar_truth.score_marks` matches a mark by its name in its bar; its beat is not counted. So "right" for a dynamic or word means the right bar and staff, not the right note.
+**SIZE, on his own bars** (names p, f, sf, "a 2", cresc., arco and the like, counted by a quick pattern, not by the scorer): Brahms 194 of 310 stand later in the bar, Litolff 28 of 409. Hairpins and slurs were not counted here.
+**HIS RULING IT BREAKS.** 2026-12-28, "a 2": *"It belongs over the second note"*. The record knows that note; the file does not say it.
+NOT CHECKED: whether the placed x is good enough on the marks already read; the rule and a dry run are owed before a lane (rule 6.8).
+
+## Brahms p4 bar 78, four wind ties read "not tied" (2026-12-28 evening; read-only probe, filed by the manager): THE ONE-PAGE TEST READ, NOT THE READER
+
+**CAUSE.** `OMR_ARC_SYSTEM_END_JOIN_BY_INK` (2.703, EXPORT, ON since landing run 13b) finds the first note of the next system from that note's own ink. The saved one-page slice holds the next page's note boxes and no ink of it, so the join refuses (`edge_to_first_note_no_first_note`). Same slice, join set to 0:
+the four ties come back; default: none. Nothing else was toggled.
+**WHOLE RUNS.** The 12-26 night record holds the page-level ink of all 27 pages, and 2.703's own read of pages 4 and 5 together writes the tie on all four staves. No whole-movement run has been made on today's main, so this is expected, not proven.
+**REACH ON ONE-PAGE READS**, saved files before and after run 13: right to wrong 10 (Brahms p1 Horn 22 two notes, Brahms p4 four, full-size Litolff p1 bar 48 four), wrong to right 0. Only Brahms p4 is proven by the switch. Litolff p3 bar 112 probably adds 3. Not looked at: Brahms p0, p5, Litolff p5.
+With both pages loaded: 11 wrong to right, 0 right to wrong (2.703's reads).
+**RULE FOR TEST READS (ours).** A tie over a page turn is judged with both pages open, ink as well as notes; never counted "not tied" when the next page was not looked at. A one-page slice must carry the next page's first-system `page_stroke` and `claimed_area` rows. No fallback to the old box reading.
+**LEFT, OLDER.** Of each two-note chord at bar 78 only one note is tied in every one of these reads; his bars tie both.

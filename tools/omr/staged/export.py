@@ -8415,6 +8415,13 @@ def _place_slash_tremolos(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, i
     return dict(out)
 
 
+#: ROADMAP 2.710: the words read whole from their own ink say so in the file (both rules built OFF)
+LETTER_MOLD_EVIDENCE = {
+    "letter_mold": "no reader wrote this word; its own ink matches the clean copies of the word printed elsewhere in this score",
+    "letter_mold_players": "no reader wrote this marking; its own ink, over a lone note on a staff two players share, matches the clean copies of it printed elsewhere in this score",
+}
+
+
 def _head_ornaments(head: Dict[str, Any]) -> List[Dict[str, Any]]:
     """The head's `<ornaments>` entries: its decided ornaments, then (ROADMAP 2.458) the tremolo its stem's slashes make (`_place_slash_tremolos`). Pure."""
     out = list(head.get("ornaments") or ())
@@ -8901,9 +8908,9 @@ def _place_direction_words(rec: Record, runs: Dict[str, StaffRun]) -> None:
                 cell = run.cells.setdefault(cell_index, Cell(run.page, run.system, run.staff, cell_index))
                 cell.directions.append((float(g.get("x_page") or 0.0), "words_guess", json.dumps(
                     {"text": g["text"], "guess": {
-                        "stage": "ADJUDICATE", "rule": "unread_word_sibling", "quantity": Q.DIRECTION,
+                        "stage": "ADJUDICATE", "rule": g["rule"] if g.get("rule") in LETTER_MOLD_EVIDENCE else "unread_word_sibling", "quantity": Q.DIRECTION,
                         "candidates": g.get("guess_candidates") or [], "chosen": {"value": g["text"]},
-                        "evidence": "this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)",
+                        "evidence": LETTER_MOLD_EVIDENCE.get(g.get("rule")) or "this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)",
                         "witness": g.get("witness")}}, sort_keys=True, ensure_ascii=False)))
                 cell.directions.sort()
             for u in (detail.get("unread_lines") or ()):

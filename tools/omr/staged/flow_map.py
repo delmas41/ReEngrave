@@ -1543,6 +1543,7 @@ MARKS: Tuple[Mark, ...] = (
     Mark("meter", "Time signature", "The two numbers (or C) that say how long a bar is.",
          {G + "gather_meter": "ink", G + "gather_meter_at_bars": "ink", G + "_gather_meter_glyphs": "box",
           G + "_gather_meter_cut_sign": "ink", G + "_gather_meter_ocr_header": "text", G + "gather_meter_ocr_at_bars": "text", G + "gather_meter_object": "ink",
+          G + "gather_text_meter_claims": "ink",              # ROADMAP 2.707 (OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): the numerals claimed from their own ink
           "positions.py:gather_meter_positions": "box"},
          ("adjudicate_meter",), ("meter",), (), "`<time>`; a change holds until the printed return."),
     Mark("header", "Header column", "The clef-key-meter block at the start of each staff, claimed as one area.",
@@ -1618,11 +1619,15 @@ MARKS: Tuple[Mark, ...] = (
           "positions.py:gather_band_positions": "box:only=dynamic_band_position",
           "dynamic_letters_ink.py:file_page": "box+ink",
           "dynamic_page_read.py:file_page": "box+ink",       # ROADMAP 2.644 (OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): the letters read from the dynamic's own ink
-          "dynamic_mark.py:file_page": "ink"},               # ROADMAP 2.694 (OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): the mark from its own ink; the boxes only say where to look
+          "dynamic_mark.py:file_page": "ink",                # ROADMAP 2.694 (OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): the mark from its own ink; the boxes only say where to look
+          G + "gather_letter_mold_fills": "ink"},       # ROADMAP 2.710 (OMR_LETTER_MOLDS_FILL, ON since landing run 16): an unread dynamic read whole by this score's own mold
          ("adjudicate_dynamic", "adjudicate_dynamic_anchor", "adjudicate_dynamic_is_not_a_dynamic", "adjudicate_dynamic_gap_owner"), ("dynamic",), (),
          "`<dynamics>` in its bar."),
     Mark("word", "Word", "A printed word in the music: legato, Allegro con brio.",
          {G + "gather_direction_words": "text", G + "_direction_cells_abstain": "record", G + "gather_page_claims": "record",
+          G + "gather_text_word_echo_claims": "ink",          # ROADMAP 2.707 (OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): an echoed word claims its letters
+          G + "gather_letter_mold_fills": "ink",        # ROADMAP 2.710 (OMR_LETTER_MOLDS_FILL, ON since landing run 16): an unread word read whole by this score's own mold
+          G + "gather_letter_mold_players": "ink",      # ROADMAP 2.710 r3 (OMR_LETTER_MOLDS_TWO_PLAYERS, ON since landing run 16): "a 2" over a lone note of a shared staff
           "positions.py:gather_band_positions": "box:only=direction_band_position"},
          ("adjudicate_direction",), ("word", "text"), (), "`<words>`: plain, blue when GUESSED, red when UNREAD."),
     Mark("articulation", "Articulation", "A staccato dot, accent or tenuto on a note.",

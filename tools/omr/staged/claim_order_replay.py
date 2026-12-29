@@ -68,7 +68,9 @@ ENV_FLAGS = "BENCH_REREAD_FLAGS"
 REREAD: Tuple[str, ...] = ("gather_barline_claim", "gather_meter_object", "gather_clef_pagewide", "gather_claimed_register",
                            "gather_key_signature_claim", "gather_key_object", "gather_clef_slot_claim",
                            # 2.378 stage 5: the word / bracket claims (one reader, `gather_page_claims`) and the page arc reader, both on the page map the replay builds
-                           "gather_page_claims", "gather_page_arcs")
+                           "gather_page_claims", "gather_page_arcs",
+                           # ROADMAP 2.707 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK): rows and the page raster only
+                           "gather_text_meter_claims", "gather_text_word_echo_claims")
 _ID = re.compile(r"\b(?:obs|abs|ver):\d+\b")
 
 
@@ -460,7 +462,9 @@ def verdict_lines(v: Dict[str, Any]) -> List[str]:
 
 #: the readers `gather()` calls AFTER the page-wide pass, inside its page loop, in order (pinned to `gather()`'s source by `gather_shape`)
 POST_PASS: Tuple[str, ...] = ("gather_dynamic_letters_ink", "gather_half_note_heads_along_stem", "gather_signs_before_notes", "gather_far_chord_stem_walk",
-                             "gather_note_stems", "gather_family_positions")
+                             "gather_note_stems", "gather_letter_mold_page", "gather_family_positions")
+#: calls among a post-pass reader's ARGUMENTS that are no reader (ROADMAP 2.710, landing run 16: the page's grey raster handed to the mold look)
+POST_PASS_ARGUMENTS: Tuple[str, ...] = ("_lm_gray",)
 #: the module each post-pass reader lives in, where it is not gather.py or positions.py (ROADMAP 2.644: the dynamic's own-ink letters;
 #: ROADMAP 2.653: the sign before a note, read from the page's ink)
 POST_PASS_MODULES: Dict[str, str] = {"gather_dynamic_letters_ink": "tools.omr.staged.dynamic_letters_ink",
@@ -562,7 +566,8 @@ def list_steps() -> str:
         out.append("   %-28s after the pass [from]" % s)
         out.append("     reads: the page's ink and its letter, staff-line and word rows (dynamic letters' ink), the page stroke map and every claim "
                    "(half-note heads), the page's raw ink, its boxes and its claims (signs before notes), the page's raw ink and its staff lines "
-                   "(the far-chord stem walk), the page's raw ink, its heads, strokes and claims (the stems read once from their ink, 2.687), every row before it (family positions); "
+                   "(the far-chord stem walk), the page's raw ink, its heads, strokes and claims (the stems read once from their ink, 2.687), the page's grey "
+                   "raster and its claims (letter molds' look, files nothing), every row before it (family positions); "
                    "files its own rows")
     return "\n".join(out)
 
@@ -612,7 +617,7 @@ def gather_shape() -> Dict[str, Any]:
     pre, post = loop.body[:idx[0]], loop.body[idx[0] + 1:]
     import builtins
     # a builtin in a call's arguments (`int(...)`, `getattr(...)`, 2.685's staff rows) is no reader
-    after = [c for c in _calls_in(post) if c not in ("enabled",) and not hasattr(builtins, c)]
+    after = [c for c in _calls_in(post) if c not in ("enabled",) + POST_PASS_ARGUMENTS and not hasattr(builtins, c)]
     if after != list(POST_PASS):
         raise Refused("gather() calls %s after the page-wide pass; this replay re-runs %s -- teach it the new reader (POST_PASS) before using it" % (after, list(POST_PASS)))
     pre_calls = _calls_in(pre)
@@ -1544,6 +1549,8 @@ def _run_page(app: _Appender, rows: Sequence[Tuple[dict, str]], reg: Dict[str, A
                             progress=progress)
                 elif s == "gather_note_stems":
                     NST.gather_note_stems(log, pws, inp["cells"], inp["local"], progress=progress)   # ROADMAP 2.687: files nothing unless its switch is on
+                elif s == "gather_letter_mold_page":
+                    pass                                              # ROADMAP 2.710: files no row (it pools copies for the fills after the page loop, kept as saved)
                 elif s == "gather_family_positions":
                     POS.gather_family_positions(log, pws, inp["cells"], inp["local"], inp["detections"])
                 mark(s, i < k, t, n0)

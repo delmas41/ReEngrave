@@ -234,7 +234,12 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
     Claimant("hairpin", "hairpin (the ink of its two arms)", ("hairpin",), "gather_hairpin_claim", GATHER, "ink", ("hairpin_trace",), 0, True,
              flag="tools.omr.staged.hairpin_reach:enabled", key_kind="obs", reads="gather_wedge_boxes", needs=("the hairpin read (wedge boxes)",)),
     Claimant("meter_object", "time signature (read once per staff)", ("meter",), "gather_meter_object", GATHER, "ink", ("meter",), 0, True,
-             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",)),
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.meter_object:enabled", key_kind="obs", needs=("the meter header readers",), row_reader="cv_claimed_area"),
+    # ROADMAP 2.707 rule 1 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): the numerals at a system's head that the staves read alike, where the reader above claimed nothing
+    Claimant("text_meter", "time signature at a system's head, where no time-signature box was drawn", ("meter",), "gather_text_meter_claims", GATHER, "ink", ("meter",), 0, True,
+             unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.text_marks_claim:enabled", key_kind="obs", asks=("meter",),
+             asks_note="never a head the meter object already claimed; it sets the clef's area aside where that is filed before it (`HEADER_ORDER_WITH`)",
+             needs=("the meter header readers",), row_reader="cv_text_marks_meter"),
     Claimant("clef", "clef (read from the page)", ("clef",), "gather_clef_pagewide", GATHER, "ink", ("clef",), 0, True,
              unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:enabled", key_kind="obs", needs=("staff lines",), row_reader="cv_claimed_register",
              asks=("key_signature", "meter", "leading_column", "bracket"), asks_from=("gather_clef_pagewide", "owned"),
@@ -252,13 +257,17 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
              unit_with=("rect", "tools.omr.staged.header_ink:enabled"), flag="tools.omr.staged.claims:clef_slot_enabled", key_kind="obs", asks=("clef", "leading_column", "key_signature"), needs=("key_object",),
              row_reader="cv_clef_slot_claim"),
     Claimant("word", "words, dynamic letters, bar numbers, instrument names", ("word",), "gather_page_claims", GATHER, "rect", ("word",), 0, True,
-             flag="tools.omr.staged.claims:words_first_enabled", key_kind="obs", asks=("barline", "meter", "clef", "leading_column", "key_signature"),
+             flag="tools.omr.staged.claims:words_first_enabled", key_kind="obs", row_reader="cv_page_claims", asks=("barline", "meter", "clef", "leading_column", "key_signature"),
              asks_note="only for a heading above the first staff or below the last, and it reads the arc traces' rows there; an in-staff word asks no claim",
              needs=("the dynamic letters", "the direction words", "the margin labels", "the printed bar numbers"),
              note="the word reader blanks EVERY detector box before it looks (FINDINGS B.4.7); 2.378 stage 5 (OMR_WORD_OWN_INK, ON since 2026-12-03): a direction word and an instrument name also name their LETTERS as page strokes on the same row "
                   "(`detail.own_ink`; the settle and the page arc reader read those instead of the rectangle)"),
     Claimant("bracket", "brackets and braces", ("bracket",), "gather_page_claims", GATHER, "rect", ("bracket",), 0, True,
              flag="tools.omr.staged.claims:brackets_first_enabled", key_kind="obs", needs=("staff lines",)),
+    # ROADMAP 2.707 rule 2 (switch OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK, ON since landing run 16): before every reader of rests, slashes, accidentals, heads, stems, beams and arcs
+    Claimant("word_echo", "a word found again by its own ink (its letters)", ("word",), "gather_text_word_echo_claims", GATHER, "rect", ("word",), 0, True,
+             flag="tools.omr.staged.text_marks_claim:enabled", key_kind="obs", asks=("word",), asks_note="never where a READ word already claims the place",
+             needs=("the direction words",), row_reader="cv_text_marks_word"),
     Claimant("claim_names", "(off) every earlier rectangle turned into the strokes it holds", ("page_names",), "gather_page_claim_names", "page_claim_names", "ink", (), None, False,
              flag="tools.omr.staged.page_claim_names:enabled",
              asks=("barline", "meter", "clef", "leading_column", "key_signature", "word", "bracket", "arc", "hairpin"),
@@ -340,6 +349,7 @@ MARKS: Dict[str, Tuple[str, bool, str]] = {
     "barline": ("barline", True, ""),
     "arc": ("slur/tie", True, "the reader whose claim holds the slur's ink today; the page arc reader becomes the one of record in lane 6g"),
     "hairpin": ("hairpin", True, ""),
+    "text_meter": ("time signature", False, "the numerals where meter_object claimed nothing (2.707): a second reading of the same mark"),
     "clef": ("clef", True, "read from the page"),
     "clef_slot": ("clef", False, "the fallback second reader where the page-wide read found none"),
     "column": ("header column", True, ""),
@@ -347,6 +357,7 @@ MARKS: Dict[str, Tuple[str, bool, str]] = {
     "key_object": ("key", True, "read once per system"),
     "key_change": ("key", False, "a key change printed inside the line (2.380): a second reading of the key mark, a witness of key_object"),
     "word": ("letters", True, "words, dynamic letters, bar numbers, instrument names"),
+    "word_echo": ("letters", False, "a word found again by its ink (2.707), where word claimed nothing"),
     "bracket": ("bracket", True, ""),
     "claim_names": ("claim names", True, "OFF"),
     "page_rests": ("rest", True, "the rests' reader of record"),
@@ -386,8 +397,8 @@ NAMES: Tuple[str, ...] = tuple(c.name for c in CLAIM_ORDER)
 #: (the calls under `if _own_order:`) and asks it to be this one.
 HEADER_ORDER_WITH: Tuple[str, Tuple[str, ...], Dict[str, Tuple[str, ...]]] = (
     "tools.omr.staged.header_ink:enabled",
-    ("clef", "column", "key_claim", "key_object", "key_change", "clef_slot", "meter_object"),
-    {"key_object": ("clef",), "meter_object": ("clef", "key_signature")},
+    ("clef", "column", "key_claim", "key_object", "key_change", "clef_slot", "meter_object", "text_meter"),
+    {"key_object": ("clef",), "meter_object": ("clef", "key_signature"), "text_meter": ("meter", "clef")},
 )
 
 
