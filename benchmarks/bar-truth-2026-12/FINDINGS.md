@@ -600,3 +600,12 @@ Bars 84 and 85, the accent between Trumpets and Timpani in each bar: *"Trumpets"
 Tiles 53 and 54 (Timpani, "good" on 12-17) lose `accent@1.5` by later answers; their `f` and `tr` stay, and the
 Trumpets keep theirs. A compare of every generated truth file against the tree before tonight: three marks
 removed (Timpani 84, Timpani 85, Viola 89 `accent@1.5`), no other change.
+
+### Litolff p1 bar 18 (full-size), the "p" under the basses (2026-12-29)
+
+Sean, shown one large tile (`out/print/2715-r3/litolff_p1_bar18_basso_p.png`) and asked where the "p" after
+"Basso" starts: *"On the basses first note"* (DECISIONS main 5dbb41bf1; ROADMAP 2.715). His round-2 answer
+(pocket p2 tile 99, carried to full-size page 1) had `p@0`; a later answer moves it to `p@0.5`, the basses'
+first note after their eighth rest. `Basso@0` and `cresc.@0` stay as he recorded them. A compare of every
+generated truth file against the tree before: one beat moved in the pocket bar and the same in its full-size
+carry, no other change.
