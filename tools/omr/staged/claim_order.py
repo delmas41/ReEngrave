@@ -317,7 +317,7 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
                        "detector boxes and any hairpin claim row that carries a page box -- plus the rectangles of the header, word and bracket claims; it never asks the barline "
                        "or the slur claim, and files no `Q.CLAIMED_AREA` row"),
     # ROADMAP 2.719 (default ON): staccatos, wedges, accents and trills, surest first, after everything one of them could be mistaken for
-    Claimant("note_marks", "(off) staccatos, accents and trills, read from their own ink", ("note_mark",), "gather_note_marks", "note_mark_ink", "ink", ("note_mark",), None, False,
+    Claimant("note_marks", "staccatos, accents and trills, read from their own ink", ("note_mark",), "gather_note_marks", "note_mark_ink", "ink", ("note_mark",), None, True,
              flag="tools.omr.staged.note_mark_ink:enabled", filed_as="page_ink", key_kind="obs", row_reader="cv_note_marks",
              asks=("clef", "meter", "word", "arc", "hairpin", "tremolo", "accidental_ink", "whole_rest", "rest", "head"),
              needs=("page_heads", "page_arcs", "the page strokes"),
