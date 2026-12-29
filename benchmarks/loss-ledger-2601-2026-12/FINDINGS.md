@@ -11684,3 +11684,12 @@ separated here. The sure flag cases are Cello 478, 485, 491 and Violin 476 on p2
 (his truth pages hold 22 right sixteenths, beamed or flagged not separated), so the two-flag side has no proof yet.
 
 TO ASK SEAN: Count flags from their own ink, stopping at the notehead: send that lane out?
+
+## Every dynamic and word is written at the START of its bar (2026-12-28 evening; the manager's read-only check, STAGED EXPORT; met through lane 2.710's note on Flute 75)
+
+**CAUSE.** `export.py`, the page writer's direction step ("AT THE HEAD OF THE BAR, AND THAT IS A DECLARED SIMPLIFICATION"): dynamics carry a page x and noteheads a cell x, so no mark is placed against its note; all are written before the bar's first note. In the plain-main Brahms p25 file all 799
+dynamics and all but 45 of 6,496 words stand at the bar's start (that file holds the whole slice, red words included).
+**HIDDEN BY THE SCORE.** `bar_truth.score_marks` matches a mark by its name in its bar; its beat is not counted. So "right" for a dynamic or word means the right bar and staff, not the right note.
+**SIZE, on his own bars** (names p, f, sf, "a 2", cresc., arco and the like, counted by a quick pattern, not by the scorer): Brahms 194 of 310 stand later in the bar, Litolff 28 of 409. Hairpins and slurs were not counted here.
+**HIS RULING IT BREAKS.** 2026-12-28, "a 2": *"It belongs over the second note"*. The record knows that note; the file does not say it.
+NOT CHECKED: whether the placed x is good enough on the marks already read; the rule and a dry run are owed before a lane (rule 6.8).
