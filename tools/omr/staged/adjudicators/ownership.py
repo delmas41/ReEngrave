@@ -5338,8 +5338,13 @@ def adjudicate_articulation_owner(ev: Evidence) -> Ruling:
         always 2 voices"* -- so each side of the head is a stem side, and a mark
         on either side is that head's (2.12m, tile 7)."""
         v = ev.verdict(Q.STEM_DIRECTION, subject=h.subject)
-        return (v is not None and v.outcome is Outcome.ABSTAINED
-                and v.reason == "stems_disagree"
+        if v is None or v.outcome is not Outcome.ABSTAINED:
+            return False
+        if _note_stems_join() and v.reason == "no_one_note_stem":
+            # ROADMAP 2.687 round 5: with the join ON the same fact is said by the stems' own ink -- an up stem and a down stem both leave this head
+            # (`note_stems.head_stem_ruling`). NEVER two stems at a head for any other reason. Brahms p14 Horns bar 263, 267: his accents were lost.
+            return (v.detail or {}).get("note_stems") == "unison_two_voices"
+        return (v.reason == "stems_disagree"
                 and set((v.detail or {}).get("answers") or ()) == {"up", "down"})
 
     rows = []                         # (gap, dx, head, side, stem, two_voice, state)

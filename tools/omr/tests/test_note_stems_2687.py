@@ -891,3 +891,75 @@ def test_a_box_on_the_flag_at_a_stems_end_is_the_flags_ink(cases, monkeypatch):
     monkeypatch.setattr(NI, "_boxes_on_the_flag_at_a_stems_end", lambda *a, **k: {})
     log, _s = _filed(cases[name], monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
     assert _at(log, box)[0] is not None and free(log) is None
+
+
+def test_an_accent_over_one_head_with_a_stem_each_way_is_that_heads(cases, monkeypatch):
+    """Brahms page 14, Horns bar 263 (his "Bb4/4.~ || Bb4/4.~", accent at 1.5): one head, a stem up and a stem down (Sean 2026-10-10: "When one note has
+    stems going up and down it is always 2 voices"), the accent over it.  With the join ON the two stems are said as `unison_two_voices`, which the
+    owner did not read, and the accent was lost.  CONTROL: with that clause off it abstains `stem_direction_unread`.  THE NEVER: two stems at a head for
+    any other reason give no owner."""
+    from tools.omr.staged.adjudicators import ownership as OW
+    case, head = cases["brahms_p14_horn263"], "glyph/14/0/6/0/12"
+    marks = [Subject.from_key(r["subject"]) for r in case["rows"] if r["quantity"] == "articulation_mark"]
+    assert marks
+    for clause, said in ((True, None), (False, None), (True, "two_stems_touch_the_head")):
+        with monkeypatch.context() as m:
+            log, _summary = _filed(case, m, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+            if not clause:
+                m.setattr(OW, "_note_stems_join", lambda: False)
+            if said:
+                real = NS.head_stem_ruling
+                m.setattr(NS, "head_stem_ruling", lambda *a, **k: dict(real(*a, **k), reason=said) if real(*a, **k)["reason"] == "unison_two_voices" else real(*a, **k))
+            A.run(log)
+            got = [log.verdict(Q.ARTICULATION_OWNER, s) for s in marks]
+            owned = [v for v in got if v is not None and v.outcome.value == "decided" and v.value == head]
+            assert bool(owned) == (clause and said is None), [(v.outcome.value, v.reason) for v in got if v is not None]
+
+
+def _viola_277():
+    """Brahms page 14, Violas bar 277 (his "F#4/4 r/8 G4/4." over "D4/4 s/8 Eb4/4."), the boxes of the real bar in the cell's frame"""
+    def note(x, y, w, h, beats):
+        return {"kind": "chord", "x_position": x + w / 2.0, "duration_beats": beats, "noteheads": [{"bbox": [x, y, w, h], "duration_beats": beats}]}
+    rest = {"kind": "rest", "x_position": 711 + 59.0, "duration_beats": 0.5, "rest": {"bbox": [711, 517, 118, 175], "class": "rest8th", "duration_beats": 0.5}}
+    items = [(note(208, 695, 134, 112, 1.0), 0), (note(208, 800, 135, 110, 1.0), 1), (rest, None), (note(1028, 636, 140, 116, 1.5), 0), (note(1032, 748, 139, 111, 1.5), 1)]
+    return items, {"sub": "glyph/14/1/9/4/15", "reason": "not_a_notehead", "x": 29 + 112.0, "w": 224.0, "y": 481.0, "h": 139.0}
+
+
+def test_a_refused_box_does_not_unplace_two_players_whose_own_notes_fill_the_bar(monkeypatch):
+    """The rule: where each player's own notes, with the ONE rest printed for both, fill the bar exactly, no note is missing from it.  CONTROL: unset,
+    the refused box stops the placement, as before."""
+    import collections
+    from tools.omr.staged import export as EX
+    judged = {"numerator": 6, "denominator": 8}
+    for on in (True, False):
+        monkeypatch.delenv(NS.ENV_JOIN, raising=False)
+        if on:
+            monkeypatch.setenv(NS.ENV_JOIN, "1")
+        items, box = _viola_277()
+        c = collections.Counter()
+        got = EX._place_items_in_time(items, judged, 4, [box], c, family=EX.FAMILY_STRING)
+        assert (got is not None) == on, dict(c)
+        if on:
+            assert [[e["kind"] for e in st] for st in got] == [["chord", "rest", "chord"], ["chord", EX.UNISON_COPY_KIND, "chord"]]
+            assert not c["two_voice_forwards_written"]
+
+
+@pytest.mark.parametrize("never", ["a_box_at_the_rest", "a_note_carried_for_both", "a_stretch_not_explained", "a_value_not_read", "notes_that_do_not_fill_the_bar"])
+def test_a_refused_box_still_stops_the_placement_where_a_note_may_be_missing(monkeypatch, never):
+    """THE NEVERS, each the real bar with one thing changed."""
+    import collections
+    from tools.omr.staged import export as EX
+    monkeypatch.setenv(NS.ENV_JOIN, "1")
+    items, box = _viola_277()
+    judged = {"numerator": 6, "denominator": 8}
+    if never == "a_box_at_the_rest":
+        box = dict(box, x=770.0)
+    elif never == "a_note_carried_for_both":
+        del items[1]                                 # the lower player's first note not read: F-sharp would speak for both
+    elif never == "a_stretch_not_explained":
+        items[1][0]["duration_beats"] = items[1][0]["noteheads"][0]["duration_beats"] = 0.5
+    elif never == "a_value_not_read":
+        items[1][0]["noteheads"][0]["guess"] = {"quantity": Q.DURATION}
+    else:
+        judged = {"numerator": 4, "denominator": 4}
+    assert EX._place_items_in_time(items, judged, 4, [box], collections.Counter(), family=EX.FAMILY_STRING) is None

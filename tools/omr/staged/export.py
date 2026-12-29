@@ -12161,6 +12161,39 @@ def _glyphs_of_this_bar_not_written(unplaced: Sequence[Any]) -> Tuple[Sequence[A
     return own, len(unplaced) - len(own)
 
 
+def _players_fill_the_bar(items: Sequence[Tuple[Dict[str, Any], Optional[int]]], want: int, divisions: int, unplaced: Sequence[Any],
+                          family: Optional[str]) -> bool:
+    """ROADMAP 2.687 round 5 (with `OMR_HEAD_STEM_FROM_THE_NOTE_STEM` only; OFF: always False, as before). A refused box stops a two-voice bar being
+    placed in time, because it may be a note we did not write. THE RULE, as a musician says it: where each player's own notes, with the one rest
+    printed for both, fill the bar exactly, no note is missing from it -- there is no time left for one.
+    NEVER where any stretch of a player's time is unexplained (a `<forward>`), where a NOTE is carried for both players (the refused box may be the
+    other player's note there), nor where a refused box stands at that rest's own place (it may be the note the other player has under it).
+    Brahms p14 Violas bar 277 ("F#4/4 r/8 G4/4." over "D4/4 s/8 Eb4/4."): a "head" box on the sharp's top and a slur's end, refused, had the lower
+    player's D written an eighth late."""
+    from . import note_stems as _NS
+    if not _NS.join_enabled() or not unison_kept_for_both_enabled():
+        return False
+    placed = _place_columns(list(items), want, divisions, keep_unison=True, family=family)
+    if isinstance(placed, str):
+        return False
+    for st in placed:
+        for e in st:
+            if e.get("kind") == FORWARD_KIND:
+                return False
+            if e.get("kind") != UNISON_COPY_KIND:
+                continue
+            if (e.get("of") or {}).get("kind") != "rest":
+                return False
+            a, b = _x_span(e["of"], 0.0)
+            for u in unplaced:
+                if not isinstance(u, dict) or u.get("x") is None:
+                    return False
+                half = float(u.get("w") or 0.0) / 2.0
+                if float(u["x"]) - half < b and float(u["x"]) + half > a:
+                    return False
+    return True
+
+
 def _place_items_in_time(items: List[Tuple[Dict[str, Any], Optional[int]]], judged: Optional[Dict[str, Any]], divisions: int,
                          unplaced: Sequence[Any], counters, family: Optional[str] = None) -> Optional[List[List[Dict[str, Any]]]]:
     """`_place_voices_in_time`'s guards, walk and counters over (event, voice) items (voice None = a rest, or under ROADMAP 2.439 a note
@@ -12172,7 +12205,7 @@ def _place_items_in_time(items: List[Tuple[Dict[str, Any], Optional[int]]], judg
     why = None
     want = int(round(want_q * divisions))
     unplaced, _cut_off = _glyphs_of_this_bar_not_written(unplaced)
-    if unplaced:
+    if unplaced and not _players_fill_the_bar(items, want, divisions, unplaced, family):
         why = "a_glyph_of_the_bar_was_not_written"
     elif not all(_event_duration_certain(e) for e, _v in items):
         why = "a_value_was_not_read"
