@@ -11129,7 +11129,7 @@ SCORE.c6.txt, truth/cmp.bra4.c6f.txt).
 - Queue cut per rules 6.12: 25 queued runs dropped (unset re-runs, ON reads of pages that do not change, nine each-rule-alone arms, done
   offline instead).
 - TO THE LEDGER: Brahms Horn 78 now written C3 against his D3 (pitch, not this lane's value); Litolff p8 Flute 250 wrong pitch uncovered.
-  Question for Sean (queued): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
+  Answered by Sean 2026-12-28 (DECISIONS: two voices, bars 22-24): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
 - BEFORE LANDING: 56 synthetic tests of the old box join (which move 2 retires) fail ON -- retire or rewrite them; staged.check 256 vs
   main 254 (two flow-map marks a built-OFF reader carries).
 
@@ -11665,6 +11665,25 @@ stands one bar earlier. The print has arcs at both places; no answer of Sean's r
 The print of `25/1/0/9/10` shows a half-note chord with two real dots (our look).
 
 **NOT CHECKED.** The whole fast tier; full pages other than the six; ties and slurs across a page break; answers outside the replayed bars (the rules do not reach them); the refused marks against Sean's own eye.
+
+## Flags: box or ink (2026-12-28 evening; the manager's read-only trace, STAGED, after Sean's reply on Brahms p25 Cello bar 491; nothing built)
+
+**CAUSE FOR CELLO 491 (`glyph/25/1/10/9/15`, stem `obs:1655294`).** No flag box was drawn. The ink reader at the stem's tip (`gather.stem_tip_ink`) did see a flag shape there; `gather.stem_tip_hooks` could not count it: one stroke in every
+column, a second in half of them (`hooks_support` [1.0, 0.5], reason `unresolved`, bracket 1 to 2). It counts strokes in a narrow strip beside the stem, up to 3.4 staff spaces from the tip, and stops at the head's BOX. This stem is 4 spaces long, the head's box ends
+above the head's own lower edge, and a staff line runs just under the head. A re-run on the page's ink (staff lines taken out by a simple stand-in, not the pipeline's own) counts exactly ONE flag when the strip stops at the head's INK and two or cannot-tell when it stops
+at the box; with a weaker line removal it stays cannot-tell. So the false second stroke is the head's lower edge and the line under it; the share of each is NOT separated. `adjudicate_duration` then writes the uncounted flag as a blue QUARTER (`flag_ink_in_beamless_cell`),
+the one length his 2026-10-09 ruling excludes.
+
+**BOX OR INK TODAY.** A box finds the flag, ink checks the count. Brahms p25: of the note lengths read from a flag, 284 lean on a flag box and 10 on ink alone. Where both looked at the same stem on p25 they agree on one flag 241 times; three times the box said two flags and the ink one.
+On p19, 135 and eight.
+
+**SIZE.** Nine truth pages (Litolff 1 3 5 7 9, Brahms 1 14 19 25; files from before landing run 15): 2,603 eighths right. Eighth written a quarter: 9 (Brahms 6, Litolff 3); eighth written a sixteenth: 3; sixteenth written an eighth: 2; quarter written an eighth: 1. NOT all flags: some are beamed and were not
+separated here. The sure flag cases are Cello 478, 485, 491 and Violin 476 on p25 and those probe 2.713 names.
+
+**OURS, THE PROPOSAL.** Count the strokes leaving the stem from the flag's own ink: start at the free tip, stop at the head's ink, staff lines out. A mold second, made from the page's own sure single flags, only where the count still cannot tell. Never a level from a box's name. NOT MEASURED: any note with two flags
+(his truth pages hold 22 right sixteenths, beamed or flagged not separated), so the two-flag side has no proof yet.
+
+TO ASK SEAN: Count flags from their own ink, stopping at the notehead: send that lane out?
 
 ## LANE 2.698, ROUND 4 (filed 2026-12-28) -- THE HAIRPIN CLAIM NEVER TAKES ANOTHER MARK'S INK: FLUTE 8'S EIGHTHS COME BACK, THE SIX GAINS STAY
 
