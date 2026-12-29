@@ -11188,7 +11188,7 @@ SCORE.c6.txt, truth/cmp.bra4.c6f.txt).
   OTHER pages, which get no stem rows in a one-page run (the lane's reading; target pages lose none).
 - Queue cut per rules 6.12: 25 queued runs dropped (unset re-runs, ON reads of pages that do not change, nine each-rule-alone arms, done
   offline instead).
-- TO THE LEDGER: Brahms Horn 78 now written C3 against his D3 (pitch, not this lane's value); Litolff p8 Flute 250 wrong pitch uncovered.
+- TO THE LEDGER: Brahms Horn 78 now written C3 against his D3 (pitch, not this lane's value) -- ANSWERED 2026-12-28: C3 is right, "C octaves"; Litolff p8 Flute 250 wrong pitch uncovered.
   Answered by Sean 2026-12-28 (DECISIONS: two voices, bars 22-24): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
 - BEFORE LANDING: 56 synthetic tests of the old box join (which move 2 retires) fail ON -- retire or rewrite them; staged.check 256 vs
   main 254 (two flow-map marks a built-OFF reader carries).
@@ -12223,3 +12223,22 @@ whole fast tier (the shared landing's).
 
 **Not checked.** This lane together with 2.707 and 2.710, which are to land with it: every page above was read with both OFF. The 43-page counts are our look; Sean has seen none of them. The words, slurs and beams near a hairpin were read again only
 on p0, p1 and p5; on the other pages they are the night's.
+
+## Every dynamic and word is written at the START of its bar (2026-12-28 evening; the manager's read-only check, STAGED EXPORT; met through lane 2.710's note on Flute 75)
+
+**CAUSE.** `export.py`, the page writer's direction step ("AT THE HEAD OF THE BAR, AND THAT IS A DECLARED SIMPLIFICATION"): dynamics carry a page x and noteheads a cell x, so no mark is placed against its note; all are written before the bar's first note. In the plain-main Brahms p25 file all 799
+dynamics and all but 45 of 6,496 words stand at the bar's start (that file holds the whole slice, red words included).
+**HIDDEN BY THE SCORE.** `bar_truth.score_marks` matches a mark by its name in its bar; its beat is not counted. So "right" for a dynamic or word means the right bar and staff, not the right note.
+**SIZE, on his own bars** (names p, f, sf, "a 2", cresc., arco and the like, counted by a quick pattern, not by the scorer): Brahms 194 of 310 stand later in the bar, Litolff 28 of 409. Hairpins and slurs were not counted here.
+**HIS RULING IT BREAKS.** 2026-12-28, "a 2": *"It belongs over the second note"*. The record knows that note; the file does not say it.
+NOT CHECKED: whether the placed x is good enough on the marks already read; the rule and a dry run are owed before a lane (rule 6.8).
+
+## Brahms p4 bar 78, four wind ties read "not tied" (2026-12-28 evening; read-only probe, filed by the manager): THE ONE-PAGE TEST READ, NOT THE READER
+
+**CAUSE.** `OMR_ARC_SYSTEM_END_JOIN_BY_INK` (2.703, EXPORT, ON since landing run 13b) finds the first note of the next system from that note's own ink. The saved one-page slice holds the next page's note boxes and no ink of it, so the join refuses (`edge_to_first_note_no_first_note`). Same slice, join set to 0:
+the four ties come back; default: none. Nothing else was toggled.
+**WHOLE RUNS.** The 12-26 night record holds the page-level ink of all 27 pages, and 2.703's own read of pages 4 and 5 together writes the tie on all four staves. No whole-movement run has been made on today's main, so this is expected, not proven.
+**REACH ON ONE-PAGE READS**, saved files before and after run 13: right to wrong 10 (Brahms p1 Horn 22 two notes, Brahms p4 four, full-size Litolff p1 bar 48 four), wrong to right 0. Only Brahms p4 is proven by the switch. Litolff p3 bar 112 probably adds 3. Not looked at: Brahms p0, p5, Litolff p5.
+With both pages loaded: 11 wrong to right, 0 right to wrong (2.703's reads).
+**RULE FOR TEST READS (ours).** A tie over a page turn is judged with both pages open, ink as well as notes; never counted "not tied" when the next page was not looked at. A one-page slice must carry the next page's first-system `page_stroke` and `claimed_area` rows. No fallback to the old box reading.
+**LEFT, OLDER.** Of each two-note chord at bar 78 only one note is tied in every one of these reads; his bars tie both.
