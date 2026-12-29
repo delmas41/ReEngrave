@@ -3350,8 +3350,8 @@
     ]
    },
    "events": "r/4 Db5/8 Bb4/8 r/8 Db4/8",
-   "marks": "pizz.@0 f@1 staccato@1 staccato@1.5 staccato@2.5",
-   "note": null,
+   "marks": "pizz.@1 f@1 staccato@1 staccato@1.5 staccato@2.5",
+   "note": "pizz. moved from beat 0 to 1 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -3365,11 +3365,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p25.jsonl",
-    "sheets": "batch-02 cbdeecaad",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 50,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
+   }
   },
   {
    "place": {
@@ -3710,8 +3709,8 @@
     ]
    },
    "events": "r/4 Db5/8 Bb4/8 r/8 Db4/8",
-   "marks": "pizz.@0 f@1 staccato@1 staccato@1.5 staccato@2.5",
-   "note": null,
+   "marks": "pizz.@1 f@1 staccato@1 staccato@1.5 staccato@2.5",
+   "note": "pizz. moved from beat 0 to 1 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -3725,11 +3724,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p25.jsonl",
-    "sheets": "batch-02 cbdeecaad",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 60,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
+   }
   },
   {
    "place": {
@@ -4070,8 +4068,8 @@
     ]
    },
    "events": "r/4 Db5/8 Bb4/8 r/8 Db4/8",
-   "marks": "pizz.@0 f@1 staccato@1 staccato@1.5 staccato@2.5",
-   "note": null,
+   "marks": "pizz.@1 f@1 staccato@1 staccato@1.5 staccato@2.5",
+   "note": "pizz. moved from beat 0 to 1 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -4085,11 +4083,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p25.jsonl",
-    "sheets": "batch-02 cbdeecaad",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 70,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
+   }
   },
   {
    "place": {
@@ -4427,8 +4424,8 @@
     ]
    },
    "events": "r/4 Db4/8 Bb3/8 r/8 Db3/8",
-   "marks": "pizz.@0 f@1 staccato@1 staccato@1.5 staccato@2.5",
-   "note": null,
+   "marks": "pizz.@1 f@1 staccato@1 staccato@1.5 staccato@2.5",
+   "note": "pizz. moved from beat 0 to 1 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -4442,11 +4439,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p25.jsonl",
-    "sheets": "batch-02 cbdeecaad",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 80,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
+   }
   },
   {
    "place": {
@@ -4787,8 +4783,8 @@
     ]
    },
    "events": "r/4 Db4/8 Bb3/8 r/8 Db3/8",
-   "marks": "pizz.@0 f@1 staccato@1 staccato@1.5 staccato@2.5",
-   "note": null,
+   "marks": "pizz.@1 f@1 staccato@1 staccato@1.5 staccato@2.5",
+   "note": "pizz. moved from beat 0 to 1 (the note it is printed at); every other mark stays",
    "kinds_complete": [
     "notes",
     "rests",
@@ -4802,11 +4798,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p25.jsonl",
-    "sheets": "batch-03 cbdeecaad",
+    "sheets": "mark beats corrected 2.715 (DECISIONS main 517a28649; list benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv)",
     "n": 90,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "Told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a later note, beside his rule of 2026-10-09 (\"If it is on a note, it starts on the note.\"), and asked whether to have those 45 corrected -- Sean: \"Yes\" (manager session chat 2026-12-28 night)"
+   }
   },
   {
    "place": {

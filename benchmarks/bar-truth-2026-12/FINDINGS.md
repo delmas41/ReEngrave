@@ -569,3 +569,20 @@ tile that showed D3+D4; a later answer replaces it with `C3+C4/8 r/8*2 C4+C5/8 r
 "good" on a tile does not guarantee every head was looked at. (Of today's two other corrections, Flutes 22-24
 was our own one-voice recording of a tile he called correct, and Flute 75 moved a mark; neither was a slip of
 this kind.)
+
+## 2026-12-28 (night) -- 45 recorded beats of dynamics and words moved to the note they are printed at (2.715)
+
+Sean, told that 45 of his recorded answers put a dynamic or word at the start of the bar when it is printed at a
+later note, beside his 2026-10-09 rule (*"If it is on a note, it starts on the note."*): *"Yes"* (DECISIONS main
+517a28649; the list is `benchmarks/loss-ledger-2601-2026-12/mark-beats-corrected-2715.tsv`). Each is a later
+answer on its source row -- the pocket Litolff answer the full-size row is carried from, or the Brahms p25 tile --
+that moves only the named mark; events, every other mark, his note and interpretation are kept. Rebuilt and
+re-carried; a row-by-row compare of every generated truth file against the tree before: 85 beats moved (the 45
+named, 40 of them full-size Litolff, plus the same 40 on the pocket source rows) and no other change.
+
+Left as he recorded them, for him to rule on (a dynamic or word at beat 0 in a bar whose first note is later):
+Brahms p25 bar 472 `cresc.@0` on Violin I, Violin II and Viola (first note at 0.5); full-size Litolff p5 Flute 167
+`cresc.@0` (first note at 0.5; the Oboe, Clarinet and Bassoon at 167 are among the 45); full-size Litolff p5
+Contrabass 145 `pizz.@0` (first note at 1; its `p` is among the 45). The rehearsal letter at Brahms p14 Flute 273
+and `Basso@0` are bar-level and not counted. This check sees only bars whose first note comes after beat 0; a
+mark printed at a later note of a bar that starts with a note cannot be found from the data.
