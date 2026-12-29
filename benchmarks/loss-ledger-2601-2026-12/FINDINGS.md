@@ -12804,7 +12804,7 @@ built). A slur already written with one end on the neighbouring note (every rule
 
 ### Part 2: the 70, each to its first cause (read-only; saved reads of 2026-12-29)
 
-**The cause.** GATHER traced the curve in 68 of the 70 places. What fails is that each curve is then judged ALONE. The step that names its notes does not ask whose
+**The cause.** GATHER traced a curve in 67 of the 70 places (not rows 53, 59, 67; row 57 only in its middle). What fails is that each curve is then judged ALONE. The step that names its notes does not ask whose
 notes its tips stand at (another staff's), whether a second curve runs beside it for the other player, or whether the second note carries its own sign.
 Those three make 24 of the 70 (B19 L5).
 
@@ -12828,7 +12828,7 @@ The kinds below are sorted by Probe DZ's own look at a crop of each row beside t
 
 **The 9 "taken for a tie"** are not one thing: 4 are parallel slurs (D), 2 the two-voice refusal (V), and one each W, P and N.
 **The 19 "ends not named"**: W 4, P 3, K 3, F 3, A 2, and one each D, N, S, E. All 19 are drawn blue in our file.
-**The 13 not his**: P 5, W 4, F 2, T 2 are counted in the table by the wrong mark we wrote (K also has 5 rows his truth calls a tie or nothing).
+**The 13 not his** (a plain slur of ours that he does not have): K 5 (his tie, or a chord's tie, written as a slur), P 4 (a piece beside the slur, or the slur twice), W 2 (Violin I's slur written on the Timpani), T 2 (the print has an inner curve his bar lacks).
 
 **Both ways.** On these pages 311 of his slurs are right (B228 L83).
 A: his slurs between neighbouring notes on one line whose sign changes: 7 right (B6 L1), 5 lost (B5 L0) (`dry1t.py`).
