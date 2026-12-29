@@ -5496,7 +5496,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         why = _not_a_note_mark(ev, refusal)
         if why is not None:
             return Ruling.abstain("not_a_note_mark", why=why, head=str(head))
-        # ⚠️ ROADMAP 2.143 (flag `OMR_REFUSED_HEAD_NO_DURATION`, default ON), RULE 8: a head ADJUDICATE refused as not a notehead
+        # ⚠️ ROADMAP 2.143 (flag `OMR_REFUSED_HEAD_NO_DURATION`, default OFF), RULE 8: a head ADJUDICATE refused as not a notehead
         # for ANY other reason (too_narrow, is_a_beam_piece, a duplicate box, a clef...) is out of its bar, so it has no
         # duration either -- the verdict stays on the record only as "not a note", never as a value a tile, a report or a
         # chord-mate rule (`reconcile_chord_duration`) can read. Filed `refused_as_a_notehead`; decides nothing.
