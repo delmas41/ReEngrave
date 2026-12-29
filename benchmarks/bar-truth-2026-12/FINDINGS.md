@@ -560,3 +560,11 @@ Sean, in the manager session's chat with the "a 2" boxed on the print (DECISIONS
 players still play the one line where the writing goes from two voices to one, and *"It belongs over the second
 note"*. Tile 117 (batch-03) is replaced by a later answer that moves only that mark, `a2@0` -> `a2@1` (the F6);
 the notes and staccatos stand as he judged them on 12-17.
+
+## 2026-12-28 -- Brahms p4 Horn bar 78: the first chord is C octaves
+
+Sean, in the manager session's chat with the chord boxed and enlarged on the print, asked "C and C" or "D and D":
+*"C octaves"* (relayed the same day; no DECISIONS line yet). His 12-17 "good" (tile 153, batch-04) was given to a
+tile that showed D3+D4; a later answer replaces it with `C3+C4/8 r/8*2 C4+C5/8 r/8*2`, marks unchanged. A
+"good" on a tile does not guarantee every head was looked at: this is the third slip of that kind found today
+by the manager's print checks (with Litolff Flutes 22-24 and Brahms Flute 75's a 2).
