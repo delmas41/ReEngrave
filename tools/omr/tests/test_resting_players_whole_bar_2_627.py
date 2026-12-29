@@ -73,6 +73,9 @@ def _line_and_side(glyph: str, on: bool, family_from_run: bool = False):
 class RestClaimIsTheRestsOwnInk(unittest.TestCase):
     LOST = ("glyph/5/1/0/8/4", "glyph/7/0/0/17/4")       # Litolff Flute 166 `D6/4 r/4 || R`, Flute 223 `D6/2 || R`
 
+    # ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, default OFF) reads the rest in these two tests' bars: his truth has a whole rest in each (Flute 166, 223, 284;
+    # Brahms p4 Contrabassoon 77). They hold what 2.627 does alone, so they run with 2.721 unset; its own controls are in test_small_rules_2_721.py.
+    @mock.patch.dict(os.environ, {"OMR_SMALL_PRINT_RULES": "0"})
     def test_off_the_rests_own_claim_is_read_as_another_marks_ink(self):
         for g in self.LOST:
             got, m = _line_and_side(g, on=False)
@@ -86,6 +89,7 @@ class RestClaimIsTheRestsOwnInk(unittest.TestCase):
             self.assertEqual(got.reason, "rest_hangs_from_own_line", g)
             self.assertEqual(m["side"], "hangs", g)
 
+    @mock.patch.dict(os.environ, {"OMR_SMALL_PRINT_RULES": "0"})
     def test_never_ink_another_reader_owns(self):
         """Flute 284 (a dynamic) and a Brahms block an arc owns: both blocks HANG, and both stay refused with the flag on."""
         for g in ("glyph/9/0/0/10/8", "glyph/4/1/4/7/0"):
