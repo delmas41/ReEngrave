@@ -651,3 +651,19 @@ whose the "p" beside it is: *"Oboe only"*. Tile 111 (Oboe) keeps `p@0` and loses
 Clarinet and Bassoon stay `p@0 dim.@1.5`; the notation cannot say which voice a mark belongs to, so the Bassoon's
 dim. (upper voice only, by his words) is not written as such. The Flute was not asked about. Compare against the
 tree before: that one mark, nothing else.
+
+### Brahms p19 tiles 41-120 answered (2026-12-29)
+
+Sheets 5-8 (batch 2, sheets 46c425fab). Thirty-eight good, including tiles 45, 58 and 59, where he was told the
+slur was drawn on the wrong side and to judge only whether the slur was right. Two changes:
+
+- Tile 54 (Horn 351): *"missing arcs into the first two notes above and below"*. On the print, two ties come into
+  the C4+C5 from bar 350, one above and one below. Bar 350 is on page 18, which has no truth, and the notation puts
+  a tie on the bar it leaves, so the two ties are kept in the row's note only. The events are unchanged.
+- Tile 63 (Horn 355): *"the second note, the E flat, is unison and should have stems going in both directions"*:
+  `D5+F5/4 Eb5/8 D5+F5/4.~ || s/4 Eb5/8 s/4.`. OURS: only the E flat is unison; the chords keep one stem, as at
+  the earlier unisons he named.
+
+Tiles 81-120 (sheets 9-12, batch 3, sheets 46c425fab): all forty good, including tiles 95 and 102, where the
+slur was drawn on the wrong side and he was told to judge only whether the slur was right. Page 19 now has 120
+of 271 bars judged.
