@@ -7551,17 +7551,17 @@ def _observe_flag_strokes(log: Log, sub: Subject, frame: str, cell: Any, stem_ro
     erased, whole = img == 0, raw_img == 0
     for end, tip_y, into in (("top", y0, 1.0), ("bottom", y0 + h, -1.0)):
         r = FS.count(erased, whole, x0, x0 + w, tip_y, into, space, h / space)
-        detail = {"stem_row_id": stem_row_id, "end": end, "why": r["why"], "witness": "flag_strokes", "head_at": r.get("head_at"),
+        flag_row = {"stem_row_id": stem_row_id, "end": end, "why": r["why"], "witness": "flag_strokes", "head_at": r.get("head_at"),
                   "strokes": [list(d) for d in r["strokes"]], "strokes_refused": [list(d) for d in r["refused"]]}
         if flag_glyph is not None:
-            detail["flag_glyph"] = flag_glyph
+            flag_row["flag_glyph"] = flag_glyph
         if r["count"] is not None or r["why"] in FS.FLAG_SEEN:
             log.observe(sub, Q.STEM_TIP_INK, r["count"] != 0, reader=READERS.CV_STEM_TIP, frame=frame, hooks=r["count"],
-                        hooks_min=r["lo"], hooks_max=r["hi"], **detail)
+                        hooks_min=r["lo"], hooks_max=r["hi"], **flag_row)
         else:
             log.abstain(sub, Q.STEM_TIP_INK, reader=READERS.CV_STEM_TIP, frame=frame,
                         reason=ABSTAIN.OCCUPIED if r["why"] == FS.WHY_ROOM else ABSTAIN.AMBIGUOUS,
-                        note="the ink at this end of the stem says nothing about a flag", **detail)
+                        note="the ink at this end of the stem says nothing about a flag", **flag_row)
 
 
 def _observe_flags_without_a_stem_row(log: Log, sub: Subject, frame: str, cell: Any, stem_boxes: Sequence[Tuple[float, ...]],

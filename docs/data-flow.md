@@ -183,7 +183,7 @@ The vertical line on a head; up on the right, down on the left.
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_head_stem` -> `head_stem`; `adjudicate_stem_direction` -> `stem_direction`; `adjudicate_stem_head_contact` -> `stem_head_contact`; `adjudicate_stem_value` -> `stem_value`
 - **read by GATHER** (5): `gather.py:gather_beam_stem_levels`, `gather.py:gather_notehead_ink`, `gather.py:gather_notehead_stem_cross_ink`, `gather.py:gather_stacked_head_fit`, `note_stems.py:cell_stem_rows`
-- **read by ADJUDICATE** (40): `adjudicators/claimed_by.py:_stemmed`, `adjudicators/family_precision.py:_box_on_a_note_stem`, `adjudicators/family_precision.py:_rest_has_a_stem_refusal`, `adjudicators/family_precision.py:_rest_on_a_slashed_stem_refusal`, `adjudicators/family_precision.py:_stems_connected_to_a_head`, `adjudicators/head_on_mark.py:read._stemmed`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/held_chord_ties.py:_Page.box_stem` +32 more
+- **read by ADJUDICATE** (39): `adjudicators/claimed_by.py:_stemmed`, `adjudicators/family_precision.py:_box_on_a_note_stem`, `adjudicators/family_precision.py:_rest_has_a_stem_refusal`, `adjudicators/family_precision.py:_rest_on_a_slashed_stem_refusal`, `adjudicators/family_precision.py:_stems_connected_to_a_head`, `adjudicators/head_on_mark.py:read._stemmed`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/held_chord_ties.py:_Page.box_stem` +31 more
 - **read by EVALUATE** (5): `consequences.py:_dot_read_by_its_second_box`, `consequences.py:_on_one_stem`, `consequences.py:_voice_count`, `consequences.py:share_stem_value`, `rule share_stem_value`
 - **read by INFER** (5): `infer rule collapse_narrowed_by_bar`, `infer rule head_takes_its_chord_mates_stem_value`, `inferences.py:_is_guessed_length`, `inferences.py:_stemless_black_head`, `inferences.py:head_takes_its_chord_mates_stem_value`
 - **read by EXPORT** (8): `export.py:_half_note_heads_seen_again.stemmed`, `export.py:_kept_heads_seen_again`, `export.py:_kept_heads_seen_again.stem_of`, `export.py:_one_head_boxed_twice_by_pictures`, `export.py:_stem_boxes_by_cell`, `export.py:_stem_facts_of`, `export.py:claim_guess_of`, `export.py:no_stem_guess_of`
@@ -2148,7 +2148,7 @@ Which edition and movement this is; scanned or engraved.
 - `stem_tip_ink` filed OFF by default: `gather.py:_observe_stem_tip_ink` (after `if _FS.enabled(): return` (True by default))
 - `stem_tip_ink` abstained by (not a producer): `gather.py:_observe_flag_strokes`, `gather.py:_observe_stem_tip_ink`
 - `stem_tip_ink` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_unison_voices`
-- `stem_tip_ink` read by ADJUDICATE: `adjudicators/rhythm.py:_page_one_hook_flag_length`, `adjudicators/rhythm.py:_stem_tip_flag_ink`, `adjudicators/rhythm.py:_tips_honouring_claims`, `adjudicators/rhythm.py:flags_by_ink`
+- `stem_tip_ink` read by ADJUDICATE: `adjudicators/rhythm.py:_page_one_hook_flag_length`, `adjudicators/rhythm.py:_tips_honouring_claims`, `adjudicators/rhythm.py:flags_by_ink`
 - `stem_tip_ink` read only OFF by default: `adjudicators/rhythm.py:_tip_abs`, `adjudicators/rhythm.py:_tip_obs_filed`
 - `stem_tip_ink` belongs to: `--mark stem`
 
