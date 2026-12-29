@@ -11129,7 +11129,7 @@ SCORE.c6.txt, truth/cmp.bra4.c6f.txt).
 - Queue cut per rules 6.12: 25 queued runs dropped (unset re-runs, ON reads of pages that do not change, nine each-rule-alone arms, done
   offline instead).
 - TO THE LEDGER: Brahms Horn 78 now written C3 against his D3 (pitch, not this lane's value); Litolff p8 Flute 250 wrong pitch uncovered.
-  Question for Sean (queued): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
+  Answered by Sean 2026-12-28 (DECISIONS: two voices, bars 22-24): Flutes 23 -- his bar truth writes one voice where the page fact says two (one head, stems up and down).
 - BEFORE LANDING: 56 synthetic tests of the old box join (which move 2 retires) fail ON -- retire or rewrite them; staged.check 256 vs
   main 254 (two flow-map marks a built-OFF reader carries).
 
