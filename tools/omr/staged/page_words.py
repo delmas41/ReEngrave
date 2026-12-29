@@ -343,6 +343,8 @@ class PageLook:
     keys: Dict[int, Tuple[int, int]] = field(default_factory=dict)                 # page staff index -> (system, staff)
     spans: Dict[int, List[Tuple[int, int, int]]] = field(default_factory=dict)     # page staff index -> its bars, (bar, x0, x1)
 
+    held: List[Tuple[Word, Tuple[Any, ...], Dict[str, Any]]] = field(default_factory=list)      # sure words beside a near misspelling, and the row each would file
+
     def ink(self) -> np.ndarray:
         import cv2
         return 255 - cv2.imdecode(np.frombuffer(self.png, np.uint8), cv2.IMREAD_GRAYSCALE)
@@ -532,6 +534,12 @@ def sure_words(first: Sequence[Dict[str, Any]], whole: Sequence[Dict[str, Any]],
     return out
 
 
+def _follows(a: Sequence[float], b: Sequence[float], sp: float) -> bool:
+    """`b` stands after `a` on its line, at word spacing."""
+    return (-0.4 * sp <= b[0] - a[2] <= PHRASE_GAP * sp and min(a[3], b[3]) - max(a[1], b[1]) > 0.5 * min(a[3] - a[1], b[3] - b[1])
+            and min(abs(b[3] - a[3]), abs(b[1] - a[1])) < PHRASE_LINE * sp)
+
+
 def phrases(words: Sequence[Word], loose: Sequence[Dict[str, Any]], sp: float, scope: Any = None) -> List[Word]:
     """Words on one line at word spacing are one phrase (`poco a poco cresc.`, `Allegro con brio`), with the small link words the reader saw between
     them, where the lexicon reads the whole; NEVER a player mark or a part name in one, never a dynamic letter (that is the dynamic reader's, and
@@ -554,9 +562,7 @@ def phrases(words: Sequence[Word], loose: Sequence[Dict[str, Any]], sp: float, s
         if run[0].words[0] not in alone:
             while True:
                 a = run[-1].box
-                nxt = [w for w in left if w.words[0] not in alone and -0.4 * sp <= w.box[0] - a[2] <= PHRASE_GAP * sp
-                       and min(a[3], w.box[3]) - max(a[1], w.box[1]) > 0.5 * min(a[3] - a[1], w.box[3] - w.box[1])
-                       and min(abs(w.box[3] - a[3]), abs(w.box[1] - a[1])) < PHRASE_LINE * sp]
+                nxt = [w for w in left if w.words[0] not in alone and _follows(a, w.box, sp)]
                 if not nxt:
                     break
                 n = min(nxt, key=lambda w: w.box[0])
@@ -577,7 +583,7 @@ def phrases(words: Sequence[Word], loose: Sequence[Dict[str, Any]], sp: float, s
                 out.append(part[0] if len(part) == 1 else Word(
                     tuple(w.words[0] for w in part), " ".join(w.text for w in part),
                     [min(w.box[0] for w in part), min(w.box[1] for w in part), max(w.box[2] for w in part), max(w.box[3] for w in part)],
-                    real[0].how if len({w.how for w in real}) == 1 else "mixed", real[0].reader, place_by=real[0].place_by,
+                    real[0].how if len({w.how for w in real}) == 1 else "mixed", next((w.reader for w in real if w.reader == SOURCE), real[0].reader), place_by=real[0].place_by,
                     fit=min((w.fit for w in real if w.fit is not None), default=None), read_as=" ".join(w.read_as for w in part)))
             run = run[len(part):]
     return out
@@ -782,7 +788,24 @@ def guessed_words(lk: PageLook, pats: Sequence[Tuple[str, np.ndarray, int]], pri
             held.append(q["b"])
     for w in got:
         w.box, w.place_by, _l = letter_ink(im, s, w.box)
-    return phrases(got, lk.boxes, sp, scope), refused
+    near_held = [Word(w.words, w.text, list(w.box), "held", w.reader, w.place_by, read_as=w.read_as) for w, _a, _k in lk.held]
+    # a sure word beside a guessed one is one phrase with it, and the phrase is guessed
+    return [w for w in phrases(got + near_held, lk.boxes, sp, scope) if w.how != "held"], refused
+
+
+def stands_by_a_misspelling(w: Word, lk: PageLook, sure: Sequence[Word], scope: Any = None) -> bool:
+    """A box the reader misspelled stands beside this sure word on its line, and the lexicon reads the two as one phrase (`senpre più`)."""
+    from .. import direction_lexicon as DL
+    sp = lk.staves[0].sp
+    for q in lk.boxes:
+        first = _follows(q["b"], w.box, sp)
+        if not (first or _follows(w.box, q["b"], sp)) or any(overlap(q["b"], o.box) > 0.3 for o in sure) or exact(q["t"]):
+            continue
+        for k in near_words(q["t"]):
+            t = terms().get(k, k)
+            if DL.TERMS.get(t) != "part" and DL.lookup("%s %s" % ((t, w.text) if first else (w.text, t)), scope=scope) is not None:
+                return True
+    return False
 
 
 def printed_forms(cs: Sequence[Tuple[str, np.ndarray, str]]) -> Dict[str, str]:
@@ -880,7 +903,7 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
     from .. import direction_text as DT
     from . import dynamic_page_read as DPR
     staves = staves_of(pws)
-    info: Dict[str, Any] = {"n_read": 0, "rejected": [], "conflicts": [], "by_reader": {}, "seen": {}, "page_readings": {}, "letters": {}, "place_by": {}}
+    info: Dict[str, Any] = {"n_read": 0, "rejected": [], "conflicts": [], "by_reader": {}, "seen": {}, "page_readings": {}, "letters": {}, "place_by": {}, "held": {}}
     gray = DPR.gray_of(pws)
     if not staves or gray is None:
         return [], [], dict(info, candidates=[]), PageLook(int(getattr(pws.page, "page_index", 0)), b"", 1.0, [], [], [])
@@ -909,6 +932,8 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
         if w.letters:
             info["letters"][ci] = w.letters
         info["place_by"][ci] = w.place_by
+        if w.words[0] not in ("a2", "1") and stands_by_a_misspelling(w, lk, words, scope):
+            info["held"][ci] = w
         info["by_reader"][w.reader] = info["by_reader"].get(w.reader, 0) + 1
         listed = [DL.TERMS[t] for t in DL.TERMS if fold(t) in w.words]
         found.append(DT.DirectionText(

@@ -18,7 +18,7 @@ f=f'{S}/l2710r2/slices/{pl}.p{p}.slice.json.gz'; rec=json.loads(gzip.decompress(
 okr,okq=READERS.all(),Q.all()
 for k in ('observations','abstentions'): rec[k]=[o for o in rec.get(k,[]) if o.get('reader') in okr and o.get('quantity') in okq]
 if arm=='on':
-    word=lambda o:o['quantity']==Q.DIRECTION_WORD or (o['quantity']==Q.LETTER_MOLD_FILL and (o.get('detail') or {}).get('kind')=='word')
+    word=lambda o:o['quantity']==Q.DIRECTION_WORD or (o['quantity']==Q.LETTER_MOLD_FILL and (o.get('detail') or {}).get('kind')=='word') or (o['quantity']==Q.DYNAMIC_PAGE_READ and o['reader'] in (READERS.DYNAMIC_MARK,READERS.DYNAMIC_PAGE_READ))
     gone={o['id'] for k in ('observations','abstentions') for o in rec[k] if word(o)}
     def scrub(v):
         if isinstance(v,dict): return {k:scrub(x) for k,x in v.items() if not (isinstance(x,str) and x in gone)}
@@ -32,6 +32,8 @@ if arm=='on':
     local={}; n={}
     for s in sorted(pws.staves,key=lambda s:s.top_y): local[s.staff_index]=(s.system_index,n.get(s.system_index,0)); n[s.system_index]=n.get(s.system_index,0)+1
     G.gather_direction_words(log,pws,cells,local,{})
+    from tools.omr.staged import dynamic_mark as DMK,dynamic_page_read as DPR
+    DMK.file_page(log,p,DPR.gray_of(pws))                                  # the dynamics are read after the words and look at them
     looks=[lk for lk in (pickle.load(open(q,'rb')) for q in sorted(glob.glob(f'{MY}/r2/mac.{pl}.p*.look.pkl'))) if lk and lk.page!=p]       # the movement's other pages, saved readings
     allc=PW.copies(looks+[pws.page_words_look]); PW.copies=lambda _l:allc
     print('fills',G.gather_page_word_fills(log,PW.State([pws.page_words_look]),None,progress=True),flush=True)

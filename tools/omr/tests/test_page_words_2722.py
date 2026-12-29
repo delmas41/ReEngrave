@@ -189,8 +189,19 @@ def test_the_fills_are_guessed_and_claim_nothing(monkeypatch, fx):
     st = PW.State([pws.page_words_look])
     assert G.gather_page_word_fills(log, st, None) == 2
     rows = [r for r in log.all_rows() if r.quantity == Q.LETTER_MOLD_FILL and getattr(r, "value", None)]
-    assert {r.value for r in rows} == {"sempre"} and all(r.detail["standing"] == "GUESSED" and r.detail["kind"] == "word" for r in rows)
+    # `senpre piu` under the Flute is ONE phrase, guessed whole; its sure `piu` is not also written plain
+    assert sorted(PW.fold(r.value) for r in rows) == ["sempre", "semprepiu"] and all(r.detail["standing"] == "GUESSED" and r.detail["kind"] == "word" for r in rows)
     assert {r.quantity for r in log.all_rows()} == {Q.DIRECTION_WORD, Q.LETTER_MOLD_FILL}      # no claim row
+
+
+def test_a_held_word_is_written_as_it_is_where_the_phrase_does_not_come_together(monkeypatch, fx):
+    log, pws = _gather(monkeypatch, fx["sempre"])
+    assert [w.words for w, _a, _k in pws.page_words_look.held] == [("piu",)]
+    monkeypatch.setattr(PW, "patterns", lambda _c: [])
+    seen = {r.id for r in log.all_rows()}
+    assert G.gather_page_word_fills(log, PW.State([pws.page_words_look]), None) == 0
+    new = [r for r in log.all_rows() if r.id not in seen]
+    assert [(r.quantity, PW.fold(r.value)) for r in new] == [(Q.DIRECTION_WORD, "piu")]
 
 
 def test_unset_the_fills_file_nothing(monkeypatch, sempre):

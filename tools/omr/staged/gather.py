@@ -16892,6 +16892,9 @@ def gather_page_word_fills(log: Log, state: Any, molds: Any, *, progress: bool =
             continue
         p, sp = look.page, look.staves[0].sp
         words, refused = PW.guessed_words(look, pats, printed)
+        for w, a, k in look.held:                          # a sure word whose phrase did not come together is written as it is
+            if not any(PW.overlap(w.box, g.box) > 0.9 for g in words):
+                log.observe(*a, **k)
         read = looks[p].unpack("read") if p in looks else None
         for w in words:
             own = PW.owner_of(w, look.staves)
@@ -19898,7 +19901,12 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             reader = (READERS.TESSERACT if d.reader == "tesseract"
                       else READERS.APPLE_TEXT if d.reader == "apple"
                       else READERS.SURYA)
-            log.observe(g, Q.DIRECTION_WORD, d.text, reader=reader,
+            _file = log.observe
+            if _off_the_page and ci in info["held"]:
+                # ROADMAP 2.722: a near misspelling stands beside this word on its line: the two are one phrase, or this word alone, once the score's patterns are
+                # known (`gather_page_word_fills` files it then, as it is, where the phrase does not come together).
+                _file = (lambda *a, _w=info["held"][ci], **k: _pw_look.held.append((_w, a, k)))
+            _file(g, Q.DIRECTION_WORD, d.text, reader=reader,
                         frame=FRAME_PAGE,
                         category=d.category, terms=list(d.terms),
                         winning_reader=d.reader,
