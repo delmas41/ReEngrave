@@ -11289,11 +11289,22 @@ STATE 12-28 15:45 (a fresh agent can finish from here; `$S` = /private/tmp/claud
   that is stem and hairpin at once is left to the stem, which claims only its own column (`within`). On eight pages no stem's stroke was held by a
   hairpin (held: accidental, rest, meter, key, clef). NOT TESTED: both switches ON in one fresh gather (a saved gather cannot show it).
 
-QUEUE (cut by the coordinator 15:20), code-frozen = 6f9501b44: `q6.sh` Brahms 14, 19, 25 whole, then `q7.sh` Brahms 15, 16, 21, 18 CUT (`cut_cols.py`: the bars
-holding a judged answer the switches can change, one bar each side, on every staff of the system; p18 needs all of its bars), `cutarms/MOVES.txt`; Litolff 1 whole.
-Judged answers that cannot be reached there: 18 of 54, because the scorer has no comparison for them (14 are answers about a whole bar, one a meter, one an
-owner, two free text): 2.134 tiles 2, 6, 8, 11, 14; 2.136 tiles 2, 4, 8, 10, 12; 2.137 tile 6; 2.12f tile 1; 2.166 tile 8; 2.97 tiles 4, 7; 2.97-3 tiles 4, 6; 2.98
-tile 10. Litolff 10 has no judged answer on it, so nothing was replayed.
+LATER PAGES, final code 6f9501b44: LITOLFF p1 right->wrong 0, right->gone 0, nothing gained, tiles moved 0. MERGED TREE (3d71f0538, both dot rules ON): Brahms p0 and
+Litolff p14 unset vs ON, tiles moved 0 (`$S/r5/merged/`). BRAHMS p14: 20 gained, but right->wrong 1, right->gone 5; each traced:
+- N. Horns 263, 267: his two accents (right->gone 2). One head with a stem each way is a unison; with the join ON the stem direction says so as `no_one_note_stem` /
+  `unison_two_voices`, and `adjudicate_articulation_owner` knew only the old word `stems_disagree`. RULE (Sean 2026-10-10): one note with a stem up and a stem down
+  is two voices, and a mark on either side is that head's. NEVER two stems at a head for any other reason. Control: clause off, the accent is lost.
+- O. Violas 277, "F#4/4 r/8 G4/4. || D4/4 s/8 Eb4/4." (right->wrong 1, right->gone 2, and a slur's end one eighth late): the fused chords are now two voices, but a refused
+  "head" box on the sharp's top and a slur's end (14/1/9/4/15) stopped the two being placed in time, and the lower D was pushed an eighth late. RULE: where each
+  player's own notes, with the one rest printed for both, fill the bar exactly, no note is missing from it. NEVER where a stretch of a player's time is
+  unexplained, where a NOTE is carried for both, where a value was not read, nor where the refused box stands at that rest's place. It supplies no value: every
+  length was read before it is asked; the sum only confirms that nothing is missing ([4.3]). `export._players_fill_the_bar`. OWED: replayed alone on all judged pages.
+- Bassoon 263, B3 at beat 0 (right->gone 1): not the lane's. Unset missed the first chord and wrote the bar's B3 of beat 1 early, which stood on his first B3 by chance. ON
+  writes D4 at 0 and the later notes on their beats; the first chord's B3 was never boxed (GATHER). For the ledger.
+HORN 78 (Brahms p4): Sean 2026-12-28, "C octaves": C3+C4, so the C3 written ON is right (truth corrected on main, c1ac230c4). His Litolff p1 Flutes 22-24 are two voices in unison
+(fc47ef093): re-score p1 and p4 with those truths.
+HANDOVER for the agent that finishes: `$S/r5/HANDOVER.md`.
+
 At the end delete `$S/r5/` code-frozen, main-tree, jr/keep.
 
 
