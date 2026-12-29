@@ -671,8 +671,12 @@ def _head_stem_from_the_note_stem(ev: Evidence, head: Tuple[float, ...], stems: 
         if got.get("other_voice"):
             # round 5: a head of two voices in one column takes its own way's stem; the other voice's stem, which reached it through the other head's ink, is kept beside it
             extra["other_voice"] = [detail_of(j) for j in got["other_voice"]]
-        reason = got["reason"] if got["reason"] in (_NS.UPPER_VOICE, _NS.LOWER_VOICE) else "stem_ink_touches_the_head"
-        return Ruling(value=joins[0]["cell_stem"], reason=reason, used=used, detail=dict(detail_of(joins[0]), **extra))
+        value, detail = joins[0]["cell_stem"], dict(detail_of(joins[0]), **extra)
+        if got["reason"] == _NS.UPPER_VOICE:
+            return Ruling(value=value, reason="the_upper_head_of_two_voices_takes_the_up_stem", used=used, detail=detail)
+        if got["reason"] == _NS.LOWER_VOICE:
+            return Ruling(value=value, reason="the_lower_head_of_two_voices_takes_the_down_stem", used=used, detail=detail)
+        return Ruling(value=value, reason="stem_ink_touches_the_head", used=used, detail=detail)
     cands = tuple(Candidate(value=j["cell_stem"], support=1.0) for j in joins)
     if got["reason"] == "unison_two_voices":
         voices = dict(got["voices"])
