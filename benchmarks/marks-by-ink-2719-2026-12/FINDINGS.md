@@ -268,7 +268,7 @@ being taken for a lengthening dot.
 | clefs, time signatures, words, dynamics | the ink their claims hold; the box where no claim holds ink |
 
 What is still a box, per page (census rows): Litolff heads 22 to 50 of 489 to 939, areas 0 to 9 of 46 to 142 and 47 of 149 on
-p7. Brahms p1, 4, 5, 14: heads 93 to 155 of 826 to 1,109; areas 17 of 140, 8 of 130, 0 of 65, 36 of 116.
+p7. Brahms p1, 4, 5, 14, 25: heads 93 to 155 of 749 to 1,109; areas 17 of 140, 8 of 130, 0 of 65, 36 of 116, 28 of 154.
 
 ## The nevers, each on real ink
 
@@ -331,7 +331,8 @@ and changes no mark on eleven others. Litolff p12 is not judged by Sean; our loo
 | Litolff p7 | staccato 2, trill 1 | 0 | 0 | articulation -2, trill -1 |
 | Litolff p8 | staccato 2, dynamic 1 | trill 2 | 0 | articulation -2, dynamic -1, trill +2 |
 | Litolff p9 | staccato 1 | 0 | 0 | articulation -1 |
-| Brahms p4, FIRST code | 0 | staccato 8, accent 2, trill 1 | staccato 1, accent 1 (see below) | articulation +17 -8, trill +1, red words +1 -1 |
+| Brahms p4 | 0 | staccato 8, accent 2, trill 1 | 0 | articulation +15 -5, trill +1, red words +1 -1 |
+| Brahms p5 | staccato 1, accent 1, a mark he does not have 1 | staccato 49, accent 23, trill 2 | 0 real; the scorer says 5 | articulation +79 -9, trill +2, red words +1 -16 |
 | Brahms p1 | trill 2, dynamic 1 | trill 1 | 0 | articulation +1 -1, one kind changed, dynamic -1, trill +1 -2, red words +4 |
 | Brahms p14 | 0 | accent 2 | 0 | articulation +2, red words +2 -1 |
 | Brahms p19 | staccato 2 | staccato 7 | 0 | articulation +44 -9, two kinds changed, red words +1 -5 |
@@ -339,12 +340,27 @@ and changes no mark on eleven others. Litolff p12 is not judged by Sean; our loo
 
 **The scorer's right-to-wrong that are not ours.** It matches a mark by its beat. Where a bar's rhythm is already wrong, unset and ON alike, a
 right mark on a note at a wrong beat is called "extra". Each was checked against his truth, note by note: Brahms p25 Contrabass bar 475, Violin bar 473,
-Cello bar 491 (three staccatos). They are not counted as gains either.
+Cello bar 491 (three staccatos); Brahms p5 Violin II bar 93, Contrabass bar 89, Horn bar 94 (three accents), Cello bar 92, Contrabass
+bar 90 (two staccatos). They are not counted as gains either.
 
-Red bars, notes not written: unchanged on all eight. His other judged answers (`judged score`, 221 on each Litolff page): none
-moves on any of the eight pages.
+Red bars, notes not written: unchanged on all thirteen pages. Blue marks, unset to ON: Brahms p4 387 to 391, p5 404 to 418, p14 394 to 394,
+p19 435 to 455, p25 398 to 423. Every balance is true; on p5 one mark of 249 has no written note. His other judged answers (`judged score`, 221 on each Litolff page): none
+moves on any of the thirteen (about 400 on p4 and p5, of which 28 and 40 can be scored as right).
 
-**The two right-to-wrong on Brahms p4, their cause, and the cure (dry-run on 17 pages; p4's own replay on the cured code is NOT yet in).**
+**The places asked about, read in the written file (final code).** p5 bar 89: the accent is on Violin II, none on the viola, and the
+violas' own mark is on the violas (written as a dot; a wedge or dot is the open question of stage 1). Bars 84, 85: one accent each, on the
+Trumpets, none on the timpani. p4 bar 60: on the Cello.
+
+### Real page reads, default settings, ON against unset
+
+| page | wrong to right | not written, now right | right to wrong | written file | peak memory, ON |
+|---|---|---|---|---|---|
+| Litolff p8 (before the last three rule changes) | staccato 2 | trill 2 | 0 | articulation -2, trill +2, red words +1 | 9 GB |
+| Brahms p4 (final code) | 0 | staccato 9, accent 2, trill 1 | 0 | articulation +16 -5, trill +1, red words +1 | 10 GB |
+
+On p4 all 206 marks read are written, 4 of them blue. The one dot more than the replay is Horn bar 77, which the replay has right in both arms.
+
+**The two right-to-wrong the first code had on Brahms p4, and the cure. Both are right in the final replay and in the real read.**
 
 - Horn bar 68, a staccato lost. Two dots, one just over the lower note's stem end and under the upper staff's head (.50 against
   .51 of a space). Each dot chose alone, both chose the lower note, one was dropped. Now, of two dots on one note, the one with
@@ -357,7 +373,12 @@ Lost for good so far: two unread wedges on Brahms p25, whose note's head ink rea
 
 | check | result |
 |---|---|
-| unset, exported file | byte-identical to main's code on Litolff p9 |
-| registry, flag, reach, flow map, claim order, seen-not-written tests | 637 pass, ON and unset |
-| with 2.715 (cf89624fb) merged in a scratch tree | both lanes' tests pass, unset, 2.719 ON, both ON; one text clash, two neighbouring rows of the flags table |
+| unset, exported file | byte-identical to main's code on Litolff p9, final code; NOT checked on a Brahms page (both read places were in use) |
+| registry, flag, reach, flow map, claim order, seen-not-written tests | 644 pass, 4 skipped, ON and unset, final code |
+| with 2.715 (cf89624fb) merged in a scratch tree | 110 tests pass, unset, 2.719 ON, both ON; one text clash, two neighbouring rows of the flags table |
 | `staged.check` | 257, ON and unset; main 254. The 3 are "read only behind an OFF flag". With the default flipped in a scratch copy they go, and what is left over main is the wording "built OFF" (21 comments, one list field) |
+
+## Not checked in stage 2
+
+Accents on Litolff: none is printed on his pages. A third publisher. The three near-tie accents on Brahms p19, which he has not judged.
+Tenuto, marcato, turns and mordents still come from boxes. The remaining pages' real reads wait for the manager's word.
