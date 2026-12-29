@@ -12629,3 +12629,62 @@ writes there is not written -- the bar shows A5 a half beat early, marked red. N
 
 Pins (`tests/pins_2714.py`, 63 tests at the switch OFF): 10 hold a musical NEVER and are now also asked of the ink reader
 (`test_flag_nevers_on_the_ink_reader_2714.py`); by our reading the other 53 check the old readers' own counting, reason words or windows.
+
+## 2.714 ROUND 2 (2026-12-29, branch `lane-2.714-r2`): flags the ink reader SAW and did not COUNT
+
+**Cause.** The counter asked for a clean root at the stem, and the root is where a printed page is dirtiest. Nearly every refused flag is ONE whole
+flag, plain to the eye a little way out from the stem: a staff line had torn or thickened its root, or a letter, slur or hairpin touched it.
+**Process lesson.** "About 30 more blue marks a page" was the replay, not the reader: the page slices carry the header page too, whose tip rows were
+never re-read. Count a replay on its own page only.
+
+**The refusals** (landing run 19's replays, his 13 answered pages: 56 heads, about 39 stems). Every real flagged note among them with an answered bar is an
+eighth in his truth; none is a sixteenth.
+
+| cause | stems | counted now |
+| --- | --- | --- |
+| one flag; its root torn or thickened by a staff line, or a mark touching it | about 25 | all but 4 |
+| the stem cut short at a hairline break | few | yes |
+| the stem runs on into the next staff's head (Litolff p3 Clarinet 110: the manager's cause, confirmed) | 1 | yes |
+| upstream: a sign's upright or a flag's tail taken for a stem, a head not joined, a natural boxed as a flag, a flag named a slash | the rest | no |
+
+**The rule.** (a) Two flags stand one above the other with white paper between them. Where a flag is seen and one stroke alone goes out from the stem with
+white paper above and below it, it is one flag, however its root is torn. NEVER more than one this way; never where a letter, slur or second stroke stands
+there; never where no flag was seen. (b) A stem ends where its own ink ends: a head it runs into at its free tip is another note's. NEVER its own
+head, a staff line, a repeat stroke or a letter. Every value is read from ink (count, tip, paper); no box is read.
+
+**Dry run**, final code, 7,783 decided stems on the 13 pages: 26 change, each to one flag; 0 counted answers change; at the stems' other ends 0 change. On 34 other
+pages 33 of 12,873 change, all single flags by our look (not his). The cut: 194 real two-, three- and four-flag stacks show a second stroke on .29 or more
+of the way out, the flags read here on .19 or less, the cut is .20. In the pipeline it is 25, not 26: the dry run did not blank the named tremolo slashes as
+GATHER does, and Brahms p4 system 1 staff 11 cell 4 is a flag the SLASH reader names (its length is still written right, blue).
+
+**Replays** of the pages it fires on, against landing run 19's replays; blue counted on the page itself. Bar truth right->wrong 0 and right->gone 0, judged
+answers identical, notes the same on every page; flags seen and not counted 52 -> 21 heads, blue 804 -> 775:
+
+| page | blue | red bars (file) |
+| --- | --- | --- |
+| Litolff p1, p2, p3 | 75 -> 73, 69 -> 68, 97 -> 93 | p3 14 -> 13, others same |
+| Litolff p7, p8, p9 | 84 -> 83, 51 -> 50, 97 -> 94 | same |
+| Brahms p1, p4, p5 | 47 -> 44, 59 -> 55, 63 -> 61 | same |
+| Brahms p19, p25 | 98 -> 96, 64 -> 58 | same |
+
+Clarinet 110 comes back as printed: A4+F5 and three A5 eighths, the hidden "a 2" copy of F5 written, the bar no longer red; the one extra note goes.
+
+**Real five-stage page reads**, default settings, final code, against landing run 19's own reads of the same pages. The only lines that move are the lengths
+below, from blue to plain, each an eighth as printed:
+
+| page | blue (file) | written plain now | right->wrong | right->gone | judged wrong |
+| --- | --- | --- | --- | --- | --- |
+| Litolff p3 | 157 -> 153 | Clarinet 101 (G4, C5), 110 (A4, F5) | 0 | 0 | 0 |
+| Brahms p4 | 92 -> 88 | Clarinet 73 (F4, F5), Trumpet 78 (C4), Cello 78 (F2) | 0 | 0 | 0 |
+| Brahms p5 | 92 -> 90 | Bassoon 93 (D4), Violin 83 (A4) | 0 | 0 | 0 |
+
+A page read alone does not know the meter printed on the first page, so no bar is placed for two players and the "a 2" copy shows in the replay only.
+
+**Late settling and the "a 2" copy (described, not changed).** `export._place_items_in_time` refuses a bar's two-player placement when any length in it
+was settled by INFER (`a_value_was_not_read`), so INFER's blue value is written on the note but never reaches the copy or the split into two players. Brahms p4
+Clarinet 73 and Trumpet 78 show the same: once the flag is counted the two players separate. Ours, to be asked: where only blue lengths stand in the way
+and the bar then fills exactly, place the players and write the copy blue.
+
+**Left blue:** Brahms p1 0/0/3 and 0/0/4 (a slur through the flag), p4 1/9/3 and p5 0/11/3 (letters at the tip), p4 1/11/4 (named a slash); Litolff p7 1/3/14 and
+p8 1/8/11/5 (the flag is broken from its root); the upstream ones. For the loss ledger, not a refusal: Brahms p4 1/13/8/1 Contrabass F2, his eighth,
+is written a plain sixteenth: the beam reader reads two levels in a slur that crosses the flag.
