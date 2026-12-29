@@ -12699,3 +12699,110 @@ and the bar then fills exactly, place the players and write the copy blue. ANSWE
 **Left blue:** Brahms p1 0/0/3 and 0/0/4 (a slur through the flag), p4 1/9/3 and p5 0/11/3 (letters at the tip), p4 1/11/4 (named a slash); Litolff p7 1/3/14 and
 p8 1/8/11/5 (the flag is broken from its root); the upstream ones. For the loss ledger, not a refusal: Brahms p4 1/13/8/1 Contrabass F2, his eighth,
 is written a plain sixteenth: the beam reader reads two levels in a slur that crosses the flag.
+
+## THE LEDGER RECOUNTED BY CAUSE ON TODAY'S MAIN (after landing run 19), filed 2026-12-29 -- TWELVE OF THIRTEEN PAGES; NINE OF THE TWELVE WERE READ WITHOUT THE HEADER PAGE, SO THEY HAVE NO METER
+
+Read-only, STAGED, Sean 2026-12-29 ("build the words and recount"). No page was read for this count and nothing is checked on the print.
+
+**Files.** Lane 2.714 round 2's / run 19's real default-settings reads (`r2714b/out/<name>`), whose exported file is byte-identical to lane 2.721's `tog/unset` arm on all seven
+names (`cmp`), with their mini-records. Names: bra4, bra5, bra14 = Brahms page index 4, 5, 14 (one page each); bra11925 = Brahms 1, 19, 25; lit12 = Litolff 1, 2; lit3 = Litolff 3;
+lit789 = Litolff 7, 8, 9. The page numbers are the truth files' `pdf_page_index`. **Litolff 5 is NOT COUNTED**: no read of it on today's code exists
+(`l2721/rout/unset/lit035` predates run 19's readers).
+**Unset arm = main, checked:** lane 2.721's own proof (`unsetproof.txt`, 15:19, after its last commit) gives record, file and report byte-identical to main on Litolff 3 and Brahms 4.
+Its last commit 5e62ffc78 (the whole rest with no meter) is behind `OMR_SMALL_PRINT_RULES` (`own_voice_only = want_q is None and on("whole_rest")`), so it is no difference from main.
+The gathers' code (fe8a1683a, b4aded36b) does not differ from run 19's under `tools/omr` outside tests.
+**Truth:** this branch = origin/main (bd40aa808 corrections in). The scorer reads `<staccatissimo/>`. **Cause sort:** `ledger-1224/cause.py` is gone from the scratch folder; the classify()
+of `l2668/cause.py` was used, and on 12-28's three ledgers it gives the published cause on 512 of 512 rows. Scratch: `.../856574397030/scratchpad/recount-1229/`.
+
+### The header page changes the count (read this first)
+- **M1, 744 rows (Litolff 575, Brahms 169):** a whole-bar rest written as 4 beats because no meter was in force, scored wrong. Set apart.
+- **M2, 174+158 rows (Litolff 7, 8, 9 only):** seven staves held out as unnamed (`staff_not_identified`) because the page with the names was not loaded. Set apart.
+- **Still inside the figures, not separable row by row:** other no-meter effects (players not placed in two voices, "a 2" copies, rests at another beat, extra rests). C08a, C08b,
+  C07b and C03 are far above their 12-28 sizes on these pages only, so **their sizes below are upper bounds and not a finding about main.** 12-28's files all had a meter.
+- **Only Brahms 1, 19, 25 are like for like with 12-28** (both read with a meter).
+- Control only, NOT counted (run 19's replays of 12-26 gathers, which have the header page but lack later readers): Litolff 1 2 3 7 8 9 score 95.2 97.3 90.3 98.0 95.9 95.0% right.
+
+### 3. One figure: marks right of marks in his truth (a note = pitch AND length; invented marks apart)
+| | Brahms (6 pages) | Litolff (6 pages, no p5) | both |
+|---|---|---|---|
+| as scored | 6729/7179 = 93.7% | 4371/5470 = 79.9% | 11100/12649 = 87.8% |
+| **M1 + M2 set apart** | **6729/7010 = 96.0%** | **4371/4673 = 93.5%** | **11100/11683 = 95.0%** |
+| 12-28 files, same 12 pages, same items set apart, today's truth | 92.7% | 95.9% | 94.0% |
+| invented marks today (12-28) | 96 (117) | 125 (55) | 221 (172) |
+
+Brahms 1 19 25, nothing set apart: **2883/2988 = 96.5% (12-28: 2785/2998 = 92.9%)**, invented 34 (51). The Litolff drop against 12-28 is on the meterless reads and is not shown to be a loss of main.
+95.0% is the number from this single read, on 12 pages; it replaces the added-up "about 96%" as far as these files can. A 13-page figure with a meter on every page needs reads that do not exist.
+
+### 1. Totals, first+hanging
+| page | as scored | set apart M1 / M2 | left | 12-28 | meter |
+|---|---|---|---|---|---|
+| Litolff 1 | 166+20 | 120 / 0 | 46+20 | 41+12 | no |
+| Litolff 2 | 166+13 | 121 / 0 | 45+13 | not counted | no |
+| Litolff 3 | 119+22 | 42 / 0 | 77+22 | 54+23 | no |
+| Litolff 7 | 290+68 | 125 / 88+64 | 77+4 | 24+4 | no |
+| Litolff 8 | 182+67 | 106 / 25+21 | 51+46 | not counted | no |
+| Litolff 9 | 169+100 | 61 / 61+73 | 47+27 | 38+28 | no |
+| Brahms 1 | 62+15 | 0 / 0 | 62+15 | 85+27 | yes |
+| Brahms 4 | 119+37 | 71 / 0 | 48+37 | not counted | no |
+| Brahms 5 | 100+40 | 40 / 0 | 60+40 | not counted | no |
+| Brahms 14 | 119+37 | 58 / 0 | 61+37 | 82+45 | no |
+| Brahms 19 | 14+4 | 0 / 0 | 14+4 | 29+4 | yes |
+| Brahms 25 | 52+14 | 0 / 0 | 52+14 | 118+30 | yes |
+| **Litolff** | 1092+290 | 575 / 174+158 | 343+132 | | |
+| **Brahms** | 466+147 | 169 / 0 | 297+147 | | |
+| **all 12** | 1558+437 | 744 / 174+158 | **640+279** | | |
+
+Eight of 12-28's nine pages are here (Litolff 1 3 7 9, Brahms 1 14 19 25): 12-28 471+173; today 991+280 as scored, 436+143 with M1 M2 apart. **Brahms 1 19 25 alone: 232+61 -> 128+33.**
+12-28's figures are as published; its mini-records are gone, so it could not be re-run on today's truth.
+
+### 2. By first cause, M1 and M2 set apart (first+hanging). Columns "8 pages": today, 12-28 in brackets
+| cause | Litolff | Brahms | all | size | of it on meterless reads | 8 pages Litolff | 8 pages Brahms |
+|---|---|---|---|---|---|---|---|
+| C08a rest lost or wrong (no-meter, upper bound) | 42+32 | 16+25 | 58+57 | 115 | 105 | 38+14 (7+9) | 8+12 (10+12) |
+| C08b whole-bar rest written at a later beat (same) | 52+24 | 4+5 | 56+29 | 85 | 85 | 31+5 (0+0) | 2+5 (2+10) |
+| C01 head placed a step or more off | 16+17 | 14+27 | 30+44 | 74 | 61 | 11+11 (17+16) | 9+12 (12+19) |
+| C11 slur not joined / bound otherwise | 26+0 | 44+0 | 70+0 | 70 | 45 | 17+0 (16+0) | 34+0 (38+0) |
+| C14 words | 17+0 | 52+0 | 69+0 | 69 | 45 | 8+0 (10+0) | 34+0 (32+0) |
+| C05 head not written: its ink taken by another mark | 17+12 | 10+25 | 27+37 | 64 | 56 | 10+9 (5+8) | 3+5 (4+7) |
+| C04 note length | 7+6 | 10+29 | 17+35 | 52 | 41 | 6+5 (10+6) | 5+8 (20+37) |
+| C06 head not written: other refusal / never boxed | 11+21 | 7+10 | 18+31 | 49 | 41 | 8+11 (10+13) | 4+6 (7+12) |
+| C07b extra rest written (no-meter, upper bound) | 41+0 | 8+0 | 49+0 | 49 | 49 | 28+0 (2+0) | 2+0 (8+0) |
+| C07a extra note written | 30+2 | 11+4 | 41+6 | 47 | 44 | 18+1 (8+6) | 8+4 (8+0) |
+| C10 tie not joined | 16+0 | 18+0 | 34+0 | 34 | 27 | 12+0 (29+0) | 10+0 (23+0) |
+| C03 second: outside head written as the next note | 30+2 | 0+0 | 30+2 | 32 | 32 | 30+2 (2+1) | 0+0 (0+0) |
+| C02a sign never read | 4+8 | 8+4 | 12+12 | 24 | 19 | 3+7 (0+0) | 8+4 (15+5) |
+| C12c dynamic written where none is printed | 0+0 | 19+0 | 19+0 | 19 | 8 | 0+0 (0+0) | 15+0 (16+0) |
+| C13 staccato | 1+0 | 14+0 | 15+0 | 15 | 8 | 1+0 (10+0) | 7+0 (57+0) |
+| C02b sign read as another sign | 4+2 | 5+3 | 9+5 | 14 | 10 | 3+2 (3+2) | 4+3 (1+1) |
+| C02d accidental not carried through a tie | 3+5 | 3+3 | 6+8 | 14 | 14 | 3+5 (3+5) | 1+1 (0+0) |
+| C09 note written at another beat | 0+0 | 4+9 | 4+9 | 13 | 13 | 0+0 (0+0) | 4+9 (4+3) |
+| C15 hairpin | 2+0 | 10+0 | 12+0 | 12 | 3 | 0+0 (0+0) | 9+0 (32+0) |
+| C12d dynamic not read / not written | 1+0 | 10+0 | 11+0 | 11 | 7 | 1+0 (1+0) | 6+0 (6+0) |
+| C12b dynamic letters miscounted | 6+0 | 3+0 | 9+0 | 9 | 9 | 5+0 (8+0) | 0+0 (0+0) |
+| C17 clef | 6+0 | 2+1 | 8+1 | 9 | 9 | 6+0 (3+0) | 2+1 (1+0) |
+| C12a sf: the s not read | 3+0 | 5+0 | 8+0 | 8 | 7 | 3+0 (5+0) | 1+0 (1+0) |
+| C02c sign bound to another note / left open | 2+1 | 2+2 | 4+3 | 7 | 7 | 2+1 (1+1) | 1+0 (0+0) |
+| C16 slash | 1+0 | 6+0 | 7+0 | 7 | 2 | 0+0 (2+0) | 6+0 (6+0) |
+| C13 grace / accent / fermata / trill | 5+0 | 12+0 | 17+0 | 17 | 11 | 3+0 (7+0) | 6+0 (11+0) |
+
+On the meter-read pages alone (Brahms 1 19 25) the largest are C11 25, C14 24, C01 13, C08a 10, C04 11, C05 8, C06 8.
+C14 holds 6 of our own red range warnings ("octave lower by range: ...", Brahms 4 and 5) that the scorer counts as extra words.
+
+### 4. Examples (page index, system, staff, cell; his -> ours; stage, reason)
+**C08a** -- Litolff 8/0/5/3 Trumpet 250 beat 0 rest 0.5 -> 0.75 (ADJUDICATE `adjudicate_duration` rest_class); Brahms 5/0/5/5 Horn 84 beat 1 rest -> C5 (ADJUDICATE refused, ink_already_read_as_a_glyph);
+Brahms 14/1/9/0 Viola 273 beat 1 rest -> B4+D5 (ADJUDICATE open, in_the_header); Litolff 1/0/0/1 Flutes 18 beat 0 rest -> D6+G6 (ADJUDICATE open, no_ink_under_box);
+Litolff 1/0/2/15 Clarinets 32 beat 0 rest -> nothing (EXPORT decided, not written).
+**C08b** (all EXPORT, "its rest box written at another beat", all meterless) -- Litolff 8/1/1/6 Oboe 268; Brahms 14/1/3/4 Bassoon 277 beat 1 rest -> D3+F3; Litolff 1/0/1/15 Oboes 32;
+Brahms 4/0/6/7 Horn 66; Litolff 2/1/0/6 Flutes 71.
+**C01** -- Brahms 4/1/12/5 Cello 75 D3 -> E3 (EXPORT, a time slide: the E3 is his E3 of beat 2.25); Brahms 1/1/11/1 Cello 16 Ab2 -> D4 (ADJUDICATE `restate_pitch`, ledger_not_read);
+Brahms 4/0/2/7 Clarinet 66 C#5 -> G5 (`restate_pitch`, box at our height); Litolff 2/0/0/5 Flutes 54 C6 -> D6 (ledger_position); Litolff 9/1/3/10 Bassoon 298 C4 -> F4 (ledger_position).
+**C11** (next largest not driven by the meter) -- Brahms 4/1/1/3 Oboe 73 slur from beat 2.5 written from beat 1 (cannot tell); Brahms 5/0/0/1 Flute 80 -> nothing (bound as a tie);
+Brahms 5/0/1/7 Oboe 86 ends at 86 not 87 (arc binding left open); Brahms 14/0/3/9 Bassoon 272 -> nothing (arc binding left open); Brahms 14/1/5/4 Horn 277 (ends not named).
+
+### 5. C01 rows
+All 30 first losses (44 hanging) in `recount-1229/c01_rows.tsv`. 18 are on ledger lines, 11 inside the staff, 1 just outside; 20 chord, 10 single line; 5 of the 30 are time slides (EXPORT), not misplaced heads.
+Staff place and clef are computed from our box's staff position (or our file's clef), not read on the print; hollow/black is from his note value, the box class beside it.
+
+### 6. Not counted, and ours
+Litolff 5. Beat of dynamics and words (the score ignores it). Invented marks are not in the right/total figure. M1 and M2 are our attribution from the file and report (no meter; staves held out), not from a second read with the header page.
+Stage and reason are the record's words; the cause sort is ours.
