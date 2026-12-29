@@ -12769,3 +12769,61 @@ Carrying the staff's spacing or the ledgers' own spacing outward (5, 33, 36: han
 5. The page owner dropping the ink place when it gives a note to another staff (31): named, never fixed.
 6. A speck or tie tip joined to a ledger row (30): one case proved by experiment; no rule for ink claimed by another mark before the count.
 7. Inside the staff, BLACK heads whose ink is not theirs alone (19, 24): only hollow heads have the along-the-stem question.
+
+### PROBE DY (ROADMAP 2.723), PART 2: the 30 notes still a step or more off on today's code
+
+STAGED. Read-only; no page reads. Rows: the recount of 2026-12-29 (30: Brahms 14, Litolff 16; Litolff p5 has no current read). Each was
+followed with `note_journey` and its record rows, and its crop looked at. The groups are ONE AGENT'S LOOK at the crops plus the rows.
+
+**CAUSE.** Only 17 of the 30 are place errors, 16 of them at the staff's edge or on ledger lines and 1 inside the staff. They are not one
+fault, but in 12 of the 17 the ledger lines are visible on the page and the BOX still settled the place: the ledger reader was silent or
+refused and the box's middle was written (8), or the box lay over two heads (4). The other 5: a wrong ledger count 4, inside the staff 1.
+10 of the 17 are written plain, with nothing to warn the reader; Trumpet 288 and Viola 293 are two of them.
+
+**PROCESS LESSON.** When Sean corrects a bar, look up which rules that bar had killed. "A line seen through the head beats the head's
+touching the staff" was dropped twice (2.631 round 6; Probe DF E1) on one counterexample, Brahms Horn 78, then recorded as D3+D4. On
+2026-12-28 Sean corrected it to C3+C4 (*"C octaves"*, c1ac230c4). Nobody went back to the rule.
+
+| first cause | Brahms | Litolff | value used | who was here before, and why it did not reach these |
+|---|---|---|---|---|
+| Staff edge: the first ledger line runs through the head, which also touches the staff or the head beside it; the edge reader calls that a contradiction and is silent (Horn 78; Trumpet 288, Viola 293) | 1 | 2 | box middle | 2.635 A asks the right question; its answer was held back by Horn 78's old truth |
+| One box over two stacked hollow heads, or half of each (Flutes 54, Oboe 102, Bassoon 298 twice) | 0 | 4 | box says which ink to count | DF E2; 2.685's walk speaks only when it agrees with exactly one written head |
+| Ledger count refused, on the distance between lines or for no line at the box (Trumpets 48, Flutes 50, Flutes 55, Horn 104, Flute 228) | 0 | 5 | box middle | 2.255 widened the limit; 2.631 r8 and 2.667 part 2 found small, unsafe reach |
+| Ledger count read, but wrong by one place (Horn 274, Violin 277, Flutes 356, 361) | 4 | 0 | ink | "centre over count" is dead (DF: the count is right 418 to 4) |
+| Inside the staff: hollow head on the middle line (Oboe 229) | 0 | 1 | ink | DF E3; the along-the-stem reader is silent here |
+| **place errors** | **5** | **12** | | |
+| Not a place error: another mark or a slid bar paired with his note (Brahms Cello 16, Clarinet 66, Cello 75, Bassoon 263 and 277 twice each; Litolff Violin 95, Oboe 111) | 7 | 2 | | Bassoon 277: the sharp before the chord is boxed as two heads. Clarinet 66 is not understood |
+| His recorded note may differ from the print (Brahms p5 Cello and Contrabass 96; Litolff Viola 66, Horn 249) | 2 | 2 | | by one agent's look, ours matches the print |
+
+### PROBE DY (ROADMAP 2.723), PART 3: one rule clears the bar; it is small
+
+**1. The ink situation, both ways, by the reader's own rule.** A head at the staff's edge where `first_ledger_ink` SEES the ends of a
+ledger line level with the head's middle, and is silent only because another witness says "in a space" (the head touches the staff's own
+line, or meets the head beside it). The reader was re-run outside the pipeline on all 1,574 edge heads of the 12 truth pages and
+reproduced every filed answer (1,574 of 1,574). The situation holds 19 heads: LOST 3 (Brahms 1, Litolff 2), RIGHT 13 (Brahms 5, Litolff 8),
+3 with no note of his matched. `claim_readout ink` was not run: this is about where a head stands, not whose ink it is.
+
+**2. The rule** (wording OURS, from Sean's "a line through the head is on the line" and "touching stacked heads are a third apart"). *A note
+at the edge of the staff is on the first ledger line when you can see that line come out of the middle of its head, even if the head
+also touches the staff or the note next to it.* NEVER where the line's ends are at the head's top or bottom; never where they are hidden
+(his 2026-10-06 ruling, a visible ledger at the edge beats a hidden one, is untouched); never where two lines give different counts.
+
+**3. Dry run** (a scratch copy of the reader, one line changed). Reads 3 of 3 lost at his place: Horn 78, Trumpet 288, Viola 293. On the 13
+right it names his place 13 times: 0 changed. Of the 3 unmatched, 2 keep the place their box had and the third is a box already refused
+as a duplicate of Viola 293's head: 0 invented. It only acts where the reader is silent today, so no spoken answer can move. Of his 663 right
+first-space notes, 0 show a line through the head at ledger one. **X = 3 of the 17** (Brahms 1, Litolff 2).
+
+**Tried and not passed.**
+
+- The stem walk over the ledger count for a single head: 3 lost gained, 17 right heads moved to a wrong place. Dead (as DF round 15).
+- The stem walk placing BOTH heads where it agrees with neither: gains 2, 0 right heads fire. But that is one chord on one publisher
+  (Bassoon 298), and 2.685's written never forbids it. Kept as a fact, not a lane.
+- A count refused only because a gap is SHORT: the raw count is right 8 of 8, but on-the-line or beyond it still comes from the box.
+  Gains 1 (Flutes 55), still misses Horn 104. No lane.
+- The four wrong Brahms counts: no rule found; the walk is right on 2 and silent on 2.
+
+**NOT CHECKED.** No exported file was made: that the three notes come out right in the file is read from the code of `position.py`, not
+run. Sean's judged answers were not replayed. Litolff p5, any page outside the 12 and any third publisher were not looked at. No test was run.
+
+**One truth question, if wanted** (not put to him): Brahms page 5, Cello bar 96, last note: E-flat or F? Crop: `crops/04.png` in
+the probe's scratch folder. The Contrabass has the same note.
