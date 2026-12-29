@@ -331,6 +331,15 @@ def _one_dynamic_read_whole_enabled() -> bool:
 ONE_DYNAMIC_READ_WHOLE_SWITCH = Switch("OMR_ONE_DYNAMIC_READ_WHOLE", _one_dynamic_read_whole_enabled)
 
 
+def _flags_from_ink_enabled() -> bool:
+    """ROADMAP 2.714, INFER's half: the one switch of the ink flag count, `flag_strokes.enabled`."""
+    from . import flag_strokes as _FS
+    return _FS.enabled()
+
+
+FLAGS_FROM_INK_SWITCH = Switch("OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK", _flags_from_ink_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -442,6 +451,9 @@ class Inference(str, Enum):
     #: ROADMAP 2.694. A dynamic printed in the gap between two staves, which ADJUDICATE left NARROWED between the staff above and the top
     #: voice of the bar below, given to the top voice of the bar below (Sean 2026-12-26). Written GUESSED (blue), both owners carried.
     GAP_DYNAMIC_TO_THE_PART_COMING_IN = "gap_dynamic_to_the_part_coming_in"
+    #: ROADMAP 2.714. A length ADJUDICATE left NARROWED because a flag is seen on the stem and its strokes could not be counted, given the
+    #: fewest flags the ink shows. Written GUESSED (blue), the other counts carried; never the value without a flag.
+    WRITE_FEWEST_FLAGS_SEEN = "write_fewest_flags_seen"
 
 
 #: The only prior states an inference may speak into.

@@ -303,7 +303,8 @@ _HOLLOW_BAND = {"raw.center": (HEAD_RAW_CENTER_FLOOR, HEAD_FILL_HOLLOW_CENTER_MA
 
 HEAD_BOX_MIN_SPACES = 0.9
 HEAD_BOX_MAX_WIDTH_SPACES = 1.9
-TIP_UNREAD_REASONS = ("crosses_both_sides", "no_room", "ink_not_flag_shaped", "runs_on", "ink_past_the_tip", "occupied", "head_at_this_end")
+TIP_UNREAD_REASONS = ("crosses_both_sides", "no_room", "ink_not_flag_shaped", "runs_on", "ink_past_the_tip", "occupied", "head_at_this_end",
+                      "starts_past_the_tip")      # the last word: ROADMAP 2.714, `flag_strokes`
 
 
 def _hollow_readings(ink_detail: Dict[str, Any], gap_min: float = HEAD_FILL_HOLLOW_RING_GAP_MIN) -> int:
@@ -1268,6 +1269,48 @@ def flag_read_from_its_ink_enabled() -> bool:
     """`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM` (ROADMAP 2.615), default ON since 2026-12-22; deny-list: unset = ON,
     0/false/no/off and the empty string turn it off."""
     return os.environ.get(FLAG_READ_FROM_ITS_INK_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+#: ROADMAP 2.714: the reason word of a flag the ink shows and could not count (INFER `write_fewest_flags_seen` reads it)
+FLAG_NOT_COUNTED_REASON = "flag_seen_not_counted"
+
+
+def _flag_seen_not_counted(ink_flags: Dict[str, Any], base: float, n_dots: int, ratio, ev: Evidence, used, shared) -> Ruling:
+    """2.714: the ruling of a flag seen and not counted: NARROWED to the counts its ink leaves open, every one at least one flag -- never the head's own
+    value. A decided note on the same stem settles it in EVALUATE (`reconcile_chord_duration`); left open, INFER writes the fewest flags blue
+    (`write_fewest_flags_seen`)."""
+    cands = []
+    for lv in range(ink_flags["lo"], ink_flags["hi"] + 1):
+        t = _at_level_value(base, lv, n_dots)
+        cands.append(Candidate(value={"beats": _scale(t, ratio, ev), "written": t, "dots": n_dots, "beam_levels": lv},
+                               support=2.0 if lv == ink_flags["lo"] else 1.0))
+    return Ruling.narrow(cands, "flag_seen_not_counted", used=tuple(used), **shared, hooks_min=ink_flags["lo"], hooks_max=ink_flags["hi"])
+
+
+def flags_by_ink(ev: Evidence, cell, own_stems, attached, side: Optional[str], boxed: bool) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.714 (`OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK`). How many flags this head's own stem carries, from the flag strokes counted at its free tip
+    (`Q.STEM_TIP_INK`, reader `flag_strokes`) and from nothing else. `boxed` says only that the detector saw a flag at this stem: it is where to look. It
+    never gives, bounds or votes on the count. None where neither the ink nor a box says a flag is there; else `{"counted": int or None, "lo", "hi",
+    "why", "rows"}`: `counted` None is a flag seen and not counted (never fewer than one, `why` the reader's own reason word)."""
+    ids = {s.id for s in own_stems} or {s.id for s in attached}
+    if side not in ("up", "down") and not boxed:
+        return None
+    ends = {"up": ("top",), "down": ("bottom",)}.get(str(side), ("top", "bottom"))
+
+    def mine(rows):
+        return [r for r in rows if (r.detail or {}).get("stem_row_id") in ids and (r.detail or {}).get("end") in ends]
+    read = mine(ev.rows(Q.STEM_TIP_INK, scope=Scope.SELF_AND_ANCESTORS, subject=cell)) if ids else []
+    seen = [r for r in read if r.value]
+    if seen:
+        counted, lo, hi = _stem_tip_hook_count(seen)
+        why = "counted" if counted is not None else next((str(r.detail.get("why")) for r in seen if r.detail.get("hooks") is None), "stems_disagree")
+        return {"counted": counted, "lo": lo, "hi": hi, "why": why, "rows": [r.id for r in seen]}
+    if not boxed:
+        return None
+    # a box where to look, and no stroke counted there: the flag is seen and not counted -- one flag or two, never the box's own number
+    whys = sorted({str((r.detail or {}).get("why")) for r in
+                   read + mine(ev.refusals(Q.STEM_TIP_INK, scope=Scope.SELF_AND_ANCESTORS, subject=cell))}) if ids else []
+    return {"counted": None, "lo": 1, "hi": 2, "why": "+".join(whys) if whys else "no_stem_row_to_count_at", "rows": [r.id for r in read]}
 
 
 def flag_ink_at_stem_tip(views: Sequence[Any], role: Dict[int, Dict[str, object]], stem: Any, side: str) -> Dict[str, Any]:
@@ -5389,6 +5432,7 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
              "stem_readers_disagree",
              "dot_ink_no_box",        # ROADMAP 2.359 (default ON): == MISSED_DOT_REASON
              "beam_joined_to_its_stem",  # ROADMAP 2.634 (OFF by default): == BEAM_KEEPS_HEAD_BLACK_REASON
+             "flag_seen_not_counted",     # ROADMAP 2.714 (`OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK`, default OFF): == FLAG_NOT_COUNTED_REASON
              "one_flag_one_stroke"),     # ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, ON since landing run 11, 2026-12-27): == ONE_FLAG_ONE_STROKE_RULE
     mode=Mode.ADDITIVE,
     # ⚠️ NOTEHEADS *AND* RESTS. One question -- how long is this event -- for
@@ -5779,6 +5823,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         if levels:
             beam_evidence = "read"
 
+    from .. import flag_strokes as _FS
+    flags_by_own_ink = _FS.enabled()
     flags, flag_levels = _attached_flags(ev, cell, attached, tol)
     # ⚠️⚠️ ROADMAP 2.83: A HEAD WHOSE STEM ONLY THE RULER READ carries the flag the detector boxed at THAT stem's tip. The CV
     # path above joins a flag through a CV stem; with none, `_flags_on_reach_stem` stands the ruler's own stem in for it.
@@ -5798,7 +5844,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     if (flag_read_from_its_ink_enabled() and not flags and not flag_levels and not levels and not hollow and not open_by_class
             and head_box is not None and not _is_second_only(ev)):
         _tip_seen, _tip_seen_rows = _stem_tip_flag_ink(ev, cell, own_stems, side)
-        if _tip_seen is not True and not _stem_tip_disputed(ev, cell, own_stems, side):
+        # 2.714: where the flag-stroke counter read this stem's tip (either way), no older reader speaks beside it
+        if _tip_seen is not True and not (flags_by_own_ink and _tip_seen is False) and not _stem_tip_disputed(ev, cell, own_stems, side):
             ink_flag_read = _flag_from_its_ink_at_joined_stem(ev, cell, one_beam, not one_beam_pending and not certain and not possible)
     # ⚠️⚠️ ROADMAP 2.18b, RULE 8: FLAGS THAT DISAGREE NARROW. `_attached_flags`
     # returns the MAX of its flags' levels, which is right while they agree
@@ -5812,6 +5859,19 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         lv = _flag_levels_for(f.value)
         if lv:
             flag_level_votes[lv] = flag_level_votes.get(lv, 0) + 1
+    # ROADMAP 2.714 (`OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK`): the count is the ink's, whatever the box is called. An attached box says a flag hangs here;
+    # with none, the ink is asked wherever the stem-tip look was asked before (no beam counted or pending over this head, never an open class).
+    ink_flags = None
+    if flags_by_own_ink:
+        _ask = bool(flags) or (not levels and not open_by_class and possible <= certain
+                               and (beam_evidence == "none_over_this_note"
+                                    or (beam_evidence == "reader_declined" and stem_tip_flag_when_declined_enabled() and one_beam is not None
+                                        and one_beam.get("state") == "read" and not one_beam_pending)))
+        ink_flags = flags_by_ink(ev, cell, own_stems, attached, side, bool(flags)) if _ask else None
+        flag_levels = 0 if ink_flags is None else (ink_flags["counted"] or ink_flags["lo"])
+        flag_level_votes = {flag_levels: 1} if flag_levels else {}
+        if ink_flags is not None and not levels:
+            used.extend(x for x in ink_flags["rows"] if x not in used)
     # ROADMAP 2.306 r14 (default ON; Sean 2026-11-16 on r14 tile 8, Litolff p10 glyph/10/0/9/0/2: "It was definitely just an 8th note, not a 16th
     # note"): A STEM CARRIES AS MANY FLAGS AS HOOKS HANG FROM ITS TIP; the detector's class name never adds one. Where the stem-tip reader
     # COUNTED fewer hooks at this head's own stem tip than the attached flag box's class names, the count is the level. Never: the count never
@@ -5819,7 +5879,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     # not count (`_stem_tip_hook_count` gives no single count), changes nothing -- the class's level, or the disagreement narrowing, stands.
     hooks_over_class: Optional[Tuple[int, int]] = None
     # Boxes that DISAGREE (8th and 16th on one stem) are settled by the same count below (ROADMAP 2.74 / 2.69, `flags_disagree`), unchanged.
-    if flags and flag_levels >= 2 and not levels and len(flag_level_votes) == 1:
+    if not flags_by_own_ink and flags and flag_levels >= 2 and not levels and len(flag_level_votes) == 1:
         _tip_h, _tip_h_rows = _stem_tip_flag_ink(ev, cell, own_stems, side)
         if _tip_h:
             _ch, _lo_h, _hi_h = _stem_tip_hook_count(_tip_h_rows)
@@ -5895,6 +5955,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
               # head carries no flag, so a reader cannot mistake *no flag* for
               # *a flag with no direction*.
               **_flag_direction(ev, flags)}
+    if ink_flags is not None:
+        shared["flags_by_ink"] = {**{k: ink_flags[k] for k in ("counted", "lo", "hi", "why")}, "boxed": bool(flags)}
     if hooks_over_class is not None:
         shared["flag_hooks_counted"], shared["flag_class_levels"] = hooks_over_class
     if beam_black is not None:
@@ -5990,6 +6052,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         if flag_levels and not (base >= 4.0 and not stem_flush):
             open_val = 2.0 if stem_flush else base
             lvls = sorted(flag_level_votes) if flag_level_votes else [flag_levels]
+            if ink_flags is not None and ink_flags["counted"] is None:
+                lvls = list(range(ink_flags["lo"], ink_flags["hi"] + 1))
             cands = []
             for lv in [0] + [l for l in lvls if l]:
                 t = _at_level_value(open_val, lv, n_dots)
@@ -6002,6 +6066,10 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     # not a weaker answer than deciding -- it is the true one, and it is what
     # lets `reconcile_duration` search ADMITTED levels instead of arithmetic
     # +/-1. A note whose strokes are unambiguous still DECIDES.
+    if ink_flags is not None and ink_flags["counted"] is None and beam_evidence == "flag":
+        # ROADMAP 2.714 / 2.69 (Sean 2026-10-09: "if you can't count use the fact that there is a hook to help later deduction process"): a flag is there and
+        # its strokes could not be counted: never the head's own value, at least one flag, fewest first.
+        return _flag_seen_not_counted(ink_flags, base, n_dots, ratio, ev, used, shared)
     if flags_disagree:
         # ⚠️ ROADMAP 2.74 / 2.69 (tile 15): the detector boxed ONE flag as
         # both `flag8th*` and `flag16th*`. The stem-tip reader COUNTS the

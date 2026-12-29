@@ -7413,6 +7413,11 @@ def _observe_stem_tip_ink(log: Log, sub: Subject, frame: str, cell: Any,
                         stem_row_id=stem_row_id, end=end,
                         note="no cell staff-space unit")
         return
+    from . import flag_strokes as _FS
+    if _FS.enabled():
+        # ROADMAP 2.714: the flags counted from their own ink, and nothing else -- no head box, no blocker box, no second reader beside it
+        _observe_flag_strokes(log, sub, frame, cell, stem_row_id, stem_box, space, slashes)
+        return
     if slashes:
         img = blank_slashes(img, slashes)
     for end, tip_y, into_sign in (("top", y0, 1.0), ("bottom", y1, -1.0)):
@@ -7501,6 +7506,34 @@ def _observe_stem_tip_ink(log: Log, sub: Subject, frame: str, cell: Any,
                     reader=READERS.CV_STEM_TIP, frame=frame,
                     stem_row_id=stem_row_id, end=end, **m, **window_detail,
                     **extra, **hook_detail)
+
+
+def _observe_flag_strokes(log: Log, sub: Subject, frame: str, cell: Any, stem_row_id: str,
+                          stem_box: Tuple[float, float, float, float], space: float,
+                          slashes: Optional[Sequence[Dict[str, Any]]] = None) -> None:
+    """`Q.STEM_TIP_INK` read by `flag_strokes.count` (ROADMAP 2.714, `OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK`): one row per (`Q.STEM` row, end), the row shape
+    of `_observe_stem_tip_ink`. `True` with `hooks` = the strokes counted; `True` with `hooks` None and `hooks_min` / `hooks_max` where flags are there and
+    could not be told apart; `False` where nothing leaves the stem; an ABSTENTION with its reason word otherwise. The only things handed to the counter are
+    the stem's own stroke and the two rasters, each with the named tremolo slashes blanked (2.71: a slash is not a flag)."""
+    import numpy as np
+    from . import flag_strokes as FS
+    x0, y0, w, h = stem_box
+    img, raw = cell.image_no_staff, _cell_raw_ink(cell)
+    raw_img = np.where(raw, 0, 255).astype(np.uint8) if raw is not None and raw.shape == img.shape else img
+    if slashes:
+        img, raw_img = blank_slashes(img, slashes), blank_slashes(raw_img, slashes)
+    erased, whole = img == 0, raw_img == 0
+    for end, tip_y, into in (("top", y0, 1.0), ("bottom", y0 + h, -1.0)):
+        r = FS.count(erased, whole, x0, x0 + w, tip_y, into, space, h / space)
+        detail = {"stem_row_id": stem_row_id, "end": end, "why": r["why"], "witness": "flag_strokes", "head_at": r.get("head_at"),
+                  "strokes": [list(d) for d in r["strokes"]], "strokes_refused": [list(d) for d in r["refused"]]}
+        if r["count"] is not None or r["why"] in FS.FLAG_SEEN:
+            log.observe(sub, Q.STEM_TIP_INK, r["count"] != 0, reader=READERS.CV_STEM_TIP, frame=frame, hooks=r["count"],
+                        hooks_min=r["lo"], hooks_max=r["hi"], hooks_reason=None if r["count"] is not None else r["why"], **detail)
+        else:
+            log.abstain(sub, Q.STEM_TIP_INK, reader=READERS.CV_STEM_TIP, frame=frame,
+                        reason=ABSTAIN.OCCUPIED if r["why"] == FS.WHY_ROOM else ABSTAIN.AMBIGUOUS,
+                        note="the ink at this end of the stem says nothing about a flag", **detail)
 
 
 # ─────────────────────────────────────────────────────────────────────────────

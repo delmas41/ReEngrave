@@ -29,6 +29,7 @@ from typing import Any, Dict, Optional
 
 from ..adjudicate import Evidence, Mode, Ruling, decision
 from ..record import Kind, Outcome, Q, Scope
+from .. import flag_strokes
 
 ENV = "OMR_UNISON_TWO_NOTES"
 
@@ -88,10 +89,10 @@ def _reading(side: str, level: Optional[int], source: Optional[str], **extra: An
 
 @decision(
     quantity=Q.UNISON_VOICES,
-    composed_from=(Q.HEAD_STEM, Q.DURATION, Q.STEM, Q.FLAG),
+    composed_from=(Q.HEAD_STEM, Q.DURATION, Q.STEM, Q.FLAG, Q.STEM_TIP_INK),
     scope=Kind.GLYPH,
     wants=(Q.HEAD_STEM, Q.DURATION, Q.STEM, Q.FLAG, Q.FLAG_IS_NOT_A_FLAG, Q.GLYPH_BOX, Q.CELL_STAFF_SPACE,
-           Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.TUPLET_RATIO),
+           Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.TUPLET_RATIO, Q.STEM_TIP_INK),        # 2.714: the flags' own ink
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("two_notes", "flag_off", "not_a_unison", "head_refused", "duration_missing", "dotted_head", "in_a_tuplet",
              "head_fill_disagrees", "one_voice_unmarked", "voice_beams_range", "shared_flag", "stems_not_read"),
@@ -167,6 +168,10 @@ def adjudicate_unison_voices(ev: Evidence) -> Ruling:
     for side in ("up", "down"):
         rows, flag_level = R._attached_flags(ev, cell, vs[side], tol)
         flag_ids[side] = {r.id for r in rows}
+        ink = None
+        if flag_strokes.enabled() and (rows or not (bv.get(side) or [0])[0]):        # ROADMAP 2.714: the count is the ink's, never the box's
+            ink = R.flags_by_ink(ev, cell, vs[side], vs[side], side, bool(rows))
+            flag_level = 0 if ink is None else (ink["counted"] or 0)
         rng = bv.get(side)
         c, pz = (rng[0], rng[1]) if isinstance(rng, (list, tuple)) and len(rng) == 2 else (None, None)
         if open_head:
@@ -178,6 +183,9 @@ def adjudicate_unison_voices(ev: Evidence) -> Ruling:
         elif flag_level:
             readings[side] = _reading(side, int(flag_level), "flag", beams=[c, pz], flags=flag_level)
             used.extend(r.id for r in rows)
+            used.extend((ink or {}).get("rows") or ())
+        elif ink is not None:                           # a flag there and not counted: a range of flags, never a number
+            readings[side] = _reading(side, None, None, beams=[ink["lo"], ink["hi"]], flags=0, range=True)
         else:
             readings[side] = _reading(side, None, "none_seen", beams=[c, pz], flags=0)
     if flag_ids["up"] & flag_ids["down"]:
