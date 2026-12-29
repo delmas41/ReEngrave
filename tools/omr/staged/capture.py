@@ -339,6 +339,13 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "ruler reading; the fit's own measures (how much of the shape is there, how much ink is beside it, against the page's own bars) are on "
         "the row, and a single score over them would be a second opinion of the same numbers. Consumed by `adjudicate_sign_before_note`.",
         None),
+    "NOTE_MARK": (
+        DERIVED_FIT,
+        "ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, built OFF): which small mark a piece of the page's raw ink is -- staccato, wedge, accent, trill, or what it "
+        "is instead, with the reason -- an interpretation of its shape and of what stands round it, not a ruler reading; its measures (size, slant, the two "
+        "strokes' angle and thickness, the letters' fit) are on the row, and one score over them would be a second opinion of the same numbers. Consumed by "
+        "`adjudicate_note_mark_binding`, `adjudicate_dot_role` and EXPORT's red word.",
+        None),
     "FAR_CHORD_STEM_WALK": (
         DERIVED_FIT,
         "ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, ON since landing run 11, 2026-12-27): along the stem of a column of heads beyond the staff, the lines the bare "
@@ -1088,6 +1095,8 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "CV_PAGE_HEADS": ("staged/page_heads.py", "gather_one_heads"),
     # ROADMAP 2.276: the page map's vertical strokes and the PAGE canvas (staff-erased) read once for every slash crossing a stem.
     "CV_PAGE_TREMOLO": ("staged/page_tremolo.py", "gather_page_tremolo"),
+    # ROADMAP 2.719. The page's ORIGINAL raster (`pws.page.rgb`), grey below 150 is ink; staff lines followed and lifted here at their measured thickness.
+    "CV_NOTE_MARKS": ("staged/note_mark_ink.py", "gather_note_marks"),
     # ROADMAP 2.402: the PAGE canvas (staff-erased bands, barline columns carved) less the page-wide claims' ink, read once for the beams' bands.
     "PAGE_BEAM_INK": ("staged/beam_ink.py", "gather_beam_ink"),
     "PAGE_SIZES": ("staged/page_sizes.py", "gather_page_sizes"),

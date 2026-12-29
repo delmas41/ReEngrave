@@ -94,7 +94,7 @@ DECIDING = ("ADJUDICATE", "EVALUATE", "INFER")
 #: by name (`counts()["unnamed_questions"]`), never folded silently into a neighbour.
 QUESTIONS: Tuple[Tuple[str, str], ...] = (
     ("tie or slur", r"^(arc_kind|page_arc_binding|tie_pair|system_arc_binding)$"),
-    ("what it is", r"(_is_(not_)?an?_|^unread_mark$|^empty_bar_whole_rest$|^sign_by_its_ink$|^sign_before_note$|^rest$|^tremolo_binding$)"),
+    ("what it is", r"(_is_(not_)?an?_|^unread_mark$|^empty_bar_whole_rest$|^sign_by_its_ink$|^sign_before_note$|^rest$|^tremolo_binding$|^note_mark_binding$)"),
     ("whose it is", r"(_owner$|_anchor$|^head_stem$|^dot_role$|^stem_head_contact$|^glyph_owner$)"),
     ("where on the staff", r"(^notehead_position$|^half_note_head_place$|^pitch$|_staff_position$|^accidental$)"),
     ("how long", r"(^duration$|^stem_value$|^stem_direction$|^event$|^voices$|^unison_voices$|^onset_column$|^tuplet_ratio$)"),

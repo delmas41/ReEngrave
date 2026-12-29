@@ -1630,8 +1630,9 @@ MARKS: Tuple[Mark, ...] = (
           "positions.py:gather_band_positions": "box:only=direction_band_position"},
          ("adjudicate_direction",), ("word", "text"), (), "`<words>`: plain, blue when GUESSED, red when UNREAD."),
     Mark("articulation", "Articulation", "A staccato dot, accent or tenuto on a note.",
-         {G + "gather_glyph_families": "box:only=articulation_mark", G + "_observe_mark_shape": "box+ink", G + "gather_mark_shapes": "box+ink"},
-         ("adjudicate_articulation_owner", "adjudicate_articulation_is_not_an_articulation"), ("mark",), (), ""),
+         {G + "gather_glyph_families": "box:only=articulation_mark", G + "_observe_mark_shape": "box+ink", G + "gather_mark_shapes": "box+ink",
+          "note_mark_ink.py:gather_note_marks": "ink"},      # ROADMAP 2.719 (OMR_NOTE_MARKS_BY_INK, built OFF): staccatos, wedges, accents and trills from their own ink
+         ("adjudicate_articulation_owner", "adjudicate_articulation_is_not_an_articulation", "adjudicate_note_mark_binding"), ("mark", "note_mark"), (), ""),
     Mark("fermata", "Fermata", "The pause sign over a note.", {G + "gather_glyph_families": "box:only=fermata_mark"},
          ("adjudicate_fermata_owner",), (), (), ""),
     Mark("ornament", "Ornament", "A trill, turn or mordent sign.", {G + "gather_glyph_families": "box:only=ornament_mark"},

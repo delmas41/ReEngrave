@@ -674,11 +674,11 @@ def touching_dots(P: Page, D: float) -> List[Dict[str, Any]]:
     return out
 
 
-def read_staccatos(P: Page) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], float]:
+def read_staccatos(P: Page, dot: Optional[float] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], float]:
     """The page's staccatos and wedges, what looked like one and was refused, and the page's own dot size."""
     sp = P.sp
     P.pieces = small_pieces(P)
-    D = P.dot = dot_size(P.pieces)
+    D = P.dot = dot or dot_size(P.pieces)
     for q in P.pieces:
         q["kind"] = piece_kind(q, D)
     cand = [q for q in P.pieces if q["kind"]]
@@ -1060,14 +1060,14 @@ def ink_extent(P: Page, x: float, y: float, rx: float, ry: float) -> Tuple[int, 
 # ═════════════════════════════════════════════ the page read once ═════════════════════════════════════════════
 
 def read_page(gray: np.ndarray, staves: Dict[Any, Sequence[float]], heads: Sequence[Dict[str, Any]], areas: Sequence[Dict[str, Any]],
-              arcs: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+              arcs: Sequence[Dict[str, Any]], dot: Optional[float] = None) -> Dict[str, Any]:
     """Every staccato, wedge, accent and trill of one page. `staves`: key -> its five line rows. `heads`: `{box, members, how}` (page px, their own ink).
     `areas`: `{kind: clef|word|dynamic, box, text}` (the ink earlier readers claimed). `arcs`: `{ends: [[x, y]..], width, sagitta}` in spaces.
-    Returns `{marks, refused, dot, sp}`, the marks surest first."""
+    `dot`: the page's own dot size, given only where `gray` is a piece of a page. Returns `{marks, refused, dot, sp}`, the marks surest first."""
     P = Page(gray, staves)
     P.areas, P.arcs = list(areas), list(arcs)
     P.ev = head_columns(P, heads)
-    dots, no_dots, D = read_staccatos(P)
+    dots, no_dots, D = read_staccatos(P, dot)
     accents, no_accents = read_accents(P)
     trills, no_trills = read_trills(P)
     marks = []
@@ -1149,7 +1149,7 @@ def inputs_from_log(log: Any, p: int) -> Dict[str, Any]:
     areas: List[Dict[str, Any]] = []
     held: Dict[int, str] = {}
     by_ink: set = set()
-    claims = [r for r in _page_rows(log, p, Q.CLAIMED_AREA) if (r.detail or {}).get("standing", "READ") == "READ"]
+    claims = [r for r in log.rows(Q.CLAIMED_AREA, _page(p), scope=_below()) if (r.detail or {}).get("standing", "READ") == "READ"]
     for r in claims:
         d = r.detail or {}
         for o in list(d.get("page_strokes") or ()) + list((d.get("own_ink") or {}).get("page_strokes") or ()):

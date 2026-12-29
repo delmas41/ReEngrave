@@ -387,6 +387,8 @@ STAGE_OF_FILE = {
     # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
     # (after the page-wide pass); its `tie` is a pure function ADJUDICATE's `adjudicate_sign_before_note` calls.
     "sign_before_note_ink.py": "GATHER",
+    # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, built OFF): files `Q.NOTE_MARK` and its `Q.CLAIMED_AREA` rows, the last step of the page-wide pass.
+    "note_mark_ink.py": "GATHER",
     # ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, ON since landing run 11, 2026-12-27): files `Q.FAR_CHORD_STEM_WALK` from its hook line in `gather.gather()` (after the
     # page-wide pass); its `rule` is a pure function ADJUDICATE's `adjudicate_notehead_position` calls.
     "far_chord_stem_walk.py": "GATHER",
@@ -540,6 +542,9 @@ NOT_A_STAGE = frozenset({
     "seen_not_written.py",
     # ROADMAP 2.594: pure helpers and the switches (`OMR_NOT_DROPPED_*`, default ON since 2026-12-17) for the exporter's 'nothing we had in hand is dropped without a trace'; files no row.
     "not_dropped.py",
+    # ROADMAP 2.719: pure (a mark's place and the notes near it in; its note out) for `adjudicators/note_mark_binding.adjudicate_note_mark_binding`, and for
+    # `note_mark_ink`, which asks it which notes a mark could belong to; files no row.
+    "note_mark_binding.py",
     # ROADMAP 2.458: pure helpers for `adjudicators/tremolo_binding.adjudicate_tremolo_binding` and the exporter's slash tremolos (the flag, the binder, the plan); files no row.
     "tremolo_note.py",
     # ROADMAP 2.672: pure helpers and the switch (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26) for `adjudicators/held_chord_ties.adjudicate_held_chord_tie`
