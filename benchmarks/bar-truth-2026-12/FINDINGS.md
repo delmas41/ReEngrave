@@ -544,3 +544,12 @@ Bars now carrying marks: Brahms p5 33 -> 198, p14 0 -> 151, p25 39 -> 212, p19 8
 p6 one; print-only crops whose key is not on record) are now marks-unknown, carried to full-size p1 and p5.
 The manager's p14 example: "p dolce sempre" is held at Violin 273 beat 1.5, where "p dolce" is printed ("sempre"
 runs on into 274).
+
+## 2026-12-28 -- Litolff page 1 (full-size) / pocket page 2 Flutes bars 22-24 are two voices in unison
+
+Sean, in the manager session's chat on the full-size print, asked whether the Flutes in bars 22-24 should be
+two voices in unison like the Oboes and Clarinets beside them: *"Yes"* (relayed to this session the same day;
+no DECISIONS line yet). The pocket rows (tiles 5-7 of the first sheets) were one voice; they are replaced by
+later answers -- `r/8 Ab5/8*3 || r/8 Ab5/8*3`, `F5/2~ || F5/2~`, `F5/2 || F5/2` -- and the full-size page is
+re-carried. Only these three bars changed on either printing. Their marks stay not judged: the ff under the
+first eighth of bar 22 and the fermata over bar 24 are the manager's look at the print, not his answer.
