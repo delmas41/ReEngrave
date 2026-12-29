@@ -697,3 +697,15 @@ the wrong side. Changes:
   after a tied one. The events are unchanged, and the row says so.
 
 Page 19 now has 200 of 271 bars judged.
+
+### Brahms p19 tiles 201-253 answered (2026-12-29)
+
+Sheets 21-24 (batch 6, sheets 46c425fab; sheet 24 holds the rest bars, tiles 230-253). Forty-nine good (his
+"230 through 253 are good").
+
+Tiles 212-213 (Cello 362-363) and 221-222 (Contrabass 362-363): he named the flats on the F's (first and last note
+of 362; the third note of 363, whose first note is tied in). The reading already has `Fb4` throughout, and the old
+sheets drew these F's without their signs. The events are unchanged and each row says so. His aside about the
+clef ("space clef. C") he settled himself: it is bass clef, as drawn.
+
+Page 19 now has 253 of 271 bars judged.
