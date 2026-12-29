@@ -1,0 +1,198 @@
+# 2.716 How ReEngrave should read printed words (rounds 1 to 3)
+
+Read-only exploration. Nothing under `tools/` was changed, nothing downloaded. All of it concerns the STAGED word reader
+(`tools/omr/direction_text.py`, called by `gather.gather_direction_words`), called "today's reader" below.
+Counts on Brahms and Litolff are against Sean's truth pages. Counts on Dvořák and Saint-Saëns are OUR reading of the print
+(an agent's eye), not Sean's.
+
+## 1. The cause, and the lesson
+
+**Cause.** The letters are mostly easy to read; we make them hard before anyone reads them. Today's reader takes ink away first
+(boxes of other marks are wiped, so letters go missing), looks only through small windows chosen from what is left, and judges each
+window alone. Of 58 lost words in round 1: 10 were wiped by another mark's box, 14 were never shown to a reader, 19 were shown and
+misread or refused, 15 were read right and then lost or misplaced (10 of those are real losses, 4 are scoring only, 1 is a question
+about the truth).
+
+**What the reader sees, tried each way** (257 printed words on 13 truth pages, Apple's reader):
+
+| The page as shown to the reader | Right | Invented |
+|---|---|---|
+| Untouched, in large overlapping pieces | 183 | 1 |
+| Staff lines taken out | 179 | 0 |
+| Staff lines and already-claimed ink taken out | 122 | 1 |
+| Whole page at once | 53 | 0 |
+
+Taking the staff away does not help. Taking the claimed ink away does harm. This supports Sean's ruling that words claim first.
+
+**Lessons.**
+1. A result on the scores a rule was built on is not a result. On two unseen scores the design stayed nearly clean but found fewer words.
+   One idea gained 19 words with nothing new invented on the old scores, then wrote about 150 false words on the Dvořák (section 6).
+2. Reading is one problem and knowing the word is another. On the French score most of what was not written had been read correctly
+   and thrown away, because our list has no French words, no part names and no "1º".
+
+## 2. The design in a musician's words
+
+1. Read the untouched page first, in large overlapping pieces, everywhere: above the top staff, between staves, inside staves.
+2. A word spelled exactly right is sure, and claims its ink before anything else.
+   Never a word taller than 5 staff spaces. Never a "1." whose ink runs into something else.
+3. The score teaches us its own lettering: sure words on its other pages become patterns, which are slid over the page.
+   Never a pattern from fewer than 3 copies. Never where another letter stands against the fit. Never where the reader spells a
+   different word from the list.
+4. A misspelling becomes a word only if its shape agrees. Never on spelling alone (that invented "sotto", "mesto", "offen").
+5. A second reader looks only at boxes still unread, and counts only if two readers agree.
+6. Whose word: player numbers, part names, pizz., arco, div., unis., ten. and tempo words belong to the staff BELOW; cresc., dim.,
+   dolce and the like to the staff ABOVE. The bar is where the first letter stands. A phrase stays whole.
+
+Dynamics keep their own reader (Apple reads 38 of 425; patterns find 135 with hundreds of false fits).
+A word claims its letters' own ink, not its box: 113 of 257 words have other ink running through the box.
+
+**Frozen settings** (`frozen/`, checksums in `frozen/SHA1`, unchanged after the new scores were seen): 600 dpi; pieces 1600 x 900 with half
+overlap; Apple's reader at full size; Tesseract on the whole page at half size (psm 11, eng+fra), exact words of 4 letters or more;
+pattern fit 0.80 or better; 3 copies; a pattern under 0.75 of the word's usual width dropped; misspelling plus shape 0.60; word height at most 5 spaces.
+
+## 3. Rounds 1 and 2: the truth pages (13 pages, 257 printed words)
+
+| | Brahms (162) | Litolff (95) | Invented |
+|---|---|---|---|
+| Today's reader | 116 | 73 | 1 |
+| Exact spelling only | 112 | 81 | 0 |
+| + patterns | 155 | 89 | 0 |
+| + misspelling confirmed by shape | 156 | 89 | 0 |
+| + second reader | 156 | 91 | 0 |
+
+- 247 of 257 against 189. Leaving out the 27 words these tools themselves found: 223 of 230 against 189.
+- 35 of 41 lost words come back; 14 of those also come back in lane 2.710. One word today's reader had right is lost (Litolff p7 "sempre più").
+- On all 42 pages (without the second reader): 166 words today's reader lacks, 164 right by our eye, 2 wrong. 18 of today's words were not found; all 18 are printed.
+- Read twice, all three readers gave the same answer. The wobble we have seen is the 17-second time limit, not the readers.
+
+## 4. Round 3: two scores nobody had looked at
+
+Dvořák, Symphonic Variations (Simrock 1888) and Saint-Saëns, Symphony 2 (Durand 1878). Eight music pages each, chosen by a fixed rule
+before reading, two dense pages each, plus front pages. Patterns came from 50 and 49 music pages.
+
+### Everything written, checked on the print (8 pages each)
+
+| | Dvořák / Simrock | Saint-Saëns / Durand |
+|---|---|---|
+| With Apple's reader | 130 written, 127 right, 3 wrong | 32 written, 32 right |
+| Without Apple | 121 written, 118 right, 2 wrong, 1 invented | 28 written, 27 right, 1 invented |
+
+- The 3 wrong (2 without Apple) are one mistake: "in" ("Clarinetti in C", "in tempo") written as "più".
+- The 2 inventions without Apple are both "a 2" read off noteheads.
+
+### What was missed: four pages read by our eye before any output was opened
+
+Musical words and player marks (part names, headings and the rehearsal letter are counted below):
+
+| | Printed | With Apple | Without Apple | Today's reader |
+|---|---|---|---|---|
+| Dvořák p11 (dense) | 31 | 29 | 28 (+1 invented) | 28 |
+| Dvořák p38 (faint print) | 19 | 12 | 10 | 5 (1 wrong: "fine" on a "dim.") |
+| Saint-Saëns p44 (dense) | 5 | 1 | 1 | 0 |
+| Saint-Saëns p66 | 5 | 4 | 0 | 0 |
+| **Dvořák / Simrock** | **50** | **41** | **38** | **33** |
+| **Saint-Saëns / Durand** | **10** | **5** | **1** | **0** |
+
+Page numbers are PDF page indexes counted from 0. Today's reader ran with its own note boxes but without its hairpin-erase step, so its count
+may differ slightly in the pipeline. It was run on these four pages only (and Saint-Saëns p2: nothing written).
+
+**The four pages flatter us on the Durand.** On Saint-Saëns p18, not one of the four, both versions miss at least nine printed "cresc.",
+all in broken, faint italics. They came to light by accident, through the test in section 6. Misses on the other pages are not counted.
+
+**Not written at all on the four pages** (outside the table):
+- Part names above the staff: 0 of 10 on p44 (Fl., Hb., Cl., Bns, Cors. in both systems), 0 of 2 "Velle et C. B." on p66.
+- Headings and instructions: "Var. 6.", "Var. 26.", "Clar. in G", "2 Gdes Fl. et Pte Fl.", "2 Gdes Fl: sans Pte Fl:". Today's reader does write "Var." once.
+- The rehearsal letter A (p44).
+
+### Short marks, apart from the rest (with Apple, 16 pages)
+
+| Mark | Written | Right | Missed on the four pages |
+|---|---|---|---|
+| a 2 | 11 | 11 | 1 of 7 |
+| 1º | 0 | - | 4 of 4 |
+| 1. | 1 | the ink is right, but it is the "I." of "Tempo I.", not a player | none printed |
+| più | 3 | 0 (all three are "in") | none printed |
+| lone letters | 0 | - | 1 of 1 |
+
+### Front pages
+
+The design has no settled rule for these. Tried after the fact: a word of 4 letters or more counts only if Apple and Tesseract, both on the
+whole page at half size, spell it the same. On four front pages: 95 words, all printed, no gibberish. The plain pages come out nearly whole.
+The ornamental Dvořák title ("Symphonische Variationen", "Dvořák") is read by neither.
+The same rule on the 16 music pages gives 46 words not on our list, 43 right (Flauti, Clarinetti, Tutti, sans, Cors.). The 3 wrong are "crese." twice
+and "Drack" for "Druck": two readers can make the same slip. So such a word may claim its ink, but should not be written as sure.
+
+### Whose word, and which bar
+
+- Staff: we looked at every case where the rule disagrees with the nearer staff (27) and at the pizz./arco cases on six pages. Two written words go to the wrong staff.
+  Dvořák p21: "p pizz." stands under its own staff, on one line with its dynamic. Dvořák p11: a "cresc." stands above a staff carrying two players.
+  Two missed "dim." on p38 also stand above their own staff, and the rule would send them to the resting staff above.
+  Cases where rule and nearer staff agree were not each checked.
+- Bar: only tempo phrases cross a barline. The first-letter rule works only if the phrase is whole, and it was not: "Lento e molto tranquillo" and
+  "Un poco meno mosso" came out in pieces, twice each, because "e" and "Un" are not on the list.
+
+## 5. What failed, its cause, and the rule it would need (none applied)
+
+| Failure | Cause | Rule it would need |
+|---|---|---|
+| "in" written as "più" (3) | The Simrock pattern lost the stem of its p, so it was really "iù" | A pattern has as many letters as its word; a short word both readers spell alike stands, and shape has no say |
+| "cresc.", "dim." missed on faint pages (7 on Dvořák p38, at least 9 on Saint-Saëns p18) | Broken letters. The Durand gave one sure "cresc." in 49 pages, so no pattern existed | More ways to earn a pattern (section 6). Not a lower cut: 0.70 gave 36 false words on the old scores |
+| 1º, part names, French words, headings | Mostly read, but not on our list | 1º as a player mark; the score's own part names; two readers alike for ordinary words |
+| "espressivo" (1) | Read "espressiro"; no pattern for it | A long word one letter off, seen alike by two readers |
+| "di.", "din" for "dim." | Misspelling rule starts at 4 letters | From 3 letters, with shape |
+| Phrases in pieces (4) | Link words not on the list | Words on one line at word spacing are one phrase |
+| Word above a two-player staff, or beside a dynamic | Rule 6 looks only at the kind of word | A word on one line with a dynamic goes with it; never to a staff that rests while the other plays |
+
+## 6. Without Apple's reader (Tesseract and Surya only)
+
+Old truth pages: 205 of 257 (Brahms 130, Litolff 75), 1 invented ("1.", Litolff p8). With Apple 247 and 0. Today's reader 189 and 1.
+
+- **The 5 inventions** in round 2's quick figure were four "1." and one "a 2". The frozen rules already removed four of them.
+- **A surer first step works.** "a 2" needs a pattern or Surya to agree, and "1." needs Surya. This was proposed on the old scores before the new ones
+  were opened. It removes the last old invention and both new ones, and keeps every right "a 2" it was tried on (7 old and 7 new). Small numbers.
+  The price: without Apple no "1." is read at all.
+- **The extra misses** (43 against the Apple version): più 16, cresc. 6, sempre più 5, pesante 4, Vcl. 4, "1." 3, five others once each.
+  Tesseract seldom spells these right, so no patterns form.
+- **The second reader is not worth its time here:** about 1,240 boxes on the old pages gave 1 word, 1,499 on the new pages gave none.
+- **Learning patterns from repeated misspellings** (the same ink three times or more, named by the nearest word): old scores 205 to 224, nothing new invented.
+  New scores: on the Durand it found 10 real words the frozen version without Apple had missed (nine of them the "cresc." on p18) and 2 false "zart".
+  On the Dvořák it wrote about 150 false words, "forte" and "ten" on noteheads and slurs. **Not usable as it stands.**
+  We had loosened its naming limit from 0.42 to 0.55 on the old scores to catch più, and the groups that wrote false words all sit above 0.42. But 0.42
+  also lets through one wrongly named group ("Tromp." taken for "trem"; it wrote nothing on these pages). Whether the stricter limit is safe needs a third unseen score.
+
+**Our view:** without Apple the design beats today's reader on both the old and the new pages, but by much less than with Apple. Whether the program may depend on a Mac is Sean's decision.
+
+## 7. Cost
+
+Seconds a page, machine busy with other work: Apple 8 to 16, Tesseract 3 to 6, patterns 3 to 16, second reader 7 to 10; about 20 to 45 in all.
+Today's reader took 38 to 71 for the reading alone on the four pages. Without Apple the second reader alone costs 25 to 45.
+
+## 8. What it would retire, if built
+
+Wiping ink before words are read, and the staff-lines-out retries; `above_first_measure_only`; sibling windows, echo and copied-word repairs;
+near-spelling without shape; the "front of a longer marking" refusal; the 17-second clock on words.
+
+## 9. Not known
+
+- Low-resolution scans (Danse macabre was set aside for that). Other publishers. Engraved PDFs.
+- Misses on the 12 new music pages that did not get a full look.
+- Whether any rule in section 5 works. None has been tried.
+- What the design does to the exported file. Nothing was run through the five stages.
+- Sean has not judged any of the new-score words.
+- Not tested: grey against black-and-white, padding alone, Surya's own text finder (not on the machine).
+
+Worth trying, not downloaded: Tesseract Italian data (2.7 MB, Apache 2.0); PaddleOCR Latin reader and finder (13 MB, Apache 2.0);
+Kraken CATMuS print (23 MB, CC BY 4.0). All are small local text readers.
+
+Questions already sent for Sean: may the design depend on Apple's reader? Brahms p25: does the "dim." printed between Clarinet and Bassoon belong to both?
+
+## 10. Files (all in `/private/tmp/claude-501/s/939606582134/scratchpad/l2716/`)
+
+**Keep, the design:** `frozen/` whole (`design5.py`, `shape2.py`, `shape.py`, `score2.py`, `opt.py`, `sbox.py`, `place.py`, `vis.m`, `SHA1`), and `opt.py`
+beside it (one change after freezing: it finds staves for the new scores; no setting).
+**Keep, round 3:** `r3lib.py`, `r3prep.py`, `r3read.py`, `r3shape.py`, `r3second.py` (run the frozen design on any score); `r3pick.py`, `r3/pick.json` (page choice);
+`r3/eye.json` (our reading of the four pages); `r3count.py`, `r3full.py`, `r3today.py`, `r3ctl.py` (counts and control); `r3old.py` (reproduces section 3);
+`r3short.py` (second witness for short marks); `r3rep.py`, `r3repscan.py` (the idea that failed); `r3title.py`, `r3plain.py`, `r3owner.py`; `crops_mv.py` (contact sheets).
+**Keep, data:** `r2/words_x.json` (the 257 printed words with places).
+**Pictures:** `round3_dvorak_written_1.png`, `_2.png`, `_3.png`, `round3_saint-saens_written.png` (every word written, with Apple); `round3_why_in_became_piu.png`;
+`round3_owner_rule_exceptions.png`; `round2_new_words_42_pages.png`; `round2_words_only_today_reads.png`; `round1/brahms_p1_bar16.png`; `round1/litolff_p5_bar145.png`.
