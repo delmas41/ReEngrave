@@ -480,6 +480,14 @@ class Q(_Vocab):
     #: a word, no dynamic); an abstention (kind `silent`, `why`) where the ink cannot be read. detail `letters` = the glyph keys of every
     #: letter box of its place (every crop). Read only by `adjudicate_dynamic` with the switch ON. Decides nothing.
     DYNAMIC_PAGE_READ = "dynamic_page_read"
+    #: ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF): a dynamic or word the readers left unread, read whole from its own ink against this
+    #: score's own clean copies of the same shape (`letter_molds`; `gather.gather_letter_mold_fills`, after the page loop): one row per fitted shape on
+    #: its SYSTEM -- an observation (value = the spelling or the word; detail `kind` dynamic / word, `owner` = the bar it is printed under, the fit's
+    #: R / O / free share and the copies it was made from; `standing` GUESSED) where every never holds, an abstention with its `why` where one does
+    #: not. A dynamic is handed on as a `Q.DYNAMIC_PAGE_READ` row (reader `letter_molds`, `fill_row` = this row); a word is read by
+    #: `adjudicators/text._letter_mold_words` (GUESSED, blue). Decides nothing. Kind `players` (r3, switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF;
+    #: `gather.gather_letter_mold_players`): an "a 2" printed over a note, with the head and what stands with it; read by `_letter_mold_players`.
+    LETTER_MOLD_FILL = "letter_mold_fill"
     #: ROADMAP 2.694 (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, ON since landing run 13): a dynamic printed in the GAP between two staves, filed on the bar of the
     #: staff BELOW at the mark's ink centre (`dynamic_mark.file_page`, GATHER, the page-wide pass) -- value the spelling; detail the page-read
     #: row it is (`page_read_row`), the bar above it belongs to by where it is printed (`owner`), its ink box. Decides nothing; it is the
@@ -2789,6 +2797,8 @@ CLAIMS: "dict[str, str]" = {
     "DYNAMIC_LETTERS_INK": CLAIM.INTERPRETATION,
     #: ROADMAP 2.665: which dynamic (or a word, or nothing readable) one place's ink shows, read once from the page -- an interpretation.
     "DYNAMIC_PAGE_READ": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.710: which dynamic or word an unread mark's own ink shows, by this score's own molds -- an interpretation of the ink (a shape fit).
+    "LETTER_MOLD_FILL": CLAIM.INTERPRETATION,
     #: ROADMAP 2.694: a read dynamic standing in the gap between two staves, filed on the bar below -- where the mark's own ink stands.
     "DYNAMIC_IN_A_GAP": CLAIM.INTERPRETATION,
     #: ROADMAP 2.58b: a RELATION between boxes already drawn (their page
@@ -3272,6 +3282,11 @@ class READERS(_Vocab):
     #: `gather.gather_meter_object` -- ROADMAP 2.177. The PAGE raster (staff-line runs left out) asked where the two stacked numerals of a
     #: printed time signature are, one column on every staff of the system.
     CV_CLAIMED_AREA = "cv_claimed_area"
+    #: `gather.gather_text_meter_claims` -- ROADMAP 2.707 (switch `OMR_TEXT_MARKS_CLAIM_THEIR_OWN_INK`). The same column asked where the staves read one meter at a system's
+    #: head and the meter object claimed nothing.
+    CV_TEXT_MARKS_METER = "cv_text_marks_meter"
+    #: `gather.gather_text_word_echo_claims` -- ROADMAP 2.707. The PAGE raster (staff-line runs left out) asked which ink pieces are the letters of an echoed word.
+    CV_TEXT_MARKS_WORD = "cv_text_marks_word"
     #: `gather.gather_claimed_register` -- ROADMAP 2.181. The PAGE raster asked how much of each box's own ink lies inside a clef's or
     #: the header column's claimed area, and whether that ink is a line running on past the box (barline / bracket / brace).
     CV_CLAIMED_REGISTER = "cv_claimed_register"
@@ -3338,6 +3353,9 @@ class READERS(_Vocab):
     DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
     #: ROADMAP 2.665: a dynamic read once from the page's own ink (`dynamic_page_read`), every crop's letter boxes only saying where to look
     DYNAMIC_PAGE_READ = "dynamic_page_read"
+    #: ROADMAP 2.710: an unread dynamic or word read whole from its own ink against this score's own clean copies (`letter_molds`): the page's
+    #: ORIGINAL raster, grey below 128 is ink, every claim row's own ink set aside -- the copies' and the readings' boxes only say where to look
+    LETTER_MOLDS = "letter_molds"
     #: ROADMAP 2.694 (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, ON since landing run 13): ONE printed dynamic read once, whole, from its own ink (`dynamic_mark`):
     #: which pieces of ink are one mark, its f / p strokes, its level and candidates, the staves of the gap it stands in -- the letter boxes only
     #: say where to look. Files `Q.DYNAMIC_PAGE_READ` in place of 2.665's reader when the switch is on

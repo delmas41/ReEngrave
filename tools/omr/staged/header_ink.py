@@ -60,6 +60,7 @@ OWNER_CLEF, OWNER_COLUMN, OWNER_KEY, OWNER_METER = "clef", "leading_column", "ke
 #: per reader function: which READ area rows it files (owner, and the `source` or `reader` that tells it from another reader of the same owner)
 FILES: Dict[str, Dict[str, Any]] = {
     "gather_meter_object": dict(owner=OWNER_METER, reader="cv_claimed_area"),
+    "gather_text_meter_claims": dict(owner=OWNER_METER, reader="cv_text_marks_meter"),        # ROADMAP 2.707: names only strokes no earlier header claim holds, as the meter object's
     "gather_clef_pagewide": dict(owner=OWNER_CLEF, source="clef_pagewide"),
     "gather_claimed_register": dict(owner=OWNER_COLUMN, reader="cv_claimed_register"),
     "gather_key_signature_claim": dict(owner=OWNER_KEY, reader="cv_key_signature_claim"),

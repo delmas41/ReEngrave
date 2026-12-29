@@ -743,6 +743,13 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
         if blocked:
             return Ruling.abstain(ABSTAIN.READER_UNAVAILABLE,
                                   blocked_rows=len(blocked))
+        # ROADMAP 2.710 r2 (switch OMR_LETTER_MOLDS_FILL, built OFF): a system with no detector letter box may still hold a dynamic GATHER read
+        # whole from its own ink by this score's own mold (`gather.gather_letter_mold_fills`, a `Q.DYNAMIC_PAGE_READ` row of reader `letter_molds`).
+        # The page read speaks for the bar exactly as it does where letters were boxed (connect, never guess); with no fill owned by the bar, today's
+        # answer stands.
+        filled = _letter_mold_bar_reading(ev, system)
+        if filled:
+            return _ruling_from_the_page_read(filled, rows, None)
         return Ruling(value=[], reason="no_letters",
                       detail={"letters": 0, "scope": "system"})
 
@@ -1138,6 +1145,27 @@ def _a_word_holds_it(got: Sequence[Dict[str, Any]], ev: Evidence, system: Subjec
         if any(b[0] <= cx <= b[2] and b[1] <= cy <= b[3] and str(g.get("text")) in toks for b, toks in boxes):
             return True
     return False
+
+
+def _letter_mold_bar_reading(ev: Evidence, system: Subject) -> Optional[List[Dict[str, Any]]]:
+    """ROADMAP 2.710 r2 (switch `OMR_LETTER_MOLDS_FILL`, built OFF): the dynamics this score's own molds read in a bar of a system that holds NO
+    detector letter box (`dynamic_page_read.bar_reading` over the system's `letter_molds` page-read rows only, no letter rows), or None: switch
+    off, no fill owned by the bar, or a fill that is a token of a longer word the text reader read whole (`_a_word_holds_it`, held for Sean as
+    for every page read). Pure over the rows; NEVER reads another reader's page-read row, so 2.665's and 2.694's rules are untouched."""
+    from .. import letter_molds as _lm
+    from .. import dynamic_page_read as _dpr
+    from ..record import READERS as _READERS
+    if not _lm.enabled() or _BOXES_ONLY.get():
+        return None
+    page_rows = [r for r in (list(ev.rows(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system))
+                             + list(ev.refusals(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system)))
+                 if getattr(r, "reader", None) == _READERS.LETTER_MOLDS]
+    if not page_rows:
+        return None
+    got = _dpr.bar_reading(page_rows, [], ev.subject.at(Kind.CELL).to_key())
+    if not got or _a_word_holds_it(got, ev, system):
+        return None
+    return got
 
 
 def _boxes_spell(by_boxes: Optional[Ruling]) -> List[str]:
@@ -1750,6 +1778,14 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     echo = _ink_echo_words(ev, mine, [g["box"] for g in (out.get("guessed_words") or []) if g.get("box")])
     if echo:
         out["guessed_words"] = list(out.get("guessed_words") or []) + echo
+    # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, built OFF): a word the readers left unread, read whole from its own ink by this score's own mold.
+    molded = _letter_mold_words(ev, mine, list(out.get("guessed_words") or []))
+    if molded:
+        out["guessed_words"] = list(out.get("guessed_words") or []) + molded
+    # ROADMAP 2.710 r3 (its own switch OMR_LETTER_MOLDS_TWO_PLAYERS, built OFF): "a 2" over a lone note of a staff two players share.
+    players = _letter_mold_players(ev, mine, list(out.get("guessed_words") or []))
+    if players:
+        out["guessed_words"] = list(out.get("guessed_words") or []) + players
     return out
 
 
@@ -1868,6 +1904,111 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
                     "witness": {"row": w.id, "staff": w.subject.at(Kind.STAFF).to_key(), "box": (w.detail or {}).get("bbox_page_px"), "text": text,
                                 "ink_score": e["score"], "recall": e.get("recall"), "precision": e.get("precision")},
                     "guess_candidates": [{"value": text, "support": e["score"]}], "rule": "same_word_by_its_ink"})
+    return out
+
+
+def _letter_mold_words(ev: Evidence, mine: str, guessed: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.710 (switch `OMR_LETTER_MOLDS_FILL`, built OFF; the rule in `letter_molds`' module doc). A word GATHER read whole from its own ink by
+    this score's own mold (`Q.LETTER_MOLD_FILL`, kind `word`, observed: every GATHER never held) in THIS bar of THIS staff is that word, GUESSED (blue,
+    carrying its one candidate and the fit). NEVER where this staff READ a word at that place or a guess already stands there; never a second copy of
+    a word in the bar (the same word read on this staff in this bar, or already guessed here -- an echo, a near miss); never `pizz.` / `arco` on a
+    staff not known to be strings (Sean 2026-12-12); never a technique word on a staff of another family (`_held_back`). `guessed` = the bar's
+    guessed words so far (`_unread_line_extras`)."""
+    from .. import letter_molds as LM
+    from .. import word_near_miss as WN
+    if not LM.enabled():
+        return []
+    system = ev.subject.at(Kind.SYSTEM)
+    cell_key = ev.subject.at(Kind.CELL).to_key()
+    taken = [g["box"] for g in guessed if g.get("box")]
+    texts = {LM.fold(t) for g in guessed for t in [str(g.get("text") or "")] + str(g.get("text") or "").split() if t}
+    read = []
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        bb = (w.detail or {}).get("bbox_page_px")
+        if isinstance(bb, (list, tuple)) and len(bb) == 4 and isinstance(w.value, str) and w.value.strip() and w.subject.at(Kind.STAFF).to_key() == mine:
+            read.append([float(v) for v in bb])
+            if w.subject.kind == Kind.GLYPH and w.subject.cell == ev.subject.cell:
+                texts |= {LM.fold(t) for t in [w.value] + w.value.split() if t}
+    out: List[Dict[str, Any]] = []
+    staff = ev.subject.at(Kind.STAFF)
+    family = None
+    for r in ev.rows(Q.LETTER_MOLD_FILL, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        d = r.detail or {}
+        if d.get("kind") != "word" or d.get("owner") != cell_key or not isinstance(r.value, str) or not r.value.strip():
+            continue
+        b = [float(v) for v in d.get("bbox_page_px") or ()]
+        if len(b) != 4:
+            continue
+
+        def _over(o: Sequence[float]) -> bool:
+            return min(b[3], o[3]) > max(b[1], o[1]) and min(b[2], o[2]) - max(b[0], o[0]) >= UNREAD_OWN_WORD_X_SHARE * (b[2] - b[0])
+        if any(_over(o) for o in read) or any(_over(t) for t in taken):
+            continue                                       # this staff's own READ word, or a guess, stands there
+        if LM.fold(str(r.value)) in texts:
+            continue                                       # a second copy of a word in the bar
+        if WN.is_string_only_word(str(r.value)):
+            if family is None:
+                family = _staff_family(ev, staff) or _staff_family_by_part(ev, staff) or ""
+            if family != "string":
+                continue                                   # never pizz. / arco on a staff not KNOWN to be strings
+        if _held_back(ev, {"text": str(r.value)}) is not None:
+            continue                                       # a technique word of another family
+        taken = list(taken) + [b]
+        texts.add(LM.fold(str(r.value)))
+        out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [], "text": str(r.value),
+                    "witness": {"row": r.id, "mold": d.get("mold"), "copies": d.get("copies"), "free_share": d.get("free_share"), "R": d.get("R"),
+                                "cut": d.get("cut")},
+                    "guess_candidates": [{"value": str(r.value), "support": d.get("free_share")}], "rule": "letter_mold"})
+    return out
+
+
+def _letter_mold_players(ev: Evidence, mine: str, guessed: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.710 r3 (its own switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, built OFF; Sean 2026-12-28: yes to adding "a 2"). THE RULE, as a musician says it
+    (OURS): over a lone note on a staff two players share, where nothing else says why there is one note, the printed "a 2" is read. GATHER found it
+    printed in free ink over this note (`Q.LETTER_MOLD_FILL`, kind `players`; every note of every staff was asked); here the staff's decided NAME and the
+    note's company say whether it may be written. GUESSED (blue).
+    NEVER on strings, timpani or a one-player staff, nor where the staff has no name (cannot tell); never on a head with a stem each way; never where the
+    note has a second head in its column or the other player a rest; never where an "a 2" already read on this staff still holds (the staff has not shown
+    two heads in one column since it); never a second "a 2" in the bar. A "1." read earlier does not refuse it: it holds until the next marking (Sean
+    2026-12-27), and a printed "a 2" is that marking."""
+    from .. import letter_molds as LM
+    from .. import staff_family as SF
+    if not LM.players_enabled():
+        return []
+    system = ev.subject.at(Kind.SYSTEM)
+    staff = ev.subject.at(Kind.STAFF)
+    cell_key = ev.subject.at(Kind.CELL).to_key()
+    rows = [r for r in ev.rows(Q.LETTER_MOLD_FILL, scope=Scope.SELF_AND_DESCENDANTS, subject=system)
+            if (r.detail or {}).get("kind") == "players" and (r.detail or {}).get("owner") == cell_key and isinstance(r.value, str)]
+    if not rows:
+        return []
+    if LM.one_player_staff(SF.part_of(*SF.part_mates_on_evidence(ev, staff)).get("name")) is not False:
+        return []                                          # its own printed name, else the one name its part's named staves agree on (2.530)
+    mark = LM.fold(str(rows[0].value))
+    if any(LM.fold(str(g.get("text") or "")) == mark for g in guessed):
+        return []
+    before = []
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        bb = (w.detail or {}).get("bbox_page_px")
+        if isinstance(w.value, str) and LM.fold(w.value) == mark and w.subject.kind == Kind.GLYPH and w.subject.at(Kind.STAFF).to_key() == mine:
+            if w.subject.cell == ev.subject.cell:
+                return []
+            if isinstance(bb, (list, tuple)) and len(bb) == 4:
+                before.append(float(bb[0]))
+    out: List[Dict[str, Any]] = []
+    for r in rows:
+        d = r.detail or {}
+        b = [float(t) for t in d.get("bbox_page_px") or ()]
+        if len(b) != 4 or d.get("second_heads") or d.get("rests") or d.get("stem") == "both":
+            continue
+        last = max((x for x in before if x < b[0]), default=None)
+        if last is not None and not (d.get("last_two_heads_x") is not None and float(d["last_two_heads_x"]) > last):
+            continue                                       # the "a 2" read before it still holds
+        out.append({"x_page": float(d.get("head_x_page") or b[0]), "box": b, "letters": [], "withheld": 0, "candidates_refused": [], "text": str(r.value),
+                    "witness": {"row": r.id, "mold": d.get("mold"), "copies": d.get("copies"), "head": d.get("head"), "likeness": d.get("likeness"),
+                                "cut": d.get("cut")},
+                    "guess_candidates": [{"value": str(r.value), "support": d.get("likeness")}], "rule": "letter_mold_players"})
+        break
     return out
 
 
@@ -2061,7 +2202,7 @@ def _near_miss_words(ev: Evidence, mine: str) -> List[Dict[str, Any]]:
     composed_from=(Q.DIRECTION_WORD,),
     scope=Kind.CELL,
     wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS,
-           Q.SLOT_INDEX, Q.CLEF, Q.GLYPH_BOX, Q.CELL_BOX),   # ROADMAP 2.602 r2 (CELL_BOX: a near-miss word never crosses its barline)       # ROADMAP 2.588 r2 (GLYPH_BOX: a window that holds a note); ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
+           Q.SLOT_INDEX, Q.CLEF, Q.GLYPH_BOX, Q.CELL_BOX, Q.LETTER_MOLD_FILL),   # ROADMAP 2.710 (LETTER_MOLD_FILL: `_letter_mold_words`, switch OMR_LETTER_MOLDS_FILL)   # ROADMAP 2.602 r2 (CELL_BOX: a near-miss word never crosses its barline)       # ROADMAP 2.588 r2 (GLYPH_BOX: a window that holds a note); ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
     # ⚠️ The subjects are the cells `Q.DIRECTION_WORD` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()`. That is what makes the reader-unavailable state
