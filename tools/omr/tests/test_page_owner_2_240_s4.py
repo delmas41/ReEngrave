@@ -146,8 +146,10 @@ class DeferredOwners(unittest.TestCase):
     def test_gather_defers_a_held_page_and_files_it_after_the_pool(self):
         src = pathlib.Path(PO.__file__).with_name("gather.py").read_text()
         i_defer = src.index("_deferred_owners.append(_page_owner.defer_page_owners(")
-        i_finish = src.index("    finish_far_head_ledger_positions(log, far_head_state)\n    if _deferred_owners:")
+        i_finish = src.index("\n    finish_far_head_ledger_positions(log, far_head_state)\n")
+        i_file = src.index("\n    if _deferred_owners:\n")                      # ROADMAP 2.710 files its fills between the two
         self.assertLess(i_defer, i_finish)
+        self.assertLess(i_finish, i_file)
         self.assertIn('if (_far_census or {}).get("held"):', src)
 
     def test_defer_keeps_frames_and_marks_only(self):
