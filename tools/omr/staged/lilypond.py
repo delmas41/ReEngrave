@@ -844,6 +844,8 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
             if meter_return:
                 counters["meter_returns_not_read"] += 1
 
+            if directions and SX._mark_place.enabled():      # ROADMAP 2.715: each mark at its note, by the ONE placement the MusicXML writer uses
+                directions = tuple(SX._mark_place.attach(rec, run, cell, events, streams))
             if streams is None:
                 lane0.extend(events)
                 bars.append(_Bar("single", meter, _clef_i, key,
@@ -1144,6 +1146,15 @@ def _render_bar(bar: _Bar, wedges: Dict[int, str],
     return _meter_unread_prefix(bar, counters) + _render_bar_body(bar, wedges, counters)
 
 
+def _dyns_of(events: Sequence[Dict[str, Any]], voice: int, first: str, counters: Dict[str, int]) -> Dict[int, str]:
+    """ROADMAP 2.715: the bar-start marks on the voice's first event, and each mark `mark_place.attach` hung on an event on THAT event."""
+    out = {id(events[0]): first}
+    for ev in events:
+        if (ev.get("marks_here") or (None,))[0] == voice:
+            out[id(ev)] = out.get(id(ev), "") + _direction_suffix(ev["marks_here"][1], counters, True)
+    return out
+
+
 def _render_bar_body(bar: _Bar, wedges: Dict[int, str],
                      counters: Dict[str, int]) -> str:
     # ROADMAP 2.109: the bar's dynamics, once, counted on the ledger. Written
@@ -1217,13 +1228,13 @@ def _render_bar_body(bar: _Bar, wedges: Dict[int, str],
     if bar.kind == "single":
         _tally(bar.events, counters, bar.condensed)
         return prefix + _lily_measure_marked(
-            bar.events, wedges, {id(bar.events[0]): dyn}, counters) + " |"
+            bar.events, wedges, _dyns_of(bar.events, 1, dyn, counters), counters) + " |"
     # two_voice
     v1, v2 = bar.streams
     _tally(v1, counters, bar.condensed)
     _tally(v2, counters, bar.condensed)
-    inner1 = _lily_measure_marked(v1, wedges, {id(v1[0]): dyn}, counters)
-    inner2 = _lily_measure_marked(v2, wedges, None, counters)
+    inner1 = _lily_measure_marked(v1, wedges, _dyns_of(v1, 1, dyn, counters), counters)
+    inner2 = _lily_measure_marked(v2, wedges, _dyns_of(v2, 2, "", counters), counters)
     # ⚠️ PLAIN `<< {...} \\ {...} >>`, NOT `\\voiceOne`/`\\voiceTwo`. Legacy
     # picks the physical voice a lone stream belongs to from its STEM
     # DIRECTION (`_lone_voice_is_the_second`) — and `staged.export._place_
@@ -1291,10 +1302,10 @@ def _render_red_bar(bar: _Bar, wedges: Dict[int, str],
              % word)
 
     def _voice(events: List[Dict[str, Any]], length: Fraction, d: str,
-               with_span: bool) -> str:
+               with_span: bool, number: int = 1) -> str:
         _tally(events, counters, bar.condensed)
         body = _lily_measure_marked(
-            events, wedges, {id(events[0]): d + (start if with_span else "")},
+            events, wedges, _dyns_of(events, number, d + (start if with_span else ""), counters),
             counters)
         if factor != 1:
             body = "\\scaleDurations %s { %s }" % (_lily_frac(factor), body)
@@ -1309,7 +1320,7 @@ def _render_red_bar(bar: _Bar, wedges: Dict[int, str],
         return _voice(bar.events, lens[0], dyn, True) + " |"
     v1, v2 = bar.streams
     return ("<< { " + _voice(v1, lens[0], dyn, True) + " } \\\\ { "
-            + _voice(v2, lens[1], "", False) + " } >> |")
+            + _voice(v2, lens[1], "", False, 2) + " } >> |")
 
 
 def _meter_return_prefix(bar: _Bar, counters: Dict[str, int]) -> str:

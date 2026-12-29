@@ -81,6 +81,7 @@ from .adjudicators.rhythm import (METER_RETURN_NOT_READ_REASON, PLAYERS_APART_AT
 from .record import Q, meter_at
 from . import staccato_ink as _staccato_ink        # ROADMAP 2.629 rule C (one printed dot written once)
 from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what this module files of every mark, bar and decision of its own (no byte of the file depends on it)
+from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default OFF): a dynamic or word is written at the note it is printed with
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
 
 
@@ -8470,10 +8471,13 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
             # `Q.ONSET_COLUMN` unreachable until a page frame was added.
             by_text = {w.get("text"): w for w in (detail.get("words") or [])
                        if isinstance(w, dict)}
+            each = _mark_place.words_in_order(words, detail) if _mark_place.enabled() else None      # ROADMAP 2.715: two `p` in one bar are two places
             cell = run.cells.setdefault(
                 cell_index, Cell(run.page, run.system, run.staff, cell_index))
-            for text in words:
+            for n_word, text in enumerate(words):
                 w = by_text.get(text) or {}
+                if each is not None:
+                    w = each[n_word] or w
                 x = w.get("x_page")
                 if moved and w.get("page_read_row") in moved:
                     moved[w["page_read_row"]]["word"] = dict(w, text=str(text))
@@ -8849,10 +8853,13 @@ def _place_direction_words(rec: Record, runs: Dict[str, StaffRun]) -> None:
             for w in (detail.get("words") or []):
                 if isinstance(w, dict):
                     by_text.setdefault(w.get("text"), w)
+            each = _mark_place.words_in_order(words, detail) if _mark_place.enabled() else None      # ROADMAP 2.715: two `cresc.` in one bar are two places
             cell = run.cells.setdefault(
                 cell_index, Cell(run.page, run.system, run.staff, cell_index))
-            for text in words:
+            for n_word, text in enumerate(words):
                 w = by_text.get(text) or {}
+                if each is not None:
+                    w = each[n_word] or w
                 x = w.get("x_page")
                 cell.directions.append(
                     (float(x) if x is not None else 0.0, "words", str(text)))
@@ -10660,8 +10667,13 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                 if meter_return_cell is not None and i == meter_return_cell:
                     lines.append(_meter_return_direction_xml("      "))
                     counters["meter_returns_not_read"] += 1
+                _at_start = directions
+                if _mark_place.enabled() and directions:      # ROADMAP 2.715: a mark whose note is in the unread gap stays at the bar's start
+                    _kept = [e for p_ in partial["streams"] for e in (p_["events"] if p_["status"] == "complete" else p_["pre"] + p_["suf"])]
+                    _at_start = _mark_place.attach(rec, run, cell_here, events, split[0],
+                                                   [e for st_ in (split[0] or [events]) for e in st_ if not any(e is k_ for k_ in _kept)])
                 lines.extend(_direction_xml(kind, text, "      ")
-                             for _x, kind, text in directions)
+                             for _x, kind, text in _at_start)
                 _count_directions(counters, directions)
                 lines.extend(_partial_measure_xml(
                     rec, run, i, partial, divisions, counters, split[1]))
@@ -10917,8 +10929,12 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                 # carries one frame for both. ⚠️ Placement is also exactly
                 # what stops a correctly recovered `sf` from PAIRING with a
                 # truth, so do not read a flat metric here as this being free.
+                # ROADMAP 2.715 (switch `OMR_MARK_WRITTEN_AT_ITS_NOTE`, default OFF): the frame reason above no longer holds -- every head and rest has
+                # its place on the PAGE now -- so each mark is written just before the note or rest it is printed with (`mark_place.attach` hangs it
+                # there, `_measure_events_xml` writes it); only a mark no note of its bar answers stays here, counted with its reason.
+                _at_start = _mark_place.attach(rec, run, cell_here, events, split[0]) if (_mark_place.enabled() and directions) else directions
                 lines.extend(_direction_xml(kind, text, "      ")
-                             for _x, kind, text in directions)
+                             for _x, kind, text in _at_start)
                 _count_directions(counters, directions)
                 if red and claimed_gap_plan is not None:
                     counters["claimed_gap_events_kept_blue"] = counters.get("claimed_gap_events_kept_blue", 0) + _mark_claimed_gap_events(events)
@@ -14466,6 +14482,9 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             counters["unison_copy_notes_written"] += sum(1 for ln in lines_c if _NOTE_ELEMENT.match(ln))
             units += int(ev["units"])
             continue
+        if (ev.get("marks_here") or (None,))[0] == voice:
+            # ROADMAP 2.715: the dynamics and words printed with this note or rest, before its hairpin and in their printed order
+            out.extend(_direction_xml(kind_, text_, "      ") for _x, kind_, text_ in ev["marks_here"][1])
         if ev.get("kind") == "rest":
             out.extend(_rest_xml(ev, divisions, counters, voice=voice,
                                  doubled=doubled))
@@ -14944,6 +14963,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
         _COLUMN["ink"] = _ink_x_of_heads(rec)
         _tab, _wid = _column_witness_pass(rec, parts, divisions, offsets, spans, meters, unnamed_parts, held_by_part, plan)
         _COLUMN["table"], _COLUMN["widths"] = _tab, _wid
+    del _mark_place.LOG[:]                                # ROADMAP 2.715: filled bar by bar below (an earlier pass over the parts is not the file)
     for i, part in enumerate(parts):
         pid = f"P{i + 1}"
         name = next((r.name for r in part if r.name), None) or _default_name(part)
@@ -15406,6 +15426,8 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     report["wedges_not_written_total"] = sum(wedges_dropped.values())
     # ROADMAP 2.223: a hairpin whose anchor ABSTAINED is still a read mark -- named here by its reason (`tip_unbound`,
     # `inside_a_word`, `not_between_staves`, ...), so an unbound hairpin is counted, never silent.
+    if _mark_place.enabled():
+        report["marks_at_their_notes"] = _mark_place.report()       # ROADMAP 2.715: how many marks stand at their note, and why each other one does not
     report["wedges_unbound"] = dict(collections.Counter(
         str(v.get("reason")) for v in rec.verdicts_of(Q.WEDGE_ANCHOR) if v["outcome"] != "decided"))
     report["wedge_balance"] = {
