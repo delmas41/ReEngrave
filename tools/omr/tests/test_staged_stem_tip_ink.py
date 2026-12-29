@@ -34,6 +34,7 @@ import numpy as np
 from tools.omr.staged import gather
 from tools.omr.staged import record as R
 from tools.omr.staged.record import ABSTAIN, Log, Q, READERS
+from tools.omr.tests.pins_2714 import OLD_TIP_READERS  # ROADMAP 2.714
 
 SP = 20.0                        # one staff space, canonical px
 STEM_X0, STEM_X1 = 190.0, 194.0   # a 4px-wide stem
@@ -210,6 +211,7 @@ STEM_BOX = (STEM_X0, TOP_Y, STEM_X1 - STEM_X0, BOTTOM_Y - TOP_Y)   # x,y,w,h
 
 class TestGatherIntegration(unittest.TestCase):
 
+    @OLD_TIP_READERS
     def test_files_one_row_per_end_and_only_the_top_is_found(self):
         log = Log()
         gather._observe_stem_tip_ink(log, SUB, "cell:0",
@@ -225,6 +227,7 @@ class TestGatherIntegration(unittest.TestCase):
             self.assertEqual(r.reader, READERS.CV_STEM_TIP)
             self.assertEqual(r.detail["stem_row_id"], "obs:stem-1")
 
+    @OLD_TIP_READERS
     def test_a_beam_stroke_blocker_abstains_occupied(self):
         """A beam stroke overlapping the TOP window means that ink is
         already named -- this reader must not re-claim it."""

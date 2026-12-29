@@ -6537,6 +6537,10 @@ def gather_cv_lines(log: Log, cells: Sequence[Any],
                         true_edges=(_stem_true_edges_for(stroke_cells, c, key, stem_xywh)
                                     if stem_tip_true_edge_enabled() and stroke_cells else None))
 
+        # ROADMAP 2.714: a mark called a flag where no stem was filed -- the stem is found in the ink beside it and its flags are counted there
+        _observe_flags_without_a_stem_row(log, sub, frame, c, [(float(d.x_canonical), float(d.y_canonical), float(d.width_canonical),
+                                                                float(d.height_canonical)) for d, _i in stem_rows_logged], space_c)
+
         # ROADMAP 2.69 follow-up: is any `augmentationDot` box in this cell
         # really the tip of a flag? Needs the cell raster, not any stem.
         if space_c is None:
@@ -7435,6 +7439,11 @@ def _observe_stem_tip_ink(log: Log, sub: Subject, frame: str, cell: Any,
                         stem_row_id=stem_row_id, end=end,
                         note="no cell staff-space unit")
         return
+    from . import flag_strokes as _FS
+    if _FS.enabled():
+        # ROADMAP 2.714: the flags counted from their own ink, and nothing else -- no head box, no blocker box, no second reader beside it
+        _observe_flag_strokes(log, sub, frame, cell, stem_row_id, stem_box, space, slashes)
+        return
     if slashes:
         img = blank_slashes(img, slashes)
     for end, tip_y, into_sign in (("top", y0, 1.0), ("bottom", y1, -1.0)):
@@ -7523,6 +7532,62 @@ def _observe_stem_tip_ink(log: Log, sub: Subject, frame: str, cell: Any,
                     reader=READERS.CV_STEM_TIP, frame=frame,
                     stem_row_id=stem_row_id, end=end, **m, **window_detail,
                     **extra, **hook_detail)
+
+
+def _observe_flag_strokes(log: Log, sub: Subject, frame: str, cell: Any, stem_row_id: str,
+                          stem_box: Tuple[float, float, float, float], space: float,
+                          slashes: Optional[Sequence[Dict[str, Any]]] = None, flag_glyph: Optional[str] = None) -> None:
+    """`Q.STEM_TIP_INK` read by `flag_strokes.count` (ROADMAP 2.714, `OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK`): one row per (`Q.STEM` row, end), the row shape
+    of `_observe_stem_tip_ink`. `True` with `hooks` = the strokes counted; `True` with `hooks` None and `hooks_min` / `hooks_max` where flags are there and
+    could not be told apart; `False` where nothing leaves the stem; an ABSTENTION with its reason word otherwise. The only things handed to the counter are
+    the stem's own stroke and the two rasters, each with the named tremolo slashes blanked (2.71: a slash is not a flag)."""
+    import numpy as np
+    from . import flag_strokes as FS
+    x0, y0, w, h = stem_box
+    img, raw = cell.image_no_staff, _cell_raw_ink(cell)
+    raw_img = np.where(raw, 0, 255).astype(np.uint8) if raw is not None and raw.shape == img.shape else img
+    if slashes:
+        img, raw_img = blank_slashes(img, slashes), blank_slashes(raw_img, slashes)
+    erased, whole = img == 0, raw_img == 0
+    for end, tip_y, into in (("top", y0, 1.0), ("bottom", y0 + h, -1.0)):
+        r = FS.count(erased, whole, x0, x0 + w, tip_y, into, space, h / space)
+        detail = {"stem_row_id": stem_row_id, "end": end, "why": r["why"], "witness": "flag_strokes", "head_at": r.get("head_at"),
+                  "strokes": [list(d) for d in r["strokes"]], "strokes_refused": [list(d) for d in r["refused"]]}
+        if flag_glyph is not None:
+            detail["flag_glyph"] = flag_glyph
+        if r["count"] is not None or r["why"] in FS.FLAG_SEEN:
+            log.observe(sub, Q.STEM_TIP_INK, r["count"] != 0, reader=READERS.CV_STEM_TIP, frame=frame, hooks=r["count"],
+                        hooks_min=r["lo"], hooks_max=r["hi"], **detail)
+        else:
+            log.abstain(sub, Q.STEM_TIP_INK, reader=READERS.CV_STEM_TIP, frame=frame,
+                        reason=ABSTAIN.OCCUPIED if r["why"] == FS.WHY_ROOM else ABSTAIN.AMBIGUOUS,
+                        note="the ink at this end of the stem says nothing about a flag", **detail)
+
+
+def _observe_flags_without_a_stem_row(log: Log, sub: Subject, frame: str, cell: Any, stem_boxes: Sequence[Tuple[float, ...]],
+                                      space: Optional[float]) -> None:
+    """ROADMAP 2.714. A mark called a flag, and no `Q.STEM` row beside it: the box says only WHERE TO LOOK. The stem is found in the ink there
+    (`flag_strokes.stem_beside`) and its flags are counted as at any other stem. The rows name the flag mark (`flag_glyph`) in place of a stem row."""
+    from . import flag_strokes as FS
+    if not FS.enabled():
+        return
+    if not space:
+        grid = _cell_grid(cell)
+        space = grid[1] * 2.0 if grid is not None else None
+    img = getattr(cell, "image_no_staff", None)
+    if img is None or not space or space <= 0:
+        return
+    raw = _cell_raw_ink(cell)
+    whole = raw if raw is not None and raw.shape == img.shape else img == 0
+    for g in log.rows(Q.GLYPH_BOX, sub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        if not isinstance(g.value, (list, tuple)) or len(g.value) < 5 or not str(g.value[0]).startswith("flag"):
+            continue
+        box = tuple(float(v) for v in g.value[1:5])
+        stem = FS.stem_beside(whole, box, space)
+        if stem is None or any(b[0] < stem[0] + stem[2] and stem[0] < b[0] + b[2]
+                               and min(b[1] + b[3], stem[1] + stem[3]) - max(b[1], stem[1]) > .5 * min(b[3], stem[3]) for b in stem_boxes):
+            continue                                    # no stem's ink there, or one already filed and read
+        _observe_flag_strokes(log, sub, frame, cell, "", stem, space, None, flag_glyph=g.subject.to_key())
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -20724,7 +20789,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _far_chord_stem_walk.gather_far_chord_stem_walk(
                 log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "rgb", None),
                 {local[st.staff_index]: [float(v) for v in st.line_ys] for st in pws.staves if st.staff_index in local}, progress=progress)
-        # ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, built OFF: files nothing unset): every stem of the page read ONCE from its ink -- the heads
+        # ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, default ON: files nothing unset): every stem of the page read ONCE from its ink -- the heads
         # its ink touches and how, its free end and what hangs there, the boxes drawn on its own ink -- and its ink claimed (owner `stem`). AFTER the
         # page-wide pass (the heads are read and claimed, [3.4]; the barlines are claimed: a stroke on a barline's own column is the barline's).
         from . import note_stems as _note_stems

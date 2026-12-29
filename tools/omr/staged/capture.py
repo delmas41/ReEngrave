@@ -348,7 +348,7 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         None),
     "NOTE_STEM": (
         DERIVED_FIT,
-        "ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, built OFF): one stem of the page read from its ink -- the upright, the heads its ink "
+        "ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, default ON): one stem of the page read from its ink -- the upright, the heads its ink "
         "touches and how, its free end and what hangs there. An interpretation of the page's ink with no score of its own (every cut is a "
         "fraction of the page's own staff space, line, stem or beam thickness); its sibling `NOTE_STEM_AT` is what ADJUDICATE reads.",
         None),

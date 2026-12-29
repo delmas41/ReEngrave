@@ -2550,7 +2550,7 @@ NARROWED_STEM_RULE = "head_on_its_chord_mates_stem"
 
 
 def _join_narrowed_heads_to_their_stem(runs: Dict[str, Any]) -> int:
-    """ROADMAP 2.687 round 4, change 3 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF). A head whose stem is only NARROWED to one stem -- the stem
+    """ROADMAP 2.687 round 4, change 3 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, default ON). A head whose stem is only NARROWED to one stem -- the stem
     meets it by a weaker sign than a full touch, or stands beside a sign's leg that was set aside -- is written in the chord of the heads DECIDED on
     that same stem, GUESSED (blue), carrying the stem as its one candidate.  Never where no chord-mate is decided on that stem (then the head keeps
     no stem, as before: held, never guessed into a chord nobody read); never a head that two stems touch; never a DECIDED head moved.  The head's
@@ -3790,7 +3790,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
         if relocated is not None:
             relocated["heads"] = relocated.get("heads", 0) + 1
     _place_found_whole_rests(rec, runs, held_out, relocated, fates)
-    _join_narrowed_heads_to_their_stem(runs)      # ROADMAP 2.687 round 4 change 3 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF: sets nothing)
+    _join_narrowed_heads_to_their_stem(runs)      # ROADMAP 2.687 round 4 change 3 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, default ON: sets nothing)
     # ⚠️ ROADMAP 2.90, AFTER relocation (a relocated head joins a chord too) and
     # BEFORE 2.89's refusal: which bars keep the heads' decided stem directions.
     _export_unison.expand(runs)           # ROADMAP 2.175: the second voice's note joins its bar
@@ -5199,7 +5199,7 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
 
 
 def _written_as_one_voice(rec: Record, run: StaffRun, cell_index: int, cell) -> bool:
-    """ROADMAP 2.687 round 5 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF). The record reads two voices, but the writer cannot part the bar
+    """ROADMAP 2.687 round 5 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, default ON). The record reads two voices, but the writer cannot part the bar
     (`_settle_divisi_pairs` took its directions off: the two streams carry unequal time) and writes every note `<voice>1`: its notes are numbered as
     they are WRITTEN, so a tie or slur into the next bar is not refused as crossing voices the file does not have. Brahms p1 Bassoon 15 -> 16 (his
     F-flat 3 tied over the barline). Never where the writer does part the bar: a tie across two written voices is still refused."""

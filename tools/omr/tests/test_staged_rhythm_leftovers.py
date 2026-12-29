@@ -30,6 +30,7 @@ from tools.omr.staged.record import ABSTAIN, Log, Q
 
 from tools.omr.tests.test_staged_stem_tip_hooks import (
     FAR_Y, SP, STEM_X0, STEM_X1, TIP_Y, _hook, _paper, _stem)
+from tools.omr.tests.pins_2714 import OLD_TIP_READERS  # ROADMAP 2.714
 
 SUB = R.cell(0, 0, 0, 0)
 STEM_BOX = (STEM_X0, TIP_Y, STEM_X1 - STEM_X0, FAR_Y - TIP_Y)     # x, y, w, h
@@ -153,6 +154,7 @@ class TestTheHookIsCountedUnderTheFlagBox(unittest.TestCase):
             heads=[(STEM_X0 - 40, FAR_Y - 10, 60.0, 50.0)])
         return self._top(log)
 
+    @OLD_TIP_READERS
     def test_CONTROL_today_the_flag_boxes_make_the_tip_occupied(self):
         row, abst = self._observe(self._cell(),
                                   [_flag_up("flag8thUp"),
@@ -177,6 +179,7 @@ class TestTheHookIsCountedUnderTheFlagBox(unittest.TestCase):
         self.assertIsNone(abst)
         self.assertEqual(row.detail["hooks"], 2)
 
+    @OLD_TIP_READERS
     def test_a_flag_box_over_a_BARE_stem_files_no_hook_RED(self):
         """⚠️ A box is not ink (rule 8): with nothing drawn at the tip the row
         reads NOT found and counts nothing -- the box never made a hook."""
@@ -238,6 +241,7 @@ class TestTheCallSiteGivesEachStemItsOwnFlagBack(unittest.TestCase):
         self.assertTrue(row.value)
         self.assertEqual(row.detail["hooks"], 1)
 
+    @OLD_TIP_READERS
     def test_CONTROL_a_tie_box_over_the_tip_still_makes_it_occupied(self):
         dets = [self._with_xy(d) for d in (
             self.HEAD, _det("tie", 290, 50, 40, 30))]

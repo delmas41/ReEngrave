@@ -67,6 +67,8 @@ def test_a_beam_at_the_tip_is_no_answer_about_a_flag(monkeypatch):
     monkeypatch.setenv(NS.ENV_JOIN, "1")
     beam = _count({"kind": "beam", "levels": 1, "line_runs_on": 1})
     monkeypatch.setattr(RH, "_page_stem_tips", lambda ev, whole=False: {"count": beam})
+    assert RH._stem_tip_flag_ink(None, None, (), "up") == (None, ())            # both ways: 2.714 ON (default) and OFF
+    monkeypatch.setenv("OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK", "0")            # a page FLAG count answers only with 2.714 off; ON, flag_strokes owns the count
     assert RH._stem_tip_flag_ink(None, None, (), "up") == (None, ())
     flag = _count(G3_TIP)
     monkeypatch.setattr(RH, "_page_stem_tips", lambda ev, whole=False: {"count": flag})

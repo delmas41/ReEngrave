@@ -32,6 +32,7 @@ from tools.omr.staged.record import ABSTAIN, Log, Outcome, Q, READERS
 from tools.omr.tests.test_staged_duration import (CELL, SPACE, _beam, _flag, _notehead_ink,
                                                   _staff_space, _stem, _stem_tip_ink)
 from tools.omr.tests.stroke_map_fixture import file_note_ink
+from tools.omr.tests.pins_2714 import BOX_GIVES_THE_COUNT, OLD_TIP_ROWS  # ROADMAP 2.714
 
 PAGE_DX, PAGE_DY = 1000.0, 900.0        # the synthetic cell's page offset (scale 1)
 
@@ -72,6 +73,7 @@ def _discounted_head(log, *, with_tip=None, hooks=None):
 class TestAFlagReadAtTheTipOutranksTheDiscount(unittest.TestCase):
 
 
+    @OLD_TIP_ROWS
     def test_a_counted_hook_at_the_tip_DECIDES_an_eighth_RED(self):
         log = Log()
         g = _discounted_head(log, with_tip=True, hooks=1)
@@ -82,6 +84,7 @@ class TestAFlagReadAtTheTipOutranksTheDiscount(unittest.TestCase):
         self.assertEqual(v.value["beam_levels"], 1)
         self.assertEqual(v.value["beats"], 0.5)
 
+    @OLD_TIP_ROWS
     def test_a_hook_seen_but_not_counted_NARROWS_over_the_flag_levels_and_drops_the_quarter_RED(self):
         log = Log()
         g = _discounted_head(log, with_tip=True, hooks=None)
@@ -138,6 +141,7 @@ class TestAFlagBoxAttachesToAHeadWhoseStemOnlyTheRulerRead(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.DECIDED)
         self.assertEqual(v.value["beam_levels"], 0)
 
+    @BOX_GIVES_THE_COUNT
     def test_a_flag_box_at_the_tip_of_the_rulers_down_stem_attaches_RED(self):
         log = Log()
         g = _reach_head(log, side="down", with_flag="flag8thDown")
@@ -147,6 +151,7 @@ class TestAFlagBoxAttachesToAHeadWhoseStemOnlyTheRulerRead(unittest.TestCase):
         self.assertEqual(v.value["beam_levels"], 1)
         self.assertEqual(v.detail["flags_attached"], 1)
 
+    @BOX_GIVES_THE_COUNT
     def test_the_same_for_an_UP_stem(self):
         log = Log()
         g = _reach_head(log, side="up", ext=3.2, with_flag="flag8thUp", flag_x=114)
@@ -213,6 +218,7 @@ class TestADisputedTipNarrowsAndNeverDecidesZero(unittest.TestCase):
             _notehead_ink(log, g, center=0.1, ring=0.6)
         return g, s
 
+    @OLD_TIP_ROWS
     def test_a_DISPUTED_tip_narrows_level_0_and_the_counted_level_RED(self):
         log = Log()
         g, s = self._up_head_alone(log)
@@ -225,6 +231,7 @@ class TestADisputedTipNarrowsAndNeverDecidesZero(unittest.TestCase):
         self.assertEqual(sorted(c.value["beats"] for c in v.candidates), [0.5, 1.0])
         self.assertEqual(len({c.support for c in v.candidates}), 1)        # no ordering claim
 
+    @OLD_TIP_ROWS
     def test_a_DISPUTED_tip_with_an_uncounted_hook_still_names_level_0_and_level_1(self):
         log = Log()
         g, s = self._up_head_alone(log)
@@ -245,6 +252,7 @@ class TestADisputedTipNarrowsAndNeverDecidesZero(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.DECIDED)
         self.assertEqual(v.value["beats"], 1.0)
 
+    @OLD_TIP_ROWS
     def test_CONTROL_the_same_row_WITHOUT_the_dispute_is_a_hook_and_DECIDES_the_counted_level(self):
         log = Log()
         g, s = self._up_head_alone(log)
@@ -266,6 +274,7 @@ class TestADisputedTipNarrowsAndNeverDecidesZero(unittest.TestCase):
         self.assertEqual(v.reason, "head_and_marks")
         self.assertEqual(v.value["beats"], 1.0)
 
+    @OLD_TIP_ROWS
     def test_a_DISPUTED_tip_never_lets_2_70_read_a_bare_stem_under_hollow_ink(self):
         """2.70 needs `nothing on the stem`: a disputed tip is not that. The hollow ink is then 2.23's narrowing, never a decided half."""
         log = Log()

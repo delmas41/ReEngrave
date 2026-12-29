@@ -2033,7 +2033,7 @@ def _ink_under_the_rung(ev: Evidence) -> Optional[Dict[str, Any]]:
             "background_windows": d.get("ink_background_windows")}
 
 
-#: ROADMAP 2.687 move 4 (switch `OMR_BOX_ON_A_STEM_IS_THE_STEMS`, built OFF): the ONE reason a rest box or a sign box whose own ink is a note's
+#: ROADMAP 2.687 move 4 (switch `OMR_BOX_ON_A_STEM_IS_THE_STEMS`, default ON): the ONE reason a rest box or a sign box whose own ink is a note's
 #: stem is refused under; the verdict names the stem, its heads, what the box was called and the share of its ink that is the stem's ([4.2]).
 BOX_IS_A_NOTE_STEM = "box_is_the_ink_of_a_note_stem"
 
@@ -2087,7 +2087,7 @@ def adjudicate_accidental_is_not_an_accidental(ev: Evidence) -> Ruling:
     refused = _refused_by_a_human(ev, detail)
     if refused is not None:
         return refused
-    on_stem = _box_on_a_note_stem(ev, detail, used)      # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, built OFF)
+    on_stem = _box_on_a_note_stem(ev, detail, used)      # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, default ON)
     if on_stem is not None:
         return on_stem
     cf_row = _ledger_finding(ev, "accidental")          # ROADMAP 2.277 / 2.284 r5 (the ONE consult under OMR_PAGE_LEDGER_OWNS): claimed ink is final
@@ -2228,7 +2228,7 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
                                      "rest_stroke_into_a_head",
                                      "rest_owner_refused", "rest_holds_a_stem",
                                      "rest_is_an_accidentals_ink",
-                                     BOX_IS_A_NOTE_STEM),     # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, built OFF)
+                                     BOX_IS_A_NOTE_STEM),     # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, default ON)
     mode=Mode.ADDITIVE,
 )
 def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
@@ -2284,7 +2284,7 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
     refused = _refused_by_a_human(ev, detail)
     if refused is not None:
         return refused
-    on_stem = _box_on_a_note_stem(ev, detail, used)      # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, built OFF)
+    on_stem = _box_on_a_note_stem(ev, detail, used)      # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, default ON)
     if on_stem is not None:
         return on_stem
     box_row = _glyph_box_row(ev)

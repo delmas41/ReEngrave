@@ -322,13 +322,13 @@ CLAIM_ORDER: Tuple[Claimant, ...] = (
              asks=("clef", "meter", "word", "arc", "hairpin", "tremolo", "accidental_ink", "whole_rest", "rest", "head"),
              needs=("page_heads", "page_arcs", "the page strokes"),
              note="NO TIER: a mark takes only strokes no earlier claim holds (a dot touching its own note's head names it and takes nothing)"),
-    # ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, built OFF): every stem of the page read ONCE from its ink, after the page-wide pass (the heads
+    # ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, default ON): every stem of the page read ONCE from its ink, after the page-wide pass (the heads
     # read and claimed), and its ink claimed by page stroke (owner `stem`, source `note_stems`). It asks every page-stroke claim filed before it (a stroke
     # another reader named it may mark, never take, [3.4]) and the barline's rectangle (an upright on a barline's own column is the barline's). NO TIER:
     # the settle does not read it (the `stem` consumer below still takes what nobody claimed); the one gate leaves its claim to its own rule
     # (`ink_owner.ASKED_BY_THEIR_OWN_RULE`, `family_precision._box_on_a_note_stem`).
-    Claimant("note_stems", "(off) stems read once on the page from their ink, with the heads their ink touches", ("stem",), "gather_note_stems", "note_stems", "ink", (), None,
-             False, flag="tools.omr.staged.note_stems:enabled", filed_as="page_ink", key_kind="obs", row_reader="note_stem_ink",
+    Claimant("note_stems", "stems read once on the page from their ink, with the heads their ink touches", ("stem",), "gather_note_stems", "note_stems", "ink", (), None,
+             True, flag="tools.omr.staged.note_stems:enabled", filed_as="page_ink", key_kind="obs", row_reader="note_stem_ink",
              asks=("barline", "arc", "hairpin", "tremolo", "accidental_ink", "whole_rest", "rest", "word", "head", "note_mark"),
              asks_note="asks every claim row that names page strokes (`note_stems.claimed_page_strokes`) and the barline's rectangle (`barlines_from_log`)",
              needs=("page_heads", "the page strokes", "the detector's head boxes")),
@@ -374,7 +374,7 @@ MARKS: Dict[str, Tuple[str, bool, str]] = {
     "head_ledger": ("notehead", False, "the detector's box: where page_heads looks"),
     "page_heads": ("notehead", True, "read once on the page"),
     "page_stems": ("stem", True, "OFF"),
-    "note_stems": ("stem", False, "OFF (2.687): a second reading of the stem, from its ink; the consumer stays the reader of record until it lands"),
+    "note_stems": ("stem", False, "ON (2.687, landed 2026-12-29): a second reading of the stem, from its ink, and the one the head's stem is read from; the consumer still takes what nobody claimed"),
     "page_beams": ("beam", True, "OFF"),
     "beam_ink": ("beam", False, "ON (2.402, landed 2026-12-10): files no claim today, a second reading of the beam (its count is what the one beam count reads with the flag on)"),
     "page_arcs": ("slur/tie", False, "files no claim today: a second reading until lane 6g"),

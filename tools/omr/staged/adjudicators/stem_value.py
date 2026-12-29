@@ -447,7 +447,7 @@ def _page_stem_abstained(ev: Evidence, box_id: str) -> Optional[Ruling]:
     wants=(Q.GLYPH_BOX, Q.STEM, Q.CELL_STAFF_SPACE, Q.STEM_DIRECTION,
            Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.DURATION, Q.MARK_GROUP, Q.PAGE_STEM,
            Q.STROKE, Q.STROKE_OWNER,                # ROADMAP 2.375 (`OMR_CHORD_BY_STEM_INK`): the stem by the head's ink, flag on only
-           Q.NOTE_STEM_AT),                         # ROADMAP 2.687 move 2 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): the page's ONE reading of the stems at this head
+           Q.NOTE_STEM_AT),                         # ROADMAP 2.687 move 2 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, default ON): the page's ONE reading of the stems at this head
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("one_stem", "stem_by_reach", "stem_by_side", "stem_by_flush",
              "stem_by_one_per_head", "unison_two_voices", "stem_of_a_second",
@@ -490,7 +490,7 @@ def adjudicate_head_stem(ev: Evidence) -> Ruling:
         b = _xywh(row.value)
         if b is not None:
             stems.append((row, b))
-    # ROADMAP 2.687 move 2 (switch `OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): the stem of a head is the stem whose INK touches the head's ink,
+    # ROADMAP 2.687 move 2 (switch `OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, default ON): the stem of a head is the stem whose INK touches the head's ink,
     # read ONCE on the page (`note_stems`, `Q.NOTE_STEM_AT`). With the switch ON nothing below answers: not the page stroke map's stem (2.306), not
     # the box join, not the stem of a second, not the cell stroke's ink (2.375), not the tie-breaks among box-touching stems.
     from .. import note_stems as _NS

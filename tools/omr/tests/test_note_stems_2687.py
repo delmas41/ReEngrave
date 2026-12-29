@@ -80,16 +80,17 @@ def _ruling(log, key):
 
 # ---------------------------------------------------------------- the switches
 
-def test_the_three_switches_are_off_unless_set_to_one(monkeypatch):
-    """Fails when any of the three is on by default, or reads anything but `1` as on."""
+def test_the_three_switches_are_on_unless_turned_off(monkeypatch):
+    """Landed ON 2026-12-29: fails when any of the three is off by default, or reads anything but `0/false/no/off` as off."""
     for env, fn in ((NS.ENV, NS.enabled), (NS.ENV_JOIN, NS.join_enabled), (NS.ENV_BOX, NS.box_enabled)):
         monkeypatch.delenv(env, raising=False)
-        assert fn() is False
-        for v in ("", "0", "true", "yes", "on"):
+        assert fn() is True
+        for v in ("", "1", "true", "yes", "on"):
+            monkeypatch.setenv(env, v)
+            assert fn() is True, (env, v)
+        for v in ("0", "false", "no", "off"):
             monkeypatch.setenv(env, v)
             assert fn() is False, (env, v)
-        monkeypatch.setenv(env, "1")
-        assert fn() is True
 
 
 def test_unset_the_gather_step_files_nothing(cases, monkeypatch):

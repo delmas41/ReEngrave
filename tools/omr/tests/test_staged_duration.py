@@ -13,6 +13,7 @@ from tools.omr.staged import record as R
 from tools.omr.staged.record import (ABSTAIN, AlreadyAdjudicated, Log, Outcome,
                                      Q, READERS, Scope, State, Verdict)
 from tools.omr.tests.stroke_map_fixture import file_note_ink, file_strokes
+from tools.omr.tests.pins_2714 import BOX_GIVES_THE_COUNT, OLD_TIP_ROWS  # ROADMAP 2.714
 
 CELL = R.cell(0, 0, 0, 0)
 
@@ -531,6 +532,7 @@ class TestAFlagHangsFromItsStemWithinAMeasuredTolerance(unittest.TestCase):
         _flag(log, gi=50, cls="flag8thUp", x=flag_x, y=40)
         return g
 
+    @BOX_GIVES_THE_COUNT
     def test_a_flag_a_THIRD_of_a_space_off_the_stem_is_read(self):
         log = Log()
         g = self._stemmed(log, flag_x=X - 1)            # 5 px = 0.31 space
@@ -568,6 +570,7 @@ class TestFlagsThatDISAGREEOnTheirLevelNarrow(unittest.TestCase):
         _stem(log, x=X - 10, y=8, h=60)                 # 90..94
         return g
 
+    @BOX_GIVES_THE_COUNT
     def test_an_8th_and_a_16th_flag_on_one_stem_NARROW(self):
         log = Log()
         g = self._stemmed(log)
@@ -580,6 +583,7 @@ class TestFlagsThatDISAGREEOnTheirLevelNarrow(unittest.TestCase):
         self.assertEqual(sorted(c.value["beats"] for c in v.candidates),
                          [0.25, 0.5])
 
+    @BOX_GIVES_THE_COUNT
     def test_two_AGREEING_flags_still_decide(self):
         """⚠️ THE POSITIVE CONTROL: two boxes, one level -> one answer."""
         log = Log()
@@ -591,6 +595,7 @@ class TestFlagsThatDISAGREEOnTheirLevelNarrow(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.DECIDED)
         self.assertEqual(v.value["beats"], 0.5)
 
+    @BOX_GIVES_THE_COUNT
     def test_a_REFUSED_box_does_not_vote(self):
         """The disagreeing 16th is refused by a verdict (here a human's
         `not_a_symbol`): one reading is left, and it decides."""
@@ -638,6 +643,7 @@ class TestAStemTipWithUnreadFlagInkNarrowsInsteadOfDeciding(unittest.TestCase):
         file_note_ink(log, (135, 90, 20, 16), sp=SPACE, side="up")     # 2.319 r2: the bare stem the one beam count reads
         return g, s
 
+    @OLD_TIP_ROWS
     def test_flag_ink_at_the_TOP_tip_of_an_up_stem_NARROWS(self):
         log = Log()
         g, s = self._up_head_alone(log)
@@ -688,6 +694,7 @@ class TestAStemTipWithUnreadFlagInkNarrowsInsteadOfDeciding(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.DECIDED)
         self.assertEqual(v.value["beats"], 1.0)
 
+    @OLD_TIP_ROWS
     def test_a_DOWN_stem_reads_its_BOTTOM_tip(self):
         """Symmetry: a down-stem head's tip is at the BOTTOM. The same
         head/stem geometry `test_a_stem_DOWN_head_mirrors_it` already
@@ -708,6 +715,7 @@ class TestAStemTipWithUnreadFlagInkNarrowsInsteadOfDeciding(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.NARROWED)
         self.assertEqual(v.reason, "flag_ink_unread")
 
+    @BOX_GIVES_THE_COUNT
     def test_it_NEVER_FIRES_where_a_real_flag_already_decided_the_note(self):
         """⚠️ THE GUARD: `beam_evidence` is `"flag"`, not `"none_over_this_
         note"`, so `Q.STEM_TIP_INK` is never even consulted -- the tip-ink
@@ -755,6 +763,7 @@ class TestCountedHooksDecideAndUncountedHooksNarrow(unittest.TestCase):
         adjudicate.run(log)
         return g, log.verdict(Q.DURATION, g)
 
+    @OLD_TIP_ROWS
     def test_ONE_counted_hook_DECIDES_an_eighth_RED(self):
         g, v = self._run(hooks=1, hooks_min=1, hooks_max=1, hooks_reason=None)
         self.assertEqual(v.outcome, Outcome.DECIDED)
@@ -767,6 +776,7 @@ class TestCountedHooksDecideAndUncountedHooksNarrow(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.DECIDED)
         self.assertEqual(v.value["beats"], 0.25)
 
+    @OLD_TIP_ROWS
     def test_an_uncounted_hook_NARROWS_among_flag_levels_and_NEVER_the_head_value_RED(self):
         g, v = self._run(hooks=None, hooks_min=1, hooks_max=2,
                          hooks_reason="unresolved")
@@ -837,6 +847,7 @@ class TestCountedHooksDecideAndUncountedHooksNarrow(unittest.TestCase):
         v = log.verdict(Q.DURATION, g)
         self.assertEqual(v.value["beats"], 1.0)
 
+    @BOX_GIVES_THE_COUNT
     def test_a_detector_flag_still_wins_over_the_count(self):
         """A flag BOX attached to the stem decides as before (`beam_evidence
         == "flag"`); the stem-tip count is only the witness for the
@@ -961,6 +972,7 @@ class TestAHeadsFillIsReadFromTheInkNotOnlyTheClass(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.DECIDED)
         self.assertEqual(v.value["beats"], 2.0)
 
+    @OLD_TIP_ROWS
     def test_it_NEVER_FIRES_where_stem_tip_ink_ALREADY_narrowed(self):
         """⚠️ ORDER: `flag_ink_unread` is tried first, and where it fires
         `tip_ink` is truthy, so the head-fill branch's own `not tip_ink`
@@ -1035,6 +1047,7 @@ class TestAMarkMustBeATTACHEDToItsNotehead(unittest.TestCase):
 
     # ── flags ───────────────────────────────────────────────────────────────
 
+    @BOX_GIVES_THE_COUNT
     def test_a_flag_on_this_notes_stem_is_read(self):
         log = Log()
         g, _ = self._stemmed(log)
@@ -1046,6 +1059,7 @@ class TestAMarkMustBeATTACHEDToItsNotehead(unittest.TestCase):
         self.assertEqual(v.detail["flags_attached"], 1)
         self.assertIn(f.id, v.basis)
 
+    @BOX_GIVES_THE_COUNT
     def test_ONE_sixteenth_flag_is_TWO_levels_not_one(self):
         """⚠️ A FLAG CLASS NAMES A VALUE, IT IS NOT A TALLY. The old line was
         `levels = len(flags)`, so a single `flag16thUp` -- one glyph, two
@@ -1059,6 +1073,7 @@ class TestAMarkMustBeATTACHEDToItsNotehead(unittest.TestCase):
         self.assertEqual(v.detail["flag_levels"], 2)
         self.assertEqual(v.value["beats"], 0.25)
 
+    @BOX_GIVES_THE_COUNT
     def test_ANOTHER_notes_flag_does_not_reach_this_one(self):
         log = Log()
         g, _ = self._stemmed(log, gi=0, x=X)
@@ -1073,6 +1088,7 @@ class TestAMarkMustBeATTACHEDToItsNotehead(unittest.TestCase):
         other = log.verdict(Q.DURATION, R.glyph(0, 0, 0, 0, 1))
         self.assertEqual(other.value["beats"], 0.5)
 
+    @BOX_GIVES_THE_COUNT
     def test_a_flag_with_no_stem_to_hang_on_is_not_claimed(self):
         """⚠️ THE ATTACHMENT IS THE STEM, and that is strictly stronger than
         the legacy rule, which matches on x-centre proximity and says in its
@@ -1570,6 +1586,7 @@ class TestAHollowHeadWithNothingOnItsStemIsAHalfNote(unittest.TestCase):
         v = self._duration(log, g)
         self.assertNotEqual(v.reason, "hollow_head_bare_stem")
 
+    @OLD_TIP_ROWS
     def test_a_hook_seen_at_the_tip_blocks_it(self):
         log = Log()
         g = self._hollow_head(log, beam="decoy", tip="found")

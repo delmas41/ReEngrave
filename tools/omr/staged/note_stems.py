@@ -1,4 +1,4 @@
-"""ROADMAP 2.687 round 2 (STAGED, GATHER page-wide step after the heads are read; three switches, each built OFF) --
+"""ROADMAP 2.687 round 2 (STAGED, GATHER page-wide step after the heads are read; three switches, each default ON) --
 THE STEM OF A NOTE, FILED ONCE FROM ITS INK.
 
 Sean, 2026-12-26: *"Put a fable agent on the ink joining now."*  His standing words: *"boxes are only for identifying and the read
@@ -82,21 +82,21 @@ CLAIMS_FIRST = ("barline", "bracket", "brace", "clef", "key_signature", "meter",
 
 
 def _on(env: str) -> bool:
-    return os.environ.get(env, "0").strip() == "1"
+    return os.environ.get(env, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def enabled() -> bool:
-    """`OMR_NOTE_STEMS_BY_INK` (ROADMAP 2.687 move 1), built OFF: allow-list (`1` only)."""
+    """`OMR_NOTE_STEMS_BY_INK` (ROADMAP 2.687 move 1), LANDED ON 2026-12-29 (landing run 19), default ON: only `0/false/no/off` turns it OFF."""
     return _on(ENV)
 
 
 def join_enabled() -> bool:
-    """`OMR_HEAD_STEM_FROM_THE_NOTE_STEM` (ROADMAP 2.687 move 2), built OFF: allow-list (`1` only).  Needs move 1's rows."""
+    """`OMR_HEAD_STEM_FROM_THE_NOTE_STEM` (ROADMAP 2.687 move 2), LANDED ON 2026-12-29 (landing run 19), default ON: only `0/false/no/off` turns it OFF.  Needs move 1's rows."""
     return _on(ENV_JOIN)
 
 
 def box_enabled() -> bool:
-    """`OMR_BOX_ON_A_STEM_IS_THE_STEMS` (ROADMAP 2.687 move 4), built OFF: allow-list (`1` only).  Needs move 1's rows."""
+    """`OMR_BOX_ON_A_STEM_IS_THE_STEMS` (ROADMAP 2.687 move 4), LANDED ON 2026-12-29 (landing run 19), default ON: only `0/false/no/off` turns it OFF.  Needs move 1's rows."""
     return _on(ENV_BOX)
 
 
@@ -276,10 +276,26 @@ def _view_row(log: Any, head: Dict[str, Any], stroke: Any, cells_by_key: Optiona
     box = [(x0 - ox) * up, (stroke.y0 - oy) * up, (x1 - x0) * up, (stroke.y1 + 1 - stroke.y0) * up]
     frame = G.frame_cell(g.cell)
     row = log.observe(csub, Q.STEM, box, reader=READERS.NOTE_STEM_INK, frame=frame, image="page_ink")
+    _count_the_views_flags(log, csub, frame, cells_by_key.get((g.page, g.system, g.staff, g.cell)) if cells_by_key else None, row.id, box)
     # ROUND 4 (one reader per stem): the view is the page stem's NAME in the cell and nothing more -- no tip rows, no beam rows of its own (round 3
     # filed both, and the cell's box readers read the stem a second time from them: Litolff page 7 Oboe bar 241, page 8 Violin II bar 266).
     # What hangs at the stem's end is the page's reading (`tip_count`).
     return row.id, box
+
+
+def _count_the_views_flags(log: Any, csub: Any, frame: str, cell: Any, row_id: str, box: Sequence[float]) -> None:
+    """ROADMAP 2.687 with 2.714: a stem only the page's reader named still has its flags counted by the one flag counter (`flag_strokes`), at both ends,
+    as every other stem row does. Nothing with `OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK` off, or where the cell's raster is not held (a replay)."""
+    from . import flag_strokes as FS
+    if not FS.enabled() or cell is None or getattr(cell, "image_no_staff", None) is None:
+        return
+    from . import gather as G
+    grid = G._cell_grid(cell)
+    if grid is None:
+        return
+    space = grid[1] * 2.0
+    slashes = G.stem_slashes(cell.image_no_staff == 0, tuple(box), space, 0.0, [], [])
+    G._observe_flag_strokes(log, csub, frame, cell, row_id, tuple(box), space, [s for s in slashes if not s.get("reason")])
 
 
 # ---------------------------------------------------------------- the reading, and the rows
@@ -520,7 +536,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
 
 
 def gather_note_stems(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], *, progress: bool = False) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.687 move 1 (switch `OMR_NOTE_STEMS_BY_INK`, built OFF), STAGED GATHER: AFTER the page-wide pass (the heads are read and
+    """ROADMAP 2.687 move 1 (switch `OMR_NOTE_STEMS_BY_INK`, default ON), STAGED GATHER: AFTER the page-wide pass (the heads are read and
     claimed; [3.4]) -- every stem of the page filed once from its ink (`file_page`).  Decides nothing."""
     if not enabled():
         return None

@@ -232,6 +232,8 @@ RULES = [
       "Sean 2026-11-18 (2.318: one beam count)", "open: no-stem heads (stroke map)"),
     R(BEAMS, "duration", "flags_disagree,flag_ink_unread", "B", "flag ink unread / readers disagree",
       "the flag hook at the stem tip is read from stem-tip ink on the erased raster, with cut-offs tuned there (STEM_TIP_HOOKS_CLOSE heals 'thin stripes')", S_ERASE, "retires with 2.206 (measure after the fix)"),
+    R(BEAMS, "duration", "flag_seen_not_counted", "A", "a flag seen and not counted",
+      "a flag's ink (or a flag box) is at the stem and its strokes cannot be counted: at least one flag, the counts left open carried, never the length without a flag (2.714, default OFF)", "Sean 2026-10-09 (a hook seen rules out a quarter), 2026-12-28 (count only the ink)", "OFF (OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK)"),
     R(BEAMS, "duration", "head_fill_from_ink", "B", "filled or hollow decided from ink",
       "the head's fill is measured on the erased raster (`ink_net`); a head in a space loses its top 0.17-0.2 sp (Brahms 908 -> 13 boxes losing ink after the fix); 94 / 227 narrowed", S_ERASE, "retires with 2.206 (measure after the fix)"),
     R(BEAMS, "duration", "dot_ink_no_box", "A", "an unread round mark just right of a note may be its dot",
@@ -463,6 +465,7 @@ INFER_RULES = {
     "choose_other_staff_sign": (ACCS, "D:infer", "the other players' printed sign on the note they sound with this one gives its spelling (blue)", "ROADMAP 2.669 rule 2; Sean 2026-12-26 (doubling rule, blue only)", "landed 12-27 (OMR_OTHER_STAFF_SIGN, default ON)"),
     "choose_sign_two_readings": (ACCS, "D:infer", "the sign two other readings share, of a sign its readers name two ways (blue)", "ROADMAP 2.690 rule 1", "landed 12-27 (OMR_SIGN_TWO_READINGS, default ON)"),
     "choose_flat_bowl_too_tall": (ACCS, "D:infer", "the detector's sign for a flat whose bowl is taller than a flat's (blue)", "ROADMAP 2.690 rule 2", "landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON)"),
+    "write_fewest_flags_seen": (BEAMS, "D:infer", "a stem whose flag is seen and cannot be counted takes the fewest flags its ink shows, never the length without a flag (blue)", "ROADMAP 2.714; Sean 2026-10-09 (a hook seen helps the later deduction), 2026-12-28 (count only the ink)", "OFF (OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK)"),
     "gap_dynamic_to_the_part_coming_in": (TEXT, "D:infer", "a dynamic between two staves left open between them goes to the top voice of the bar below (blue, both owners carried)", "ROADMAP 2.694; Sean 2026-12-26 (\"it belongs to the top voice of the measure below\")", "ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE)"),
     "choose_sharp_uprights_too_short": (ACCS, "D:infer", "the detector's sign for a sharp whose uprights are shorter than a sharp's (blue)", "ROADMAP 2.690 rule 3", "landed 12-27 (OMR_SHARP_UPRIGHTS_TOO_SHORT, default ON)"),
 }
@@ -533,6 +536,7 @@ MODULES = {
     "movements.py": (STRUCT, "A", "a meter or key carry never crosses a movement boundary", "ROADMAP 4.2", "kept"),
     "margins.py": (STRUCT, "D:honesty", "every threshold refusal records how close it came", "Sean 2026-10-12 (inference principles)", "kept"),
     "head_place_ink.py": (HEADS, "A", "a head's line or space is read from its own ink, the box only says where to look; two readings that fit are written blue with both steps, no reading that fits writes the place as today, and an ink reading that disagrees with the box's step is written at the ink's step, blue, carrying both (flag OMR_HEAD_PLACE_FROM_INK, ROADMAP 2.593, default OFF)", "Sean 2026-12-16 ('boxes are only for identifying and the read must come from the ink itself')", "new: OFF"),
+    "flag_strokes.py": (BEAMS, "A", "a stem's flags are the separate strokes of ink leaving its free tip, down to the notehead's ink; never a box or its name", "ROADMAP 2.714; Sean 2026-12-28 (\"make sure you're just counting the ink\")", "OFF (OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK)"),
     "groups.py": (STRUCT, "D:honesty", "several witnesses to ONE fact and whether they agree (a second witness must be from a different source)", "page-facts s2", "kept"),
 }
 

@@ -20,6 +20,7 @@ from tools.omr.staged.record import Log, Outcome, Q, READERS
 
 from tools.omr.tests.test_staged_duration import CELL, SPACE, _flag, _staff_space, _stem, _beam
 from tools.omr.tests.stroke_map_fixture import file_note_ink
+from tools.omr.tests.pins_2714 import BOX_GIVES_THE_COUNT  # ROADMAP 2.714
 
 
 # ROADMAP 2.173 (`OMR_WHOLE_NEEDS_HOLLOW_NO_STEM` default ON, Sean 2026-10-19/20): this file tests the
@@ -167,6 +168,7 @@ class TestAFlagOnAnOpenHeadIsNotItsValue(unittest.TestCase):
         self.assertEqual(v.candidates[0].value["beats"], 2.0)
         self.assertIn(1.0, {c.value["beats"] for c in v.candidates})
 
+    @BOX_GIVES_THE_COUNT
     def test_FLAG_OFF_is_the_old_quarter(self):
         log = Log()
         g = self._half_with_flag(log)
@@ -174,6 +176,7 @@ class TestAFlagOnAnOpenHeadIsNotItsValue(unittest.TestCase):
         self.assertEqual(v.outcome, Outcome.DECIDED)
         self.assertEqual(v.value["beats"], 1.0)
 
+    @BOX_GIVES_THE_COUNT
     def test_CONTROL_a_flag_on_a_black_head_is_still_an_eighth(self):
         log = Log()
         g = _head(log, "noteheadBlackOnLine")

@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, FLAGS_FROM_INK_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -3254,3 +3254,40 @@ def gap_dynamic_to_the_part_coming_in(log: Log, cell: Subject) -> List[Proposal]
         return []
     return [Proposal(subject=cell, value=list(want), reason="gap_dynamic_to_the_part_coming_in", basis=tuple(v.basis or ()),
                      witnesses=(), detail={"marks": (v.detail or {}).get("marks"), "read_from": "ink and the bar's voices"})]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule -- a flag seen and not counted is written with the fewest flags seen (ROADMAP 2.714, switch OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.WRITE_FEWEST_FLAGS_SEEN,
+    switch=FLAGS_FROM_INK_SWITCH,
+    target=Q.DURATION,
+    reads=(Q.DURATION,),
+    scope=Kind.CELL,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED duration whose reason is `flag_seen_not_counted` -- a flag's ink leaves the stem and its strokes could not be "
+        "counted -- to the candidate with the fewest flags, which is one of that verdict's OWN candidates, every one of them at least one flag, "
+        "and nothing else. It never writes the value without a flag, never reads a box, a class name or the bar's sum, never acts on a length "
+        "narrowed for another reason, and never overturns a DECIDED one (a decided note on the same stem has already settled it in EVALUATE)."),
+    why_witnesses_are_independent=(
+        "It counts no witnesses: the evidence is one reading of one flag's ink, which shows at least this many flags and leaves more open. The "
+        "choice is labelled a guess (blue in the file) and the other counts are carried beside it."),
+)
+def write_fewest_flags_seen(log: Log, cell: Subject) -> List[Proposal]:
+    """The fewest flags the ink shows, for every length of the bar left open only on how many flags its stem carries (ROADMAP 2.714)."""
+    from .adjudicators.rhythm import FLAG_NOT_COUNTED_REASON
+    from .consequences import _standing
+    out: List[Proposal] = []
+    for v in _standing(log, cell, Q.DURATION):
+        if v.outcome is not Outcome.NARROWED or v.reason != FLAG_NOT_COUNTED_REASON:
+            continue
+        flagged = [c.value for c in (v.candidates or ()) if isinstance(c.value, dict) and (c.value.get("beam_levels") or 0) >= 1]
+        if flagged:
+            best = min(flagged, key=lambda c: c["beam_levels"])
+            out.append(Proposal(subject=v.subject, value=dict(best), reason="fewest_flags_seen", basis=(), witnesses=(),
+                                detail={"flags_seen_at_least": best["beam_levels"], "read_from": "the flag's own ink"}))
+    return out

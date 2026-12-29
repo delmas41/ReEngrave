@@ -323,7 +323,7 @@ SHARP_UPRIGHTS_TOO_SHORT_SWITCH = Switch("OMR_SHARP_UPRIGHTS_TOO_SHORT", _sharp_
 
 
 def _head_stem_from_the_note_stem_enabled() -> bool:
-    """ROADMAP 2.687 round 4: `OMR_HEAD_STEM_FROM_THE_NOTE_STEM` (built OFF, allow-list), read where it is defined, `note_stems.join_enabled`."""
+    """ROADMAP 2.687 round 4: `OMR_HEAD_STEM_FROM_THE_NOTE_STEM` (ON since landing run 19, 2026-12-29), read where it is defined, `note_stems.join_enabled`."""
     from . import note_stems as _NS
     return _NS.join_enabled()
 
@@ -338,6 +338,15 @@ def _one_dynamic_read_whole_enabled() -> bool:
 
 
 ONE_DYNAMIC_READ_WHOLE_SWITCH = Switch("OMR_ONE_DYNAMIC_READ_WHOLE", _one_dynamic_read_whole_enabled)
+
+
+def _flags_from_ink_enabled() -> bool:
+    """ROADMAP 2.714, INFER's half: the one switch of the ink flag count, `flag_strokes.enabled`."""
+    from . import flag_strokes as _FS
+    return _FS.enabled()
+
+
+FLAGS_FROM_INK_SWITCH = Switch("OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK", _flags_from_ink_enabled)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -448,13 +457,16 @@ class Inference(str, Enum):
     #: ROADMAP 2.690 rule 3. An alteration EVALUATE left NARROWED between the sharp a boxed sign's strokes named on two level uprights
     #: shorter than a sharp's and the other sign the detector names, collapsed to the latter. Written GUESSED (blue), both spellings carried.
     CHOOSE_SHARP_UPRIGHTS_TOO_SHORT = "choose_sharp_uprights_too_short"
-    #: ROADMAP 2.687 round 4 (switch `OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF). A head whose stem is only NARROWED to one stem (it meets
+    #: ROADMAP 2.687 round 4 (switch `OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, default ON). A head whose stem is only NARROWED to one stem (it meets
     #: that stem by a weaker sign than a full touch) and whose own length is NARROWED, collapsed to the one length every head DECIDED on that
     #: same stem carries -- where that length is one of its own candidates. Written GUESSED (blue), its own candidates carried.
     HEAD_TAKES_ITS_CHORD_MATES_STEM_VALUE = "head_takes_its_chord_mates_stem_value"
     #: ROADMAP 2.694. A dynamic printed in the gap between two staves, which ADJUDICATE left NARROWED between the staff above and the top
     #: voice of the bar below, given to the top voice of the bar below (Sean 2026-12-26). Written GUESSED (blue), both owners carried.
     GAP_DYNAMIC_TO_THE_PART_COMING_IN = "gap_dynamic_to_the_part_coming_in"
+    #: ROADMAP 2.714. A length ADJUDICATE left NARROWED because a flag is seen on the stem and its strokes could not be counted, given the
+    #: fewest flags the ink shows. Written GUESSED (blue), the other counts carried; never the value without a flag.
+    WRITE_FEWEST_FLAGS_SEEN = "write_fewest_flags_seen"
 
 
 #: The only prior states an inference may speak into.

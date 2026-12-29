@@ -146,6 +146,9 @@ KNOWN_GAPS: Dict[str, str] = {
         "range test needs `Q.INSTRUMENT`, which abstains on 22 of 22 and 27 "
         "of 27 staves of the two scanned pages. What this row adds is that "
         "wiring it also needs `subject=` — the positions are on the GLYPHS."),
+    "SCOPE-LATENT adjudicate_unison_voices declares Q.STEM_TIP_INK": (
+        "ROADMAP 2.714: read with `scope=SELF_AND_ANCESTORS` inside `rhythm.flags_by_ink` -> `_tip_obs`; the read is correct, the frame check cannot "
+        "see into the helper."),
     "SCOPE-LATENT adjudicate_voices declares Q.REST_IS_NOT_A_REST": (
         "ROADMAP 2.257 r2 (OMR_WHOLE_REST_OWN_STAFF): read per glyph with `subject=` in `_glyph_left_the_bar` (a refused box "
         "is not in the bar); declared at the cell it runs at, filed on the glyphs -- the read is correct, the frame check "

@@ -431,7 +431,7 @@ class Q(_Vocab):
     #: already has on this ink (`signs_on_this_ink`), and every refusal's words. Filed by `sign_before_note_ink.gather_signs_before_notes` (GATHER, after the page-wide pass);
     #: read only by `adjudicators.sign_before_note_ink`. Decides nothing.
     SIGN_BEFORE_NOTE_INK = "sign_before_note_ink"
-    #: ROADMAP 2.687 move 1 (switch `OMR_NOTE_STEMS_BY_INK`, built OFF; filed only with it ON): ONE ROW PER STEM of the page, on the page's
+    #: ROADMAP 2.687 move 1 (switch `OMR_NOTE_STEMS_BY_INK`, default ON; filed only with it ON): ONE ROW PER STEM of the page, on the page's
     #: subject, read from the page's ink by `note_ink` (`note_stems.file_page`): value = the stem's number on the page; detail: where its ink
     #: stands (`stem_box`, `x`, `thick`, how its pieces were joined `through`), the heads its ink touches and how (`heads`: key, side, `by` =
     #: touch / hair / rim / end / break, the rows that answer), its free end (`free`), what hangs there (`tip`: a beam to another stem with
