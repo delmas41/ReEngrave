@@ -15,8 +15,8 @@
   "date": "2026-12-29",
   "tile": "brahms_p5_cello_bar96_last_note.png",
   "asked": "Brahms page 5, bar 96, the Cello's second note (red box). Your recorded bar has F, in the Cello and the Contrabass; to us the head sits in the space under the F line. E-flat or F? If E-flat, I take it the Contrabass note under it is the same, unless you say otherwise.",
-  "sean": "Eb",
-  "means": "Cello bar 96 second note F3 -> Eb3 in the bar truth (imslp317803 p5); the Contrabass's same note F3 -> Eb3 is OURS, told to him and not objected to, to be checked on the print",
+  "sean": "Eb; then, of the Contrabass: \"Contrabass is Eb also\"",
+  "means": "Cello bar 96 second note F3 -> Eb3 and Contrabass bar 96 second note F3 -> Eb3 in the bar truth (imslp317803 p5); both his words",
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe DY, ROADMAP 2.723"
