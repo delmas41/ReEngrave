@@ -15,7 +15,8 @@ from tools.omr.staged import adjudicators  # noqa: F401 -- registers decisions
 from tools.omr.staged import small_rules as SR
 from tools.omr.staged.adjudicate import Evidence, REGISTRY
 from tools.omr.staged.adjudicators import rhythm as R
-from tools.omr.staged.record import Log, Q, Subject
+from tools.omr.staged import adjudicate as A
+from tools.omr.staged.record import Log, Outcome, Q, Subject, Verdict
 
 HERE = pathlib.Path(__file__).parent
 CASES = json.loads((HERE / "data_small_rules_2721.json").read_text())
@@ -95,6 +96,52 @@ def test_never_a_claim_that_is_guessed_or_contested_or_another_marks(change, mon
     rows = [dict(r, detail=dict(r["detail"], **change)) if r["quantity"] == "claimed_area" else r for r in WHOLE["glyph/9/0/0/10/8"]["rows"]]
     assert R._whole_rest_claimed(_ev(WHOLE["glyph/9/0/0/10/8"]["rows"], "glyph/9/0/0/10/8", Q.DURATION), 9) == {3351}
     assert R._whole_rest_claimed(_ev(rows, "glyph/9/0/0/10/8", Q.DURATION), 9) == set()
+
+
+# ── gap_dynamic ─────────────────────────────────────────────────────────
+
+def _gap_owner(name, cell, change=None):
+    """`adjudicate_dynamic_gap_owner` through `adjudicate_one` on the bar's own rows and verdicts, and the id of the mark's page row in this log."""
+    case, log, new = json.loads(json.dumps(CASES[name])), Log(), {}
+    if change:
+        change(case)
+    for r in sorted(case["observations"], key=lambda o: o["quantity"] == "dynamic_in_a_gap"):
+        det = dict(r["detail"])
+        if det.get("page_read_row"):
+            det["page_read_row"] = new[det["page_read_row"]]
+        new[r["id"]] = log.observe(Subject.from_key(r["subject"]), r["quantity"], r["value"], reader=r["reader"], frame=r["frame"], **det).id
+    for v in case["verdicts"]:
+        log.record(Verdict(id=v["id"], subject=Subject.from_key(v["subject"]), quantity=v["quantity"], outcome=Outcome(v["outcome"]), value=v["value"],
+                           decider=v["decider"], reason=v["reason"], detail=v["detail"]))
+    A._ensure_decisions()
+    mark = next(o for o in case["observations"] if o["quantity"] == "dynamic_in_a_gap" and o["subject"] == cell)
+    return A.adjudicate_one(log, A.REGISTRY[Q.DYNAMIC_GAP_OWNER], Subject.from_key(cell)), new[mark["detail"]["page_read_row"]]
+
+
+HORN_22 = "cell/1/1/6/7"
+
+
+def test_a_dynamic_under_a_resting_staff_is_the_playing_staffs(switch):
+    """Brahms p1 Horn 22: the `pp` stands between the upper horns' whole rest and the lower horns' `C5/2.~ || E4/2.~`; his truth has it on the lower."""
+    v, row = _gap_owner("horn_22", HORN_22)
+    assert v.outcome is Outcome.DECIDED and v.value == ([row] if switch else []), v
+    if switch:
+        assert v.reason == SR.STAFF_ABOVE_RESTS_REASON
+
+
+def _rest_above(case):
+    return next(v for v in case["verdicts"] if v["quantity"] == "duration" and v["subject"].startswith("glyph/1/1/5/7/") and v["detail"].get("rest"))
+
+
+@pytest.mark.parametrize("name, change", [
+    ("unread", lambda c: _rest_above(c).update(outcome="abstained", value=None)),
+    ("missing", lambda c: c.update(observations=[o for o in c["observations"] if o["subject"] != _rest_above(c)["subject"]])),
+    ("a half rest", lambda c: _rest_above(c)["detail"].update(rest="restHalf")),
+])
+def test_never_on_a_rest_that_is_not_read(name, change, monkeypatch):
+    monkeypatch.setenv(SR.ENV, "1")
+    v, _row = _gap_owner("horn_22", HORN_22, change)
+    assert v.value == [] and v.reason != SR.STAFF_ABOVE_RESTS_REASON, (name, v)
 
 
 # ── fermata ───────────────────────────────────────────────────────────
