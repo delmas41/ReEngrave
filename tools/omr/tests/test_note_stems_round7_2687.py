@@ -57,15 +57,16 @@ def test_a_letter_against_the_underside_of_a_head_is_not_its_second_stem(cases, 
     assert _ruling(log, LOWER_HEAD)["reason"] == "unison_two_voices"
 
 
-def test_the_head_before_standing_against_the_stem_does_not_make_it_a_letter(cases, monkeypatch):
-    """THE NEVER: Litolff page 8, Flute bar 247: a real down stem leaves its head at the left and the note before stands against its other side, so there is
-    head ink on both sides -- more than one head's width of it.  CONTROL (any width taken for one head, a thinner share for the middle): the real stem goes."""
-    case = cases["litolff_p8_flute_247"]
-    page, _res, _n = _read(case)
-    assert not [w for w in page.not_stems.values() if w["why"] == "out_of_the_middle_of_the_head"]
-    monkeypatch.setattr(NI, "MIDDLE_SHARE_MIN", 0.15)
-    page, _res, _n = _read(case)
-    assert [w for w in page.not_stems.values() if w["why"] == "out_of_the_middle_of_the_head"]
+@pytest.mark.parametrize("name,key,number,loose", [("litolff_p7_stem_497", "glyph/7/1/1/15/5", "MIDDLE_SHARE_MIN", 0.15),
+                                                   ("litolff_p1_stem_154", "glyph/1/0/3/0/4", "ONE_HEAD_WIDE_SP", (0.5, 3.0))])
+def test_a_real_stem_with_other_ink_against_it_stays_a_stem(cases, monkeypatch, name, key, number, loose):
+    """THE NEVERS, two real down stems of a head with a stem each way: a flag's tail stands against the other side of the one (Litolff page 7), more ink than
+    one head is wide stands about the other (page 1).  Both stems stay on their heads.  CONTROL (a thinner share taken for the middle; any width taken for
+    one head): that real stem is taken off its head."""
+    stems = lambda: [n.free for n in _read(cases[name])[1]["notes"] if any(h["key"] == key for h in n.heads)]
+    assert sorted(stems()) == ["bottom", "top"]
+    monkeypatch.setattr(NI, number, loose)
+    assert stems() == ["top"]
 
 
 # ------------------------------------------- 2. two beams run together at this stem

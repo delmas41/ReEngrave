@@ -1056,7 +1056,7 @@ def _own_ink(page: Page, s: Stroke, box: Sequence[float], sp: float) -> float:
 
 #: a box this tall or taller (in spaces) with no solid square of `A_SOLID_HEAD_SP` in it, off the stem, holds no filled head
 #: Round 7 (`_uprights_out_of_the_middle_of_a_head`): an upright comes out of the MIDDLE of its head where the head's own ink stands on both sides of it, each side at
-#: least this share of the ink's width there.  Fourteen pages, 246 heads with an upright each way: a stem leaves 0-0.19 of its head on the far side, the letter 0.37.
+#: least this share of the ink's width there.  The letter of Horn 82: 0.37.  Fourteen pages: at 0.15 two real stems (Litolff pages 1 and 7) would go, at 0.25 none.
 MIDDLE_SHARE_MIN = 0.25
 #: ... and that width is ONE head's, in spaces: more is the next note's head or a sign standing against the stem, less is a rim or a ledger stub.
 ONE_HEAD_WIDE_SP = (0.9, 1.6)
@@ -1094,8 +1094,9 @@ def _uprights_out_of_the_middle_of_a_head(page: Page, by_head: Dict[str, List[in
     together are one head wide (`ONE_HEAD_WIDE_SP`).  Asked only where another upright leaves the same head the other way, touching it at its side: that one is the stem.
 
     NEVER the head's only upright; never two uprights that leave the head the same way; never an upright that runs on past the head both ways (Brahms page 19, Cello
-    bar 362: the stem of a chord with a sharp against the head on its other side); never where the ink on the far side is more than this head (the note before
-    standing against the stem, Litolff page 8 Flute bar 247); never where another head of the upright stands on that side (a second)."""
+    bar 362: the stem of a chord with a sharp against the head on its other side); never where only a thin stub stands on the far side (a flag's tail, a ledger
+    line: Litolff page 7, a real down stem), nor where there is more ink about it than one head is wide (Litolff page 1); never where another head of the
+    upright stands on that side (a second)."""
     def sides_of(s: Stroke, h: Dict[str, Any], sp: float) -> Optional[Tuple[float, float, float]]:
         """(near side, far side, whole width) of the solid ink at the upright over the rows the head's ink meets it, medians, in spaces"""
         lim, rows = int(round(ONE_HEAD_WIDE_SP[1] * sp)), []
