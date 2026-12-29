@@ -52,7 +52,6 @@ TIP_STRAIGHT = 0.10         # past the break the stem's left edge stays this str
 TIP_PAST_MIN = 0.4          # ... over at least this much ink
 LINE_KEEP = 1.3             # raw ink thicker than this many line thicknesses is more than the line
 THROUGH = 0.4               # a stroke crossing a line leaves it no further than this along the line from where it went in
-THROUGH_TALL = 1.6          # ... and the line's own ink there is no taller than this many line thicknesses
 HEAD_SOLID_FROM, HEAD_SOLID_TO = 0.12, 0.85        # the head's solid core stands this far out from the stem
 HEAD_SOLID_SHARE = 0.97
 HEAD_SOLID_TALL = 0.40
@@ -68,8 +67,8 @@ STEEP = 1.0                 # ... or falling less steeply than this: what lies a
 FALL = 0.55                 # a flag's middle falls at least this much toward the head per unit outward (515 true first flags: .64 and up; a slur's end: .46)
 UNDERSIDE = 0.05            # the lower edge of a flag standing alone goes down at least this far from where it leaves the stem
 SETTLED = 0.12              # ... read once the stroke is this far out and this far down
-UPPER_OUT, UPPER_FALL, UPPER_UNDER = 0.70, 0.82, 0.20      # a stroke whose lower side runs into other ink: its UPPER edge alone, all the way out, falling this
-#                             steeply, with the lower side going down too (real flags .89 and up; a slur or a repeat stroke .75 and under)
+UPPER_OUT, UPPER_FALL = 0.70, 0.82     # a stroke whose lower side runs into other ink: its UPPER edge alone, all the way out, falling this steeply
+#                             (real flags .89 and up; a slur or a repeat stroke .75 and under)
 TOUCH_TALL, TOUCH_ABOVE = 0.50, -0.35      # a mark that only touches the stem's left: no taller than this, and it does not go up past the tip
 AT_THE_EDGE = 0.10          # a tip this near the edge of the picture may go on past it
 LINE_SHARE = 0.75           # a stroke with this share of its rows on a staff or ledger line is the line
@@ -209,7 +208,7 @@ def _line_out_flag_kept(erased: Any, raw: Any, s1: int, sp: float, through: bool
     src[:, :s1 + 1] = False                     # the stem goes through every line: it is no stroke beside itself
     for x in range(max(0, s1 + 1), min(W, s1 + int(1.6 * sp))):
         for a, b in _runs(gone[:, x]):
-            if b - a <= THROUGH_TALL * line and a > 1 and b < H - 1:
+            if a > 1 and b < H - 1:
                 lo, hi = max(s1 + 1, x - r), min(W, x + r + 1)
                 if src[a - 2:a, lo:hi].any() and src[b:b + 2, lo:hi].any():
                     out[a:b, x] = True
@@ -292,8 +291,7 @@ def _wedge(c: Sequence[Tuple[int, int, int]], sp: float) -> bool:
 def _upper_edge_falls(c: Sequence[Tuple[int, int, int]], sp: float) -> bool:
     """A flag whose lower side has run into other ink (a line, a slur, a neighbour): its upper edge still falls away all the way out."""
     out = c[-1][0] - c[0][0] + 1
-    return bool(out >= UPPER_OUT * sp and -.1 <= c[0][1] / sp - TOP <= FIRST and (c[-1][1] - c[0][1]) >= UPPER_FALL * out
-                and max(q[2] for q in c) - c[0][2] >= UPPER_UNDER * sp)
+    return bool(out >= UPPER_OUT * sp and -.1 <= c[0][1] / sp - TOP <= FIRST and (c[-1][1] - c[0][1]) >= UPPER_FALL * out)
 
 
 def count(erased: Any, raw: Any, x0: float, x1: float, tip: float, into: float, sp: float, length: float) -> Dict[str, Any]:
@@ -390,7 +388,7 @@ def _look(ink: Any, whole: Any, s0: int, s1: int, sp: float, length: float, thro
     if not n:
         out.update(**(dict(why=WHY_HIDDEN) if hidden and not through else dict(count=0, lo=0, hi=0, why=WHY_NONE)))
     elif crossed:
-        # one flag, well formed, with one short mark on the stem's left (a slur's end, a dot): the flag is seen. A slash or a letter is taller, stands past
+        # one flag, well formed, with one short mark on the stem's left (a slur's end, a dot): the flag is seen. A slash or a letter is taller, goes up past
         # the tip, or comes with level or rising strokes of its own.
         touched = (n == 1 and flags[0][3] >= STEEP and flags[0][0] <= FIRST and flags[0][1] - flags[0][0] <= ROOT_MAX and len(left) == 1
                    and left[0][1] - left[0][0] <= TOUCH_TALL and left[0][0] > TOUCH_ABOVE and not any(d[0] in ("level_or_rising", "wedge") for d in refused))

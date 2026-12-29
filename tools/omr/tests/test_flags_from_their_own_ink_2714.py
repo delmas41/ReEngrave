@@ -2,7 +2,7 @@
 
 Sean 2026-12-28: "Don't let the box and the ink interfere, and make sure you're just counting the ink."
 
-THE CONTROLS ARE REAL PIXELS (CLAUDE.md rule 7): `data_flag_strokes_2714.json` holds the raw and the staff-erased ink round nineteen stem ends of printed pages
+THE CONTROLS ARE REAL PIXELS (CLAUDE.md rule 7): `data_flag_strokes_2714.json` holds the raw and the staff-erased ink round forty stem ends of printed pages
 (Litolff, Breitkopf, Simrock, the Berlioz edition), with the stem reader's own edges. Each case's `who` says whose eyes the answer is: Sean's (his bar truth, or
 Cello 491 by name) or OURS -- his truth pages hold no unbeamed stem with two or more flags, so every two-, three- and four-flag case is our look at the crop.
 
@@ -39,10 +39,14 @@ def _count(name):
     return FS.count(_ink(name, "erased"), _ink(name, "raw"), d["x0"], d["x1"], d["tip"], d["into"], d["space"], d["length"])
 
 
-COUNTED = {"cello_491": 1, "slur_end_at_a_quarter": 0, "quarter_oboes_42": 0, "flag_on_a_line": 1, "flag_and_a_late_stroke": 1, "flag_torn_on_a_line": 1,
+COUNTED = {"cello_491": 1, "quarter_oboes_42": 0, "flag_on_a_line": 1, "flag_and_a_late_stroke": 1, "flag_with_a_line_at_its_root": 1,
+           "rough_stem": 0, "slur_meets_a_line": 0, "slur_on_the_second_look": 0, "ink_above_the_tip": 0, "slash": 0, "letters_ff_at_the_stem": 0,
+           "slur_carried_through_a_line": 0, "slur_falling_away": 0, "slur_end": 0,
            "two_flags": 2, "two_flags_at_a_sound_tip": 2, "three_flags": 3, "three_flags_thin": 3, "three_flags_near_the_head": 3, "four_flags": 4}
 #: name -> (reason, fewest, most); the flags in the print (our look) lie between
-SEEN = {"middle_flag_not_read": ("spacing", 2, 3), "root_too_tall": ("spacing", 1, 2), "thick_root": ("unresolved", 2, 3), "stroke_that_thickens": ("unresolved", 1, 2)}
+SEEN = {"middle_flag_not_read": ("spacing", 2, 3), "root_too_tall": ("spacing", 1, 2), "thick_root": ("unresolved", 2, 3), "stroke_that_thickens": ("unresolved", 1, 2),
+        "letters_and_one_flag": ("unresolved", 1, 3), "flag_torn_on_a_line": ("runs_into_other_ink", 1, 2), "flag_parted_by_a_line": ("torn_at_a_staff_line", 1, 2),
+        "flag_with_its_lower_side_hidden": ("runs_into_other_ink", 1, 2), "slur_touches_the_stem": ("a_mark_touches_the_stem", 1, 2)}
 
 
 @pytest.mark.parametrize("name,flags", sorted(COUNTED.items()))
@@ -57,16 +61,30 @@ def test_a_flag_seen_and_not_counted_says_so_with_at_least_one_flag(name):
     assert got["count"] is None and (got["why"], got["lo"], got["hi"]) == SEEN[name] and got["why"] in FS.FLAG_SEEN, got
 
 
-@pytest.mark.parametrize("name,why", [("no_room", "no_room"), ("slur_through_the_tip", "crosses_both_sides"), ("starts_too_far_down", "starts_past_the_tip")])
+@pytest.mark.parametrize("name,why", [("no_room", "no_room"), ("slur_through_the_tip", "crosses_both_sides"), ("starts_too_far_down", "starts_past_the_tip"),
+                                      ("stroke_far_down", "starts_past_the_tip"), ("letter_on_the_tip", "crosses_both_sides"),
+                                      ("letters_past_the_tip", "crosses_both_sides"), ("tall_ink_on_the_left", "crosses_both_sides"),
+                                      ("stem_to_the_edge", "tip_at_the_edge_of_the_picture"), ("slur_end_at_a_quarter", "tip_at_the_edge_of_the_picture"),
+                                      ("ledger_line_and_a_dot", "tip_at_the_edge_of_the_picture")])
 def test_ink_that_says_nothing_about_a_flag_is_an_abstention(name, why):
     got = _count(name)
     assert got["count"] is None and got["why"] == why and why not in FS.FLAG_SEEN
 
 
 @pytest.mark.parametrize("cut,loose,name,then", [
-    ("FALL", 0.40, "slur_end_at_a_quarter", 1),                  # a slur's end would be a flag on Sean's quarter
-    ("WELL_OUT", 0.15, "quarter_oboes_42", 1),                   # so would the stem's own swelling at a staff line
-    ("LINE_KEEP", 99.0, "flag_on_a_line", 0),                    # the eraser would take his eighth's flag with the line
+    ("FALL", 0.45, "slash", 1),                                  # a tremolo slash would be a flag
+    ("GOES_OUT", 0.15, "slur_end", 1),                           # so would a slur's end
+    ("UNDERSIDE", -9.0, "slur_meets_a_line", 1),                 # ... a slur leaving the stem on a staff line
+    ("WELL_OUT", 0.15, "letters_ff_at_the_stem", "torn_at_a_staff_line"),        # on the second look: letters
+    ("STEEP", 0.55, "slur_carried_through_a_line", "torn_at_a_staff_line"),      # ... and a slur carried through a line
+    ("UPPER_FALL", 0.6, "slur_falling_away", "runs_into_other_ink"),
+    ("UPPER_OUT", 9.0, "flag_with_its_lower_side_hidden", 0),    # his eighth, a slur run into its flag, would be a plain quarter
+    ("THROUGH", 0.0, "flag_parted_by_a_line", 0),                # his eighth, its flag parted by a staff line, too
+    ("LINE_KEEP", 99.0, "flag_on_a_line", "torn_at_a_staff_line"),               # the eraser would take his eighth's flag with the line
+    ("LINE_SHARE", 1.1, "flag_with_a_line_at_its_root", "unresolved"),
+    ("AT_THE_EDGE", -9.0, "stem_to_the_edge", 0),                # "no flag" said where the picture ends before the stem does
+    ("TOUCH_TALL", 9.0, "tall_ink_on_the_left", "a_mark_touches_the_stem"),
+    ("TOUCH_ABOVE", -9.0, "letters_past_the_tip", "a_mark_touches_the_stem"),
     ("BORN_BY", 0.80, "flag_and_a_late_stroke", 2),              # ink met later on would be a second flag on his eighth
     ("ROOM", 0.2, "no_room", 0),                                 # "nothing hangs here" said where there was no room to look
     ("HEAD_SOLID_SHARE", 1.1, "no_room", 0),                     # the head's own ink not seen
@@ -74,16 +92,19 @@ def test_ink_that_says_nothing_about_a_flag_is_an_abstention(name, why):
     ("ROOT_MAX", 9.0, "root_too_tall", 1),
     ("THICK_ROOT", 9.0, "thick_root", 2),                        # three printed flags counted two
     ("JUMP", 9.0, "stroke_that_thickens", 2),
+    ("FIRST", 9.0, "stroke_far_down", 1),
     ("LONG_ENOUGH", 0.03, "slur_through_the_tip", 2),
-    ("REACH", 9.0, "four_flags", None),
-    ("THIN", 0.02, "three_flags_thin", None),
-    ("HEAD_SOLID_TALL", 0.1, "three_flags_near_the_head", None),
-    ("TIP_STRAIGHT", 9.0, "two_flags_at_a_sound_tip", None),
-    ("LINE_SHARE", 1.1, "flag_torn_on_a_line", 0)])
+    ("REACH", 9.0, "four_flags", "unresolved"),
+    ("THIN", 0.02, "three_flags_thin", "unresolved"),
+    ("HEAD_SOLID_TALL", 0.1, "three_flags_near_the_head", "no_room"),
+    ("TIP_STRAIGHT", 9.0, "two_flags_at_a_sound_tip", "crosses_both_sides")])
 def test_each_refusing_cut_holds_a_real_case(cut, loose, name, then):
-    before = _count(name)["count"]
+    def reads():
+        got = _count(name)
+        return got["why"] if got["count"] is None else got["count"]
+    before = reads()
     with mock.patch.object(FS, cut, loose):
-        after = _count(name)["count"]
+        after = reads()
     assert after == then and after != before
 
 
@@ -112,8 +133,10 @@ def test_gather_files_the_count_the_range_the_no_and_the_abstention():
     assert [(r.value, r.detail["hooks"]) for r in rows] == [(True, 1)]
     rows, _ = _observed("middle_flag_not_read")
     assert [(r.value, r.detail["hooks"], r.detail["hooks_min"], r.detail["hooks_max"], r.detail["hooks_reason"]) for r in rows] == [(True, None, 2, 3, "spacing")]
-    rows, _ = _observed("slur_end_at_a_quarter")
+    rows, _ = _observed("quarter_oboes_42")
     assert [r.value for r in rows] == [False]
+    rows, refusals = _observed("stem_to_the_edge")
+    assert not rows and [r.detail["why"] for r in refusals] == ["tip_at_the_edge_of_the_picture"]
     rows, refusals = _observed("no_room")
     assert not rows and [r.reason for r in refusals] == [ABSTAIN.OCCUPIED]
 
