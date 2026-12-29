@@ -214,7 +214,7 @@ def test_the_leg_of_a_sign_before_the_head_is_not_a_stem(cases, monkeypatch, nam
     # NARROWED, never decided by the setting-aside, until a third publisher confirms the cut
     assert got["outcome"] == "narrowed" and got["reason"] == "stem_beside_a_sign_leg_set_aside"
     assert [j["stem"] for j in got["stems"]] == [j["stem"] for j in row.detail["joins"] if not j.get("in_sign_box")]
-    assert got["set_aside"] == [dict(note_stem=legs[0]["stem"], why="a_leg_of_the_sign_before_the_head", sign=legs[0]["in_sign_box"]["key"])]
+    assert got["set_aside"] == [dict(note_stem=legs[0]["stem"], why="a_leg_of_the_sign_before_the_head", sign=legs[0]["in_sign_box"]["key"], free=legs[0].get("free"))]
     v = _head_stem(log, case["focus"])
     assert v.outcome is not Outcome.DECIDED and v.reason == "stem_beside_a_sign_leg_set_aside" and v.detail["set_aside"] == got["set_aside"]
 
@@ -891,6 +891,96 @@ def test_a_box_on_the_flag_at_a_stems_end_is_the_flags_ink(cases, monkeypatch):
     monkeypatch.setattr(NI, "_boxes_on_the_flag_at_a_stems_end", lambda *a, **k: {})
     log, _s = _filed(cases[name], monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
     assert _at(log, box)[0] is not None and free(log) is None
+
+
+def _way(log, key):
+    A._ensure_decisions()
+    return A.adjudicate_one(log, A.REGISTRY[Q.STEM_DIRECTION], Subject.from_key(key))
+
+
+def test_a_box_over_a_head_and_its_flag_does_not_hide_the_stems_free_end(cases, monkeypatch):
+    """Brahms page 25, Bassoon bar 472 (his "G3+G4/8", staccatissimo at 2.5): of three boxes on the G3 one is three spaces tall, over the head and its
+    flag.  ON: the stem's free end is the foot and the G4 stands on a stem down.  CONTROL (the step taken away): no free end, no direction -- his
+    staccato was lost.  THE NEVERS: with no other box on the head, nobody says where it ends; what is as solid as a head is a head; and no other
+    place of this file moves."""
+    from tools.omr.staged import note_ink as NI
+    name, g4, tall = "brahms_p25_bassoon_472_box_on_head_and_flag", "glyph/25/0/3/0/6", "glyph/25/0/3/0/24"
+    step, moved = NI._free_end_past_a_box_on_a_head_and_its_flag, {}
+    for n, c in cases.items():
+        def logged(page, notes, spans, heads, _n=n):
+            before = {x.stroke: x.free for x in notes}
+            step(page, notes, spans, heads)
+            moved[_n] = [x.stroke for x in notes if x.free != before[x.stroke]]
+        monkeypatch.setattr(NI, "_free_end_past_a_box_on_a_head_and_its_flag", logged)
+        log, _s = _filed(c, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+        if n == name:
+            v = _way(log, g4)
+            assert (v.outcome, v.value, v.reason) == (Outcome.DECIDED, "down", "note_stem_free_end")
+            assert _at(log, tall)[0] is not None                # the tall box does hold a head: it stays on the stem
+    assert {n for n, m in moved.items() if m} == {name}
+    monkeypatch.setattr(NI, "_free_end_past_a_box_on_a_head_and_its_flag", lambda *a, **k: None)
+    v = _way(_filed(cases[name], monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)[0], g4)
+    assert (v.outcome, v.reason) == (Outcome.ABSTAINED, "note_stem_has_no_free_end")
+    monkeypatch.setattr(NI, "_free_end_past_a_box_on_a_head_and_its_flag", step)
+    alone = dict(cases[name], rows=[r for r in cases[name]["rows"] if r["subject"] not in ("glyph/25/0/3/0/29", "glyph/25/0/3/0/31")])
+    assert _way(_filed(alone, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)[0], g4).reason == "note_stem_has_no_free_end"
+    solid = NI._largest_solid
+    monkeypatch.setattr(NI, "_largest_solid", lambda page, s, box, sp: max(solid(page, s, box, sp), NI.A_SOLID_HEAD_SP))
+    assert _way(_filed(cases[name], monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)[0], g4).reason == "note_stem_has_no_free_end"
+
+
+def test_a_signs_leg_and_the_stem_that_leave_the_head_one_way_give_its_way(monkeypatch):
+    """Brahms page 25, Clarinet bar 473 (his "C#5+C#6/8", staccatissimo at 1.5), the page's own filed rows: the sharp's leg and the note's stem both
+    touch the C#6 and both run down.  Which of them is the stem stays only narrowed (the manager's ruling on the leg), but the way is down whichever
+    it is.  CONTROL: with the clause off the way is not said, and his staccato was lost.  THE NEVER: where the leg leaves the head another way, or has
+    no one free end."""
+    with gzip.open(FIXTURE.replace(".json.gz", "_brahms_p25_clarinet_473.json.gz"), "rt") as f:
+        rows = json.load(f)["rows"]
+    for k in SWITCHES:
+        monkeypatch.setenv(k, "1")
+    c6 = "glyph/25/0/2/1/11"
+
+    def filed():
+        log = Log()
+        for r in rows:
+            log.observe(Subject.from_key(r["subject"]), r["quantity"], r["value"], reader=r["reader"], frame=r["frame"], **r["detail"])
+        return log
+    log = filed()
+    got = _ruling(log, c6)
+    assert (got["outcome"], got["reason"], len(got["set_aside"])) == ("narrowed", "stem_beside_a_sign_leg_set_aside", 1)
+    v = _way(log, c6)
+    assert (v.outcome, v.value, v.reason) == (Outcome.DECIDED, "down", "every_upright_at_the_head_runs_one_way")
+    for free in ("top", "both", None):
+        assert NS.way_beside_a_sign_leg(dict(got, set_aside=[dict(got["set_aside"][0], free=free)])) is None, free
+    monkeypatch.setattr(NS, "way_beside_a_sign_leg", lambda got: None)
+    v = _way(filed(), c6)
+    assert (v.outcome, v.reason) == (Outcome.ABSTAINED, "no_one_note_stem")
+
+
+def test_a_slur_that_starts_at_a_stem_is_not_its_flag(cases, monkeypatch):
+    """Brahms page 15, Cello bar 286 (Sean: "dotted quarter"): the slur starts against the stem just under its tip, a staff line cuts it, and the stub was
+    read as a flag -- the note was written a dotted eighth.  ON: the tip cannot be told, so the page gives no count ([2.8]: never "no flag").
+    CONTROL (the step taken away): the flag is back.  THE NEVERS, on a real flag with a slur starting at its root (Brahms page 1): it stays a flag, and it is
+    the stub's width that keeps it (with that bar lifted it would be taken); and no other place of this file moves."""
+    name, real = "brahms_p15_cello_286_slur_at_the_stem", "brahms_p1_flag_with_a_curve_at_its_root"
+    page_of = lambda c: Subject.from_key("page/%d" % c["page"])
+
+    def tip(n, key):
+        log, summary = _filed(cases[n], monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+        sid = _at(log, key)[0].detail["joins"][0]["stem"]
+        return [r for r in log.rows(Q.NOTE_STEM, page_of(cases[n])) if r.value == sid][-1].detail["tip"], _ruling(log, key), log, summary
+    for n, c in cases.items():
+        _log, summary = _filed(c, monkeypatch, NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
+        assert summary.get("flags_on_a_curve", 0) == (1 if n == name else 0), n
+    t, got, log, _s = tip(name, "glyph/15/0/9/3/0")
+    assert (t["kind"], t["why"]) == ("cannot_tell", "a_curve_starts_at_the_stem")
+    row = [r for r in log.rows(Q.NOTE_STEM, page_of(cases[name])) if r.value == got["stems"][0]["stem"]][-1]
+    assert got["outcome"] == "decided" and NS.tip_count(got, [(got["stems"][0], row)]) is None
+    assert tip(real, "glyph/1/0/3/4/15")[0]["kind"] == "flag"
+    monkeypatch.setattr(NS, "CURVE_STUB_SP", 99.0)
+    assert tip(real, "glyph/1/0/3/4/15")[0].get("why") == "a_curve_starts_at_the_stem"
+    monkeypatch.setattr(NS, "curve_at_the_flag", lambda *a: None)
+    assert tip(name, "glyph/15/0/9/3/0")[0]["kind"] == "flag"
 
 
 def test_an_accent_over_one_head_with_a_stem_each_way_is_that_heads(cases, monkeypatch):

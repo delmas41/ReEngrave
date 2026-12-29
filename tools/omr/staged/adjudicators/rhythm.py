@@ -10835,7 +10835,7 @@ def _stems_on(head_box, stems):
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("stem_projection", "beam_mate", "no_stem", "stems_disagree",
              "no_evidence", "stem_readers_disagree", "page_stem", "stem_ends_in_its_heads", "stem_has_no_head",
-             "note_stem_free_end", "two_stems_in_one_line", "note_stem_has_no_free_end", "no_one_note_stem"),
+             "note_stem_free_end", "two_stems_in_one_line", "note_stem_has_no_free_end", "no_one_note_stem", "every_upright_at_the_head_runs_one_way"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_stem_direction(ev: Evidence) -> Ruling:
@@ -10883,6 +10883,10 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
             if got.get("outcome") != "decided" or not pst:
                 if got.get("outcome") == "abstained":
                     return Ruling.abstain("no_stem", used=(box[-1].id,), note_stems=got.get("reason"))
+                way = _NST.way_beside_a_sign_leg(got)
+                if way is not None:            # round 6: the sign's leg and the stem leave the head the same way, so the way follows whichever is the stem
+                    return Ruling(value=way, reason="every_upright_at_the_head_runs_one_way", used=(box[-1].id,) + tuple(r.id for _j, r in pst if r is not None),
+                                  detail={"note_stem": got["stems"][0].get("stem"), "set_aside": [a["note_stem"] for a in got["set_aside"]]})
                 return Ruling.abstain("no_one_note_stem", used=(box[-1].id,), note_stems=got.get("reason"))
             j, prow = pst[0]
             free = ((prow.detail or {}).get("free") if prow is not None else None)

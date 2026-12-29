@@ -66,6 +66,13 @@ SIGN_LEG_INSIDE_MIN = 0.8
 #: bowl).  A box most of whose ink is the upright is a box drawn on a stem (move 4), not a sign with a leg.  Both shares are measurements on
 #: Litolff and Breitkopf ([4.7]); on his nine pages the uprights the rule sets aside sit at 0.92-1.0 and 0.10-0.34.
 SIGN_LEG_SHARE_MAX = 0.5
+#: Round 6 (`curve_at_the_flag`), in spaces: a curve starts AT a stem where its line begins no farther right of it than this, and at the place a "flag"
+#: meets the stem where it runs this near it.
+CURVE_START_SP = 1.5
+CURVE_ROOT_SP = 0.5
+#: ... and the stub a cut curve leaves beside the stem reaches less than this from it: 0.29-0.55 on twelve slurs at a stem (Brahms pages 15, 16, 21), 0.86 and
+#: more on the ten real flags a curve also starts at (pages 1, 4, 21).  Breitkopf only: it says "cannot tell", never a value ([4.7]).
+CURVE_STUB_SP = 0.7
 #: A stem's own line "stops a head short" of a head where it ends this far from the head's rows, in the head's own heights (-1.0 = one whole
 #: head lies between); it "ends at" the head where it comes nearer than that.
 A_HEAD_SHORT = -0.5
@@ -291,7 +298,7 @@ def read_page(ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], b
 
 
 def _tip_short(tip: Dict[str, Any]) -> Dict[str, Any]:
-    out = {k: tip[k] for k in ("kind", "why", "levels", "full", "hooks", "line_runs_on", "ragged_px") if k in tip}
+    out = {k: tip[k] for k in ("kind", "why", "levels", "full", "hooks", "line_runs_on", "ragged_px", "curve") if k in tip}
     bands = []
     for side in ("left", "right"):
         for b in tip.get(side, ()):
@@ -300,6 +307,50 @@ def _tip_short(tip: Dict[str, Any]) -> Dict[str, Any]:
     if bands:
         out["bands"] = bands
     return out
+
+
+def arc_runs_from_log(log: Any, page: int) -> List[Tuple[int, List[Tuple[float, float]]]]:
+    """[(ordinal, the traced line's points in page px)] of the curves the page-wide pass read from their OWN ink (`Q.PAGE_ARC` value `run`).  Never
+    a curve seeded by a detector's box, nor a box no run witnesses."""
+    from . import record as R
+    from .record import Q
+    out = []
+    for o in log.rows(Q.PAGE_ARC, R.page(page)):
+        pts = (o.detail or {}).get("points") or ()
+        if o.value == "run" and len(pts) >= 2:
+            out.append((int((o.detail or {}).get("ordinal", -1)), [(float(x), float(y)) for x, y in pts]))
+    return out
+
+
+def curve_at_the_flag(pg: Any, note: Any, arcs: Sequence[Tuple[int, List[Tuple[float, float]]]]) -> Optional[Dict[str, Any]]:
+    """ROUND 6 -- A FLAG STAYS BY ITS STEM; A CURVE THAT STARTS AT THE STEM AND RUNS ON PAST WHERE ANY FLAG REACHES IS A SLUR OR A TIE.
+
+    Brahms page 15, Cello bar 286 (his dotted quarter): the slur starts against the stem just under its tip, a staff line cuts it there, and the bit left
+    beside the stem was read as a flag, so the note was written a dotted eighth.  The page-wide pass had read that curve before the stems, from its
+    own ink, 29 spaces wide ([3.4]: a later reader may mark claimed ink, never take it).
+    The curve: its traced line starts at this stem (within a space and a half to the right of it), there where the "flag" meets the stem (within half a
+    space of its root), and runs on farther from the stem than a flag's window; and what stands beside the stem is only a stub of it.  Returns {arc, starts_sp, runs_sp} or None; the caller says "cannot tell", never "no flag".
+    NEVER a curve that only passes by (it starts left of the stem); never one that ends within a flag's reach (the flag itself traced as a curve);
+    never one that starts at the other end of the stem, over the note's own head (Brahms page 19, four real flags with a slur over the head); never
+    where the ink beside the stem stands out from it as a flag does, though a curve starts there too (Brahms page 1, five real flags)."""
+    from . import note_ink as NI
+    if note.tip.get("kind") != "flag":
+        return None
+    hooks = [b for b in note.tip.get("right", ()) if b.get("kind") == "hook" and (b.get("hook") or {}).get("ok")]
+    s = pg.strokes[note.stroke]
+    y_end = s.y0 if note.free == "top" else s.y1
+    sp, edge = pg.space_at(s.xc, y_end), float(s.cols(y_end)[1])
+    for ordinal, pts in arcs:
+        first = min(pts)
+        if not (float(s.xc) - 0.5 * sp <= first[0] <= edge + CURVE_START_SP * sp) or max(pts)[0] - edge < NI.HOOK_WINDOW_WIDE_SP * sp:
+            continue
+        near = [y for x, y in pts if x <= edge + CURVE_START_SP * sp]
+        for b in hooks:
+            off = float(b["hook"].get("root_from_end_sp") or 0.0) * sp
+            root = y_end + off if note.free == "top" else y_end - off
+            if float(b["hook"].get("wide_sp") or 0.0) < CURVE_STUB_SP and any(abs(y - root) <= CURVE_ROOT_SP * sp for y in near):
+                return dict(arc=ordinal, starts_sp=round((first[0] - edge) / sp, 2), runs_sp=round((max(pts)[0] - edge) / sp, 1))
+    return None
 
 
 def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Sequence[float]], *, cells: Optional[Sequence[Any]] = None,
@@ -326,6 +377,13 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
         if key is not None:
             cells_by_key[(c.page_index, key[0], key[1], c.measure_index)] = c
     notes = {n.stroke: n for n in res["notes"]}
+    arcs = arc_runs_from_log(log, page)
+    curves = 0
+    for n in notes.values():
+        curve = curve_at_the_flag(pg, n, arcs)
+        if curve is not None:
+            n.tip = dict(n.tip, kind="cannot_tell", why="a_curve_starts_at_the_stem", curve=curve)
+            curves += 1
     signs = [b for b in boxes if is_sign_box(b["cls"])]
     marked: Dict[int, List[Dict[str, Any]]] = {}
     for k, b in res["boxes"].items():
@@ -333,7 +391,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
             marked.setdefault(int(b["stroke"]), []).append(dict(key=k, cls=box_of[k]["cls"], share=b["stem_share"], left_over_share=b.get("left_over_share"),
                                                                  stem_rows_share=b.get("stem_rows_share")))
     summary = dict(stems=0, heads_joined=0, heads_no_stem=0, heads_two_stems=0, boxes_marked=0, claims=0, claim_strokes=0, views=0, crowded=len(res["crowded"]),
-                   not_stems=len(res["not_stems"]), by={})
+                   not_stems=len(res["not_stems"]), by={}, **({"flags_on_a_curve": curves} if curves else {}))
     per_head: Dict[str, List[Dict[str, Any]]] = {}
     views: Dict[Tuple[str, int], Tuple[str, List[float]]] = {}
     for sid, n in sorted(notes.items()):
@@ -466,7 +524,7 @@ def head_stem_ruling(row: Optional[Dict[str, Any]], abstained: bool) -> Dict[str
     # down made one right head "two voices" and the bar was written nine notes too many.)
     legs = [j for j in joins if j.get("in_sign_box")]
     if legs and len(legs) < len(joins):
-        aside += [dict(note_stem=j.get("stem"), why="a_leg_of_the_sign_before_the_head", sign=j["in_sign_box"].get("key")) for j in legs]
+        aside += [dict(note_stem=j.get("stem"), why="a_leg_of_the_sign_before_the_head", sign=j["in_sign_box"].get("key"), free=j.get("free")) for j in legs]
         joins = [j for j in joins if not j.get("in_sign_box")]
     more = {"set_aside": aside} if aside else {}
     if any(j.get("cell_stem") is None for j in joins):
@@ -579,6 +637,17 @@ def stem_name_of(stem: Optional[str], direction_reason: Optional[str], way: Opti
     if stem and direction_reason == TWO_IN_LINE and way in ("up", "down"):
         return "%s:%s" % (stem, way)
     return stem
+
+
+def way_beside_a_sign_leg(got: Dict[str, Any]) -> Optional[str]:
+    """ROUND 6: the way ("up" / "down") of a head whose stem is only NARROWED because a sign's leg beside it was set aside (`head_stem_ruling`), where
+    the way FOLLOWS whichever of the two uprights is the stem: every upright at the head, the leg too, leaves it the same way.  Brahms page 25,
+    Clarinet bar 473: the sharp's leg and the stem of the C# octave both run down, and the wedge over it lost its owner for want of a direction.
+    NEVER where they leave it different ways, or either has no one free end: then which of them is the stem matters, and the page has not said."""
+    if got.get("reason") != "stem_beside_a_sign_leg_set_aside" or len(got.get("stems") or ()) != 1 or not got.get("set_aside"):
+        return None
+    ways = {got["stems"][0].get("free")} | {a.get("free") for a in got["set_aside"]}
+    return {"top": "up", "bottom": "down"}.get(next(iter(ways))) if len(ways) == 1 else None
 
 
 def way_of_two_stems_in_line(page_heads: Sequence[Dict[str, Any]], key: str) -> Optional[str]:

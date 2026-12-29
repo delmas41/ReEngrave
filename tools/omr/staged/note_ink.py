@@ -866,6 +866,7 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
                         by_head[k_].remove(o)
     on_a_beam = _boxes_on_the_beam_at_a_stems_end(page, notes, by_head, spans)
     on_a_flag = _boxes_on_the_flag_at_a_stems_end(page, notes, by_head, spans, heads)
+    _free_end_past_a_box_on_a_head_and_its_flag(page, notes, spans, heads)
     no_head = _boxes_with_less_than_half_a_head(page, notes, by_head, spans, heads)
     # A BEAM IS TOLD BY ITS THICKNESS AGAINST THE PAGE'S OWN BEAMS (round 2): once every tip is read, the page's beam thickness is the middle one
     # of the beams found; a band half as thick again as that is no single beam (two beams with no paper between, a letter, a head) and
@@ -1109,6 +1110,44 @@ def _boxes_on_the_flag_at_a_stems_end(page: Page, notes: List["Note"], by_head: 
             spans[s.id] = (top, bot)
             break
     return out
+
+
+def _free_end_past_a_box_on_a_head_and_its_flag(page: Page, notes: List["Note"], spans: Dict[int, Tuple[float, float]], heads: Sequence[Dict[str, Any]]) -> None:
+    """ROUND 6 -- WHERE TWO BOXES HOLD ONE HEAD AND THE TALLER RUNS ON OVER THE FLAG, THE HEAD ENDS WHERE ITS OWN INK DOES.  Brahms page 25, Bassoon
+    bar 472 (G4 over G3, one stem down with a flag): a third box on the G3 was three spaces tall, over the head and its flag, so the stem had no free
+    end, no direction, and the wedge over the G4 lost its owner.  Read on the ink: the taller box is a head and a half or more, holds another
+    of the stem's head boxes whole, and what it holds beyond that head, off the stem, has nothing as solid as a filled head.  The box stays on the
+    stem (it does hold a head; how many heads is the counter's to say); only the stem's free end is measured without it.
+    NEVER where the rest of the taller box holds a solid head (a second head boxed with the first); never a box with no other box on its head
+    (cannot tell where the head ends); never a stem with a hollow head."""
+    black = {h["key"] for h in heads if "Black" in str(h.get("cls"))}
+    for n_ in notes:
+        if n_.free is not None or len(n_.heads) < 2 or any(h["key"] not in black for h in n_.heads):
+            continue
+        s = page.strokes[n_.stroke]
+        for end in ("bottom", "top"):
+            tall = []
+            for h in n_.heads:
+                x0, y0, x1, y1 = h["box"]
+                sp = page.space_at(s.xc, (y0 + y1) / 2.0)
+                if y1 - y0 < A_HEAD_AND_A_HALF_SP * sp:
+                    continue
+                own = [o["box"] for o in n_.heads if o is not h and o["side"] == h["side"] and o["box"][3] - o["box"][1] < A_HEAD_AND_A_HALF_SP * sp
+                       and o["box"][1] >= y0 - page.line_thick and o["box"][3] <= y1 + page.line_thick]
+                if not own:
+                    continue
+                beyond = (x0, max(o[3] for o in own) + 1, x1, y1) if end == "bottom" else (x0, y0, x1, min(o[1] for o in own) - 1)
+                if beyond[3] > beyond[1] and _largest_solid(page, s, beyond, sp) < A_SOLID_HEAD_SP:
+                    tall.append(h)
+            rest = [o for o in n_.heads if not any(o is t for t in tall)]
+            if not tall or _free_end(page, s, rest) != end:
+                continue
+            top, bot = min(o["box"][1] for o in rest), max(o["box"][3] for o in rest)
+            foot = max(rest, key=lambda o: o["box"][3]) if end == "top" else min(rest, key=lambda o: o["box"][1])
+            n_.free, n_.convention_ok = end, (foot["side"] == "left") if end == "top" else (foot["side"] == "right")
+            n_.tip = read_tip(page, s, end, top, bot)
+            spans[s.id] = (top, bot)
+            break
 
 
 def _boxes_with_less_than_half_a_head(page: Page, notes: List["Note"], by_head: Dict[str, List[int]], spans: Dict[int, Tuple[float, float]],

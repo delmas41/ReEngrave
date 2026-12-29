@@ -299,7 +299,7 @@ A curve over notes: the nearer of stacked arcs is the tie.
 - **hands on** (facts): `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `held_chord_tie`, `page_arc`, `page_arc_binding`, `system_arc`, `tie_pair`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`, `glyph_box`, `glyph_conf`
 - **decided by** (ADJUDICATE): `adjudicate_arc_is_not_an_arc` -> `arc_is_not_an_arc`; `adjudicate_arc_kind` -> `arc_kind`; `adjudicate_arc_owner` -> `arc_owner`; `adjudicate_held_chord_tie` -> `held_chord_tie`; `adjudicate_page_arc_binding` -> `page_arc_binding`; `adjudicate_tie_pair` -> `tie_pair`
-- **read by GATHER** (4): `gather.py:gather_far_head_ledger_positions`, `gather.py:gather_page_claims`, `page_arcs.py:rows_of`, `page_owner.py:_file_page_owners`
+- **read by GATHER** (5): `gather.py:gather_far_head_ledger_positions`, `gather.py:gather_page_claims`, `note_stems.py:arc_runs_from_log`, `page_arcs.py:rows_of`, `page_owner.py:_file_page_owners`
 - **read by ADJUDICATE** (12): `adjudicators/family_precision.py:_arc_ink_refusal`, `adjudicators/family_precision.py:_traced_tie`, `adjudicators/held_chord_ties.py:_ties_the_file_writes`, `adjudicators/notehead_precision.py:_arc_tail_refusal`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_flank_search`, `adjudicators/ownership.py:_joins_not_at_a_barline`, `adjudicators/ownership.py:_page_binding` +4 more
 - **read by EVALUATE** (3): `consequences.py:settle_arc_by_sounding`, `rule settle_arc_by_sounding`, `rule settle_page_arc_by_sounding`
 - **read by EXPORT** (11): `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_count_arcs_kind_from_box`, `export.py:_draw_seen_not_joined`, `export.py:_found_head_stem_mates`, `export.py:_held_chord_tie_pairs`, `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs` +3 more
@@ -1761,7 +1761,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_arc` filed by: GATHER `page_arcs.py:gather_page_arcs`
 - `page_arc` abstained by (not a producer): `page_arcs.py:gather_page_arcs`
 - `page_arc` declared in `wants` (not a read): `adjudicate_page_arc_binding`
-- `page_arc` read by GATHER: `page_arcs.py:rows_of`
+- `page_arc` read by GATHER: `note_stems.py:arc_runs_from_log`, `page_arcs.py:rows_of`
 - `page_arc` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_page_arc_binding`
 - `page_arc` read by EXPORT: `export.py:_draw_seen_not_joined`, `export.py:_traced_slurs_at_beats`
 - `page_arc` belongs to: `--mark arc`
