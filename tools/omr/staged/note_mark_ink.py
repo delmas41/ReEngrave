@@ -15,7 +15,7 @@ overlap a flag but it can touch it" (2026-10-09); a staccato may touch a staff l
 
 ITS NEVERS (each one is a function or a line below, each with a test on the pixels of a real judged case): never the end of a slur; never a fermata's
 dot; never a full stop, the dot of an i or a piece of a letter; never the swelling of a staff line; never the dot beside a note (that lengthens it);
-never one of a row of strokes; never anything inside a clef or a time signature; an accent never over a notehead, never a hairpin, never with a level
+never one of a row of strokes; never the end of a stem that goes through a tremolo slash; never anything inside a clef or a time signature; an accent never over a notehead, never a hairpin, never with a level
 stroke; a trill never on a notehead.
 
 SUREST FIRST. The marks are filed and their ink claimed in the order `SUREST`: a clean dot or wedge standing alone, a clean accent, a plain "tr", then the
@@ -317,6 +317,7 @@ _DOTTED = "ijäöüùúìíèéàòJ"
 R_CLEF, R_FERMATA, R_SLUR, R_LINE = "inside_a_clef_or_time_signature", "dot_of_a_fermata", "end_of_a_slur", "swelling_of_a_line"
 R_STOP, R_I, R_LETTER = "full_stop", "dot_of_an_i", "part_of_a_letter"
 R_ONE, R_AUG = "one_piece_with_other_ink", "beside_a_notehead"
+R_STEM = "end_of_a_stem_through_a_slash"
 
 
 def line_at(P: Page, q: Dict[str, Any]) -> Optional[int]:
@@ -485,6 +486,39 @@ def _letters_under(P: Page, q: Dict[str, Any], f: Dict[str, Any]) -> None:
         f["i"] = 1
 
 
+def stem_runs_on(P: Page, q: Dict[str, Any]) -> bool:
+    """A round bit touching other ink, and past that ink a stem in the same line: the end of a stem that goes through a tremolo slash. Past the head a real
+    dot touches there is paper (Litolff p12: four half notes with a slash; every touching dot Sean has judged has paper there)."""
+    sp, x = P.sp, int(round(q["cx"]))
+    k = int(1.3 * sp)
+    y0, y1 = int(q["b"][1]), int(q["b"][3])
+    for rows in (range(y1, min(P.bw.shape[0], y1 + 4 * int(sp))), range(y0 - 1, max(-1, y0 - 4 * int(sp)), -1)):
+        w = []                                          # how wide the ink is on this mark's own upright line, row by row, staff lines lifted
+        for y in rows:
+            a = P.nl[y, max(0, x - k):x + k + 1] > 0
+            c = min(k, x)
+            near = [i for i in (c, c - 1, c + 1) if 0 <= i < len(a) and a[i]]
+            if not near:
+                w.append(0.0)
+                continue
+            i = j = near[0]
+            while i > 0 and a[i - 1]:
+                i -= 1
+            while j < len(a) - 1 and a[j + 1]:
+                j += 1
+            w.append((j - i + 1) / sp)
+        first = next((i for i, v in enumerate(w) if v > .8), None)
+        if first is None or first > .8 * sp:
+            continue
+        past = next((i for i in range(first, len(w)) if w[i] <= .5), None)
+        if past is None or past - first > 2 * sp:
+            continue
+        run = w[past:past + int(1.2 * sp)]
+        if len(run) >= int(1.1 * sp) and sum(0 < v <= .5 for v in run) >= .7 * len(run):
+            return True
+    return False
+
+
 def look_around(P: Page, q: Dict[str, Any]) -> Dict[str, Any]:
     """Everything the nevers ask about one small piece, read from the ink around it."""
     import cv2
@@ -540,6 +574,7 @@ def look_around(P: Page, q: Dict[str, Any]) -> Dict[str, Any]:
             g_ = (x0 - b[2]) / sp
             if -.1 <= g_ <= 1.3 and b[1] - .55 * sp <= q["cy"] <= b[3] + .55 * sp:
                 f["aug"] = min(f["aug"], float(g_))
+    f["stem_runs_on"] = bool(q.get("part")) and stem_runs_on(P, q)
     f["claimed"], f["above"] = inside_claimed(P, q), 0
     f["spells_no_dot"] = bool(f["claimed"] in ("word", "dynamic") and _no_letter_with_a_dot(P, q))
     f["letter_gap"] = letter_gap(P, q)
@@ -579,6 +614,8 @@ def _nevers(q: Dict[str, Any], f: Dict[str, Any]):
     if f["arch"] > 0:
         yield R_FERMATA
     if q.get("part"):
+        if f["stem_runs_on"]:
+            yield R_STEM
         if f["stop"] == 1:
             yield R_STOP
         if f["i"]:
