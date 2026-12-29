@@ -322,6 +322,9 @@ machine-readable form.
   A dynamic on a note anchors to it; between notes, to the NEXT one. Any other
   mark between two staves with nothing more specific to decide it belongs to
   the staff BELOW (2026-10-11, *"Yes, it's a convention"*).
+  **One accent printed between two staves is ONE part's, never both** (Sean, 2026-12-29, shown the accent between Violin II and
+  Viola at Brahms p5 bar 89, each with a long chord there: *"Accent belongs to viola"*; SCOPE: that place, and the staff-below
+  convention above for an accent with a note as near on each side).
   **An expression word between two staves is NOT always the upper staff's** (Sean, 2026-12-19, shown five
   `pesante` in the gap between two staves on Brahms p4 and asked whether each belongs to the staff above or below:
   *"1-3 look like they belong to staff below them. 4-5 look like they are underneath their staff."* SCOPE: those
