@@ -126,6 +126,17 @@ def test_an_accent_between_two_staves_stays_with_the_note_under_it_and_is_doubtf
     assert "glyph/4/0/12/1/7" not in _p4("accent_60")[(1452, 3281)]["heads"]
 
 
+def test_an_accent_almost_touching_two_notes_is_doubtful_whichever_note_takes_it(monkeypatch):
+    """Brahms p5, bar 89: one accent stands .13 of a space under the second violins' low note and .26 over the violas' top one; he has an accent on BOTH. The other
+    accents of the same printed column each stand by one note and are plain."""
+    got = _p4("p5_accent_89")
+    e = got.pop((2084, 6514))
+    assert e["guessed"] and e["either_or"] is not None and e["either_or"] != e["note"]
+    assert len(got) == 3 and not any(m["guessed"] for m in got.values())
+    monkeypatch.setattr(NB, "ACCENT_TIE", -1)
+    assert not _p4("p5_accent_89")[(2084, 6514)]["guessed"]
+
+
 def test_two_staccatos_never_stand_on_one_note():
     name = next(n for n in READ if "staccato" in n)
     (e,), row, cols, sp, AB = _bind(name)

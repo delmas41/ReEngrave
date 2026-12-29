@@ -165,13 +165,13 @@ def bind(marks: Sequence[Dict[str, Any]], ev: Sequence[Dict[str, Any]], sp: floa
     if A and len(ev):
         import numpy as np
         from scipy.optimize import linear_sum_assignment
-        tied: Dict[int, int] = {}                       # an accent -> the note over it, a hair nearer than the one under it
+        tied: Dict[int, int] = {}                       # an accent -> the note over it, about as near as the one under it
         for i in A:
             under = next((s for s in all_seats[i] if s[1][2]), None)        # `over` True: the mark stands over the note
             over = next((s for s in all_seats[i] if not s[1][2]), None)
             if under and over and under[2] is not over[2] and abs(under[0] - over[0]) <= ACCENT_TIE:
+                tied[i] = at[id(over[2])]              # a tie is doubtful whichever way it falls: blue
                 if under[0] >= over[0]:                # the distance alone would give it to the other one
-                    tied[i] = at[id(over[2])]
                     all_seats[i] = sorted([(over[0] - .01,) + tuple(under[1:])] + [s for s in all_seats[i] if s is not under], key=lambda t: t[0])
         C = np.full((len(A), len(ev) + len(A)), 50.0)
         S: Dict[Tuple[int, int], Any] = {}
