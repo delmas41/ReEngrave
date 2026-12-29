@@ -150,6 +150,28 @@ def test_never_on_a_rest_that_is_not_read(name, change, monkeypatch):
     assert v.value == [] and v.reason != SR.STAFF_ABOVE_RESTS_REASON, (name, v)
 
 
+# ── rest_dot ────────────────────────────────────────────────────────────
+
+def test_a_dot_beside_a_rest_is_set_aside_and_the_rest_written_blue(switch):
+    """Litolff p8 Trumpet 250, his `r/8 G4+G5/8*3`: the eighth rest was read dotted. The rule never refuses the dot: the rest is written without it,
+    a guess that carries the dotted length and names the dot."""
+    from tools.omr.staged import export as E
+    _case, log, _new = _case_log("trumpet_250")
+    v = A.adjudicate_one(log, A.REGISTRY[Q.DURATION], Subject.from_key("glyph/8/0/5/3/16"))
+    assert v.outcome is Outcome.DECIDED and v.value["is_rest"], v
+    assert (v.value["beats"], v.value["dots"]) == ((0.5, 0) if switch else (0.75, 1)), v
+    aside = (v.detail or {}).get("dot_beside_a_rest")
+    if not switch:
+        assert aside is None
+        return
+    assert aside["dots"] == ["glyph/8/0/5/3/15"]
+    assert [(c["value"]["beats"], c["value"]["dots"]) for c in aside["candidates"]] == [(0.5, 0), (0.75, 1)]
+    verdict = {"id": v.id, "quantity": "duration", "subject": "glyph/8/0/5/3/16", "value": v.value, "outcome": "decided", "reason": v.reason,
+               "decider": v.decider, "detail": v.detail, "basis": [], "candidates": []}
+    guess = E.guess_of(E.Record({"record": {"observations": [], "verdicts": [verdict], "abstentions": []}}), "glyph/8/0/5/3/16")
+    assert guess and guess["rule"] == "a_rest_carries_no_dot", guess
+
+
 # ── fermata ───────────────────────────────────────────────────────────
 
 def test_a_staff_without_the_fermata_its_system_has_is_named():
