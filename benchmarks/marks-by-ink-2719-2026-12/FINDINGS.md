@@ -203,3 +203,77 @@ trill's wavy line should be written. Whether the mark lands on the right beat wh
 `scripts/` (they read the saved pages in the session's scratch directory): `run.py all` and `kinds.py`, `controls.py` for
 staccatos; `accent.py`, `accm.py x`, `accr.py`, `acctrace.py` for accents; `trill.py` then `trill2.py` for trills;
 `fresh.py`, `accfresh.py` for unjudged pages. Output: `staccato-dry-run.txt`, `accent-dry-run.txt`.
+
+---
+
+# Stage 2: built OFF behind `OMR_NOTE_MARKS_BY_INK`
+
+STAGED path only. The wording of the rules is still OURS, not confirmed by Sean. Every number below says whether it is a
+replay (the 2026-12-26 night's saved GATHER rows of one page, with the new reader's rows added, then every later stage run
+again) or a real page read.
+
+## The cause, and the lesson
+
+**Cause of what stage 1 could not see.** Built into the record, the reader first lost 16 staccatos the dry run kept. Three
+causes, none in the dot's own ink: the note under it had a weak head box and was left out of the notes to measure from; the
+dot stood inside the OUTLINE of a word or dynamic, though not in its ink; two heads of a chord a third apart were taken for
+one head. Each was cured by reading the neighbour's ink too, not its box.
+
+**The one false mark the replay found.** Litolff p1, bassoon bar 40: a broken-off bit of the "s" of an "sf", under a stem's
+end, read as a staccato. The dynamic's claim says "sf" but holds only the ink of the f. The rule now: at a stem's end, ink
+that all but touches a dynamic's letters is the letter's.
+
+**Lesson.** A dry run counts a mark against the notes his truth has; the pipeline has to find those notes itself first. The
+replay through all five stages is what shows it.
+
+## What was built
+
+| stage | what | value from |
+|---|---|---|
+| GATHER | `note_mark_ink.gather_note_marks`, last step of the page-wide pass: files `Q.NOTE_MARK` (one row per mark, one per refused look-alike with its reason, one census) and claims the mark's page strokes, surest first | ink |
+| ADJUDICATE | `adjudicate_note_mark_binding`, one verdict per page: each mark to one note, never a head another decision refused, never two of one kind on a note | ink to ink |
+| EXPORT | `_place_note_marks`; a doubtful mark is blue on the mark itself, its candidates with it; a mark with no written note gets a red word at its spot; `note_mark_balance` | the decision |
+
+**Doubtful, so blue.** A trill whose letters fit between .70 and .82 with a wavy line after it (the best false one with a
+wavy line fits .68, without one .77; both kept in its row). A wedge on a staff line, where the line hides part of its shape.
+
+### Lines added inside the two shared functions
+
+`_measure_events_xml` (3 lines): `if head.get("note_marks"):` / `out[-1] = _guessed_marks_blue(out[-1], head)` /
+`_count_note_marks(counters, head, doubled)`.
+`to_musicxml` (2 lines, before the slash-tremolo balance): `if provenance.get("note_marks"):` /
+`report["note_mark_balance"] = _note_mark_balance(provenance["note_marks"], counters, held_marks)`.
+With the switch unset no head and no provenance carries the key, so neither runs.
+
+### What goes quiet with the switch ON, and what a landing deletes
+
+| function | with the switch ON | at landing |
+|---|---|---|
+| `gather.gather_glyph_families` | files no accent, wedge or trill box | delete those three branches; tenuto, marcato, turn, mordent stay |
+| `rhythm.adjudicate_dot_role` | says only whether a dot lengthens a note | delete the staccato and wedge answers, `_staccato_on_its_own` and its helpers |
+| `ownership.adjudicate_articulation_owner`, `reconcile_articulation_twins`, `_same_ink_twins`, `adjudicate_ornament_owner` | no row of these kinds reaches them (not edited: 2.687 owns them) | the staccato, accent and trill parts |
+| `family_precision.adjudicate_articulation_is_not_an_articulation`, `neighbour_staff_owner.articulation_on_the_neighbouring_staff` | no row of these kinds | same |
+| `export._place_dot_role_marks` | places no staccato | delete |
+
+Kept on purpose: a dot box is still filed in `Q.AUG_DOT` (it may lengthen a note), and `Q.MARK_SHAPE` still keeps a wedge from
+being taken for a lengthening dot.
+
+## Ink or box, for each value (item 3)
+
+| value | from |
+|---|---|
+| the mark: place, size, kind, doubt | ink |
+| stems, staff lines | ink |
+| noteheads | the head's own ink; the box, cut to its ink, only where the head-ink reader read no single head |
+| clefs, time signatures, words, dynamics | the ink their claims hold; the box where no claim holds ink |
+
+What is still a box, per page (census rows): heads 22 to 50 of 489 to 939 on Litolff; areas 0 to 9 of 46 to 142, and 47 of
+149 on Litolff p7.
+
+## The nevers, each on real ink
+
+`tools/omr/tests/test_note_marks_by_ink_2719.py`, 77 tests on 59 pieces of his plates (one bit a pixel). For each never the
+look-alike is refused, and with that never switched off the reader takes it for a mark, so each control can fail. In 42 pages
+these acted ALONE (the only thing refusing the place): end of a slur 97, dot of a fermata 48, part of a letter 46, swelling of
+a line 23, full stop 20, dot of an i 7, joined to other ink 4, a lengthening dot 1. The lengthening dot is Brahms p26, a page Sean has
+NOT judged: the half note's dot over the head of the next note, our look.
