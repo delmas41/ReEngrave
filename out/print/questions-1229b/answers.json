@@ -119,5 +119,38 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "landing run 20, ROADMAP 2.721"
+ },
+ {
+  "n": 12,
+  "date": "2026-12-29",
+  "tile": "",
+  "asked": "(his own proposal on ties, and his reply on a note placed a little off)",
+  "sean": "Bind the arc first without the pitch; same line or space and no accidental on the second makes a tie and carries the pitch; if a note is a little off the arc is still on its notes and he fixes the note",
+  "means": "Direction for the tie binder: arc bound by ink first, tie decided from staff place; counted by Probe EB before a build",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe EB, ROADMAP 2.732"
+ },
+ {
+  "n": 13,
+  "date": "2026-12-29",
+  "tile": "",
+  "asked": "(his clarification of the accidental clause in his tie rule)",
+  "sean": "As far as accidentals, I just mean an accidental that would make it different than what the first note was.",
+  "means": "A restated accidental does not stop a tie; only a sign that changes the note does",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe EB, ROADMAP 2.732"
+ },
+ {
+  "n": 14,
+  "date": "2026-12-29",
+  "tile": "",
+  "asked": "(his reply on the ties probe's count of his order)",
+  "sean": "I still think we need that order to gain the 6. But we need to trace every step they go through in the pipeline. All of them.",
+  "means": "The order is built (2.734); every lost tie gets a stage-by-stage journey (2.732 round 2)",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe EB, ROADMAP 2.732"
  }
 ]
