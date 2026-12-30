@@ -256,3 +256,19 @@ def test_a_guessed_dynamic_beside_its_word_is_not_written_twice(monkeypatch):
         monkeypatch.setenv(PW.ENV, on)
         _SX, cell = _run_with([(10.0, "dynamics_guess", guess), (40.0, "words", "cresc.")], markings)
         assert [(x, k) for x, k, _t in cell.directions] == want
+
+
+def test_a_letter_inside_a_known_word_is_the_words_and_the_f_beside_it_is_not():
+    """Brahms p4 bar 63 (`più f`) and p25 bar 480 (`poco a poco`): one word letter nobody could name sent the whole bar back to the letter boxes."""
+    texts = [dict(text="più", bbox=[2519, 1412, 2639, 1477]), dict(text=None, bbox=[0, 0, 100, 100])]
+    f = dict(kind="dynamic", letters=["f"], bbox=[2645, 1407, 2711, 1476], level="read")
+    odd = dict(kind="silent", letters=["u"], bbox=[2590, 1430, 2625, 1470], level="refused", why="no_f_or_p_stroke_in_it")
+    out = PW.the_words_letters([f, odd], [dict(key="p", bbox=[2517, 1428, 2560, 1479]), dict(key="q", bbox=[10, 10, 50, 50])], texts)
+    assert out[0] == f
+    assert [(r["kind"], r["letters"]) for r in out[1:]] == [("word", ["u"]), ("word", ["p"])]             # an unread text (no word known there) covers nothing
+
+
+def test_sempre_after_a_marking_is_its_own_word():
+    w = lambda t, x: PW.Word((PW.fold(t),), t, [x, 100.0, x + 200.0, 160.0], "exact", "apple")
+    assert [p.text for p in PW.phrases([w("dolce", 0.0), w("sempre", 230.0)], [], 27.0)] == ["dolce", "sempre"]
+    assert [p.text for p in PW.phrases([w("sempre", 0.0), w("più", 230.0)], [], 27.0)] == ["sempre più"]

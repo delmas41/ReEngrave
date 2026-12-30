@@ -81,6 +81,7 @@ ON_LINE_MIN = 0.15
 #: ... and letters stand on both sides of it over at least this share of the word's width (ours: `arco` on its line 0.75, `ten.` touched by a note 0.55)
 THROUGH_WIDTH = 0.67
 
+INSIDE_A_WORD = 0.7      # of a letter's box: detector boxes stand a little wide of their letter
 DYNAMIC_TALLEST = 3.2   # staff spaces: an f reaches over and under its line of type
 _DARK = 90          # on the 0..255 ink picture (255 = black)
 
@@ -628,7 +629,7 @@ def phrases(words: Sequence[Word], loose: Sequence[Dict[str, Any]], sp: float, s
             # the longest stretch from the left the lexicon reads whole; then the rest
             for j in range(len(run), 0, -1):
                 part = run[:j]
-                if part[-1].how == "link" and j > 1:
+                if j > 1 and (part[-1].how == "link" or part[-1].words[0] == "sempre"):      # `sempre` begins a marking (`sempre più`): after `dolce` it is its own word
                     continue
                 if j == 1 or DL.lookup(" ".join(w.text for w in part), scope=scope) is not None:
                     break
@@ -1044,3 +1045,25 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
             cands.append(c)
     info["n_read"], info["candidates"] = len(found) + len(info["page_readings"]) - len(info["word_there"]), cands
     return cands, found, info, lk
+
+
+def the_words_letters(reads: Sequence[Dict[str, Any]], letters: Sequence[Dict[str, Any]], texts: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """A letter standing inside a word we know stands there (read, or by its shape) is the word's (the p of `poco`, of `più`): a mark the dynamic reader made
+    of it, or refused without saying what it is, becomes the word's, and a letter box it made nothing of is filed as the word's. So one such letter no
+    longer sends its whole bar back to the letter boxes. NEVER a mark that reaches out of the word (the f after `più`). `reads` in the shape of
+    `dynamic_mark.reads_of_marks`. Pure."""
+    known = [t["bbox"] for t in texts if t.get("text")]
+
+    def inside(b: Sequence[float]) -> bool:
+        area = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))
+        return any(max(0.0, min(b[2], k[2]) - max(b[0], k[0])) * max(0.0, min(b[3], k[3]) - max(b[1], k[1])) >= INSIDE_A_WORD * area for k in known)
+    out: List[Dict[str, Any]] = []
+    for r in reads:
+        if r["kind"] != "word" and r.get("bbox") and inside(r["bbox"]):
+            r = dict(r, kind="word", level="refused", why="a_letter_of_a_word_the_word_reader_read", candidates=[])
+        out.append(r)
+    covered = {k for r in out for k in r["letters"]}
+    for l in letters:
+        if l["key"] not in covered and inside(l["bbox"]):
+            out.append(dict(letters=[l["key"]], bbox=list(l["bbox"]), place_bbox=list(l["bbox"]), kind="word", level="refused", why="a_letter_of_a_word_the_word_reader_read"))
+    return out
