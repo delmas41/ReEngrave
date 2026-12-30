@@ -651,3 +651,83 @@ whose the "p" beside it is: *"Oboe only"*. Tile 111 (Oboe) keeps `p@0` and loses
 Clarinet and Bassoon stay `p@0 dim.@1.5`; the notation cannot say which voice a mark belongs to, so the Bassoon's
 dim. (upper voice only, by his words) is not written as such. The Flute was not asked about. Compare against the
 tree before: that one mark, nothing else.
+
+### Brahms p19 tiles 41-120 answered (2026-12-29)
+
+Sheets 5-8 (batch 2, sheets 46c425fab). Thirty-eight good, including tiles 45, 58 and 59, where he was told the
+slur was drawn on the wrong side and to judge only whether the slur was right. Two changes:
+
+- Tile 54 (Horn 351): *"missing arcs into the first two notes above and below"*. On the print, two ties come into
+  the C4+C5 from bar 350, one above and one below. Bar 350 is on page 18, which has no truth, and the notation puts
+  a tie on the bar it leaves, so the two ties are kept in the row's note only. The events are unchanged.
+- Tile 63 (Horn 355): *"the second note, the E flat, is unison and should have stems going in both directions"*:
+  `D5+F5/4 Eb5/8 D5+F5/4.~ || s/4 Eb5/8 s/4.`. OURS: only the E flat is unison; the chords keep one stem, as at
+  the earlier unisons he named.
+
+Tiles 81-120 (sheets 9-12, batch 3, sheets 46c425fab): all forty good, including tiles 95 and 102, where the
+slur was drawn on the wrong side and he was told to judge only whether the slur was right. Page 19 now has 120
+of 271 bars judged.
+
+Tiles 121-160 (sheets 13-16, batch 4): thirty-nine good. Tile 158 (Bassoon 368): *"second dotted quarter is
+unison and needs stems in both directions"*, so it is `Bn1+Bn2/4. G3/4. || s/4. G3/4.`. Page 19 now has 160 of 271
+bars judged.
+
+### Brahms p1 Viola bar 8: two slurs (2026-12-29)
+
+Sean was shown a boxed tile by the manager session (`out/print/questions-1229b/brahms_p1_viola_bar8_second_slur.png`;
+DECISIONS 2026-12-29 "BRAHMS p1 VIOLA BAR 8 HAS TWO SLURS"). Asked whether the curve under the staff is a second
+slur for the lower notes, he said *"Yes a slur under also"*. Tile 49 gets a later answer: `slur-start@0 slur-stop@4`
+becomes `slur2-start@0 slur2-stop@4`, one slur per player. The upper slur he recorded stays. OURS from the print:
+the lower slur starts under the first chord and ends under the last note, the same span as the upper. A compare of
+page 1 against the tree before: that one bar's marks, nothing else. Brahms has no full-size carry.
+
+### Brahms p19 tiles 161-200 answered (2026-12-29)
+
+Sheets 17-20 (batch 5, sheets 46c425fab). Thirty-three good, including tiles 170-172, where the slur is drawn on
+the wrong side. Changes:
+
+- Tile 181 (Horn 367): he saw *"a number 3 over the top of it"* and did not know what it meant. Written as `3.@1.5`,
+  like the `1.` he named before. OURS, not confirmed: it is a player number, so the third horn plays alone (this staff
+  holds the third and fourth horns).
+- Tiles 187-190 (Violin 364-367): the unisons he named, stems both ways, with ties above and below, written as a
+  second voice: 187 `|| s/4. En5/4.~`; 188 and 189 `|| E5/4 s/8 En5/4.~`; 190 `|| E5/4 s/8 s/4.`, whose last
+  note he kept as one voice.
+- Tiles 192 and 193 (Violin 369-370): the naturals he saw on the B's are already in the reading (`Bn4`). The old
+  sheets were drawn before the tie-accidental drawing fix (f8b64ba6d) and dropped the sign on a note struck again
+  after a tied one. The events are unchanged, and the row says so.
+
+Page 19 now has 200 of 271 bars judged.
+
+### Brahms p19 tiles 201-253 answered (2026-12-29)
+
+Sheets 21-24 (batch 6, sheets 46c425fab; sheet 24 holds the rest bars, tiles 230-253). Forty-nine good (his
+"230 through 253 are good").
+
+Tiles 212-213 (Cello 362-363) and 221-222 (Contrabass 362-363): he named the flats on the F's (first and last note
+of 362; the third note of 363, whose first note is tied in). The reading already has `Fb4` throughout, and the old
+sheets drew these F's without their signs. The events are unchanged and each row says so. His aside about the
+clef ("space clef. C") he settled himself: it is bass clef, as drawn.
+
+Page 19 now has 253 of 271 bars judged.
+
+### Nine corrections from the manager's question tiles (2026-12-29)
+
+Sean answered each on one large tile (`out/print/questions-1229b/`, answers.json n 2-9; one DECISIONS line each,
+2026-12-29). Each answer is recorded as a later answer to the bar's tile, with his earlier words kept. Where a bar
+was taken from the print, it is labelled OURS.
+
+- Brahms p5 bar 96, Cello and Contrabass: the second note, under the accent, becomes `Eb3` (*"Eb"*; *"Contrabass is
+  Eb also"*). The Contrabass head on the tile sits in the same space.
+- Brahms p4 Oboe 73: the slur into bar 74 starts on the E-natural (*"On the E Nat"*): `slur-start@2.5` becomes `@1`.
+- Brahms p4 Contrabass 72: the longer curve starts on the D-flat (*"On the D flat"*): `slur-start@1` becomes `@1.5`.
+  The Cello above, not asked, already records `slur-start@1.5`, so it does not have the same slip.
+- Brahms p1 Bassoon: the long slur from bar 18 ends on bar 21's first note (*"the note after the bar line."*). Bar 20's
+  `slur-stop@2.5` becomes `slur-through@0`; bar 21 already records the stop.
+- Brahms p1 Violin II and Viola, bar 18: the short inner curve is a slur of its own (*"It is"*, *"Yes it is"*). Each
+  gains `slur-start@1 slur-stop@1.5` beside the longer `@1`-`@2`. These are the first recorded bars where two slurs
+  share one end.
+- Litolff p9, pocket edition (full-size p8), Bassoons 261: both slurs from bar 260 end on the second note (*"On the
+  second note"*, twice): `slur2-stop@0` becomes `@1`. This was carried to full-size p8.
+
+A compare by place of the four rebuilt pages and the carry against the tree before: those nine bars and the one
+carried bar, nothing else.
