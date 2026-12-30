@@ -12734,3 +12734,61 @@ The two left: Horn 481 Bb4 (a real extra) and Violin 356 Ab4 (the tie sits on th
 Three in ten have both notes right and are the tie's own loss; the rest stand at a line break.
 The two (e) rows of Litolff (Flutes 52, a head written twice; Timpani 251, an extra D2) were first losses in the ledger, which does not hang
 a tie on an extra head.
+
+### Part 1 -- everything already tried on ties
+
+Switch states were read by calling the code of main with an empty environment, not from any document. B = Brahms, L = Litolff.
+
+| when, item | what was tried, in a musician's words | what it measured | fate today | left open |
+|---|---|---|---|---|
+| 09 (`OMR_ARC_RECLASS`, LEGACY) | tell tie from slur by the two pitches | +130 edits, all tie to slur | dead, OFF: the pitches were not right enough | - |
+| 2.54, 2.75, 2.344, 2.460 | a tie joins two neighbouring notes of one pitch; of two stacked curves the nearer is the tie; two ends less than half a space apart are one note | 8 of 8 near-level ends were ties | ON | ends one step apart: 7 ties, 6 slurs, no telling |
+| 2.164 (`OMR_ARC_TAIL_NOT_A_HEAD`) | a tie's end at a barline is not a notehead | tiles agreed | ON | - |
+| 2.166, 2.205-2.305 (`OMR_PAGE_ARCS`, `OMR_PAGE_ARC_WRITE`) | read every curve once over the whole page | ties L +34, B +70 | ON | - |
+| 2.223 (`OMR_TIE_CARRIES_ACCIDENTAL`) | a tie carries its sign over the barline | - | ON | needs the tie bound first |
+| 2.250, 2.252 (`OMR_HEAD_HOLE_POSITION`) | ties written as slurs because the end head was read a step off: read the head from its hole | ties 10 of 12 tiles | ON | - |
+| 2.343 (`OMR_TIE_FOLLOWS_ITS_HEAD`) | a tie whose other note is missing is marked | - | ON | - |
+| 2.484 | what is lost at a system break | 67 wait on a note | stopped after the trace | the notes |
+| 2.586 | ties over the barline lost at beat 0 | of 69, 51 were a note's fault, 18 the curve's; an ADJUDICATE rule gained 3, broke 1 | not built | the lower curve of a chord lost in the staff lines |
+| 2.591 | a tie from a right note names its other note | 76 curves one step apart: 10 ties, 60 slurs | dead as a rule; about 6 reachable | may a tie turn a plain note blue? |
+| 2.595 (`OMR_ARC_TWO_AT_ONE_NOTE`, `OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`) | two curves may stand at one place; the edge joins the next line's first note | ties 196 to 202 | ON | - |
+| 2.595 (`OMR_ARC_END_WHERE_ITS_INK_ENDS`); trace through a crossing | - | 8 wrong for 4 right; 0 of 25 | OFF; dead | - |
+| 2.620 | the ten places with a slur and a tie at one note | column rule invented 2 | FAILED | the ten |
+| 2.621 | a curve seen and not joined is drawn blue | 57 drawn | ON | the kind |
+| 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`) | tie or slur from the heads' own ink | L +2 ties, B 0 | ON | silent ink keeps the box's answer |
+| 2.651 (`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`) | two far notes are level when their ledger lines count the same | L 9 ties, 6 pitches | ON | - |
+| 2.666 | twelve new angles on ties | reach guessed only | study | see (c) |
+| 2.670, Trace DE | the end's beat | - | closed 12-25 | - |
+| 2.672, 2.697 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`) | a held chord on one stem is tied whole; one curve over and one under two equal chords are its two ties | 4 ties, then L 11, B 0 | ON | two stems; a chord with an extra head |
+| 2.696, Trace DP | each lost chord tie followed | the tie hangs on the note in 26 of 65; "the weak head takes the other's place" changed 5 right for 7 | no lane | three joins that read box places |
+| 2.702, Probe DT | the end is the note nearest the tip | changed 21 of 88 (L) and 22 of 102 (B) right slurs | no lane | - |
+| 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`) | join the two halves over a system end by their ink | 11 right, mostly ties | ON | silent if another player's note follows |
+| 2.704, Probe DU | a curve that lands on nothing makes us look for the note | 3 found, 2 invented | no lane | the notes were boxed and dropped later |
+| 2.725, Probe DZ; 2.726, 2.728 | slurs; three of their rules touch ties | 7 "slurs" are lost ties, 5 of our slurs are his ties | being built, OFF | see Part 2 |
+
+Correction: Probe DZ's table calls 2.704 "ties by their thickness and place" and lists thickness as dead. 2.704 was the look for a missing
+note. Thickness (angle T9 of 2.666) has never been tried.
+
+**Growing or shrinking?** Shrinking, on the same pages. C10, first losses: Litolff 1, 3, 5, 7, 9 went 36 to 31 (12-27 to 12-28); on the eight
+pages counted both days, 12-28 to 12-29, Litolff 29 to 12 and Brahms 23 to 10. C02d (a sign not carried through a tie) stands still: 3 on both days.
+
+**(a) Settled by Sean; do not ask again.** All in `docs/page-facts.md`.
+
+- *"a tie only ever happens between 2 adjacent notes of the same pitch"* (10-29); *"The rule should be as simple as the same notes"*, a printed sign on the second note only repeats it (11-24).
+- *"There is never a tie between 2 notes on the same beat"* (10-02).
+- *"A tie carries an accidental even across a bar line"* (10-30).
+- *"The tie is always the one closest to the notes and the slur is on the outside"* (12-25); ties and slurs stand together often (12-17).
+- A held chord in one voice is tied on both notes or neither; two voices may differ (12-25). The curve under belongs to the lower note, over to the upper (12-27).
+- In two voices the curves bend away from the middle; the side never decides tie or slur (12-12).
+- A sure note sets the unsure note it is tied to, *"but that can only be known to be a tie if it is on the same line or space or if there is already a slur above it"* (12-25).
+- Only a tie needs the pitch; the tie then helps find the note (12-27).
+- A curve cut by a system end is one curve in two pieces (11-13). Only POSSIBLE, his word: a tie leaving a line joins the next line's first note even with no curve printed there (12-25).
+
+**(b) Dead, with the reason.** Tie or slur by pitch in LEGACY (pitches wrong). The nearest note as the end (changes more right ones than it gains). A curve
+between notes read one step apart called a tie (10 ties against 60 slurs). The weak head taking the other's place (5 right changed for 7). The end where its ink
+ends (8 wrong for 4). Tracing through a crossing (0 of 25). A curve that calls for a missing note (2 invented for 3).
+
+**(c) Never tried, or stopped short.** Of 2.666's angles: T1 start from the two notes and look at the paper between them; T2 count the curves crossing a
+barline; T4 other staves tie at the same barline; T5 the same tie a bar earlier; T6 the rhythm asks for it; T7 a dot forbids a tie; T9 the thick middle;
+T10 the tie's height as a third witness; T11 seat all curves of a staff together; T12 the curve's own build. T3 was built (2.672, 2.697); T8 went into Probe DU.
+Stopped short: the ten places with a slur and a tie at one note (2.620).
