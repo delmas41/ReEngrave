@@ -170,6 +170,25 @@ WORD_PAIR = "slur: one above and one below between the same two chords, one per 
 PAIR_KEY = "pair_slur"
 
 
+ONE_HEAD_SPACES = 2.2          # one head with its ledger line is never wider (ours: every head of its own ink on the two plates; 163-181 px = 5-6 spaces where a ledger line joins three)
+
+
+def told_apart(heads: Sequence[Dict[str, Any]], boxes: Dict[str, Sequence[float]], sp: float) -> List[Dict[str, Any]]:
+    """The heads, each with its own part of the ink. Neighbouring heads on one ledger line are printed in one piece: a stroke wider than any head is several heads', and each keeps
+    the part of it across its own box (STILL BOX there -- the box says how much of the fused stroke is the head, ROADMAP 2.637's own rule). A head without such a stroke is
+    returned as it is; one of whose fused stroke nothing lies in its box keeps no ink there and stays as it was."""
+    res = []
+    for h in heads:
+        bb = next((boxes[k] for k in h["keys"] if k in boxes), None)
+        if bb is None or all(b[2] - b[0] <= ONE_HEAD_SPACES * sp for b in h["ink"]):
+            res.append(h)
+            continue
+        ink = [b if b[2] - b[0] <= ONE_HEAD_SPACES * sp else [max(b[0], bb[0]), b[1], min(b[2], bb[2]), b[3]] for b in h["ink"]]
+        ink = [b for b in ink if b[2] > b[0]]
+        res.append(dict(h, ink=ink, x0=min(b[0] for b in ink), x1=max(b[2] for b in ink), cx=(min(b[0] for b in ink) + max(b[2] for b in ink)) / 2.0, apart_by_box=True) if ink else h)
+    return res
+
+
 def column_at(heads: Sequence[Dict[str, Any]], tip: Sequence[float], sp: float) -> List[Dict[str, Any]]:
     """The printed heads of the column this tip stands over or under, else the nearest ACROSS the page (head ink; a slur outside the beams is as far from its own note's head as from
     its neighbour's, so the distance across tells them apart, not the straight line). Heads on one stem, or whose ink overlaps across, are one column. Top first.
@@ -242,7 +261,7 @@ def write_pairs(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[A
                     k = R.Subject(R.Kind.STAFF, hs.page, hs.system, nb).to_key()
                     if ink.staff_of(k)["boxes"]:
                         others += ink.heads(k, own)
-            v = pair_of_players(a, b, ink.heads(a["home"], own), others, a["sp"])
+            v = pair_of_players(a, b, told_apart(ink.heads(a["home"], own), ink.staff_of(a["home"])["boxes"], a["sp"]), others, a["sp"])
             if v.get("refused", "") is None:
                 continue
             for c, o, side in ((a, b, "upper"), (b, a, "lower")):
@@ -376,7 +395,7 @@ def name_changed_signs(ev: Any, page: Any, out: List[Dict[str, Any]], items: Seq
         own = {int(o) for o in ((rd.get("tip_ink") or {}).get("own") or ())}
         home = str(e["home"])
         hs = R.Subject.from_key(home)
-        heads = ink.heads(home, own)
+        heads = told_apart(ink.heads(home, own), ink.staff_of(home)["boxes"], float(dt["space_page_px"]))
         first = next((h for h in heads if lh in h["keys"]), None)
         if first is None or first["place"] is None:
             continue
@@ -395,7 +414,8 @@ def name_changed_signs(ev: Any, page: Any, out: List[Dict[str, Any]], items: Seq
             if len(there) != 1 or part.get("join") != "slot":
                 continue          # the same part's staff on the next system of this page is not named
             home2 = there[0].to_key()
-            S2, heads2 = ink.staff_of(home2), ink.heads(home2, own)
+            S2 = ink.staff_of(home2)
+            heads2 = told_apart(ink.heads(home2, own), S2["boxes"], float(dt["space_page_px"]))
             col = _first_column(heads2, float("-inf"))
             seen = {k for h in heads2 for k in h["keys"]}
             if not col or min(_cell_of(h) for h in heads2) != 0 or any(_cell_of(h) != 0 for h in col):

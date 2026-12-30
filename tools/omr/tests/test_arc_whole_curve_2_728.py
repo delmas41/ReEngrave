@@ -66,7 +66,7 @@ def test_pieces_never_where_they_meet_in_a_corner(monkeypatch):
 
 def test_tip_names_the_note_it_stands_over():
     off, on = _runs("tip_violin_p3", on=False)[48], _runs("tip_violin_p3")[48]
-    assert off["status"] == "abstained" and (on["status"], on["kind"], on["start"], on["stop"]) == ("written", "slur", "glyph/3/1/7/3/6", "glyph/3/1/7/4/2")
+    assert off["status"] == "abstained" and (on["status"], on["kind"], on["start"], on["stop"]) == ("written", "slur", "glyph/3/1/7/3/5", "glyph/3/1/7/4/3")
     assert on[W.TIP_KEY]["how"] == ["over", "over"] and not on.get("ink_judged_guessed")          # Sean's convention as it stands: plain
 
 
@@ -74,6 +74,12 @@ def test_tip_names_the_note_it_stands_over():
 def test_tip_before_the_middle_of_a_dotted_note_ends_on_the_note_before_and_is_guessed(run, stop):
     e = _runs("tip_violin_p3")[run]
     assert e["stop"] == stop and e[W.TIP_KEY]["how"][1] == "before_a_dotted_note" and e["ink_judged_guessed"]["word"] == W.WORD_TIP
+
+
+def test_heads_printed_in_one_piece_on_a_ledger_line_are_told_apart(monkeypatch):
+    """The same slur: its three beamed notes hang on one ledger line, one piece of ink six spaces wide. Taken whole, the end falls on the highest of the three, a beat early."""
+    monkeypatch.setattr(W, "told_apart", lambda heads, boxes, sp: heads)
+    assert _runs("tip_violin_p3")[48]["stop"] == "glyph/3/1/7/4/2"
 
 
 def test_tip_dot_clause_needs_the_dots_own_ink(monkeypatch):
@@ -164,7 +170,7 @@ def test_outer_never_where_a_sign_changes_the_note(monkeypatch):
 
     def signed(self, *a):
         new(self, *a)
-        self.ink.signed = set(self.ink.signed) | {stop} | {k for v in self.columns("staff/3/0/4", ()) for h in v["heads"] if stop in h["keys"] for k in h["keys"]}
+        self.ink.signed = set(self.ink.signed) | {stop} | {k for v in self.columns("staff/3/0/4", (), 36.0) for h in v["heads"] if stop in h["keys"] for k in h["keys"]}
     monkeypatch.setattr(W._Page, "__init__", signed)
     e = _runs("outer_horn_p3")[76]
     assert e["kind"] == "slur" and e[W.OUTER_KEY]["refused"] == "a_sign_stands_before_the_second_note"

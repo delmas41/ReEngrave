@@ -30,7 +30,7 @@ import math
 import os
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .arc_with_its_neighbours import blue
+from .arc_with_its_neighbours import blue, told_apart
 
 ENV_PIECES = "OMR_ARC_IN_PIECES_IS_ONE_CURVE"
 ENV_TIP = "OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER"
@@ -233,13 +233,14 @@ class _Page:
             _r, dt = self.ink.dts[(c["entry"].get("row"), c["entry"].get("piece"))]
             c["line"] = line_between(dt.get("points") or (), c["tips"])
             c["bow"] = bend(c["line"], c["sp"])
-            c["columns"] = self.columns(c["home"], c["own"])
+            c["columns"] = self.columns(c["home"], c["own"], c["sp"])
         return cs
 
-    def columns(self, home: str, own: Any) -> List[Dict[str, Any]]:
-        k = (home, frozenset(own))
+    def columns(self, home: str, own: Any, sp: float) -> List[Dict[str, Any]]:
+        """`columns` of a staff; heads printed in one piece on a ledger line are told apart first (`told_apart`: BOX for those, ink for every other)."""
+        k = (home, frozenset(own), sp)
         if k not in self.memo:
-            self.memo[k] = columns(self.ink.heads(home, own))
+            self.memo[k] = columns(told_apart(self.ink.heads(home, own), self.ink.staff_of(home)["boxes"], sp))
         return self.memo[k]
 
     def dotted(self, c: Dict[str, Any]) -> List[bool]:
@@ -320,7 +321,7 @@ def join_pieces(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[A
                                               "margin": v["margin"]}
             continue
         whole = dict(a, tips=[a["tips"][0], b["tips"][1]], own=a["own"] | b["own"])
-        whole["columns"] = P.columns(a["home"], whole["own"])
+        whole["columns"] = P.columns(a["home"], whole["own"], a["sp"])
         ends = []
         for s, c, side in ((0, a, "left"), (1, b, "right")):
             j_, _how = end_by_tip(whole["columns"], whole["tips"][s][0], s == 1, [False] * len(whole["columns"]), a["sp"])
