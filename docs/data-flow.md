@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 456 flag predicates; 34 record calls this map cannot resolve.
+Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 463 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -650,6 +650,7 @@ Which edition and movement this is; scanned or engraved.
 - `accidental_owner` read by INFER: `infer rule choose_flat_bowl_too_tall`, `infer rule choose_sharp_uprights_too_short`, `infer rule choose_sign_two_readings`
 - `accidental_owner` read by EXPORT: `export.py:_accidental_census`, `export.py:_file_signs`, `export.py:_has_printed_accidental`
 - `accidental_owner` read by tools: `chord_tie_pair.py:_PageInk.__init__`
+- `accidental_owner` read only OFF by default: `adjudicators/ownership.py:_arc_neighbour_reads`
 - `accidental_owner` belongs to: `--mark accidental`
 
 ### `accidental_staff_position` (Q.ACCIDENTAL_STAFF_POSITION) -- LIVE
@@ -820,6 +821,7 @@ Which edition and movement this is; scanned or engraved.
 - `cell_box` read by ADJUDICATE: `adjudicators/family_precision.py:_cell_box_page_px`, `adjudicators/notehead_precision.py:_arc_tail_refusal`, `adjudicators/notehead_precision.py:_cell_box_page`, `adjudicators/ownership.py:_flank_search.cell_box`, `adjudicators/ownership.py:_joins_not_at_a_barline`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/ownership.py:adjudicate_page_arc_binding`, `adjudicators/repeats.py:adjudicate_endings`, `adjudicators/rest_search.py:_other_players_whole_rest`, `adjudicators/rhythm.py:_dot_page_context`, `adjudicators/stem_value.py:_crop_bounds`, `adjudicators/text.py:_catalog_near_miss_words`, `adjudicators/text.py:_part_words_by_the_line`, `adjudicators/unread_mark.py:_cell_box`
 - `cell_box` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_ink_runs_past_the_crop`
 - `cell_box` read by EXPORT: `export.py:build`
+- `cell_box` read only OFF by default: `adjudicators/ownership.py:_arcs_to_the_staff_of_their_notes`
 - `cell_box` belongs to: `--mark box`
 
 ### `cell_ink_pieces` (Q.CELL_INK_PIECES) -- LIVE
@@ -864,13 +866,13 @@ Which edition and movement this is; scanned or engraved.
 
 - `clef` decided by: ADJUDICATE `adjudicators/clef.py:adjudicate_clef`
 - `clef` collapsed by: INFER `fill_clef_gap`
-- `clef` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_direction`, `adjudicate_glyph_owner`, `adjudicate_key_signature`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_value`, `adjudicate_system_key`, `adjudicate_voices`
+- `clef` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_direction`, `adjudicate_glyph_owner`, `adjudicate_key_signature`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_value`, `adjudicate_system_key`, `adjudicate_voices`
 - `clef` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_range_veto`, `adjudicators/rhythm.py:_staff_family_of_the_bar`, `adjudicators/stem_value.py:_staff_family`, `adjudicators/text.py:_staff_family_by_part`
 - `clef` read by EVALUATE: `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:_sign_before_note_also_reads`, `consequences.py:carry_part_transposition.base`, `consequences.py:move_glyph`, `rule restate_pitch`
 - `clef` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - `clef` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:_refused_head_stays_silent`, `export.py:build`, `export.py:clef_unseen`
 - `clef` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:name_backed_part_on_log`, `staff_family.py:part_mates_on_evidence`
-- `clef` read only OFF by default: `export.py:_first_lineup_join.staff_row`
+- `clef` read only OFF by default: `adjudicators/ownership.py:_arc_neighbour_reads`, `export.py:_first_lineup_join.staff_row`
 - `clef` belongs to: `--mark clef`
 
 ### `clef_glyph` (Q.CLEF_GLYPH) -- FILED-ONLY-OUTSIDE-THE-PIPELINE
@@ -1380,9 +1382,11 @@ Which edition and movement this is; scanned or engraved.
 
 - `key_signature` decided by: ADJUDICATE `adjudicators/header.py:adjudicate_key_signature`
 - `key_signature` collapsed by: INFER `fill_part_key`
+- `key_signature` declared in `wants` (not a read): `adjudicate_page_arc_binding`
 - `key_signature` read by EVALUATE: `consequences.py:_cause_for_key`, `consequences.py:_system_concert_key`, `consequences.py:carry_part_transposition.base`, `rule respell_accidental`
 - `key_signature` read by INFER: `infer rule fill_part_key`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:part_key_census`
 - `key_signature` read by EXPORT: `export.py:_place_notes`, `export.py:build`, `export.py:key_filled`
+- `key_signature` read only OFF by default: `adjudicators/ownership.py:_arc_neighbour_reads`
 - `key_signature` belongs to: `--mark key`
 
 ### `keysig_clef_fit` (Q.KEYSIG_CLEF_FIT) -- LIVE
@@ -1603,9 +1607,10 @@ Which edition and movement this is; scanned or engraved.
 ### `note_mark` (Q.NOTE_MARK) -- LIVE
 
 - `note_mark` filed by: GATHER `note_mark_ink.py:gather_note_marks`
-- `note_mark` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_note_mark_binding`
+- `note_mark` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_note_mark_binding`, `adjudicate_page_arc_binding`
 - `note_mark` read by ADJUDICATE: `adjudicators/note_mark_binding.py:adjudicate_note_mark_binding`, `adjudicators/rhythm.py:adjudicate_dot_role`
 - `note_mark` read by tools: `seen_not_written.py:_note_marks_unwritten`
+- `note_mark` read only OFF by default: `adjudicators/ownership.py:_arc_neighbour_reads`
 - `note_mark` belongs to: `--mark articulation`
 
 ### `note_mark_binding` (Q.NOTE_MARK_BINDING) -- LIVE
@@ -1891,8 +1896,9 @@ Which edition and movement this is; scanned or engraved.
 ### `part_partition` (Q.PART_PARTITION) -- LIVE
 
 - `part_partition` decided by: ADJUDICATE `adjudicators/identity.py:adjudicate_part_partition`
+- `part_partition` declared in `wants` (not a read): `adjudicate_page_arc_binding`
 - `part_partition` read by EXPORT: `export.py:build`
-- `part_partition` read only OFF by default: `export.py:_first_lineup_join`
+- `part_partition` read only OFF by default: `adjudicators/ownership.py:_arc_neighbour_reads`, `export.py:_first_lineup_join`
 - `part_partition` belongs to: `--mark instrument`
 
 ### `part_transposition` (Q.PART_TRANSPOSITION) -- LIVE
@@ -2028,13 +2034,13 @@ Which edition and movement this is; scanned or engraved.
 
 - `slot_index` decided by: ADJUDICATE `adjudicators/identity.py:adjudicate_slot_index`
 - `slot_index` collapsed by: INFER `collapse_slot_index_to_family_block`
-- `slot_index` declared in `wants` (not a read): `adjudicate_clef`, `adjudicate_direction`, `adjudicate_glyph_owner`, `adjudicate_group_symbol`, `adjudicate_key_signature`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_part_key`, `adjudicate_part_partition`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_value`, `adjudicate_system_key`, `adjudicate_voices`
+- `slot_index` declared in `wants` (not a read): `adjudicate_clef`, `adjudicate_direction`, `adjudicate_glyph_owner`, `adjudicate_group_symbol`, `adjudicate_key_signature`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_part_key`, `adjudicate_part_partition`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_value`, `adjudicate_system_key`, `adjudicate_voices`
 - `slot_index` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_slot_candidates`, `adjudicators/header.py:_slot_of`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_instrument_consistency`, `adjudicators/identity.py:adjudicate_part_partition`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/ownership.py:_part_range`, `adjudicators/rhythm.py:_staff_family_of_the_bar`, `adjudicators/stem_value.py:_staff_family`, `adjudicators/structure.py:_part_of_staff`, `adjudicators/text.py:_staff_family_by_part`, `groups.py:_slot_fact`
 - `slot_index` read by EVALUATE: `consequences.py:carry_part_transposition`, `consequences.py:name_part`
 - `slot_index` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:_part_of`, `inferences.py:part_key_census`
 - `slot_index` read by EXPORT: `export.py:_held_out_marked`, `export.py:build`
 - `slot_index` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:name_backed_part_on_evidence`, `staff_family.py:name_backed_part_on_log`, `staff_family.py:part_mates_on_evidence`
-- `slot_index` read only OFF by default: `adjudicators/clef.py:adjudicate_clef`, `export.py:_first_lineup_join.staff_row`, `staff_family.py:instrument_for_clef`
+- `slot_index` read only OFF by default: `adjudicators/clef.py:adjudicate_clef`, `adjudicators/ownership.py:_arc_neighbour_reads`, `export.py:_first_lineup_join.staff_row`, `staff_family.py:instrument_for_clef`
 - `slot_index` belongs to: `--mark instrument`
 
 ### `stacked_head_fit` (Q.STACKED_HEAD_FIT) -- LIVE
@@ -2065,7 +2071,7 @@ Which edition and movement this is; scanned or engraved.
 - `staff_lines` filed by: GATHER `gather.py:gather_geometry`
 - `staff_lines` declared in `wants` (not a read): `adjudicate_articulation_is_not_an_articulation`, `adjudicate_articulation_owner`, `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_movement_start`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_ottava_owner`, `adjudicate_page_arc_binding`, `adjudicate_rest_is_not_a_rest`, `adjudicate_slot_index`, `adjudicate_unread_mark`, `adjudicate_voices`, `adjudicate_wedge_anchor`
 - `staff_lines` read by GATHER: `dynamic_letters_ink.py:file_page`, `dynamic_mark.py:file_page`, `dynamic_page_read.py:file_page`, `gather.py:_tmc_staves`, `gather.py:gather_head_place_second_look`, `gather.py:gather_stem_end_ledger_ink`, `note_mark_ink.py:inputs_from_log`
-- `staff_lines` read by ADJUDICATE: `adjudicators/family_precision.py:_ledger_geometry`, `adjudicators/family_precision.py:_rest_line_shape`, `adjudicators/family_precision.py:_staff_page_geometry`, `adjudicators/identity.py:_staves_printed`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_staff_geometry`, `adjudicators/ownership.py:_hairpin_separates`, `adjudicators/ownership.py:_ties_and_slurs_judged_by_ink.staff_of`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:_wedge_page_binding.lines`, `adjudicators/ownership.py:adjudicate_articulation_owner.neighbour_or`, `adjudicators/ownership.py:adjudicate_ottava_owner`, `adjudicators/ownership.py:adjudicate_page_arc_binding`, `adjudicators/ownership.py:staff_geometry`, `adjudicators/rhythm.py:_rest_hangs_from_own_line`, `adjudicators/rhythm.py:_rest_slot`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/unread_mark.py:_staff_lines_page`
+- `staff_lines` read by ADJUDICATE: `adjudicators/family_precision.py:_ledger_geometry`, `adjudicators/family_precision.py:_rest_line_shape`, `adjudicators/family_precision.py:_staff_page_geometry`, `adjudicators/identity.py:_staves_printed`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_staff_geometry`, `adjudicators/ownership.py:_file_refused_binding`, `adjudicators/ownership.py:_hairpin_separates`, `adjudicators/ownership.py:_ties_and_slurs_judged_by_ink.staff_of`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:_wedge_page_binding.lines`, `adjudicators/ownership.py:adjudicate_articulation_owner.neighbour_or`, `adjudicators/ownership.py:adjudicate_ottava_owner`, `adjudicators/ownership.py:staff_geometry`, `adjudicators/rhythm.py:_rest_hangs_from_own_line`, `adjudicators/rhythm.py:_rest_slot`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/unread_mark.py:_staff_lines_page`
 - `staff_lines` read by EVALUATE: `consequences.py:_bar_heads_are_clean`
 - `staff_lines` read by EXPORT: `export.py:_beyond_owner_view.lines`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:build`
 - `staff_lines` read only OFF by default: `adjudicators/identity.py:adjudicate_slot_index`
