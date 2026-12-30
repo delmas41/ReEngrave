@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, FLAGS_FROM_INK_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, FLAGS_FROM_INK_SWITCH, OTHERS_PRINT_DOT_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -3290,4 +3290,169 @@ def write_fewest_flags_seen(log: Log, cell: Subject) -> List[Proposal]:
             best = min(flagged, key=lambda c: c["beam_levels"])
             out.append(Proposal(subject=v.subject, value=dict(best), reason="fewest_flags_seen", basis=(), witnesses=(),
                                 detail={"flags_seen_at_least": best["beam_levels"], "read_from": "the flag's own ink"}))
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.745 -- a bar one dot short takes the dot the other parts print, in blue
+# ─────────────────────────────────────────────────────────────────────────────
+
+#: the reason on the verdict
+OTHERS_PRINT_DOT_REASON = "other_parts_print_the_dot"
+
+
+@dataclass(frozen=True)
+class _Beat:
+    """One event of one staff's bar: rest or note, how long, and the verdicts that say so."""
+
+    is_rest: bool
+    beats: Any                      # Fraction
+    members: Tuple[Verdict, ...]
+
+
+def _read_rhythm(log: Log, cell: Subject) -> Tuple[Optional[str], List[_Beat]]:
+    """This staff's bar as note lengths in beat order, or `(why, [])` where it is not wholly READ: every mark in the bar DECIDED, every note in
+    an event, one voice, no tuplet seen, no two events standing in one column. What a DECIDED verdict took out of the bar is not in it."""
+    from . import one_note as _one
+    from .consequences import _bar_has_tuplet, _is_rest, _left_the_bar, _standing
+    standing = [v for v in _standing(log, cell, Q.DURATION) if _left_the_bar(log, v.subject) is None]
+    if not standing:
+        return "nothing_in_the_bar", []
+    if any(v.outcome is not Outcome.DECIDED or not isinstance(v.value, dict) or v.value.get("beats") is None for v in standing):
+        return "something_in_the_bar_unread", []
+    if bar_has_tuplet(log, cell) or _bar_has_tuplet(log, cell, standing):
+        return "tuplet_in_bar", []
+    if not _one.one_voice(log, cell):
+        return "not_one_voice", []
+    grouping = log.verdict(Q.EVENT, cell)
+    if grouping is None or grouping.outcome is not Outcome.DECIDED:
+        return "no_event_grouping", []
+    events = (grouping.value or {}).get("events", ())
+    if _simultaneous_heads(log, cell, events):
+        return "simultaneous_heads_not_grouped", []
+    by_glyph = {v.subject.glyph: v for v in standing}
+    beats: List[_Beat] = []
+    for ev in events:
+        members = tuple(by_glyph[g] for g in ev.get("glyphs", ()) if g in by_glyph)
+        if not members:
+            continue
+        lengths = {_frac(m.value["beats"]) for m in members}
+        rests = {bool(_is_rest(m)) for m in members}
+        if len(lengths) != 1 or len(rests) != 1:
+            return "a_chord_disagrees_about_its_length", []
+        beats.append(_Beat(rests.pop(), lengths.pop(), members))
+    if sum(len(b.members) for b in beats) != len(standing):
+        return "a_note_outside_every_event", []
+    return None, beats
+
+
+def _dot_read_from_the_page(log: Log, v: Verdict) -> bool:
+    """A dot this part PRINTS: a length ADJUDICATE decided, dotted, with a dot mark of its own beside the note (`dots_attached`, never one
+    lent by a chord mate, the bar or another part), and not itself written as a guess."""
+    d = v.detail or {}
+    return (v.decider == "adjudicate_duration" and int(v.value.get("dots") or 0) == 1 and int(d.get("dots_attached") or 0) >= 1
+            and not _is_guessed_length(log, v))
+
+
+def dot_other_parts_print(log: Log, cell: Subject) -> Tuple[Optional[str], Optional[Dict[str, Any]]]:
+    """ROADMAP 2.745 (`OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE`, default OFF). `(None, plan)` where this staff's bar takes the dot,
+    else `(why, None)`. THE RULE, as a musician says it: where a bar is short by exactly one dot, and another part of the system prints that
+    dot on a note at the same beat, with the same note lengths on the same beats in that bar, the note takes the dot, written blue ("the same
+    rhythm" is our wording). NEVER: where no other part prints the dot; where the bar is short by anything else; written plain; a tuplet
+    invented; the bar alone (the other part's READ dot is the evidence, the bar only says one is owed). CONVENTION CONFIRMED (Sean 2026-12-30,
+    "Write it blue", "Yes, as a rule") on one case: Brahms p19 Clarinet bar 352."""
+    from .consequences import _bar_beats_at
+    meter = log.verdict(Q.METER, cell.at(Kind.SYSTEM))
+    if meter is None or meter.outcome is not Outcome.DECIDED:
+        return "meter_not_decided", None
+    expected = _bar_beats_at(meter, cell)
+    if expected is None:
+        return "no_meter_in_force", None
+    why, ours = _read_rhythm(log, cell)
+    if why is not None:
+        return why, None
+    short = _frac(expected) - sum((b.beats for b in ours), _frac(0))
+    if short <= 0:
+        return "bar_not_short", None
+    #: the notes whose own dot is exactly what the bar lacks, each read plain
+    plain = [i for i, b in enumerate(ours)
+             if not b.is_rest and b.beats / 2 == short
+             and all(m.decider == "adjudicate_duration" and not m.candidates and int(m.value.get("dots") or 0) == 0 for m in b.members)]
+    if not plain:
+        return "bar_not_short_by_one_dot", None
+    if any(_is_guessed_length(log, m) for b in ours for m in b.members):
+        return "a_length_in_the_bar_is_already_guessed", None
+    roots = _printed_meter_roots(log, meter, cell)
+    if not roots:
+        return "meter_not_from_the_print", None
+    printing: Dict[int, List[Verdict]] = {}          # our event -> the other parts' dots at that beat
+    theirs: Dict[int, List[Verdict]] = {}            # our event -> everything those parts' bars read
+    system = cell.at(Kind.SYSTEM)
+    for other in sorted({v.subject.staff for v in log.verdicts(Q.DURATION, system, scope=Scope.SELF_AND_DESCENDANTS)
+                         if v.subject.cell == cell.cell and v.subject.staff != cell.staff}):
+        why_not, bar = _read_rhythm(log, Subject(Kind.CELL, system.page, system.system, other, cell.cell))
+        if why_not is not None or len(bar) != len(ours):
+            continue
+        for i in plain:
+            want = [(b.is_rest, b.beats + (short if k == i else 0)) for k, b in enumerate(ours)]
+            if [(b.is_rest, b.beats) for b in bar] != want:
+                continue
+            dotted = [m for m in bar[i].members if _dot_read_from_the_page(log, m)]
+            if not dotted or any(_is_guessed_length(log, m) for b in bar for m in b.members):
+                continue
+            printing.setdefault(i, []).extend(dotted)
+            theirs.setdefault(i, []).extend(m for b in bar for m in b.members)
+    if not printing:
+        return "no_other_part_prints_the_dot", None
+    if len(printing) > 1:
+        return "the_parts_put_the_dot_on_different_notes", None
+    (i, dots), = printing.items()
+    grouping, voices = log.verdict(Q.EVENT, cell), log.verdict(Q.VOICES, cell)
+    targets = ours[i].members
+    mine = {m.id for m in targets}
+    basis = list(roots) + [grouping.id, voices.id] + [m.id for b in ours for m in b.members if m.id not in mine] + [m.id for m in theirs[i]]
+    reach: set = set()
+    for rid in basis:
+        reach |= log.closure(rid)
+    if mine & reach:
+        return "a_witness_rests_on_the_note", None
+    return None, {"targets": targets, "witnesses": tuple(m.id for m in dots), "basis": tuple(dict.fromkeys(basis)),
+                  "expected_beats": float(expected), "short_beats": float(short),
+                  "dot_printed_by": sorted({d.subject.staff for d in dots})}
+
+
+@rule(
+    inference=Inference.DOT_THE_OTHER_PARTS_PRINT,
+    target=Q.DURATION,
+    reads=(Q.METER, Q.EVENT, Q.VOICES, Q.DURATION, Q.GLYPH_BOX, Q.GLYPH_OWNER, Q.HEAD_STEM, Q.TUPLET_MARKER, Q.TUPLET_RATIO,
+           Q.TUPLET_MARKER_IS_NOT_A_MARKER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST),
+    scope=Kind.CELL,
+    sideways=True,
+    switch=OTHERS_PRINT_DOT_SWITCH,
+    dots_a_plain_reading=True,
+    bound=(
+        "It adds ONE augmentation dot to a note ADJUDICATE read plain (every head of its chord), and nothing else: only where this "
+        "staff's bar is wholly read, one voice, no tuplet, under a meter that reaches the PRINTED signature, and short by exactly "
+        "half that note's length; and only where another staff of the same system, its bar wholly read, has the same rests and notes "
+        "of the same lengths in the same order but for that one note, dotted there by a dot mark of its own. Two parts putting the "
+        "dot on different notes refuse it. It never shortens, never writes a note or a tuplet, and reads no value it has written "
+        "(a witness is an ADJUDICATE reading)."),
+    why_witnesses_are_independent=(
+        "Each witness is a DIFFERENT STAFF's dot mark -- different ink -- and `independent_groups` partitions them by shared "
+        "provenance. The bar sum is not counted as a witness: it reads the same ink as this staff's notes and only says a dot is "
+        "owed."),
+)
+def dot_the_other_parts_print(log: Log, cell: Subject) -> List[Proposal]:
+    """ROADMAP 2.745: each note of the event `dot_other_parts_print` admits, dotted -- GUESSED (blue; the harness carries the plain and the
+    dotted length as its candidates)."""
+    why, plan = dot_other_parts_print(log, cell)
+    if why is not None:
+        return []
+    out = []
+    for m in plan["targets"]:
+        dotted = {**m.value, "dots": 1, "beats": float(m.value["beats"]) * 1.5, "written": float(m.value["written"]) * 1.5}
+        out.append(Proposal(subject=m.subject, value=dotted, reason=OTHERS_PRINT_DOT_REASON, basis=plan["basis"],
+                            witnesses=plan["witnesses"],
+                            detail={"expected_beats": plan["expected_beats"], "short_by_beats": plan["short_beats"],
+                                    "dot_printed_by_staves": plan["dot_printed_by"], "reads_meter": True}))
     return out
