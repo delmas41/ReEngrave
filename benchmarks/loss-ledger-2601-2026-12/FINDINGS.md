@@ -13096,3 +13096,366 @@ and no other rule changes a bar on Litolff p8. So from the first table above (re
 466 -> 463 gone; red words on p8 stay 11. The four whole rests, Horn 22 `pp` and the "a 2" do not move. In the second table (2.714's gathers decided
 again) Trumpet 250 also leaves the notes row, but the per-kind totals are summed over six Litolff pages and were not recorded by rule: how much of
 them was `rest_dot`'s cannot be told from what is recorded. Gate counts are in the landing commit message.
+
+## PROBE EB, ROUND 2: EVERY LOST TIE, STAGE BY STAGE (ROADMAP 2.732)
+
+2026-12-29, branch `probe-EB-r2`, read-only, STAGED. Sean: *"We need to trace every step they go through in the pipeline. All of them, so that we know
+what's happening to each one and can deduce from there what kinds of rules would prevent them from getting dropped."*
+
+**The cause.** Ties are not mostly lost where curves are read. Of the 95, 18 are IN the file already, on his two notes, and count as lost because the note
+itself has a wrong name or beat. Of the other 77, 23 were read and joined to the right two notes and then dropped by EXPORT's own steps
+(two voices 13, deleted for another curve 8, a line break not joined 2), and 17 of those 23 carry no mark for the lost tie.
+**The process lesson.** Round 1 stopped at "no page curve in the record" and called four ties never traced. A second reader (the detector's boxes, bound at
+both ends) had them. "Not read" is only shown when every reader that could have it has been asked, and then the last stage too.
+
+**What was read.** The seven reads of the 12-29 recount and their whole saved records; no gather, no page read. A re-export of all seven on round 1's tree gives
+the saved files byte for byte. A re-export on today's main (d78ed2602) changes no tie. Truth: round 1's commit 2fd179330; `data/hand-truth/bars` at origin/main
+e40bfdf6e differs only by the new Brahms page 8, not used here. Every row's crop was looked at; what is a look says "my look".
+`claim_readout ink` crashes on these records (`KeyError: 'edition_path'`), so column 2 is counted from the claim rows (`page_span`, `claimed_area`)
+between the two heads: "None" is a span its reader claimed as no kind. Those are rows near the place, not proof that each is this curve. Column 6 lists the EVALUATE and INFER
+rules that fired on the two heads. `note_journey` was not used. LilyPond reads the tie from the same flag on the head, so a tie missing in MusicXML is missing there (by code, not
+rendered in this round); round 1 rendered one case and found that a tie between two voices is not drawn there even when flagged.
+
+"First place lost" is the first step after which nothing left in the record or the file can still give the tie. A pair of the old nearest-heads
+reader, retired by Sean's ruling, does not count as a live reading.
+
+### The 95 journeys (B Brahms rows 0-50, L Litolff rows 51-94)
+
+| # | where | 1 the ink | 2 the claim | 3 the ends | 4 the name | 5 the two notes | 6 EVAL / INFER | 7 the file | 8 mark | 9 first place lost | one-page limit |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | B p1 Flute bar 9, b2 B5, one | run 96, whole | span: arc x1; other claims there: barline x2 | ink; bound to both his notes | tie | 1st at beat 2.5 for 2: Ab6 before it read as a quarter (ADJUDICATE length) | nothing found | tie written, his two notes | red: bar does not add up | ADJUDICATE, note length (`head_and_marks`): an earlier note or rest in the bar has the wrong length, so the tied note stands at a wrong beat | no |
+| | The tie is in the file; its first note stands half a beat late. | | | | | | | | | | |
+| 1 | B p1 Clarinet bar 10, b0 Bb4, one | run 117, whole | span: arc x2, None x1; other claims there: barline x2 | ink; right end on his note; left refused `continues_in_another_curve` (run 100 ends on the same head) | open | both right | nothing found | none; `end_unbound` filed | blue dashed curve | ADJUDICATE, `page_arc_bind`: end refused `continues_in_another_curve` | no |
+| | Two ties meet at one note; each is taken for the other going on. | | | | | | | | | | |
+| 2 | B p1 Bassoon bar 14, b0 E4, one, over the line break | run 208, first half; second half not traced | span: arc x1 | ink; left refused `head_on_the_arcs_far_side`, right at the edge; given to the Clarinet staff (`witnesses_disagree`) | open | both right | nothing found | none; `system_edge` filed | nothing on the Bassoon | ADJUDICATE, `page_arc_bind`: the curve is given to the staff next to it | no |
+| | The first half hangs between two staves and was given to the upper one; the second half was never traced. | | | | | | | | | | |
+| 3 | B p1 Horn bar 8, b2.5 C4, one | not traced; the box has no start head | span: none | box; none (`no_start_head`) | none | 1st: head box 0/15 refused `claimed_by:page_claim`; not in the file | nothing found | none | red words nearby belong to another curve | GATHER/ADJUDICATE, heads: a head is refused, never boxed, a copy or two heads read as one, so the end has the wrong note | no |
+| | The first C4 was boxed and then refused, so the tie has no note to start on. | | | | | | | | | | |
+| 4 | B p1 Viola bar 11, b2.5 Ab3, one | run 157, whole | span: arc x2; other claims there: barline x2 | ink; right on his note; left refused `unread_ink_at_end` (m -1.46, a stroke of loose ink) | open | both right | nothing found | none; the old reader had the right pair, retired by ruling | blue dashed curve | ADJUDICATE, `page_arc_bind`: end refused `unread_ink_at_end` | no |
+| | A loose bit of ink stands nearer the left tip than the note. | | | | | | | | | | |
+| 5 | B p1 Violin bar 16, b2.5 C4, one | run 87, whole | span: arc x2; other claims there: barline x2 | ink; left on his note; right refused `two_columns_at_end` (m -0.40); the box pair had both ends right | tie (box pair) | both right | nothing found | none; pair deleted: its box also shows slur run 91; no reason names it | blue dashed curve | EXPORT, `_arc_reading`: a tie decided at both ends is deleted because one of its boxes also shows another curve that is written | no |
+| | Read rightly once, then thrown out because the slur above it was written. **Round 1: an end names no note. Record: the box reader had both ends and EXPORT deleted it.** | | | | | | | | | | |
+| 6 | B p19 Flute bar 356, b1.5 B5, one | run 125, whole | span: arc x1, None x1; other claims there: barline x2 | ink; bound to both his heads | refused `step_conflict` (ledger count -4 against -3) | 1st read C6 for B5 (place) | nothing found | a plain slur on the two notes | nothing | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | The B5 was read a step high, and the curve came out as a plain slur. **Round 1: a slur or nothing not said. Record: a plain unmarked slur is written on his two notes.** | | | | | | | | | | |
+| 7 | B p19 Oboe bar 355, b1.5 Ab4, lower | not traced; it runs along a staff line (my look) | span: arc x1; other claims there: barline x2 | none; 2 slur boxes `not_a_tie` | none | both right | nothing found | none | nothing | GATHER, `cv_page_arcs`: the curve is not in the record as a traced curve | no |
+| | The curve lies on a staff line and was never read. | | | | | | | | | | |
+| 8 | B p19 Contrabassoon bar 360, b1.5 Fb4, inner | not traced as a page curve; 5 detector boxes | span: arc x2 | the box pair had both ends right | tie (box pair) | 2nd F4 for Fb4: only because the tie was lost (replay: comes back Fb4) | nothing found | none; pair deleted: its box also shows slur run 1 | nothing | EXPORT, `_arc_reading`: a tie decided at both ends is deleted because one of its boxes also shows another curve that is written | no |
+| | Read rightly under a longer slur, then thrown out when the slur was written. **Round 1: never traced. Record: decided from the boxes at both ends, then deleted in EXPORT.** | | | | | | | | | | |
+| 9 | B p19 Contrabassoon bar 361, b1.5 Fb4, inner, over the line break | neither half traced | span: arc x2; other claims there: barline x1 | boxes `runs_off_the_system`; no end | none | both right (2nd sign: INFER from another staff) | choose_other_staff_sign | none | nothing for this curve (the blue is the outer one) | GATHER, `cv_page_arcs`: the curve is not in the record as a traced curve | no |
+| | Neither half of the inner curve was read. | | | | | | | | | | |
+| 10 | B p19 Horn bar 361, b1.5 E4, lower, over the line break | both halves traced: runs 166 and 27 | span: arc x2, None x1; other claims there: barline x1 | ink; each half bound to his note | open | both right | nothing found | none; two pieces leave the E4 and one arrives: `edge_to_first_note_pickup_unpaired_there`, counted, not filed by note | red on both notes | EXPORT, `_across_system_spans`: the two halves over the line break are not joined | no |
+| | Both halves were read on the right notes; two curves leave the note, one arrives, and we could not tell which it continues. | | | | | | | | | | |
+| 11 | B p19 Horn bar 354, b1.5 D5, lower | run 86, whole | span: arc x2, None x1; other claims there: barline x2 | ink; bound to both his notes | tie | both right; in voices 1 and 2 | nothing found | dropped; filed as GIVEN ("tie start/stop") though nothing is written | nothing for this tie | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 12 | B p19 Horn bar 354, b1.5 F5, upper | run 91, whole | span: arc x3, None x1; other claims there: barline x2 | ink; bound to both his notes | tie | both right; in voices 1 and 2 | nothing found | dropped; filed as GIVEN ("tie start/stop") though nothing is written | nothing for this tie | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 13 | B p19 Horn bar 355, b1.5 D5, lower | run 106, whole | span: arc x3; other claims there: barline x2 | ink; bound to both his notes | tie | both right; in voices 2 and 1 | nothing found | dropped; filed as GIVEN ("tie start/stop") though nothing is written | nothing for this tie | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 14 | B p19 Horn bar 355, b1.5 F5, upper | run 107, whole | span: arc x3; other claims there: barline x2 | ink; bound to both his notes | tie | both right; in voices 2 and 1 | nothing found | dropped; filed as GIVEN ("tie start/stop") though nothing is written | nothing for this tie | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 15 | B p19 Violin bar 354, b1.5 Cb5, inner | not traced; detector boxes | span: arc x1; other claims there: barline x2, rest x3 | the box pair had both ends right | tie (box pair) | 2nd C5 for Cb5: only because the tie was lost (replay: comes back Cb5) | apply_sign_read_before_its_note | none; pair deleted: its box also shows slur run 98 | nothing | EXPORT, `_arc_reading`: a tie decided at both ends is deleted because one of its boxes also shows another curve that is written | no |
+| | Read rightly under a longer slur, then thrown out when the slur was written. **Round 1: never traced. Record: decided from the boxes, then deleted in EXPORT.** | | | | | | | | | | |
+| 16 | B p19 Violin bar 356, b1.5 Ab4, one | run 127, whole | span: arc x1; other claims there: barline x2 | ink; bound to both | tie | 1st at beat 1 for 1.5: the F4 before it lost its dot (ADJUDICATE length) | nothing found | tie written, his two notes | red: bar does not add up | ADJUDICATE, note length (`head_and_marks`): an earlier note or rest in the bar has the wrong length, so the tied note stands at a wrong beat | no |
+| | The tie is in the file; its first note stands half a beat early. **Round 1: sits on another Ab4. Record: it is his Ab4, half a beat early.** | | | | | | | | | | |
+| 17 | B p19 Cello bar 361, b1.5 Fb4, one, over the line break | both halves traced: runs 172 and 29 | span: arc x2 | ink; left refused `head_on_the_arcs_far_side`, given to the Viola staff; right on his note | open | both right | nothing found | none; `system_edge` filed | red on both notes | ADJUDICATE, `page_arc_bind`: the curve is given to the staff next to it | no |
+| | The first half was given to the staff above, so there was nothing to join the second half to. **Round 1: inner right half not traced. Record: run 29 is a right half, bound to his note.** | | | | | | | | | | |
+| 18 | B p19 Contrabass bar 360, b1.5 Fb4, inner | run 159, right part only | span: arc x2; other claims there: barline x2 | ink; left refused `continues_in_another_curve`, right on his note; the box pair had both ends right | tie (box pair) | 2nd F4 for Fb4: only because the tie was lost (replay: comes back Fb4) | nothing found | none; pair deleted: its box also shows slur run 164 | blue dashed curve | EXPORT, `_arc_reading`: a tie decided at both ends is deleted because one of its boxes also shows another curve that is written | no |
+| | Read rightly from the boxes, then thrown out when the slur was written. **Round 1: an end names no note. Record: decided from the boxes, then deleted in EXPORT.** | | | | | | | | | | |
+| 19 | B p19 Contrabass bar 361, b1.5 Fb4, inner, over the line break | run 171, first half; second half not traced | span: arc x2; other claims there: barline x1 | ink; left refused `continues_in_another_curve`; given to the Cello staff | open | both right | nothing found | none; `system_edge` filed | nothing for this curve (the blue is the outer one) | ADJUDICATE, `page_arc_bind`: the curve is given to the staff next to it | no |
+| | The first half was given to the staff above; the second half was never read. | | | | | | | | | | |
+| 20 | B p19 Violin bar 367, b1.5 F#5, one | run 17.0, whole | span: arc x1, None x1; other claims there: barline x2 | ink; bound to both | tie | 2nd F5 for F#5: only because the tie was dropped (the carried sign is undone) | nothing found | dropped; filed as GIVEN though nothing is written | nothing | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped for two voices, and the sharp went with it. | | | | | | | | | | |
+| 21 | B p19 Viola bar 367, b1.5 F#4, one | run 131, whole | span: arc x2, None x1; other claims there: barline x2 | ink; bound to both | tie | 1st at beat 1 for 1.5: the E4 before it lost its dot (ADJUDICATE length) | nothing found | tie written, his two notes | red: bar does not add up | ADJUDICATE, note length (`head_and_marks`): an earlier note or rest in the bar has the wrong length, so the tied note stands at a wrong beat | no |
+| | The tie is in the file; its first note stands half a beat early. | | | | | | | | | | |
+| 22 | B p25 Viola bar 479, b1.5 F4, one | run 79, whole | span: arc x1; other claims there: barline x2 | ink; right refused `unread_ink_at_end`: the F4 there was refused as a head (`too_narrow`) | open | 2nd F4 never written (head 8/15 refused) | nothing found | no tie; a plain slur F4 to Db5 stands there (its source not checked) | nothing | GATHER/ADJUDICATE, heads: a head is refused, never boxed, a copy or two heads read as one, so the end has the wrong note | no |
+| | The second F4 was refused for being too narrow; a slur to a wrong note stands in its place. | | | | | | | | | | |
+| 23 | B p25 Flute bar 490, b0 C6, lower | not traced (upper curve is run 114) | span: arc x2 | none; slur boxes only | none | 1st C6 not read as a head (8/9 `head_cut_piece`, 8/11 placed at E6) | share_stem_value | none | red words there belong to run 115 | GATHER/ADJUDICATE, heads: a head is refused, never boxed, a copy or two heads read as one, so the end has the wrong note | no |
+| | The lower note of the chord was never read, nor its curve. | | | | | | | | | | |
+| 24 | B p14 Flute bar 263, b1.5 Ab5, lower | run 14, whole | span: arc x2; other claims there: barline x2 | ink; bound to both | tie | both right; voices 2 and 1 | nothing found | dropped; filed as GIVEN though nothing is written | nothing | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 25 | B p14 Flute bar 263, b1.5 Db6, upper | run 19, whole | span: arc x2; other claims there: barline x2 | ink; bound to both | tie | 2nd D6 for Db6: only because the tie was dropped; voices 2 and 1 | nothing found | dropped; filed as GIVEN though nothing is written | nothing | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 26 | B p14 Bassoon bar 263, b1.5 F2, lower | run 16, whole | span: arc x1; other claims there: barline x2, rest x3 | ink; bound to both | tie | 1st at beat 1 for 1.5: the D4 before it has no single length (dot seen, `duration_narrowed`) and is not written | nothing found | tie written, his two notes | red: unread note in the bar | ADJUDICATE, note length (`head_and_marks`): an earlier note or rest in the bar has the wrong length, so the tied note stands at a wrong beat | no |
+| | The tie is in the file; an earlier note is missing, so it stands early. | | | | | | | | | | |
+| 27 | B p14 Bassoon bar 263, b1.5 F3, upper | run 21, whole | span: arc x1, None x1; other claims there: barline x2 | ink; bound to both | tie | 1st at beat 1 for 1.5: the D4 before it has no single length (dot seen, `duration_narrowed`) and is not written | share_stem_value | tie written, his two notes | red: unread note in the bar | ADJUDICATE, note length (`head_and_marks`): an earlier note or rest in the bar has the wrong length, so the tied note stands at a wrong beat | no |
+| | The tie is in the file; an earlier note is missing, so it stands early. | | | | | | | | | | |
+| 28 | B p14 Horn bar 273, b0 G3, lower | run 82, whole | span: arc x1 | ink; right refused `continues_in_another_curve`; given to the Horn staff below | open | 2nd F3 for G3 (place) | nothing found | none; old pair retired by ruling | blue words there belong to run 1 | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | The second G3 was read a step low, and the curve was given to the staff below. | | | | | | | | | | |
+| 29 | B p14 Horn bar 274, b0 G3, lower | run 83, whole | span: arc x1, None x2 | ink; given to the Horn staff below | open | 1st F3 for G3 (place) | nothing found | none | blue words there belong to another tie | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | The first G3 was read a step low, and the curve was given to the staff below. | | | | | | | | | | |
+| 30 | B p14 Horn bar 274, b0 G4, upper | not traced; on a staff line (my look) | span: None x2; other claims there: barline x2 | box; none (`no_start_head`) | none | both right | nothing found | none | nothing | GATHER, `cv_page_arcs`: the curve is not in the record as a traced curve | no |
+| | The curve lies on a staff line and was never read. | | | | | | | | | | |
+| 31 | B p14 Horn bar 278, b0 G4, upper | not traced; detector boxes | span: arc x1, None x2; other claims there: barline x2 | the box pair had both ends right | tie (box pair) | both right | nothing found | none; pair deleted: a box of it also shows another written curve | nothing | EXPORT, `_arc_reading`: a tie decided at both ends is deleted because one of its boxes also shows another curve that is written | no |
+| | Read rightly from the boxes, then thrown out when another curve was written. **Round 1: never traced. Record: decided from the boxes, then deleted in EXPORT.** | | | | | | | | | | |
+| 32 | B p14 Violin bar 277, b1.5 Bb5, one | run 60, whole | span: arc x2; other claims there: barline x2 | ink; bound to both | tie | both B5 for Bb5 (sign) | nothing found | tie written, his two notes | nothing | ADJUDICATE, accidental: the first note's sign is wrong or missing | no |
+| | The tie is in the file; the flat is missing on its first note, so on both. | | | | | | | | | | |
+| 33 | B p14 Violin bar 273, b1.5 F5, one | runs 8 and 23, two readings of one curve | span: None x1; other claims there: barline x2, word x1 | ink; bound | tie | 2nd F5 `1/1` not in the file (`duration_narrowed`) | nothing found | none; `tie_end_not_in_file` filed | red "tie to unread note" | ADJUDICATE, note length: the note at one end has no single length (`duration_narrowed`, `chord_value_undecided`), so it is not in the file | no |
+| | The second F5 was read but its length was not, so it was left out and the tie with it. | | | | | | | | | | |
+| 34 | B p14 Violin bar 277, b1.5 Bb4, one | run 59, whole | span: arc x2, None x1; other claims there: barline x2 | ink; bound to both | tie | both B4 for Bb4 (INFER chose the other staff's sign) | choose_other_staff_sign | tie written, his two notes | nothing in words; the note is blue | ADJUDICATE, accidental: the first note's sign is wrong or missing | no |
+| | The tie is in the file; the flat is missing on both notes. | | | | | | | | | | |
+| 35 | B p4 Horn bar 66, b1.5 Eb5, one | run 78, whole | span: arc x1, None x1; other claims there: barline x2 | ink; bound to both | tie | 1st at beat 5.5 for 1.5: the OTHER player's whole-bar rest, printed below, is strung before it in one voice as 4 beats | nothing found | tie written, his two notes | nothing | ADJUDICATE, note length (`head_and_marks`): an earlier note or rest in the bar has the wrong length, so the tied note stands at a wrong beat | cannot tell (the page was read with no meter) |
+| | The tie is in the file; the other player's whole-bar rest is counted before it, so its first note stands four beats late. **Round 1: a length or a rest moves it. Record: it is the other player's whole-bar rest, in each bar.** | | | | | | | | | | |
+| 36 | B p4 Horn bar 67, b1.5 E5, one | run 86, whole | span: arc x1, None x2; other claims there: barline x2 | ink; bound to both | tie | 1st at beat 5.5 for 1.5: the OTHER player's whole-bar rest, printed below, is strung before it in one voice as 4 beats | nothing found | tie written, his two notes | nothing | ADJUDICATE, note length (`head_and_marks`): an earlier note or rest in the bar has the wrong length, so the tied note stands at a wrong beat | cannot tell (the page was read with no meter) |
+| | The tie is in the file; the other player's whole-bar rest is counted before it, so its first note stands four beats late. **Round 1: a length or a rest moves it. Record: it is the other player's whole-bar rest, in each bar.** | | | | | | | | | | |
+| 37 | B p4 Bassoon bar 71, b0 G4, upper | run 21 joins two printed curves, the slur before it and this tie | span: arc x1; other claims there: word x1 | ink: ends 0/26 and 1/3, the slur's; the box pair had both ends right | tie (box pair) | both right | nothing found | none; pair deleted: its box also shows slur run 21 | nothing | EXPORT, `_arc_reading`: a tie decided at both ends is deleted because one of its boxes also shows another curve that is written | no |
+| | Two curves were run together as one slur; the boxes still had the tie, and it was thrown out for that slur. **Round 1: joined to a wrong note. Record: also decided from the boxes and deleted in EXPORT.** | | | | | | | | | | |
+| 38 | B p4 Cello bar 75, b0 D3, one | run 68, whole | span: None x1 | ink; bound | tie | 2nd D3 `5/2` not in the file (`duration_narrowed`, a dot with no box) | nothing found | none; `tie_end_not_in_file` filed | red "tie to unread note" | ADJUDICATE, note length: the note at one end has no single length (`duration_narrowed`, `chord_value_undecided`), so it is not in the file | no |
+| | The second D3 was read but its length was not, so it was left out and the tie with it. | | | | | | | | | | |
+| 39 | B p5 Flute bar 80, b1.5 Ab5, lower | run 57, whole | span: arc x1, None x1; other claims there: barline x2 | ink; bound to both | tie | both right; voices 2 and 1 | nothing found | dropped; filed as GIVEN though nothing is written | nothing for this tie | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 40 | B p5 Flute bar 80, b1.5 Gb6, upper | run 61, whole | span: arc x1 | ink; bound to both | tie | 2nd G6 for Gb6: only because the tie was dropped; voices 2 and 1 | nothing found | dropped; filed as GIVEN though nothing is written | nothing for this tie | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 41 | B p5 Bassoon bar 80, b1.5 Ab3, lower | run 50, whole | span: arc x1, None x4; other claims there: barline x2 | ink; bound to both | tie | both right; voices 2 and 1 | nothing found | dropped; filed as GIVEN though nothing is written | nothing for this tie | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 42 | B p5 Bassoon bar 80, b1.5 Gb4, upper | run 56, whole | span: arc x2, None x3; other claims there: barline x2 | ink; bound to both | tie | 2nd G4 for Gb4: only because the tie was dropped; voices 2 and 1 | nothing found | dropped; filed as GIVEN though nothing is written | nothing for this tie | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 43 | B p5 Bassoon bar 84, b0 A4, upper | run 125, whole | span: arc x1, None x1 | ink; bound to both | tie | both Ab4 for A4 (the printed natural not given to it) | nothing found | tie written, his two notes | nothing in words; the note is blue | ADJUDICATE, accidental: the first note's sign is wrong or missing | no |
+| | The tie is in the file; the natural was not read onto its first note. | | | | | | | | | | |
+| 44 | B p5 Horn bar 84, b1.5 C4, lower | run 146, whole | span: arc x1, None x2; other claims there: barline x4 | ink: given to the staff below, no end; the box pair had both ends right | tie (box pair) | 1st at beat 2 for 1.5: the dot of a rest was read as a head C5 | nothing found | tie written, his two notes | nothing | ADJUDICATE, note length (`head_and_marks`): an earlier note or rest in the bar has the wrong length, so the tied note stands at a wrong beat | no |
+| | The tie is in the file; a rest's dot taken for a note pushes it half a beat late. **Round 1: given to the next staff, not written. Record: the tie is in the file.** | | | | | | | | | | |
+| 45 | B p5 Horn bar 84, b1.5 C5, upper | run 148, whole | span: arc x1, None x2; other claims there: barline x2 | ink; bound to both | tie | 1st at beat 2 for 1.5: same cause | nothing found | tie written, his two notes | nothing | ADJUDICATE, note length (`head_and_marks`): an earlier note or rest in the bar has the wrong length, so the tied note stands at a wrong beat | no |
+| | The tie is in the file; a rest's dot taken for a note pushes it half a beat late. | | | | | | | | | | |
+| 46 | B p5 Contrabass bar 82, b1 Gb4, inner | not traced; its ink runs into the slur, run 90 (my look) | span: none | none in the page reader; the old reader had the right pair | none | both right | apply_sign_read_before_its_note | none; old pair retired by ruling | nothing | GATHER, `cv_page_arcs`: the curve is not in the record as a traced curve | no |
+| | The tie touches the slur outside it and was never read as its own curve. | | | | | | | | | | |
+| 47 | B p5 Horn bar 94, b1.5 G4, lower | run 150, only to the barline | span: arc x1, None x2; other claims there: barline x2 | ink; right refused `nearer_note_on_another_staff`; left at the edge; the held-chord rule supplied the tie | tie (held chord) | both right; voices 2 and 1 | nothing found | dropped; filed as GIVEN though nothing is written | blue words "tie: the other note of a held chord" on G4, with no tie there | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | The held-chord rule wrote it; then it was dropped for two voices, leaving words about a tie that is not there. **Round 1: 12 for two voices. Record: 13, this is the thirteenth.** | | | | | | | | | | |
+| 48 | B p5 Horn bar 94, b1.5 D5, upper | run 162, whole | span: arc x1, None x3; other claims there: barline x2 | ink; bound to both | tie | both right; voices 2 and 1 | nothing found | dropped; filed as GIVEN though nothing is written | nothing | EXPORT, `_record_tie_spans`: `tie_ends_in_two_voices` | no |
+| | Read and joined rightly; dropped because the two notes were put in two voices. | | | | | | | | | | |
+| 49 | B p5 Violin bar 94, b1.5 D5, one | run 153, whole and running on too far left | span: arc x1, None x2; other claims there: barline x2 | ink; bound to D4 `7/7`, not D5 `7/12` | slur (`different_pitch`) | both right | nothing found | no tie; a wrong slur; old pair retired by ruling | nothing | GATHER, `cv_page_arcs`: the curve is traced only in part, or run together with another curve | no |
+| | The trace ran on over the rest beside it, so its left end fell on the wrong note and it became a slur. | | | | | | | | | | |
+| 50 | B p5 Contrabass bar 89, b1.5 G2, one | run 70, whole | span: arc x1, None x1; other claims there: barline x2 | ink; bound to both | tie | 1st at beat 1 for 1.5: two rests before it, one written (a second rest box refused `rest_is_a_duplicate_box`) | nothing found | tie written, his two notes | nothing for this tie | ADJUDICATE, note length (`head_and_marks`): an earlier note or rest in the bar has the wrong length, so the tied note stands at a wrong beat | no |
+| | The tie is in the file; a rest is missing before it, so it stands half a beat early. | | | | | | | | | | |
+| 51 | L p1 Flutes bar 45, b0 C6, lower | not traced; on a staff line (my look); no tie box | span: arc x1 | none | none | both right | nothing found | none | blue and red on the bar belong to the Eb6 curve | GATHER, `cv_page_arcs`: the curve is not in the record as a traced curve | no |
+| | The curve lies on a staff line and was never read. | | | | | | | | | | |
+| 52 | L p1 Flutes bar 45, b0 Eb6, upper | run 63, whole | span: arc x1 | ink; bound to his places, but at 46 on the second box of the Eb6, which the file does not write | refused `step_conflict` (places -6 against -7) | both right in the file; the second box of one head reads F6 | nothing found | none; `step_conflict` filed | blue dashed curve | ADJUDICATE, `_page_binding` (`_relation`): both ends right, but tie or slur left open | no |
+| | One Eb6 has two boxes a step apart, so the curve could not be called level. | | | | | | | | | | |
+| 53 | L p1 Flutes bar 46, b0 Eb6, upper | run 68, whole | span: arc x1 | ink; bound to his places, but at 46 on the second box of the Eb6, which the file does not write | refused `step_conflict` (places -6 against -7) | both right in the file; the second box of one head reads F6 | nothing found | none; `step_conflict` filed | red | ADJUDICATE, `_page_binding` (`_relation`): both ends right, but tie or slur left open | no |
+| | One Eb6 has two boxes a step apart, so the curve could not be called level. | | | | | | | | | | |
+| 54 | L p1 Oboes bar 48, b0 F5, lower, over the page turn | run 13, first half; second half not traced | span: arc x1, None x1 | ink; left on box 14/4, a copy of his F5 | open | both right in the file | nothing found | none; `_across_system_spans` takes only heads in the file, and 14/4 is refused `mark_group_duplicate`; not counted there | nothing | EXPORT, `_across_system_spans`: the two halves over the line break are not joined | no |
+| | The curve holds the copy of the F5 that the file does not write, so it belongs to no part and is never joined. | | | | | | | | | | |
+| 55 | L p2 Flutes bar 49, b0 F6, upper | run 14, whole | span: arc x1 | ink; bound to both | tie | 2nd G6 for F6 (ledger lines not read) | nothing found | dropped `tie_pitch_contradiction`; filed as GIVEN | nothing | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | Joined rightly; the second F6 was read a step high, and EXPORT dropped the tie because the names differ. | | | | | | | | | | |
+| 56 | L p2 Flutes bar 50, b0 F6, upper | run 29, whole | span: arc x1 | ink; bound to both | tie | 1st G6 for F6 (ledger lines not read) | nothing found | dropped `tie_pitch_contradiction`; filed as GIVEN | nothing | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | Joined rightly; the first F6 was read a step high, and EXPORT dropped the tie because the names differ. | | | | | | | | | | |
+| 57 | L p2 Flutes bar 52, b0 Eb6, upper | run 52, whole | span: arc x2 | ink; bound to both | tie | a second Eb6 head `3/14` stands in the middle of the chord | nothing found | tie written on Eb6 `3/8` | nothing | GATHER/ADJUDICATE, heads: a head is refused, never boxed, a copy or two heads read as one, so the end has the wrong note | no |
+| | The tie is in the file; the chord has the Eb6 twice and the untied copy is the one scored. | | | | | | | | | | |
+| 58 | L p2 Flutes bar 53, b0 C6, lower | run 76, whole | span: arc x2; other claims there: barline x2 | ink; bound to his heads by place | slur (`different_pitch`) | 2nd D6 for C6 (place) | nothing found | a slur on his two notes | nothing | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | Joined to the right heads, but a head is read a step off, so it was called a slur. | | | | | | | | | | |
+| 59 | L p2 Flutes bar 54, b0 C6, lower | run 87, whole | span: arc x2 | ink; bound to his heads by place | slur (`different_pitch`) | 1st D6 and 2nd Bb5 for C6 (place) | nothing found | a slur on his two notes | nothing | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | Joined to the right heads, but a head is read a step off, so it was called a slur. | | | | | | | | | | |
+| 60 | L p2 Horns bar 62, b0 G4, lower | not traced; touches the sf or the hairpin (my look) | span: arc x1; other claims there: barline x2 | none in the page reader; the old reader had the right pair | none | both right | nothing found | none; old pair retired by ruling | nothing for this curve | GATHER, `cv_page_arcs`: the curve is not in the record as a traced curve | no |
+| | The curve runs into other ink and was never read. | | | | | | | | | | |
+| 61 | L p3 Oboe bar 94, b0 Ab5, upper | run 107, whole | span: arc x2; other claims there: barline x2 | ink; left on his note; right refused `unread_ink_at_end` (m -1.68) | open | both right | nothing found | none; `end_unbound` filed | red | ADJUDICATE, `page_arc_bind`: end refused `unread_ink_at_end` | no |
+| | A loose bit of ink stands nearer the right tip than the note. | | | | | | | | | | |
+| 62 | L p3 Clarinet bar 94, b0 Bb4, lower | run 101, whole | span: arc x2; other claims there: barline x2, word x2 | ink; right on his note; left refused `two_columns_at_end` (m -0.41): the two heads of a second | open | both right | nothing found | none; `end_unbound` filed | red and a dashed curve | ADJUDICATE, `page_arc_bind`: end refused `two_columns_at_end` | no |
+| | The chord is a second, its two heads side by side, and the end could not choose between them. | | | | | | | | | | |
+| 63 | L p3 Clarinet bar 94, b0 C5, upper | run 104, whole | span: arc x2; other claims there: barline x2, word x1 | ink; bound to both | refused `same_pitch_accidental_unknown` | both right | nothing found | none; filed | red on the bar | ADJUDICATE, `_page_binding` (`_relation`): both ends right, but tie or slur left open | no |
+| | Joined rightly; a sign seen near the second note and not read left it open. | | | | | | | | | | |
+| 64 | L p3 Bassoon bar 84, b0 Ab3, upper | run 27, whole | span: arc x1, None x6; other claims there: barline x2 | ink; bound to both | tie | both A3 for Ab3 | nothing found | tie written, his two notes | nothing | ADJUDICATE, accidental: the first note's sign is wrong or missing | no |
+| | The tie is in the file. A natural is printed before the note (my look), while his bar says Ab3: not decided here. | | | | | | | | | | |
+| 65 | L p3 Horn bar 89, b0 C4, one | run 76, whole | span: arc x1; other claims there: barline x2 | ink; right end on the upper half of the head, a step high (`7/4`); the box pair 6/9 to 7/6 had both ends right | slur by the ink, tie by the boxes | both right | nothing found | none; pair deleted: its box also shows run 76, written as a slur | blue "tie or slur: its ink does not say" | EXPORT, `_arc_reading`: a tie decided at both ends is deleted because one of its boxes also shows another curve that is written | no |
+| | The same curve was read twice, once a step off; the wrong reading was kept and the right one thrown out. **Round 1: joined to a wrong note. Record: also decided from the boxes and deleted in EXPORT.** | | | | | | | | | | |
+| 66 | L p3 Cello bar 94, b0 D4, one | not traced, no box; touches the ff (my look) | span: none; other claims there: barline x2 | none | none | both right | nothing found | none | nothing | GATHER, `cv_page_arcs`: the curve is not in the record as a traced curve | no |
+| | The curve runs into the letters of the dynamic and was never read. | | | | | | | | | | |
+| 67 | L p3 Oboe bar 102, b0 F5, lower | run 13, whole | span: arc x2; other claims there: barline x2 | ink; bound to G5 `4/13` | slur (`different_pitch`) | 1st: F5 and Ab5 read as one head, G5 | nothing found | a slur from G5 | nothing | GATHER/ADJUDICATE, heads: a head is refused, never boxed, a copy or two heads read as one, so the end has the wrong note | no |
+| | The two heads of the chord were read as one in the middle, so both curves start on a wrong note. | | | | | | | | | | |
+| 68 | L p3 Oboe bar 102, b0 Ab5, upper | run 53, whole | span: arc x2; other claims there: barline x2 | ink; bound to G5 `4/13` | slur (`different_pitch`) | 1st: F5 and Ab5 read as one head, G5 | nothing found | a slur from G5 | nothing | GATHER/ADJUDICATE, heads: a head is refused, never boxed, a copy or two heads read as one, so the end has the wrong note | no |
+| | The two heads of the chord were read as one in the middle, so both curves start on a wrong note. | | | | | | | | | | |
+| 69 | L p3 Bassoon bar 102, b0 Ab4, upper | run 55, whole | span: arc x1, None x4; other claims there: barline x2, word x1 | ink; bound to F4 at the left | slur (`different_pitch`) | 1st Ab4 never boxed | nothing found | a slur F4 to Ab4 | blue "slur end: its curve carried on" (another curve's) | GATHER/ADJUDICATE, heads: a head is refused, never boxed, a copy or two heads read as one, so the end has the wrong note | no |
+| | The upper note was never boxed, so its curve was hung on the lower one. | | | | | | | | | | |
+| 70 | L p3 Horn bar 103, b0 G3, lower | run 66, whole | span: arc x1; other claims there: barline x4 | ink; bound to both | tie (chord rule) | 2nd A3 for G3 (ledger lines not read) | nothing found | dropped `tie_pitch_contradiction`; filed as GIVEN | red and blue on the first note | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | Joined rightly; the second G3 was read a step high, and EXPORT dropped the tie because the names differ. | | | | | | | | | | |
+| 71 | L p3 Trumpet bar 102, b0 F5, one | run 56, whole | span: arc x2, None x1 | ink; bound | tie | 2nd F5 `5/2` not in the file (`chord_value_undecided`) | nothing found | none; `tie_end_not_in_file` filed | red "tie to unread note" | ADJUDICATE, note length: the note at one end has no single length (`duration_narrowed`, `chord_value_undecided`), so it is not in the file | no |
+| | The second F5 was read but its length was not, so it was left out and the tie with it. | | | | | | | | | | |
+| 72 | L p7 Violin bar 231, b0 A4, upper | not traced, no box; runs into the head (my look) | span: none; other claims there: barline x2 | none | none | 2nd Ab4 for A4: only because the tie was lost | nothing found | none | nothing | GATHER, `cv_page_arcs`: the curve is not in the record as a traced curve | no |
+| | The curve touches the note head and was never read. | | | | | | | | | | |
+| 73 | L p7 Violin bar 231, b0 A3, lower | run 18, whole | span: arc x1; other claims there: barline x2 | ink; given to the Violin staff below; left `two_columns_at_end`, right `head_on_the_arcs_far_side` | open | 2nd Ab3 for A3: only because the tie was lost | nothing found | none; `end_unbound` filed against the staff below | nothing on his notes | ADJUDICATE, `page_arc_bind`: the curve is given to the staff next to it | no |
+| | The curve hangs between two staves and was given to the lower one. | | | | | | | | | | |
+| 74 | L p8 Bassoon bar 251, b0 D3, upper | not traced; on the staff lines (my look); slur boxes only | span: arc x1; other claims there: barline x2 | none | none | both right | nothing found | none | nothing | GATHER, `cv_page_arcs`: the curve is not in the record as a traced curve | no |
+| | The curve lies on the staff lines and was never read. | | | | | | | | | | |
+| 75 | L p8 Timpani bar 251, b0 G2, one | run 7, whole | span: arc x1; other claims there: barline x2 | ink; bound to a letter of "ten." read as a head D2 (`5/9`) | slur (`different_pitch`) | both right, plus the false D2 | nothing found | a slur from the false D2 side | nothing | GATHER/ADJUDICATE, heads: a head is refused, never boxed, a copy or two heads read as one, so the end has the wrong note | no |
+| | A letter of "ten." was taken for a note and the curve was hung on it. | | | | | | | | | | |
+| 76 | L p9 Cello bar 278, b0 C3, one | run 72, whole | not looked up | ink; bound to both | tie | both read, neither in the file (staff held out) | nothing found | none; `tie_both_ends_unwritten` counted; staff reason filed | red bars | ADJUDICATE, `slot_index` / `instrument`: the staff is not named (`family_block_not_forced`), so its notes go into no part | cannot tell: read as pages 7-9 without the movement's start |
+| | Joined rightly; the whole staff was never named, so none of its notes are written. | | | | | | | | | | |
+| 77 | L p9 Cello bar 280, b0 C3, one | run 92, whole | not looked up | ink; bound to both | tie | both read, neither in the file (staff held out) | nothing found | none; `tie_both_ends_unwritten` counted; staff reason filed | red bars | ADJUDICATE, `slot_index` / `instrument`: the staff is not named (`family_block_not_forced`), so its notes go into no part | cannot tell: read as pages 7-9 without the movement's start |
+| | Joined rightly; the whole staff was never named, so none of its notes are written. | | | | | | | | | | |
+| 78 | L p9 Flute bar 294, b0 D6, lower | run 13, cut in two pieces (13.0, 13.1) | span: arc x1, None x2 | ink; each piece refused `continues_in_another_curve` | open | both right | nothing found | none; `end_unbound` filed; old pair retired by ruling | red on both notes | GATHER, `cv_page_arcs`: the curve is traced only in part, or run together with another curve | no |
+| | One curve was traced as two halves and neither found its far note. | | | | | | | | | | |
+| 79 | L p9 Oboe bar 297, b0 F#5, lower | run 21, whole | span: arc x1, None x1; other claims there: barline x2 | ink; left refused `unread_ink_at_end` (m -0.18); right on a false head Eb5 `10/14` | open | 2nd: a false head Eb5 stands there, and F5 for F#5 | nothing found | none; `end_unbound` filed | red | GATHER/ADJUDICATE, heads: a head is refused, never boxed, a copy or two heads read as one, so the end has the wrong note | no |
+| | A head that is not there stands at the right end of the curve; loose ink at the left. | | | | | | | | | | |
+| 80 | L p9 Oboe bar 298, b0 F#5, lower | run 117, whole | span: arc x3, None x1; other claims there: barline x2 | ink; left on the false head Eb5 `10/14` | slur (`different_pitch`) | 1st F5 for F#5, and the false head | nothing found | none on his notes | nothing for this curve | GATHER/ADJUDICATE, heads: a head is refused, never boxed, a copy or two heads read as one, so the end has the wrong note | no |
+| | The curve starts on a head that is not there. | | | | | | | | | | |
+| 81 | L p9 Clarinet bar 296, b0 G#4, lower | run 99, whole | span: arc x2, None x2; other claims there: barline x2, word x2 | ink; bound to both | tie | both G4 for G#4 (sign) | nothing found | tie written, his two notes | blue notes | ADJUDICATE, accidental: the first note's sign is wrong or missing | no |
+| | The tie is in the file; the sharp is missing on both notes. | | | | | | | | | | |
+| 82 | L p9 Clarinet bar 297, b0 G#4, lower | run 106, whole | span: arc x1, None x1; other claims there: barline x2 | ink; bound to both | tie | both G4 for G#4 (sign) | nothing found | tie written, his two notes | blue notes | ADJUDICATE, accidental: the first note's sign is wrong or missing | no |
+| | The tie is in the file; the sharp is missing on both notes. | | | | | | | | | | |
+| 83 | L p9 Clarinet bar 298, b0 G#4, lower | run 114, only a small part (two curves cross) | span: arc x1, None x1; other claims there: barline x2 | ink; refused `one_head_both_ends`; the held-chord rule supplied the tie | tie (held chord) | both G4 for G#4 (sign) | nothing found | tie written, his two notes | blue words and blue notes | ADJUDICATE, accidental: the first note's sign is wrong or missing | no |
+| | The tie is in the file by the held-chord rule; the sharp is missing on both notes. **Round 1: read only in part, not written. Record: the tie is in the file.** | | | | | | | | | | |
+| 84 | L p9 Bassoon bar 296, b0 Eb4, upper, crossing the Clarinet's | run 103, whole | span: arc x2, None x1; other claims there: barline x2, word x1 | ink; left refused `end_far_beyond_head` (m -0.11), right on his note; the box pair had both ends right | tie (box pair) | both right | nothing found | none; pair deleted: its box also shows the Clarinet's tie, run 99 | red on the bar | EXPORT, `_arc_reading`: a tie decided at both ends is deleted because one of its boxes also shows another curve that is written | no |
+| | Read rightly, then thrown out because the Clarinet's tie crossing it was written. **Round 1: an end names no note. Record: decided from the boxes, then deleted in EXPORT.** | | | | | | | | | | |
+| 85 | L p9 Bassoon bar 297, b0 C4, lower | run 104, left part only | span: arc x2, None x1; other claims there: barline x2 | ink; right refused `end_far_beyond_head` | open | 2nd D4 for C4 (place) | nothing found | none; `end_unbound` filed | red | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | The second chord was read a step high and only half the curve was traced. | | | | | | | | | | |
+| 86 | L p9 Bassoon bar 297, b0 Eb4, upper | run 8, right part only (the left went to run 105) | span: arc x2, None x1; other claims there: barline x2 | ink; bound to both heads | refused `step_conflict` | 2nd F4 for Eb4 (place) | nothing found | none; filed | red on the bar | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | The second chord was read a step high, so the curve could not be called level. | | | | | | | | | | |
+| 87 | L p9 Bassoon bar 298, b0 C4, lower | not traced | span: arc x2; other claims there: barline x2 | none | none | 1st D4 for C4 (place) | nothing found | none | nothing for this curve | GATHER, `cv_page_arcs`: the curve is not in the record as a traced curve | no |
+| | The curve was never read, and its first note is a step high too. | | | | | | | | | | |
+| 88 | L p9 Bassoon bar 298, b0 Eb4, upper | run 2, whole | span: arc x2; other claims there: barline x2 | ink; bound to both heads | refused `step_conflict` | 1st F4 for Eb4 (place) | nothing found | none; filed | red on the bar | ADJUDICATE, pitch / head place: a head at one end is read a step or more off | no |
+| | The first chord was read a step high, so the curve could not be called level. | | | | | | | | | | |
+| 89 | L p9 Cello bar 288, b0 C3, one | run 42, whole | not looked up | ink; bound to both | tie | both read, neither in the file (staff held out) | nothing found | none; `tie_both_ends_unwritten` counted; staff reason filed | red bars | ADJUDICATE, `slot_index` / `instrument`: the staff is not named (`family_block_not_forced`), so its notes go into no part | cannot tell: read as pages 7-9 without the movement's start |
+| | Joined rightly; the whole staff was never named, so none of its notes are written. | | | | | | | | | | |
+| 90 | L p9 Cello bar 289, b0 C3, one | run 43, whole | not looked up | ink; bound to both | tie | both read, neither in the file (staff held out) | nothing found | none; `tie_both_ends_unwritten` counted; staff reason filed | red bars | ADJUDICATE, `slot_index` / `instrument`: the staff is not named (`family_block_not_forced`), so its notes go into no part | cannot tell: read as pages 7-9 without the movement's start |
+| | Joined rightly; the whole staff was never named, so none of its notes are written. | | | | | | | | | | |
+| 91 | L p9 Cello bar 290, b0 C3, one | run 57, whole | not looked up | ink; bound to both | tie | both read, neither in the file (staff held out) | nothing found | none; `tie_both_ends_unwritten` counted; staff reason filed | red bars | ADJUDICATE, `slot_index` / `instrument`: the staff is not named (`family_block_not_forced`), so its notes go into no part | cannot tell: read as pages 7-9 without the movement's start |
+| | Joined rightly; the whole staff was never named, so none of its notes are written. | | | | | | | | | | |
+| 92 | L p9 Cello bar 292, b0 G2, one | run 68, whole | not looked up | ink; bound to both | tie | both read, neither in the file (staff held out) | nothing found | none; `tie_both_ends_unwritten` counted; staff reason filed | red bars | ADJUDICATE, `slot_index` / `instrument`: the staff is not named (`family_block_not_forced`), so its notes go into no part | cannot tell: read as pages 7-9 without the movement's start |
+| | Joined rightly; the whole staff was never named, so none of its notes are written. | | | | | | | | | | |
+| 93 | L p9 Cello bar 293, b0 G2, one | run 80, whole | not looked up | ink; bound to both | tie | both read, neither in the file (staff held out) | nothing found | none; `tie_both_ends_unwritten` counted; staff reason filed | red bars | ADJUDICATE, `slot_index` / `instrument`: the staff is not named (`family_block_not_forced`), so its notes go into no part | cannot tell: read as pages 7-9 without the movement's start |
+| | Joined rightly; the whole staff was never named, so none of its notes are written. | | | | | | | | | | |
+| 94 | L p9 Cello bar 294, b0 G2, one | run 89, whole | not looked up | ink; bound to both | tie | both read, neither in the file (staff held out) | nothing found | none; `tie_both_ends_unwritten` counted; staff reason filed | red bars | ADJUDICATE, `slot_index` / `instrument`: the staff is not named (`family_block_not_forced`), so its notes go into no part | cannot tell: read as pages 7-9 without the movement's start |
+| | Joined rightly; the whole staff was never named, so none of its notes are written. | | | | | | | | | | |
+
+### The 19 ties we write that are not his
+
+18 of the 19 ARE his ties, standing on a note with a wrong name or beat, or on a second copy of a head: the same 18 rows that are "in the file" above.
+One is not.
+
+| tie we write | the curve | why it does not match his bar |
+|---|---|---|
+| B Horn 66 Eb5 (row 35) | run 78, whole | 1st at beat 5.5 for 1.5: a whole-rest box with no ink under it (`rest_ink_contact` 0.0) was kept as a rest of 4 beats |
+| B Horn 67 E5 (row 36) | run 86, whole | 1st at beat 5.5 for 1.5: a whole-rest box with no ink under it (`rest_ink_contact` 0.03) was kept as a rest of 4 beats |
+| B Bassoon 84 Ab4 (row 43) | run 125, whole | both Ab4 for A4 (the printed natural not given to it) |
+| B Horn 84 C4 (row 44) | run 146, whole | 1st at beat 2 for 1.5: the dot of a rest was read as a head C5 |
+| B Horn 84 C5 (row 45) | run 148, whole | 1st at beat 2 for 1.5: same cause |
+| B Contrabass 89 G2 (row 50) | run 70, whole | 1st at beat 1 for 1.5: two rests before it, one written (a second rest box refused `rest_is_a_duplicate_box`) |
+| B Bassoon 263 F2 (row 26) | run 16, whole | 1st at beat 1 for 1.5: the D4 before it has no single length (dot seen, `duration_narrowed`) and is not written |
+| B Bassoon 263 F3 (row 27) | run 21, whole | 1st at beat 1 for 1.5: the D4 before it has no single length (dot seen, `duration_narrowed`) and is not written |
+| B Violin 277 B5 (row 32) | run 60, whole | both B5 for Bb5 (sign) |
+| B Violin 277 B4 (row 34) | run 59, whole | both B4 for Bb4 (INFER chose the other staff's sign) |
+| B Flute 9 B5 (row 0) | run 96, whole | 1st at beat 2.5 for 2: Ab6 before it read as a quarter (ADJUDICATE length) |
+| B Violin 356 Ab4 (row 16) | run 127, whole | 1st at beat 1 for 1.5: the F4 before it lost its dot (ADJUDICATE length) |
+| B Viola 367 F#4 (row 21) | run 131, whole | 1st at beat 1 for 1.5: the E4 before it lost its dot (ADJUDICATE length) |
+| L Flutes 52 Eb6 (row 57) | run 52, whole | a second Eb6 head `3/14` stands in the middle of the chord |
+| L Bassoon 84 A3 (row 64) | run 27, whole | both A3 for Ab3 |
+| L Clarinet 296 G4 (row 81) | run 99, whole | both G4 for G#4 (sign) |
+| L Clarinet 297 G4 (row 82) | run 106, whole | both G4 for G#4 (sign) |
+| L Clarinet 298 G4 (row 83) | run 114, only a small part (two curves cross) | both G4 for G#4 (sign) |
+| B Horn 481 Bb4, p25, to the next system's B4 | run 108, whole to the system's end; bound to Bb4 `9/8`; no pickup piece traced | his bar has a SLUR here, 481 to 482. EXPORT `_edge_to_next_first_note` (its ink branch) wrote a tie to the first note of the next line; the written file ties Bb4 to B4, two names |
+### Listed apart: the 24 ties that leave the page (Brahms 20, Litolff 4)
+
+17 have their curve traced and bound to his note, 7 do not. For the 17 the only thing missing is the next page (`system_edge`, then `arc_across_systems_no_pickup` or
+`edge_to_first_note_no_next_system`; Horn 22 `first_note_not_in_first_bar`, because the read holds p1 and then p19): a limit of the read. That such ties are
+written when the next page is there is shown by Litolff p1-p2, where 11 ties are joined across that page or system end. For the 7 a longer read
+alone is not enough by what the record holds.
+
+| tie | the curve | the end on this page |
+|---|---|---|
+| B p4 Flute 78 Ab5 | run 96 | bound to his note |
+| B p4 Flute 78 F6 | runs 101 and 103 | bound to his note |
+| B p4 Oboe 78 F5 | run 108 | bound to his note |
+| B p4 Clarinet 78 G4 | run 102 | bound to his note |
+| B p4 Clarinet 78 G5 | run 104 | NOT bound: given to the Oboe, `head_on_the_arcs_far_side` |
+| B p4 Bassoon 78 Ab3 | run 107 | bound to his note |
+| B p4 Bassoon 78 F4 | run 106 | NOT bound: given to the Clarinet, `head_on_the_arcs_far_side` |
+| B p4 Viola 78 F4 | runs 95 and 98 | bound to his note |
+| B p14 Horn 281 G3 | run 104 | NOT bound: given to the staff below, `continues_in_another_curve` |
+| B p14 Violin 281 F5 | runs 102 and 108 | bound to his note |
+| B p14 Viola 281 F4 | runs 106 and 107 | bound to his note |
+| B p1 Horn 22 C5 | run 217 | bound to his note |
+| B p1 Horn 22 E4 | run 216 | bound to his note |
+| B p25 Flute 491 C6 | no run of its own (115 is the upper note's) | NOT traced; tie box `no_stop_head` |
+| B p25 Flute 491 Eb6 | run 115 | bound to his note |
+| B p25 Clarinet 491 D5 | run 3 | bound to his note |
+| B p25 Clarinet 491 F5 | run 105 | bound to his note |
+| B p25 Horn 491 C5 | run 6 | bound to his note |
+| B p25 Horn 491 Eb5 | run 116 | NOT bound: `continues_in_another_curve` |
+| B p25 Viola 491 C5 | run 103 | NOT bound: given to the Violin, `continues_in_another_curve` |
+| L p3 Violin 112 Eb5 | run 129 | bound to his note |
+| L p3 Violin 112 Eb4 | no run seen | NOT traced; 2 slur boxes |
+| L p3 Viola 112 G3 | run 127 | bound to his note |
+| L p3 Cello 112 Eb3 | run 128 | bound to his note |
+### Sorted by first place lost
+
+"In file" = the tie is written on his two notes and only the note is wrong. "Silent" = not in the file and no mark for it on his notes.
+"Right, same situation" = ties of his we have right where the same refusal or condition stood; by the reader's own rule, from the records.
+
+| first place lost | B | L | in file | silent | right, same situation |
+|---|---|---|---|---|---|
+| EXPORT `_record_tie_spans`: two voices | 13 | 0 | 0 | 12 (the 13th, row 47, has words about a tie that is not there) | 0 |
+| ADJUDICATE: a head read a step or more off | 3 | 8 | 0 | 5 | not counted |
+| ADJUDICATE length: an earlier note or rest puts the first note at a wrong beat | 10 | 0 | 10 | 0 | not counted |
+| heads: refused, never boxed, a copy, two as one, or a false head | 3 | 7 | 1 | 5 | not counted |
+| GATHER `cv_page_arcs`: no traced curve and no pair from the boxes | 4 | 6 | 0 | 9 | right ties with no page curve matched to them: B 30, L 51 (another reader wrote them) |
+| EXPORT `_arc_reading`: decided, then deleted for another written curve | 6 | 2 | 0 | 4 | 0 of 708 pairs with a replaced box that reached the file (B 409, L 299): there the written curve joins the same two notes |
+| ADJUDICATE: the staff is not named | 0 | 8 | 0 | 0 (red bars) | 0 |
+| ADJUDICATE accidental | 3 | 4 | 7 | 0 | not counted |
+| ADJUDICATE `page_arc_bind`: given to the next staff | 3 | 1 | 0 | 3 | not counted this round (round 1: 7 right by the older reader) |
+| ADJUDICATE length: the end note has no single length, so is not written | 2 | 1 | 0 | 0 (red words) | 0 |
+| ADJUDICATE `_page_binding`: both ends right, kind left open | 0 | 3 | 0 | 0 | 0 |
+| ADJUDICATE: `unread_ink_at_end` | 1 | 1 | 0 | 0 | B 1, L 1 |
+| ADJUDICATE: `two_columns_at_end` | 0 | 1 | 0 | 0 | B 6, L 1 |
+| ADJUDICATE: `continues_in_another_curve` | 1 | 0 | 0 | 0 | B 3, L 3 |
+| GATHER: traced in part, or run on into other ink | 1 | 1 | 0 | 1 | not counted |
+| EXPORT `_across_system_spans`: halves not joined | 1 | 1 | 0 | 1 | B 10, L 11 (round 1's count of right ties over a line break) |
+| **all** | **51** | **44** | **18** | **40** | |
+
+Forty lost ties are silent. On eight of the 95 (rows 6, 22, 49, 58, 59, 67, 68, 75) a slur stands where his tie is.
+
+### Every way EXPORT leaves out a tie the record decided
+
+| condition | how many | his lost ties | what it files |
+|---|---|---|---|
+| `_arc_reading`: a box of the pair also shows another written curve, and nothing puts the pair back | 8 pairs | 8, all his (5, 8, 15, 18, 31, 37, 65, 84) | a counter (`page_arc_tie_pairs_replaced`); nothing names the tie |
+| `_arc_reading`: the old nearest-heads pair, retired by ruling | 16 pairs | 6 (4, 28, 46, 49, 60, 78); row 86's bar holds one more; the other 9 match no lost tie of his | a counter |
+| `_record_tie_spans`: two voices | 13 | 13 | a counter, and the box is filed as GIVEN |
+| `_record_tie_spans`: the two pitch names differ | 3 | 3 (55, 56, 70) | a report line, and the box is filed as GIVEN |
+| `_record_tie_spans`: one end is not in the file | 3 | 3 (33, 38, 71) | `tie_end_not_in_file`, red words. **These are the three round 1 left unexplained** |
+| `_record_tie_spans`: neither end is in the file | 8 | 8 (the unnamed Cello staff) | counted; the staff has its reason |
+| `_across_system_spans`: two pieces leave a note, one arrives | 1 | 1 (10) | a counter, red words |
+| `_across_system_spans`: the end is a copy of the head that the file does not write | 1 | 1 (54) | nothing there |
+| `tie_pair_names_one_note`, `tie_spelling_differs` | 0 | 0 | - |
+| a second curve on a pair that already has its tie (merged, nothing lost) | 33 | 0 | a counter |
+
+**Breaches of 4.2 (decided or read, then dropped with no true reason on the note): 25 rows.** The 13 for two voices and the 3 for pitch names are filed as "given: tie
+start/stop" while the file has none, which is worse than silence. The 8 deleted pairs have no reason naming them (4 of them no mark either). Row 54 has nothing
+where it was dropped.
+
+### Candidates (ours, NOT put to Sean)
+
+1. **A tie read at both its notes stays when the slur over it is written; never where the written curve already joins those same two notes.**
+   Dry-run by replay of all seven records: reads 8 (B 6, L 2), changes 0 right notes or ties, invents 0. Three notes get their flat back through the tie (rows 8, 15, 18). It also draws
+   one dashed curve and its words on Brahms p1/19/25 and one word on Litolff p7-9, not judged. Nobody is building it. A guard of this shape (`_slur_over_this_tie_only`) is already
+   in the code, but it only runs under `OMR_ARC_END_WHERE_ITS_INK_ENDS`, which failed for other reasons and is OFF.
+2. **A tied note belongs to one player on both sides of the barline; never between two different places, never where no curve was joined.** Dry-run with
+   `OMR_TIE_FOLLOWS_ITS_HEAD` ON: the 13 come back, nothing else changes in seven files; B 13, L 0. BEING BUILT: landing run 21; lane 2.544 is the form that mends the voice, which LilyPond needs.
+3. **A curve joined between two heads at one place is a tie, and the second note takes the first one's name; never where the second prints a sign that changes it, or a sign we saw and
+   could not read.** Rows 55, 56, 70. This is Sean's own order: 2.734. Rows 58, 59, 86, 88 are not reached: there the places read differ too.
+4. **A curve between two staves belongs to the staff that has a note at each of its ends; never where both staves do.** Rows 2, 17, 19, 73, and 28, 29. BEING BUILT: 2.726 rule 1. Not dry-run here.
+5. **A curve held by the copy of a head belongs to the head we write; never where the two boxes are two notes.** Rows 52, 53, 54 (L). Not dry-run.
+6. **A whole-bar rest of the other player fills its own voice and is never counted before a note; never where the bar has one player.** Rows 35, 36 (B). A rest rule, not a tie rule. Not dry-run.
+7. **Over a line break too, a tie needs one name at both ends.** Horn 481 (B): we tied Bb4 to B4, his is a slur. A never for `_edge_to_next_first_note`. Not dry-run.
+
+The rest wait on a note: a dot missed, a ledger line not counted, a sign not read, a staff not named. No tie rule reaches them.
+**On round 1's dead list, not proposed again:** tie or slur by pitch in LEGACY; the nearest note as the end; a curve one step apart called a tie; the weak head taking the other's place; the
+end where its ink ends; tracing through a crossing; a curve calling for a missing note.
+
+### Round 1 said / the record shows
+
+| rows | round 1 said | the record shows |
+|---|---|---|
+| 8, 15, 31 | the curve was never traced | the page curve was not, but the boxes gave the right pair, and EXPORT deleted it |
+| 5, 18, 84 | an end names no note | true of the page curve; the boxes gave the right pair, and EXPORT deleted it |
+| 37, 65 | joined to a wrong note | true of the page curve; the boxes gave the right pair, and EXPORT deleted it |
+| 47 | two voices 12 (the 13th named only in its Part 3) | 13; the held-chord rule supplied this one |
+| three ties decided, not in the file | left unexplained | 33, 38, 71: the second note's length was not read, so it is not in the file |
+| 44 | given to the next staff, not written | the tie is in the file; the note is half a beat late |
+| 83 | read only in part, not written | the tie is in the file by the held-chord rule; its sharp is missing |
+| 16 | our tie sits on the Ab4 before his | it is his Ab4, half a beat early |
+| written on the right two notes: 16 of 95 | | 18 (44 and 83 are the two more) |
+| 17 | the right half was not traced | it was (run 29), and it ends on his note |
+| 35, 36 | a length or a rest moves it | the other player's whole-bar rest, counted before the note |
+| 6 | not written | a plain slur stands on his two notes |
+| Horn 481 | not there at all | a curve is printed there; his bar calls it a slur and we wrote a tie |
+
+**Not checked:** which reader wrote the plain slur in row 22; the claim rows were counted by place, not tied one by one to the curve; right ties in
+the same situation for the note causes; candidates 4 to 7; LilyPond by rendering; any page outside these twelve. Whether rows 35, 36 and the eight Cello rows are limits of
+the short read cannot be told from these records.
