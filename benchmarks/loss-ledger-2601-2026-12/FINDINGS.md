@@ -12967,3 +12967,31 @@ and no other rule changes a bar on Litolff p8. So from the first table above (re
 466 -> 463 gone; red words on p8 stay 11. The four whole rests, Horn 22 `pp` and the "a 2" do not move. In the second table (2.714's gathers decided
 again) Trumpet 250 also leaves the notes row, but the per-kind totals are summed over six Litolff pages and were not recorded by rule: how much of
 them was `rest_dot`'s cannot be told from what is recorded. Gate counts are in the landing commit message.
+
+## LANE 2.730 (2026-12-29) -- TWO SMALL RULES FROM PROBE EA, both built OFF (branch `lane-2.730`)
+
+**Cause.** (1) Two witnesses already counted TWO heads where we wrote three -- the stem join's ink count (`crowded` on `Q.HEAD_STEM`, all four removed heads carry it) and the 2.614 half-note reader -- and nothing consumed either: the reader abstains where a head is beyond the staff (Viola) or gives the extra box no head and leaves it (Horn 236). (2) The four wedges were boxed as eighth rests AND already read as staccatissimo from their own ink (2.719): one mark written twice, because no rule asked whether a box's ink had a rest's tail. **Lesson:** before building a binding, look at what the landed reader already wrote; the probe's "staccato lost" was only the extra rest.
+
+**Rule 1** (`OMR_SAME_SIDE_STEP_NEVER_BOTH`, `same_side.py`, `export._apply_same_side`). Three heads a step apart each on one side of one stem: the middle one is not written. Only two: both blue. Never opposite sides, never a third apart, never a head with no stem. Side and stem: ink (`Q.NOTE_STEM_AT` via `Q.HEAD_STEM`). Step: the written pitch -- its place is from ledger or half-note ink on some heads and from the box's row on others (Horn 236 is box geometry): NOT finished by 4.9. The half-note reader's answer itself was NOT wired in. No column test: side of one stem is the column.
+
+**Rule 2** (`OMR_STACCATO_WEDGE_IS_NEVER_A_REST`, `wedge_not_a_rest.py`, `family_precision._staccato_wedge_refusal`, `export._place_wedge_staccatos`). A small mark with no tail at a note is that note's staccato, never a rest. Never where the stroke ink is unread; never standing at no note. Height: ink. Note: head ink centre and stem ink ends. Scale: the staff space (the box only converts units). **Departs from the brief's wording:** "on the side away from the stem" is false for the two p5 wedges (Cello 92, Contrabass 88), which stand past the up-stem's tip; both sides are allowed. With the strict wording only the two p19 wedges would fire. One publisher, so GUESSED only.
+
+**Both publishers, both ways** (saved decided records; ink height of every eighth-or-shorter rest box). Litolff 152 boxes: no wedge; the lowest unrefused real rest near the cut is 1.75 spaces (three lower ones, 1.33-1.63, are claimed by another reader already). Breitkopf 1,387: the four wedges are 0.61-0.98 spaces; the other small marks are refused by earlier rules. No contradiction from Litolff, and no confirmation either.
+
+**Exported file** (switch off on the lane tree before the merge: byte-identical to the saved reads of lit p1-2, p3, p7-9, bra p1/19/25, p4, p5, p14). Scored with `bt.py compare` on the tree merged with origin/main (81087143d; main 6f620419b); rule 2's records were re-decided before that merge and re-exported after it.
+
+| plate | rule 1 | rule 2 |
+|---|---|---|
+| Litolff p1 | no scored change | none |
+| Litolff p2 | 2 extra notes gone (Viola 49, 50); 4 notes blue (Flutes 54, 55) | none |
+| Litolff p3, p5 | identical | none |
+| Litolff p7 | 1 extra gone (Horn 236); 2 notes blue (Flute 241) | none (p7-9 re-decided: identical) |
+| Litolff p9 | 1 extra gone (Viola 292); 1 note blue (Viola 293) | none |
+| Breitkopf p1, 4, 14, 25 | identical | p4 re-decided: identical |
+| Breitkopf p5 | identical | 2 false eighth rests gone |
+| Breitkopf p19 | identical | 2 false rests gone; two bars now add up (red flags gone, 10 notes blue to black, one "hairpin unread" word appears) |
+
+Judged right->wrong 0, right->gone 0, each rule alone; both together is byte-identical to rule 2 alone on p5 and p19, and rule 2 changes nothing on Litolff. **Right notes turned blue by rule 1: 3** (two E-flat 6 in Flutes 54-55, A-flat 6 in Flute 241); wrong notes turned blue: 4. Matches Probe EA's dry run.
+
+**Not exercised / not checked:** all four wedge notes already carried the staccato, so the code that writes it, and its red-word fallback, never ran on real data. `judged score` not run (bar truth only). Litolff p1-5 not re-decided for rule 2 (the record-level count shows no candidate). No page read, no fast tier. The data-flow page is left for the landing to regenerate.
+
