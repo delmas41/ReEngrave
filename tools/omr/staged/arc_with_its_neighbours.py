@@ -21,10 +21,20 @@ RULE ONE, WHOSE NOTES (`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`). As a
 RULE TWO, THE PAIR (`OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER`). As a musician says it: where one slur runs above the staff and one below between the same two chords, each player
   has his own; both are written, the upper from top note to top note, the lower from bottom note to bottom note.
   NEVER where the outer notes on either side keep their place (that side may be a tie: his rule, a held chord is tied whole or not at all); NEVER where a tip stands nearer
-  another staff's notes. Also never: an outer note whose place is not read; a second curve of the same side at the same place (cannot tell which is the pair); a curve
-  already written (only a curve the binder REFUSED is written here; the one already written stays as it is).
+  another staff's notes. Also never: an outer note whose place is not read; a second curve of the same side at the same place (cannot tell which is the pair); a tip between two columns; a curve
+  already written, tie or slur (it stays as it is).
   WRITTEN GUESSED (blue): "side by side" is a size of OURS (`PAIR_TIPS_SPACES`). INK OR BOX: the tips -- ink; the heads, their places and which stand in one column -- ink
   (`_PageInk`; the box only where a head is cut out of the curve's own stroke); the box key only NAMES the written head to EXPORT.
+
+RULE THREE, THE CHANGED SIGN (`OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR`). As a musician says it: a curve between two neighbouring notes on one line or space, where the second
+  carries a sign that changes the note, is a slur -- over a barline and over a system break alike (Sean: a tie joins two neighbouring notes of ONE pitch, anything else is
+  a slur; a curve cut by a system end is one curve).
+  NEVER where the sign only repeats the note (then nothing is filed and today's reading stands); NEVER where the curve's first note is not named. Also never: a rest or
+  another note between; a place, clef, key or owner of a sign not read; a piece picking up on the next system that goes on past its first note.
+  THE STAGE: this step only NAMES the two notes and files the run `same_pitch_awaits_sounding`; whether the two sound one pitch is settled by EVALUATE's landed rule
+  (`consequences.settle_page_arc_by_sounding`), from the two decided pitches and signs. WRITTEN PLAIN: no size of ours decides (his convention does).
+  INK OR BOX: the notes' places, columns and the tip -- ink; the sign's kind and owner -- the DECIDED `Q.ACCIDENTAL_OWNER` (ADJUDICATE's, whatever it read); a rest between --
+  its BOX, and it only makes the rule abstain. The next system is looked for on the SAME PAGE only (each page's binding reads its own page's ink).
 """
 from __future__ import annotations
 
@@ -34,6 +44,7 @@ from typing import Any, Dict, List, Sequence
 ENV_WHOSE_NOTES = "OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES"
 
 ENV_PAIR = "OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER"
+ENV_CHANGED_SIGN = "OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR"
 
 _ON = ("1", "true", "yes", "on")
 
@@ -46,6 +57,11 @@ def whose_notes_enabled() -> bool:
 def pair_enabled() -> bool:
     """`OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER` (ROADMAP 2.726 rule two), default OFF (allow-list)."""
     return os.environ.get(ENV_PAIR, "").strip().lower() in _ON
+
+
+def changed_sign_enabled() -> bool:
+    """`OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR` (ROADMAP 2.726 rule three), default OFF (allow-list)."""
+    return os.environ.get(ENV_CHANGED_SIGN, "").strip().lower() in _ON
 
 
 #: a note "stands at" a tip when its ink is within this many spaces of the tip's ink. OURS, two plates: the moved curves reach 1.6 at most.
@@ -147,18 +163,26 @@ def finish(out: Sequence[Dict[str, Any]]) -> None:
 
 #: the two curves' tips stand "side by side" within this many spaces, at each end. OURS (Probe DZ: 7 reads at 3.0, 6 at 1.6).
 PAIR_TIPS_SPACES = 3.0
+#: a tip names a column only where the next one stands at least this much farther across. OURS: it can only refuse.
+COLUMN_CLEAR_SPACES = 0.5
 RULE_PAIR = "arc_pair_one_slur_per_player"
 WORD_PAIR = "slur: one above and one below between the same two chords, one per player"
 PAIR_KEY = "pair_slur"
 
 
-def column_at(heads: Sequence[Dict[str, Any]], tip: Sequence[float]) -> List[Dict[str, Any]]:
-    """The printed heads standing in one column with the head whose INK is nearest this tip: on its stem, or over / under it (their ink overlaps across). Top first."""
-    from .chord_tie_pair import _dist_box
+def column_at(heads: Sequence[Dict[str, Any]], tip: Sequence[float], sp: float) -> List[Dict[str, Any]]:
+    """The printed heads of the column this tip stands over or under, else the nearest ACROSS the page (head ink; a slur outside the beams is as far from its own note's head as from
+    its neighbour's, so the distance across tells them apart, not the straight line). Heads on one stem, or whose ink overlaps across, are one column. Top first.
+    Empty where two columns are about equally near (`COLUMN_CLEAR_SPACES`; Sean: "Where two notes are about equally close, we don't choose")."""
+    gap = lambda h: max(h["x0"] - float(tip[0]), 0.0, float(tip[0]) - h["x1"])          # noqa: E731
     if not heads:
         return []
-    h0 = min(heads, key=lambda h: min(_dist_box(float(tip[0]), float(tip[1]), b) for b in h["ink"]))
-    return sorted((h for h in heads if h is h0 or (h.get("note") and h["note"] == h0.get("note")) or (h["x0"] < h0["x1"] and h["x1"] > h0["x0"])), key=lambda h: h["cy"])
+    h0 = min(heads, key=lambda h: (gap(h), abs(h["cy"] - float(tip[1]))))
+    col = [h for h in heads if h is h0 or (h.get("note") and h["note"] == h0.get("note")) or (h["x0"] < h0["x1"] and h["x1"] > h0["x0"])]
+    rest = [gap(h) for h in heads if not any(h is c for c in col)]
+    if rest and min(rest) - gap(h0) < COLUMN_CLEAR_SPACES * sp:
+        return []
+    return sorted(col, key=lambda h: h["cy"])
 
 
 def pair_of_players(cap: Dict[str, Any], cup: Dict[str, Any], heads: Sequence[Dict[str, Any]], other_heads: Sequence[Dict[str, Any]], sp: float,
@@ -173,8 +197,10 @@ def pair_of_players(cap: Dict[str, Any], cup: Dict[str, Any], heads: Sequence[Di
     margin = round(PAIR_TIPS_SPACES - max(apart), 3)
     cols = []
     for i in (0, 1):
-        a, b = column_at(heads, cap["tips"][i]), column_at(heads, cup["tips"][i])
-        if not a or [h["keys"] for h in a] != [h["keys"] for h in b]:
+        a, b = column_at(heads, cap["tips"][i], sp), column_at(heads, cup["tips"][i], sp)
+        if not a or not b:
+            return {"refused": "a_tip_stands_between_two_columns", "margin": margin}
+        if [h["keys"] for h in a] != [h["keys"] for h in b]:
             return {"refused": "the_two_curves_stand_at_different_notes", "margin": margin}
         cols.append(a)
     if [h["keys"] for h in cols[0]] == [h["keys"] for h in cols[1]]:
@@ -187,7 +213,7 @@ def pair_of_players(cap: Dict[str, Any], cup: Dict[str, Any], heads: Sequence[Di
     if never_outer_kept and any(a["place"] == b["place"] for a, b in outer):
         return {"refused": "an_outer_note_keeps_its_place", "margin": margin, "places": [[h["place"] for h in c] for c in cols]}
     if never_other_staff:
-        near = lambda hs, t: min((min(_dist_box(float(t[0]), float(t[1]), b) for b in h["ink"]) for h in hs), default=float("inf"))          # noqa: E731
+        near = lambda hs, t: min((_dist_box(float(t[0]), float(t[1]), b) for h in hs for b in h["ink"]), default=float("inf"))          # noqa: E731
         for c in (cap, cup):
             for t in c["tips"]:
                 if near(other_heads, t) < near(heads, t):
@@ -237,3 +263,186 @@ def write_pairs(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[A
         e.update(status="written", kind="slur", start=start, stop=stop, rule=RULE_PAIR, relation="different", closest=[])
         e[PAIR_KEY] = {"player": side, "partner": o["entry"].get("row"), "margin": v["margin"], "places": [h["place"] for h in v[side]], "was": was}
         blue(e, RULE_PAIR, WORD_PAIR, ["slur", "no slur"], "how close the two curves' tips must stand is a size seen on two plates only")
+
+
+# ───────────────────────────── rule THREE: the second note carries a sign that changes it ─────────────────────────────
+
+SIGN_KEY = "changed_sign"
+_ALT = {"#": "#", "sharp": "#", "b": "b", "flat": "b", "##": "##", "double-sharp": "##", "bb": "bb", "double-flat": "bb", "natural": "", "n": ""}
+_SHARPS = "FCGDAEB"
+
+
+def key_alteration(letter: str, fifths: int) -> str:
+    """What a key signature makes of a letter: "#", "b" or "" (natural)."""
+    if fifths > 0 and letter in _SHARPS[:fifths]:
+        return "#"
+    return "b" if fifths < 0 and letter in _SHARPS[fifths:] else ""
+
+
+def slur_by_changed_sign(first: Dict[str, Any], second: Dict[str, Any], never_repeats: bool = True) -> Dict[str, Any]:
+    """PURE. `first`: `{"place", "alteration"}` (how it stands: its own sign, one before it in its bar, or the key; None = cannot tell); `second`: `{"place", "own_sign"}` (the
+    alteration its OWN printed sign gives, None = it prints none). `{"changes": True, ...}` or `{"refused": word}`. `never_repeats=False` drops that never (a control only)."""
+    if first.get("place") is None or first["place"] != second.get("place"):
+        return {"refused": "not_on_one_line_or_space"}
+    if second.get("own_sign") is None:
+        return {"refused": "the_second_note_prints_no_sign"}
+    if first.get("alteration") is None:
+        return {"refused": "how_the_first_note_stands_is_not_read"}
+    if never_repeats and first["alteration"] == second["own_sign"]:
+        return {"refused": "the_sign_only_repeats_the_note"}
+    return {"changes": True, "from": first["alteration"], "to": second["own_sign"]}
+
+
+class _Signs:
+    """The page's DECIDED signs, keys and clefs, and how a note stands before the curve leaves it."""
+
+    def __init__(self, ev: Any, page: Any):
+        from .record import Outcome, Q, Scope
+        self.ev, self.of = ev, {}
+        for v in ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
+            if v.outcome is Outcome.DECIDED and isinstance(v.value, str):
+                self.of.setdefault(v.value, set()).add(_ALT.get(str((v.detail or {}).get("alteration"))))
+
+    def own(self, head: Dict[str, Any]) -> Any:
+        """The alteration this note's own printed sign gives; None where it prints none, `False` where its signs do not agree or are not read."""
+        got = set().union(*[self.of.get(k, set()) for k in head["keys"]])
+        return None if not got else (next(iter(got)) if len(got) == 1 and None not in got else False)
+
+    def decided(self, quantity: str, staff: Any) -> Any:
+        from .record import Outcome
+        v = self.ev.verdict(quantity, subject=staff)
+        return v.value if v is not None and v.outcome is Outcome.DECIDED else None
+
+    def stands(self, head: Dict[str, Any], heads: Sequence[Dict[str, Any]], staff: Any) -> Any:
+        """How the note stands: its own sign; else the last sign before it on that line in its bar; else the key's. None = cannot tell."""
+        from ..pitch_resolver import _pitch_from_position
+        from .record import Q
+        own = self.own(head)
+        if own is not None:
+            return None if own is False else own
+        cell = lambda h: h["keys"][0].split("/")[4]          # noqa: E731
+        for h in sorted((h for h in heads if h is not head and cell(h) == cell(head) and h["place"] == head["place"] and h["cx"] < head["cx"]), key=lambda h: -h["cx"]):
+            got = self.own(h)
+            if got is not None:
+                return None if got is False else got
+        clef, key = self.decided(Q.CLEF, staff), self.decided(Q.KEY_SIGNATURE, staff)
+        name = _pitch_from_position(int(head["place"]), str(clef)) if clef is not None and head["place"] is not None else None
+        return None if not name or not isinstance(key, int) else key_alteration(str(name)[0], key)
+
+
+def _cell_of(h: Dict[str, Any]) -> int:
+    return int(h["keys"][0].split("/")[4])
+
+
+def _first_column(heads: Sequence[Dict[str, Any]], after: float) -> List[Dict[str, Any]]:
+    """The heads of the first column whose ink starts right of `after`."""
+    right = [h for h in heads if h["x0"] > after]
+    if not right:
+        return []
+    h0 = min(right, key=lambda h: h["x0"])
+    return [h for h in right if h is h0 or (h.get("note") and h["note"] == h0.get("note")) or (h["x0"] < h0["x1"] and h["x1"] > h0["x0"])]
+
+
+def name_changed_signs(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any]) -> None:
+    """Rule THREE over a page's binding, after every other rule: a REFUSED run whose first note is named and whose next note, on the same line or space, prints a sign that changes it
+    is filed with both notes and left to EVALUATE's sounding rule. A piece that picks the curve up on the next system is filed with the same two notes (one curve, written once)."""
+    from . import chord_tie_pair as CTP
+    from . import record as R
+    from .arc_claim import AWAITS_SOUNDING
+    from .record import Q
+    ink = CTP._PageInk(ev, page, out, items)
+    if not ink.notes:
+        return
+    signs = _Signs(ev, page)
+    n_staves: Dict[int, Dict[Any, Any]] = {}
+
+    def file(e, first, second, why, extra):
+        start = CTP._pick(first["keys"], dict(e, start=(e.get("left") or {}).get("head")), "left")
+        stop = CTP._pick(second["keys"], e, "right")
+        was = {k: e.pop(k) for k in ("why", "unbound", "kind_unread", "guessed_end", "relation", "start", "stop", "edge", "edge_head", "x_end", "kind_evidence") if k in e}
+        e.update(status="abstained", why=AWAITS_SOUNDING, kind_evidence={"start": start, "stop": stop, "crosses_barline": _cell_of(first) != _cell_of(second) or extra.get("break", False),
+                                                                         "accidental": "its_own_sign_changes_the_note"})
+        e[SIGN_KEY] = dict(why, was=was, **extra)
+
+    for e in out:
+        lh = (e.get("left") or {}).get("head")
+        if e.get("status") != "abstained" or not e.get("home") or not lh or e.get("edge") == "left" or e.get("why") == AWAITS_SOUNDING:
+            continue
+        got = ink.dts.get((e.get("row"), e.get("piece")))
+        if got is None:
+            continue
+        r, dt = got
+        rd = r.detail or {}
+        own = {int(o) for o in ((rd.get("tip_ink") or {}).get("own") or ())}
+        home = str(e["home"])
+        hs = R.Subject.from_key(home)
+        heads = ink.heads(home, own)
+        first = next((h for h in heads if lh in h["keys"]), None)
+        if first is None or first["place"] is None:
+            continue
+        S = ink.staff_of(home)
+        if e.get("edge") == "right":
+            if any(h["x0"] > first["x1"] for h in heads) or any(b[0] > first["x1"] for b in S["rests"]):
+                continue          # another note or a rest of the staff stands after it: whether the curve leaves from this player's last note is not read
+            if hs.system not in n_staves:
+                nxt = {}
+                for v in ev.verdicts(Q.SLOT_INDEX, scope=R.Scope.SELF_AND_DESCENDANTS, subject=page):
+                    if v.outcome is R.Outcome.DECIDED and v.subject.system == hs.system + 1:
+                        nxt.setdefault(v.value, []).append(v.subject)
+                n_staves[hs.system] = nxt
+            there = n_staves[hs.system].get(signs.decided(Q.SLOT_INDEX, hs)) or []
+            part = signs.decided(Q.PART_PARTITION, R.Subject(R.Kind.DOCUMENT)) or {}
+            if len(there) != 1 or part.get("join") != "slot":
+                continue          # the same part's staff on the next system of this page is not named
+            home2 = there[0].to_key()
+            S2, heads2 = ink.staff_of(home2), ink.heads(home2, own)
+            col = _first_column(heads2, float("-inf"))
+            seen = {k for h in heads2 for k in h["keys"]}
+            if not col or min(_cell_of(h) for h in heads2) != 0 or any(_cell_of(h) != 0 for h in col):
+                continue
+            x0 = min(h["x0"] for h in col)
+            if any(b[2] < x0 for b in S2["rests"]) or any(b[2] < x0 for k, b in S2["boxes"].items() if k not in seen):
+                continue          # a rest, or a head whose ink is not read, before it
+            if signs.decided(Q.CLEF, hs) is None or signs.decided(Q.CLEF, hs) != signs.decided(Q.CLEF, there[0]):
+                continue
+            same = [h for h in col if h["place"] == first["place"]]
+            if len(same) != 1:
+                continue
+            v = slur_by_changed_sign({"place": first["place"], "alteration": signs.stands(first, heads, hs)}, {"place": same[0]["place"], "own_sign": signs.own(same[0])})
+            pick = [p for p in out if p.get("status") == "abstained" and p.get("edge") == "left" and p.get("home") == home2]
+            mine = [p for p in pick if str(p.get("edge_head")) in same[0]["keys"]]
+            if v.get("changes") and pick and not mine and len(pick) >= len(_edges_right(out, home)):
+                v = {"refused": "the_piece_on_the_next_system_ends_at_another_note"}
+            if not v.get("changes"):
+                if v["refused"] == "the_sign_only_repeats_the_note" or "piece" in v["refused"]:
+                    e[SIGN_KEY] = v
+                continue
+            file(e, first, same[0], v, {"break": True, "next_staff": home2})
+            for p in mine[:1]:
+                p2 = dict(p, left={"head": e["kind_evidence"]["start"]})
+                file(p2, first, same[0], v, {"break": True, "picks_up": e.get("row")})
+                p.clear()
+                p.update(p2)
+            continue
+        if e.get("edge") or (e.get("right") or {}).get("edge"):
+            continue
+        tips = ink_tips(rd, dt)
+        col = _first_column(heads, first["x1"])
+        if not col or {tuple(h["keys"]) for h in column_at(heads, tips[1], float(dt["space_page_px"]))} != {tuple(h["keys"]) for h in col}:
+            continue          # the curve's far tip stands at some other note than the next one
+        x0 = min(h["x0"] for h in col)
+        seen = {k for h in heads for k in h["keys"]}
+        if any(first["x1"] < b[0] and b[2] < x0 for b in S["rests"]) or any(first["x1"] < b[0] and b[2] < x0 for k, b in S["boxes"].items() if k not in seen):
+            continue
+        same = [h for h in col if h["place"] == first["place"]]
+        if len(same) != 1:
+            continue
+        v = slur_by_changed_sign({"place": first["place"], "alteration": signs.stands(first, heads, hs)}, {"place": same[0]["place"], "own_sign": signs.own(same[0])})
+        if v.get("changes"):
+            file(e, first, same[0], v, {})
+        elif v["refused"] == "the_sign_only_repeats_the_note":
+            e[SIGN_KEY] = v
+
+
+def _edges_right(out: Sequence[Dict[str, Any]], home: str) -> List[Dict[str, Any]]:
+    return [e for e in out if e.get("status") == "abstained" and e.get("edge") == "right" and e.get("home") == home]

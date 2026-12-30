@@ -8393,7 +8393,8 @@ def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, A
     scope=Kind.PAGE,
     wants=(Q.PAGE_ARC, Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM, Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER,
-           Q.CELL_STAFF_SPACE, Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES),
+           Q.CELL_STAFF_SPACE, Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES,
+           Q.CLEF, Q.KEY_SIGNATURE, Q.SLOT_INDEX, Q.PART_PARTITION),
     subjects_from=Q.PAGE_ARC,
     reasons=("bound", "none_bound", "no_witnessed_run"),
     mode=Mode.ADDITIVE,
@@ -8597,6 +8598,8 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         _CTP.read_chords(ev, page, out, items)          # ROADMAP 2.697 (built OFF), after every other rule: a chord's two ties read as a pair
     if _AWN.pair_enabled():
         _AWN.write_pairs(ev, page, out, items)          # ROADMAP 2.726 rule two (built OFF)
+    if _AWN.changed_sign_enabled():
+        _AWN.name_changed_signs(ev, page, out, items)          # ROADMAP 2.726 rule three (built OFF): the kind is settled at EVALUATE
     if _AWN.whose_notes_enabled():
         _AWN.finish(out)          # ROADMAP 2.726: what these rules wrote is GUESSED (blue)
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)
