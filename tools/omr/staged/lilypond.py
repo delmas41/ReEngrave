@@ -1165,6 +1165,44 @@ def _meter_unread_prefix(bar: _Bar, counters: Dict[str, int]) -> str:
     return f'\\mark \\markup {{ \\with-color #red "{_ly_escape(word)}" }} '
 
 
+def _bars_in_one_context(bars: Sequence[_Bar], wedges: Dict[int, str]) -> None:
+    """ROADMAP 2.544 r2 (nothing where no bar was moved: `OMR_TIED_BAR_KEEPS_ITS_VOICE` unset). LilyPond draws a slur, a hairpin or a tie only inside one
+    voice context. A bar the tied-bar rule put in the lower voice's context takes with it each ONE-VOICE bar beside it that a slur, a hairpin or a tie
+    joins to it, so an arc that was drawn before is still drawn. The page looks the same (`\\oneVoice`); the MusicXML is not touched. Never a bar in two
+    voices, never across one."""
+    if not any(b.written_voice == 2 for b in bars):
+        return
+    group: List[_Bar] = []
+    slurs: set = set()
+    wedge = False
+
+    def close() -> None:
+        if any(b.written_voice == 2 for b in group):
+            for b in group:
+                b.written_voice = 2
+        group.clear()
+
+    joined = False
+    for bar in bars:
+        if bar.kind != "single" or not bar.events:
+            close()
+            slurs, wedge, joined = set(), False, False
+            continue
+        if not joined:
+            close()
+        group.append(bar)
+        for ev in bar.events:
+            for kind_now in ("stop", "start"):
+                for num, kind in (ev.get("slur_states") or ()):
+                    if kind == kind_now:
+                        (slurs.add if kind == "start" else slurs.discard)(num)
+            mark = wedges.get(id(ev), "")
+            if mark:
+                wedge = not mark.endswith("\\!")
+        joined = bool(slurs) or wedge or any(h.get("tied_to_next") for h in (bar.events[-1].get("noteheads") or ()))
+    close()
+
+
 def _render_bar(bar: _Bar, wedges: Dict[int, str],
                 counters: Dict[str, int]) -> str:
     text = _render_bar_body(bar, wedges, counters)
@@ -1428,6 +1466,7 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
     elif part and SX.part_transposition_enabled():
         lines.extend(_part_transposition_lines(part, indent, counters))      # ROADMAP 2.671 (unset: nothing)
 
+    _bars_in_one_context(bars, wedges)          # ROADMAP 2.544 r2
     prev_clef: Any = object()
     prev_key: Any = object()
     key_as_read = key_only_as_read_enabled()

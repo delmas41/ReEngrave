@@ -5034,6 +5034,7 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
                     if tie_under_another_curve_stays_enabled() and not _a_written_curve_joins(plan, key):
                         if "paired_by_page_binding" in (ties.get("reasons") or {}).get(key, ()):
                             counts.append(("tie_kept_beside_another_curve", 1))          # ROADMAP 2.544 r2
+                            ties.setdefault("kept_beside", {})[key] = [str(b) for b in ties["pairs"][key]]
                             continue
                     del ties["pairs"][key]
                     n += 1
@@ -5781,9 +5782,19 @@ def tied_bar_keeps_its_voice_enabled() -> bool:
     """ROADMAP 2.544 r2 (`OMR_TIED_BAR_KEEPS_ITS_VOICE`, default OFF; STAGED EXPORT). THE RULE, as a musician would say it (ours, not yet put to Sean): a
     note held over a barline stays with the same player, so a bar written in ONE voice is written in the voice of the note it is tied to in the bar
     beside it. Only the voice of the whole bar changes: no note, rest, value, beat, pitch or stem. NEVER a tied note whose stem was READ up put into the
-    lower voice; NEVER where the bar's ties lead into both voices; NEVER a bar already written in two voices; NEVER by a tie the file does not write (so
+    lower voice; NEVER where the tied note stands on one beat with another note whose stem was read the OTHER way (two players there: Brahms p1 Bassoon 15,
+    his answer "the first eighth is two voices" -- moving the bar would carry the first player's notes into the second's voice); NEVER where the bar's ties lead into both voices; NEVER a bar already written in two voices; NEVER by a tie the file does not write (so
     never between two places on the staff). It rides `OMR_TIE_FOLLOWS_ITS_HEAD`: with that off such a tie is not in the file and nothing moves."""
     return os.environ.get(TIED_BAR_VOICE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _stands_with_another_stem(cell: Optional["Cell"], head: Dict[str, Any]) -> bool:
+    """Whether `head`'s own beat in this bar holds a note whose stem was READ the other way than another's there: two players on that beat (ROADMAP 2.544 r2)."""
+    for ev in _events(cell):
+        heads = ev.get("noteheads") or ()
+        if any(h is head for h in heads):
+            return {"up", "down"} <= {h.get("stem_direction_read") for h in heads}
+    return False
 
 
 def _written_voices_by_bar(rec: Record, part: Sequence["StaffRun"]) -> List[Tuple[Optional["Cell"], Optional[Dict[int, Set[int]]]]]:
@@ -5833,6 +5844,7 @@ def _tied_bars_keep_their_voice(bars: Sequence[Tuple[Optional["Cell"], Optional[
     single = [c is not None and v is None for c, v in bars]
     wants: List[Tuple[int, Set[int]]] = []
     up: Set[int] = set()
+    shared: Set[int] = set()
     links = []
     for (sm, _sx), (tm, _tx), first, last in tie_spans:
         if tm - sm != 1:
@@ -5843,6 +5855,8 @@ def _tied_bars_keep_their_voice(bars: Sequence[Tuple[Optional["Cell"], Optional[
                 continue
             if own.get("stem_direction_read") == "up":
                 up.add(here)
+            if _stands_with_another_stem(bars[here][0], own):
+                shared.add(here)
             if not single[there] and bars[there][1]:
                 wants.append((here, set(bars[there][1].get(id(other)) or ())))
     for a, b in links:
@@ -5860,6 +5874,9 @@ def _tied_bars_keep_their_voice(bars: Sequence[Tuple[Optional["Cell"], Optional[
             continue
         if any(i in up for i in members):
             counters["tied_bar_left_a_tied_stem_read_up"] = counters.get("tied_bar_left_a_tied_stem_read_up", 0) + 1
+            continue
+        if any(i in shared for i in members):
+            counters["tied_bar_left_two_players_on_the_tied_beat"] = counters.get("tied_bar_left_two_players_on_the_tied_beat", 0) + 1
             continue
         for i in members:
             bars[i][0].written_voice = 2
@@ -7311,8 +7328,32 @@ def _traced_slurs_at_beats(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_
     return out
 
 
+def _open_runs_written_as_a_kept_tie(parts: Sequence[Sequence[StaffRun]], open_runs: Sequence[Dict[str, Any]],
+                                     kept: Dict[Tuple[str, str], List[str]]) -> set:
+    """ROADMAP 2.544 r2, rule 2: the rows of the open runs whose curve the file now writes as a kept tie -- the run was seen in one of that tie's own boxes and
+    names BOTH its notes, the first as its start and the second as its stop -- so no red words ask about a curve that is in the file. NEVER a tie that was
+    not written on both its notes in the end; NEVER a run that names only one of them."""
+    if not kept or not open_runs:
+        return set()
+    tied: Dict[str, set] = {}
+    for part in parts:
+        for m in _flatten_part(part)[0]:
+            for d in m["detections"] or ():
+                if d.get("glyph") and d.get("category") == "notehead":
+                    tied.setdefault(str(d["glyph"]), set()).update(k for k in ("tied_to_next", "tied_from_prev") if d.get(k))
+    rows: set = set()
+    for (a, b), boxes in kept.items():
+        if "tied_to_next" not in tied.get(a, ()) or "tied_from_prev" not in tied.get(b, ()):
+            continue
+        for r_ in open_runs:
+            named = {(str(g_), role_) for g_, role_ in _not_dropped.open_run_notes(r_)}
+            if (a, "start") in named and (b, "stop") in named and {str(w) for w in r_.get("witnesses") or ()} & set(boxes):
+                rows.add(str(r_.get("row")))
+    return rows
+
+
 def _drop_open_words_of_written_runs(parts: Sequence[Sequence[StaffRun]], open_runs: Sequence[Dict[str, Any]], rows: set,
-                                     counters: Dict[str, int]) -> None:
+                                     counters: Dict[str, int], count_as: str = "traced_slur_at_beats_red_words_replaced_by_its_slur") -> None:
     """ROADMAP 2.709: an open run now written plain at its beats -- its own red words go (the slur stands for it); another open run's words at
     that note stay. The same rule `_draw_seen_not_joined` applies to a run it draws blue."""
     if not rows or not open_runs:
@@ -7338,7 +7379,7 @@ def _drop_open_words_of_written_runs(parts: Sequence[Sequence[StaffRun]], open_r
                 w_ = d.get("open_arc_words")
                 if w_ and (ARC_KIND_UNREAD_WORD, role_) in w_:
                     w_.remove((ARC_KIND_UNREAD_WORD, role_))
-                    counters["traced_slur_at_beats_red_words_replaced_by_its_slur"] += 1
+                    counters[count_as] = counters.get(count_as, 0) + 1
 
 
 def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_plan: Dict[str, Any],
@@ -7816,6 +7857,9 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         # its open red words go, and a kind-unread run's words are not marked
         beat_rows = {c[len("page_arc/"):] for c in beat_slurs if c in bound_written and c not in bound_slurs}
         _drop_open_words_of_written_runs(parts, open_runs, beat_rows, counters)
+    kept_rows = _open_runs_written_as_a_kept_tie(parts, open_runs, (reading["ties"] or {}).get("kept_beside") or {})          # ROADMAP 2.544 r2, rule 2
+    if kept_rows:
+        _drop_open_words_of_written_runs(parts, open_runs, kept_rows, counters, "open_arc_red_words_replaced_by_the_kept_tie")
     if pa_plan is not None and _arc_seen.enabled():
         # ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON): a traced arc line whose ink is in no arc of the file is drawn once, blue, its kind
         # open -- AFTER every part's arcs, so the file's own curves are known (the guard by notes) and no note, voice or chord is touched
