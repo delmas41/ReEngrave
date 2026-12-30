@@ -1471,7 +1471,7 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> List[Dict[str,
     for w in log.refusals(Q.DIRECTION_WORD, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
         d = w.detail or {}
         if d.get("bbox_page_px") and getattr(w, "reason", None) == ABSTAIN.NO_READING:
-            texts.append({"key": w.subject.to_key(), "bbox": [float(v) for v in d["bbox_page_px"]], "text": None, "read": False,
+            texts.append({"key": w.subject.to_key(), "bbox": [float(v) for v in d["bbox_page_px"]], "text": d.get("word_there"), "read": False,      # `word_there` (ROADMAP 2.722): the shape of a word stands there
                           "readings": d.get("readings") or []})
     staves: Dict[Tuple[int, int], List[float]] = {}
     for r in log.rows(Q.STAFF_LINES, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
@@ -1483,6 +1483,9 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> List[Dict[str,
     res = page_marks(gray < DLI.INK_BELOW, letters, texts, staves)
     sys_of_key = {x["key"]: R.Subject.from_key(x["key"]).system for x in letters}
     reads = reads_of_marks(res.get("marks") or (), cell_boxes)
+    from . import page_words as _page_words
+    if _page_words.enabled():                             # ROADMAP 2.722: what stands inside a known word is the word's
+        reads = _page_words.the_words_letters(reads, letters, texts)
     if res.get("silent"):
         for s in sorted(set(sys_of_key.values())):
             log.abstain(R.system(int(page), s), Q.DYNAMIC_PAGE_READ, reader=READERS.DYNAMIC_MARK, frame="page",

@@ -85,6 +85,7 @@ from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what thi
 from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default ON): a dynamic or word is written at the note it is printed with
 from . import arc_named_after as _arc_named_after   # ROADMAP 2.734 (switch OMR_ARC_BOUND_FIRST_THEN_NAMED, default OFF)
 from . import small_rules as _small_rules           # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON)
+from . import page_words as _page_words             # ROADMAP 2.722 (switch, default OFF): the words are read off the untouched page
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
 from . import ink_at_export as _ink_end             # ROADMAP 2.736 / 2.738 (four switches, default OFF): the last stage may not drop ink without saying so
 
@@ -8897,6 +8898,7 @@ def _count_directions(counters: Dict[str, int],
             # ROADMAP 2.303 PART 1: a GUESSED direction word, counted by deciding rule
             counters["direction_words"] += 1
             counters["guessed_words"] += 1
+            counters["dynamics"] += len(json.loads(text).get("dynamics") or ())      # ROADMAP 2.722: a guessed `più` with its dynamic
             counters["guessed_by_rule:" + json.loads(text)["guess"]["rule"]] += 1
             continue
         if kind == "marking":
@@ -9272,10 +9274,13 @@ def _word_guess_xml(payload: str, indent: str) -> str:
     m = json.loads(payload)
     body = json.dumps(m["guess"], sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     body = body.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    dyns = "".join(f"{indent}  <direction-type>\n{indent}    <dynamics>"           # ROADMAP 2.722: a guessed `più` with the plain dynamic after it
+                   + (f"<{d}/>" if d in _legacy._DYNAMIC_ELEMENTS else f"<other-dynamics>{_legacy._xml_escape(d)}</other-dynamics>")
+                   + f"</dynamics>\n{indent}  </direction-type>\n" for d in m.get("dynamics") or ())
     return (f'{indent}<direction placement="below">\n'
             f"{indent}  <direction-type>\n"
             f'{indent}    <words color="{GUESS_COLOR}">{_legacy._xml_escape(m["text"])}</words>\n'
-            f"{indent}  </direction-type>\n"
+            f"{indent}  </direction-type>\n{dyns}"
             f"{indent}  <direction-type>\n"
             f"{indent}    <other-direction>reengrave:guessed {body}</other-direction>\n"
             f"{indent}  </direction-type>\n"
@@ -9426,6 +9431,8 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
             verdict = rec.verdict(Q.MARKING, sub) or {}
             markings = (verdict.get("detail") or {}).get("markings") or []
             cell = run.cells.get(cell_index)
+            if cell is not None and _page_words.enabled():
+                _guessed_modifier_with_its_dynamic(rec, sub, cell)
             if not markings or cell is None:
                 continue
             entries = list(cell.directions)
@@ -9446,6 +9453,12 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
                                  if kind == "dynamics" and text == dyn), None)
                     if d_at is not None:
                         x = min(x, entries.pop(d_at)[0])
+                if _page_words.enabled() and m.get("reason") != "read_together" and any(
+                        kind == "dynamics_guess" and json.loads(text).get("text") in (m.get("dynamics") or ()) for _x, kind, text in entries):
+                    # ROADMAP 2.722: the dynamic beside this word is a GUESS and stands in the bar already, blue: the word is written beside it. NEVER the
+                    # same printed dynamic a second time, plain, inside the word's marking (Litolff p1 bar 18, `p cresc.` under the Clarinets)
+                    entries.append((x, "words", str(m.get("word"))))
+                    continue
                 dyns = list(m.get("dynamics") or ())
                 for t in list(gone):
                     if t in dyns:       # ROADMAP 2.550: this bar's dynamic now stands at its note in another bar; the word stays here
@@ -9472,6 +9485,23 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
                      "word_first": bool(m.get("word_first", True))},
                     sort_keys=True, ensure_ascii=False)))
             cell.directions[:] = sorted(entries)
+
+
+def _guessed_modifier_with_its_dynamic(rec: Record, sub: str, cell: Cell) -> None:
+    """ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`). `più f` is ONE dynamic and `più` its modifier (page-facts, Sean 2026-12-22): a GUESSED
+    `più`, blue, is written in one direction with the plain dynamic printed straight after it, as a sure one is (`pair_word_and_dynamic` sees sure words only).
+    The word stays blue and the dynamic plain. NEVER a dynamic before the word, further off than the word is long, or itself a guess."""
+    boxes = [g.get("box") for g in ((rec.verdict(Q.DIRECTION, sub) or {}).get("detail") or {}).get("guessed_words") or () if g.get("box")]
+    entries = sorted(cell.directions)
+    for i in range(len(entries) - 2, -1, -1):
+        x, kind, text = entries[i]
+        if kind != "words_guess" or _page_words.fold(json.loads(text)["text"]) != "piu":
+            continue
+        b = next((b for b in boxes if abs(float(b[0]) - x) <= 1.0), None)
+        k = next((k for k in range(i + 1, len(entries)) if entries[k][1] == "dynamics"), None)         # another word may be printed over the staff between them (`unis.`)
+        if b is not None and k is not None and entries[k][0] - b[2] <= b[2] - b[0]:
+            entries[i] = (x, kind, json.dumps({**json.loads(text), "dynamics": [entries.pop(k)[2]]}, sort_keys=True, ensure_ascii=False))
+    cell.directions[:] = entries
 
 
 def dynamic_at_its_note_on() -> bool:

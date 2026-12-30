@@ -841,6 +841,10 @@ NOT_A_STAGE = frozenset({
     # reads its rows (switch `OMR_LETTER_MOLDS_FILL`, ON since landing run 16); r3's "a 2": `gather.gather_letter_mold_players` and `text._letter_mold_players`
     # (switch `OMR_LETTER_MOLDS_TWO_PLAYERS`, ON since landing run 16).
     "letter_molds.py",
+    # ROADMAP 2.722. `page_words.py` is PURE (the page's pictures, its staff lines and the text readers' words in; sure words, patterns, fits and refused
+    # places out: no log, no cell, no quantity named) -- `gather.gather_direction_words` and `gather.gather_page_word_fills` are its stages (switch
+    # `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF).
+    "page_words.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /
     # unknown). It writes nothing and runs no stage; its callers (ADJUDICATE `rhythm._bar_lengths_for`, EVALUATE

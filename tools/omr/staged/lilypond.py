@@ -371,6 +371,9 @@ def _direction_suffix(directions: Sequence[Tuple[float, str, str]],
         counters[led + "dropped:" + reason] += n
         counters["dynamics_not_renderable"] += n
 
+    # ROADMAP 2.722: a guessed `più` carrying the plain dynamic after it is drawn as the blue word, then the dynamic
+    directions = [d for x, kind, text in directions for d in (
+        [(x, kind, text), *((x, "dynamics", t) for t in (json.loads(text).get("dynamics") or ()))] if kind == "words_guess" else [(x, kind, text)])]
     for _x, kind, text in directions:
         if kind == "words":
             # ⚠️ ROADMAP 2.139 (flag `OMR_DYNAMIC_LEXICON_WORD`, default ON since 2026-10-15): the

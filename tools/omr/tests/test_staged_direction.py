@@ -18,6 +18,8 @@ spelled copy of it.
 from __future__ import annotations
 
 import unittest
+
+import pytest
 from types import SimpleNamespace
 
 from tools.omr.staged import adjudicate
@@ -26,6 +28,12 @@ from tools.omr.staged import export as SX
 from tools.omr.staged import gather as G
 from tools.omr.staged import record as R
 from tools.omr.staged.record import ABSTAIN, Log, Outcome, Q, READERS
+
+
+@pytest.fixture(autouse=True)
+def _the_wiped_page_reader(monkeypatch):
+    """This file tests how the wiped-page reader's words are filed; with ROADMAP 2.722's switch on that reader does not run (`test_page_words_2722.py`)."""
+    monkeypatch.delenv("OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE", raising=False)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
