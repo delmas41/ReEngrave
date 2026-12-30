@@ -12858,7 +12858,6 @@ and no other rule changes a bar on Litolff p8. So from the first table above (re
 again) Trumpet 250 also leaves the notes row, but the per-kind totals are summed over six Litolff pages and were not recorded by rule: how much of
 them was `rest_dot`'s cannot be told from what is recorded. Gate counts are in the landing commit message.
 
-<<<<<<< HEAD
 ## PROBE EC (ROADMAP 2.733; filed 2026-12-29) -- NOTEHEADS BOXED AND THEN REFUSED OR LOST: 110 OF THE 155 ROWS ARE STAVES HELD OUT UNNAMED, 18 MORE COME RIGHT WITH THE FIRST PAGE LOADED, 27 STAND; OF THOSE THE LARGEST LIKENESS IS A HEAD OUR SECOND LOOK FOUND AND REFUSED, TELLING NOBODY
 
 Read-only, STAGED, nothing built, no gather, no page read. Scripts and tiles: `/private/tmp/claude-501/s/856574397030/scratchpad/probeEC/`. Rows: the 12-29
@@ -12956,7 +12955,7 @@ LIMITS: sizes and the "never" were set after seeing these cases, on the pages th
 Causes 2, 3, 5, 6: no lane; no one ink situation (cause 3 is six different tests; 2.720 already holds three rows of cause 2).
 
 **NOT CHECKED.** 2.731's read; causes on Brahms p14 with a header page; whether a red mark alone would redden bars now right; the two-way count of each ADJUDICATE test (2.688 has it on older gathers); any page outside the twelve (Litolff 1 2 3 7 8 9, Brahms 1 4 5 14 19 25; Litolff p5 was not in the saved reads); whether 2.724 or 2.721 moves a row.
-=======
+
 ## LANDING RUN 21 (2026-12-29): 2.536 step 2 ON by default, `OMR_TIE_FOLLOWS_ITS_HEAD` (branch `land-run-21`)
 
 Sean, 2026-12-29: **"Turn on the two-voice tie switch"**. **LIMIT: the gain is in the MusicXML only; the LilyPond PDF does not draw a tie across two voices (table below).** STAGED EXPORT only; no code of the rule changed, only its default (deny-list).
@@ -13008,7 +13007,6 @@ stop: one more start than stops in the file. Both players hold the note; a notat
 Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
 that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
 19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
->>>>>>> origin/main
 
 ## PROBE ED (ROADMAP 2.735; filed 2026-12-29) -- A BOX MAY KEEP ONLY ITS OWN SHAPE: IT WORKS ONLY WITH "ON A STEM"; THE STEM WAS MOSTLY THERE; A REFUSED SECOND LOOK REMOVES NOTHING BUT TELLS NOBODY; AND 9 SOLID NOTES ON STEMS LEAVE THE FILE WITH NO WORD AT ALL
 
@@ -13025,7 +13023,7 @@ the box, not the ink, and it runs BEFORE the heads and other marks are known. Wh
 Situation (ink): a solid mark the size of a notehead (1.1-1.95 by 0.75-1.25 spaces, fill 0.65: EC's sizes, fitted) with at least half of it in another kind's box or claim: 442 places.
 | | already written as a note | not written, his note missing | not written, other |
 |---|---|---|---|
-| touching a stem | 291 | 7 | 1 (Violin II 356 at its place: also his; our matcher put it to one side) |
+| touching a stem | 291 | 6 | 2 (Violin II 356, also his but missed by our matcher; one on a held-out staff) |
 | touching no stem | 6 | 2 (Flute 109 under a false fermata; Viola 295, touching a sign) | 135, nearly all whole rests |
 
 So on a stem: 8 places in 299 are unwritten. By name: Horn 8 (false f), Bassoon 89 (flag), Clarinet 352 (flag), Violin II 356 (false rest), Viola 367 (flag), Viola 370 (flag), Cello 274 (flag; held-out staff), and one natural's box on a
@@ -13048,7 +13046,7 @@ Against EC's blob rule (7 notes): both reach 352, 356, 367; EC's also 370, Basso
 * **Bassoon 263:** the stem is whole. Two touching heads make it one wide stroke; the thin stem recovered from it was then thrown out as the twin of the natural's upright beside it, because this look is not told where the heads are. Refused by a rule on INK, run too early.
 * **Viola 288:** the ink is broken by 2 to 5 pixels just above the head. The upper piece was refused for standing at the bar's edge, the lower for being too wide.
 
-All 2,396 "no stem" refusals (the replay gives the same answer on 2,395; its stems match the filed ones on ten pages checked, 6 differences in 5,534; Litolff p3 and p7 not checked):
+All 2,396 "no stem" refusals (the replay gives the same answer on 2,395; its stems match the filed ones on ten pages checked, 9 differences in 5,534; Litolff p3 and p7 not checked):
 | test that failed (all read from ink) | Brahms | Litolff | hiding a note of his (our look) |
 |---|---|---|---|
 | stroke too tall, over 8 spaces (barlines) | 1,855 | 58 | 0 |
@@ -13092,10 +13090,10 @@ By our look nearly all of the 1,349 are barlines, signs, letters, rests, flags, 
 | the lone-note ink look refuses (claimed, not one head) | GATHER `_stem_end_head_ink` | mostly not filed | no | not counted: not in the record | not checked |
 | second look refuses | GATHER, all `why` words above | row on the bar; no writer | no | 2,281 | 12 |
 | solid head on a stem, never offered | GATHER, no code sees it | nothing | no | 2 | 2 (Viola 370, Bassoon 110) |
-| `claimed_by:*` | ADJUDICATE; EXPORT `_NOT_A_GAP_REASONS`, `_REFUSED_HEAD_OTHER_INK` | verdict; counted "not a gap" | no | 1,102 | 3 (Horn 8, Viola 295 twice) |
+| `claimed_by:*` | ADJUDICATE; EXPORT `_NOT_A_GAP_REASONS`, `_REFUSED_HEAD_OTHER_INK` | verdict; counted "not a gap" | no | 1,107 | 3 (Horn 8, Viola 295 twice) |
 | `too_narrow`, `clipped_fragment` | ADJUDICATE; EXPORT `_DROPPED_HEAD_SCRAPS` | verdict; called a scrap | no | 68 | 3 (Clarinet 365, Viola 480, Violin 96) + 3 grace notes |
 | `head_cut_piece`, `stacked_head_duplicate`, copies | ADJUDICATE; EXPORT `_refused_head_stays_silent` | verdict; "same ink" | no, rightly | 76 | 0 |
-| other shape refusals (beam, flag, arc, dot, letter ...) | ADJUDICATE | verdict | no | 51 | 0 |
+| other shape refusals (beam, flag, arc, dot, letter ...) | ADJUDICATE | verdict | no | 46 | 0 |
 | all decided, box not written | EXPORT `mark_group_duplicate` and siblings (our reading; the drop word is not in the record) | counter | no | 40 | 0 |
 | given to another staff | EXPORT `_place_notes` / `_file_dropped_heads` | red word | IN THE NEIGHBOUR'S PART (Horn 78, Violin 96) | 12 silent | 2 with a misplaced word |
 | staff held out | EXPORT `_drop("staff_not_identified")` | counter; `_held_out_marked` | bars red in a part that lacks a staff; nothing where none does (`systems_no_part_marked`, Litolff p8: EC) | 157 | 86 at a missing height |
