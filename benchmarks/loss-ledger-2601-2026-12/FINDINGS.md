@@ -13452,3 +13452,28 @@ heads was tried and fails on Litolff (p1's own fifth percentile is 0.79, below i
 **Tests:** the symbol's set 1,143 pass unset and 1,143 with all four switches on; `staged.check` 255 both ways.
 **ED's eight now:** reached Horn 8, Clarinet 352, Violin II 356, Viola 367, Viola 370; not Bassoon 89, Cello 274, Litolff p9 at 3608,6437 (reasons above).
 **Not checked:** no page read; whether the seven pass every later test, their colour, value and owner in the file; judged right->wrong; pages outside the twelve.
+
+### Page reads (2026-12-30): seven lost notes written at his pitch and value, 0 right changed
+
+Real reads, all five stages, tree 1625f520e (main a81227e6e merged), the four switches ON against unset. Pages scored: Brahms 1, 19 and 14 (control), Litolff 1, 3, 9.
+
+| page | what changed in the file | bar truth, unwritten or wrong -> right | right -> wrong / gone |
+|---|---|---|---|
+| Brahms 1 | Horn 8: C4 written with its tie, false f gone | 4 | 0 / 0 |
+| Brahms 19 | four notes; Violin II 356 and Viola 367 add up and lose their red words; a slur, two staccatos | 15 | 0 / 0 |
+| Brahms 14 (control) | nothing | 0 | 0 / 0 |
+| Litolff 1 | Horn 32: E5 | 2 | 0 / 0 |
+| Litolff 3 | nothing (Clarinet 84's D5 comes from the earlier look, same note) | 0 | 0 / 0 |
+| Litolff 9 | Trumpet 278 C5, Viola 288 Eb3 | 4 | 0 / 0 |
+
+(The counts are the scorer's items: pitch, value, tie, slur and marks each count one.)
+
+All eight heads (the seven and Horn 8) are written GUESSED (blue), on their own staff, at his pitch and value: Horn 8 C4, Violin II 356 Ab4, Clarinet 352 C#5, Viola 367 D#4, Viola 370 B3, Horn 32 E5,
+Viola 288 Eb3 are eighths, Trumpet 278 C5 a quarter. Viola 370's natural now also reaches the bar's last B (Bb3 before, his B3). Clarinet 352's C#5 stands in a voice of its own, not
+in a chord with the A5, and its bar is still red: the printed dotted quarter is written a quarter, as before.
+**The box over each:** the three flags stay flags and now give their notes an eighth; Violin II 356's rest box was refused before and is still; Horn 32's natural and Horn 8's f are now
+refused, and his bars have neither. **His judged tiles:** 0 right -> wrong, 0 right -> gone; one tile goes from not found to a guessed note (Viola 288).
+**With 2.736's red word on (same records exported again):** it marks 9 places with 2.737 unset and 2 with it ON; no head freed here gets the word. The seven that go are the eight heads
+less Horn 32, which 2.736 did not mark. The two left are Litolff 3 `3/1/3/12` and Brahms 19 `19/1/2/3`.
+**Not checked:** a whole movement; pages outside these six; a tile put to Sean (no question arose).
+
