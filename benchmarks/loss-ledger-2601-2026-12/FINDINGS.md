@@ -13460,7 +13460,7 @@ Real reads, all five stages, tree 1625f520e (main a81227e6e merged), the four sw
 | page | what changed in the file | bar truth, unwritten or wrong -> right | right -> wrong / gone |
 |---|---|---|---|
 | Brahms 1 | Horn 8: C4 written with its tie, false f gone | 4 | 0 / 0 |
-| Brahms 19 | four notes; Violin II 356 and Viola 367 add up and lose their red words; a slur, two staccatos | 15 | 0 / 0 |
+| Brahms 19 | four notes; Violin II 356 and Viola 367 add up and lose their red words; ties, a slur, staccatos, accents | 20 | 0 / 0 |
 | Brahms 14 (control) | nothing | 0 | 0 / 0 |
 | Litolff 1 | Horn 32: E5 | 2 | 0 / 0 |
 | Litolff 3 | nothing (Clarinet 84's D5 comes from the earlier look, same note) | 0 | 0 / 0 |
