@@ -306,7 +306,7 @@ intends it. Degradation, warp, bleed and broken lines are outside all of it.
 - **Source:** Wikipedia, *Stem (music)*: "the stem runs between the two notes with the higher being placed on the right of the stem and the lower on the left." Bravura carries dedicated anchors for this case (`splitStemUpSE`, `splitStemDownNW`, etc.).
 - **Rigid or variable:** Rigid.
 - **Would be falsified by:** Engraved chordal seconds drawn with both heads on one side.
-- **Known exceptions:** Clusters of three or more adjacent notes, where Wikipedia records that "middle notes appear on the opposite side".
+- **Known exceptions:** None. Corrected 2026-12-30 (wording, from a book check): three or more neighbouring notes alternate sides strictly; a middle note is not free to sit on either side.
 
 ### A beam is half a staff space thick, with a quarter-space gap between beams
 - **Says:** Beams are heavy horizontal strokes, separated by a gap narrower than the stroke itself.
@@ -324,7 +324,7 @@ intends it. Degradation, warp, bleed and broken lines are outside all of it.
 - **Predicts (mechanically):** **The beam's slope PREDICTS the pitch relation of the group's outer notes, independently of reading either notehead** — a rising beam means the last note is higher than the first. And a horizontal beam is positive evidence for one of three shapes: the group begins and ends on the same note; the pitches repeat a pattern; or an inner note is closer to the beam than either outer note (a concave group). That is a cross-check on a pitch reading using only the beam's geometry.
 - **Numbers:** None given for the angle. LilyPond caps slope damping at `(damping . 1)` and uses `auto-knee-gap . 5.5` staff spaces as the interval at which it breaks a group into a knee (`define-grobs.scm:437`).
 - **Source:** Gould p.22 (*Direction of beam angle*, *multi-directional beamed group*).
-- **Rigid or variable:** Rigid as a principle; the magnitude of the slope is house style, and Gould separately advises avoiding deviation from horizontal where possible (p.29, of octave signs).
+- **Rigid or variable:** Rigid as a principle; the magnitude of the slope is house style, and Gould separately advises avoiding deviation from horizontal where possible (p.19; corrected 2026-12-30 -- the p.29 line first cited here is about octave-sign lines, not beams).
 - **Would be falsified by:** Engraved groups whose beam slope tracks the inner extreme rather than the outer notes.
 - **Known exceptions:** The three horizontal cases are the exceptions, and they are enumerated.
 
@@ -390,7 +390,7 @@ intends it. Degradation, warp, bleed and broken lines are outside all of it.
 - **Source:** Wikipedia, *Rest (music)*, and the general references returned in search: "When a bar is devoid of notes, a whole (semibreve) rest placed at the middle of the measure is used, regardless of the actual time signature."
 - **Rigid or variable:** Rigid in modern practice.
 - **Would be falsified by:** Bars of silence filled with a rest of the metre's actual length.
-- **Known exceptions:** Historically recorded exceptions — 4/2 (a breve rest), 3/2 and 6/4 (a dotted whole rest), and metres shorter than 3/16 (a rest of the true length). **These are real in 19th-century and earlier plates.**
+- **Known exceptions:** A breve rest for 4/2, 8/4 and longer bars. Corrected 2026-12-30 (wording, from a book check): current practice prints a plain whole rest in 3/2 and 6/4 too, not a dotted one. Other literature records a dotted whole rest there, and a true-length rest under 3/16, as older practice; neither has been seen on our plates, and a whole rest printed for a bar means the BAR (`docs/page-facts.md`).
 
 ### A whole-bar rest is centred in the bar
 - **Says:** The bar-filling rest is placed horizontally at the middle of the empty measure, not at its head.
@@ -408,7 +408,7 @@ intends it. Degradation, warp, bleed and broken lines are outside all of it.
 - **Predicts (mechanically):** A rest's y carries no pitch information, so a reader must not resolve it as one; and a mark in the staff's middle region that is not a notehead is a rest candidate. Where multiple lines or voices are in play, Gould says a rest that is part of a beat aligns HORIZONTALLY with adjacent notes — so its x is meaningful even though its y is not.
 - **Numbers:** None.
 - **Source:** Gould p.284 (*placing rests*, in the percussion chapter): "Centre each rest around the middle space or on the middle line"; "When there are multiple lines, place a rest that is part of a beat on a horizontal level with adjacent notes. Place other rests at the centre of the group of lines."
-- **Rigid or variable:** Gould states it for percussion staves; the same default holds generally. Multi-voice writing displaces rests deliberately.
+- **Rigid or variable:** Gould states it for percussion staves; that the same default holds generally is OURS, not the source's (corrected 2026-12-30). Multi-voice writing displaces rests deliberately.
 - **Would be falsified by:** Rests whose height varies with the surrounding pitch in single-voice writing.
 - **Known exceptions:** Multi-voice displacement (LilyPond's `voiced-position . 4`).
 
@@ -507,6 +507,7 @@ intends it. Degradation, warp, bleed and broken lines are outside all of it.
 - **Known exceptions:** Instruments conventionally written without a key signature at all — see the next entry.
 
 ### Horns, trumpets, timpani and tuned percussion traditionally carry NO key signature
+- **Corrected 2026-12-30** (wording, from a book check): tuned percussion MAY have a key signature; read this entry as horns, trumpets and timpani.
 - **Says:** These parts are written with accidentals as needed rather than with a key signature, by long tradition.
 - **Category:** Accidentals & key signatures
 - **Predicts (mechanically):** **A blank key-signature window on a horn, trumpet or timpani staff is the CORRECT reading, not a missed one.** A reader that votes a system's key signature onto every staff will write a wrong signature onto exactly these staves; a reader that flags them as failures will mis-rank its own work. Which staves these are is knowable from the margin label or the score order before any ink is read.
@@ -548,7 +549,7 @@ intends it. Degradation, warp, bleed and broken lines are outside all of it.
 - **Source:** Gould p.152 (*Size and placing*); SMuFL *Metrics and glyph registration*; Bravura `glyphBBoxes`.
 - **Rigid or variable:** Rigid. Gould notes the numerals use "a unique heavy font so that they stand out as clearly as possible against the stave", which is a further discriminator from body numerals.
 - **Would be falsified by:** Meters set at body-text size.
-- **Known exceptions:** Gould cross-references *Enlarging time-signature symbols* (p.519) for score layout — conductors' scores sometimes set the meter LARGER than the staff, spanning several staves.
+- **Known exceptions:** Gould cross-references *Enlarging time-signature symbols* (p.519) for score layout — conductors' scores sometimes set the meter LARGER than the staff, spanning several staves. Corrected 2026-12-30 (wording, from a book check): "spanning several staves" is not the source's advice -- it advises against that; its enlarged meters are about a staff high and stand between families. SCOPE: current practice; what our plates do is not counted.
 
 ### A time-signature change is placed AFTER the barline
 - **Says:** The new meter belongs to the bar it governs, so it stands to the right of the barline that opens that bar.
@@ -636,6 +637,7 @@ intends it. Degradation, warp, bleed and broken lines are outside all of it.
 
 ### A slur is narrower than the notes it binds
 - **Says:** The arc is drawn BETWEEN its outer noteheads, so its ink stops short of both outer head centres.
+- **Corrected 2026-12-30** (wording, from a book check; not a ruling of Sean's): too strict as worded: a slur's end may also stand on a head's centre, or at a stem. SCOPE: general engraving. Never refuse an end for reaching a centre or a stem.
 - **Category:** Slurs, ties & phrasing
 - **Predicts (mechanically):** **A slur's bounding box does not reach its own endpoints' note centres**, so a reader testing "which heads lie inside this arc" must pad the box outward by roughly a notehead width or it will lose the first and last note of every slur.
 - **Numbers:** None given in the sources consulted.
