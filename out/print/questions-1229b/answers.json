@@ -97,5 +97,27 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe DZ round 2, ROADMAP 2.725"
+ },
+ {
+  "n": 10,
+  "date": "2026-12-29",
+  "tile": "",
+  "asked": "Do these scores print dotted rests, for example a dotted quarter rest in the Brahms 6/8, yes or no?",
+  "sean": "The pipeline needs to be able to read them; after 1900 engravers use them with compound meters; before 1900 it was common not to. Not sure of the best way forward.",
+  "means": "No flat ban on dotted rests; rest_dot stays off; a ruling is proposed to him",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "landing run 20, ROADMAP 2.721"
+ },
+ {
+  "n": 11,
+  "date": "2026-12-29",
+  "tile": "",
+  "asked": "Is this the ruling you want recorded (a dot no note can own always makes a dotted rest; habit and date only lean a doubtful dot; a sure dot against the habit is blue; never dropped silently): yes, or change something?",
+  "sean": "Yes, record that ruling on dotted rests",
+  "means": "Dotted-rest ruling recorded as a page fact, scope general; rest_dot stays off until rebuilt to it",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "landing run 20, ROADMAP 2.721"
  }
 ]
