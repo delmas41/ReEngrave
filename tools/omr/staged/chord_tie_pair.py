@@ -455,6 +455,9 @@ class _PageInk:
         for v in ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
             if v.outcome is Outcome.DECIDED and isinstance(v.value, str):
                 self.signed.add(v.value)
+        from . import arc_named_after as _ANA
+        if _ANA.enabled() and Q.SIGN_BEFORE_NOTE in ev._spec.wants:          # ROADMAP 2.734: the second sign reader is heard here too, read or only seen
+            self.signed |= {v.subject.to_key() for v in ev.verdicts(Q.SIGN_BEFORE_NOTE, scope=Scope.SELF_AND_DESCENDANTS, subject=page) if v.outcome in (Outcome.DECIDED, Outcome.NARROWED)}
         self.staff_memo: Dict[str, Dict[str, Any]] = {}
 
     def staff_of(self, home: str) -> Dict[str, Any]:

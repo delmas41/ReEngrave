@@ -23,6 +23,7 @@ from ..adjudicate import Checkable, Evidence, Mode, Ruling, Term, decision, tall
 from .. import record as R
 from .. import one_ink as _one_ink
 from .. import arc_claim as _arc_claim
+from .. import arc_named_after as _ANA
 from .. import second_on_one_stem as _second_on_one_stem
 from .. import far_tie_by_ledger_count as _far_tie
 from .. import arc_open_end as _AOE
@@ -2657,6 +2658,11 @@ def _step_with_extent(ev: Evidence, row: Any, extent: Optional[Dict[str, Any]]) 
     return _head_step(ev, row)
 
 
+def _hears_both_sign_readers(ev: Evidence) -> bool:
+    """ROADMAP 2.734 (`OMR_ARC_BOUND_FIRST_THEN_NAMED`): the page arc pass asks both sign readers whether a note prints a sign, and takes a box whose ink reads as no sign for none."""
+    return _ANA.enabled() and Q.SIGN_BEFORE_NOTE in ev._spec.wants
+
+
 def _accidental_state(ev: Evidence, head: Tuple) -> str:
     """`printed` / `unknown` / `none` -- is a printed accidental on this head?
 
@@ -2668,6 +2674,11 @@ def _accidental_state(ev: Evidence, head: Tuple) -> str:
     key = row.subject.to_key()
     cell = row.subject.at(Kind.CELL)
     state = "none"
+    both = _hears_both_sign_readers(ev)
+    if both:
+        state = _ANA.second_reading(ev.verdicts(Q.SIGN_BEFORE_NOTE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell), key)[0]
+        if state == "printed":
+            return state
     for a in ev.rows(Q.ACCIDENTAL_STAFF_POSITION,
                      scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
         ow = ev.verdict(Q.ACCIDENTAL_OWNER, subject=a.subject)
@@ -2676,6 +2687,8 @@ def _accidental_state(ev: Evidence, head: Tuple) -> str:
                 return "printed"
             continue
         if ow is not None and ow.reason in _ACC_NOT_AN_ACCIDENTAL:
+            continue
+        if both and _ANA.box_is_no_sign(ev.verdict(Q.SIGN_BY_ITS_INK, subject=a.subject)):
             continue
         for b in ev.rows(Q.GLYPH_BOX, subject=a.subject):
             pb = (b.detail or {}).get("bbox_page_px")
@@ -2702,6 +2715,8 @@ def _printed_alteration(ev: Evidence, head: Tuple) -> Optional[str]:
         ow = ev.verdict(Q.ACCIDENTAL_OWNER, subject=a.subject)
         if ow is not None and ow.outcome is Outcome.DECIDED and ow.value == key:
             seen.add((ow.detail or {}).get("alteration"))
+    if not seen and _hears_both_sign_readers(ev):
+        return _ANA.second_reading(ev.verdicts(Q.SIGN_BEFORE_NOTE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell), key)[1]
     return next(iter(seen)) if len(seen) == 1 and None not in seen else None
 
 
@@ -7770,6 +7785,130 @@ def _open_ends_after_all(ev: Evidence, page: Any, ctx: Dict[int, Dict[str, Any]]
         used.extend(b.get("head_ids") or ())
 
 
+def _file_refused_binding(ev: Evidence, entry: Dict[str, Any], b: Dict[str, Any], why: str, dt: Dict[str, Any], sp: float, home: str) -> None:
+    """What a run whose binding (`b`, `_page_binding` on staff `home`) wrote nothing files on its entry: the reason, each unbound end with its candidates and margin, the
+    system's edge the join across systems picks up, and what each end read. One body for the page pass and for a run bound again on another staff (ROADMAP 2.726)."""
+    from .. import page_arc_bind as PB
+    entry.update(status=PB.ABSTAINED, why=why)
+    if kind_unread_drawn(why, b):
+        # ROADMAP 2.614 r6 (only with `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, whose places are the `half_note_head_ink` source): an end's
+        # place read along its stem, but the boxes or a tall end's readings do not agree with it -- the kind is unread and the arc is drawn
+        # and marked, never dropped (full-size p8 Horn 251-252: the dashed arc was lost; p2 Horns 67-68: the arc left unmarked)
+        # ROADMAP 2.593 r5: an end whose place is GUESSED and whose candidates do not all give one kind -- the same: the kind is unread and the
+        # notes are marked (`arc: tie or slur unread`), never a tie broken or a slur written from a first guess
+        # ROADMAP 2.305 r2: both ends name two heads, and their positions do not tell tie from slur: the arc is this ink's and its KIND is unread. Its
+        # witnessing boxes write nothing either (rule 8: the old path's slur is the guess this refusal is) -- counted by EXPORT, never a slur.
+        entry.update(kind_unread=True, start=b["start"], stop=b["stop"], local_positions=b.get("local_positions"))
+        if b.get("relation_source") == "head_place_guessed":
+            entry["guessed_end"] = True
+    for s_ in ("left", "right"):
+        if b[s_].get("unbound"):
+            entry.setdefault("unbound", {})[s_] = {k: v for k, v in b[s_].items() if k in ("unbound", "candidates", "margin_spaces")}
+    if why == "system_edge":
+        side = "left" if b["left"].get("edge") else "right"
+        other = b["right"] if side == "left" else b["left"]
+        if other.get("head") and not (b["left"].get("edge") and b["right"].get("edge")):
+            e = (dt.get("core_ends") or dt["ends"])[0 if side == "left" else 1]
+            entry.update(edge=side, edge_head=str(other["head"]), x_end=float(e[0]), sp=sp, staff_key=home)
+            if PB.join_by_height_enabled() and b.get("side") in ("above", "below") and sp > 0:
+                # ROADMAP 2.358 (iii): the piece's curve and the height of its edge end below its own staff's top line -- what the join across
+                # the break compares (`page_arc_bind.pair_by_height`)
+                sl = [r_ for r_ in ev.rows(Q.STAFF_LINES, subject=R.Subject.from_key(home))
+                      if isinstance(r_.value, (list, tuple)) and len(r_.value) == 5]
+                if sl:
+                    entry.update(shape=b["side"], y_end_spaces=round((float(e[1]) - float(sl[-1].value[0])) / sp, 3))
+    if b.get("relation") is not None:
+        entry["relation"] = b.get("relation")
+    if b.get("start") and b.get("stop"):
+        # ROADMAP 2.305 r6 (job 2, measurement): both ends bound and the KIND refused -- what each end's step and position read, so the cause of the
+        # refusal can be traced to the reader that left it (a step unread, two readings in conflict, a head between, an accidental)
+        entry["kind_evidence"] = {k: b.get(k) for k in ("start", "stop", "start_step", "stop_step", "start_step_source", "stop_step_source", "dy_spaces",
+                                                         "local_dy_spaces", "local_positions", "relation_source", "between", "between_heads",
+                                                         "crosses_barline", "accidental", "contested_end")
+                                  if b.get(k) is not None}
+
+
+def _arc_neighbour_reads(ev: Evidence, page: Any) -> Dict[str, Any]:
+    """What ROADMAP 2.726's rule three and 2.728's four rules ask of the page beside the curves and heads (`arc_with_its_neighbours`, `arc_whole_curve`), each read at its own subject."""
+    return {"signs": lambda: ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=page),
+            "signs_before": lambda: ev.verdicts(Q.SIGN_BEFORE_NOTE, scope=Scope.SELF_AND_DESCENDANTS, subject=page) if _hears_both_sign_readers(ev) else (),
+            "clef": lambda staff: ev.verdict(Q.CLEF, subject=staff),
+            "key": lambda staff: ev.verdict(Q.KEY_SIGNATURE, subject=staff),
+            "slot": lambda staff: ev.verdict(Q.SLOT_INDEX, subject=staff),
+            "slots": lambda: ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=page),
+            "part": lambda document: ev.verdict(Q.PART_PARTITION, subject=document),
+            "note_marks": lambda: ev.rows(Q.NOTE_MARK, subject=page)}
+
+
+def _arcs_to_the_staff_of_their_notes(ev: Evidence, page: Any, out: List[Dict[str, Any]], items: Sequence[Tuple[Any, Dict[str, Any]]],
+                                      peers: Sequence[Dict[str, Any]], ctx: Optional[Dict[int, Dict[str, Any]]], used: List[str], skip: int) -> None:
+    """ROADMAP 2.726 rule ONE (`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`, OFF; the rule, its nevers and ink-or-box are `arc_with_its_neighbours`'): after every run is
+    bound on its own staff, a run the binder REFUSED there whose two ink tips both stand at the notes of ONE neighbouring staff is bound on that staff, by the same binder.
+    The later steps of the pass (the chord's own ties, the open ends, the ink's last word) then see it there. `skip`: the entries of `out` before the first of `items`."""
+    from .. import arc_with_its_neighbours as AWN
+    from .. import page_arc_bind as PB
+    from .. import chord_tie_pair as CTP
+    ink = None
+    for i, (r, dt) in enumerate(items):
+        e = out[skip + i]
+        if e.get("status") != PB.ABSTAINED or not e.get("home") or e.get("kind_unread") or (e.get("start") and e.get("stop")) or e.get("why") == "no_ends":
+            continue          # a run bound on its own staff, or whose kind only is open there, is that staff's
+        if ink is None:
+            ink = CTP._PageInk(ev, page, out, items)
+        if not ink.notes:
+            return
+        sp = float(dt["space_page_px"])
+        rd = r.detail or {}
+        own_strokes = {int(o) for o in ((rd.get("tip_ink") or {}).get("own") or ())}
+        tips = AWN.ink_tips(rd, dt)
+        home = str(e["home"])
+        hs = R.Subject.from_key(home)
+
+        def look(key, beside=()):
+            return [AWN.tip_to_heads(t, ink.heads(key, own_strokes), ink.staff_of(key)["boxes"], sp, beside) for t in tips]
+        others, beside = {}, []
+        for nb in (hs.staff - 1, hs.staff + 1):
+            if nb >= 0:
+                k = R.Subject(Kind.STAFF, hs.page, hs.system, nb).to_key()
+                if ink.staff_of(k)["boxes"]:
+                    others[k] = look(k)
+                    beside += ink.heads(k, own_strokes)
+        got = AWN.staff_of_both_ends(look(home, beside), others)
+        if not got.get("to"):
+            if got.get("refused"):
+                e[AWN.STAFF_KEY] = got
+            continue
+        near = str(got["to"])
+        cells = {}
+        for crow in ev.rows(Q.CELL_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=R.Subject.from_key(near)):
+            if isinstance(crow.value, (list, tuple)) and len(crow.value) == 4:
+                cells[crow.subject.cell or 0] = (float(crow.value[0]), float(crow.value[2]))
+        ns = R.Subject.from_key(near)
+        binder = PB.closest_binder(PB.facing_ends(peers, i, [ns.system, ns.staff]), cells, ink_ends=not e.get("witnesses"))
+        c: Dict[str, Any] = {}
+        binder = _seen_by(binder, c)
+        d = PB.curve_detail(dt, sp)
+        b = _page_binding(ev, None, page_run=(d, near, "page_arc/%s" % r.id, r.id,
+                                              lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=binder, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
+        if b.get("start") and b.get("stop") and any(o is not e and o.get("status") == PB.WRITTEN and (o.get("start"), o.get("stop")) == (b["start"], b["stop"]) for o in out):
+            e[AWN.STAFF_KEY] = dict(got, to=None, refused="another_curve_already_joins_those_notes", candidates=[{"staff": near}])
+            continue          # the curve stays where it was filed: seen there, never written twice
+        was = {k: e.pop(k) for k in ("why", "unbound", "kind_evidence", "relation", "edge", "edge_head", "x_end", "sp", "staff_key", "shape", "y_end_spaces", "owner_far_side") if k in e}
+        e.update(home=near, home_from=AWN.RULE_WHOSE_NOTES, left=b.get("left"), right=b.get("right"))
+        e[AWN.STAFF_KEY] = dict(got, was=home, was_why=was.get("why"))
+        if b.get("kind") in ("tie", "slur") and b.get("start") and b.get("stop") and b["start"] != b["stop"]:
+            e.update(status=PB.WRITTEN, kind=b["kind"], start=b["start"], stop=b["stop"], relation=b.get("relation"), crosses_barline=b.get("crosses_barline"), rule=b.get("rule"),
+                     closest=[s_ for s_ in ("left", "right") if b[s_].get("outside_window")])
+            if b.get("kind_follows_guessed_head"):
+                e["kind_follows_guessed_head"] = b["kind_follows_guessed_head"]
+            used.extend(b.get("head_ids") or ())
+        else:
+            why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"
+            _file_refused_binding(ev, e, b, why, dt, sp, near)
+        if ctx is not None:
+            ctx.setdefault(i, {}).update(c, entry=e, d=d, home=near, row=r, binder=binder, side=b.get("side"), b=b, run=dt)
+
+
 def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: List[str]) -> None:
     """ROADMAP 2.474 (`OMR_ARC_CHORD_NOTE_OWN_TIE`; the rule is `page_arc_bind.chord_twin`'s block): after every run of the page is bound ALONE, an arc whose end the binder
     refused for "which note" (`page_arc_bind.TWIN_ANSWERS`), or a slur that binds the very note its twin binds, is bound again with its TWIN -- the arc on the other side
@@ -8281,7 +8420,10 @@ def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, A
     scope=Kind.PAGE,
     wants=(Q.PAGE_ARC, Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM, Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER,
-           Q.CELL_STAFF_SPACE, Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES),
+           Q.CELL_STAFF_SPACE, Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES,
+           Q.CLEF, Q.KEY_SIGNATURE, Q.SLOT_INDEX, Q.PART_PARTITION,          # ROADMAP 2.726 rule three
+           Q.NOTE_MARK,          # ROADMAP 2.728 rule A: a note's own staccato, its ink
+           Q.SIGN_BEFORE_NOTE, Q.SIGN_BY_ITS_INK),          # ROADMAP 2.734: the second sign reader, and whether a box called a sign reads as one
     subjects_from=Q.PAGE_ARC,
     reasons=("bound", "none_bound", "no_witnessed_run"),
     mode=Mode.ADDITIVE,
@@ -8467,43 +8609,10 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             used.extend(b.get("head_ids") or ())
         else:
             why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"
-            entry.update(status=PB.ABSTAINED, why=why)
-            if kind_unread_drawn(why, b):
-                # ROADMAP 2.614 r6 (only with `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, whose places are the `half_note_head_ink` source): an end's
-                # place read along its stem, but the boxes or a tall end's readings do not agree with it -- the kind is unread and the arc is drawn
-                # and marked, never dropped (full-size p8 Horn 251-252: the dashed arc was lost; p2 Horns 67-68: the arc left unmarked)
-                # ROADMAP 2.593 r5: an end whose place is GUESSED and whose candidates do not all give one kind -- the same: the kind is unread and the
-                # notes are marked (`arc: tie or slur unread`), never a tie broken or a slur written from a first guess
-                # ROADMAP 2.305 r2: both ends name two heads, and their positions do not tell tie from slur: the arc is this ink's and its KIND is unread. Its
-                # witnessing boxes write nothing either (rule 8: the old path's slur is the guess this refusal is) -- counted by EXPORT, never a slur.
-                entry.update(kind_unread=True, start=b["start"], stop=b["stop"], local_positions=b.get("local_positions"))
-                if b.get("relation_source") == "head_place_guessed":
-                    entry["guessed_end"] = True
-            for s_ in ("left", "right"):
-                if b[s_].get("unbound"):
-                    entry.setdefault("unbound", {})[s_] = {k: v for k, v in b[s_].items() if k in ("unbound", "candidates", "margin_spaces")}
-            if why == "system_edge":
-                side = "left" if b["left"].get("edge") else "right"
-                other = b["right"] if side == "left" else b["left"]
-                if other.get("head") and not (b["left"].get("edge") and b["right"].get("edge")):
-                    e = (dt.get("core_ends") or dt["ends"])[0 if side == "left" else 1]
-                    entry.update(edge=side, edge_head=str(other["head"]), x_end=float(e[0]), sp=sp, staff_key=home)
-                    if PB.join_by_height_enabled() and b.get("side") in ("above", "below") and sp > 0:
-                        # ROADMAP 2.358 (iii): the piece's curve and the height of its edge end below its own staff's top line -- what the join across
-                        # the break compares (`page_arc_bind.pair_by_height`)
-                        sl = [r_ for r_ in ev.rows(Q.STAFF_LINES, subject=R.Subject.from_key(home))
-                              if isinstance(r_.value, (list, tuple)) and len(r_.value) == 5]
-                        if sl:
-                            entry.update(shape=b["side"], y_end_spaces=round((float(e[1]) - float(sl[-1].value[0])) / sp, 3))
-            if b.get("relation") is not None:
-                entry["relation"] = b.get("relation")
-            if b.get("start") and b.get("stop"):
-                # ROADMAP 2.305 r6 (job 2, measurement): both ends bound and the KIND refused -- what each end's step and position read, so the cause of the
-                # refusal can be traced to the reader that left it (a step unread, two readings in conflict, a head between, an accidental)
-                entry["kind_evidence"] = {k: b.get(k) for k in ("start", "stop", "start_step", "stop_step", "start_step_source", "stop_step_source", "dy_spaces",
-                                                                 "local_dy_spaces", "local_positions", "relation_source", "between", "between_heads",
-                                                                 "crosses_barline", "accidental", "contested_end")
-                                          if b.get(k) is not None}
+            _file_refused_binding(ev, entry, b, why, dt, sp, home)
+    from .. import arc_with_its_neighbours as _AWN
+    if _AWN.whose_notes_enabled():
+        _arcs_to_the_staff_of_their_notes(ev, page, out, items, peers, twin_ctx if twin_on else None, used, len(no_ink))          # ROADMAP 2.726 rule one (built OFF)
     if twin_on:
         _chord_note_own_ties(ev, twin_ctx, used)
         if _AOE.enabled():
@@ -8516,6 +8625,23 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
     from .. import chord_tie_pair as _CTP
     if _CTP.enabled():
         _CTP.read_chords(ev, page, out, items)          # ROADMAP 2.697 (built OFF), after every other rule: a chord's two ties read as a pair
+    if _AWN.pair_enabled():
+        _AWN.write_pairs(ev, page, out, items)          # ROADMAP 2.726 rule two (built OFF)
+    if _AWN.changed_sign_enabled():
+        _AWN.name_changed_signs(ev, page, out, items, _arc_neighbour_reads(ev, page))          # ROADMAP 2.726 rule three (built OFF): the kind is settled at EVALUATE
+    from .. import arc_whole_curve as _AWC          # ROADMAP 2.728, four rules (all built OFF), in this order: whole curves, then their ends, then what stands inside them
+    if _AWC.pieces_enabled():
+        _AWC.join_pieces(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule B
+    if _AWC.tip_enabled():
+        _AWC.ends_by_tips(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule A
+    if _AWC.one_end_enabled():
+        _AWC.never_only_one_end(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule C
+    if _AWC.outer_enabled():
+        _AWC.same_outer_note(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule D
+    if _ANA.enabled():
+        _ANA.leave_blue_where_a_sign_is_not_read(out)          # ROADMAP 2.734 (built OFF): after every rule that could name it
+    if _AWN.whose_notes_enabled():
+        _AWN.finish(out)          # ROADMAP 2.726: what these rules wrote is GUESSED (blue)
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)
     n_a = sum(1 for e in out if e["status"] == PB.ABSTAINED)
     if not any(e["witnesses"] or e.get("unwitnessed") for e in out):

@@ -12700,6 +12700,363 @@ and the bar then fills exactly, place the players and write the copy blue. ANSWE
 p8 1/8/11/5 (the flag is broken from its root); the upstream ones. For the loss ledger, not a refusal: Brahms p4 1/13/8/1 Contrabass F2, his eighth,
 is written a plain sixteenth: the beam reader reads two levels in a slur that crosses the flag.
 
+## PROBE DZ (ROADMAP 2.725), 2026-12-29: the slurs still lost with their notes right
+
+Read-only, STAGED path, no page read and no gather. Data: the 12-29 recount's twelve pages (Litolff 1, 2, 3, 7, 8, 9; Brahms 1, 4, 5, 14, 19, 25), scored against the truth on main.
+L = Litolff, B = Brahms (Breitkopf). Sean's words are in italics and in quotes; every other reading is ours.
+
+### Part 1. The history
+
+**Why 70 stand after Probe DV said "little is left to join" (2.705, 12-28) and 2.709 landed.** The losses are old, not new.
+
+1. *Different pages.* The 12-28 recount's published row (58) covers nine pages; the 12-29 row (70) covers twelve: Litolff 2 and 8 and Brahms 4 and 5 are added, Litolff 5 is
+   dropped. On the eight pages in both it went 54 to 51 (L 16 to 17, B 38 to 34).
+2. *A narrower question.* DV asked how many slurs a joiner that only FILLS IN could still write, on Litolff 1, 2, 3, 5, 7, 8, 9 and Brahms 1, 4, after setting aside a curve at a
+   system end, a note not written, and any place where the file already has a curve on those notes. A slur written with a wrong end, a slur whose notes already carry a tie, and
+   a slur given to another staff were outside its count. The ledger of the same evening still stood at 50 (L) and 29 (B) slur first losses.
+3. *2.709 took its share and stops by design at the rest.* It never moves a slur already written with a wrong end, never touches a curve bound as a tie, two neighbouring
+   notes of one pitch, a piece of a longer curve, or a curve at a system end. Those nevers describe most of the 70.
+
+Page by page, every slur item not right (own losses and those hanging on another), same twelve pages: 101 on 12-28, 96 on 12-29.
+
+| page | 12-28 | 12-29 | new on 12-29 |
+| --- | --- | --- | --- |
+| Brahms 1 / 4 / 5 | 21 / 6 / 10 | 19 / 7 / 7 | none (p4 Clarinet 71 is the same curve scored at another end; the p4 Cello 75 item is a tie) |
+| Brahms 14 / 19 / 25 | 15 / 1 / 8 | 12 / 1 / 8 | none |
+| Litolff 1 / 2 / 3 | 3 / 9 / 16 | 2 / 10 / 17 | p2 Flutes 71, Bassoons 74, Oboes 67; p3 Flute 91: far end moved to a beat past the bar |
+| Litolff 7 / 8 / 9 | 0 / 6 / 6 | 0 / 7 / 6 | p8 Oboe 262, the same |
+
+The five new ones end at beat 5 or 5.5 of a two-beat bar: the page was read without its meter, so a whole rest was written four beats long. They hang on the meter and are not among the 70.
+
+**Every attempt.** "On main" was checked with `git merge-base --is-ancestor`, the switch state by calling the code with an empty environment.
+
+| when, item | what was tried, in a musician's words | what it measured | fate, and why | left open |
+| --- | --- | --- | --- | --- |
+| 09-04, rounds 6-7 | teach the detector more curves | 260 of 268 taught curves were not curves | DEAD: false labels | - |
+| 09-04, rounds 8-9 (`OMR_ARC_CV`) | find curves by shape and by what they touch | shape stops 0 of 72 false by the staff lines, place stops 38 of 188 | never on main; claim withdrawn | replaced by the page tracer |
+| 09 (`OMR_ARC_RECLASS`, LEGACY) | tell tie from slur by pitch | wrong wherever the pitch was wrong | default OFF, dead | ties need the pitch right |
+| 2.54, 2.75, 2.344, 2.460 | a tie is two neighbouring notes of one pitch, else a slur | - | ON | - |
+| 2.60, 2.74, 2.170 | a staff line or a straight beam is never a curve | - | ON | - |
+| 2.166, 2.205-2.305 (`OMR_PAGE_ARCS`, `OMR_PAGE_ARC_WRITE`, `OMR_ARC_MEETING_AT_HEAD`) | read curves once over the whole page, then hang them on the notes | ties +34 L, +70 B; slurs +92 L, +142 B | ON since 11-16 | the binder names a head by the detector's box, then by ink |
+| 2.258, 2.271-2.274 | trace the curve on the page's own ink | 88.3% traced whole | ON | the pieces |
+| 2.271 / CF round 2 (`OMR_ARC_CLOSEST_HEAD`) | the end belongs to the closest head | 27 right ends changed for 5 gained | dead as a replacement | - |
+| 2.338, 2.369 | an end may touch the stem; a whole end by its stem | - | stem ends ON; whole-end form OFF | - |
+| 2.343 | a tie with its other note missing is marked | - | ON | - |
+| 2.358 | tiles: 72 curves | *"pretty straightforward"* for 69 | evidence | the unread curves are ours, not the plate's |
+| 2.379 | split a curve that is really two | 0 splits found | dead | - |
+| 2.429, 2.252 | a tip that runs along a staff line | - | ON | - |
+| 2.484 | curves lost across a break | 7 of 18 cross none; about 67 wait on a note | stopped after the trace | - |
+| 2.586, 2.591 | a tie names its other note | no clean boundary | not built | - |
+| 2.595 r1-r10 | two curves at one place; the edge to the next first note (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`); the end where its ink ends (`OMR_ARC_END_WHERE_ITS_INK_ENDS`); trace through a crossing | ties 196 to 202; ink-end 8 wrong for 4 right; crossings 0 of 25 | first two ON, ink-end OFF, crossings dead | which head, from head ink alone: no rule |
+| 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`) | follow the curve's own line to its open end | 53 slurs (B 6, L 47), 0 right changed | ON 12-22 | ties; an end between two notes equally near |
+| 2.620 | what is left on Brahms 1, 4 | 67: 38 a note's fault, 10 off the page, 3 truth or scorer, 16 the curve's own, 10 of those a slur and a tie at one note. Column rule: B +3 -1, L +13, 2 invented, 3 wrong | stopped, FAILED | the ten |
+| 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`) | a curve seen and not joined is drawn blue | 57 drawn, 0 notes moved | ON | the kind stays open |
+| 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`) | tie or slur from the heads' ink places | L p9 +2 ties +2 slurs; B nothing | ON | silent ink keeps the old answer |
+| 2.651 | ties, held notes | L 9 ties | ON 12-24 | - |
+| 2.659 (3 rounds), Probe DA | study: slurs right B 86 of 115, L 73 of 115; 44 the slur's own | 23 two notes at the end, 10 end past the note, 6 step conflict | study; no new rule beyond what was ON | the 23 |
+| 2.668 | scorer sets aside a curve whose other end is on a page not loaded | - | ON | see Part 2 |
+| 2.669, Probe DB | the twin staff | accidentals only | no lane | never asked of slurs |
+| 2.670, Probe DC, Trace DE | the end's beat, from its own staff's columns | right slurs reproduced L 53 of 74, B 84 of 87; lost slurs L 21 of 30, B 11 of 13; added to the file: B 5 clean, L 17 with 1 wrong | lane closed 12-25, switch never on main; the idea returned as 2.709 | - |
+| 2.672, 2.696, 2.697 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`) | a held chord is tied whole or not at all | 4 ties, then L 11 ties | ON 12-26, 12-27 | ties only |
+| 2.702, Probe DT | replace the end by the note nearest the tip's ink | would change 21 of 88 right (L), 22 of 102 (B); fill-only +10, 6 changed, 8 invented | no lane | - |
+| 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`) | join the two halves of a curve over a system end | 11 made right, mostly ties | ON 12-28 | silent where a note of another player follows |
+| 2.704, Probe DU | ties by their thickness and place | 3 right, 2 invented | no lane | - |
+| 2.705, Probe DV | fill-in joiner | round 1: 0; round 2: 0, 0, 1 | closed | see above |
+| 2.708, 2.709 (`OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS`) | write a slur from beat to beat | probe +23 (L 16, B 7), 0 changed, 2 invented; landed 17 | ON 12-28 | its nevers |
+
+**The twelve slur angles of 2.666, and the ties'.** A search of ROADMAP, DECISIONS and this file after 12-25 finds no later try of an angle marked "never".
+
+| angle | since tried? |
+| --- | --- |
+| S1 write it first, name the note last | partly: 2.709, not for a curve bound as a tie |
+| S2 chain the pieces over their gaps | never |
+| S3 an end names a moment, not a head | yes: 2.708/2.709, fill-only |
+| S4 the same slur on another staff | never for slurs (2.669 asked it of accidentals) |
+| S5 the same slur a bar earlier | never |
+| S6 the page's own habit of slurs | never |
+| S7 ties first, then slurs from what is left | never |
+| S8 which note does it land on, compared | yes: 2.702, 2.705; failed |
+| S9 one smooth curve through the pieces | never |
+| S10 trace from both ends | never |
+| S11 the plate's habit at the tip | partly: Probe DC round 2, offsets per page, no gain |
+| S12 two curves for one slur | never |
+| T3 both ties or neither | yes: 2.672, 2.697, ON |
+| T8 the tie's own shape | yes: 2.704, no lane |
+| T1, T2, T4-T7, T9-T12 | never |
+
+**(a) Settled; do not ask again.** Sean's words with their dates, all in `docs/page-facts.md` or DECISIONS.
+
+- A slur is right when it lands on the right beats, *"just landing on the correct beat is enough"*, and is written even where a pitch is off (12-27).
+- A tie is exactly two neighbouring notes of one pitch; anything else is a slur (10-29, 11-03, 11-24).
+- The curve ends at the closest note standing where its ink ends (11-05, 11-13; *"Perfect"* 11-15); *"Where two notes are about equally close, we don't choose"* (11-15).
+- The tie is nearest the notes, the slur outside it (12-25). A tie and a slur often stand together (12-17). A slur ending at a tied group ends on its FIRST note, *"The one small convention is good"* (12-25).
+- A held chord on one stem is tied whole or not at all (12-25). A curve under belongs to the lower note, over to the upper (12-27); two voices bend away from the middle (12-12). The side never decides the kind (12-12).
+- A slur running past one stem ends on the next note, *"Second note"* (12-27). A short slur over two eighths covers those two (12-20).
+- A curve cut by a system end is one curve in two pieces (11-13), and it points at its note, *"No, trust it"* (12-19, 12-20).
+- A crossing belongs to both curves (12-01). A seen curve that joins nothing is drawn blue (12-22). A right slur is written plain, blue only if it may be wrong (12-27).
+
+**(b) Dead, with the reason.** Teaching the detector (false labels). Tie or slur by pitch in LEGACY (pitch not right enough). The closest head as a replacement, and the nearest
+note to the tip's ink as a replacement (each changes more right slurs than it gains). The end where the head's ink ends (8 wrong for 4 right). Tracing through a crossing (0 of 25). Splitting
+curves (0 found). The column rule for open ends of ties (invents). Ties by thickness (invents).
+
+**(c) Never tried, or stopped short of a verdict.** S2, S4 for slurs, S5, S6, S7, S9, S10, S12; T1, T2, T4-T7, T9-T12. The slur and the tie at one note (2.620's ten, named and not
+built). A slur already written with one end on the neighbouring note (every rule so far only fills in). A curve hung on the wrong STAFF (no lane has counted it).
+
+### Part 2: the 70, each to its first cause (read-only; saved reads of 2026-12-29)
+
+**The cause.** GATHER traced a curve in 67 of the 70 places (not rows 53, 59, 67; row 57 only in its middle). What fails is that each curve is then judged ALONE. The step that names its notes does not ask whose
+notes its tips stand at (another staff's), whether a second curve runs beside it for the other player, or whether the second note carries its own sign.
+Those three make 24 of the 70 (B19 L5).
+
+The kinds below are sorted by Probe DZ's own look at a crop of each row beside the record, except where a script is named. B = Breitkopf (Brahms), L = Litolff full size.
+
+| first cause | rows | B / L | first stage that lost it | the value it used |
+|---|---|---|---|---|
+| W: curve hung on the wrong staff | 11 | 9 / 2 | ADJUDICATE, the curve's staff (`home_from`) | BOX (the detector's arc boxes disagree) |
+| P: one curve traced in pieces, or written twice | 10 | 7 / 3 | GATHER trace, then ADJUDICATE `continues_in_another_curve` | ink |
+| D: two parallel slurs, one per player, only one written | 8 | 5 / 3 | ADJUDICATE `two_columns_at_end`, `step_conflict`, `step_between`; EXPORT writes one slur per pair of beats | ink tip against head box |
+| K: a TIE lost or misnamed, showing in the slur row | 8 | 5 / 3 | ADJUDICATE, the wrong member of a chord | ink tip against head box |
+| N: an end named one note off | 8 | 1 / 7 | ADJUDICATE, the end's note | ink tip; on Violin bar 108 the trace runs past the ink's own tip |
+| T: the print agrees with us, or his bar needs a look | 7 | 5 / 2 | none | - |
+| A: two notes on one line, the second with its own sign | 5 | 5 / 0 | ADJUDICATE, the kind left open or called a tie | place on the staff, the sign not asked |
+| S: slur over a system break | 3 | 1 / 2 | ADJUDICATE `system_edge` | ink |
+| F: not a curve (a hairpin arm, ledger lines) | 3 | 1 / 2 | GATHER trace | ink |
+| U: never traced | 2 | 0 / 2 | GATHER | - |
+| V: end note written in both voices | 2 | 2 / 0 | EXPORT `slur_bound_ends_in_two_voices` | - |
+| B: the note itself stands on the wrong beat | 2 | 2 / 0 | the bar's rests | - |
+| E: page edge (set apart) | 1 | 1 / 0 | none: nothing to join to | - |
+
+**The 9 "taken for a tie"** are not one thing: 4 are parallel slurs (D), 2 the two-voice refusal (V), and one each W, P and N.
+**The 19 "ends not named"**: W 4, P 3, K 3, F 3, A 2, and one each D, N, S, E. All 19 are drawn blue in our file.
+**The 13 not his** (a plain slur of ours that he does not have): K 5 (his tie, or a chord's tie, written as a slur), P 4 (a piece beside the slur, or the slur twice), W 2 (Violin I's slur written on the Timpani), T 2 (the print has an inner curve his bar lacks).
+
+**Both ways.** On these pages 311 of his slurs are right (B228 L83).
+A: his slurs between neighbouring notes on one line whose sign changes: 7 right (B6 L1), 5 lost (B5 L0) (`dry1t.py`).
+D: his bars with two slurs on the same beats: 11 both right (B5 L6), 7 with one or both missing (B4 L3), 4 with another end wrong (`dry.py`).
+W: 20 of 1,492 traced curves with a staff fit the wrong-staff situation (`dryw.py`). S: Brahms slurs over a break, 3 right, 6 lost; Litolff not counted.
+P, K, N: right side NOT counted. N's possible clue (the two notes after the slur carry dots) could not be counted: his bars do not record it in a form I could read.
+
+**Meter.** No loss was traced to the missing meter. Rows 16 and 17 (Brahms p14 Viola bars 275, 276, a rest not written so the note stands early) had no meter
+in their read; a meter might have shown the bar short, so for those two it cannot be ruled out.
+
+**Set apart: the slur leaves the pages read together (Sean, 2026-12-29).** ONE row: Brahms p5, Viola, bar 79, first bar of a one-page read. The curve's ink begins left
+of the first note, over the key signature, arriving from page 4. His bar has it starting on beat 0, which is a question about the bar, not a reading of ours.
+A one-page read should write the end it can see and leave the other open at the page edge. Today's blue "seen arc" does NOT do that: it draws from the bar's first note, as if the slur began there.
+The Clarinet and Horn of Brahms p25 bars 490 to 491 are **not** page-edge: both bars are printed on page 25. They are cause A.
+
+**The four `system_edge` rows, Brahms p25 bars 481 to 482, stay in the count.** 2.703 joins the halves by the same line or space and then leaves the kind open when the next note
+carries a natural. Three (Flute, Clarinet, Horn) are exactly that: D-flat to D, E-flat to E, B-flat to B. The file shows Flute and Clarinet as "unread" curves on the right two notes and the Horn as a TIE,
+which is wrong. The fourth (Viola) is on the wrong staff first.
+
+**What Part 1's lanes missed.** 2.703 stops at "never a tie" and does not go on to "so a slur". 2.709 refuses two neighbouring notes on one line, and a pair of beats that already has a slur, which
+excludes A and D by its own nevers. No lane had counted the curve on the wrong staff.
+
+### Part 3: three rules that clear the dry run
+
+Each dry run is on the saved reads, by script. Nothing was built and no page was read.
+
+**Rule 1, the changed sign.** (1) Situation: a curve from one note to the next on the same line or space, the second with its own sign: B 5 lost, 6 right; L 0 lost, 1 right.
+(2) *"A curve between two neighbouring notes on one line, where the second carries a sign that changes the note, is a slur, over a barline or a system break alike. Never where the sign only repeats the note; never where the curve's first note is not named."*
+(3) Reads **4** (p25 Flute, Clarinet, Horn 481; Horn 490), changes 0 right, invents 0. Without the last never it invents 2 (Brahms p14, runs 23 and 74). Not read: Clarinet 490, whose natural is boxed as a sharp. All four are on one page.
+
+**Rule 2, the pair.** (1) Situation: one curve above and one below, starting and ending together, two notes at each end: B 4 bars lost, 5 right; L 3 lost, 6 right.
+(2) *"Where one slur runs above the staff and one below between the same two chords, each player has his own; write both. Never where the outer notes on either side keep their place: that side may be a tie. Never where a curve's tips stand nearer another staff's notes."*
+(3) Reads **7** (p1 Flute 11 twice, Bassoon 11 three; Litolff p2 Bassoons 71, 73), changes 0 right. It writes 1 his truth lacks: Brahms p1 Viola bar 8, where the print has both slurs. That is the question below. Tips count as together within 3 spaces; at 1.6 it reads 6.
+
+**Rule 3, whose notes.** (1) Situation: both tips at another staff's notes, the curve's own staff having none near: 20 curves, B 12, L 8.
+(2) *"A curve belongs to the staff whose notes stand at both its ends. Never where its own staff has notes about as near; never by one end alone."*
+(3) Reads or clears **7** rows (Brahms p4 Clarinet 71; p14 Bassoon 273, Horn 277, Timpani 273 and 277; Litolff p3 Viola and Cello 90) and one lost tie (Litolff p7 bar 241, A3). Changes 0 right, invents 0 on his bars.
+3 of the 20 are on Brahms p19 bars he has not answered. Cut-offs (tips within 2 spaces, own staff 1.5 farther) are ours; from 1.0/1.0 to 2.5/1.0 it finds 16 to 21 curves with none contradicted, and at 3.0 it takes in a hairpin arm.
+
+Together **18 of the 70** (B14 L4). No row is counted twice. The distances in the dry runs are from ink tips to head BOXES; a build must use the heads' ink `[4.9]`.
+The remaining causes have no rule that was tried and cleared: no lane on them.
+
+**The question for Sean** (crop: Viola bar 8, red box on the lower curve): *"In the Viola, bar 8, is the long curve under the staff a second slur for the lower notes, yes or no?"*
+
+**Not checked.** `claim_readout ink` was NOT run: it needs an edition block these small records do not carry, so "traced" means a page curve exists in the record. No rule was run through the pipeline.
+Rule 3's effect on ties was checked bar by bar for the 12 tie curves only.
+
+<details><summary>All 70 rows</summary>
+
+| row, cause, publisher | place | his | ours | ledger's reason |
+|---|---|---|---|---|
+| 1 | W B | p4 Clarinet bar 71 | slur | seen arc bar 71 beat 2.5 -> bar 72 beat 1 | the slur's ends are not named |
+| 4 | W B | p4 Contrabass bar 64 | none | seen arc bar 64 beat 1.5 -> bar 65 beat 0 | the slur's ends are not named |
+| 10 | W B | p14 Bassoon bar 272 | slur bar 272 beat 1.5 -> bar 273 beat 0 | nothing plain or blue | page arc read at this note, not bound |
+| 11 | W B | p14 Bassoon bar 273 | slur bar 273 beat 1.5 -> bar 275 beat 0 | nothing plain or blue | page arc read at this note, not bound |
+| 12 | W B | p14 Horn bar 277 | slur | seen arc bar 277 beat 1.5 -> bar 278 beat 0 | the slur's ends are not named |
+| 13 | W B | p14 Timpani bar 273 | none | slur bar 273 beat 1.5 -> bar 275 beat 0 | no arc run or box from this note |
+| 14 | W B | p14 Timpani bar 277 | none | slur bar 277 beat 1.5 -> bar 279 beat 0 | no arc run or box from this note |
+| 36 | W B | p1 Violin bar 12 | slur bar 12 beat 1 -> bar 12 beat 2.5 | nothing plain or blue | bound as a tie |
+| 41 | W B | p25 Viola bar 481 | slur bar 481 beat 1.5 -> bar 482 beat 0 | nothing plain or blue | system_edge |
+| 60 | W L | p3 Viola bar 90 | none | seen arc bar 90 beat 0.5 -> bar 93 beat 1.5 | the slur's ends are not named |
+| 62 | W L | p3 Cello bar 90 | slur bar 90 beat 0 -> bar 93 beat 1 | nothing plain or blue | page arc read at this note, not bound |
+| 3 | P B | p4 Contrabass bar 63 | slur | seen arc bar 63 beat 0 -> bar 63 beat 1 | the slur's ends are not named |
+| 18 | P B | p14 Cello bar 269 | slur bar 269 beat 1.5 -> bar 270 beat 1.5 | seen arc bar 270 beat 0 -> bar 270 beat 1.5 | bound as a tie |
+| 22 | P B | p1 Oboe bar 8 | slur bar 8 beat 0 -> bar 8 beat 4 | slur bar 8 beat 0 -> bar 8 beat 1.5 | end_unbound |
+| 23 | P B | p1 Oboe bar 8 | none | slur bar 8 beat 0 -> bar 8 beat 2.5 | end_unbound |
+| 24 | P B | p1 Oboe bar 8 | none | slur bar 8 beat 2.5 -> bar 8 beat 4 | page_binding_same_pitch_adjacent |
+| 25 | P B | p25 Oboe bar 489 | none | slur bar 489 beat 0 -> bar 489 beat 1.5 | page_binding_different_pitch |
+| 37 | P B | p1 Violin bar 16 | slur | seen arc bar 16 beat 1.5 -> bar 16 beat 2 | the slur's ends are not named |
+| 49 | P L | p2 Violin I bar 81 | none | slur bar 81 beat 0 -> bar 82 beat 0 | end_unbound |
+| 57 | P L | p3 Violin bar 101 | slur bar 101 beat 0.5 -> bar 102 beat 1.5 | nothing plain or blue | no arc run or box from this note |
+| 69 | P L | p9 Violin bar 279 | none | seen arc bar 279 beat 1.5 -> bar 281 beat 0 | the slur's ends are not named |
+| 19 | D B | p1 Flute bar 11 | slur bar 11 beat 0.5 -> bar 11 beat 2 | nothing plain or blue | bound as a tie |
+| 20 | D B | p1 Flute bar 11 | slur bar 11 beat 2.5 -> bar 12 beat 0.5 | nothing plain or blue | bound as a tie |
+| 29 | D B | p1 Bassoon bar 11 | slur bar 11 beat 0.5 -> bar 11 beat 2 | seen arc bar 11 beat 0.5 -> bar 11 beat 2 | the slur's ends are not named |
+| 30 | D B | p1 Bassoon bar 11 | slur bar 11 beat 2.5 -> bar 12 beat 0.5 | nothing plain or blue | bound as a tie |
+| 31 | D B | p1 Bassoon bar 11 | slur bar 11 beat 2.5 -> bar 12 beat 0.5 | nothing plain or blue | bound as a tie |
+| 44 | D L | p2 Bassoons bar 71 | slur bar 71 beat 0 -> bar 72 beat 0 | nothing plain or blue | page_binding_different_pitch |
+| 45 | D L | p2 Bassoons bar 73 | slur bar 73 beat 0 -> bar 74 beat 0 | nothing plain or blue | end_unbound |
+| 64 | D L | p8 Bassoon bar 256 | slur bar 256 beat 1 -> bar 257 beat 1 | nothing plain or blue | page_binding_same_pitch_notes_between |
+| 8 | K B | p5 Violin bar 94 | none | slur bar 94 beat 1.5 -> bar 95 beat 0 | page_binding_same_pitch_adjacent |
+| 15 | K B | p14 Violin bar 273 | slur | seen arc bar 273 beat 1.5 -> bar 274 beat 0 | the slur's ends are not named |
+| 28 | K B | p1 Clarinet bar 10 | none | slur bar 10 beat 0.5 -> bar 11 beat 0 | page_binding_same_pitch_adjacent |
+| 39 | K B | p1 Violin bar 16 | slur | seen arc bar 16 beat 2.5 -> bar 17 beat 0 | the slur's ends are not named |
+| 42 | K B | p1 Viola bar 11 | slur | seen arc bar 11 beat 2.5 -> bar 12 beat 0 | the slur's ends are not named |
+| 52 | K L | p3 Horn bar 89 | none | slur bar 89 beat 0 -> bar 90 beat 0 | page_binding_different_pitch |
+| 63 | K L | p9 Flute bar 288 | none | slur bar 288 beat 0 -> bar 289 beat 0 | page_binding_different_pitch |
+| 67 | K L | p8 Bassoon bar 251 | none | slur bar 251 beat 0 -> bar 252 beat 0 | page_binding_same_pitch_adjacent |
+| 35 | N B | p1 Violin bar 8 | slur bar 8 beat 0.25 -> bar 8 beat 1.25 | slur bar 8 beat 0 -> bar 8 beat 1.25 | page arc read at this note, not bound |
+| 46 | N L | p1 Violin I bar 42 | slur bar 42 beat 0 -> bar 42 beat 0.5 | slur bar 42 beat 0 -> bar 42 beat 1 | page arc read at this note, not bound |
+| 50 | N L | p3 Clarinet bar 101 | slur bar 101 beat 0.5 -> bar 102 beat 1.5 | slur bar 101 beat 1 -> bar 102 beat 1.5 | no arc run or box from this note |
+| 54 | N L | p3 Violin bar 101 | slur bar 101 beat 0.5 -> bar 102 beat 1.5 | seen arc bar 101 beat 1 -> bar 102 beat 1 | page arc read at this note, not bound |
+| 55 | N L | p3 Violin bar 108 | slur bar 108 beat 0 -> bar 108 beat 0.5 | seen arc bar 108 beat 0 -> bar 108 beat 1 | page arc read at this note, not bound |
+| 58 | N L | p3 Violin bar 108 | slur bar 108 beat 0 -> bar 108 beat 0.5 | seen arc bar 108 beat 0 -> bar 108 beat 1 | decided tie |
+| 61 | N L | p3 Cello bar 88 | slur bar 88 beat 0 -> bar 89 beat 1 | seen arc bar 88 beat 0 -> bar 89 beat 1 | the slur's ends are not named |
+| 68 | N L | p9 Violin bar 286 | slur bar 286 beat 0 -> bar 286 beat 0.5 | slur bar 286 beat 0 -> bar 286 beat 1 | page arc read at this note, not bound |
+| 0 | T B | p4 Oboe bar 73 | slur bar 73 beat 2.5 -> bar 74 beat 0 | slur bar 73 beat 1 -> bar 74 beat 0 | arc box with no page run; no page arc read at this note |
+| 2 | T B | p4 Contrabass bar 72 | slur bar 72 beat 1 -> bar 73 beat 1.5 | slur bar 72 beat 1.5 -> bar 73 beat 1.5 | no written note at its start |
+| 32 | T B | p1 Bassoon bar 18 | slur bar 18 beat 2.5 -> bar 20 beat 2.5 | slur bar 18 beat 2.5 -> bar 21 beat 0 | no arc run or box from this note |
+| 40 | T B | p1 Violin bar 18 | none | slur bar 18 beat 1 -> bar 18 beat 1.5 | page_binding_different_pitch |
+| 43 | T B | p1 Viola bar 18 | none | slur bar 18 beat 1 -> bar 18 beat 1.5 | page_binding_different_pitch |
+| 65 | T L | p8 Bassoon bar 260 | slur bar 260 beat 1 -> bar 261 beat 0 | slur bar 260 beat 1 -> bar 261 beat 1 | no arc run or box from this note |
+| 66 | T L | p8 Bassoon bar 260 | slur bar 260 beat 1 -> bar 261 beat 0 | slur bar 260 beat 1 -> bar 261 beat 1 | no arc run or box from this note |
+| 21 | A B | p25 Flute bar 481 | slur bar 481 beat 1.5 -> bar 482 beat 0 | nothing plain or blue | system_edge |
+| 26 | A B | p25 Clarinet bar 481 | slur bar 481 beat 1.5 -> bar 482 beat 0 | nothing plain or blue | system_edge |
+| 27 | A B | p25 Clarinet bar 490 | slur bar 490 beat 0 -> bar 491 beat 0 | seen arc bar 490 beat 0 -> bar 491 beat 0 | the slur's ends are not named |
+| 33 | A B | p25 Horn bar 490 | slur bar 490 beat 0 -> bar 491 beat 0 | seen arc bar 490 beat 0 -> bar 491 beat 0 | the slur's ends are not named |
+| 34 | A B | p25 Horn bar 481 | slur bar 481 beat 1.5 -> bar 482 beat 0 | nothing plain or blue | system_edge |
+| 6 | S B | p5 Oboe bar 86 | slur bar 86 beat 2.25 -> bar 87 beat 0 | seen arc bar 86 beat 2.25 -> bar 86 beat 2.75 | page arc read at this note, not bound |
+| 47 | S L | p2 Violin I bar 63 | slur bar 63 beat 0 -> bar 65 beat 1 | seen arc bar 65 beat 0 -> bar 65 beat 1 | page arc read at this note, not bound |
+| 48 | S L | p2 Violin I bar 63 | none | seen arc bar 63 beat 1 -> bar 64 beat 1 | the slur's ends are not named |
+| 38 | F B | p1 Violin bar 16 | slur | seen arc bar 16 beat 0 -> bar 16 beat 0.5 | the slur's ends are not named |
+| 51 | F L | p3 Clarinet bar 103 | none | seen arc bar 103 beat 0 -> bar 103 beat 1 | the slur's ends are not named |
+| 56 | F L | p3 Violin bar 103 | none | seen arc bar 103 beat 0 -> bar 103 beat 1 | the slur's ends are not named |
+| 53 | U L | p3 Violin bar 99 | slur bar 99 beat 0 -> bar 99 beat 0.5 | nothing plain or blue | page arc read at this note, not bound |
+| 59 | U L | p3 Viola bar 108 | slur bar 108 beat 0 -> bar 108 beat 0.5 | nothing plain or blue | arc box with no page run; no page arc read at this note |
+| 5 | V B | p5 Flute bar 80 | slur bar 80 beat 1.5 -> bar 82 beat 0 | nothing plain or blue | bound as a tie |
+| 7 | V B | p5 Bassoon bar 80 | slur bar 80 beat 1.5 -> bar 82 beat 0 | nothing plain or blue | bound as a tie |
+| 16 | B B | p14 Viola bar 275 | slur bar 275 beat 1.5 -> bar 276 beat 0 | slur bar 275 beat 1 -> bar 276 beat 0 | page_binding_different_pitch |
+| 17 | B B | p14 Viola bar 276 | slur bar 276 beat 1.5 -> bar 277 beat 0 | slur bar 276 beat 1 -> bar 277 beat 0 | end_unbound |
+| 9 | E B | p5 Viola bar 79 | slur bar 79 beat 0 -> bar 80 beat 0 | seen arc bar 79 beat 0 -> bar 80 beat 0 | the slur's ends are not named |
+
+</details>
+
+## PROBE DZ, ROUND 2 (ROADMAP 2.725), 2026-12-29: "What about the other 50 slurs?"
+
+**The cause.** Most of the rest are not lost curves but curves counted twice or cut short: a slur breaks where it runs into a hairpin arm, a barline or a staff line, and the
+piece is written as a curve of its own, by the page tracer or by the old per-bar arc-BOX pairing, beside the true slur. The other large part is a tip read correctly and then given to
+the neighbouring note. **The process lesson:** round 1 sorted by what each curve looked like. Round 2 asked what his 366 slurs NEVER do, and one answer (two of his slurs never share only one end) crossed three of round 1's causes.
+
+Read-only: saved reads, nothing built, no page read. Row numbers are those of the table above.
+
+### 1. The account of all 70
+
+| where it stands | rows | count |
+|---|---|---|
+| reached by a rule in lane 2.726 | 1, 11, 12, 13, 14, 19, 20, 21, 26, 29, 30, 31, 33, 34, 44, 45, 60, 62 | 18 |
+| in one of those causes, not reached | 4, 10, 27, 36, 41, 64 | 6 |
+| reached by a round 2 rule | 3, 15, 18, 22, 23, 24, 25, 37, 38, 39, 42, 46, 49, 50, 52, 54, 55, 58, 63, 68, 69 | 21 |
+| set apart, page edge | 9 | 1 |
+| the print agrees with us, or his bar needs a look | 0, 2, 32, 40, 43, 65, 66 | 7 |
+| not a curve (row 38 is reached above) | 51, 56 | 2 |
+| end one note off, not reached | 35, 61 | 2 |
+| curve in pieces, not reached | 57 | 1 |
+| a tie lost upstream, not reached | 8, 28, 67 | 3 |
+| system break | 6, 47, 48 | 3 |
+| never traced | 53, 59 | 2 |
+| end note written in both voices | 5, 7 | 2 |
+| note on the wrong beat | 16, 17 | 2 |
+| **total** | | **70** |
+
+By round 1's causes: 18 + 6 + 1 + 7 + 3 (not a curve) + 35 = 70, the 35 being pieces 10, one note off 8, ties 8, break 3, untraced 2, both voices 2, wrong beat 2.
+
+**Why the six are not reached.** 4: a curve of the next system, no note of this one at either tip. 10 and 41: the far tip leaves the system, so only one end has a note, and the rule asks for both.
+36: one tip stands 5.4 spaces from his staff's note. 27: the natural is boxed as a sharp. 64: two slurs over single unison notes, and the pair rule asks for two notes at each end.
+
+### 2. What round 2 found
+
+**A. The end is the note whose head the tip stands over (end one note off, 8: B 1, L 7).** The tip was read right in 6 of the 8; it is not Litolff's merged ink. The binder then chose the neighbour, or refused as "two columns".
+His 12-27 convention (*"Second note"*) misleads in one place: a short slur over two eighths whose tip drops into the gap before a note with a STACCATO DOT. There his slur ends on the earlier note, 9 of 9 (7 right, 2 lost, all L).
+Where a tip stands over one head, that note is his in 592 of 595 slur ends (`r2/an1.py`, by box). The 3 exceptions: 2 where one traced curve was matched to two staves (Litolff p3 bar 104, a dotted note), and row 35.
+
+1. Situation: B 0 lost, 201 right; L 6 lost, 65 right (337 curves agree with today in all; the other 71 are not his slurs or have no answered bar).
+2. *"A slur ends on the note its tip stands over. Where the tip has not passed the middle of a note with its own staccato dot, it ends on the note before. Never where that leaves two neighbours of one pitch; never a curve with no bend; never an end that goes on in another curve."*
+3. Reads **6** (Litolff 46, 50, 54, 55, 58, 68), changes 0 of his 266 right, invents 0 (`r2/dryn2.py`, on the heads' own ink). It also moves one Brahms end (p4 bar 71, Bassoon) onto the stop his bar records.
+
+This is not the dead "nearest note" rule of 2.702: it is silent when the tip is in a gap, except before the dot. Without the dot clause it changes 2 right slurs.
+Not reached: 61 (tip exactly between, 0.69 and 0.70 spaces: his own "we don't choose"), 35 (the tip stands over the first note, his bar says the second).
+
+**B. A broken curve goes on bending the same way (pieces, 10: B 7, L 3).** In 5 rows the break is at a hairpin arm, in the others at a barline, a staff line and *ff*, or a flaw in the print (own look).
+2.608 did not join them because it looks for a NOTE at the open end (its refusals: *"curve meets ink of no note"*, *"note in reach on another staff"*, *"no note reached"*); 2.703 acts only at a system end. Neither asks for another piece of curve.
+The first measure tried, one smooth bend through both pieces, was not enough alone (it missed the Oboe). The turn at the join was.
+
+1. Situation: two traced curves end to end on a staff. All 249 pairs of complete neighbours (B 94, L 155) make a corner back at the join; the true broken curves do not.
+2. *"Two pieces are one curve where the second goes on bending the way the first was bending, with only a small gap. Never where they meet in a corner: that is two curves."*
+3. Reads **5** (Brahms 18, 22, 23, 24; Litolff 69), changes 0 of 249, invents 0. It also joins row 15's curve and two others not in the 70; each was looked at in the print and is one curve. (`r2/join2.py`; gap up to 3.5 spaces, turn no sharper than 25 degrees: ours.)
+
+**C. Two slurs never share only one end (doubles, some ties, a hairpin arm).** Of his 366 slurs, 0 pairs share exactly one end (22 pairs share both). Our file has 19 such pairs, and in 13 the longer is his right slur.
+
+1. Situation: B 17 pairs, one more silent; L 1. In his bars: none.
+2. *"Where two slurs on a staff share one end, the shorter one inside is not a slur: it is a tie if its two notes are neighbours of one pitch, else a piece of the longer. Never where the two bend opposite ways, one for each player; never an inner curve printed whole over two different notes."*
+3. Drops 13, none of them his slur: rows **3, 15, 25, 37, 38, 39, 42, 49** (B 7, L 1), plus rows 12 and 22 again, one blue curve not in the 70, and two on Brahms p19 bars he has not answered. Changes 0 right (`r2/one_end3.py`). It can only remove.
+   The two nevers keep his two Viola slurs on p14 and rows 40 and 43, which are questions below.
+   Rows 39 and 42 are his ties, and the shorter curve is that tie. Row 15 is too, but our next note reads F-sharp for his F, so the tie waits on that sign.
+
+Who wrote the second copy: for rows 25 and 49, the old per-bar arc-BOX pairing (by elimination: no page curve matches the extra slur). The rest are pieces the page tracer left, most of them drawn blue.
+
+**D. A curve whose own side has the same note at both ends is a tie (ties shown as slurs, 8: B 5, L 3).**
+In 7 of the 8 the TIE itself is lost or only blue in the tie count (rows 8, 15, 28, 39, 42, 52, 67). **They belong to the tie cause and should leave the slur count.** Only row 63 is a true extra slur; both its ties are right.
+
+1. Situation: a slur written between two neighbouring chords whose outer note, on the curve's side, is the same at both ends: L 2, B 0. None is his slur.
+2. *"Between two neighbouring chords, a curve above belongs to the top notes and a curve below to the bottom notes; if that note is the same at both ends, it is a tie. Never where a sign changes the note."*
+3. Reads **2** (Litolff 52, 63), changes 0 right, invents 0 (`r2/tieslur.py`). Thin: one publisher, two cases.
+
+The wider rule, "any note the two chords share makes it a tie", FAILED: 20 of his right slurs join chords that share an inner note.
+
+**Together: 21 more (B 11, L 10).** With 2.726's 18 that is 39 of the 70. None of it has run through the pipeline.
+
+### 3. The small ones
+
+| rows | first cause | who owns it |
+|---|---|---|
+| 6, 47, 48 | the two halves over a system break stay unjoined; each half is drawn blue | 2.703 |
+| 53, 59 | GATHER never traced a small curve lying against a staff line | the page tracer, 2.258 / 2.429; no open lane found |
+| 5, 7 | the slur is bound right; EXPORT refuses it because its last note is written for both players | 2.544 / 2.536 for ties; nobody for slurs |
+| 16, 17 | the second player's eighth rest is not written, so his note stands on beat 1 | 2.712 / 2.680 |
+
+### 4. The seven questions
+
+Tiles in `out/print/questions-1229b/` (not committed). In all seven Probe DZ's own reading is that our file matches the print.
+
+| tile | question | his bar | we write |
+|---|---|---|---|
+| 1, Oboe p4 bar 73 | Does the boxed slur start on the E-natural after the first quarter, or on the last eighth? | the last eighth | the E-natural |
+| 2, Contrabass p4 bar 72 | Does the boxed slur start on the D-flat, or on the rest before it? | beat 2 (the rest) | the D-flat |
+| 3, Bassoon p1 bar 18 | Does the long slur end on the last eighth before the barline, or on the first note after it? | the last eighth | the first note after |
+| 4, Violin II p1 bar 18 | Is the short curve inside the longer one a slur of its own, yes or no? | not there | a slur |
+| 5, Viola p1 bar 18 | The same question. | not there | a slur |
+| 6, Bassoon Litolff p8 bar 260, upper | Does the slur end on the first note of the next bar, or on the second? | the first | the second |
+| 7, the same, lower | The same question. | the first | the second |
+
+### 5. Still unexplained or unreached
+
+23 of the 70 (row 9 at the page edge and the seven questions are apart): the six above; 51, 56 (ledger lines traced as curves); 35, 61; 57 (only the middle traced, through a staff line and *ff*); 8, 28, 67; and the nine small ones.
+**Untried:** at a system end, letting the one end that has a note name the staff (10, 41); following a piece's bend through the mark that hides it (57; 2.595's trace through a crossing read 0 of 25).
+
+**Not checked.** The four rules were not run together, nor with 2.726's. `claim_readout ink` still cannot run on these records. Dots are read by box place. Rule D and the dot clause rest on Litolff alone.
+
 ## Lane 2.721 (2026-12-29): six small engraving rules connected, built OFF (`OMR_SMALL_PRINT_RULES`)
 
 STAGED, ADJUDICATE and EXPORT; no GATHER change. Sean 2026-12-29: *"Yes"*. The lane's numbers.
@@ -13477,3 +13834,161 @@ refused, and his bars have neither. **His judged tiles:** 0 right -> wrong, 0 ri
 less Horn 32, which 2.736 did not mark. The two left are Litolff 3 `3/1/3/12` and Brahms 19 `19/1/2/3`.
 **Not checked:** a whole movement; pages outside these six; a tile put to Sean (no question arose).
 
+## LANE 2.726: A CURVE IS JUDGED WITH ITS NEIGHBOURS (STAGED, ADJUDICATE; built 2026-12-29, all switches OFF, not landed)
+
+**The cause.** The curve is traced on the page, and each curve is then judged alone. The binder never asked whose notes stand at the tips, whether a second player's slur runs beside it, or whether the second note prints a sign that changes it.
+**The process lesson.** A right answer that turned wrong was, all six times, our own mistake and not a limit of the rule: an unread pitch taken as "a different pitch"; three heads printed in one piece on a ledger line read as one head; a tie
+already written overturned (our own test had called it "his slur"); a tie and a slur traced as one curve and named the slur; one player's tie named twice; and another staff's slur taken by rule A. Scoring on his bars through the whole pipeline found them; the dry runs did not.
+Two showed only on the longest read, and one only when rule A ran ALONE (rule 1 hid it): **a rule is not clean until every read it fires on is scored, alone and together.** **A test's label must be read off his answer, not off the probe's table.**
+
+**Measured on** the branch before main was merged (code base 08853751b), from saved reads only: no gather, no page read. Scored against the truth of main a48315a03. Pages: Brahms 1, 4, 5, 14, 19, 25; Litolff full size 1, 2, 3, 7, 8, 9.
+Then main (landing runs 20-21) was merged in, and three reads were replayed on the merged tree (Brahms p14, Litolff p1-2 and p3): the same gains, right->wrong 0.
+**Unset is byte-identical** (MusicXML and report): on all seven reads against the old base, and on the merged tree against main (Litolff p1-2).
+
+**1. What changed in the file** (`lane_report`'s own counts, the three rules together against unset):
+| read | file changes |
+|---|---|
+| Brahms p1, 19, 25 | ties -2, slurs +6, blue marks +8, words +6 -7 |
+| Brahms p4 | slurs -2, blue +2, words +1 -1 |
+| Brahms p5 | slurs +2, blue +2, words +3 -3 |
+| Brahms p14 | slurs +2 -6, blue +8, words +6 -2 |
+| Litolff p1-2 | blue +6, words +4 -2 |
+| Litolff p3 | slurs +2 -2, blue +5, words +5 -2 |
+| Litolff p7-9 | ties +2, pitches ~1, blue +4, words +2 -2 |
+
+A slur or tie counts twice here, once for each end.
+
+**2. Nothing to ask** from these three.
+
+**3. Judged right->wrong: 0. Right->gone: 0.** Counted bar by bar with `bt.py compare --no-record` on every answered page these reads hold.
+Gained, the three together: 15 slurs (p1 2, p4 1, p14 4, p25 4; Litolff p2 2, p3 2), 2 ties (Brahms p25, Litolff p7), 1 pitch (Litolff p7).
+`judged score` gives the same totals in both arms (Litolff p3 and p1-2, Brahms p14), but it matched **0 arc answers** on these records, so it proves nothing about slurs. The case book holds no slurs (rules.md 6.12) and was not used.
+
+| rule, switch | reads (dry run) | alone, on his bars | written | ink or box |
+|---|---|---|---|---|
+| 1, WHOSE NOTES `OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES` | moves 18 curves: B 9, L 9 | slurs +7 (B 5, L 2), tie +1, pitch +1; right->wrong 0 | blue: "stand at" and "about as near" are two sizes of ours | tips, heads, staff space: ink. A box only cuts a head out of a stroke it is printed in one piece with, or makes the rule abstain |
+| 2, THE PAIR `OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER` | writes 8: B 4, L 4 | slurs +4 (B 2, L 2); right->wrong 0 | blue: "side by side" is a size of ours | tips, heads, places, columns: ink |
+| 3, THE CHANGED SIGN `OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR` | 4, all Brahms p25 (Flute, Clarinet, Horn 481; Horn 490) | slurs +4, tie +1 (his Horn slur had been written as a tie); right->wrong 0 | plain: only his convention decides | places, columns, tip: ink. The sign: its decided owner. A rest between: its box, which can only make the rule abstain |
+
+**How they sit with what is landed.**
+- 2.637 (tie or slur by ink): rule 1 only names the staff; 2.637 still names the kind.
+- 2.672 / 2.697 (a held chord is tied whole or not at all): rule 2 refuses a side whose outer notes keep their place.
+- 2.703 (halves over a system end): rule 3 takes only what 2.703 leaves open because the next note carries a sign.
+- 2.709 (a slur at its beats) and 2.621 (seen, drawn blue): both run at EXPORT and see only what is still refused.
+- None of the probe's dead list is rebuilt: no nearest-note replacement, no tracing through a crossing, no thickness, no splitting of curves.
+
+**Still lost, back to the ledger** (Probe DZ's row numbers): 4, 10, 36, 41, 64 (no rule here fires); 54 (rule 1's size not met); 30, 31 (Bassoon bar 11: one head's ink is not read); 27 (Clarinet 490: the natural is boxed as a sharp).
+Rule 3 looks for the next system on the same page only.
+
+## LANE 2.728: A SLUR IS ONE WHOLE CURVE AND ENDS WHERE ITS INK ENDS (same branch, same stage; all switches OFF, not landed)
+
+**The cause.** A slur breaks where it runs into a hairpin arm, a barline or a staff line; the piece was then written as a curve of its own. And a tip read correctly was given to the neighbouring note.
+**The process lesson.** As above. Also: "inside the longer curve" is not enough to call something a piece of it. Two of the probe's thirteen were a hairpin arm eight spaces away; a piece must lie on the longer curve's own line.
+
+**1. What changed in the file, all seven rules together against unset:**
+| read | file changes |
+|---|---|
+| Brahms p1, 19, 25 | ties +4 -2, slurs +6 -10, blue +16, words +10 -14 |
+| Brahms p4 | slurs +1 -3, blue +2, words +1 -1 |
+| Brahms p5 | slurs +2, blue +2, words +3 -3 |
+| Brahms p14 | slurs +3 -7, blue +10, words +7 -5 |
+| Litolff p1-2 | slurs +1 -3, blue +8, words +5 -2 |
+| Litolff p3 | ties +2, slurs +7 -9, blue +16 -1, words +11 -6 |
+| Litolff p7-9 | ties +2, slurs +2 -6, pitches ~1, blue +7 -1, words +4 -5 |
+
+**2. One real question arose, and Sean answered it (2026-12-29): *"On the second note"*.** It was on the staccato-dot half of rule A. The question:
+*"This short slur comes down just before the note with the staccato dot. Does it end on the second note, or on the third note, the one with the dot?"* Crop: `benchmarks/arc-with-its-neighbours-2726/question_dotted_note.png` (Litolff p3, Violin I; one thin red box, nothing of ours).
+
+**3. Judged right->wrong: 0. Right->gone: 0, the seven together.**
+Gained: **32 slurs, 5 ties, 1 pitch.** Nothing right was lost on any of the twelve pages.
+
+| page | slurs: ours was wrong / not written / only drawn blue | ties |
+|---|---|---|
+| Brahms p1 | 3 / 1 / 4 | 2 |
+| Brahms p4 | 0 / 0 / 1 | |
+| Brahms p14 | 2 / 1 / 2 | |
+| Brahms p25 | 0 / 3 / 1 | 1 |
+| Litolff p1 | 1 / 0 / 0 | |
+| Litolff p2 | 1 / 2 / 0 | |
+| Litolff p3 | 2 / 1 / 4 | 1 |
+| Litolff p7 | | 1, and its pitch |
+| Litolff p9 | 2 / 0 / 1 | |
+
+Brahms p5 and p19 and Litolff p8 did not move. Every bar of p19 is now answered, so no changed curve stands in an unanswered bar there.
+
+| rule, switch | reads (dry run) | alone, on his bars | written | ink or box |
+|---|---|---|---|---|
+| A, THE END `OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER` | B 10, L 13 | slurs +8 (B 1, L 7); right->wrong 0 | plain where the tip stands over a note (his convention); blue for the dot half | tip, bend, columns, dots: ink |
+| B, PIECES `OMR_ARC_IN_PIECES_IS_ONE_CURVE` | 4 joins: B 3, L 1 | slurs +5 (B 4, L 1); right->wrong 0 | blue; plain where a piece joins a curve or tie already written plain | both pieces' lines: ink |
+| C, NEVER ONLY ONE END `OMR_ARC_NEVER_SHARES_ONLY_ONE_END` | 3 become ties; 1 more is a piece once rule A has written its longer slur; all Brahms p1 | ties +2, slurs +2; right->wrong 0 | blue for a tie | both curves, columns, places: ink. The sign: its decided owner |
+| D, SAME OUTER NOTE `OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE` | 2, both Litolff (p3 bar 89, p9 bar 288) | tie +1, slurs +2; right->wrong 0 | blue: one publisher, two cases | places and columns: ink |
+
+**Rule C drops nothing silently.** Of the probe's thirteen: 53, 87, 157 become ties; 171 is refused, because another curve is already that tie (it is the other player's tie, and today's reading of it is right); 79 is filed on the longer slur's own two notes (only with rule A on, which writes that longer slur); 2 and 125 are refused and stay as they are, because Sean said they are his slurs (Brahms p1 bar 18: Violin II *"It is"*,
+Viola *"Yes it is"*); 59 and 127 are refused as a hairpin arm; rows 3 and 25 are not reached, because the longer curve there is written by the old bar-by-bar pairing in EXPORT, outside this lane's fence. None changed is his slur on the corrected truth.
+**Rule C and D follow his newer ruling** (2026-12-29): only a sign that makes the second note different stops a tie. An unread sign makes them abstain.
+**Three nevers were added after scoring** (each has a test on his bar that fails without it).
+- A: never where the end stood between two notes, one of them a tie's, unless that tie has a curve of its own. Brahms p1 Viola 17: his tie and the slur outside it touch and were traced as one curve.
+- A: never where an end stands nearer another staff's note (the binder had already filed that). Brahms p14, run 67: rule 1 moves this curve to its own staff; rule A alone bound it here and lost a right slur.
+- C: never a tie another curve already is. Brahms p1 Flute 12: the upper player's tie would have been given to the lower player's note.
+
+**Row 69 was not a slur of his.** Bars 279-281 are his tie; rule B there now leaves the tie and takes our extra blue curve away.
+
+**His answer against rule A.** The curve in his tile is run 31 of Litolff p3. Unset, the page pass gives up on it; rule A ends it on the second note: his answer. But the tip already stands over that note, so the plain half says so by itself and the dot half was only turning it blue.
+Fixed: where the tip stands over the note before, the dot is not asked and the slur is written plain. Colour only; no end moves. The dot half stays for a tip that has left that note (it now decides two curves on the twelve pages: Litolff p1 run 45, p9 run 124), blue.
+His tile is a judged test (`test_his_short_slur_before_a_staccato_dot_ends_on_the_second_note`). It is not in the `judged_claims` registry: that holds "what is the ink in this box", and has no way to say where a slur ends.
+
+**What it costs: 12 curves right and plain today turn blue under the seven rules**, of 1,168 (counted with `bt.py`'s own scorer, which now also reads the colour of right curves; unset against the seven on the merged tree). Before the fix it was 15. 2.734 adds none.
+
+| plate | slurs | ties | where |
+|---|---|---|---|
+| Brahms | 4 of 268 | 2 of 466 | slurs: p14 Violin 273, 277, Viola 276; p19 Horn 360. Ties: p14 Horn 277; p1 Horn 8 |
+| Litolff | 1 of 83 | 5 of 351 | slur: p2 Bassoons 67. Ties: p3 Oboe 84, Bassoon 90, Horn 83 and 86; p9 Oboe 275 |
+
+Most of them the page pass had refused and the old bar-by-bar pairing happened to write; the rule now writes the same curve as a guess.
+
+**Sizes, all ours, seen on two plates** (staff spaces at the curve): gap 3.5, overlap 1.5, step 1.0, turn 25 degrees, corner 5 degrees, bent 0.3, dot 2.2, next note 2.0, at a column 1.25, on the longer curve's line 0.5, one printed head 2.2.
+
+**Tests.** This lane's own two files: 50 passed. Every arc, tie and slur test file (83): 1,123 passed unset and 1,123 with all seven ON. Registry, flag, reach, capture, claims, scorer, flow-map and index tests: 433 passed. `staged.check`: 255 open, unset and ON, the same as main's own number.
+The wide sets ran one commit before the last never of rule A; the lane's own files ran after it.
+
+**Not done.** Not landed, no switch flipped, the whole fast tier not run (the manager runs it at the shared landing), the case book not used (it has no slurs). `judged score` proves nothing here (0 arc answers matched).
+Rows 3 and 25 need the bar-by-bar pairing in EXPORT, outside this lane's fence. ROADMAP 2.734 is a later section of its own.
+
+**Scored again on the merged tree** (2026-12-29, final code): the seven give 33 slurs, 5 ties, 1 pitch, right->wrong 0, right->gone 0. The one slur more is Litolff p8, from what landed on main in between.
+
+## LANE 2.734 (2026-12-29): A CURVE IS BOUND TO ITS TWO NOTES FIRST AND NAMED AFTERWARDS (STAGED; ADJUDICATE and EXPORT; built OFF)
+
+**The cause.** The binder already named a curve by the place of its two notes and the sign before the second. Three wires were wrong. It asked only one of our two sign readers, so a natural the other had read was "unknown" (Brahms p25 Clarinet 490-491).
+It took a box the detector called a flat for a flat, though its ink is the barline and a curve's tail (Litolff p3 Clarinet 94-95). And EXPORT dropped a tie whose two notes carried two pitch names, though the tie itself says they are one note.
+**The process lesson.** When a step says "unknown", ask first whether another reader already knows. No new reading was needed here: every fact was on the record.
+
+**The rule** (Sean, *"Yes"*, DECISIONS 2026-12-29): two neighbouring notes on one line or space with no changing sign before the second are tied, and the second has the first one's pitch; a sign that makes the second a different note makes the curve a slur.
+Switch `OMR_ARC_BOUND_FIRST_THEN_NAMED`, one code path for this lane's changed-sign, pair and one-end rules and for 2.637's ink judge.
+
+**1. What changed in the file** (`lane_report`, 2.734 alone against unset):
+- Litolff p1-2: ties +4, pitches ~1. Litolff p3: ties +6, slurs -2 (the two open curves at Clarinet 94 are now the ties), pitches ~1, blue +1, words +1 -1.
+- Brahms p1, 19, 25: words -1 (the open curve at Clarinet 490 is now a full slur). Brahms p4, p5, p14 and Litolff p7-9: nothing.
+
+**2. No question for Sean arose.**
+
+**3. Judged right->wrong 0, right->gone 0**, alone and with the seven. How counted: `bt.py compare` on his twelve answered pages.
+- Alone: **5 ties, 2 pitches, 1 slur come right.** Flutes 49 and 50 F6, Horn 103 G3, Clarinet 94-95 C5 and B flat 4; the two pitches are Flute 49 and Horn 103; the slur is Clarinet 490, F natural kept, the D tie under it kept.
+- All eight together: **34 slurs, 10 ties, 3 pitches.** The seven alone give 33, 5, 1 on the same tree; this rule adds 1, 5, 2.
+
+**Ink or box.** The sign: its owner verdict, or its whole shape read from the page's ink (`Q.SIGN_BEFORE_NOTE`): ink. Whether a box is a sign: its ink (`Q.SIGN_BY_ITS_INK`): ink. The curve's ends and the two places: the binder's own, not touched. No size of ours is used, so it is written plain.
+
+**The nevers**, each with a test on a real case.
+- A sign seen and read by neither reader: written blue with both readings, drawn as a slur because a slur changes no note. **No curve on the twelve pages is such a case**, so this is shown only by the test (Clarinet 490 with its reading taken away).
+- The second note is never renamed where a sign's ink stands before it, read or not, unless both signs say the same.
+- Never across a printed clef.
+- Two places read a step apart stay as today. **Flute 356 is therefore untouched**: the trace's version would have tied it with both notes named C6 where his are B5.
+
+**How it sits with landed rules.** 2.252 and 2.611 (a tie carries its accidental) still go first and cover one step name; this covers two. The two-voice path of `_record_tie_spans` is not touched. 2.697's chord rule now hears the second sign reader too.
+**Fence in EXPORT:** `_record_tie_spans` and one new helper `_a_clef_stands_at_either`; none of the functions of lanes 2.544 r2 or 2.736.
+
+**Unset is byte-identical to main** on all seven reads (twelve pages). The final code was replayed again on three of them, the same.
+
+**Tests.** Own file 11 passed. The 84 arc, tie and slur files: 1,135 passed unset and 1,135 with all eight ON. Registry, flag, reach, capture, claims, scorer, flow-map and index tests: 576 passed. `staged.check`: 255 open, unset and ON, main's own number.
+After those sets ran, only rule A's colour changed (above) with its tests; this lane's three files were run again with the index tests: 81 passed.
+
+**Not done.** Not landed, no switch flipped, the fast tier not run (the manager's), the case book not used (it has no curves), no page read again.
