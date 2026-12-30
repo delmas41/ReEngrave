@@ -317,3 +317,14 @@ def test_a_word_known_while_its_page_was_read_is_never_dropped(monkeypatch, fx):
     log, pws = _gather(monkeypatch, fx["sempre"])
     monkeypatch.setattr(PW, "patterns", lambda _c: [])
     assert G.gather_page_word_fills(log, PW.State([pws.page_words_look]), None) == 2
+
+
+def test_one_place_on_a_staff_holds_the_word_that_fits_it_best():
+    """The measured echoes of Brahms p14 bar 281 on the Violas' printed `più p`, and of Litolff p7 bar 217 on the Violas' `sempre più`."""
+    e = lambda staff, box, score: dict(staff=staff, box=box, score=score, cell=8)
+    dim, piu = [e("staff/14/1/9", [5261, 6620, 5408, 6672], 0.657), e("staff/14/1/8", [5271, 6387, 5418, 6439], 0.629)], [e("staff/14/1/9", [5251, 6619, 5376, 6685], 0.948)]
+    PW.only_the_best_word_there([("dim.", dim), ("piu", piu), ("unis.", None)])
+    assert [x["staff"] for x in dim] == ["staff/14/1/8"] and len(piu) == 1
+    a, b = [e("staff/7/0/7", [3035, 2687, 3430, 2769], 0.748)], [e("staff/7/0/7", [3300, 2707, 3435, 2772], 0.9)]
+    PW.only_the_best_word_there([("sempre più", a), ("più", b)])
+    assert len(a) == len(b) == 1

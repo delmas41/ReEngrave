@@ -1055,6 +1055,18 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
     return cands, found, info, lk
 
 
+def only_the_best_word_there(echoes: Sequence[Tuple[str, Optional[List[Dict[str, Any]]]]]) -> None:
+    """Of the words read elsewhere in the system whose ink is found again at ONE place on a staff (`ink_echoes`), only the one that fits it best is kept, the
+    others are taken off their rows (in place). Brahms p14 bar 281: over the printed `più p` of the Violas the Oboes' `dim.` fits 0.66, `più` 0.95. NEVER
+    between a word and a phrase that holds it (`più`, `sempre più`): both are right there."""
+    every = [(fold(w), e) for w, es in echoes for e in es or ()]
+    for w, es in echoes:
+        k = fold(w)
+        if es:
+            es[:] = [e for e in es if not any(k not in o and o not in k and f["staff"] == e["staff"] and overlap(f["box"], e["box"]) > 0.5
+                                              and float(f["score"]) > float(e["score"]) for o, f in every)]
+
+
 def the_words_letters(reads: Sequence[Dict[str, Any]], letters: Sequence[Dict[str, Any]], texts: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """A letter standing inside a word we know stands there (read, or by its shape) is the word's (the p of `poco`, of `più`): a mark the dynamic reader made
     of it, or refused without saying what it is, becomes the word's, and a letter box it made nothing of is filed as the word's. So one such letter no

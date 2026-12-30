@@ -42,7 +42,6 @@ class T(unittest.TestCase):
             self.assertTrue(ink[sh(b)[1]:sh(b)[3], sh(b)[0]:sh(b)[2]].any(), t)          # there is ink on each line
             self.assertFalse(WN.ink_confirms(ech, "staff/6/1/%s" % t, sh(b), floor=WN.COPY_CONFIRM_MIN), t)
 
-    @mock.patch.dict(os.environ, {"OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE": ""})
     def test_printed_piu_kept(self):
         c, ink, staves, rec_of, sh = _case("p7_bar175", 7, 0)
         ech = _echoes(ink, staves, sh(c["piu_box"]), 2, rec_of, 7, 0)
@@ -57,9 +56,6 @@ class T(unittest.TestCase):
             self.assertFalse(WN.copy_confirm_enabled())
             os.environ["OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE"] = "1"          # ROADMAP 2.722: that reader never takes another staff's word unseen
             self.assertTrue(WN.copy_confirm_enabled())
-            line = dict(staff="staff/14/1/9", box=[5261, 6620, 5408, 6672])       # Brahms p14 bar 281, the Violas' printed `piu p`: the Oboes' `dim.` found there at 0.66
-            self.assertFalse(WN.ink_confirms([dict(line, score=0.657)], "staff/14/1/9", [5238, 6615, 5443, 6697], floor=WN.COPY_CONFIRM_MIN))
-            self.assertTrue(WN.ink_confirms([dict(line, score=0.948)], "staff/14/1/9", [5238, 6615, 5443, 6697], floor=WN.COPY_CONFIRM_MIN))
 
     def test_reach_dynamic_words_only_when_all_words_switch_is_off(self):
         # 2.588 r4 landed `OMR_WORD_INK_ECHO_ALL_WORDS` default ON (2026-12-18); with it set to 0 the reach is dynamic words only.

@@ -19830,6 +19830,8 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
 
     n_read = int(info.get("n_read") or 0)
     n_obs = 0
+    _echoed: List[Tuple[str, Any]] = []                    # ROADMAP 2.722: every read word with its echoes, and the words to file once these are weighed
+    _to_file: List[Any] = []
     _echo_state: Dict[str, Any] = {}       # ROADMAP 2.588 r3: the page's ink and staff-line rows, made once
     touched = set()
     for ci, cand in enumerate(candidates):
@@ -19945,9 +19947,18 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                 # letters are no dynamic.
                 _pw_look.held.append((info["held"][ci], _file))
                 log.abstain(g, Q.DIRECTION_WORD, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING, page_readings=[d.text], word_there=d.text, **shared)
+                _echoed.append((d.text, _echoes))
                 continue
-            _file()
+            if _off_the_page:
+                _echoed.append((d.text, _echoes))
+                _to_file.append(_file)
+            else:
+                _file()
             n_obs += 1
+    if _off_the_page:                                      # ROADMAP 2.722: one place on a staff is said to hold one word of the system, the one that fits it best
+        _page_words.only_the_best_word_there(_echoed)
+        for _f in _to_file:
+            _f()
 
     # ⚠️ EVERY CELL ENDS WITH EXACTLY ONE STATE, so `coverage()`'s `abstained`
     # dict is a partition over the page's bars rather than a selection. A bar
