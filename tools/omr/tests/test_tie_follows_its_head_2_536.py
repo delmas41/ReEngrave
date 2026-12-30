@@ -1,10 +1,10 @@
 """ROADMAP 2.536 -- one EXPORT reader of 'tie or slur, and between which heads' (`export._arc_reading`), and step 2's flag
-`OMR_TIE_FOLLOWS_ITS_HEAD` (default OFF): a tie the record decides between two notes of one pitch is written on both notes whichever voice
+`OMR_TIE_FOLLOWS_ITS_HEAD` (default ON since 2026-12-29): a tie the record decides between two notes of one pitch is written on both notes whichever voice
 each is written in.
 
 Rows are the saved records' own (`library/_shared-records/*-20261213-night.record.json`, re-exported on main 2026-12-15):
   * Brahms p1 Flute bar 11 (Sean's bar truth: Ab5 at beat 0.5 TIED): the record's page run ties `glyph/1/0/0/3/10` (Ab5, written in voice 2)
-    to `glyph/1/0/0/3/12` (Ab5, voice 1); with the flag off `_record_tie_spans` refuses it as `tie_ends_in_two_voices` and the file shows nothing.
+    to `glyph/1/0/0/3/12` (Ab5, voice 1); with the flag at 0 `_record_tie_spans` refuses it as `tie_ends_in_two_voices` and the file shows nothing.
   * Litolff p3 Oboes bars 66-69 (`glyph/3/0/1/3/8` Gb5 -> `glyph/3/0/1/4/13` Ab5): the record ties two heads written at two pitches -- a pitch
     misread upstream. NEVER a tie between two pitches: it stays unwritten with the flag on.
 """
@@ -39,7 +39,7 @@ def flag(monkeypatch):
         if on:
             monkeypatch.setenv(SX.TIE_FOLLOWS_HEAD_ENV, "1")
         else:
-            monkeypatch.delenv(SX.TIE_FOLLOWS_HEAD_ENV, raising=False)
+            monkeypatch.setenv(SX.TIE_FOLLOWS_HEAD_ENV, "0")
     return set_
 
 
@@ -86,9 +86,14 @@ def test_on_never_a_tie_with_a_bar_between(flag):
     assert spans == [] and dropped["tie_ends_in_two_voices"] == 1
 
 
-def test_the_flag_reads_off_by_default(flag):
-    flag(False)
-    assert SX.tie_follows_its_head_enabled() is False
+def test_the_flag_reads_on_by_default_and_off_only_by_name(monkeypatch):
+    monkeypatch.delenv(SX.TIE_FOLLOWS_HEAD_ENV, raising=False)
+    assert SX.tie_follows_its_head_enabled() is True
+    monkeypatch.setenv(SX.TIE_FOLLOWS_HEAD_ENV, "")
+    assert SX.tie_follows_its_head_enabled() is True
+    for off in ("0", "false", "no", "off"):
+        monkeypatch.setenv(SX.TIE_FOLLOWS_HEAD_ENV, off)
+        assert SX.tie_follows_its_head_enabled() is False
 
 
 class _Rec:

@@ -64,12 +64,23 @@ class TestTieIntoUnsplitBar(unittest.TestCase):
 
     def test_lower_stream_into_unsplit_bar_still_refused(self):
         # stream 2 is written `<voice>2`, the one-voice bar `<voice>1`: MusicXML pairs a tie within a voice, so it stays unpaired
-        # and the stop keeps its own reading (the carry exists only through a written tie)
-        spans, dropped, counters, stops = _run(2, 0)
+        # and the stop keeps its own reading (the carry exists only through a written tie).
+        # Pinned to the OFF path: since 2026-12-29 `OMR_TIE_FOLLOWS_ITS_HEAD` is ON and such a tie is written (the next test).
+        with mock.patch.dict(os.environ, {SX.TIE_FOLLOWS_HEAD_ENV: "0"}):
+            spans, dropped, counters, stops = _run(2, 0)
         self.assertEqual(spans, [])
         self.assertEqual(dropped["tie_ends_in_two_voices"], 2)
         self.assertEqual(stops, ("F5", "Ab4"))
         self.assertEqual(counters.get("tie_carry_undone_not_written"), 2)
+
+    def test_lower_stream_into_unsplit_bar_written_by_default(self):
+        with mock.patch.dict(os.environ, {}):
+            os.environ.pop(SX.TIE_FOLLOWS_HEAD_ENV, None)
+            spans, dropped, counters, stops = _run(2, 0)
+        self.assertEqual(len(spans), 2)
+        self.assertNotIn("tie_ends_in_two_voices", dropped)
+        self.assertEqual(stops, ("F#5", "A4"))
+        self.assertEqual(counters.get("tie_written_across_two_voices"), 2)
 
     def test_two_unsplit_bars_unchanged(self):
         spans, dropped, _, stops = _run(0, 0)
