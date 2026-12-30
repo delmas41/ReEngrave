@@ -137,7 +137,7 @@ heads are read (`docs/plan-2026-10-28-page-claim-order.md`). `[3.4]`
   a bar holding ONE event under a known meter may take the value that fills
   it; where every other note in the bar is DECIDED and one note is
   narrowed to exactly two values, the bar may choose whichever
-  fills it; and a bar one dot short takes it where other parts print it. A DECIDED note is never moved by the bar. `[4.3]`
+  fills it; and a bar one dot short takes it where other parts print it, DECIDED or not. No other DECIDED note is moved. `[4.3]`
 - **The written value comes from the shape; a tuplet exists only where its
   marking is seen.** A bar that adds up only under an unmarked tuplet
   confirms nothing. `[4.4]`
