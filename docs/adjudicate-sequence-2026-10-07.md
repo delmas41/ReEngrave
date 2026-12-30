@@ -285,3 +285,10 @@ decision added or moved. `page_arc_binding` gains one last step
 reads only that decision's own declared inputs; `held_chord_tie` also runs
 with this switch on and reads the two keys the step leaves on the binding's
 runs (`chord_pair_tie`, `chord_partner`). Unset, neither does anything.
+
+2026-12-29, ROADMAP 2.726 (built OFF, three switches, `arc_with_its_neighbours`):
+no decision added or moved. `page_arc_binding` gains three steps: whose notes
+(right after every run is bound alone), the pair, and the changed sign (both
+after `chord_tie_pair.read_chords`). Its declared inputs gain clef,
+key_signature, slot_index and part_partition, all decided before it and read
+only with the third switch on. Unset, none of the three does anything.

@@ -561,6 +561,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.697: the two pure rules, the page binding's last step and the switch (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, ON since landing run 11, 2026-12-27) for "a chord's two ties are read as
     # a pair": it marks runs of `Q.PAGE_ARC_BINDING` (called from `ownership.adjudicate_page_arc_binding`) and its entries go in `Q.HELD_CHORD_TIE`; files no row of its own.
     "chord_tie_pair.py",
+    # ROADMAP 2.726: three pure slur rules, their page steps and three switches (`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`, `OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER`,
+    # `OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR`, all built OFF): it marks runs of `Q.PAGE_ARC_BINDING` (called from `ownership.adjudicate_page_arc_binding`); files no row of its own.
+    "arc_with_its_neighbours.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",
     # ROADMAP 2.698. A hairpin read as two strokes meeting at a point (switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, ON since landing run 16; it replaces the one-piece
