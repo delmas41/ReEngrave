@@ -1,15 +1,14 @@
 """ROADMAP 2.730 rule 2 -- A STACCATO WEDGE IS NEVER A REST (switch `OMR_STACCATO_WEDGE_IS_NEVER_A_REST`, default OFF). STAGED ADJUDICATE
 (`family_precision.adjudicate_rest_is_not_a_rest`) and EXPORT (`export._place_wedge_staccatos`).
 
-CONVENTION ASSUMED (ours, not put to Sean): an eighth rest has a tail that runs down about two staff spaces. A small mark with no tail
-standing by itself over or under a note is that note's staccato, not a rest. WHAT WOULD FALSIFY IT: a printed rest whose ink stands less than
-two thirds of that tail. NOT CONFIRMED: one publisher shows the case (Breitkopf, four wedges); Litolff's eighth rests all stand 1.75 spaces
-or more and it shows none. So the reading is only ever narrowed: the rest is taken out and the staccato written GUESSED (blue).
+THE RULE is owned by the page fact "A rest is never as small as a staccato wedge" (`docs/page-facts.md`; Sean 2026-12-29, shown Brahms p5
+Contrabass bar 88: *"A stacato! A rest could never be that small."*): a small tailless mark standing at a note is that note's staccato, on
+either side of the stem; never a rest. The NUMBER beside it is ours, measured on two plates (wedges 0.61-0.98 of a staff space, the smallest real
+eighth rest 1.75), so the staccato it adds is still written GUESSED (blue).
 
 NEVER judged by the box (nine real rests are boxed only at their knob): the height is the mark's own stroke ink, the tail included wherever the
 detector's box stopped. NEVER where no stroke ink is read. NEVER a mark standing on no note: the note must stand in its column, the mark clear
-of the head, and at the note's end (head or stem tip). Unlike the first wording ("on the side away from the stem"), the stem's side is allowed:
-Sean's two Brahms tiles of the string bass and cello print the wedge past the stem's tip (CONVENTION ASSUMED, ask with the tile).
+of the head, and at the note's end (head or stem tip).
 """
 from __future__ import annotations
 
@@ -19,7 +18,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 ENV = "OMR_STACCATO_WEDGE_IS_NEVER_A_REST"
 REASON = "rest_is_a_staccato_wedge"
 
-#: two thirds of the two spaces an eighth rest's tail runs (the convention, in the page's own staff spaces)
+#: between the two measured groups (wedges to 0.98, real rests from 1.75), in the page's own staff spaces
 NO_TAIL_UNDER_SP = 4.0 / 3.0
 #: the note's head stands in the mark's column: centres within this of each other (a head is about 1.3 spaces wide)
 COLUMN_SP = 0.8
