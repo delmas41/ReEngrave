@@ -7813,6 +7813,17 @@ def _file_refused_binding(ev: Evidence, entry: Dict[str, Any], b: Dict[str, Any]
                                   if b.get(k) is not None}
 
 
+def _arc_neighbour_reads(ev: Evidence, page: Any) -> Dict[str, Any]:
+    """What ROADMAP 2.726's rule three and 2.728's four rules ask of the page beside the curves and heads (`arc_with_its_neighbours`, `arc_whole_curve`), each read at its own subject."""
+    return {"signs": lambda: ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=page),
+            "clef": lambda staff: ev.verdict(Q.CLEF, subject=staff),
+            "key": lambda staff: ev.verdict(Q.KEY_SIGNATURE, subject=staff),
+            "slot": lambda staff: ev.verdict(Q.SLOT_INDEX, subject=staff),
+            "slots": lambda: ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=page),
+            "part": lambda document: ev.verdict(Q.PART_PARTITION, subject=document),
+            "note_marks": lambda: ev.rows(Q.NOTE_MARK, subject=page)}
+
+
 def _arcs_to_the_staff_of_their_notes(ev: Evidence, page: Any, out: List[Dict[str, Any]], items: Sequence[Tuple[Any, Dict[str, Any]]],
                                       peers: Sequence[Dict[str, Any]], ctx: Optional[Dict[int, Dict[str, Any]]], used: List[str], skip: int) -> None:
     """ROADMAP 2.726 rule ONE (`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`, OFF; the rule, its nevers and ink-or-box are `arc_with_its_neighbours`'): after every run is
@@ -8600,16 +8611,16 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
     if _AWN.pair_enabled():
         _AWN.write_pairs(ev, page, out, items)          # ROADMAP 2.726 rule two (built OFF)
     if _AWN.changed_sign_enabled():
-        _AWN.name_changed_signs(ev, page, out, items)          # ROADMAP 2.726 rule three (built OFF): the kind is settled at EVALUATE
+        _AWN.name_changed_signs(ev, page, out, items, _arc_neighbour_reads(ev, page))          # ROADMAP 2.726 rule three (built OFF): the kind is settled at EVALUATE
     from .. import arc_whole_curve as _AWC          # ROADMAP 2.728, four rules (all built OFF), in this order: whole curves, then their ends, then what stands inside them
     if _AWC.pieces_enabled():
-        _AWC.join_pieces(ev, page, out, items)          # rule B
+        _AWC.join_pieces(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule B
     if _AWC.tip_enabled():
-        _AWC.ends_by_tips(ev, page, out, items)          # rule A
+        _AWC.ends_by_tips(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule A
     if _AWC.one_end_enabled():
-        _AWC.never_only_one_end(ev, page, out, items)          # rule C
+        _AWC.never_only_one_end(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule C
     if _AWC.outer_enabled():
-        _AWC.same_outer_note(ev, page, out, items)          # rule D
+        _AWC.same_outer_note(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule D
     if _AWN.whose_notes_enabled():
         _AWN.finish(out)          # ROADMAP 2.726: what these rules wrote is GUESSED (blue)
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)

@@ -315,10 +315,11 @@ def slur_by_changed_sign(first: Dict[str, Any], second: Dict[str, Any], never_re
 class _Signs:
     """The page's DECIDED signs, keys and clefs, and how a note stands before the curve leaves it."""
 
-    def __init__(self, ev: Any, page: Any):
-        from .record import Outcome, Q, Scope
-        self.ev, self.of = ev, {}
-        for v in ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
+    def __init__(self, reads: Dict[str, Any]):
+        """`reads`: the decision's own reads (`ownership._arc_neighbour_reads`)."""
+        from .record import Outcome
+        self.reads, self.of = reads, {}
+        for v in reads["signs"]():
             if v.outcome is Outcome.DECIDED and isinstance(v.value, str):
                 self.of.setdefault(v.value, set()).add(_ALT.get(str((v.detail or {}).get("alteration"))))
 
@@ -327,15 +328,14 @@ class _Signs:
         got = set().union(*[self.of.get(k, set()) for k in head["keys"]])
         return None if not got else (next(iter(got)) if len(got) == 1 and None not in got else False)
 
-    def decided(self, quantity: str, staff: Any) -> Any:
+    def decided(self, what: str, staff: Any) -> Any:
         from .record import Outcome
-        v = self.ev.verdict(quantity, subject=staff)
+        v = self.reads[what](staff)
         return v.value if v is not None and v.outcome is Outcome.DECIDED else None
 
     def stands(self, head: Dict[str, Any], heads: Sequence[Dict[str, Any]], staff: Any) -> Any:
         """How the note stands: its own sign; else the last sign before it on that line in its bar; else the key's. None = cannot tell."""
         from ..pitch_resolver import _pitch_from_position
-        from .record import Q
         own = self.own(head)
         if own is not None:
             return None if own is False else own
@@ -344,7 +344,7 @@ class _Signs:
             got = self.own(h)
             if got is not None:
                 return None if got is False else got
-        clef, key = self.decided(Q.CLEF, staff), self.decided(Q.KEY_SIGNATURE, staff)
+        clef, key = self.decided("clef", staff), self.decided("key", staff)
         name = _pitch_from_position(int(head["place"]), str(clef)) if clef is not None and head["place"] is not None else None
         return None if not name or not isinstance(key, int) else key_alteration(str(name)[0], key)
 
@@ -362,17 +362,16 @@ def _first_column(heads: Sequence[Dict[str, Any]], after: float) -> List[Dict[st
     return [h for h in right if h is h0 or (h.get("note") and h["note"] == h0.get("note")) or (h["x0"] < h0["x1"] and h["x1"] > h0["x0"])]
 
 
-def name_changed_signs(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any]) -> None:
+def name_changed_signs(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any], reads: Dict[str, Any]) -> None:
     """Rule THREE over a page's binding, after every other rule: a REFUSED run whose first note is named and whose next note, on the same line or space, prints a sign that changes it
     is filed with both notes and left to EVALUATE's sounding rule. A piece that picks the curve up on the next system is filed with the same two notes (one curve, written once)."""
     from . import chord_tie_pair as CTP
     from . import record as R
     from .arc_claim import AWAITS_SOUNDING
-    from .record import Q
     ink = CTP._PageInk(ev, page, out, items)
     if not ink.notes:
         return
-    signs = _Signs(ev, page)
+    signs = _Signs(reads)
     n_staves: Dict[int, Dict[Any, Any]] = {}
 
     def file(e, first, second, why, extra):
@@ -405,12 +404,12 @@ def name_changed_signs(ev: Any, page: Any, out: List[Dict[str, Any]], items: Seq
                 continue          # another note or a rest of the staff stands after it: whether the curve leaves from this player's last note is not read
             if hs.system not in n_staves:
                 nxt = {}
-                for v in ev.verdicts(Q.SLOT_INDEX, scope=R.Scope.SELF_AND_DESCENDANTS, subject=page):
+                for v in reads["slots"]():
                     if v.outcome is R.Outcome.DECIDED and v.subject.system == hs.system + 1:
                         nxt.setdefault(v.value, []).append(v.subject)
                 n_staves[hs.system] = nxt
-            there = n_staves[hs.system].get(signs.decided(Q.SLOT_INDEX, hs)) or []
-            part = signs.decided(Q.PART_PARTITION, R.Subject(R.Kind.DOCUMENT)) or {}
+            there = n_staves[hs.system].get(signs.decided("slot", hs)) or []
+            part = signs.decided("part", R.Subject(R.Kind.DOCUMENT)) or {}
             if len(there) != 1 or part.get("join") != "slot":
                 continue          # the same part's staff on the next system of this page is not named
             home2 = there[0].to_key()
@@ -423,7 +422,7 @@ def name_changed_signs(ev: Any, page: Any, out: List[Dict[str, Any]], items: Seq
             x0 = min(h["x0"] for h in col)
             if any(b[2] < x0 for b in S2["rests"]) or any(b[2] < x0 for k, b in S2["boxes"].items() if k not in seen):
                 continue          # a rest, or a head whose ink is not read, before it
-            if signs.decided(Q.CLEF, hs) is None or signs.decided(Q.CLEF, hs) != signs.decided(Q.CLEF, there[0]):
+            if signs.decided("clef", hs) is None or signs.decided("clef", hs) != signs.decided("clef", there[0]):
                 continue
             same = [h for h in col if h["place"] == first["place"]]
             if len(same) != 1:

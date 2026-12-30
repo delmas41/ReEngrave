@@ -217,14 +217,13 @@ def inner_of_one_end(short: Dict[str, Any], long: Dict[str, Any], never_opposite
 class _Page:
     """The page's curves and columns once (`chord_tie_pair._PageInk`'s reads), and which staccato dot stands at which column."""
 
-    def __init__(self, ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any]):
+    def __init__(self, ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any], reads: Dict[str, Any]):
         from . import chord_tie_pair as CTP
-        from .record import Q
         self.ink, self.pick, self.out = CTP._PageInk(ev, page, out, items), CTP._pick, out
-        self.dots = [[float(v) for v in r.detail["bbox_page_px"]] for r in ev.rows(Q.NOTE_MARK, subject=page)
+        self.dots = [[float(v) for v in r.detail["bbox_page_px"]] for r in reads["note_marks"]()
                      if r.value in ("staccato", "staccatissimo") and (r.detail or {}).get("standing") == "READ" and (r.detail or {}).get("bbox_page_px")] if self.ink.notes else []
         self.memo: Dict[Any, Any] = {}
-        self.ev, self.page, self.signs = ev, page, None
+        self.reads, self.signs = reads, None
 
     def curves(self) -> List[Dict[str, Any]]:
         if not self.ink.notes:
@@ -261,7 +260,7 @@ class _Page:
         if not set(q["keys"]) & self.ink.signed:
             return None
         if self.signs is None:
-            self.signs = _Signs(self.ev, self.page)
+            self.signs = _Signs(self.reads)
         heads = [h for col in c["columns"] for h in col["heads"]]
         own, first = self.signs.own(q), self.signs.stands(p, heads, R.Subject.from_key(c["home"]))
         if own in (None, False) or first is None:
@@ -302,9 +301,9 @@ def _slur_ends(c: Dict[str, Any], P: _Page, tips: bool) -> Optional[Tuple[int, i
     return (a, b) if a is not None and b is not None and a < b else None
 
 
-def join_pieces(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any]) -> None:
+def join_pieces(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any], reads: Dict[str, Any]) -> None:
     """Rule B over a page's binding: both pieces are filed on the first piece's start and the last one's stop, so EXPORT writes them as ONE curve."""
-    P = _Page(ev, page, out, items)
+    P = _Page(ev, page, out, items, reads)
     cs = P.curves()
     nxt: Dict[int, List[Tuple[int, Dict[str, Any]]]] = {}
     for i, a in enumerate(cs):
@@ -376,9 +375,9 @@ def join_pieces(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[A
             blue(q["entry"], RULE_PIECES, WORD_PIECES, ["one slur", "two curves"], "how small the gap and how smooth the turn must be are sizes seen on two plates only")
 
 
-def ends_by_tips(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any]) -> None:
+def ends_by_tips(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any], reads: Dict[str, Any]) -> None:
     """Rule A over a page's binding: every slur, and every refused curve whose two ends are then named."""
-    P = _Page(ev, page, out, items)
+    P = _Page(ev, page, out, items, reads)
     for c in P.curves():
         e = c["entry"]
         if e.get("kind") == "tie" or e.get(PIECES_KEY, {}).get("with") or (e["status"] == "written" and e.get("kind") != "slur") or not c["columns"]:
@@ -402,9 +401,9 @@ def ends_by_tips(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[
             blue(e, RULE_TIP, WORD_TIP, ["the note before", "the dotted note"], "ours, on one publisher: Sean's convention names the second note")
 
 
-def never_only_one_end(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any]) -> None:
+def never_only_one_end(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any], reads: Dict[str, Any]) -> None:
     """Rule C over a page's binding, on every curve's final ends."""
-    P = _Page(ev, page, out, items)
+    P = _Page(ev, page, out, items, reads)
     by_home: Dict[str, List[Dict[str, Any]]] = {}
     for c in P.curves():
         if c["entry"].get("kind") == "tie" and c["entry"]["status"] == "written":
@@ -450,9 +449,9 @@ def never_only_one_end(ev: Any, page: Any, out: List[Dict[str, Any]], items: Seq
                     e["ink_judged_guessed"] = dict(o["entry"]["ink_judged_guessed"])
 
 
-def same_outer_note(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any], never_sign: bool = True) -> None:
+def same_outer_note(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any], reads: Dict[str, Any], never_sign: bool = True) -> None:
     """Rule D over a page's binding: a WRITTEN slur between two neighbouring chords whose outer note on the curve's side is the same becomes a tie, GUESSED."""
-    P = _Page(ev, page, out, items)
+    P = _Page(ev, page, out, items, reads)
     for c in P.curves():
         e = c["entry"]
         if e["status"] != "written" or e.get("kind") != "slur" or e.get(ONE_END_KEY, {}).get("of"):

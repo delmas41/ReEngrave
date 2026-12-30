@@ -143,11 +143,11 @@ def test_sign_never_where_the_first_note_is_not_named(monkeypatch):
     from tools.omr.staged.adjudicators import ownership as OW
     ask = N.name_changed_signs
 
-    def unnamed(ev, page, out, items):
+    def unnamed(ev, page, out, items, reads):
         for e in out:
             if e["ordinal"] == 89:
                 e["left"] = {"unbound": "two_columns_at_end"}
-        return ask(ev, page, out, items)
+        return ask(ev, page, out, items, reads)
     monkeypatch.setattr(N, "name_changed_signs", unnamed)
     assert OW and N.SIGN_KEY not in _runs("sign_horn_p25")[89]
 
