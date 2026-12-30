@@ -1058,10 +1058,11 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
 def word_found_again(echoes: Sequence[Tuple[str, Optional[List[Dict[str, Any]]]]], staff: str, box: Sequence[float]) -> Optional[Tuple[str, List[float]]]:
     """`(word, its own ink's box)` where a word READ on another staff of the system is found again by its ink on `staff` in a box the reader misspelled, at
     the bar for writing a word by its ink (`word_near_miss.ECHO_MIN`) and over at least half the box: the best fit. None where none is. Brahms p14 bar 281,
-    the Violas' `pirep` (printed `più p`): `più` fits 0.95, the Oboes' `dim.` 0.66."""
+    the Violas' `pirep` (printed `più p`): `più` fits 0.95, the Oboes' `dim.` 0.66. Litolff p7 bar 218, the Violas' `pruy`: the end of `sempre più`, 0.80."""
     from . import word_near_miss as WN
     hits = [(float(e["score"]), w, [float(v) for v in e["box"]]) for w, es in echoes for e in es or ()
-            if e["staff"] == staff and float(e["score"]) >= WN.ECHO_MIN and overlap(e["box"], box) > 0.6 and e["box"][2] - e["box"][0] >= 0.5 * (box[2] - box[0])]
+            if e["staff"] == staff and float(e["score"]) >= WN.ECHO_MIN and min(e["box"][3], box[3]) - max(e["box"][1], box[1]) >= 0.5 * min(e["box"][3] - e["box"][1], box[3] - box[1])
+            and min(e["box"][2], box[2]) - max(e["box"][0], box[0]) >= 0.5 * (box[2] - box[0])]
     if not hits:
         return None
     _v, w, b = max(hits)

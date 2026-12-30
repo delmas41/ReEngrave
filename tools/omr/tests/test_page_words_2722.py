@@ -306,6 +306,8 @@ def test_a_guessed_piu_is_written_with_the_dynamic_after_it(monkeypatch):
     assert len(got) == 1
     el = ET.fromstring(SX._direction_xml(got[0][1], got[0][2], ""))
     assert BT.modifier_dynamic(el) == ("piu", "f") and el.find("direction-type/words").get("color") == SX.GUESS_COLOR
+    over = _bar_with([(100.0, "words_guess", g("più")), (120.0, "words", "unis."), (240.0, "dynamics", "p")], box, monkeypatch)       # Brahms p14 bar 281: `unis.` over the staff
+    assert [k for _x, k, _t in over] == ["words_guess", "words"] and json.loads(over[0][2])["dynamics"] == ["p"]
     for other in ([(100.0, "words_guess", g("dolce")), (240.0, "dynamics", "f")], [(100.0, "words_guess", g("più")), (400.0, "dynamics", "f")],
                   [(50.0, "dynamics", "f"), (100.0, "words_guess", g("più"))]):
         assert _bar_with(other, box, monkeypatch) == other
@@ -328,3 +330,5 @@ def test_a_misspelled_box_where_another_staffs_word_is_found_by_its_ink_is_that_
     assert PW.word_found_again([dim], "staff/14/1/9", line) is None                                    # never below the bar for writing a word
     assert PW.word_found_again([piu], "staff/14/1/8", line) is None
     assert PW.word_found_again([piu], "staff/14/1/9", [4700, 6615, 5443, 6697]) is None               # a longer line of type is not that one word
+    semp = ("sempre più", [e([3036, 2707, 3435, 2772], 0.803, "staff/7/0/7")])                         # Litolff p7, the Violas: `sempre` found, `più p` read `pruy`
+    assert PW.word_found_again([semp], "staff/7/0/7", [3302, 2701, 3508, 2781])[0] == "sempre più"

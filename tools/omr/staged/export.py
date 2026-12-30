@@ -9109,12 +9109,13 @@ def _guessed_modifier_with_its_dynamic(rec: Record, sub: str, cell: Cell) -> Non
     boxes = [g.get("box") for g in ((rec.verdict(Q.DIRECTION, sub) or {}).get("detail") or {}).get("guessed_words") or () if g.get("box")]
     entries = sorted(cell.directions)
     for i in range(len(entries) - 2, -1, -1):
-        (x, kind, text), (dx, dkind, dyn) = entries[i], entries[i + 1]
-        if kind != "words_guess" or dkind != "dynamics" or _page_words.fold(json.loads(text)["text"]) != "piu":
+        x, kind, text = entries[i]
+        if kind != "words_guess" or _page_words.fold(json.loads(text)["text"]) != "piu":
             continue
         b = next((b for b in boxes if abs(float(b[0]) - x) <= 1.0), None)
-        if b is not None and dx - b[2] <= b[2] - b[0]:
-            entries[i:i + 2] = [(x, kind, json.dumps({**json.loads(text), "dynamics": [dyn]}, sort_keys=True, ensure_ascii=False))]
+        k = next((k for k in range(i + 1, len(entries)) if entries[k][1] == "dynamics"), None)         # another word may be printed over the staff between them (`unis.`)
+        if b is not None and k is not None and entries[k][0] - b[2] <= b[2] - b[0]:
+            entries[i] = (x, kind, json.dumps({**json.loads(text), "dynamics": [entries.pop(k)[2]]}, sort_keys=True, ensure_ascii=False))
     cell.directions[:] = entries
 
 
