@@ -24,6 +24,7 @@ with the answer.
 """
 from __future__ import annotations
 
+import os
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -47,6 +48,31 @@ MAX_DEPTH = 3      # the count carried up the stem: at most this many heads in
 #: the answers
 LEDGER_1 = "ledger_1"
 FIRST_SPACE = "first_space"
+
+#: ROADMAP 2.727 (built OFF, allow-list): the switch of `line_through_our_head`
+LINE_THROUGH_HEAD_ENV = "OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE"
+
+
+def line_through_the_head_enabled() -> bool:
+    """ROADMAP 2.727: built OFF; an allow-list (1/true/yes/on), everything else is today's reader."""
+    return os.environ.get(LINE_THROUGH_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def line_through_our_head(wit: Sequence[Tuple[str, int, int, str]], ours: int) -> Optional[List[Tuple[str, int, int, str]]]:
+    """ROADMAP 2.727. A note at the edge of the staff is on the ledger line you can see coming out of the middle of ITS head, on both sides,
+    even if the head also touches the staff or the note next to it (Sean 2026-10-04 "yes, a line through the head means it's on the line";
+    the wording is ours). `wit` is what each line does to each head of the stack, (kind, head, place, how); `ours` the asked head's number.
+
+    Asked only where those witnesses contradict each other. Returns the line witnesses alone (the touches set aside), or None = stay silent.
+    NEVER where the line's ends stand at our head's top or bottom (that witness is an "edge_*", not a "through"); NEVER where they are hidden
+    or unsure (`find` is silent before it asks); NEVER on a line through only the head NEXT to ours; NEVER where two lines give different
+    counts."""
+    if not any(w[3] == "through" and w[1] == ours for w in wit):
+        return None
+    lines = [w for w in wit if w[0] == "on"]
+    if len(set(w[2] - 2 * w[1] for w in lines)) != 1:
+        return None
+    return lines
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -963,7 +989,19 @@ def find(B, box, lines, side, sz, given, depth=0) -> Dict[str, Any]:
     if not [w for w in wit if w[3] != "clear_inner"]:
         out["why"] = "head_meets_no_line"
         return out
+    i_t = None                                                     # which head of the stack is the asked one
+    for si, (a, b) in enumerate(segs):
+        if a <= k_mid <= b:
+            i_t = si
+    if i_t is None:
+        i_t = min(range(n), key=lambda s: min(abs(k_mid - segs[s][0]), abs(k_mid - segs[s][1])))
     par = set(w[0] for w in wit)
+    if len(par) > 1 and line_through_the_head_enabled():           # ROADMAP 2.727
+        seen = line_through_our_head(wit, i_t)
+        if seen is not None:
+            out["set_aside"] = sorted(set(w[3] for w in wit if w not in seen))
+            wit = seen
+            par = {"on"}
     if len(par) > 1:
         out["why"] = "witnesses_disagree:" + "+".join(sorted(set(w[3] for w in wit)))
         return out
@@ -979,12 +1017,6 @@ def find(B, box, lines, side, sz, given, depth=0) -> Dict[str, Any]:
                 continue
             out["why"] = "witnesses_disagree_in_count"
             return out
-    i_t = None
-    for si, (a, b) in enumerate(segs):
-        if a <= k_mid <= b:
-            i_t = si
-    if i_t is None:
-        i_t = min(range(n), key=lambda s: min(abs(k_mid - segs[s][0]), abs(k_mid - segs[s][1])))
     q = qs[i_t]
     if q < 0:
         out["why"] = "our_head_is_inside_the_staff"
@@ -994,7 +1026,8 @@ def find(B, box, lines, side, sz, given, depth=0) -> Dict[str, Any]:
         if qs[0] - q_in < 3:
             out["why"] = "carried_head_nearer_than_a_fourth"
             return out
-    out.update(ok=True, q=q, how="%s_%d_of_%d_anchor_%s" % (par_, i_t, n, anc[3]), anchor=anc[3])
+    out.update(ok=True, q=q, how="%s_%d_of_%d_anchor_%s" % (par_, i_t, n, anc[3]) + ("_touch_set_aside" if out.get("set_aside") else ""),
+               anchor=anc[3])
     return out
 
 
