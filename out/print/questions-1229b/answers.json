@@ -174,5 +174,16 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "lane 2.730"
+ },
+ {
+  "n": 17,
+  "date": "2026-12-29",
+  "tile": "slip_bassoon84.png",
+  "asked": "Is the upper note under the red tie A natural or A-flat?",
+  "sean": "A natural",
+  "means": "A natural; the recorded bar is corrected",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe EB"
  }
 ]
