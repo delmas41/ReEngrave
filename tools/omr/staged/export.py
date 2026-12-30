@@ -1609,6 +1609,19 @@ def _event_marks(ev: Dict[str, Any]) -> set:
     return keys
 
 
+def _transpose_in(run: Any, clef: Optional[str]) -> Optional[Tuple[int, int, int]]:
+    """ROADMAP 2.740: the `<transpose>` block in force under `clef` on this staff (2.671's one block where the staff reads one way)."""
+    return run.transposition_by_clef.get(clef, run.transposition) if run.transposition_by_clef else run.transposition
+
+
+def _clef_after_xml(ev: Dict[str, Any], divisions: int) -> str:
+    """The mid-bar `<attributes>` for a clef printed after `ev` (ROADMAP 2.593 r7); with it the transposition that changes there (2.740)."""
+    attrs = _legacy._mxl_attributes_block(ev["clef_after"], None, None, divisions, "      ", include_divisions=False)
+    if ev.get("transpose_after") is not None:
+        attrs = _insert_part_transpose(attrs, "      ", ev["transpose_after"])
+    return attrs
+
+
 def mark_clef_after(events: Sequence[Dict[str, Any]], mid: Optional[Tuple[str, List[str]]]) -> bool:
     """ROADMAP 2.593 r7: put a mid-bar clef change on the LAST event (in the bar's time order) holding a mark whose ink stands left of the clef's
     ink (`ev["clef_after"]`); both renderers write the clef right after that event. False where no written event holds such a mark."""
@@ -1793,6 +1806,8 @@ class StaffRun:
     #: staff's line (None = a key stands there that was not read); `key_mark_from_bar`: bar -> "unread" (red "key?") | "guessed" (blue)
     key_from_bar: Dict[int, Optional[int]] = field(default_factory=dict)
     key_mark_from_bar: Dict[int, str] = field(default_factory=dict)
+    #: ROADMAP 2.740 (`OMR_OLD_HORN_NOTATION`): clef -> `<transpose>` block where one staff reads differently by clef (None: one block)
+    transposition_by_clef: Optional[Dict[str, Tuple[int, int, int]]] = None
     #: This staff's own page geometry, read for the arc merge. ⚠️ BOTH ARE
     #: PER STAFF AND NOT PER PAGE: a part spans systems, and the staff it is
     #: printed on in system 0 is not the same object as the one in system 1.
@@ -1969,6 +1984,18 @@ def part_transposition_of(rec: Any, staff_key: str) -> Tuple[Optional[Tuple[int,
         note = (v.get("value") or {}).get("note") if v.get("reason") in _PT.NOTED else None
         return _PT.written_block(v.get("value")), ("NOTE:" + str(note) if note else None)
     return None, (v.get("reason") if v.get("reason") in _PT.MARKED else None)
+
+
+def part_transposition_by_clef(rec: Any, staff_key: str) -> Tuple[Optional[Tuple[int, int, int]], Optional[Dict[str, Tuple[int, int, int]]]]:
+    """ROADMAP 2.740: `(block, {clef: block})` for a staff read in the old horn notation -- ALWAYS a block, "as written" as `(0, 0, 0)`, so
+    a part that was writing an octave stops there; `(None, None)` for every other staff."""
+    v = rec.verdict(Q.PART_TRANSPOSITION, staff_key)
+    val = (v or {}).get("value") if (v or {}).get("outcome") == "decided" else None
+    if not val or not val.get("old_notation"):
+        return None, None
+    by = val.get("by_clef")
+    return ((int(val["diatonic"]), int(val["chromatic"]), int(val["octave_change"])),
+            {str(k): tuple(int(x) for x in b) for k, b in by.items()} if by else None)
 
 
 def part_transposition_words(reason: str) -> Tuple[str, str]:
@@ -2197,6 +2224,9 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         run.key_filled = key_filled(rec, key)
         if part_transposition_enabled():
             run.transposition, run.transposition_mark = part_transposition_of(rec, key)    # ROADMAP 2.671 (unset: never read)
+            _old_block, _old_by_clef = part_transposition_by_clef(rec, key)          # ROADMAP 2.740 (no verdict carries it with its switch unset)
+            if _old_block is not None:
+                run.transposition, run.transposition_by_clef = _old_block, _old_by_clef
         run.meter = rec.value(Q.METER, f"system/{run.page}/{run.system}")
         name = rec.value(Q.PART_NAME, key)
         run.name = name if isinstance(name, str) else None
@@ -10572,15 +10602,15 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             changed = (clef_here != prev["clef"] or key != prev["key"]
                        or meter != prev["time"]
                        or condensed != prev.get("condensed", False)
-                       or run.transposition != prev.get("transpose"))       # ROADMAP 2.671 (None on every run with the switch unset)
+                       or _transpose_in(run, clef_here) != prev.get("transpose"))   # ROADMAP 2.671 (None on every run with the switch unset)
             if first or changed:
                 attrs = _legacy._mxl_attributes_block(
                     clef_here, key, meter, divisions, "      ",
                     include_divisions=first)
                 if condensed:
                     attrs = _insert_transpose(attrs, "      ")
-                elif run.transposition is not None:
-                    attrs = _insert_part_transpose(attrs, "      ", run.transposition)     # ROADMAP 2.671
+                elif _transpose_in(run, clef_here) is not None:
+                    attrs = _insert_part_transpose(attrs, "      ", _transpose_in(run, clef_here))     # ROADMAP 2.671 / 2.740
                     counters["part_transpositions_written"] += 1
                 if clef_here != prev["clef"] and clef_mid_at_bar_start(run, i) and "<clef>" in attrs:
                     # ROADMAP 2.593 r10: a mid-bar clef whose place among the bar's marks cannot be written: at the bar's start, in blue
@@ -10597,8 +10627,8 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                 lines.append(attrs)
                 prev = {"clef": clef_here, "key": key, "time": meter,
                        "condensed": condensed}
-                if run.transposition is not None:
-                    prev["transpose"] = run.transposition                   # ROADMAP 2.671
+                if _transpose_in(run, clef_here) is not None:
+                    prev["transpose"] = _transpose_in(run, clef_here)       # ROADMAP 2.671 / 2.740
                 first = False
                 # ⚠️ ROADMAP 2.8, and it is INSIDE the branch that actually
                 # emits: `_mxl_attributes_block` writes `<time>` only for a
@@ -10685,6 +10715,10 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                     counters["measure_rests_sized_by_a_carried_meter"] += (
                         1 if meter is None else 0)
             _clef_mid_events = events if (_clef_mid and events and mark_clef_after(events, _clef_mid)) else None     # ROADMAP 2.593 r7
+            if _clef_mid_events is not None and run.transposition_by_clef:          # ROADMAP 2.740: the reading changes with the clef
+                for _ev in _clef_mid_events:
+                    if _ev.get("clef_after"):
+                        _ev["transpose_after"] = run.transposition_by_clef.get(_ev["clef_after"])
             # ⚠️⚠️ ROADMAP 2.8, AND IT IS DECIDED BEFORE ANYTHING IS WRITTEN.
             # A held-out bar takes `_mxl_empty_measure`, which writes the
             # bar's directions itself — so the test cannot sit after the
@@ -11234,6 +11268,8 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                         _column_bar_close(_witness_sink, run, i)
             if _clef_mid_events is not None and any(e.get("clef_after_written") for e in _clef_mid_events):
                 prev["clef"] = _clef_mid[0]           # ROADMAP 2.593 r7: written after its marks in this bar; the next bar needs no clef of its own
+                if run.transposition_by_clef and run.transposition_by_clef.get(_clef_mid[0]) is not None:
+                    prev["transpose"] = run.transposition_by_clef[_clef_mid[0]]     # ROADMAP 2.740
                 counters["clefs_written_at_their_ink"] += 1
             lines.extend(_bl_right)
             _file_bar(run, i, lines, _bar_line0, pid)
@@ -14784,7 +14820,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             # with the file it is judging.
             units += _event_units(ev, divisions)
             if ev.get("clef_after"):
-                out.append(_legacy._mxl_attributes_block(ev["clef_after"], None, None, divisions, "      ", include_divisions=False)); ev["clef_after_written"] = True   # ROADMAP 2.593 r7
+                out.append(_clef_after_xml(ev, divisions)); ev["clef_after_written"] = True   # ROADMAP 2.593 r7
             continue
         heads = ev.get("noteheads") or []
         if ev.get("unread_mate_beside"):
@@ -15075,7 +15111,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 out.append(_legacy._mxl_wedge(_number, _kind, "      "))
         if ev.get("clef_after"):
             # ROADMAP 2.593 r7: the clef change printed after this event's ink -- the notes before keep the old clef, those after take the new
-            out.append(_legacy._mxl_attributes_block(ev["clef_after"], None, None, divisions, "      ", include_divisions=False)); ev["clef_after_written"] = True
+            out.append(_clef_after_xml(ev, divisions)); ev["clef_after_written"] = True
     if _FILED is not None and _FILED.stamping():        # ROADMAP 2.656 r2: each note carries its mark's key until its bar is closed (`_part_xml` takes it off)
         if not _ME.stamp_notes(out, _glyphs_of_events(events)):
             _FILED.problem("notes_and_marks_do_not_line_up")

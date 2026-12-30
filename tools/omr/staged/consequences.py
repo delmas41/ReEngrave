@@ -3212,11 +3212,13 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
         named_of[st] = nv.value if nv.outcome is Outcome.DECIDED else {"pitch": None, "why": nv.reason, "label": (nv.detail or {}).get("label")}
     shared = any(_condensed(log, st, used) for st in staves) or any(_label_is_shared(n.get("label")) for n in named_of.values())
 
-    def base(st: Subject):
+    def base(st: Subject, as_clef: Optional[str] = None, as_inside: Optional[Sequence[Optional[str]]] = None):
         mates = [((m.page or 0, m.system or 0), m.to_key(), n) for m, n in named_of.items() if m != st]
         clef = _standing_decided(log, Q.CLEF, st, used)
         kw = _standing_decided(log, Q.KEY_SIGNATURE, st, used)
         inside = [k for _x, k, _r in _clef_changes(log, st)]
+        if as_clef is not None:                 # ROADMAP 2.740: the printed pitch alone, asked as a staff in one clef
+            clef, inside = as_clef, list(as_inside or ())
         return PT.decide_staff(named=named_of.get(st), instrument=_instrument_of_staff(log, st, used), clef=clef if isinstance(clef, str) else None,
                                here=(st.page or 0, st.system or 0), mates=mates, key_written=kw if isinstance(kw, int) else None,
                                system_concert=_system_concert_key(log, st, used), shared=shared, clefs_inside=inside)
@@ -3242,6 +3244,17 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
             value = {"instrument": row[0], "pitch": row[1], "register": row[2], "diatonic": iv["diatonic"], "chromatic": iv["chromatic"],
                      "octave_change": iv["octave_change"], "source": detail.get("source"), "octave": outcome, "reading": chosen,
                      "note": rdetail.get("note_words") or ("octave by default" if outcome == "octave_by_default" else None)}
+    if PT.old_notation_enabled() and _instrument_of_staff(log, subject, used) == "Horn":
+        # ROADMAP 2.740 (`OMR_OLD_HORN_NOTATION`, default OFF): horns of the classical and romantic periods (Sean 2026-12-29)
+        ident = log.rows(Q.DOCUMENT_IDENTITY, R.DOCUMENT)
+        d = (ident[-1].detail or {}) if ident else {}
+        by = PT.old_notation_by(d.get("composer"), d.get("publisher"), d.get("publisher_year"))
+        clef = _standing_decided(log, Q.CLEF, subject, used)
+        if by is not None and isinstance(clef, str):
+            used.append(ident[-1].id)
+            inside = [k for _x, k, _r in _clef_changes(log, subject)]
+            value, reason, detail = PT.apply_old_notation(value, reason, detail, clef=clef, clefs_inside=inside,
+                                                          named=base(subject, "treble", ()), by=by)
     basis = tuple(dict.fromkeys(used))
     v = Verdict(id=log._next_id("vrd"), subject=subject, quantity=Q.PART_TRANSPOSITION,
                 outcome=Outcome.DECIDED if value is not None else Outcome.ABSTAINED, value=value,

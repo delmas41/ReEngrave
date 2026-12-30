@@ -50,6 +50,9 @@ Pure: no record, no file. The switch predicate lives here so every stage asks on
 """
 from __future__ import annotations
 
+import functools
+import glob
+import json
 import os
 import re
 import unicodedata
@@ -61,6 +64,119 @@ ENV = "OMR_PART_TRANSPOSITION_FROM_ITS_NAME"
 def enabled() -> bool:
     """`OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default ON, landed 2026-12-26 (landing run 10): ON unless set to 0, false, no or off; unset and empty are ON."""
     return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+# ── ROADMAP 2.740: horns in the old notation (switch `OMR_OLD_HORN_NOTATION`, default OFF) ─────────────────────────────────────
+#: THE RULE, as Sean said it (2026-12-29; DECISIONS, page-facts "A horn in bass clef"): "Treble clef sounds an octave lower in this era -
+#: bass clef for C horns sound as written"; for the horn in F, bass clef before 1900 is written a fourth below where it sounds;
+#: "Use traditional (old) horn engraving rules with all composers from the classical period" -- "Classical and romantic"; for the rest the
+#: YEAR OF ENGRAVING decides.
+#: OURS (not his): another crook keeps the same difference between its two clefs -- bass clef an octave above its treble-clef reading.
+#: NEVER for a composer whose period is not on file as classical or romantic AND whose engraving year is unknown or 1900 or later; never
+#: from the instrument's name alone; never changes a treble-clef reading 2.671 already writes; never guesses a period (the dossier's
+#: `composer_period`, else absent); never a horn whose pitch word is "alto" in bass clef, never a horn "in B flat" with no alto/basso
+#: word (its treble octave is not ruled), never a staff holding a clef whose kind was not read, or a clef other than treble or bass.
+#: WHERE EACH VALUE IS READ: the pitch is READ TEXT (the staff's margin label, as 2.671); the clef in force is the INK-read clef
+#: (`Q.CLEF`, and each clef printed inside the staff, `Q.CLAIMED_AREA`); period and year are CATALOG/DOSSIER facts, not read off the page.
+OLD_ENV = "OMR_OLD_HORN_NOTATION"
+OLD_REASON = "old_horn_notation"
+OLD_PERIODS = ("classical", "romantic")
+SEAN_OLD = "Sean 2026-12-29 (old horn notation)"
+OURS_OLD_NOTE = "old horn notation, bass clef taken an octave above its treble-clef reading"
+_SEAN_CROOKS = ("C", "F")
+DOSSIER_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "data", "dossiers")
+#: the 2.671 abstentions a treble-clef horn in C may be filled from (nothing was written there)
+_FILLABLE = frozenset({"no_octave_fits_the_range", "both_octaves_fit_no_default", "range_entry_not_filled"})
+
+
+def old_notation_enabled() -> bool:
+    """`OMR_OLD_HORN_NOTATION`, default OFF (allow-list: 1, true, yes, on)."""
+    return os.environ.get(OLD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+@functools.lru_cache(maxsize=None)
+def composer_period(composer: Optional[str], directory: str = DOSSIER_DIR) -> Optional[str]:
+    """The period a dossier files for exactly this composer string (`composer_period.period`), or None: no dossier of his carries one, or
+    two disagree. Never inferred from a name, a date or a title."""
+    if not composer:
+        return None
+    found = set()
+    for path in sorted(glob.glob(os.path.join(directory, "*.json"))):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                d = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if d.get("composer") == composer and isinstance(d.get("composer_period"), dict):
+            found.add(d["composer_period"].get("period"))
+    return found.pop() if len(found) == 1 else None
+
+
+def engraving_year(publisher: Optional[str], year: Any) -> Optional[int]:
+    """The year the catalog gives this plate, or None. The catalog keeps the first four figures that look like a year, so a PLATE NUMBER
+    can stand there ("... plate Part. B. 1688"): believed only where it is printed before the word "plate". (As lane 2.724.)"""
+    y = str(year or "").strip()
+    if not re.fullmatch(r"\d{4}", y):
+        return None
+    before_plate = re.split(r"\bplates?\b", str(publisher or ""), maxsplit=1, flags=re.I)[0]
+    return int(y) if re.search(r"\b%s\b" % y, before_plate) else None
+
+
+def old_notation_by(composer: Optional[str], publisher: Optional[str], year: Any,
+                    directory: str = DOSSIER_DIR) -> Optional[str]:
+    """What puts this score in the old notation -- `"composer_is_romantic"`, `"engraved_1880"` -- or None (not known to be: held as today).
+    The composer's period decides first; the year of engraving is for the rest (Sean 2026-12-29)."""
+    period = composer_period(composer, directory)
+    if period in OLD_PERIODS:
+        return "composer_is_" + period
+    y = engraving_year(publisher, year)
+    return "engraved_%d" % y if y is not None and y < 1900 else None
+
+
+def old_rows(pitch: Optional[str], register: Optional[str]) -> Dict[str, Tuple[int, int, int]]:
+    """`{clef: (diatonic, chromatic, octave_change)}` for a horn in the old notation; a clef missing from it is not ruled (held).
+    Treble: the crook's own written row; the unworded "in C" is Sean's "an octave lower". Bass: the same an octave up."""
+    out: Dict[str, Tuple[int, int, int]] = {}
+    row = INTERVALS.get(("Horn", pitch, register, "treble", None))
+    if row is not None and row["status"] == OPEN and pitch == "C" and register is None:
+        row = _w(0, 0, -1)
+    if row is None or row["status"] != WRITTEN:
+        return out
+    out["treble"] = (row["diatonic"], row["chromatic"], row["octave_change"])
+    if register != "alto":
+        d, c, o = out["treble"]
+        o += 1
+        if o == 1 and c < 0:                 # "a fifth down, an octave up" is said as a fourth up
+            d, c, o = d + 7, c + 12, 0
+        out["bass"] = (d, c, o)
+    return out
+
+
+def apply_old_notation(value: Optional[Dict[str, Any]], reason: str, detail: Dict[str, Any], *, clef: Optional[str],
+                       clefs_inside: Sequence[Optional[str]], named: Tuple[Optional[Dict[str, Any]], str, Dict[str, Any]],
+                       by: str) -> Tuple[Optional[Dict[str, Any]], str, Dict[str, Any]]:
+    """The old notation applied to 2.671's answer for ONE horn staff. `value, reason, detail`: what 2.671 decided. `named`: `decide_staff`
+    for the same staff asked as a treble staff with no clef change inside, which settles the printed pitch (every name and key check).
+    `by`: `old_notation_by`'s word. Returns 2.671's answer unchanged wherever the rule does not reach."""
+    same = (value, reason, detail)
+    pv, pr, pd = named
+    if pv is None and pr != OPEN:
+        return same
+    pitch, register = pd.get("pitch"), pd.get("register")
+    rows = old_rows(pitch, register)
+    kinds = [clef] + list(clefs_inside)
+    if any(k not in rows for k in kinds):
+        return same
+    mixed = any(k != clef for k in clefs_inside)
+    if not mixed and clef == "treble" and (value is not None or reason not in _FILLABLE or pitch != "C"):
+        return same                           # a treble-clef reading 2.671 writes is never changed here
+    d, c, o = rows[clef]
+    ours = "bass" in kinds and pitch not in _SEAN_CROOKS
+    out = {"instrument": "Horn", "pitch": pitch, "register": register, "diatonic": d, "chromatic": c, "octave_change": o,
+           "source": SEAN_OLD, "note": OURS_OLD_NOTE if ours else None, "old_notation": True,
+           "by_clef": {k: list(rows[k]) for k in sorted(set(kinds))} if mixed else None}
+    det = dict(detail, pitch=pitch, register=register, old_notation_by=by, was=reason)
+    return out, OLD_REASON, det
 
 
 # ── the interval table: DATA, one place ────────────────────────────────────────────────────────────────────────────────────────────
@@ -421,7 +537,7 @@ MARKED = frozenset({"name_and_key_signature_disagree", "a_pitch_is_printed_here_
                     "interval_no_row", "interval_no_row_for_this_clef", "no_octave_fits_the_range", "both_octaves_fit_no_default",
                     "range_entry_not_filled"})
 #: the decided reasons that carry a NOTE at the part (a labelled default: "nothing uncertain is written unmarked")
-NOTED = frozenset({"octave_by_default", "octave_turned_by_range"})
+NOTED = frozenset({"octave_by_default", "octave_turned_by_range", OLD_REASON})
 #: the families whose own key signature is a witness (horns and trumpets print none by convention; timpani is a tuning)
 KEY_WITNESS_FAMILY = "woodwind"
 
