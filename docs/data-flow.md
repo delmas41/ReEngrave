@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 457 flag predicates; 34 record calls this map cannot resolve.
+Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 458 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -136,7 +136,7 @@ The clef-key-meter block at the start of each staff, claimed as one area.
 The oval of a note; the line or space it sits on is the pitch.
 
 - **found from**: box, box+ink, ink, record
-- **readers** (GATHER): `gather.py:gather_notehead_positions` [box+ink] runs; `gather.py:gather_head_place_second_look` [ink] runs; `gather.py:_notehead_positions` [box+ink] runs; `gather.py:_file_place` [box+ink] runs; `gather.py:_refuse_place` [box+ink] runs; `gather.py:gather_notehead_recentre` [box+ink] runs; `gather.py:gather_head_line_cut` [box+ink] runs; `gather.py:gather_notehead_ink` [box+ink] runs; `gather.py:gather_head_ink` [box+ink] runs; `gather.py:gather_head_oval` [box+ink] runs; `gather.py:gather_stacked_head_fit` [box+ink] runs; `gather.py:gather_narrow_box_shape` [box+ink] runs; `gather.py:gather_notehead_letter_ink` [box+ink] runs; `gather.py:gather_notehead_stem_cross_ink` [box+ink] runs; `gather.py:gather_head_stem_reach` [box+ink] runs; `gather.py:_file_mark_groups` [record] runs; `page_heads.py:file_one_claims` [ink] runs; `gather.py:gather_lowconf_rescue` [box] runs; `gather.py:_lowconf_rescue_witnesses` [record] runs; `gather.py:gather_detector_views` [box] runs; `gather.py:gather_dyad_head_rescue` [box] runs; `gather.py:gather_chord_heads_at_step` [box+ink] runs; `gather.py:gather_stem_end_heads` [box] runs; `gather.py:_stem_end_head_ink` [ink] runs; `gather.py:gather_chord_head_rings` [box+ink] runs; `gather.py:gather_page_own_hollow_heads` [box+ink] runs; `page_sizes.py:gather_page_sizes` [ink] runs; `page_sizes.py:file_document` [record] runs; `gather.py:gather_second_hollow` [box] OFF by default; `gather.py:gather_half_note_heads_along_stem` [ink] runs; `far_chord_stem_walk.py:gather_far_chord_stem_walk` [ink] runs; `gather.py:gather_ownership_evidence` [box+ink] runs; `gather.py:_gather_owner_candidates` [box+ink] runs
+- **readers** (GATHER): `gather.py:gather_notehead_positions` [box+ink] runs; `gather.py:gather_head_place_second_look` [ink] runs; `gather.py:_notehead_positions` [box+ink] runs; `gather.py:_file_place` [box+ink] runs; `gather.py:_refuse_place` [box+ink] runs; `gather.py:gather_notehead_recentre` [box+ink] runs; `gather.py:gather_head_line_cut` [box+ink] runs; `gather.py:gather_notehead_ink` [box+ink] runs; `gather.py:gather_head_ink` [box+ink] runs; `gather.py:gather_head_oval` [box+ink] runs; `gather.py:gather_stacked_head_fit` [box+ink] runs; `gather.py:gather_narrow_box_shape` [box+ink] runs; `gather.py:gather_notehead_letter_ink` [box+ink] runs; `gather.py:gather_notehead_stem_cross_ink` [box+ink] runs; `gather.py:gather_head_stem_reach` [box+ink] runs; `gather.py:_file_mark_groups` [record] runs; `page_heads.py:file_one_claims` [ink] runs; `gather.py:gather_lowconf_rescue` [box] runs; `gather.py:_lowconf_rescue_witnesses` [record] runs; `gather.py:gather_detector_views` [box] runs; `gather.py:gather_dyad_head_rescue` [box] runs; `gather.py:_lone_note_second_look` [ink] runs; `gather.py:gather_chord_heads_at_step` [box+ink] runs; `gather.py:gather_stem_end_heads` [box] runs; `gather.py:_stem_end_head_ink` [ink] runs; `gather.py:gather_chord_head_rings` [box+ink] runs; `gather.py:gather_page_own_hollow_heads` [box+ink] runs; `page_sizes.py:gather_page_sizes` [ink] runs; `page_sizes.py:file_document` [record] runs; `gather.py:gather_second_hollow` [box] OFF by default; `gather.py:gather_half_note_heads_along_stem` [ink] runs; `far_chord_stem_walk.py:gather_far_chord_stem_walk` [ink] runs; `gather.py:gather_ownership_evidence` [box+ink] runs; `gather.py:_gather_owner_candidates` [box+ink] runs
 - **claims**: `head` (stroke-owner tier 3 of 8, claim order 9 of 13 (head)) OWNS its ink (a later box on it is refused); filed by `page_heads.py:file_one_claims`
 - **hands on** (facts): `cell_staff_space`, `event`, `far_chord_stem_walk`, `glyph_band_distance`, `glyph_owner`, `half_note_head_place`, `half_note_heads_along_stem`, `head_ink`, `head_line_cut`, `head_oval`, `head_place_second_look`, `head_stem_reach`, `hollow_head_picture_finds`, `mark_group`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_staff_position_ink`, `notehead_stem_cross_ink`, `onset_column`, `page_size`, `second_hollow` (ONLY-BEHIND-AN-OFF-FLAG), `stacked_head_fit`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`, `glyph_box`, `glyph_conf`
@@ -148,7 +148,7 @@ The oval of a note; the line or space it sits on is the pitch.
 - **read by EXPORT** (37): `export.py:_arc_follows_guess_index`, `export.py:_file_dropped_heads`, `export.py:_fold_far_positions`, `export.py:_fold_has_printed_accidental`, `export.py:_half_note_heads_decided`, `export.py:_half_note_heads_seen_again`, `export.py:_half_note_heads_seen_again.stands`, `export.py:_head_own_extent` +29 more
 - **read by tools** (6): `bar_length.py:bar_length`, `chord_tie_pair.py:_PageInk.staff_of`, `head_extent.py:refused_as_head`, `ink_owner.py:ask`, `not_dropped.py:same_mark_boxes`, `seen_not_written.py:_unwritten_marks`
 - **written** (declared): one `<note>` per head: plain when READ, blue when GUESSED; a bar it cannot read is marked red and nothing is invented.
-- **flags on its readers' paths** (as the code resolves them today): `dyad_head_rescue.step_enabled()=ON`, `far_chord_stem_walk.enabled()=ON`, `gather.stems_from_strokes_retires_scans()=OFF`, `half_note_heads_along_stem.enabled()=ON`, `head_place_ink.enabled()=ON`, `own_ink (None by default)`, `page_own_hollow_heads.enabled()=ON`, `page_pass.ledger_enabled()=ON`, `second_hollow.enabled()=OFF`, `stacked_upper.enabled()=ON`, `stem_end_heads.chord_rings_enabled()=ON`, `stem_end_heads.ink_enabled()=ON`
+- **flags on its readers' paths** (as the code resolves them today): `dyad_head_rescue.step_enabled()=ON`, `far_chord_stem_walk.enabled()=ON`, `gather.stems_from_strokes_retires_scans()=OFF`, `half_note_heads_along_stem.enabled()=ON`, `head_place_ink.enabled()=ON`, `page_own_hollow_heads.enabled()=ON`, `page_pass.ledger_enabled()=ON`, `second_hollow.enabled()=OFF`, `stacked_upper.enabled()=ON`, `stem_end_heads.chord_rings_enabled()=ON`, `stem_end_heads.ink_enabled()=ON`
 - **old readers beside it** (declared; running derived): `gather.py:cluster_marks` still runs; `page_marks.py:link` still runs
 - **open gaps** (3):
   - STARVED: `second_hollow` is read and every row that would file it is behind an off flag: gather.py:gather_second_hollow (called only from gather.py:gather where if detector is not None and _SH.enabled() is False by default)
@@ -1175,7 +1175,7 @@ Which edition and movement this is; scanned or engraved.
 
 ### `glyph_box` (Q.GLYPH_BOX) -- LIVE
 
-- `glyph_box` filed by: GATHER `arc_strip.py:gather_arc_strip`, GATHER `gather.py:gather_detections`, GATHER `gather.py:gather_lowconf_rescue`, GATHER `gather.py:gather_wedge_rescue`, GATHER `gather.py:gather_detector_views`, GATHER `gather.py:gather_stem_end_heads`, GATHER `gather.py:gather_dyad_head_rescue`, GATHER `gather.py:gather_chord_heads_at_step`, GATHER `gather.py:gather_chord_head_rings`, GATHER `gather.py:gather_page_own_hollow_heads`, GATHER `gather.py:gather_letter_look`
+- `glyph_box` filed by: GATHER `arc_strip.py:gather_arc_strip`, GATHER `gather.py:gather_detections`, GATHER `gather.py:gather_lowconf_rescue`, GATHER `gather.py:gather_wedge_rescue`, GATHER `gather.py:gather_detector_views`, GATHER `gather.py:gather_stem_end_heads`, GATHER `gather.py:_lone_note_second_look`, GATHER `gather.py:gather_dyad_head_rescue`, GATHER `gather.py:gather_chord_heads_at_step`, GATHER `gather.py:gather_chord_head_rings`, GATHER `gather.py:gather_page_own_hollow_heads`, GATHER `gather.py:gather_letter_look`
 - `glyph_box` filed OFF by default: `gather.py:gather_second_hollow` (called only from gather.py:gather where if detector is not None and _SH.enabled() is False by default)
 - `glyph_box` filed outside the pipeline by `review/human_evidence.py` (a human's review)
 - `glyph_box` abstained by (not a producer): `arc_strip.py:gather_arc_strip.refuse`, `gather.py:_lowconf_rescue_witnesses`, `gather.py:_stem_end_head_ink`, `gather.py:gather_chord_head_rings`, `gather.py:gather_chord_heads_at_step`, `gather.py:gather_detections`, `gather.py:gather_detector_views`, `gather.py:gather_dyad_head_rescue`, `gather.py:gather_letter_look`, `gather.py:gather_lowconf_rescue`, `gather.py:gather_page_own_hollow_heads`, `gather.py:gather_stem_end_heads`, `gather.py:gather_wedge_rescue`
@@ -1186,12 +1186,12 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_box` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `inferences.py:_events_with_x`, `inferences.py:_simultaneous_heads`
 - `glyph_box` read by EXPORT: `export.py:_attach_unplaced`, `export.py:_bar_has_other_head_or_rest_box`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:_detector_view_census`, `export.py:_file_dropped_heads`, `export.py:_head_own_extent`, `export.py:_head_touches_a_letter_or_whole_rest`, `export.py:_notehead_page_boxes`, `export.py:_other_mark_boxes`, `export.py:_page_own_heads`, `export.py:_page_own_hollow_census`, `export.py:_place_notes`, `export.py:_rest_box_is_the_found_rest_or_the_next_staffs`, `export.py:_rest_twin_in_bar`, `export.py:_settle_folded_pitches`, `export.py:_step_rule_heads`, `export.py:coverage`, `export_unison.py:arc_side`
 - `glyph_box` read by tools: `chord_tie_pair.py:_PageInk.staff_of`, `ink_owner.py:_mark_claims`, `not_dropped.py:_boxes_on_claim_ink`, `seen_not_written.py:_unwritten_marks`, `seen_not_written.py:file_marks`, `trace.py:empty_claims`, `trace.py:population_of`
-- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:_sign_height_of`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_staccato_on_its_own`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stem_value.py:_one_stem_per_head`, `adjudicators/stem_value.py:_stem_of_a_second`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`, `export.py:_system_end_note_ink`
+- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_letter_is_a_note`, `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:_sign_height_of`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_staccato_on_its_own`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stem_value.py:_one_stem_per_head`, `adjudicators/stem_value.py:_stem_of_a_second`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`, `export.py:_system_end_note_ink`
 - `glyph_box` belongs to: `--mark notehead`, `--mark arc`, `--mark hairpin`, `--mark dynamic`, `--mark box`
 
 ### `glyph_conf` (Q.GLYPH_CONF) -- LIVE
 
-- `glyph_conf` filed by: GATHER `arc_strip.py:gather_arc_strip`, GATHER `gather.py:gather_detections`, GATHER `gather.py:gather_lowconf_rescue`, GATHER `gather.py:gather_wedge_rescue`, GATHER `gather.py:gather_detector_views`, GATHER `gather.py:gather_stem_end_heads`, GATHER `gather.py:gather_dyad_head_rescue`, GATHER `gather.py:gather_chord_heads_at_step`, GATHER `gather.py:gather_chord_head_rings`, GATHER `gather.py:gather_page_own_hollow_heads`, GATHER `gather.py:gather_letter_look`
+- `glyph_conf` filed by: GATHER `arc_strip.py:gather_arc_strip`, GATHER `gather.py:gather_detections`, GATHER `gather.py:gather_lowconf_rescue`, GATHER `gather.py:gather_wedge_rescue`, GATHER `gather.py:gather_detector_views`, GATHER `gather.py:gather_stem_end_heads`, GATHER `gather.py:_lone_note_second_look`, GATHER `gather.py:gather_dyad_head_rescue`, GATHER `gather.py:gather_chord_heads_at_step`, GATHER `gather.py:gather_chord_head_rings`, GATHER `gather.py:gather_page_own_hollow_heads`, GATHER `gather.py:gather_letter_look`
 - `glyph_conf` filed OFF by default: `gather.py:gather_second_hollow` (called only from gather.py:gather where if detector is not None and _SH.enabled() is False by default)
 - `glyph_conf` declared in `wants` (not a read): `adjudicate_glyph_owner`, `adjudicate_notehead_is_not_a_notehead`
 - `glyph_conf` read by ADJUDICATE: `adjudicators/claimed_by.py:_confs`, `adjudicators/head_on_mark.py:read`, `adjudicators/notehead_precision.py:_unladdered`
@@ -1226,7 +1226,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_strokes` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_box_strokes`, `inferences.py:_ink_runs_past_the_crop`
 - `glyph_strokes` read by EXPORT: `export.py:_draw_seen_not_joined`, `export.py:_rest_block_strokes`, `export.py:_unattached_dot_fate`
 - `glyph_strokes` read by tools: `ink_owner.py:_mark_claims`, `ink_owner.py:ask`, `ink_owner.py:head_read_sets_aside`, `ink_owner.py:stems_standing_on_the_head`, `not_dropped.py:_page_strokes_of`
-- `glyph_strokes` read only OFF by default: `adjudicators/notehead_precision.py:_solid_head_on_its_stem_kept`, `adjudicators/rhythm.py:_staccato_page_ink`
+- `glyph_strokes` read only OFF by default: `adjudicators/family_precision.py:_letter_is_a_note`, `adjudicators/notehead_precision.py:_solid_head_on_its_stem_kept`, `adjudicators/rhythm.py:_staccato_page_ink`
 - `glyph_strokes` belongs to: `--mark ink`
 
 ### `group_symbol` (Q.GROUP_SYMBOL) -- LIVE
@@ -1618,22 +1618,23 @@ Which edition and movement this is; scanned or engraved.
 ### `note_stem` (Q.NOTE_STEM) -- LIVE
 
 - `note_stem` filed by: GATHER `note_stems.py:file_page`
-- `note_stem` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_stem_direction`, `adjudicate_unison_voices`
+- `note_stem` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_dynamic_is_not_a_dynamic`, `adjudicate_stem_direction`, `adjudicate_unison_voices`
 - `note_stem` read by ADJUDICATE: `adjudicators/rhythm.py:_page_stems`
+- `note_stem` read only OFF by default: `adjudicators/family_precision.py:_letter_is_a_note`
 - `note_stem` belongs to: `--mark stem`
 
 ### `note_stem_at` (Q.NOTE_STEM_AT) -- LIVE
 
 - `note_stem_at` filed by: GATHER `note_stems.py:file_page`
 - `note_stem_at` abstained by (not a producer): `note_stems.py:file_page`
-- `note_stem_at` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_duration`, `adjudicate_head_stem`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_direction`, `adjudicate_unison_voices`
+- `note_stem_at` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_duration`, `adjudicate_dynamic_is_not_a_dynamic`, `adjudicate_head_stem`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_direction`, `adjudicate_unison_voices`
 - `note_stem_at` read by ADJUDICATE: `adjudicators/family_precision.py:_box_on_a_note_stem`, `adjudicators/notehead_precision.py:_box_on_the_beam_at_a_stems_end`, `adjudicators/rhythm.py:_page_stems`, `adjudicators/stem_value.py:_head_stem_from_the_note_stem`
-- `note_stem_at` read only OFF by default: `adjudicators/notehead_precision.py:_solid_head_on_its_stem_kept`
+- `note_stem_at` read only OFF by default: `adjudicators/family_precision.py:_letter_is_a_note`, `adjudicators/notehead_precision.py:_solid_head_on_its_stem_kept`
 - `note_stem_at` belongs to: `--mark stem`
 
 ### `notehead_class` (Q.NOTEHEAD_CLASS) -- LIVE
 
-- `notehead_class` filed by: GATHER `gather.py:gather_detections`, GATHER `gather.py:gather_lowconf_rescue`, GATHER `gather.py:gather_detector_views`, GATHER `gather.py:gather_stem_end_heads`, GATHER `gather.py:gather_dyad_head_rescue`, GATHER `gather.py:gather_chord_heads_at_step`, GATHER `gather.py:gather_chord_head_rings`, GATHER `gather.py:gather_page_own_hollow_heads`
+- `notehead_class` filed by: GATHER `gather.py:gather_detections`, GATHER `gather.py:gather_lowconf_rescue`, GATHER `gather.py:gather_detector_views`, GATHER `gather.py:gather_stem_end_heads`, GATHER `gather.py:_lone_note_second_look`, GATHER `gather.py:gather_dyad_head_rescue`, GATHER `gather.py:gather_chord_heads_at_step`, GATHER `gather.py:gather_chord_head_rings`, GATHER `gather.py:gather_page_own_hollow_heads`
 - `notehead_class` filed OFF by default: `gather.py:gather_second_hollow` (called only from gather.py:gather where if detector is not None and _SH.enabled() is False by default)
 - `notehead_class` filed outside the pipeline by `review/human_evidence.py` (a human's review)
 - `notehead_class` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_event`, `adjudicate_head_stem`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_head_contact`, `adjudicate_tuplet`, `adjudicate_unison_voices`
@@ -1679,7 +1680,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_is_not_a_notehead` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_real_refusal_in_bar`, `inferences.py:_refusal_left_in_bar`
 - `notehead_is_not_a_notehead` read by EXPORT: `export.py:_half_note_heads_seen_again.stands`, `export.py:_head_steps`, `export.py:_is_read_head`, `export.py:_kept_by_ledger_ink_heads`, `export.py:_one_head_boxed_twice_by_pictures`, `export.py:_place_notes`, `export.py:_refused_head_stays_silent`, `export.py:claim_guess_of`
 - `notehead_is_not_a_notehead` read by tools: `head_extent.py:refused_as_head`, `ink_owner.py:ask`, `not_dropped.py:same_mark_boxes`, `seen_not_written.py:_unwritten_marks`
-- `notehead_is_not_a_notehead` read only OFF by default: `adjudicators/stem_value.py:_one_stem_per_head`, `adjudicators/stem_value.py:_stem_of_a_second`
+- `notehead_is_not_a_notehead` read only OFF by default: `adjudicators/family_precision.py:_letter_is_a_note`, `adjudicators/stem_value.py:_one_stem_per_head`, `adjudicators/stem_value.py:_stem_of_a_second`
 - `notehead_is_not_a_notehead` belongs to: `--mark notehead`
 
 ### `notehead_letter_ink` (Q.NOTEHEAD_LETTER_INK) -- LIVE

@@ -2644,13 +2644,46 @@ def adjudicate_arc_is_not_an_arc(ev: Evidence) -> Ruling:
     return Ruling(value=False, reason="arc", used=used, detail=detail)
 
 
+def _letter_is_a_note(ev: Evidence, detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.737 rule 1, the letter's side (switch `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`, default OFF: None, nothing read): a head and a letter cannot both
+    own one ink. Brahms p1 Horn bar 8: an f was boxed over a head, its stem and its flag; the head is a note, so the f is not a letter. Asked only of a
+    black head of the letter's own cell already DECIDED a head whose ink touches a stem; `box_own_ink.letter_ink_is_a_notes` holds the rule, by ink."""
+    from .. import box_own_ink as _BOI
+    if not _BOI.own_ink_enabled():
+        return None
+    mine = ev.rows(Q.GLYPH_STROKES)
+    letter_ink = (mine[-1].detail or {}).get("page_ink") if mine else None
+    if not letter_ink:
+        return None
+    cell = ev.subject.at(Kind.CELL)
+    for hb in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        if hb.subject == ev.subject or not str(hb.value[0]).startswith("noteheadBlack"):
+            continue
+        v = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=hb.subject)
+        if v is None or v.value is not False:
+            continue
+        gs, at = ev.rows(Q.GLYPH_STROKES, subject=hb.subject), ev.rows(Q.NOTE_STEM_AT, subject=hb.subject)
+        ids = {j.get("stem") for j in ((at[-1].detail or {}).get("joins") or ()) if j.get("by") == "touch"} if at else set()
+        if not gs or not ids:
+            continue
+        stems = [r for r in ev.rows(Q.NOTE_STEM, subject=ev.subject.at(Kind.PAGE)) if r.value in ids]
+        got = _BOI.letter_ink_is_a_notes(letter_ink, (gs[-1].detail or {}).get("page_ink") or (),
+                                         [s for r in stems for s in ((r.detail or {}).get("page_strokes") or ())])
+        if got is not None:
+            r = Ruling(value=True, reason="claimed_by:earlier_mark", used=(mine[-1].id, gs[-1].id, at[-1].id) + tuple(r.id for r in stems) + (v.id,),
+                       detail={**detail, "letter_is_a_note": dict(got, head=hb.subject.to_key())})
+            return _margins.attach(r, margin=got["share"] - _BOI.LETTER_IS_A_NOTE_SHARE, axis="ink_share_held",
+                                   unit="fraction of the letter's own ink that is the note's", band=None, would_choose=(True,))
+    return None
+
+
 @decision(
     quantity=Q.DYNAMIC_IS_NOT_A_DYNAMIC,
     composed_from=(Q.STROKE_OWNER, Q.GLYPH_BOX, Q.DYNAMIC_LETTER, Q.HUMAN_BOX_VERDICT,
-                   Q.GLYPH_BAND_DISTANCE, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
+                   Q.GLYPH_BAND_DISTANCE, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.NOTE_STEM, Q.NOTE_STEM_AT),
     scope=Kind.GLYPH,
     wants=(Q.STROKE_OWNER, Q.GLYPH_BOX, Q.DYNAMIC_LETTER, Q.HUMAN_BOX_VERDICT,
-           Q.GLYPH_BAND_DISTANCE, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
+           Q.GLYPH_BAND_DISTANCE, Q.GLYPH_STROKES, Q.CLAIMED_AREA, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.NOTE_STEM, Q.NOTE_STEM_AT),
     subjects_from=Q.DYNAMIC_LETTER,
     reasons=_human_only_reasons(Q.DYNAMIC_IS_NOT_A_DYNAMIC)
     + INK_CONSULT_REASONS,
@@ -2674,6 +2707,9 @@ def adjudicate_dynamic_is_not_a_dynamic(ev: Evidence) -> Ruling:
     gate = _ink_owner_gate_more(ev, "dynamic", detail)         # ROADMAP 2.383 (OMR_INK_GATE_MORE_DECIDERS): the one gate, by ink
     if gate is not None:
         return gate
+    note = _letter_is_a_note(ev, detail)                       # ROADMAP 2.737 rule 1 (OMR_BOX_KEEPS_ONLY_ITS_OWN_INK, default OFF)
+    if note is not None:
+        return note
     return Ruling(value=False, reason="dynamic", used=used, detail=detail)
 
 

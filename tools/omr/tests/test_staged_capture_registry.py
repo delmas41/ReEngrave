@@ -79,6 +79,7 @@ class TestTheShapeQuestion(unittest.TestCase):
             "gather_dyad_head_rescue": "RESCUE_STEM_HEAD",      # db4a49c9c
             "gather_arc_strip": "DETECTOR",                     # 5f04ff4fb
             "gather_chord_heads_at_step": "RESCUE_STEM_HEAD",   # c339a36b7
+            "_lone_note_second_look": "RESCUE_STEM_HEAD",       # 2.737 rule 2 (switch OFF)
             "gather_chord_head_rings": "RESCUE_STEM_HEAD",      # 19908b258
             "gather_page_own_hollow_heads": "RESCUE_STEM_HEAD",  # a84a080b4
         }

@@ -150,9 +150,9 @@ def test_never_a_beams_end_nor_a_flags_own_ink():
 
 
 def test_never_inside_a_clef(monkeypatch):
-    """A G clef's body beside its upright passes the ink test (Brahms p4): the clef's box still refuses it."""
-    f = FIX["clef_p4"]
-    b = page("clef_p4")
+    """A G clef's body beside its upright passes the ink test (Brahms p14, staff 14/1/4): the clef's box still refuses it."""
+    f = FIX["clef_p14"]
+    b = page("clef_p14")
     assert BOI.solid_head_on_its_stem(b, f["place"], f["sp"])["head"]
     x0, y0, x1, y1 = f["clef"]
     clef = det(["clefG", x0, y0, x1 - x0, y1 - y0, 0.95, "clef"])
@@ -167,3 +167,140 @@ def test_a_refusal_says_where_and_what_the_ink_showed():
     r = FIX["rest_p1"]
     got = BOI.refusal_place(page("rest_p1"), r["place"], r["sp"])
     assert not got["solid_head_on_a_stem"] and got["solid_head_why"]
+
+
+def _sweep(name):
+    """How many places all over the mark's own ink the test calls a head: a look may offer a candidate at any of them."""
+    f, b = FIX[name], page(name)
+    (x0, y0, x1, y1), sp = f["place"], f["sp"]
+    return sum(BOI.solid_head_on_its_stem(b, [x - 0.6 * sp, y - 0.5 * sp, x + 0.6 * sp, y + 0.5 * sp], sp)["head"]
+               for x in np.arange(x0, x1 + 1, 0.2 * sp) for y in np.arange(y0, y1 + 1, 0.2 * sp))
+
+
+@pytest.mark.parametrize("name", ["flag_root", "filled_natural", "beam_end"])
+def test_never_a_flags_root_a_filled_natural_or_a_beams_end_even_where_a_look_offers_a_candidate(name, monkeypatch):
+    """Real pixels: Brahms p5 `5/0/8/2`, Litolff p7 `7/0/2/9`, Litolff p3 at [2793, 6133]. SEEN FAILING with the two nevers taken out."""
+    assert _sweep(name) == 0
+    monkeypatch.setattr(BOI, "HEIGHT_SPACES", (0.75, 1.5))
+    if name == "beam_end":
+        assert _sweep(name) == 0                                                 # the stem's other end has its head: enough by itself
+    monkeypatch.setattr(BOI, "_other_end_has_its_head", lambda *_a: False)
+    assert _sweep(name) > 0
+
+
+class _LetterEv:
+    """One boxed letter and the black head beside it, as filed: rows by (quantity, subject)."""
+
+    def __init__(self, f, head_verdict):
+        from tools.omr.staged import record as R
+        key = lambda k: R.glyph(*(int(v) for v in k.split("/")[1:]))
+        self.subject, self.head, self.f, self.v = key(f["letter"]), key(f["head"]), f, head_verdict
+
+    def rows(self, q, scope=None, subject=None):
+        from tools.omr.staged.record import Q
+        f, s = self.f, subject or self.subject
+        if q == Q.GLYPH_STROKES:
+            return [NS(id="s", detail={"page_ink": f["head_ink" if s == self.head else "letter_ink"]})]
+        if q == Q.GLYPH_BOX:
+            return [NS(id="b", subject=self.head, value=["noteheadBlackOnLine", 0, 0, 1, 1])]
+        if q == Q.NOTE_STEM_AT:
+            return [NS(id="a", detail={"joins": f["joins"]})]
+        if q == Q.NOTE_STEM:
+            return [NS(id="n%s" % k, value=int(k), detail={"page_strokes": v}) for k, v in f["stems"].items()]
+        raise AssertionError(q)
+
+    def verdict(self, _q, subject=None):
+        return None if self.v is None else NS(id="v", value=self.v)
+
+
+@pytest.mark.parametrize("i,is_note", [(0, True), (1, False), (2, False), (3, False)])
+def test_a_letter_most_of_whose_ink_is_a_note_is_that_note(i, is_note, monkeypatch):
+    """The false f over Brahms p1 Horn bar 8 (0.63 of its ink is the note's head and stem) goes; the three real pages' next-highest letters stay."""
+    from tools.omr.staged.adjudicators import family_precision as FP
+    f = FIX["letters"][i]
+    monkeypatch.setenv(BOI.OWN_INK_ENV, "0")
+    assert FP._letter_is_a_note(_LetterEv(f, False), {}) is None                 # SEEN FAILING
+    monkeypatch.setenv(BOI.OWN_INK_ENV, "1")
+    got = FP._letter_is_a_note(_LetterEv(f, False), {})
+    assert (got is not None) == is_note
+    if is_note:
+        assert got.value is True and got.reason == "claimed_by:earlier_mark"
+    for head_verdict in (True, None):                                            # NEVER where the head was refused or not decided
+        assert FP._letter_is_a_note(_LetterEv(f, head_verdict), {}) is None
+
+
+def test_a_stem_left_alone_because_a_box_owns_it_is_named(monkeypatch):
+    """Rule 4.2: the stem the look skips is filed with whose box it is and what stands at its ends; the stem rule 1 frees is not in the list."""
+    call = next(c for c in FIX["v2_356"]["calls"] if c["fn"] == "lone")
+    stems, ex, sp = [det(v) for v in call["st"]], [det(v) for v in call["ex"]], 2.0 * call["grid"][1]
+    ink = cell_ink("v2_356", call, monkeypatch, True)
+    freed = [s for s in stems if ink.stem(s)]
+    assert freed and not [s for s, _o in SEH.stems_another_mark_owns(stems, ex, sp, ink) if s in freed]
+    monkeypatch.setattr(BOI.CellInk, "stem", lambda *_a: None)                   # nothing freed: the same stem is now named
+    named = SEH.stems_another_mark_owns(stems, ex, sp, ink)
+    assert [s for s, _o in named if s in freed]
+    s, owner = next((s, o) for s, o in named if s in freed)
+    d = ink.skipped(s, owner)
+    assert owner.startswith("rest") and d["owned_by"] == owner and d["solid_head_on_a_stem"] and not d["its_head_is_boxed"] and len(d["bbox_page_px"]) == 4
+
+
+# ---- rule 2 (switch `OMR_LONE_NOTE_SECOND_LOOK`, default OFF): a note alone on its stem gets the second look a chord's second note gets
+
+def test_rule_2s_switch_is_off_unless_asked(monkeypatch):
+    monkeypatch.delenv(BOI.LONE_NOTE_ENV, raising=False)
+    assert not BOI.lone_note_enabled()
+    for v in ("", "0", "off", "2"):
+        monkeypatch.setenv(BOI.LONE_NOTE_ENV, v)
+        assert not BOI.lone_note_enabled()
+    monkeypatch.setenv(BOI.LONE_NOTE_ENV, "on")
+    assert BOI.lone_note_enabled()
+
+
+def _second_look(name, call, places, monkeypatch, on, extra=()):
+    """GATHER's own step over the candidates the chord look refused for want of a mate, at page `places`; what it files and what it still refuses."""
+    from tools.omr.staged import gather as G
+    from tools.omr.staged import record as R
+    monkeypatch.setenv(BOI.LONE_NOTE_ENV, "1" if on else "0")
+    f = FIX[name]
+    c = NS(page_index=0, staff_index=0, measure_index=0, bbox_page_px=f["bbox"], upscale_factor=f["up"])
+    existing = [det(v) for v in call["ex"]] + list(extra)
+    pws = NS(page=NS(binary=page(name)))
+    lone_ink = BOI.cell_ink(pws, c, call["grid"], existing, on=BOI.lone_note_enabled())
+    refused = [{"det": Det("noteheadBlackOnLine", *(int(round(v)) for v in ((p[0] - f["bbox"][0]) * f["up"], (p[1] - f["bbox"][1]) * f["up"],
+                                                                         (p[2] - p[0]) * f["up"], (p[3] - p[1]) * f["up"])), 0.18, "notehead"),
+                "why": "no_stem_through_a_boxed_head", "score": 0.18} for p in places]
+    if lone_ink is None:
+        return [], refused
+    log, dets = R.Log(), {"cell/0/0/0/0": existing}
+    left = G._lone_note_second_look(log, [c], {0: (0, 0)}, dets, c, call["grid"], lone_ink, refused, lambda *_a: None)
+    return [o for o in log._obs.values() if o.quantity == R.Q.GLYPH_BOX], left
+
+
+def _lone_call(name):
+    return next(c for c in FIX[name]["calls"] if c["fn"] == "lone")
+
+
+def test_viola_367_a_note_alone_on_its_stem_is_read(monkeypatch):
+    call, head = _lone_call("va_367"), FIX["va_367"]["head"]
+    got, left = _second_look("va_367", call, [head], monkeypatch, False)
+    assert got == [] and len(left) == 1                                          # SEEN FAILING: refused, "no stem through a boxed head"
+    got, left = _second_look("va_367", call, [head], monkeypatch, True)
+    assert len(got) == 1 and left == []
+    d = got[0].detail
+    assert d["source"] == "dyad_head_rescue" and d["read_as"] == "lone_note_on_its_stem"          # so ADJUDICATE writes it GUESSED
+    assert d["stem_side"] == "right" and abs(d["y_center_page"] - (head[1] + head[3]) / 2.0) < 6
+    # a second candidate on the same head is not a second note
+    got, left = _second_look("va_367", call, [head, head], monkeypatch, True)
+    assert len(got) == 1 and left[0]["lone_look"] == "a_head_already_boxed_there"
+
+
+def test_the_lone_look_never_reads_a_stem_that_has_its_head_and_says_what_it_tested(monkeypatch):
+    call, f = _lone_call("va_367"), FIX["va_367"]
+    x0, y0, x1, y1 = f["head"]
+    up, (bx, by) = f["up"], f["bbox"][:2]
+    mate = Det("noteheadBlackOnLine", int((x0 - bx) * up), int((y0 + 40 - by) * up), int((x1 - x0) * up), int((y1 - y0) * up), 0.9, "notehead")
+    got, left = _second_look("va_367", call, [f["head"]], monkeypatch, True, extra=[mate])
+    assert got == [] and left[0]["lone_look"] in ("its_stem_has_a_boxed_head", "a_head_already_boxed_there")
+    h = y1 - y0
+    got, left = _second_look("va_367", call, [[x0, y0 - 3 * h, x1, y1 - 3 * h]], monkeypatch, True)          # up the stem: its flag
+    assert got == [] and left[0]["lone_look"] not in ("solid_on_a_stem", None)

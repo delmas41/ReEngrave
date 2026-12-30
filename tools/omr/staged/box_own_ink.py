@@ -18,9 +18,9 @@ it, their height and width. READ FROM A BOX: only where to look (`place`), and t
 CONVENTION ASSUMED: a solid mark about a space tall and a head wide, against an upright stroke that runs on past it, is a notehead (page-facts: a stem
 always sticks out past its notes at one end). WHAT WOULD FALSIFY IT: a tile of a mark passed here that Sean calls a flag's thick end, a hook, a piece of a
 rest or a letter. NOT CONFIRMED beyond the two plates; the numbers are ours.
-KNOWN LIMIT: the ink test alone is not proof. Asked at every place along every boxed sign, flag and beam of the twelve truth pages it also passes a flag's
-thick root at the stem's tip, a filled-in natural or sharp and a few beam ends. No look offered a candidate there, so nothing was written; the looks' own
-later tests are what stands between such a place and a note.
+NEVER, however a look came to offer a candidate there: a flag's thick root, the bar of a filled-in natural or sharp, a beam's end. A head is a full space
+tall and those are thinner (`HEIGHT_SPACES`); and a stem always sticks out past its notes at one end (page-facts), so a solid at the stem's very end is no
+head where the other end already carries one (`_other_end_has_its_head`: what stops two beams run together).
 """
 from __future__ import annotations
 
@@ -40,7 +40,9 @@ STEM_MAX_LENGTH_SPACES = 10.0
 ROW_SOLID_SHARE = 0.85
 ROW_FROM_SPACES, ROW_TO_SPACES = 0.25, 0.95
 #: the solid is a head tall (rows, the lines it stands on or between included) and a head wide (spaces)
-HEIGHT_SPACES = (0.75, 1.5)
+#: NEVER a flag's root, the bar of a filled-in natural or sharp, or a beam's end: each is thinner than a space, a head fills one. Ours, twelve truth
+#: pages: the eight lost heads 1.03-1.24, the written ones 0.93 and more but for one in a hundred; every place that fooled the test 0.77-0.92
+HEIGHT_SPACES = (0.95, 1.5)
 WIDTH_SPACES = (0.95, 1.6)          # a beam's end runs on past a head's width: seven of the twelve pages' beam ends stop at 1.63-1.9
 
 
@@ -51,6 +53,15 @@ NO_NOTE_INSIDE = ("clef", "timeSig", "brace", "bracket")
 def own_ink_enabled() -> bool:
     """`OMR_BOX_KEEPS_ONLY_ITS_OWN_INK` (ROADMAP 2.737 rule 1), default OFF: only 1/true/yes/on turns it on."""
     return os.environ.get(OWN_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: ROADMAP 2.737 rule 2
+LONE_NOTE_ENV = "OMR_LONE_NOTE_SECOND_LOOK"
+
+
+def lone_note_enabled() -> bool:
+    """`OMR_LONE_NOTE_SECOND_LOOK` (ROADMAP 2.737 rule 2), default OFF: only 1/true/yes/on turns it on."""
+    return os.environ.get(LONE_NOTE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def _upright(b: Any, x0: int, x1: int, rows: Sequence[int], sp: float) -> List[Tuple[int, int, int]]:
@@ -80,11 +91,27 @@ def solid_head_on_its_stem(page_binary: Any, place: Sequence[float], space_px: f
         cols = _upright(b, max(0, int(edge - 0.45 * sp)), min(W - 1, int(edge + 0.45 * sp)), rows, sp)
         for x, a, z in sorted(cols, key=lambda c: c[1] - c[2]):
             got = _solid_beside(b, x, a, z, side, cy, sp)
+            if got["head"] and _other_end_has_its_head(b, got, sp):
+                got = dict(got, head=False, why="the_stems_other_end_has_its_head")
             if got["head"]:
                 return got
             if near is None or got.get("rank", 0) > near.get("rank", 0):
                 near = got
     return near or {"head": False, "why": "no_stem"}
+
+
+def _other_end_has_its_head(b: Any, got: Dict[str, Any], sp: float) -> bool:
+    """The solid `got` stands at the very end of its stem and a solid head stands at the other end, on the side the convention puts it (bottom end: left
+    of the stem; top end: right): the stem would stick out past its notes at neither end, so `got` is what hangs at the stem's tip."""
+    x, a, z = got["stem"]
+    top, bot = got["box"][1], got["box"][3]
+    if top - a < 0.6 * sp:
+        side, cy = "left", z - 0.5 * sp
+    elif z + 1 - bot < 0.6 * sp:
+        side, cy = "right", a + 0.5 * sp
+    else:
+        return False
+    return any(_solid_beside(b, x, a, z, side, cy + e * sp, sp)["head"] for e in (0.0, -0.3, 0.3))
 
 
 def _solid_beside(b: Any, x: int, a: int, z: int, side: str, cy: float, sp: float) -> Dict[str, Any]:
@@ -166,6 +193,7 @@ def stem_ends_in_a_solid_head(page_binary: Any, stem_page: Sequence[float], spac
 
 #: ADJUDICATE's reading of the same rule from filed rows: the middle's ink with line rows out, and the head's own page stroke (its extent, lines out)
 FILED_MIDDLE_SOLID = 0.9
+FILED_HEIGHT_SPACES = (0.75, 1.5)   # the page stroke's box, its line rows out
 FILED_WIDTH_SPACES = (0.95, 1.9)    # the page stroke's box, its stem side included
 
 
@@ -182,7 +210,27 @@ def filed_solid_head_on_a_stem(stem_at: Dict[str, Any], head_ink: Dict[str, Any]
         return False
     sp, e = float(joins[0]["space_px"]), max(own, key=lambda e: e[1])
     w, h = (e[5] - e[3]) / sp, (e[6] - e[4]) / sp
-    return FILED_WIDTH_SPACES[0] <= w <= FILED_WIDTH_SPACES[1] and HEIGHT_SPACES[0] <= h <= HEIGHT_SPACES[1]
+    return FILED_WIDTH_SPACES[0] <= w <= FILED_WIDTH_SPACES[1] and FILED_HEIGHT_SPACES[0] <= h <= FILED_HEIGHT_SPACES[1]
+
+
+#: a boxed letter is no letter where at least this share of its own ink is one written head and the stem that head touches. Ours, 2,055 boxed letters of the
+#: twelve pages: the false f 0.63, every other 0.35 and less
+LETTER_IS_A_NOTE_SHARE = 0.5
+
+
+def letter_ink_is_a_notes(letter_ink: Sequence[Sequence[Any]], head_ink: Sequence[Sequence[Any]], stem_strokes: Sequence[Any]) -> Optional[Dict[str, Any]]:
+    """Pure. The head and the letter cannot both own one ink: where most of a boxed letter's own ink (`Q.GLYPH_STROKES` strokes) is a head's own stroke and
+    its stem's strokes, the box is that note, not a letter. A letter that only touches a note keeps its letter."""
+    ink = {e[0]: e[1] for e in letter_ink or () if len(e) >= 7}
+    own = [e for e in head_ink or () if len(e) >= 7 and not e[2]]
+    total = sum(ink.values())
+    if not own or not total:
+        return None
+    head = max(own, key=lambda e: e[1])[0]
+    if head not in ink:
+        return None
+    share = (ink[head] + sum(ink[s] for s in set(stem_strokes or ()) if s in ink and s != head)) / float(total)
+    return {"share": round(share, 3), "head_stroke": head} if share >= LETTER_IS_A_NOTE_SHARE else None
 
 
 def refusal_place(page_binary: Any, box_page: Optional[Sequence[float]], space_px: float) -> Dict[str, Any]:
@@ -234,6 +282,24 @@ class CellInk:
         got = solid_head_on_its_stem(self.b, place, self.sp)
         return bool(got["head"]) and not self._has_a_boxed_head(got)
 
+    def lone_note(self, box: Sequence[float]) -> Dict[str, Any]:
+        """RULE 2: a note standing alone on its stem gets the second look a chord's second note gets. The detector's weak candidate says where to look; the
+        stem, the head and its place are the ink's (`solid_head_on_its_stem`): the cell's stem finder is not asked (it threw the real stem out as a
+        sharp's twin at Viola bar 367). `{"head", "why", ...}`; `why` says what was really tested. NEVER in a clef or a meter, never on a stem or on ink
+        that already carries a boxed head of any cell of the page."""
+        pl = self.to_page(box)
+        if self._in_a_closed_mark(pl):
+            return {"head": False, "why": "inside_a_clef_or_meter"}
+        got = solid_head_on_its_stem(self.b, pl, self.sp)
+        if not got["head"]:
+            return got
+        x0, y0, x1, y1 = got["box"]
+        if any(min(x1, h[2]) - max(x0, h[0]) > 0.25 * (x1 - x0) and min(y1, h[3]) - max(y0, h[1]) > 0.25 * (y1 - y0) for h in self.heads):
+            return dict(got, head=False, why="a_head_already_boxed_there")
+        if self._has_a_boxed_head(got):
+            return dict(got, head=False, why="its_stem_has_a_boxed_head")
+        return got
+
     def head(self, box: Sequence[float]) -> bool:
         return self.head_page(self.to_page(box))
 
@@ -245,16 +311,26 @@ class CellInk:
             return None
         return None if self._has_a_boxed_head(got) else got
 
+    def skipped(self, s: Any, owner: str) -> Dict[str, Any]:
+        """The words for a stem no look asks about because another mark's box owns it: where it is, whose box, and what the ink shows at its two ends."""
+        from .stem_end_heads import stem_ends
+        x, yt, yb = stem_ends(s)
+        px, pt, pb = self.o[0] + x / self.up, self.o[1] + yt / self.up, self.o[1] + yb / self.up
+        got = stem_ends_in_a_solid_head(self.b, (px, pt, pb), self.sp)
+        return {"stem_page": [round(px, 1), round(pt, 1), round(pb, 1)], "owned_by": owner, "solid_head_on_a_stem": bool(got),
+                "its_head_is_boxed": bool(got) and self._has_a_boxed_head(got),
+                "bbox_page_px": [round(px - self.sp, 1), round(pt, 1), round(px + self.sp, 1), round(pb, 1)]}
+
     def refused(self, det: Any) -> Dict[str, Any]:
         """`refusal_place` of a refused detection."""
         b = (det.x_canonical, det.y_canonical, det.x_canonical + det.width_canonical, det.y_canonical + det.height_canonical)
         return refusal_place(self.b, self.to_page(b), self.sp)
 
 
-def cell_ink(pws: Any, c: Any, grid: Sequence[float], existing: Sequence[Any] = ()) -> Optional[CellInk]:
-    """`CellInk` for cell `c` with rule 1's switch on and the raster in hand; None = today's looks, unchanged."""
+def cell_ink(pws: Any, c: Any, grid: Sequence[float], existing: Sequence[Any] = (), on: Optional[bool] = None) -> Optional[CellInk]:
+    """`CellInk` for cell `c` with rule 1's switch on (or `on`) and the raster in hand; None = today's looks, unchanged."""
     page_binary = getattr(getattr(pws, "page", None), "binary", None)
     bbox, up = getattr(c, "bbox_page_px", None), getattr(c, "upscale_factor", None)
-    if not own_ink_enabled() or page_binary is None or not bbox or not up:
+    if not (own_ink_enabled() if on is None else on) or page_binary is None or not bbox or not up:
         return None
     return CellInk(page_binary, bbox, up, 2.0 * float(grid[1]), existing)

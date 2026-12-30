@@ -120,6 +120,21 @@ def owned_by_a_mark(stem: Any, owners: Sequence[Sequence[float]], space: float) 
     return False
 
 
+def stems_another_mark_owns(stems: Sequence[Any], existing: Sequence[Any], space: float, own_ink: Any) -> List[Tuple[Any, str]]:
+    """ROADMAP 2.737: `(stem, the owner box's class)` of every stem with no head at an end that `candidates_for_cell` leaves alone because another mark's
+    box owns it (the ones `own_ink` frees are not here)."""
+    heads = [_box(d) for d in existing if is_head(d.smufl_name)]
+    owners = [d for d in existing if str(d.smufl_name).startswith(_OWNER_PREFIXES) and float(d.confidence) >= 0.25]
+    out: List[Tuple[Any, str]] = []
+    for s in stems:
+        if not is_orphan(s, heads, space):
+            continue
+        by = next((str(d.smufl_name) for d in owners if owned_by_a_mark(s, [_box(d)], space)), None)
+        if by is not None and not own_ink.stem(s):
+            out.append((s, by))
+    return out
+
+
 def at_stem_end(b: Sequence[float], stem: Any, space: float) -> Optional[str]:
     """`"bottom"` (stem up: head at the bottom end, LEFT of the stem), `"top"` (stem down: head at the top end, RIGHT of the stem), or
     None. A head's centre is beside the stem by about half a head width, so the own-side band is wide and the far side narrow."""

@@ -487,7 +487,7 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.179. Pure helpers for `gather.gather_stem_end_heads` (the flag, orphan stems, the stem-end window, the candidate pick):
     # files no row, names no quantity; the rows are `gather_stem_end_heads`'s own.
     "stem_end_heads.py",
-    # ROADMAP 2.737 rule 1 (switch OMR_BOX_KEEPS_ONLY_ITS_OWN_INK, default OFF): pure; the second looks and `notehead_precision` ask it
+    # ROADMAP 2.737 rules 1 and 2 (OMR_BOX_KEEPS_ONLY_ITS_OWN_INK, OMR_LONE_NOTE_SECOND_LOOK, default OFF): pure; the second looks and `notehead_precision` ask it
     "box_own_ink.py",
     # ROADMAP 2.268 (trial). Pure helpers for `gather.gather_dyad_head_rescue`; files no row, names no quantity.
     "dyad_head_rescue.py",

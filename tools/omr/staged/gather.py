@@ -1475,6 +1475,9 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
         own_ink = _box_own_ink.cell_ink(pws, c, grid, existing)   # ROADMAP 2.737 rule 1 (OMR_BOX_KEEPS_ONLY_ITS_OWN_INK); None with it OFF
         if own_ink is not None:                                   # a stem whose head another cell boxed has its note (Litolff p1 `1/0/9/2`)
             own_ink.heads += _heads_boxed_in_other_cells(cells, local, detections, c, p)
+            for s, owner in SEH.stems_another_mark_owns(stems, existing, 2.0 * grid[1], own_ink):      # nothing seen is dropped without a word
+                log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                            why="stem_owned_by_a_mark", **own_ink.skipped(s, owner))
         if stems_orphaned:
             rerun = _rescue_detect(detector, c, SEH.FLOOR, imgsz)
             kept, refused, n_orph = SEH.candidates_for_cell(stems, existing, rerun, grid, own_ink)
@@ -1609,6 +1612,55 @@ def gather_stem_end_ledger_ink(log: Log, detections: Dict[str, List[Any]], pws: 
                         head_from=head_from, source=d.get("source"), **detail)
 
 
+def _lone_note_second_look(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], c: Any,
+                           grid: Tuple[float, float], lone: Any, refused: List[Dict[str, Any]], home_of: Any) -> List[Dict[str, Any]]:
+    """ROADMAP 2.737 rule 2 (switch `OMR_LONE_NOTE_SECOND_LOOK`, default OFF; the caller gates). STAGED GATHER; decides nothing.
+
+    A chord's second note gets a second look on its mate's stem; a note alone on its stem never could (`no_stem_through_a_boxed_head`: there is no mate).
+    Each candidate refused for that word is asked of its own ink (`box_own_ink.CellInk.lone_note`); a head is filed as the dyad rescue files its own
+    (`source` `dyad_head_rescue`, `read_as` `lone_note_on_its_stem`: written GUESSED, every later claim may still refuse it). Returns the refusals left,
+    each with `lone_look` = what was really tested."""
+    from . import stem_end_heads as SEH
+    from ..template_matcher import SymbolDetection
+    p, (sys_idx, st_idx) = c.page_index, local[c.staff_index]
+    cell_key = R.cell(p, sys_idx, st_idx, c.measure_index).to_key()
+    frame, bbox, up = frame_cell(c.measure_index), c.bbox_page_px, float(c.upscale_factor)
+    lone.heads += _heads_boxed_in_other_cells(cells, local, detections, c, p)
+    out: List[Dict[str, Any]] = []
+    for rf in refused:
+        if rf["why"] != "no_stem_through_a_boxed_head":
+            out.append(rf)
+            continue
+        d = rf["det"]
+        got = lone.lone_note(SEH._box(d))
+        if got["head"] and home_of((got["box"][0] + got["box"][2]) / 2.0, (got["box"][1] + got["box"][3]) / 2.0, c) is not None:
+            got = dict(got, head=False, why="on_another_staff")
+        if not got["head"]:
+            out.append(dict(rf, lone_look=got["why"]))
+            continue
+        x0, y0, x1, y1 = got["box"]
+        cb = [(x0 - bbox[0]) * up, (y0 - bbox[1]) * up, (x1 - bbox[0]) * up, (y1 - bbox[1]) * up]
+        nd = SymbolDetection(cell=c, smufl_name=SEH.ink_head_class("filled", (cb[1] + cb[3]) / 2.0, grid[0], grid[1]), category="notehead",
+                             x_canonical=int(round(cb[0])), y_canonical=int(round(cb[1])), width_canonical=int(round(cb[2] - cb[0])),
+                             height_canonical=int(round(cb[3] - cb[1])), confidence=float(rf["score"]))
+        lst = detections.setdefault(cell_key, [])
+        g = R.glyph(p, sys_idx, st_idx, c.measure_index, len(lst))
+        sx, a, z = got["stem"]
+        box_detail: Dict[str, Any] = {
+            "category": "notehead", "source": "dyad_head_rescue", "read_as": "lone_note_on_its_stem", "read_from": str(d.smufl_name),
+            "detector_score": float(rf["score"]), "detector_box_canonical": [d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+            "stem_page": [sx, a, z], "stem_side": got["side"], "ink_trimmed": [x0, y0, x1, y1], "ink_fill": "filled",
+            "ink_extent_sp": [got["width_sp"], got["height_sp"]], "bbox_page_px": [float(x0), float(y0), float(x1), float(y1)],
+            "x_center_page": (x0 + x1) / 2.0, "y_center_page": (y0 + y1) / 2.0}
+        log.observe(g, Q.GLYPH_BOX, (nd.smufl_name, nd.x_canonical, nd.y_canonical, nd.width_canonical, nd.height_canonical),
+                    reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence), **box_detail)
+        log.observe(g, Q.GLYPH_CONF, float(nd.confidence), reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence))
+        log.observe(g, Q.NOTEHEAD_CLASS, nd.smufl_name, reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence))
+        lst.append(nd)
+        lone.heads.append([float(v) for v in got["box"]])
+    return out
+
+
 def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
                             local: Dict[int, Tuple[int, int]],
                             detections: Dict[str, List[Any]], *,
@@ -1677,11 +1729,15 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
             continue
         own_ink = _box_own_ink.cell_ink(pws, c, grid, existing)   # ROADMAP 2.737 rule 1 (OMR_BOX_KEEPS_ONLY_ITS_OWN_INK); None with it OFF
         kept, refused = DHR.candidates_for_cell(stems, existing, pool, grid, own_ink)
+        lone = _box_own_ink.cell_ink(pws, c, grid, existing, on=_box_own_ink.lone_note_enabled())      # ROADMAP 2.737 rule 2; None with it OFF
+        if lone is not None:
+            refused = _lone_note_second_look(log, cells, local, detections, c, grid, lone, refused, _staff_home_finder(pws, cells, local, p))
         for rf in refused:
             d = rf["det"]
             log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
                         why="dyad:" + rf["why"], candidate_class=d.smufl_name, score=float(rf["score"]),
                         box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+                        **({"lone_look": rf["lone_look"]} if "lone_look" in rf else {}),
                         **(own_ink.refused(d) if own_ink is not None else {}))
         if not kept:
             continue

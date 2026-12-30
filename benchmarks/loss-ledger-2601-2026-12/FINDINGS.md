@@ -12910,7 +12910,7 @@ Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar a
 that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
 19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
 
-## LANE 2.737 (2026-12-29): a box keeps only the ink of its own mark -- rule 1 built OFF, dry run only (branch `lane-2.737`)
+## LANE 2.737 (2026-12-29): a box keeps only the ink of its own mark -- rules 1 and 2 built OFF, dry run only (branch `lane-2.737`)
 
 **Cause (STAGED GATHER, second looks for a head).** A weak head was refused, or its stem never looked at, because another mark's BOX lay over it; the
 head's own ink was not asked. At one place the same happens at ADJUDICATE (Horn 8, boxed whole as an f).
@@ -12920,31 +12920,47 @@ have no stem in the early finder (the real one was thrown out as a twin of the s
 **The rule.** A solid notehead against a stem that runs on past it is a note, whatever box lies over it. NEVER without a stem, where a beam runs into
 it, inside a clef, meter, brace or bracket, or (lone look) on a stem whose head is already boxed. It removes only the box's refusal.
 
-**Harness.** ED's page pixels and rows, the product's own two looks. With the switch off it gives back every head and every refusal the record holds
-on all twelve pages; four pages (Brahms 5, 14, 25, Litolff 1) show 2 to 5 refusals more than the record (not looked into). Brahms 19 and Litolff 1
-were run again on the final code; the other ten ran just before the width limit was tightened, which can only free fewer.
+**Harness.** ED's page pixels and rows, the product's own two looks. With both switches off it gives back every head and every refusal the record holds on
+all twelve pages. **Every figure below is from one code state** (one detail added to the skipped-stem row afterwards, no rule touched). Off -> on, heads read:
 
-| page | heads the second looks read, off -> on | added |
-|---|---|---|
-| Brahms 1, 4, 5, 14, 25 | 9, 5, 18, 5, 7 -> the same | - |
-| Brahms 19 | 6 -> 8 | Violin II 356 Ab4 (under a false rest); Clarinet 352 C#5 (under its flag) |
-| Litolff 1 | 16 -> 17 | Horn 32 E5 (under a false natural); his bar: r/8 E4+E5/8 three times |
-| Litolff 2, 3, 7, 8, 9 | 2, 12, 11, 6, 17 -> the same | - |
-| total | 114 -> 117 | gone or moved: 0 |
+| page | off | rule 1 | rule 2 alone | rules 1 + 2 | added |
+|---|---|---|---|---|---|
+| Brahms 19 | 6 | 8 | 7 | 9 | rule 1: Violin II 356 Ab4 (under a false rest), Clarinet 352 C#5 (under its flag); rule 2: Viola 367 D#4 (with rule 1), Violin II 356 (alone) |
+| Litolff 1 | 16 | 17 | 16 | 17 | rule 1: Horn 32 E5 (under a false natural) |
+| the other ten | 92 | 92 | 92 | 92 | - |
+| total | 114 | 117 | 115 | 118 | gone or moved: 0; not a note: 0 |
 
-**ADJUDICATE (Horn 8).** Of 96 heads refused because a dynamic (17) or a rest (79) holds their ink, one is freed: Horn 8. Page 1 decided again from its
-filed rows, off against on: it becomes a C4 eighth, a tie to the next C4 appears and the hairpin starts at it, all as in his bar truth. The false f stays
-written and now stands at this note.
+**The nevers of the ink test (measured on the twelve pages, the margin is narrow and ours).** A head is a full space tall; a flag's root, a filled-in
+natural and a beam are thinner (they read 0.76-0.92, ED's eight 1.03-1.24; the floor is 0.95). A stem sticks out past its notes at one end, so a solid at
+its very end is no head where the other end has its head. Asked everywhere along 12,841 boxed signs, beams, letters, flags and rests, the test now calls a
+head at 13 places with no written note: 11 are real heads by our look; two are not, a G clef's body (its box refuses it) and one filled-in sharp fused to its note
+(Brahms p25). 56 weak candidates laid over that sharp: no look read one (its stem already has its note; "across the stem"). Real-pixel tests: a flag's
+root, a filled natural and a beam's end, each passing the old test and refused now.
 
-**The ink test can be fooled.** Asked everywhere along every boxed sign, flag, beam, rest and letter of the twelve pages it also passes flags' roots,
-filled-in naturals and sharps, some beam ends and two clefs (27 of the 31 places with no boxed head, looked at one by one -- our look; the width limit was then tightened,
-and 4 beam passes are left of 11). No look offered a candidate at any of them. On pages outside the twelve this is not checked.
+**The false f at Horn 8** was the same claim the other way round: the f is never asked whether its ink is a note's. Mended in rule 1
+(`_letter_is_a_note`): a boxed letter at least half of whose ink is one decided head and its touching stem is that note. Of 2,055 boxed letters it takes that
+one (0.63); the next three (0.35, 0.30, 0.29) are a real f, ff and sf by our look and stay.
 
-**ED's eight.** Reached: Horn 8 (ADJUDICATE), Clarinet 352, Violin II 356 (GATHER). Not reached: Viola 367 (rule 2), Viola 370 (`fill_unread`, rule 3),
-Bassoon 89 (refused later: ink too tall), Cello 274 and the Litolff p9 head at 3608,6437 (heads read already; ED puts both on held-out staves).
+**ADJUDICATE, Brahms p1 decided again off against on:** 9 verdicts differ, all of Horn 8's bar: the f goes, the C4 is an eighth, its tie to the next C4
+and the hairpin start at it, as in his truth. Of 96 heads held by a dynamic (17) or a rest (79) it is the one freed (46 of them lack a row and stay refused).
 
-**Ink or box.** Stem, side, height, width, how far the stem runs past: ink. Where to look: box. Never-inside-a-clef: box. Pitch, value, owner: untouched.
+**Rule 2 (`OMR_LONE_NOTE_SECOND_LOOK`, built OFF).** A note alone on its stem gets the second look a chord's second note gets. Of the weak candidates the
+chord look refused for want of a mate, 1 is read (Viola 367) and 2,335 stay refused, now with what was tested: under a space tall 1,124, not solid
+977, no stem 116, a head already boxed there 72, other 46. Viola 367 needs both switches: its flag's box refuses it before rule 2 is asked. It
+is filed as the chord rescue's own, so ADJUDICATE writes it GUESSED (blue) if no later test refuses it.
 
-**Not checked.** No page read. Whether the three GATHER heads pass every later test and are written plain, blue or red; whether the flag or rest whose box
-lay over them still reads as before; the exported file; judged right->wrong. The refused looks now file their place in page px and
-`solid_head_on_a_stem` (switch on only) for lane 2.736 to count; a stem skipped because a box owns it still files nothing.
+**A stem skipped because a box owns it** is now filed with its place, the box's class and what stands at its ends: 2,062 on the twelve pages (rests 558,
+key flats and accidentals, clefs). 14 have a solid head at an end; all 14 heads are boxed already (`its_head_is_boxed`), so none is a loss.
+
+**What is left.** With both rules on, two solid heads on stems are still refused by the looks with no head boxed there: Viola 370 and Litolff p9 at 2097,1839 (Trumpet 278 by
+its page and refusal; the bar was not traced again). Both are refused `fill_unread`: rule 3's third part. Its both-ways count,
+read only: the ink's solid-head test is true at both, and at 9 of 1,497 boxed half notes on the twelve pages; all 9 are black heads by our look.
+
+**ED's eight.** Reached: Horn 8, Clarinet 352, Violin II 356 (rule 1), Viola 367 (rules 1 + 2). Not reached: Viola 370 (`fill_unread`, rule 3), Bassoon 89 (refused
+later: ink too tall), Cello 274 and the Litolff p9 head at 3608,6437 (heads read already; ED puts both on held-out staves).
+
+**Ink or box.** Stem, side, height, width, how far the stem runs past, and rule 2's head and place: ink. Where to look: box. Never-inside-a-clef and
+already-boxed: box. Pitch of a rule 2 head: the ink's place. Value, owner: untouched.
+
+**Not checked.** No page read. Whether the four GATHER heads pass every later test and are written plain, blue or red; whether the flag or rest whose box lay
+over them still reads as before; the exported file; judged right->wrong; pages outside the twelve.
