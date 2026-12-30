@@ -615,7 +615,7 @@ def _claim_refusal(claim, box_row) -> Ruling:
                            band=None, would_choose=(True,))
 
 
-def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[Ruling]:
+def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None, kept: Optional[Dict[str, Any]] = None) -> Optional[Ruling]:
     """ROADMAP 2.373 (flag `OMR_INK_OWNER_ASKED`, default ON since 2026-12-02): `ink_owner.ask` -- a head box whose own ink is mostly an earlier page claim's is refused
     BY that claim (the reason a literal per owner, so the vocabulary check reads it; the owner and its share in the detail). None otherwise.
     r3: `register` = the register's finding for this box (`claimed_by.Finding`, a narrowing here): the claims it ruled on are its answer, never asked again."""
@@ -625,6 +625,10 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[
         return None
     ring = _dynamic_ink_ring_kept(ev, box_row, got)
     if ring is not None and ring.get("kept"):
+        return None
+    if _solid_head_on_its_stem_kept(ev, box_row, got):
+        if kept is not None:                  # the measured cut may narrow, never decide: the decider writes this head GUESSED
+            kept["kept_by_its_solid_ink"] = str(got.get("owner"))
         return None
     detail = {"class": box_row.value[0], "ink_owner": {k: got[k] for k in ("owner", "share", "held_px", "own_px", "margin")}}
     if ring is not None:
@@ -641,6 +645,21 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[
         r = Ruling(value=True, reason="claimed_by:page_claim", used=used, detail=detail)
     return _margins.attach(r, margin=float(got["margin"]), axis="ink_share_held", unit="fraction of the box's own ink an earlier claim holds",
                            band=None, would_choose=(True,))
+
+
+def _solid_head_on_its_stem_kept(ev: Evidence, box_row, got: Dict[str, Any]) -> bool:
+    """ROADMAP 2.737 rule 1 at ADJUDICATE (switch `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`, default OFF: False). A dynamic's or a rest's hold on a head's ink is made from its BOX
+    (`ink_owner.dynamic_ink_claims`, `rest_ink_claims`): Brahms p1 Horn bar 8, the C4 of his bar truth, boxed whole as an f, lost its head AND its stem to that box, so
+    2.383's guard "the head has a stem of its own" never fired. THE RULE: a solid notehead touching a stem that runs on past it is a note; the letter keeps its
+    letter. NEVER without a stem, never an ink-traced claim (a tremolo, an accidental's page ink). From ink: the stem's touch and how far it runs past
+    (`Q.NOTE_STEM_AT`), the solid middle (`Q.NOTEHEAD_INK`, line rows out), the head's own stroke and its size (`Q.GLYPH_STROKES`)."""
+    from .. import box_own_ink as _BOI
+    if not _BOI.own_ink_enabled() or str(got.get("owner") or "") not in ("dynamic", "rest") or not str(box_row.value[0]).startswith("noteheadBlack"):
+        return False
+    at, ink, gs = ev.rows(Q.NOTE_STEM_AT), ev.rows(Q.NOTEHEAD_INK), ev.rows(Q.GLYPH_STROKES)
+    if not at or not ink or not gs:
+        return False
+    return _BOI.filed_solid_head_on_a_stem(at[-1].detail or {}, ink[-1].detail or {}, (gs[-1].detail or {}).get("page_ink") or ())
 
 
 def _dynamic_ink_ring_kept(ev: Evidence, box_row, got: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -4515,7 +4534,8 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
         return _claim_final_refusal(cf_row, box_row)
     # ROADMAP 2.373 (flag `OMR_INK_OWNER_ASKED`, default ON since 2026-12-02): the ONE ink-owner question, BY INK -- a box whose own ink (its stem left out) is mostly ink an
     # earlier page-wide reader claimed (a tremolo slash, an accidental's page ink, a rest) is that mark's: refused by it, the owner named
-    asked_ink = _ink_owner_refusal(ev, box_row, claim)
+    solid_kept: Dict[str, Any] = {}      # ROADMAP 2.737 rule 1 (switch OFF: stays empty)
+    asked_ink = _ink_owner_refusal(ev, box_row, claim, solid_kept)
     if asked_ink is not None:
         return asked_ink
     acc = _on_an_accidentals_ink(ic, box_row)
@@ -4903,6 +4923,11 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
         # (the reason is spelled out: `staged.brakes` reads only literal reasons; it is `JOINED_TO_ITS_NOTES_INK_REASON`)
         return Ruling.narrow((R.Candidate(value=False, support=1.0), R.Candidate(value=True, support=1.0)),
                              "head_joined_to_its_notes_own_ink", used=tuple(used), **detail)
+    if (box_row.detail or {}).get("kept_by_its_solid_ink") or solid_kept:
+        # ROADMAP 2.737 rule 1: another mark's box was set aside on the ink test, whose numbers are ours -- GUESSED (blue), never plain on it (CLAUDE.md 4.7)
+        detail.update(solid_kept, read_by="solid_head_on_its_stem")
+        return Ruling.narrow((R.Candidate(value=False, support=1.0), R.Candidate(value=True, support=1.0)), "stem_end_ink_only",
+                             used=tuple(used), **detail)
     if ink_only:
         # Sean's plain/blue rule: the ink alone read it (no detector box at production or 0.05) -- GUESSED (blue) until tiles earn plain,
         # NARROWED {a notehead, not one}, the notehead first so it is written

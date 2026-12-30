@@ -1554,7 +1554,7 @@ MARKS: Tuple[Mark, ...] = (
           G + "gather_stacked_head_fit": "box+ink", G + "gather_narrow_box_shape": "box+ink", G + "gather_notehead_letter_ink": "box+ink",
           G + "gather_notehead_stem_cross_ink": "box+ink", G + "gather_head_stem_reach": "box+ink", G + "_file_mark_groups": "record",
           "page_heads.py:file_one_claims": "ink", G + "gather_lowconf_rescue": "box",
-          G + "_lowconf_rescue_witnesses": "record", G + "gather_detector_views": "box", G + "gather_dyad_head_rescue": "box", G + "gather_chord_heads_at_step": "box+ink",
+          G + "_lowconf_rescue_witnesses": "record", G + "gather_detector_views": "box", G + "gather_dyad_head_rescue": "box", G + "_lone_note_second_look": "ink", G + "gather_chord_heads_at_step": "box+ink",
           G + "gather_stem_end_heads": "box", G + "_stem_end_head_ink": "ink", G + "gather_chord_head_rings": "box+ink", G + "gather_page_own_hollow_heads": "box+ink", "page_sizes.py:gather_page_sizes": "ink", "page_sizes.py:file_document": "record", G + "gather_second_hollow": "box", G + "gather_half_note_heads_along_stem": "ink",
           "far_chord_stem_walk.py:gather_far_chord_stem_walk": "ink",
           G + "gather_ownership_evidence": "box+ink", G + "_gather_owner_candidates": "box+ink"},

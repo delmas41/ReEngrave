@@ -120,6 +120,21 @@ def owned_by_a_mark(stem: Any, owners: Sequence[Sequence[float]], space: float) 
     return False
 
 
+def stems_another_mark_owns(stems: Sequence[Any], existing: Sequence[Any], space: float, own_ink: Any) -> List[Tuple[Any, str]]:
+    """ROADMAP 2.737: `(stem, the owner box's class)` of every stem with no head at an end that `candidates_for_cell` leaves alone because another mark's
+    box owns it (the ones `own_ink` frees are not here)."""
+    heads = [_box(d) for d in existing if is_head(d.smufl_name)]
+    owners = [d for d in existing if str(d.smufl_name).startswith(_OWNER_PREFIXES) and float(d.confidence) >= 0.25]
+    out: List[Tuple[Any, str]] = []
+    for s in stems:
+        if not is_orphan(s, heads, space):
+            continue
+        by = next((str(d.smufl_name) for d in owners if owned_by_a_mark(s, [_box(d)], space)), None)
+        if by is not None and not own_ink.stem(s):
+            out.append((s, by))
+    return out
+
+
 def at_stem_end(b: Sequence[float], stem: Any, space: float) -> Optional[str]:
     """`"bottom"` (stem up: head at the bottom end, LEFT of the stem), `"top"` (stem down: head at the top end, RIGHT of the stem), or
     None. A head's centre is beside the stem by about half a head width, so the own-side band is wide and the far side narrow."""
@@ -139,15 +154,18 @@ def black_head_class(cy: float, top_y: float, half_step: float) -> str:
     return "noteheadBlackOnLine" if steps % 2 == 0 else "noteheadBlackInSpace"
 
 
-def candidates_for_cell(stems: Sequence[Any], existing: Sequence[Any], rerun: Sequence[Any], grid: Tuple[float, float]
-                        ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], int]:
+def candidates_for_cell(stems: Sequence[Any], existing: Sequence[Any], rerun: Sequence[Any], grid: Tuple[float, float],
+                        own_ink: Any = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], int]:
     """Pure: `(kept, refused, n_orphans)`. `existing` = the cell's detections so far (any reader), `rerun` = the detector at `FLOOR`.
-    Each kept dict: `det` (the detection, class possibly re-read), `stem_index`, `end`, `read_from` (detector class), `score`."""
+    Each kept dict: `det` (the detection, class possibly re-read), `stem_index`, `end`, `read_from` (detector class), `score`.
+    `own_ink` (ROADMAP 2.737 rule 1; None = today): an object that reads the page's ink -- `stem(s)`: does this stroke end in a solid notehead
+    (then no box owns it); `head(box)`: does a solid notehead stand on a stem there (then no box refuses it)."""
     top_y, half_step = grid
     space = 2.0 * half_step
     heads = [_box(d) for d in existing if is_head(d.smufl_name)]
     owners = [_box(d) for d in existing if str(d.smufl_name).startswith(_OWNER_PREFIXES) and float(d.confidence) >= 0.25]
-    orphans = [i for i, s in enumerate(stems) if is_orphan(s, heads, space) and not owned_by_a_mark(s, owners, space)]
+    orphans = [i for i, s in enumerate(stems) if is_orphan(s, heads, space)
+               and (not owned_by_a_mark(s, owners, space) or (own_ink is not None and own_ink.stem(s)))]
     if not orphans:
         return [], [], 0
     others = [(_box(d), float(d.confidence)) for d in existing
@@ -182,7 +200,7 @@ def candidates_for_cell(stems: Sequence[Any], existing: Sequence[Any], rerun: Se
                 refused.append({"det": d, "why": "beside_a_seen_head", "score": conf, "stem_index": si, "end": end})
                 continue
             blocker = next((oc for ob, oc in others if same_ink(b, ob) and oc >= conf), None)
-            if blocker is not None:
+            if blocker is not None and not (own_ink is not None and own_ink.head(b)):
                 refused.append({"det": d, "why": "another_mark_stronger", "score": conf, "stem_index": si, "end": end})
                 continue
             k = (si, end)
@@ -204,11 +222,12 @@ def candidates_for_cell(stems: Sequence[Any], existing: Sequence[Any], rerun: Se
     return kept, refused, len(orphans)
 
 
-def orphan_indices(stems: Sequence[Any], existing: Sequence[Any], space: float) -> List[int]:
-    """The orphan stems `candidates_for_cell` looks at (no head at an end, not another mark's upright)."""
+def orphan_indices(stems: Sequence[Any], existing: Sequence[Any], space: float, own_ink: Any = None) -> List[int]:
+    """The orphan stems `candidates_for_cell` looks at (no head at an end, not another mark's upright; `own_ink` as there)."""
     heads = [_box(d) for d in existing if is_head(d.smufl_name)]
     owners = [_box(d) for d in existing if str(d.smufl_name).startswith(_OWNER_PREFIXES) and float(d.confidence) >= 0.25]
-    return [i for i, s in enumerate(stems) if is_orphan(s, heads, space) and not owned_by_a_mark(s, owners, space)]
+    return [i for i, s in enumerate(stems) if is_orphan(s, heads, space)
+            and (not owned_by_a_mark(s, owners, space) or (own_ink is not None and own_ink.stem(s)))]
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------
@@ -722,15 +741,17 @@ def vertical_run(page_binary: Any, x: int, y: int) -> Tuple[int, int, int]:
     return z - a + 1, a, z
 
 
-def stem_through(page_binary: Any, ring: Sequence[float], ring_y: float, head_y: float, space_px: float) -> Optional[Dict[str, Any]]:
+def stem_through(page_binary: Any, ring: Sequence[float], ring_y: float, head_y: float, space_px: float, hair: int = 0) -> Optional[Dict[str, Any]]:
     """Pure: the stem the ring and the boxed head share BY INK -- a vertical run of `CHORD_STEM_MIN_SP` or more through the ring's row,
-    at its left or right edge, whose span also holds the boxed head's row. None where no one stroke joins them."""
+    at its left or right edge, whose span also holds the boxed head's row. None where no one stroke joins them.
+    `hair` (ROADMAP 2.737 rule 3a; 0 = none): the stroke may be broken by that many rows of paper (`box_own_ink.run_over_a_hair`)."""
+    from .box_own_ink import run_over_a_hair
     sp = float(space_px)
     for side, xs in (("left", range(int(ring[0] - 0.15 * sp), int(ring[0] + 0.35 * sp) + 1)),
                      ("right", range(int(ring[2] - 0.35 * sp), int(ring[2] + 0.15 * sp) + 1))):
         best = (0, 0, 0, None)
         for x in xs:
-            n, a, z = vertical_run(page_binary, x, int(round(ring_y)))
+            n, a, z = run_over_a_hair(page_binary, x, int(round(ring_y)), hair)
             if n > best[0]:
                 best = (n, a, z, x)
         n, a, z, x = best

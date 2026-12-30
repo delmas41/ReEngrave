@@ -1259,7 +1259,7 @@ def gather_detector_views(log: Log, cells: Sequence[Any],
 def _stem_end_head_ink(log: Log, pws: Any, c: Any, cell_sub: Any, frame: str, stems: Sequence[Any], existing: Sequence[Any],
                        kept: List[Dict[str, Any]], grid: Tuple[float, float],
                        page_heads: Sequence[Sequence[float]] = (), home_of: Any = None,
-                       n_finder_stems: Optional[int] = None, hollow: bool = False) -> List[Dict[str, Any]]:
+                       n_finder_stems: Optional[int] = None, hollow: bool = False, own_ink: Any = None) -> List[Dict[str, Any]]:
     """lane-stem-end-head (flag `OMR_STEM_END_HEAD_INK`, default ON): every orphan stem end READ on the page raster GATHER holds
     (`pws.page.binary`; no new image pass) with `head_ink.read_head_ink`, and set beside the 0.05 re-run's `kept`, paired BY INK (round
     3): every re-run box is filed (`ink_verdict` agree where an ink head stands on it, else rerun_only); an ink head no re-run box holds
@@ -1267,6 +1267,7 @@ def _stem_end_head_ink(log: Log, pws: Any, c: Any, cell_sub: Any, frame: str, st
     Ink a mark of the cell already holds is never taken. Decides nothing: ADJUDICATE weighs each box on its own per-box readers.
     Returns the new `kept`; `stem_end_heads` holds the rule."""
     from . import head_ink
+    from . import box_own_ink as _box_own_ink
     from . import stem_end_heads as SEH
     from ..template_matcher import SymbolDetection
     page_binary = getattr(getattr(pws, "page", None), "binary", None)
@@ -1289,7 +1290,7 @@ def _stem_end_head_ink(log: Log, pws: Any, c: Any, cell_sub: Any, frame: str, st
     seen = [to_page(SEH._box(d)) for d in existing if SEH.is_head(d.smufl_name)] + list(page_heads or ())
     out: List[Dict[str, Any]] = []
     ink_reads: List[Tuple[int, str, Dict[str, Any], bool]] = []      # (stem, end, ink read, the stem reads a head at both ends)
-    for si in SEH.orphan_indices(stems, existing, 2.0 * half_step):
+    for si in SEH.orphan_indices(stems, existing, 2.0 * half_step, own_ink):
         x, yt, yb = SEH.stem_ends(stems[si])
         stem_page = (bbox[0] + x / up, bbox[1] + yt / up, bbox[1] + yb / up)
         reads = {}
@@ -1306,6 +1307,13 @@ def _stem_end_head_ink(log: Log, pws: Any, c: Any, cell_sub: Any, frame: str, st
             if ink["head"]:
                 tb = ink["trimmed"]
                 claim = next((n for ob, n in others if SEH.same_ink(tb, ob)), None)
+                if claim is not None and own_ink is not None:      # ROADMAP 2.737 rule 1 (switch OFF: None): a box keeps only its own mark's ink
+                    if own_ink.lone_head_page(tb):
+                        claim = None
+                    else:
+                        log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                                    why="ink:claimed_by:" + claim, end=end, ink_trimmed=ink.get("trimmed"), ink_fill=ink.get("value"),
+                                    **_box_own_ink.refusal_place(page_binary, tb, sp_page, own_ink.floor))
                 cx, cy = SEH._centre(tb)
                 if claim is not None:
                     ink.update(head=False, why="claimed_by:" + claim)
@@ -1399,6 +1407,43 @@ def _stem_end_head_ink(log: Log, pws: Any, c: Any, cell_sub: Any, frame: str, st
     return out
 
 
+def _page_own_head_floor(pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]]) -> Dict[int, Optional[float]]:
+    """ROADMAP 2.737: per page, how tall a head must be, from the page's own black heads by ink (`box_own_ink.page_head_floor`; the detector's boxes at half
+    confidence or better say only which marks to measure). {} with every 2.737 switch off."""
+    from . import box_own_ink as _box_own_ink
+    binary = getattr(getattr(pws, "page", None), "binary", None)
+    if binary is None or not (_box_own_ink.own_ink_enabled() or _box_own_ink.lone_note_enabled() or _box_own_ink.solid_is_filled_enabled()):
+        return {}
+    heads: Dict[int, List[Any]] = {}
+    for c in cells or ():
+        k, grid = local.get(c.staff_index), _cell_grid(c)
+        if k is None or grid is None or not getattr(c, "upscale_factor", None):
+            continue
+        for d in detections.get(R.cell(c.page_index, k[0], k[1], c.measure_index).to_key()) or ():
+            if str(d.smufl_name).startswith("noteheadBlack") and float(d.confidence) >= 0.5:
+                pb = _page_box(c, d)
+                if pb is not None:
+                    heads.setdefault(c.page_index, []).append((pb, 2.0 * grid[1] / float(c.upscale_factor)))
+    # a page with too few heads to say: nothing is tall enough (cannot tell is never an answer)
+    return {p: (f if f is not None else float("inf")) for p, f in ((p, _box_own_ink.page_head_floor(binary, h)) for p, h in heads.items())}
+
+
+def _heads_boxed_in_other_cells(cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], c: Any, p: int) -> List[Any]:
+    """The page boxes of every head boxed so far in a cell of page `p` other than `c`."""
+    from . import stem_end_heads as SEH
+    out: List[Any] = []
+    for c2 in cells:
+        k2 = local.get(c2.staff_index)
+        if c2.page_index != p or k2 is None or c2 is c:
+            continue
+        for d2 in detections.get(R.cell(p, k2[0], k2[1], c2.measure_index).to_key()) or ():
+            if SEH.is_head(d2.smufl_name):
+                pb = _page_box(c2, d2)
+                if pb is not None:
+                    out.append(pb)
+    return out
+
+
 def gather_stem_end_heads(log: Log, cells: Sequence[Any],
                           local: Dict[int, Tuple[int, int]],
                           detections: Dict[str, List[Any]], *,
@@ -1413,9 +1458,11 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
     on a box of another family at least as confident is filed as an abstention (`ABSTAIN.AMBIGUOUS`). Production boxes are never changed.
     `stem_end_heads` holds the rule, the convention and what would falsify it."""
     from . import stem_end_heads as SEH
+    from . import box_own_ink as _box_own_ink
     if detector is None:
         return
     from ..line_detection import detect_lines, staged_stem_finder
+    own_floor = _page_own_head_floor(pws, cells, local, detections)      # ROADMAP 2.737; {} with its switches off
     for c in cells or ():
         key = local.get(c.staff_index)
         if key is None:
@@ -1447,29 +1494,27 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
         if not stems_orphaned and not extra:
             continue
         pool = list(stems) + list(extra)                          # the ink read's strokes; the re-run reads `stems` only, as before
+        own_ink = _box_own_ink.cell_ink(pws, c, grid, existing, floor=own_floor.get(p, float("inf")))   # ROADMAP 2.737 rule 1 (OMR_BOX_KEEPS_ONLY_ITS_OWN_INK); None with it OFF
+        if own_ink is not None:                                   # a stem whose head another cell boxed has its note (Litolff p1 `1/0/9/2`)
+            own_ink.heads += _heads_boxed_in_other_cells(cells, local, detections, c, p)
+            for s, owner in SEH.stems_another_mark_owns(stems, existing, 2.0 * grid[1], own_ink):      # nothing seen is dropped without a word
+                log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                            why="stem_owned_by_a_mark", **own_ink.skipped(s, owner))
         if stems_orphaned:
             rerun = _rescue_detect(detector, c, SEH.FLOOR, imgsz)
-            kept, refused, n_orph = SEH.candidates_for_cell(stems, existing, rerun, grid)
+            kept, refused, n_orph = SEH.candidates_for_cell(stems, existing, rerun, grid, own_ink)
         else:
             kept, refused, n_orph = [], [], 0
         for rf in refused:
             d = rf["det"]
             log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
                         why=rf["why"], candidate_class=d.smufl_name, score=float(rf["score"]), end=rf["end"],
-                        box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical])
+                        box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+                        **(own_ink.refused(d) if own_ink is not None else {}))
         if SEH.ink_enabled():
-            page_heads = []
-            for c2 in cells:
-                k2 = local.get(c2.staff_index)
-                if c2.page_index != p or k2 is None or c2 is c:
-                    continue
-                for d2 in detections.get(R.cell(p, k2[0], k2[1], c2.measure_index).to_key()) or ():
-                    if SEH.is_head(d2.smufl_name):
-                        pb = _page_box(c2, d2)
-                        if pb is not None:
-                            page_heads.append(pb)
+            page_heads = _heads_boxed_in_other_cells(cells, local, detections, c, p)
             kept = _stem_end_head_ink(log, pws, c, cell_sub, frame, pool, existing, kept, grid, page_heads,
-                                      home_of=_staff_home_finder(pws, cells, local, p), n_finder_stems=len(stems), hollow=hollow)
+                                      home_of=_staff_home_finder(pws, cells, local, p), n_finder_stems=len(stems), hollow=hollow, own_ink=own_ink)
         if not kept:
             continue
         for k, kb in enumerate(kept):
@@ -1506,6 +1551,8 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
                 px0, py0, px1, py1 = page_box
                 box_detail.update(bbox_page_px=[px0, py0, px1, py1],
                                   x_center_page=(px0 + px1) / 2.0, y_center_page=(py0 + py1) / 2.0)
+            if own_ink is not None and own_ink.freed(s, d, existing):       # ROADMAP 2.737 rule 1: read only because another mark's box was set aside
+                box_detail.update(kept_by_its_solid_ink=True)
             tframe = frame_cell(tc.measure_index)
             log.observe(g, Q.GLYPH_BOX, (d.smufl_name, d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical),
                         reader=READERS.RESCUE_STEM_HEAD, frame=tframe, score=float(d.confidence), **box_detail)
@@ -1589,6 +1636,55 @@ def gather_stem_end_ledger_ink(log: Log, detections: Dict[str, List[Any]], pws: 
                         head_from=head_from, source=d.get("source"), **detail)
 
 
+def _lone_note_second_look(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], c: Any,
+                           grid: Tuple[float, float], lone: Any, refused: List[Dict[str, Any]], home_of: Any) -> List[Dict[str, Any]]:
+    """ROADMAP 2.737 rule 2 (switch `OMR_LONE_NOTE_SECOND_LOOK`, default OFF; the caller gates). STAGED GATHER; decides nothing.
+
+    A chord's second note gets a second look on its mate's stem; a note alone on its stem never could (`no_stem_through_a_boxed_head`: there is no mate).
+    Each candidate refused for that word is asked of its own ink (`box_own_ink.CellInk.lone_note`); a head is filed as the dyad rescue files its own
+    (`source` `dyad_head_rescue`, `read_as` `lone_note_on_its_stem`: written GUESSED, every later claim may still refuse it). Returns the refusals left,
+    each with `lone_look` = what was really tested."""
+    from . import stem_end_heads as SEH
+    from ..template_matcher import SymbolDetection
+    p, (sys_idx, st_idx) = c.page_index, local[c.staff_index]
+    cell_key = R.cell(p, sys_idx, st_idx, c.measure_index).to_key()
+    frame, bbox, up = frame_cell(c.measure_index), c.bbox_page_px, float(c.upscale_factor)
+    lone.heads += _heads_boxed_in_other_cells(cells, local, detections, c, p)
+    out: List[Dict[str, Any]] = []
+    for rf in refused:
+        if rf["why"] != "no_stem_through_a_boxed_head":
+            out.append(rf)
+            continue
+        d = rf["det"]
+        got = lone.lone_note(SEH._box(d))
+        if got["head"] and home_of((got["box"][0] + got["box"][2]) / 2.0, (got["box"][1] + got["box"][3]) / 2.0, c) is not None:
+            got = dict(got, head=False, why="on_another_staff")
+        if not got["head"]:
+            out.append(dict(rf, lone_look=got["why"]))
+            continue
+        x0, y0, x1, y1 = got["box"]
+        cb = [(x0 - bbox[0]) * up, (y0 - bbox[1]) * up, (x1 - bbox[0]) * up, (y1 - bbox[1]) * up]
+        nd = SymbolDetection(cell=c, smufl_name=SEH.ink_head_class("filled", (cb[1] + cb[3]) / 2.0, grid[0], grid[1]), category="notehead",
+                             x_canonical=int(round(cb[0])), y_canonical=int(round(cb[1])), width_canonical=int(round(cb[2] - cb[0])),
+                             height_canonical=int(round(cb[3] - cb[1])), confidence=float(rf["score"]))
+        lst = detections.setdefault(cell_key, [])
+        g = R.glyph(p, sys_idx, st_idx, c.measure_index, len(lst))
+        sx, a, z = got["stem"]
+        box_detail: Dict[str, Any] = {
+            "category": "notehead", "source": "dyad_head_rescue", "read_as": "lone_note_on_its_stem", "read_from": str(d.smufl_name),
+            "detector_score": float(rf["score"]), "detector_box_canonical": [d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+            "stem_page": [sx, a, z], "stem_side": got["side"], "ink_trimmed": [x0, y0, x1, y1], "ink_fill": "filled",
+            "ink_extent_sp": [got["width_sp"], got["height_sp"]], "bbox_page_px": [float(x0), float(y0), float(x1), float(y1)],
+            "x_center_page": (x0 + x1) / 2.0, "y_center_page": (y0 + y1) / 2.0}
+        log.observe(g, Q.GLYPH_BOX, (nd.smufl_name, nd.x_canonical, nd.y_canonical, nd.width_canonical, nd.height_canonical),
+                    reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence), **box_detail)
+        log.observe(g, Q.GLYPH_CONF, float(nd.confidence), reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence))
+        log.observe(g, Q.NOTEHEAD_CLASS, nd.smufl_name, reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence))
+        lst.append(nd)
+        lone.heads.append([float(v) for v in got["box"]])
+    return out
+
+
 def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
                             local: Dict[int, Tuple[int, int]],
                             detections: Dict[str, List[Any]], *,
@@ -1604,6 +1700,7 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
     (below the cut: ADJUDICATE writes it GUESSED). A merged tall candidate is used only through 2.252's hole split. Production boxes and
     every glyph index already filed are unchanged. `dyad_head_rescue` holds the rule."""
     import dataclasses
+    from . import box_own_ink as _box_own_ink
     from . import dyad_head_rescue as DHR
     from . import head_ink
     from . import stem_end_heads as SEH
@@ -1613,6 +1710,7 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
     if detector is None:
         return
     page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    own_floor = _page_own_head_floor(pws, cells, local, detections)      # ROADMAP 2.737; {} with its switches off
     for c in cells or ():
         key = local.get(c.staff_index)
         bbox = getattr(c, "bbox_page_px", None)
@@ -1654,12 +1752,19 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
             log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame,
                         reason=ABSTAIN.READER_UNAVAILABLE, error=type(exc).__name__)
             continue
-        kept, refused = DHR.candidates_for_cell(stems, existing, pool, grid)
+        own_ink = _box_own_ink.cell_ink(pws, c, grid, existing, floor=own_floor.get(p, float("inf")))   # ROADMAP 2.737 rule 1 (OMR_BOX_KEEPS_ONLY_ITS_OWN_INK); None with it OFF
+        kept, refused = DHR.candidates_for_cell(stems, existing, pool, grid, own_ink)
+        full = _box_own_ink.cell_ink(pws, c, grid, existing, on=_box_own_ink.solid_is_filled_enabled(), floor=own_floor.get(p, float("inf")))    # rule 3c; None OFF
+        lone = _box_own_ink.cell_ink(pws, c, grid, existing, on=_box_own_ink.lone_note_enabled(), floor=own_floor.get(p, float("inf")))      # ROADMAP 2.737 rule 2; None with it OFF
+        if lone is not None:
+            refused = _lone_note_second_look(log, cells, local, detections, c, grid, lone, refused, _staff_home_finder(pws, cells, local, p))
         for rf in refused:
             d = rf["det"]
             log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
                         why="dyad:" + rf["why"], candidate_class=d.smufl_name, score=float(rf["score"]),
-                        box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical])
+                        box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+                        **({"lone_look": rf["lone_look"]} if "lone_look" in rf else {}),
+                        **(own_ink.refused(d) if own_ink is not None else {}))
         if not kept:
             continue
         up = float(up)
@@ -1700,6 +1805,8 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
                     tx0, ty0, tx1, ty1 = got["trimmed"]
                     w_sp, h_sp = got["extent_sp"]
                     sx_page = bbox[0] + sx / up
+                    if got.get("value") is None and full is not None and full.head_page(to_page(SEH._box(d))):
+                        got = dict(got, value="filled", fill_from="solid_head_on_its_stem")
                     if w_sp < h_sp or (got.get("oval_width_sp") or 0.0) < head_ink.MIN_SPACES:
                         why = "not_oval"
                     elif min(abs(sx_page - tx0), abs(sx_page - tx1)) / sp_page > DHR.STEM_AT_EDGE_SPACES:
@@ -1712,7 +1819,8 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
             if why is not None:
                 log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
                             why="dyad_ink:" + why, candidate_class=d.smufl_name, score=float(kb["score"]),
-                            box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical])
+                            box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+                            **(own_ink.refused(d) if own_ink is not None else {}))
                 continue
             rx0, ry0, rx1, ry1 = got.get("rim_trimmed") or got["trimmed"]
             if home_of((rx0 + rx1) / 2.0, (ry0 + ry1) / 2.0, c) is not None:
@@ -1763,6 +1871,7 @@ def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, 
     `READERS.RESCUE_STEM_HEAD` (`source` `dyad_head_rescue`, `read_as` `chord_head_at_its_step`, so ADJUDICATE treats it as the dyad
     rescue's: GUESSED, refused where a later claim holds its ink); every refusal is filed as an abstention with why (`dyad_step:...`).
     Production boxes and every glyph index already filed are unchanged."""
+    from . import box_own_ink as _box_own_ink
     from . import dyad_head_rescue as DHR
     from . import stem_end_heads as SEH
     from ..template_matcher import SymbolDetection
@@ -1771,6 +1880,7 @@ def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, 
     page_binary = getattr(getattr(pws, "page", None), "binary", None)
     if page_binary is None:
         return
+    own_floor = _page_own_head_floor(pws, cells, local, detections)      # ROADMAP 2.737; {} with its switches off
     for p in sorted({c.page_index for c in cells or ()}):
         home_of = _staff_home_finder(pws, cells, local, p)
         seen: List[Sequence[float]] = []
@@ -1819,6 +1929,8 @@ def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, 
                 lst = []
                 detections[cell_key] = lst
             n_filed = 0
+            own_ink = _box_own_ink.cell_ink(pws, c, grid, existing, floor=own_floor.get(p, float("inf")))   # ROADMAP 2.737 rule 1 (OMR_BOX_KEEPS_ONLY_ITS_OWN_INK); None with it OFF
+            full = _box_own_ink.cell_ink(pws, c, grid, existing, on=_box_own_ink.solid_is_filled_enabled(), floor=own_floor.get(p, float("inf")))    # rule 3c; None OFF
             cell_reads: List[Dict[str, Any]] = []
             for d in sub_cut:
                 cb = _page_box(c, d)
@@ -1830,11 +1942,13 @@ def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, 
                     continue
                 reads, refused = DHR.chord_heads_at_step(page_binary, cb, heads_c, seen, foreign, sp_page, line_ys,
                                                          head_interior_white, notehead_ink_under, bar_span=(bbox[0], bbox[2]),
-                                                         header_right=header_right)
+                                                         header_right=header_right, own_ink=own_ink, full_ink=full,
+                                                         hair=_box_own_ink.hair_px(c))
                 for rf in refused:
                     log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
                                 why="dyad_step:" + str(rf["why"]), step=rf["step"], candidate_class=d.smufl_name, score=float(d.confidence),
-                                box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical])
+                                box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+                                **(own_ink.refused(d) if own_ink is not None else {}))
                 for rd in reads:
                     rd["candidate"] = d
                 cell_reads.extend(reads)
