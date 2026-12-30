@@ -117,3 +117,26 @@ no longer exists); 63 minutes. `data/on-read-2026-12-18/{report.txt,unjudged.txt
 - Not seen: Litolff p3 and Brahms p1 (truth pages outside the sample); a fresh gather (the rule is ADJUDICATE only).
 
 **Verdict (OURS):** meets the general criteria (DECISIONS 2026-12-14); sent to a small landing agent to switch ON.
+
+## Lane 2.745 (2026-12-30; STAGED INFER): a bar one dot short takes the dot the other parts print, written blue -- built OFF
+
+**Cause.** The judged note (Brahms p19 Clarinet 352) is a correct reading: the scan has no dot, so ADJUDICATE DECIDES a plain quarter. Nothing is narrowed, so no existing INFER rule may speak, and the harness refuses every change to a DECIDED verdict. **Process lesson.** "A DECIDED note is never moved by the bar" and "write it blue" meet on the one case they were said about; the rule was built with ONE declared, narrow exception (`Rule.dots_a_plain_reading`: a plain `adjudicate_duration` length gains one dot, nothing else). That exception contradicts the plain wording of rule 3.3 and the page fact's "never a DECIDED note moved" -- **it needs Sean's yes before the switch goes on.** Second lesson: the first replay got 2 of 3 bars wrong; a bar short by the size of one dot is also a bar missing an eighth.
+
+**Switch** `OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE` (default OFF). Code `inferences.dot_other_parts_print`, `infer._is_the_plain_reading_dotted`.
+
+**The rule** (ours where marked): a bar wholly read, one voice, no tuplet, printed meter, short by exactly half of one plain note; another staff of the system, its bar wholly read, has the same rests and notes of the same lengths in the same order (OURS: "the same rhythm") but for that note, dotted there by a dot mark of its own. Never: no other part prints it; short by anything else; a guessed length in the bar or on the witness; a note, rest or flag boxed in this bar standing where no read note or rest stands.
+
+**Ink or box.** The other part's dot: a detector box judged by `dot_role` (`dots_attached`), not an ink crop. Lengths and rests: ADJUDICATE's duration verdicts (head ink, beam/flag ink, rest class). Same beat: the order and lengths of events, no x alignment. The unexplained-mark refusal: box class and box x only.
+
+**The first replay's two wrong bars** (Brahms p19 Violin, both systems, bar index 5; print quarter, eighth, dotted quarter; the eighth boxed as refused rests or a bare flag): the quarter looked one dot short of parts playing two dotted quarters. Fixed by the unexplained-mark refusal; both are tests, and without the refusal both fire. NOT closed: an eighth the detector drew no box on at all would still pass. An ink check (a stem or flag with no read note) is not built; on the first of these bars the page stem reader filed no stem for the eighth.
+
+**Replay, rule alone, on saved gathers** (re-decided on this branch; not page reads). Fires:
+- Brahms p19 Clarinet bar 352, Bb5: dotted quarter. Right (his ruling).
+- Brahms p5 Horn bar 91, Bb4: dotted quarter. Right (his recorded bar has 1.5; today we write 1.0; the dot IS printed and unread).
+- Brahms p7 system 0 staff 9 first bar (PDF page index 7, not one of his pages): dotted half. The print has the dot (our look).
+- Brahms p1, p4, p14, p25 and Litolff full size p1, p2, p3, p5, p7, p8, p9: no firing.
+Judged right -> wrong 0; invented 0.
+
+**Gathers used** (newest that decides a meter): Brahms p0/1 and p0/14/19 lane 2.737 (12-30, p19 with and without `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`); Brahms p4 p5 p8 p25 and Litolff p5 p7 p8 p9 the 12-26 night case-book gathers (older than the GATHER readers landed since); Litolff p1-3 lane 2.726 (12-30). Not checked: Brahms p8 mostly (meter not decided on the 12-26 gather, 9 of his bars' cells testable), and nothing with a page read.
+
+Tests: `tools/omr/tests/test_staged_dot_other_parts_print_2_745.py` (14).
