@@ -10,11 +10,11 @@ RULE B, ONE CURVE IN PIECES (`OMR_ARC_IN_PIECES_IS_ONE_CURVE`): two pieces are o
   NEVER where they meet in a corner: that is two curves. Also never: two curves each already bound whole; a piece two others could go on from.
   GUESSED (blue): how small a gap and how smooth a turn are sizes of OURS (Probe DZ: 249 pairs of complete neighbours all meet in a corner).
 RULE A, THE END (`OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`): a slur ends on the note its tip stands over. Where the tip has not passed the middle of a note with its own
-  staccato dot, it ends on the note before. NEVER where that leaves two neighbours of one pitch (a tie's place); never a curve with no bend; never an end that goes on in another curve.
+  staccato dot, it ends on the note before. NEVER where that leaves two neighbours of one pitch (a tie's place); never where the end stood between two notes, one of them a tie's; never a curve with no bend; never an end that goes on in another curve.
   The first half is Sean's convention as it stands (the closest note where the ink ends) and is written PLAIN. The dot clause is OUR reading of his bars, not his words: it narrows
   his 2026-12-27 "Second note", rests on Litolff alone, and is GUESSED (blue).
 RULE C, TWO SLURS NEVER SHARE ONLY ONE END (`OMR_ARC_NEVER_SHARES_ONLY_ONE_END`): the shorter one inside is not a slur: it is a tie if its two notes are neighbours of one pitch,
-  else a piece of the longer. NEVER where the two bend opposite ways, one for each player; never an inner curve printed whole over two different notes (Sean 2026-12-29, Brahms p1
+  else a piece of the longer. NEVER the tie another curve already is; never where the two bend opposite ways, one for each player; never an inner curve printed whole over two different notes (Sean 2026-12-29, Brahms p1
   bar 18: Violin II *"It is"*, Viola *"Yes it is"*). NOTHING IS DROPPED: the piece is filed on the longer curve's own two notes, so EXPORT writes the two as one curve
   (`slur_bound_same_two_notes_as_another_reading`); a tie is written GUESSED.
 RULE D, THE SAME OUTER NOTE IS A TIE (`OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE`): between two neighbouring chords a curve above belongs to the top notes and one below to the bottom
@@ -375,6 +375,24 @@ def join_pieces(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[A
             blue(q["entry"], RULE_PIECES, WORD_PIECES, ["one slur", "two curves"], "how small the gap and how smooth the turn must be are sizes seen on two plates only")
 
 
+def _a_tie_may_stand_inside(P: _Page, c: Dict[str, Any], ends: Sequence[int]) -> bool:
+    """Whether the binder left an end between two notes, one of them the other end's neighbour of one pitch: a tie and a slur that touch are traced as one curve (Brahms p1 Viola 17: his
+    tie F3-F3 and the slur outside it meet at the left), and which of the two the tip belongs to is not read. Never where that tie has a curve of its own."""
+    if c["entry"].get("status") == "written":
+        return False
+    for s, side in ((0, "left"), (1, "right")):
+        u = c["entry"].get(side) or {}
+        if u.get("unbound") != "two_columns_at_end":
+            continue
+        for k in {P.col_of(c, key) for pair in u.get("candidates") or () for key in ([pair] if isinstance(pair, str) else pair)} - {None, ends[s]}:
+            i, j = (k, ends[1]) if s == 0 else (ends[0], k)
+            own = any(x is not c["entry"] and x.get("status") == "written" and x.get("kind") == "tie" and (P.col_of(c, x.get("start")), P.col_of(c, x.get("stop"))) == (i, j)
+                      for x in P.out)          # that tie has a curve of its own: this one is the slur
+            if j - i == 1 and not own and one_pitch(c["columns"][i]["heads"], c["columns"][j]["heads"]):
+                return True
+    return False
+
+
 def ends_by_tips(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any], reads: Dict[str, Any]) -> None:
     """Rule A over a page's binding: every slur, and every refused curve whose two ends are then named."""
     P = _Page(ev, page, out, items, reads)
@@ -389,6 +407,8 @@ def ends_by_tips(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[
         v = moved_ends(c["columns"], c["tips"], today if written else [t if t is not None else None for t in today], dotted, c["bow"], on, c["sp"])
         if v.get("refused", "") is None and not written and None not in today and today[0] < today[1]:
             continue          # both its ends were named and it was refused for another reason: not this rule's question
+        if v.get("ends") and _a_tie_may_stand_inside(P, c, v["ends"]):
+            v = dict(v, ends=None, refused="its_end_stood_between_a_tie_and_a_slur")
         if not v.get("ends"):
             if v.get("refused"):
                 e[TIP_KEY] = {"refused": v["refused"], "candidates": v["was"], "how": v["how"], "margin": round(abs(c["bow"]) - BENT_SPACES, 3)}
@@ -399,6 +419,10 @@ def ends_by_tips(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[
         P.write(e, "slur", start, stop, RULE_TIP, TIP_KEY, {"how": v["how"], "margin": round(abs(c["bow"]) - BENT_SPACES, 3)})
         if "before_a_dotted_note" in v["how"] and not guessed:
             blue(e, RULE_TIP, WORD_TIP, ["the note before", "the dotted note"], "ours, on one publisher: Sean's convention names the second note")
+
+
+def _already_a_tie(out: List[Dict[str, Any]], e: Dict[str, Any], start: str, stop: str) -> bool:
+    return any(x is not e and x.get("status") == "written" and x.get("kind") == "tie" and (x.get("start"), x.get("stop")) == (start, stop) for x in out)
 
 
 def never_only_one_end(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any], reads: Dict[str, Any]) -> None:
@@ -439,8 +463,10 @@ def never_only_one_end(ev: Any, page: Any, out: List[Dict[str, Any]], items: Seq
                     e[ONE_END_KEY] = {"refused": stopped, "candidates": [o["entry"].get("row")], "margin": ev_["margin"]}
                     continue
                 start, stop = P.pick(p["keys"], e, "left"), P.pick(q["keys"], e, "right")
-                if any(x is not e and x.get("status") == "written" and x.get("kind") == "tie" and (x.get("start"), x.get("stop")) == (start, stop) for x in out):
-                    ev_["same_as_a_written_tie"] = True
+                if _already_a_tie(out, e, start, stop):
+                    # that tie has its own curve already: this one is another note's of the chord (Brahms p1 Flute 12: the upper player's), and which is not read here
+                    e[ONE_END_KEY] = {"refused": "another_curve_is_already_this_tie", "candidates": [start, stop], "margin": ev_["margin"]}
+                    continue
                 P.write(e, "tie", start, stop, RULE_ONE_END, ONE_END_KEY, dict(ev_, was_read="tie"))
                 blue(e, RULE_ONE_END, WORD_ONE_END, ["tie", "slur"], "read from the longer slur it stands inside")
             else:

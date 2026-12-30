@@ -118,6 +118,20 @@ def test_tip_never_an_end_that_goes_on_in_another_curve():
     assert ask()["refused"] == "the_end_goes_on_in_another_curve" and ask(never_goes_on=False)["ends"] == (0, 2)
 
 
+def test_tip_never_where_a_tie_may_stand_inside(monkeypatch):
+    """Brahms p1 Viola bars 17-18: his tie F3-F3 and the slur outside it touch and are traced as one curve. The first build named it the slur and his tie was gone from the file."""
+    e = _runs("tip_tie_inside_p1")[112]
+    assert e["status"] == "abstained" and e[W.TIP_KEY]["refused"] == "its_end_stood_between_a_tie_and_a_slur"
+    monkeypatch.setattr(W, "_a_tie_may_stand_inside", lambda *a: False)
+    assert _runs("tip_tie_inside_p1")[112]["kind"] == "slur"
+
+
+def test_tip_a_tie_with_its_own_curve_leaves_the_other_curve_the_slur():
+    """Brahms p1 Flute bar 11: the same place between two notes, but his tie is run 133: 139 is his slur."""
+    on = _runs("tip_tie_has_its_own_p1")
+    assert on[133]["kind"] == "tie" and (on[139]["status"], on[139]["kind"]) == ("written", "slur") and on[139]["stop"] != on[133]["stop"]
+
+
 # ───────────────────────────── C: never only one end ─────────────────────────────
 
 def test_one_end_the_shorter_curve_between_two_neighbours_of_one_pitch_is_his_tie():
@@ -135,6 +149,14 @@ def test_one_end_never_an_inner_curve_printed_whole_seans_two_bars(monkeypatch, 
     ask = W.inner_of_one_end
     monkeypatch.setattr(W, "inner_of_one_end", lambda s, o: ask(s, o, never_whole=False, never_off_line=False))
     assert (_runs(name)[run]["start"], _runs(name)[run]["stop"]) != (off["start"], off["stop"])          # without the never his slur is lost in the longer one
+
+
+def test_one_end_never_the_tie_another_curve_already_is(monkeypatch):
+    """Brahms p1 Flute bar 12: one tie for each player. Run 172 is the lower player's; naming 171 the same tie took the upper player's B5-B5 out of the file."""
+    off, on = _runs("one_end_second_tie_p1", on=False), _runs("one_end_second_tie_p1")
+    assert on[171][W.ONE_END_KEY]["refused"] == "another_curve_is_already_this_tie" and on[171]["status"] == off[171]["status"] and on[172] == off[172]
+    monkeypatch.setattr(W, "_already_a_tie", lambda *a: False)
+    assert _runs("one_end_second_tie_p1")[171]["kind"] == "tie"
 
 
 def test_one_end_never_ink_off_the_longer_curves_line(monkeypatch):
