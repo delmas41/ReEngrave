@@ -1,0 +1,20 @@
+0 Cello bar 9 1344 {'accidental': 0.56, 'mark': 0.25, 'none': 0.42}
+1 Violin bar 9 1316 {'meter': 0.02, 'dynamic': 0.39, 'none': 0.58}
+5 Bassoon bar 276 3240 {'accidental': 0.98, 'none': 0.02}
+6 Oboe bar 274 2705 {'barline': 0.46, 'accidental': 0.47, 'none': 0.08}
+7 Viola bar 263 1443 {'accidental': 0.98, 'none': 0.02}
+8 Viola bar 276 2779 {'accidental': 0.77, 'stem': 0.2, 'none': 0.03}
+3 Bassoon bar 84 2459 {'barline': 0.38, 'dynamic': 0.61, 'accidental': 0.21, 'none': 0.01}
+28 Bassoons bar 81 1730 {'barline': 0.54, 'accidental': 0.46, 'none': 0.0}
+29 Viola bar 54 1677 {'barline': 0.56, 'none': 0.44}
+31 Bassoon bar 170 2956 {'barline': 0.13, 'accidental': 0.89, 'none': 0.01}
+32 Clarinet bar 149 3108 {'barline': 0.49, 'arc': 0.09, 'stem': 0.36, 'none': 0.1}
+33 Clarinet bar 155 3248 {'barline': 0.33, 'accidental': 0.73, 'none': 0.01}
+34 Violin bar 168 2602 {'accidental': 0.7, 'mark': 0.29, 'none': 0.01}
+35 Violin bar 170 2783 {'barline': 0.37, 'accidental': 0.42, 'none': 0.21}
+36 Clarinet bar 283 2369 {'barline': 0.69, 'accidental': 0.34, 'none': 0.01}
+37 Oboe bar 283 2295 {'barline': 0.68, 'accidental': 0.34, 'none': 0.0}
+nOboe_283 Oboe bar 283 2295 {'barline': 0.68, 'accidental': 0.34, 'none': 0.0}
+nClarinet_283 Clarinet bar 283 2369 {'barline': 0.69, 'accidental': 0.34, 'none': 0.01}
+nClarinet_296 Clarinet bar 296 2099 {'barline': 0.05, 'dynamic': 0.38, 'accidental': 0.93, 'stem': 0.2, 'none': 0.01}
+nClarinet_302 Clarinet bar 302 2503 {'barline': 0.47, 'accidental': 0.63, 'none': 0.0}
