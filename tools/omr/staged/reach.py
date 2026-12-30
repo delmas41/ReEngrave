@@ -548,6 +548,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.715: the pure placement and the switch (`OMR_MARK_WRITTEN_AT_ITS_NOTE`, default ON) for a dynamic or word written at the note it is printed with
     # (`export._part_xml`, the LilyPond twin `lilypond._collect_bars`); reads page rows, files no row of its own.
     "mark_place.py",
+    # ROADMAP 2.721: the pure rules and the switch (`OMR_SMALL_PRINT_RULES`, default ON since 2026-12-29) of six small engraving rules, read by `text.adjudicate_dynamic_gap_owner`,
+    # `text.adjudicate_direction`, `rhythm._rest_ruling`, `rhythm.rest_is_arc_ink` and the exporter; reads no record, files no row of its own.
+    "small_rules.py",
     # ROADMAP 2.594: pure helpers and the switches (`OMR_NOT_DROPPED_*`, default ON since 2026-12-17) for the exporter's 'nothing we had in hand is dropped without a trace'; files no row.
     "not_dropped.py",
     # ROADMAP 2.719: pure (a mark's place and the notes near it in; its note out) for `adjudicators/note_mark_binding.adjudicate_note_mark_binding`, and for
