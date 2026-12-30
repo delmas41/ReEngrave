@@ -2085,8 +2085,8 @@
     ]
    },
    "events": "Bn2+Bn3/4 G2+G3/4",
-   "marks": "slur2-stop@0",
-   "note": null,
+   "marks": "slur2-stop@1",
+   "note": "both slurs from bar 260, above and below, end on this bar's second note (Sean 2026-12-29)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -2100,9 +2100,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-02 df4f646a5",
+    "sheets": "manager session question tiles out/print/questions-1229b/6_litolff_p8_bassoon_bar260_upper.png and 7_..._lower.png (full-size p8; answers.json n 8, 9; DECISIONS 2026-12-29)",
     "n": 47,
-    "said": "good"
+    "said": "good. [Later, 2026-12-29, asked of the upper slur from bar 260 whether it ends on the first or the second note after the barline:] \"On the second note\"; [of the lower slur, the same question:] \"On the second note\""
    }
   },
   {
