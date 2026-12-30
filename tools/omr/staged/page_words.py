@@ -859,6 +859,11 @@ def words_there(lk: PageLook, before: Sequence[PageLook] = (), scope: Any = None
     pats = patterns(cs)
     if not pats:
         return []
+    im = lk.ink()
+    for w in lk.sure:                                     # a dynamic run together with a barline or a stem could not be cut off: the word's shape shows its own place
+        hs = [h for h in fits(im, lk.scale, [p for p in pats if p[0] == w.words[0]]) if h["v"] >= FIT_WITH_SPELLING and overlap(h["b"], w.box) > 0.8] if w.shared else []
+        if hs:
+            w.box, w.shared = [float(v) for v in max(hs, key=lambda h: h["v"])["b"]], False
     guessed_words(lk, pats, printed_forms(cs), scope)
     return [w for w in lk.alone if len(w.words[0]) >= 3]
 
@@ -993,6 +998,7 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
             return None
         b = w.box
         return DT.TextCandidate(own[0], int(m), (int(b[0]), int(b[1]), int(np.ceil(b[2])), int(np.ceil(b[3]))), own[1], max(1, len(fold(w.text))))
+    there = words_there(lk, getattr(pws, "page_words_before", None) or (), scope)
     words = written_words(lk, scope)
     for w in words:
         c = candidate(w)
@@ -1015,7 +1021,9 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
             terms=tuple(hit.terms) if hit is not None else tuple(w.words), reader=w.reader, library=tuple(hit.library) if hit is not None else (),
             other_language=bool(hit.other_language) if hit is not None else False, metronome=w.metronome, candidate_index=ci))
     lines: List[Dict[str, Any]] = []
-    for q in sorted((q for q in lk.boxes if looks_like_a_word(q, staves) and not any(overlap(q["b"], w.box) > 0.4 for w in words)), key=lambda q: q["b"][0]):
+    # where a word's shape stands in a misspelled box, the word's own ink is its place: an f read into the box beside it (`pif` for `più f`) is the dynamic's
+    boxes = [dict(q, b=next((list(w.box) for w in there if overlap(w.box, q["b"]) > 0.6 and w.box[2] - w.box[0] >= 0.5 * (q["b"][2] - q["b"][0])), q["b"])) for q in lk.boxes]
+    for q in sorted((q for q in boxes if looks_like_a_word(q, staves) and not any(overlap(q["b"], w.box) > 0.4 for w in words)), key=lambda q: q["b"][0]):
         # misspelled boxes that follow each other on one line of type are ONE unread text (`ardiuas piip` for `sempre più`), never a dynamic's own letters
         ln = next((l for l in lines if _follows(l["last"], q["b"], staves[0].sp)), None) if fold(q["t"]) not in DL._DYNAMIC_LETTERS else None
         if ln is None:
@@ -1029,7 +1037,7 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
             info["page_readings"][len(cands)] = ln["t"]
             info["rejected"].extend(ln["t"])
             cands.append(c)
-    for w in words_there(lk, getattr(pws, "page_words_before", None) or (), scope):
+    for w in there:
         c = candidate(w)
         if c is not None:
             info["page_readings"][len(cands)], info["word_there"][len(cands)] = [w.read_as], w.text
