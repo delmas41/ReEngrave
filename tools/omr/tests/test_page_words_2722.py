@@ -216,6 +216,8 @@ def test_a_held_word_is_written_as_it_is_where_the_phrase_does_not_come_together
     log, pws = _gather(monkeypatch, fx["sempre"])
     assert [w.words for w, _f in pws.page_words_look.held] == [("piu",)]
     monkeypatch.setattr(PW, "patterns", lambda _c: [])
+    assert {w.words[0] for w in pws.page_words_look.alone} == {"sempre"}
+    pws.page_words_look.alone = []
     seen = {r.id for r in log.all_rows()}
     assert G.gather_page_word_fills(log, PW.State([pws.page_words_look]), None) == 0
     new = [r for r in log.all_rows() if r.id not in seen]
@@ -272,3 +274,46 @@ def test_sempre_after_a_marking_is_its_own_word():
     w = lambda t, x: PW.Word((PW.fold(t),), t, [x, 100.0, x + 200.0, 160.0], "exact", "apple")
     assert [p.text for p in PW.phrases([w("dolce", 0.0), w("sempre", 230.0)], [], 27.0)] == ["dolce", "sempre"]
     assert [p.text for p in PW.phrases([w("sempre", 0.0), w("più", 230.0)], [], 27.0)] == ["sempre più"]
+
+
+def test_sempre_after_a_marking_stands_in_that_markings_bar():
+    """Brahms p14 bars 273-274: `p dolce sempre`, the barline between the two words. One instruction, begun in 273."""
+    w = lambda t, x: PW.Word((PW.fold(t),), t, [x, 100.0, x + 100.0, 160.0], "exact", "apple")
+    look = NS(staves=[NS(sp=27.0)], spans={0: [(273, 0, 115), (274, 115, 600)]})
+    dolce, sempre = PW.phrases([w("dolce", 0.0), w("sempre", 130.0)], [], 27.0)
+    assert [PW.bar_of(p, look, 0) for p in (dolce, sempre)] == [273, 273]
+    assert PW.bar_of(PW.phrases([w("sempre", 130.0)], [], 27.0)[0], look, 0) == 274          # alone it stands where it is printed
+
+
+def _bar_with(directions, box, monkeypatch, on=True):
+    from tools.omr.staged import export as SX
+    monkeypatch.setenv(PW.ENV, "1" if on else "")
+    cell = SX.Cell(0, 0, 0, 0)
+    cell.directions = list(directions)
+    rec = NS(verdict=lambda q, s: {"detail": {"guessed_words": [{"box": box}]}} if q == SX.Q.DIRECTION else {})
+    SX._place_markings(rec, {"a": NS(page=0, system=0, staff=0, n_measures=1, cells={0: cell})})
+    return cell.directions
+
+
+def test_a_guessed_piu_is_written_with_the_dynamic_after_it(monkeypatch):
+    """page-facts: `più f` is ONE dynamic (Brahms p4 bar 63, Bassoons and Violin II)."""
+    import json
+    import xml.etree.ElementTree as ET
+    from tools.omr.staged import bar_truth as BT, export as SX
+    g = lambda t: json.dumps({"text": t, "guess": {"rule": "letter_mold_word"}})
+    box = [100.0, 10.0, 230.0, 70.0]
+    got = _bar_with([(100.0, "words_guess", g("più")), (240.0, "dynamics", "f")], box, monkeypatch)
+    assert len(got) == 1
+    el = ET.fromstring(SX._direction_xml(got[0][1], got[0][2], ""))
+    assert BT.modifier_dynamic(el) == ("piu", "f") and el.find("direction-type/words").get("color") == SX.GUESS_COLOR
+    for other in ([(100.0, "words_guess", g("dolce")), (240.0, "dynamics", "f")], [(100.0, "words_guess", g("più")), (400.0, "dynamics", "f")],
+                  [(50.0, "dynamics", "f"), (100.0, "words_guess", g("più"))]):
+        assert _bar_with(other, box, monkeypatch) == other
+    two = [(100.0, "words_guess", g("più")), (240.0, "dynamics", "f")]
+    assert _bar_with(two, box, monkeypatch, on=False) == two
+
+
+def test_a_word_known_while_its_page_was_read_is_never_dropped(monkeypatch, fx):
+    log, pws = _gather(monkeypatch, fx["sempre"])
+    monkeypatch.setattr(PW, "patterns", lambda _c: [])
+    assert G.gather_page_word_fills(log, PW.State([pws.page_words_look]), None) == 2

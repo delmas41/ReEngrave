@@ -16891,7 +16891,10 @@ def gather_page_word_fills(log: Log, state: Any, molds: Any, *, progress: bool =
         if not look.staves:
             continue
         p, sp = look.page, look.staves[0].sp
+        seen_before = [w for w in look.alone if len(w.words[0]) >= 3]
         words, refused = PW.guessed_words(look, pats, printed)
+        # a place said to hold a word while its page was read (`word_there`) is written: never known as text and then dropped
+        words += [w for w in seen_before if not any(PW.overlap(w.box, b) > 0.4 for b in [*(g.box for g in words), *(s.box for s in look.sure)])]
         for w, file_it in look.held:                       # a sure word whose phrase did not come together is written as it is
             if not any(PW.overlap(w.box, g.box) > 0.9 for g in words):
                 file_it()

@@ -333,6 +333,7 @@ class Word:
     read_as: str = ""
     metronome: str = ""
     shared: bool = False       # a dynamic's ink still stands in the box: no copy of the word is cut from it
+    after: Optional[float] = None                   # the left edge of the marking this word goes on (`dolce` before `sempre`): it stands in that marking's bar
     crossed: Optional[List[float]] = None           # the staff lines that run through its letters (`lines_through`); None: not asked
 
 
@@ -625,6 +626,7 @@ def phrases(words: Sequence[Word], loose: Sequence[Dict[str, Any]], sp: float, s
                 run.append(n)
         while run and run[-1].how == "link":
             run.pop()
+        start = run[0].box[0] if run else None
         while run:
             # the longest stretch from the left the lexicon reads whole; then the rest
             for j in range(len(run), 0, -1):
@@ -640,6 +642,10 @@ def phrases(words: Sequence[Word], loose: Sequence[Dict[str, Any]], sp: float, s
                     [min(w.box[0] for w in part), min(w.box[1] for w in part), max(w.box[2] for w in part), max(w.box[3] for w in part)],
                     real[0].how if len({w.how for w in real}) == 1 else "mixed", next((w.reader for w in real if w.reader == SOURCE), real[0].reader), place_by=real[0].place_by,
                     fit=min((w.fit for w in real if w.fit is not None), default=None), read_as=" ".join(w.read_as for w in part)))
+                if part[0].words[0] == "sempre" and part[0].box[0] > start:
+                    out[-1].after = start              # `p dolce | sempre` over a barline is one instruction, begun before it (Brahms p14 bar 273)
+                else:
+                    start = part[0].box[0]
             run = run[len(part):]
     return out
 
@@ -966,11 +972,12 @@ def _metronome_after(w: Word, boxes: Sequence[Dict[str, Any]], sp: float) -> str
 
 
 def bar_of(w: Word, look: "PageLook", staff: int) -> Optional[int]:
-    """The bar a word stands in: its first letter's. A part's name goes with the notes it names: where a barline runs through it, the bar most of it stands in."""
+    """The bar a word stands in: its first letter's. A part's name goes with the notes it names: where a barline runs through it, the bar most of it stands in.
+    A `sempre` that goes on a marking stands in the bar where that marking begins."""
     from .. import direction_lexicon as DL
     from .. import direction_text as DT
     part = any(c == "part" and fold(t) in w.words for t, c in DL.TERMS.items())
-    x = (w.box[0] + w.box[2]) / 2.0 if part else w.box[0] + 0.5 * look.staves[0].sp
+    x = (w.box[0] + w.box[2]) / 2.0 if part else (w.box[0] if w.after is None else w.after) + 0.5 * look.staves[0].sp
     return DT._measure_at(look.spans.get(staff) or [], int(x))
 
 
@@ -1024,7 +1031,8 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
     lines: List[Dict[str, Any]] = []
     # where a word's shape stands in a misspelled box, the word's own ink is its place: an f read into the box beside it (`pif` for `più f`) is the dynamic's
     boxes = [dict(q, b=next((list(w.box) for w in there if overlap(w.box, q["b"]) > 0.6 and w.box[2] - w.box[0] >= 0.5 * (q["b"][2] - q["b"][0])), q["b"])) for q in lk.boxes]
-    for q in sorted((q for q in boxes if looks_like_a_word(q, staves) and not any(overlap(q["b"], w.box) > 0.4 for w in words)), key=lambda q: q["b"][0]):
+    # a box a known word's shape explains is that word (filed below), never an unread text as well: the unread line would be given another staff's word
+    for q in sorted((q for q in boxes if looks_like_a_word(q, staves) and not any(overlap(q["b"], w.box) > 0.4 for w in [*words, *there])), key=lambda q: q["b"][0]):
         # misspelled boxes that follow each other on one line of type are ONE unread text (`ardiuas piip` for `sempre più`), never a dynamic's own letters
         ln = next((l for l in lines if _follows(l["last"], q["b"], staves[0].sp)), None) if fold(q["t"]) not in DL._DYNAMIC_LETTERS else None
         if ln is None:
