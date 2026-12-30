@@ -12699,3 +12699,47 @@ and the bar then fills exactly, place the players and write the copy blue. ANSWE
 **Left blue:** Brahms p1 0/0/3 and 0/0/4 (a slur through the flag), p4 1/9/3 and p5 0/11/3 (letters at the tip), p4 1/11/4 (named a slash); Litolff p7 1/3/14 and
 p8 1/8/11/5 (the flag is broken from its root); the upstream ones. For the loss ledger, not a refusal: Brahms p4 1/13/8/1 Contrabass F2, his eighth,
 is written a plain sixteenth: the beam reader reads two levels in a slur that crosses the flag.
+
+## PROBE EA (ROADMAP 2.729), 2026-12-29 -- THE NOTES AND RESTS WE WRITE THAT HIS BARS DO NOT HAVE (STAGED; read-only; saved files only; branch `probe-EA`; scratch `probeEA/`; crops looked at by the probe only)
+
+### Part 1 -- what was tried before
+"ON" = the switch's code is on `origin/main` and its landing commit or ROADMAP row says default ON.
+
+| attempt | what it tried, in a musician's words | what it measured | fate | left open |
+|---|---|---|---|---|
+| 2.30 / 2.42 / 2.186 | two boxes on one mark are one note, or one rest | 2.186: 58 rests boxed under two names (2.182a, his tiles) | ON | sees only boxes nearly on top of one another; two boxes a step apart pass |
+| 2.482 | a note that is not printed is never written | 38 extras on Brahms p1: 36 in bars already red, 2 a hidden copy; truly unmarked Brahms 0, Litolff 3 | stopped at step 0 | the first time the extras turned out to be the yardstick's |
+| 2.497 | how many hollow heads stand a third apart, and how boxed | his 77 on Litolff p2-p3: 39 right, 38 wrong | measured | a finder by ink alone reaches 53% |
+| 2.516 | two stacked heads share the ink between them | six new chords, named by him | ON 12-15 | -- |
+| 2.578 / 2.582 | count the heads in a stack | -- | closed, no head counter | the counter |
+| 2.610 | a hollow head's two white parts are one hole | Litolff 126 right / 33 lost; Brahms none | ON 12-22 | on the staff only |
+| 2.614 | read a half note's head along its stem | 42 wrong groups against 312 right; two extras gone on Litolff p2 | ON 12-22 | SILENT where any head of the group is beyond the staff, and where a box holds no head it read |
+| 2.625 | the two heads of a second sound together | reads 13 of 14, 0 changed | ON 12-23 | seconds only |
+| Probe CG, half B | one printed head with two notes on it: both blue | marks 8 Litolff, turns 2 right blue; Brahms never acts | "a small item, not a lane" | never built; it asks a sort that reads two touching heads as one slit |
+| 2.712, look 4 | three notes for two players, two are one head | 4 Litolff rows, 0 changed; three notes stand 0 times in 2,203 beats of his | whole build DROPPED by Sean 12-28 | wind staves only: the Viola never asked |
+| 2.688 | a refusal measures one head's own ink | -- | ON, run 11 | refuses by size: a head-sized piece of a sharp or a letter passes |
+| 2.706 (DW) | a letter is never a note | 4 on nine pages; removes 2, right removed 0 | no lane, sent to 2.707 | "ten.", which no reader reads as a word |
+| 2.707 / 2.710 | text claims its ink; letters read by the score's own type | -- | ON, run 16 | a word nobody reads claims nothing |
+| 2.687 | a note is put together where its ink meets | 21 gained, 0 right to wrong | ON, run 19 | files "no stem ink touches the head"; nothing refuses on it |
+| 2.720 | a sign and a note that touch share ink | 1 of 38 lost by it | saved for later (Sean 12-29) | -- |
+| 2.634 | a beam on the stem keeps the head black | Litolff 8 lost | ON; uncovered the extra Ab4 of p9 Bassoon 278 | -- |
+| 2.603 | a hollow head no box holds is read by its likeness | one extra note, blue | ON | -- |
+| 2.600 / 2.627 / 2.636 | the other player's whole rest: read; his whole bar; plain when alone | 21 read; 14 of 18; 15 of 18 plain | all ON | 2.627 did nothing where no meter is in force |
+| 2.721 rule 4 | with no meter too, that rest has its own voice (`5e62ffc78`) | its own table | OFF, NOT on main (`lane-2.721`, `land-run-20`) | see cause 1 |
+| 2.346 / 2.633 | ink refused as a note does not count in the bar; a neighbour's scrap does not stop two players being timed | -- | 2.633 landed | -- |
+| 2.131 / 2.133 / 2.138 | a small wedge is a staccato, not a dot or a hairpin | -- | 2.131, 2.138 ON; 2.133 parked | nothing found on a wedge read as a REST |
+
+**Growing or shrinking, the same eight pages, 12-28 to 12-29 (first+hanging).** Extra note: Litolff 8+6 to 18+1, Brahms 8+0 to 8+4. Extra rest: Litolff 2 to 28, Brahms 8 to 2. "Second": Litolff 2+1 to 30+2, Brahms 0.
+The Litolff growth is in reads that lost their meter; it is not new invention (cause 1).
+
+**(a) SETTLED BY SEAN.**
+- 2026-09-30 "Yes - a second is always on opposite sides of the stem"; 2026-12-22 "Never 2 notes on the same side that close to each other".
+- 2026-12-26 "Yes, that box": one box can lie across the join of two hollow heads a third apart.
+- 2026-12-15 on the block: "If it's below a line, then it's a whole."; a whole rest means the BAR; the resting player's whole rest is his whole bar (2.627); 2026-12-24 "Yes plain".
+- 2026-12-29 "Yes it does": a stem sticks out past its notes at one end.
+- 2026-12-27 "Can we have a rule that never allows something that looks like a letter to be mistaken for a note?"
+- 2026-10-16 "Grace Notes never take up math in the measure".
+
+**(b) DEAD.** Letting EXPORT split a chord on two stems (2.482: 15 right to wrong). Blue on any group the head sort calls two heads (CG half A: 21 right turned blue for 6 wrong). A by-ink finder of hollow thirds (2.497). The two-player build as one lane (Sean, 12-28).
+
+**(c) NEVER TRIED, OR STOPPED SHORT.** His "never on the same side" asked of the notes we are about to WRITE, beyond the staff and on strings too. A staccato wedge read as a rest. A rest that hangs from the next staff's line. A head whose own row says no stem touches it (tried below: fails).
