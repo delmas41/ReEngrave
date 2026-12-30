@@ -12909,3 +12909,87 @@ stop: one more start than stops in the file. Both players hold the note; a notat
 Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
 that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
 19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
+
+## LANE 2.544 ROUND 2 (2026-12-29): A TIED BAR KEEPS ITS VOICE; A TIE STAYS UNDER ANOTHER CURVE
+
+STAGED EXPORT only. Two rules, two switches, both built OFF; unset, both files are byte-identical to main on all eight exports (thirteen truth pages).
+Saved records re-exported (12 pages: lane 2.721's `tog/on`; Litolff 5: `rout/unset/lit035`); no gather, no page read. Case book: yes, his bars only.
+
+**CAUSE.** (1) EXPORT decides a bar's voices one bar at a time and pairs the ties afterwards, so a note held over the barline is voice 2 in the parted bar and
+voice 1 in the plain bar beside it; LilyPond draws no tie between two voices. (2) `_arc_reading` gave up a tie read at both its notes as soon as any
+written curve named one of the same detector boxes, whichever notes that curve joins.
+**PROCESS LESSON.** `bar_truth` compares notes, values and ties, not voices, so it scored right->wrong 0 while round 2's first build put five bars of the
+first bassoon's line into the second's voice (Brahms 1, 15-19). His bars were read by eye for every bar that moved, and that is what found it.
+
+**RULE 1, `OMR_TIED_BAR_KEEPS_ITS_VOICE`** (ours, not yet put to Sean): a bar written in one voice is written in the voice of the note it is tied to in the bar
+beside it. NEVER a tied stem read up into the lower voice; never where the tied note shares its beat with a stem read the other way (two players there);
+never where the bar's ties lead into both voices; never a bar in two voices. The whole bar changes voice, nothing else.
+**RULE 2, `OMR_TIE_UNDER_ANOTHER_CURVE_STAYS`**: a tie read at both its notes gives way only to a written curve on those same two notes; never a pair of the
+retired nearest-heads reading (2.305 r9). On Brahms 4 that is 1 tie kept against 53 given up as before.
+
+**1. What changed in the exported file** (both ON against unset; no note, rest, value, or order of notes moves on any page)
+- Brahms: 12 bars change voice; ties +6 on both notes (rule 2); three notes gain their flat; two blue dashed "ends not joined" curves go (they ARE two of
+  those ties); one more blue note (a carried guessed flat); two tie starts and one stop leave UNPRINTED unison copies.
+- Litolff: rule 1 changes nothing, both files byte-identical (it has no such tie); rule 2 ties +2 on both notes, one red "tie or slur unread" goes.
+
+**2. Tiles:** none sent. **3. His bars:** right->wrong 0, unwritten->wrong 0, right->gone 0 on all thirteen pages, each rule alone and both.
+
+| publisher, page | his ties | right, unset -> rule 1 -> rule 2 -> both |
+|---|---|---|
+| Brahms 1 | 118 | 112 -> 112 -> 113 -> 113 |
+| Brahms 4 | 59 | 57 -> 57 -> 58 -> 58 |
+| Brahms 5 | 121 | 115 -> 115 -> 115 -> 115 |
+| Brahms 14 | 60 | 51 -> 51 -> 52 -> 52 |
+| Brahms 19 | 83 | 72 -> 72 -> 75 -> 75 |
+| Brahms 25 | 70 | 68, no change |
+| Litolff 1, 2, 5, 7, 8 | 284 | 264, no change |
+| Litolff 3 | 87 | 76 -> 76 -> 77 -> 77 |
+| Litolff 9 | 114 | 95 -> 95 -> 96 -> 96 |
+
+Pitches wrong -> right: 3 (Brahms 19: Contrabassoon 361 and Contrabass 361 Fb4, Violin 355 Cb5). His judged answers (`judged score-file`, all eight exports, both ON against unset): no answer changes status; right->wrong 0.
+`staged.check` 255 with the switches unset and ON.
+
+**The thirteen (rule 1).** All were already in the MusicXML on both notes and as `~` in the .ly, in two voices, and none was drawn. With the rule all
+thirteen are in ONE voice and DRAWN (LilyPond's own list of the ties it created): Brahms 5 Flute 80-81 Ab5, Gb6; Bassoon 80-81 Ab3, Gb4; Horn 94-95 G4, D5;
+Brahms 14 Flute 263-264 Ab5, Db6; Brahms 19 Horn 354-355 D5, F5 and 355-356 D5, F5; Violin 367-368 F#5.
+A FOURTEENTH, not in run 21's list: Brahms 1 Bassoon 14-15 Db3. In both files, NOT drawn, before and after: bar 15's first beat is two players (his note:
+"the first eighth is two voices (stems up and down)") and the file writes it as one. Its cause is that bar's voices, not the tie.
+
+**The eight (rule 2)**, all now in the MusicXML on both notes, in the .ly and drawn: Brahms 1 Violin 16 C4; Brahms 4 Bassoon 71 G4; Brahms 14 Horn 278 G4;
+Brahms 19 Contrabassoon 360 Fb4, Contrabass 360 Fb4, Violin 354 Cb5; Litolff 3 Horn 89 C4; Litolff 9 Bassoon 296 Eb4. Four of them (Bassoon 71, Horn 278,
+Horn 89, Bassoon 296) were ALREADY drawn: a `~` on a chord ties every note the two chords share, so the .ly showed them though the MusicXML did not.
+
+**The dashed curve and the word.** Round 2's replay did not add a dashed curve: it took away two (Brahms 1 Violin 16, Brahms 19 Contrabass 360), each the
+kept tie itself, which his bars have as a tie. It added one red "arc: tie or slur unread" on Brahms 1 Violin 17, about that same curve; wrong, so rule 2
+now takes back the red words of an open curve seen in the tie's own box that names both its notes. On Litolff 9 one red word GOES the same way.
+
+**The unison at Brahms 19, P10, bar 32 into 33 (Violin 367-368).** The record decides ONE tie. Bar 32's F#5 is one note written for both voices, one copy
+unprinted; the copy also carried a start, because the next bar stood in ITS voice. With rule 1 the next bar is in the printed note's voice, the existing
+`_drop_dangling_unison_ties` drops the copy's start, and one start meets one stop.
+
+**The bars that change voice, 12** (round 1 counted fifteen): Brahms 5 Flute 81, Bassoon 81, Horn 95; 14 Flute 264; 19 Horn 352, 353, 354, 356, 357 and
+Violin 368, 369, 370. LilyPond's list of every stem (with direction) and rest (with place) is the same before and after on all of them: the .ly bar is set in
+that voice's context with `\oneVoice`. Bar 357 holds three octaves E4-E5 with stems READ UP, not tied; they go with their bar.
+
+**Ink or box.** Tie pairs: the record's `tie_pair` (a box pair bound at both notes) and `page_arc_binding` (ink). Which curve replaces a tie: before, a shared
+BOX; now the NOTES the traced curve is bound to (ink); the shared box only says where to look. Stem direction: `stem_direction_read` (ink). Voice of the
+neighbour bar: the writer's own split.
+
+**Not fixed, seen here.** (a) Horn 352-354: his two short hairpins are right in the MusicXML; the .ly lacks one start and one end mark, so before LilyPond ran one
+of them ten bars on to the next `f`; with rule 1 it draws none. An older fault of the .ly writer. (b) A tie from the UPPER voice of a parted bar into a
+plain bar is not drawn either; not counted, not touched.
+
+**NOT CHECKED.** How Finale, Sibelius or MuseScore shows a bar that holds only voice 2: our MusicXML writes no `<stem>`, so a program may turn those stems
+down (bar 357's octaves are printed up) or fill voice 1 with a rest. His answered bars list these held notes in the FIRST line of the parted bar
+(Flute 80, Horn 94, Flute 263, Violin 367), which would need the lower-stemmed notes in the upper voice there; the brief forbids that against a read stem,
+so it was not tried. A whole movement and a page with its meter read. `bar_truth` does not see voices.
+
+**From the old lane (`origin/lane-2.544`):** no code. Kept as ideas: the cause; never against a stem read up; never where another tie leads to the other
+voice; a held line moves whole or not at all; only ties the file writes. Rewritten: it split the plain bar in two and moved the tied note alone (needing a meter and
+fillers); this moves the whole bar after pairing and gives LilyPond the context. Its switch `OMR_TIED_NOTES_ONE_VOICE` is not on this branch.
+
+**Functions.** Changed: `export._arc_reading`, `_pair_arcs`, `_part_xml`, `_drop_open_words_of_written_runs` (its counter's name), `Cell`; `lilypond._collect_bars`,
+`_render_bar`, `_staff_block`, `_Bar`. New: `_stands_with_another_stem`, `_written_voices_by_bar`, `_tied_bars_keep_their_voice`, `_in_its_written_voice`,
+`_a_written_curve_joins`, `_open_runs_written_as_a_kept_tie`, `lilypond._bars_in_one_context` (a one-voice bar joined to a moved one by a slur, hairpin or tie shares its
+context; no case on these pages), and the two switches. Tie and slur naming and the pitch-name refusal (2.734) are not touched.
+Scratch: `.../856574397030/scratchpad/l2544/` (`table.py`, `kinds.py`, `score.py`, `ties.py`).
