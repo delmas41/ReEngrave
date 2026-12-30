@@ -48,6 +48,19 @@ DEFAULT_OUT_DIR = ROOT / "data" / "dossiers"
 _SKIP_PREFIXES = ("bwv", "bach-", "chorale")
 
 
+#: ROADMAP 2.740: composers whose period is on file, each with who said it. A composer not listed carries NO period (never guessed); the
+#: old horn notation then rests on the year of engraving alone. Add a composer only with a source.
+COMPOSER_PERIODS = {
+    "Brahms, Johannes": {"period": "romantic",
+                         "source": "Sean 2026-12-29, asked whether 'the classical period' takes in Brahms: 'Classical and romantic'"},
+}
+
+
+def _period_of(composer):
+    p = COMPOSER_PERIODS.get(composer)
+    return {"composer_period": dict(p)} if p else {}
+
+
 def _is_orchestral(stem: str) -> bool:
     low = stem.lower()
     return not any(low.startswith(p) for p in _SKIP_PREFIXES)
@@ -188,6 +201,7 @@ def dossier_from_score(path: Path, work_id: str) -> dict[str, Any]:
         },
         "title": str(score.metadata.title) if score.metadata else None,
         "composer": str(score.metadata.composer) if score.metadata else None,
+        **_period_of(str(score.metadata.composer) if score.metadata else None),
         "total_measures": total_measures,
         "starting_meter": starting_meter,
         "meter_changes": meter_changes,

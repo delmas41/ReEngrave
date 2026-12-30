@@ -3185,15 +3185,16 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
     never from the instrument's name alone except an instrument built in one key on a staff of its own. Where a woodwind's own key
     differs from what the name says: abstain and mark. The interval is `part_transposition.INTERVALS`' row or an abstention.
 
-    A horn in BASS clef (Sean 2026-12-29, ROADMAP 2.724): in a score from before 1900 it is written a fourth below where it sounds; the
-    score's date is the plate's year in the catalog (`Q.DOCUMENT_IDENTITY`), and with no such year, or one from 1900 on, it stays held.
-
-    A horn whose row leaves the OCTAVE open (no alto/basso word on "in C"/"in B") is closed HERE, after `restate_pitch`
+    A horn whose row leaves the OCTAVE open (no alto/basso word on "in C"/"in B"; any bass-clef horn) is closed HERE, after `restate_pitch`
     has decided the written pitches (Sean 2026-12-25, "One way would be able to look at the range"): the part's own plainly read notes
     (DECIDED `Q.PITCH` from position and clef, no candidates -- never a guessed head) on every staff of the part in that same crook and
     clef, sounded under each reading, against the instrument's sounding range (`part_transposition.octave_by_range`). One reading fits:
     it follows (`octave_by_range`). The default (Adler) fits and so does the other: a LABELLED default (`octave_by_default`, written
-    with a note at the part). The pure body: `part_transposition.decide_staff`."""
+    with a note at the part). The pure body: `part_transposition.decide_staff`.
+
+    ROADMAP 2.740 (`OMR_OLD_HORN_NOTATION`, default OFF): a note ADJUDICATE gave to another staff, or left without an owner, is no
+    witness to the range test (`move_glyph` restates its pitch only after this rule), and horns of the old notation take Sean's reading
+    (`part_transposition.apply_old_notation`)."""
     from . import part_transposition as PT
     if not PT.enabled():
         return []
@@ -3215,25 +3216,21 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
         named_of[st] = nv.value if nv.outcome is Outcome.DECIDED else {"pitch": None, "why": nv.reason, "label": (nv.detail or {}).get("label")}
     shared = any(_condensed(log, st, used) for st in staves) or any(_label_is_shared(n.get("label")) for n in named_of.values())
 
-    def base(st: Subject):
+    def base(st: Subject, as_clef: Optional[str] = None, as_inside: Optional[Sequence[Optional[str]]] = None):
         mates = [((m.page or 0, m.system or 0), m.to_key(), n) for m, n in named_of.items() if m != st]
         clef = _standing_decided(log, Q.CLEF, st, used)
         kw = _standing_decided(log, Q.KEY_SIGNATURE, st, used)
         inside = [k for _x, k, _r in _clef_changes(log, st)]
-        instrument, era = _instrument_of_staff(log, st, used), None
-        if instrument == "Horn" and clef == "bass":
-            ident = log.rows(Q.DOCUMENT_IDENTITY, R.DOCUMENT)
-            if ident:
-                used.append(ident[-1].id)
-                d = ident[-1].detail or {}
-                era = PT.score_era(PT.edition_year(d.get("publisher"), d.get("publisher_year")))
-        return PT.decide_staff(named=named_of.get(st), instrument=instrument, era=era, clef=clef if isinstance(clef, str) else None,
+        if as_clef is not None:                 # ROADMAP 2.740: the printed pitch alone, asked as a staff in one clef
+            clef, inside = as_clef, list(as_inside or ())
+        return PT.decide_staff(named=named_of.get(st), instrument=_instrument_of_staff(log, st, used), clef=clef if isinstance(clef, str) else None,
                                here=(st.page or 0, st.system or 0), mates=mates, key_written=kw if isinstance(kw, int) else None,
                                system_concert=_system_concert_key(log, st, used), shared=shared, clefs_inside=inside)
     value, reason, detail = base(subject)
     if reason == PT.OPEN:
         row = detail["open"]["row"]
         witnesses: List[Tuple[str, str]] = []
+        owner_first, not_its_own = PT.old_notation_enabled(), 0      # ROADMAP 2.740: ownership settles before a note may witness
         for st in staves:
             got = base(st) if st != subject else (value, reason, detail)
             if got[1] != PT.OPEN or got[2]["open"]["row"] != row:
@@ -3242,9 +3239,17 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
                 if log.verdict(Q.PITCH, pv.subject) is not pv or pv.outcome is not Outcome.DECIDED or pv.candidates \
                         or pv.reason not in ("position_and_clef", "position_and_clef_change"):
                     continue
+                if owner_first:
+                    ov = log.verdict(Q.GLYPH_OWNER, pv.subject)     # ADJUDICATE's word, filed; `move_glyph` restates the pitch only later
+                    if ov is not None and (ov.outcome is not Outcome.DECIDED or ov.value != st.to_key()):
+                        not_its_own += 1
+                        used.append(ov.id)
+                        continue
                 witnesses.append((str(pv.value), "%s/%s/%s" % (pv.subject.page, pv.subject.system, pv.subject.cell)))
         chosen, outcome, rdetail = PT.octave_by_range(witnesses, detail["open"]["candidates"], detail["open"]["default"],
                                                       PT.RANGES.get(row[0]), instrument=str(row[0]).lower())
+        if owner_first:
+            rdetail = dict(rdetail, left_out_not_this_staffs=not_its_own)
         detail.update(range_test=rdetail, octave=outcome)
         reason = outcome
         if chosen is not None:
@@ -3252,6 +3257,17 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
             value = {"instrument": row[0], "pitch": row[1], "register": row[2], "diatonic": iv["diatonic"], "chromatic": iv["chromatic"],
                      "octave_change": iv["octave_change"], "source": detail.get("source"), "octave": outcome, "reading": chosen,
                      "note": rdetail.get("note_words") or ("octave by default" if outcome == "octave_by_default" else None)}
+    if PT.old_notation_enabled() and _instrument_of_staff(log, subject, used) == "Horn":
+        # ROADMAP 2.740 (`OMR_OLD_HORN_NOTATION`, default OFF): horns of the classical and romantic periods (Sean 2026-12-29)
+        ident = log.rows(Q.DOCUMENT_IDENTITY, R.DOCUMENT)
+        d = (ident[-1].detail or {}) if ident else {}
+        by = PT.old_notation_by(d.get("composer"), d.get("publisher"), d.get("publisher_year"))
+        clef = _standing_decided(log, Q.CLEF, subject, used)
+        if by is not None and isinstance(clef, str):
+            used.append(ident[-1].id)
+            inside = [k for _x, k, _r in _clef_changes(log, subject)]
+            value, reason, detail = PT.apply_old_notation(value, reason, detail, clef=clef, clefs_inside=inside,
+                                                          named=base(subject, "treble", ()), by=by)
     basis = tuple(dict.fromkeys(used))
     v = Verdict(id=log._next_id("vrd"), subject=subject, quantity=Q.PART_TRANSPOSITION,
                 outcome=Outcome.DECIDED if value is not None else Outcome.ABSTAINED, value=value,

@@ -157,88 +157,13 @@ def test_a_horn_in_c_or_b_flat_with_no_word_leaves_the_octave_open_with_adler_th
 
 
 def test_a_brass_staff_in_bass_clef_is_held_by_one_data_row():
-    """No date for the score: a horn in bass clef stays held, as do trumpets and cornets whatever the date (no row in the books)."""
+    """Sean 2026-12-25 on the bass-clef horn: "I don't know about the transposition. We need more information to decide that. Research."
+    """
     got = PT.interval_for("Horn", "F", None, "bass")
-    assert got["chromatic"] is None and got["why"] == PT.HELD_BY_CLEF[("Horn", "bass")] == PT.HORN_BASS_HELD[None]
+    assert got["chromatic"] is None and got["why"] == PT.HELD_BY_CLEF[("Horn", "bass")]
     assert PT.interval_for("Horn", "C", None, "bass")["status"] == PT.HELD
-    for era in (None, PT.BEFORE_1900, PT.FROM_1900, PT.DATES_SPLIT):
-        for inst in ("Trumpet", "Cornet"):
-            got = PT.interval_for(inst, "F", None, "bass", era)
-            assert got["why"] == PT.HELD_BASS_CLEF and got["chromatic"] is None
-        assert PT.interval_for("Trumpet", "F", None, "treble", era)["chromatic"] == 5
-        assert PT.interval_for("Horn", "F", None, "treble", era)["chromatic"] == -7         # "treble clef horn parts have consistently ..."
+    assert PT.interval_for("Trumpet", "C", None, "bass")["why"] == PT.HELD_BASS_CLEF
     assert "interval_" + PT.HELD_BY_CLEF[("Horn", "bass")] in PT.MARKED
-
-
-# ── a horn in bass clef (ROADMAP 2.724) -- Sean 2026-12-29: "any score pre-1900 that has a bass clef for the French horn, assume fourth down"
-#: No page we have read prints one, so these are not real rows (CLAUDE rule 7 cannot be met here); the publisher lines are the catalog's own.
-LITOLFF_1870 = ("Henry Litolff's Verlag, Braunschweig, 1870, plate 2769", "1870")
-HANSEN_1921 = ("Wilhelm Hansen, Copenhagen, 1921, plate 17539", "1921")
-NO_YEAR_A_PLATE_NUMBER = ("Breitkopf und Härtel, Leipzig, plate Part. B. 1688", "1688")
-
-
-def test_a_bass_clef_horn_in_f_before_1900_is_written_a_fourth_below_its_sound():
-    got = PT.interval_for("Horn", "F", None, "bass", PT.BEFORE_1900)
-    assert (got["diatonic"], got["chromatic"], got["octave_change"]) == (3, 5, 0) and got["source"] == PT.SEAN_BASS_HORN
-    assert PT.sounding_pitch(("C", 0, 3), got) == ("F", 0, 3)              # a written C sounds the F a fourth above it
-    assert PT.lily_transposition(got) == "f'"
-
-
-@pytest.mark.parametrize("pitch,register", [("E", None), ("Eb", None), ("D", None), ("G", None), ("Ab", None), ("A", None), ("F#", None),
-                                            ("C", "alto"), ("Bb", "alto"), ("C", "basso"), ("Bb", "basso")])
-def test_another_crook_is_an_octave_above_its_treble_row_and_labelled_ours(pitch, register):
-    got = PT.interval_for("Horn", pitch, register, "bass", PT.BEFORE_1900)
-    treble = PT.interval_for("Horn", pitch, register, "treble")
-    s, a, o = PT.sounding_pitch(("C", 0, 3), treble)
-    assert PT.sounding_pitch(("C", 0, 3), got) == (s, a, o + 1) and got["source"] == PT.OURS_BASS_HORN
-
-
-@pytest.mark.parametrize("era,why", list(PT.HORN_BASS_HELD.items()))
-def test_a_bass_clef_horn_stays_held_where_he_did_not_rule(era, why):
-    got = PT.interval_for("Horn", "F", None, "bass", era)
-    assert got["chromatic"] is None and got["status"] == PT.HELD and got["why"] == why and "interval_" + why in PT.MARKED
-
-
-def test_a_bass_clef_horn_whose_octave_is_open_or_whose_crook_has_no_row_is_not_written():
-    for p in ("C", "Bb"):
-        got = PT.interval_for("Horn", p, None, "bass", PT.BEFORE_1900)
-        assert got["chromatic"] is None and got["why"] == PT.HELD_HORN_BASS_OCTAVE_OPEN and "interval_" + got["why"] in PT.MARKED
-    assert PT.interval_for("Horn", "B", None, "bass", PT.BEFORE_1900)["why"] == "no_row"
-
-
-def test_the_era_needs_both_dates_before_1900_and_never_guesses():
-    assert PT.score_era(1870) == PT.BEFORE_1900                  # the plate is the later of the two
-    assert PT.score_era(1899, 1899) == PT.BEFORE_1900 and PT.score_era(1900) == PT.FROM_1900
-    assert PT.score_era(1921, 1876) == PT.DATES_SPLIT            # not ruled: which date counts
-    assert PT.score_era(None, 1876) is None and PT.score_era(None) is None
-    assert PT.score_era(None, 1905) == PT.FROM_1900 and PT.score_era(1921, 1915) == PT.FROM_1900
-
-
-def test_a_plate_number_is_never_a_year():
-    assert PT.edition_year(*LITOLFF_1870) == 1870 and PT.edition_year(*HANSEN_1921) == 1921
-    assert PT.edition_year(*NO_YEAR_A_PLATE_NUMBER) is None and PT.edition_year(None, None) is None and PT.edition_year("Dover", "1870") is None
-
-
-@pytest.mark.parametrize("printed,clef,label,reason,chromatic", [
-    (LITOLFF_1870, "bass", "Corni in F.", "named_own_name", 5),
-    (LITOLFF_1870, "treble", "Corni in F.", "named_own_name", -7),
-    (HANSEN_1921, "bass", "Corni in F.", "interval_" + PT.HORN_BASS_HELD[PT.FROM_1900], None),
-    (NO_YEAR_A_PLATE_NUMBER, "bass", "Corni in F.", "interval_" + PT.HORN_BASS_HELD[None], None),
-    (None, "bass", "Corni in F.", "interval_" + PT.HORN_BASS_HELD[None], None),
-])
-def test_the_rule_reads_the_plates_year_from_the_record(on, printed, clef, label, reason, chromatic):
-    from tools.omr.staged import adjudicate, adjudicators  # noqa: F401
-    from tools.omr.staged.consequences import carry_part_transposition
-    from tools.omr.staged.record import Outcome, Q, Subject
-    st = Subject.from_key("staff/0/0/5")
-    rows = [{"staff": "staff/0/0/5", "labels": [label], "instrument": "Horn", "part_name": None, "slot": 5, "clef": clef, "key": None}]
-    log = _log_with(rows, printed)
-    adjudicate.run(log, order=(Q.TRANSPOSITION_NAMED,))
-    got = carry_part_transposition(log, st, log.verdict(Q.TRANSPOSITION_NAMED, st))[0]
-    assert got.reason == reason and (got.value or {}).get("chromatic") == chromatic
-    assert (got.outcome is Outcome.DECIDED) == (chromatic is not None)
-    read = [r.id for r in log.rows(Q.DOCUMENT_IDENTITY, Subject.from_key("document"))]
-    assert all((i in got.basis) == (clef == "bass") for i in read)          # the date is evidence where it is asked, nowhere else
 
 
 def test_rows_the_table_lacks_are_held():
@@ -553,12 +478,9 @@ def test_a_clarinet_known_only_by_its_key_signature_abstains():
 
 
 # ── the real Log: ADJUDICATE files nothing unset; with the switch on, the decision and the carry ──────────────────────────────────
-def _log_with(rows, printed=None):
+def _log_with(rows):
     from tools.omr.staged.record import Kind, Log, Outcome, Q, Subject, Verdict
     log = Log()
-    if printed:
-        log.observe(Subject.from_key("document"), Q.DOCUMENT_IDENTITY, printed[0], reader="catalog", frame="page", publisher=printed[0],
-                    publisher_year=printed[1])
     for r in rows:
         for t in r["labels"]:
             log.observe(Subject.from_key(r["staff"]), Q.MARGIN_LABEL, t, reader="surya", frame="system_margin")

@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 477 flag predicates; 34 record calls this map cannot resolve.
+Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 478 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -143,7 +143,7 @@ The oval of a note; the line or space it sits on is the pitch.
 - **decided by** (ADJUDICATE): `adjudicate_event` -> `event`; `adjudicate_glyph_owner` -> `glyph_owner`; `adjudicate_half_note_head_place` -> `half_note_head_place`; `adjudicate_notehead_is_not_a_notehead` -> `notehead_is_not_a_notehead`; `adjudicate_notehead_position` -> `notehead_position`; `adjudicate_onset_column` -> `onset_column`
 - **read by GATHER** (18): `far_chord_stem_walk.py:heads_from_log`, `far_chord_stem_walk.py:size_rows_from_log`, `gather.py:_far_head_not_a_note_evidence`, `gather.py:_gather_keysig_markers`, `gather.py:_ink_box_disagree`, `gather.py:_is_second_only_head`, `gather.py:_lm_heads`, `gather.py:_notehead_boxes_for_cell` +10 more
 - **read by ADJUDICATE** (153): `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/aug_dot_join.py:_page_head_height`, `adjudicators/aug_dot_join.py:dot_is_a_speck`, `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`, `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_candidate_owners`, `adjudicators/family_precision.py:_cell_notehead_boxes`, `adjudicators/family_precision.py:_cell_staff_space` +145 more
-- **read by EVALUATE** (16): `consequences.py:_bar_heads_are_clean`, `consequences.py:_contest_group`, `consequences.py:_left_the_bar`, `consequences.py:_narrowed_chords`, `consequences.py:_signed_spelling_plan`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stacked_upper_verdict`, `consequences.py:_staff_step` +8 more
+- **read by EVALUATE** (17): `consequences.py:_bar_heads_are_clean`, `consequences.py:_contest_group`, `consequences.py:_left_the_bar`, `consequences.py:_narrowed_chords`, `consequences.py:_signed_spelling_plan`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stacked_upper_verdict`, `consequences.py:_staff_step` +9 more
 - **read by INFER** (15): `infer rule carry_clef_past_unread_mark`, `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `infer rule far_chord_third_by_stem_walk`, `inferences.py:_either_basis`, `inferences.py:_events_with_x`, `inferences.py:_missed_dot_basis` +7 more
 - **read by EXPORT** (37): `export.py:_arc_follows_guess_index`, `export.py:_file_dropped_heads`, `export.py:_fold_far_positions`, `export.py:_fold_has_printed_accidental`, `export.py:_half_note_heads_decided`, `export.py:_half_note_heads_seen_again`, `export.py:_half_note_heads_seen_again.stands`, `export.py:_head_own_extent` +29 more
 - **read by tools** (7): `bar_length.py:bar_length`, `chord_tie_pair.py:_PageInk.staff_of`, `head_extent.py:refused_as_head`, `ink_owner.py:ask`, `not_dropped.py:same_mark_boxes`, `same_side.py:ink_read_the_place`, `seen_not_written.py:_unwritten_marks`
@@ -616,7 +616,6 @@ Which edition and movement this is; scanned or engraved.
 - **hands on** (facts): `document_identity`, `input_domain`, `movement_spans`
 - **decided by** (ADJUDICATE): `adjudicate_movement_start` -> `movement_spans`
 - **read by ADJUDICATE** (7): `adjudicators/header.py:_movement_spans`, `adjudicators/header.py:_proved_engraved`, `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/rhythm.py:_movement_spans`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_value_from_ink_height`
-- **read by EVALUATE** (1): `consequences.py:carry_part_transposition.base`
 - **open gaps**: none derived
 
 ## PART 2 -- by fact
@@ -874,7 +873,7 @@ Which edition and movement this is; scanned or engraved.
 - `clef` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - `clef` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:_refused_head_stays_silent`, `export.py:build`, `export.py:clef_unseen`
 - `clef` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:name_backed_part_on_log`, `staff_family.py:part_mates_on_evidence`
-- `clef` read only OFF by default: `adjudicators/ownership.py:_arc_neighbour_reads`, `export.py:_first_lineup_join.staff_row`
+- `clef` read only OFF by default: `adjudicators/ownership.py:_arc_neighbour_reads`, `consequences.py:carry_part_transposition`, `export.py:_first_lineup_join.staff_row`
 - `clef` belongs to: `--mark clef`
 
 ### `clef_glyph` (Q.CLEF_GLYPH) -- FILED-ONLY-OUTSIDE-THE-PIPELINE
@@ -934,7 +933,7 @@ Which edition and movement this is; scanned or engraved.
 - `document_identity` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`
 - `document_identity` read by GATHER: `gather.py:gather_document_identity`
 - `document_identity` read by ADJUDICATE: `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_value_from_ink_height`
-- `document_identity` read by EVALUATE: `consequences.py:carry_part_transposition.base`
+- `document_identity` read only OFF by default: `consequences.py:carry_part_transposition`
 - `document_identity` belongs to: `--mark document`
 
 ### `dossier_fact` (Q.DOSSIER_FACT) -- READ-ONLY-INSIDE-GATHER
@@ -1214,7 +1213,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_owner` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_glyph_owner`
 - `glyph_owner` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_arc_kind`, `adjudicate_arc_owner`, `adjudicate_articulation_is_not_an_articulation`, `adjudicate_articulation_owner`, `adjudicate_direction`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_dynamic`, `adjudicate_dynamic_anchor`, `adjudicate_dynamic_gap_owner`, `adjudicate_event`, `adjudicate_fermata_owner`, `adjudicate_held_chord_tie`, `adjudicate_ornament_owner`, `adjudicate_page_arc_binding`, `adjudicate_sign_by_its_ink`, `adjudicate_stem_value`, `adjudicate_tie_pair`, `adjudicate_wedge_anchor`
 - `glyph_owner` read by ADJUDICATE: `adjudicators/family_precision.py:_candidate_owners`, `adjudicators/held_chord_ties.py:_Page.owned_here`, `adjudicators/neighbour_staff_owner.py:articulation_on_the_neighbouring_staff`, `adjudicators/ownership.py:_flank_search.usable`, `adjudicators/ownership.py:_notes_after_the_sign`, `adjudicators/ownership.py:_other_staff_bar`, `adjudicators/ownership.py:_owned_by_a_different_staff`, `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_page_binding.usable`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/ownership.py:adjudicate_arc_owner`, `adjudicators/ownership.py:reconcile_articulation_twins.own_staffs`, `adjudicators/ownership.py:reconcile_dot_owners`, `adjudicators/ownership.py:reconcile_group_owners`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:owned_by_another_staff`, `adjudicators/sign_by_its_ink.py:adjudicate_sign_by_its_ink`, `adjudicators/stem_value.py:_member_of`, `adjudicators/text.py:_gap_staff_events`, `adjudicators/text.py:_rests_the_whole_bar`, `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:adjudicate_dynamic_anchor`
-- `glyph_owner` read by EVALUATE: `consequences.py:_bar_heads_are_clean`, `consequences.py:_left_the_bar`, `consequences.py:_signed_spelling_plan`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `rule move_glyph`
+- `glyph_owner` read by EVALUATE: `consequences.py:_bar_heads_are_clean`, `consequences.py:_left_the_bar`, `consequences.py:_signed_spelling_plan`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `consequences.py:carry_part_transposition`, `rule move_glyph`
 - `glyph_owner` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_events_with_x`
 - `glyph_owner` read by EXPORT: `export.py:_owner_run_of`, `export.py:_place_notes`, `export.py:_stream_is_another_staffs`, `export.py:_tag_wind_voice_cells`, `export.py:_whose_by_its_own_ink`, `export.py:claim_guess_of`
 - `glyph_owner` read by tools: `chord_tie_pair.py:_PageInk.staff_of`
@@ -1917,7 +1916,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `part_transposition` revised by: EVALUATE `carry_part_transposition`
 - `part_transposition` read by EVALUATE: `other_staff_sign.py:_plan`
-- `part_transposition` read by EXPORT: `export.py:part_transposition_of`, `export.py:part_transposition_report`
+- `part_transposition` read by EXPORT: `export.py:part_transposition_by_clef`, `export.py:part_transposition_of`, `export.py:part_transposition_report`
 
 ### `pedal_owner` (Q.PEDAL_OWNER) -- LIVE
 

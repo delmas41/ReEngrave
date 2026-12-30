@@ -8,6 +8,10 @@
   },
   "title": "Symphony No.2",
   "composer": "Brahms, Johannes",
+  "composer_period": {
+    "period": "romantic",
+    "source": "Sean 2026-12-29, asked whether 'the classical period' takes in Brahms: 'Classical and romantic'"
+  },
   "total_measures": 429,
   "starting_meter": {
     "beats": 4,
