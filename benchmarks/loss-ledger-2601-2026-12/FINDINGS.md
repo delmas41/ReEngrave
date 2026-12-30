@@ -12909,3 +12909,34 @@ stop: one more start than stops in the file. Both players hold the note; a notat
 Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
 that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
 19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
+
+## LANE 2.740 (2026-12-30): horns in the old notation -- built OFF (`OMR_OLD_HORN_NOTATION`), not landed
+
+**CAUSE of the red "transposition? no octave fits the range" on the Brahms horns in C (STAGED).** The range step
+(`consequences.carry_part_transposition`) runs BEFORE ownership moves a note to its staff (`evaluate.DOWNHILL`: `Q.PART_TRANSPOSITION`
+stands above `Q.GLYPH_OWNER`), so notes of the staff above, still standing on the horn staff as E6-G6, are witnesses. Two of them on
+two bars veto an octave. Decided night record of 12-26: 1265 witnesses, written A2 to D7; 148 out of range as written, 14 an octave
+lower. On the saved decided pages 1, 19, 25 all 3 notes that veto the octave-lower reading are moved off the horn staff later
+(printed G2, D2). PROCESS LESSON: a check that may veto must read its witnesses after their owner is settled; the 2.671 tests used
+fixtures with no misread note in them. NOT FIXED HERE: under the switch Sean's rule replaces the range step for this case; with no
+period and no year the veto still happens.
+
+**The rule** (his, DECISIONS 2026-12-29): horn in C, treble an octave lower, bass as written; classical and romantic composers, else
+year of engraving before 1900. OURS: other crooks in bass clef an octave above their treble reading (written with a blue note; none
+on our pages). Applied only where 2.671 wrote nothing (and by clef on a staff whose clef changes); a treble reading 2.671 writes is
+never changed. Period: new dossier field `composer_period` (Brahms only, his word; `build_dossiers.COMPOSER_PERIODS`). Year: the
+catalog's publisher year, believed only before the word "plate" (as lane 2.724); this Brahms has none.
+
+**Measured** (one plate, saved gather slice of PDF page 26, which carries the whole movement's horn staves; decided ON and by
+origin/main): the horn-in-C part gets `<transpose>` (octave down) in treble and an explicit zero from the bass clef (mid-bar, printed
+bar 494) back to an octave down at printed bar 508; 51 red "transposition?" marks go (49 range, 2 clef change); ONE note moves,
+horn bar 136 (file numbering) E5 -> E-flat5 in blue, right against the print (my look): the part being known, another staff's flat now
+reaches it (2.669 rule 2). The Es horn part is unchanged. `bar_truth --plate brahms`: right->wrong 0, unwritten->wrong 0,
+wrong->right 1. Litolff: its horns are in E-flat, treble, already written -- no staff the rule changes (not re-run).
+
+**Checked:** `<transpose>` inside a mid-part and mid-bar `<attributes>` is allowed by MusicXML 4.0; NOT checked: what MuseScore,
+Dorico or Sibelius do with one inside a bar. LilyPond carries one `\transposition` per part, so the change is counted, not written
+(not run). Full fast tier not run. **Open:** (1) 2.671's Adler default ("as written" for an unworded horn in C with no note out of
+range) would disagree with his rule off our truth pages; none seen on them. (2) Lane 2.724(b) builds the same bass-clef rule
+differently (no switch, plate year only): land one, not both. (3) Only Brahms carries a period; other composers need a sourced one.
+
