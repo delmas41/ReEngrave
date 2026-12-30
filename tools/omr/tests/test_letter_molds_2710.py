@@ -662,7 +662,8 @@ def test_the_file_says_what_a_guessed_word_was_read_from(rule, says):
     import types
     from tools.omr.staged import export as SX
     g = {"text": "a 2", "x_page": 5.0, "guess_candidates": [{"value": "a 2", "support": 0.8}], **({"rule": rule} if rule else {})}
-    rec = types.SimpleNamespace(value=lambda q, s: None, verdict=lambda q, s: {"detail": {"guessed_words": [g]}})
+    rec = types.SimpleNamespace(value=lambda q, s: None, verdict=lambda q, s: {"detail": {"guessed_words": [g]}},
+                                verdicts_of=lambda q: [])
     run = types.SimpleNamespace(page=0, system=0, staff=0, n_measures=1, cells={})
     SX._place_direction_words(rec, {"k": run})
     _x, kind, text = run.cells[0].directions[0]

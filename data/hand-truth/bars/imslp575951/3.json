@@ -2287,9 +2287,9 @@
      ]
     }
    },
-   "events": "An2+Ab3/2~",
+   "events": "An2+An3/2~",
    "marks": "cresc.@0",
-   "note": "the natural was drawn on A2 already: he confirms it",
+   "note": "both A's are natural, a natural printed before each (Sean 2026-12-29; the print); the recorded A-flat on the upper note was a slip",
    "kinds_complete": [
     "notes",
     "rests",
@@ -2303,9 +2303,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-01 46c425fab",
+    "sheets": "batch-01 46c425fab; then the manager session question tile out/print/ties-1229/slip_bassoon84.png (full-size p3; answers.json n 17; DECISIONS 2026-12-29)",
     "n": 38,
-    "said": "38 has a Nat sign before the A"
+    "said": "38 has a Nat sign before the A. [Later, 2026-12-29, asked of this bar: \"Is the upper note under the red tie A natural or A-flat?\":] \"A natural\""
    }
   },
   {
@@ -2336,9 +2336,9 @@
      ]
     }
    },
-   "events": "A2+Ab3/2",
+   "events": "A2+A3/2",
    "marks": "",
-   "note": null,
+   "note": "the upper note is tied from bar 84's A natural (Sean 2026-12-29)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -2352,9 +2352,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-01 46c425fab",
+    "sheets": "batch-01 46c425fab; then the manager session question tile out/print/ties-1229/slip_bassoon84.png (full-size p3; answers.json n 17; DECISIONS 2026-12-29)",
     "n": 39,
-    "said": "39-40 good"
+    "said": "39-40 good. [Later, 2026-12-29, of the upper note tied in from bar 84:] \"A natural\""
    }
   },
   {

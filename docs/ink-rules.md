@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **776 rule exits** are sorted (739 declared reasons on 72 decisions, less 70 positive exits and 72 stubs, plus 45 EVALUATE/INFER/post-pass rules and 134 guard modules): **221 CONVENTION** (A), **10 ERASURE** (B), **114 DOUBLE-COUNT** (C), **199 OTHER** (D), **232 UNSURE** (U).
+1. **778 rule exits** are sorted (740 declared reasons on 72 decisions, less 70 positive exits and 72 stubs, plus 45 EVALUATE/INFER/post-pass rules and 135 guard modules): **221 CONVENTION** (A), **10 ERASURE** (B), **114 DOUBLE-COUNT** (C), **199 OTHER** (D), **234 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **232 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **234 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -322,6 +322,7 @@ Positive exits (the rule answered; not counted as rules): `adjudicate_staff_ordi
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_stroke_owner` (stroke_owner): `strokes_owned`, `some_strokes_contested`, `no_claimant`, `no_strokes` | 0 / 0 | 2,684 / 2,034 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_group_symbol` (structure): `bracket_by_part`, `part_not_a_kind_we_give` | 0 / 0 | 0 / 0 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_dynamic` (text): `read_once_from_the_page` | 0 / 0 | 0 / 0 | - | open |
+| NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_dynamic_gap_owner` (text): `the_staff_above_rests_its_bar` | 0 / 0 | 0 / 0 | - | open |
 
 ## EVALUATE rules, INFER rules and post-passes
 
@@ -484,6 +485,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `sign_two_readings.py` | U | NOT YET CLASSIFIED | - | open |
 | `signed_spelling.py` | U | NOT YET CLASSIFIED | - | open |
 | `slash_in_order.py` | U | NOT YET CLASSIFIED | - | open |
+| `small_rules.py` | U | NOT YET CLASSIFIED | - | open |
 | `staccato_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `stacked_upper.py` | U | NOT YET CLASSIFIED | - | open |
 | `staff_family.py` | U | NOT YET CLASSIFIED | - | open |
@@ -559,6 +561,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **NOT YET CLASSIFIED** (`adjudicate_stroke_owner`: `strokes_owned`, `some_strokes_contested`, `no_claimant`, `no_strokes`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_group_symbol`: `bracket_by_part`, `part_not_a_kind_we_give`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_dynamic`: `read_once_from_the_page`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
+- **NOT YET CLASSIFIED** (`adjudicate_dynamic_gap_owner`: `the_staff_above_rests_its_bar`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **`accidental_family.py`**: not classified.
 - **`arc_claim.py`**: not classified.
 - **`barline_ink.py`**: not classified.
@@ -622,6 +625,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`sign_two_readings.py`**: not classified.
 - **`signed_spelling.py`**: not classified.
 - **`slash_in_order.py`**: not classified.
+- **`small_rules.py`**: not classified.
 - **`staccato_ink.py`**: not classified.
 - **`stacked_upper.py`**: not classified.
 - **`staff_family.py`**: not classified.

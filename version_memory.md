@@ -10,6 +10,31 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-29 -- Landing run 21: 2.536 step 2, the two-voice tie switch, ON by default
+
+STAGED EXPORT only. `OMR_TIE_FOLLOWS_ITS_HEAD` is ON by default (deny-list; 0/false/no/off turns it off), on Sean's "Turn on the two-voice tie
+switch": a tie the record decides between two notes of one pitch is written on both IN THE MUSICXML, whichever voice each is in; the LilyPond PDF
+does NOT draw a tie across two voices, and this does not fix that (13 cases, 2.544). On the thirteen truth pages
+(re-exports of saved records) Brahms ties right 462 -> 475 of 511, Litolff unchanged, four tied-to notes now carry their flat, right->wrong 0,
+right->gone 0, judged wrong 0. `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` "LANDING RUN 21".
+
+## 2026-12-29 -- Landing run 20: 2.721 five small engraving rules ON; `rest_dot` built OFF
+
+STAGED ADJUDICATE and EXPORT, no GATHER change. `OMR_SMALL_PRINT_RULES` is ON by default for five rules (a resting player's whole rest is his bar; a
+dynamic under a resting staff is the playing staff's; "a 2" / "1." go to the single line; a missing fermata gets a red word; a red bar says which beat
+to look at). `rest_dot` is built OFF: a flat "a rest carries no dot" does not match Sean's dotted-rest ruling of the same day, so Litolff p8 Trumpet
+250 stays as before. The `part_word` export reader now does nothing when its rule is off. `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` "LANDING
+RUN 20, second try".
+
+## 2026-12-29 -- Landing run 20 STOPPED: 2.721 six small engraving rules, NOT landed
+
+On branch `land-run-20` only, not on main: `OMR_SMALL_PRINT_RULES` ON by default (deny-list; 0/false/no/off turns it off). STAGED ADJUDICATE and EXPORT, no GATHER change. A resting player's
+whole rest is his bar; a dynamic under a resting staff is the playing staff's; a dot beside a rest is set aside (blue); "a 2" / "1." go to the
+single line; a missing fermata gets a red word; a red bar says which beat to look at. On Sean's bars right->wrong 0, right->gone 0: 4 lost whole
+rests, Litolff p8 Trumpet 250, Brahms p1 Horn 22 `pp`, p4 bar 78 "a 2". Known limit: on one-page reads with no meter the moved whole rests score
+"unwritten->wrong" (a whole rest is then counted as four beats). One old test retired, two pinned to the switch off. Fast tier on the merged tree:
+5 failed, 16,660 passed, 16 skipped, 6 xfailed; the five are the lane's. `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` "LANDING RUN 20".
+
 ## 2026-12-29 -- Sean's eight answers filed; 15 marks corrected in his recorded bars; handover to a new manager
 
 Records only, no code. DECISIONS, page-facts and the question register: his recorded bars hold only what is printed; a stem always sticks out past its

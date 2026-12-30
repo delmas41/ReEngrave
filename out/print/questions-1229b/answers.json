@@ -119,5 +119,115 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "landing run 20, ROADMAP 2.721"
+ },
+ {
+  "n": 12,
+  "date": "2026-12-29",
+  "tile": "",
+  "asked": "(his own proposal on ties, and his reply on a note placed a little off)",
+  "sean": "Bind the arc first without the pitch; same line or space and no accidental on the second makes a tie and carries the pitch; if a note is a little off the arc is still on its notes and he fixes the note",
+  "means": "Direction for the tie binder: arc bound by ink first, tie decided from staff place; counted by Probe EB before a build",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe EB, ROADMAP 2.732"
+ },
+ {
+  "n": 13,
+  "date": "2026-12-29",
+  "tile": "",
+  "asked": "(his clarification of the accidental clause in his tie rule)",
+  "sean": "As far as accidentals, I just mean an accidental that would make it different than what the first note was.",
+  "means": "A restated accidental does not stop a tie; only a sign that changes the note does",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe EB, ROADMAP 2.732"
+ },
+ {
+  "n": 14,
+  "date": "2026-12-29",
+  "tile": "",
+  "asked": "(his reply on the ties probe's count of his order)",
+  "sean": "I still think we need that order to gain the 6. But we need to trace every step they go through in the pipeline. All of them.",
+  "means": "The order is built (2.734); every lost tie gets a stage-by-stage journey (2.732 round 2)",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe EB, ROADMAP 2.732"
+ },
+ {
+  "n": 15,
+  "date": "2026-12-29",
+  "tile": "",
+  "asked": "(his statement after the report on refused and lost boxes)",
+  "sean": "We really need to plug the leaks where notes are getting dropped without explanation. Later stages should not be able to just drop ink",
+  "means": "Census of every silent exit first (2.735 part D), then a build proposed from it",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe EC, ROADMAP 2.733 / 2.735"
+ },
+ {
+  "n": 16,
+  "date": "2026-12-29",
+  "tile": "4_brahms_p5_contrabass_bar88.png",
+  "asked": "Is the small mark in the red box a staccato on the G below it, or a rest?",
+  "sean": "A stacato! A rest could never be that small.",
+  "means": "Staccato; a rest is never that small; either side of the stem",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.730"
+ },
+ {
+  "n": 17,
+  "date": "2026-12-29",
+  "tile": "slip_bassoon84.png",
+  "asked": "Is the upper note under the red tie A natural or A-flat?",
+  "sean": "A natural",
+  "means": "A natural; the recorded bar is corrected",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "Probe EB"
+ },
+ {
+  "n": 18,
+  "date": "2026-12-29",
+  "tile": "q1_brahms_horns_in_C_bass_clef_bar_495.png",
+  "asked": "Do the notes after it sound where they are written, an octave higher, or an octave lower?",
+  "sean": "Should be octave below",
+  "means": "An octave below written; held until squared with his pre-1900 ruling",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.724"
+ },
+ {
+  "n": 19,
+  "date": "2026-12-29",
+  "tile": "q1_brahms_horns_in_C_bass_clef_bar_495.png",
+  "asked": "For the horn in C in bass clef here, which do you mean: an octave below written, or as written?",
+  "sean": "Sorry- sound as written",
+  "means": "As written",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.724"
+ },
+ {
+  "n": 20,
+  "date": "2026-12-29",
+  "tile": "q1_brahms_horns_in_C_bass_clef_bar_495.png",
+  "asked": "(his own statement after the horn in C tile)",
+  "sean": "Treble clef sounds an octave lower in this era -  bass clef for C horns sound as written",
+  "means": "Horn in C: treble an octave lower, bass clef as written",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.724"
+ },
+ {
+  "n": 21,
+  "date": "2026-12-29",
+  "tile": "q3_brahms_horns_in_C_bar_495_which_year.png",
+  "asked": "Which year counts: the year the music was written, or the year this edition was printed?",
+  "sean": "year of engraving",
+  "means": "The year the plates were engraved",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.724"
  }
 ]

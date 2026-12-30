@@ -737,3 +737,39 @@ carried bar, nothing else.
 Sheet 25 (batch 7, rest bars): all eighteen good (*"254 through 271 are all good"*). Page 19 has all 271 bars
 judged. Bar truth now holds 13 whole pages: Brahms 1, 4, 5, 14, 19 and 25, and Litolff 2, 3, 4, 6, 8, 9 and 10
 (pocket edition, carried to full size).
+
+## Brahms page 8 (bars 136-160) begun: tiles 1-40 answered (2026-12-29)
+
+The sheets were drawn at 46c425fab, before the notehead-side slur drawing (a88c67a31) and the tie-accidental fix
+(f8b64ba6d). Sean asked for a careful check against the images and his notes. Each remark was checked on the
+print of page 8 system 0 and on the end of page 7. 38 bars recorded; tiles 26 and 27 are held.
+
+- **Slurs he named that the reading already has** (tiles 2-6, 14-16, 25, 28): the lower voice's slur over the
+  barline (Oboe 137-141, Clarinet 140-141, Bassoon 139-142). The old drawing did not draw a lower voice's slur
+  across a barline. The marks are unchanged and each row says so.
+- **A slur passing through a bar, missing from the reading** (`slur-through@0` added): Oboe 142 (the lower slur
+  141@1.5 to 144@1.5) and 144 (the upper slur 142@0 to 145@1.5), Clarinet 143 (142@1.5 to 144@1.5), all named by
+  him (tiles 7, 9, 18). Bassoon 142 (the upper slur 141@1.5 to 144@1.5) is OURS: he named only the tie there.
+- **Slurs that come over from page 7** (tiles 11 and 22, his words): Clarinet 136 `slur-start@0` becomes
+  `slur-through@0`, Bassoon 136 `slur2-start@0` becomes `slur2-through@0`. On page 7 these slurs run past bar
+  135's last note to the page edge. The Oboe and Horn (tiles 1 and 32, which he answered "good") show the same on
+  both pages. Put to him on one tile (`out/print/2448-bar-truth/questions/brahms_p8_bar136_slurs_from_page7.png`,
+  not committed): *"Oboe and horn do cross the page"*. Both become `1.@0 slur-through@0`.
+- **Hairpins between Clarinet and Bassoon** (tiles 12-17, 24-25): he saw two hairpins in several bars and was not
+  sure whose they were. On the print they stand in two rows. The upper row follows the Clarinet's entries
+  (crescendo at its beat-1.5 entry, decrescendo the next bar) and the lower row the Bassoon's, the same pattern as
+  the Oboe's own hairpins. At 142 the Clarinet rests at beat 0, so the decrescendo there is the Bassoon's. The
+  reading already gives one hairpin a bar to each, as the rows do; kept, OURS, told to him.
+- **espr. on tile 3** (Oboe 138): it stands over the Clarinet's entry in bar 138, the way the Oboe's espr. in 137
+  stands over its own entry. It is the Clarinet's (recorded there), not added to the Oboe. OURS, told to him.
+- Tiles 26 and 27 (Bassoon 140-141) were not in his answer. They are held.
+
+Page 8: 38 of 275 bars judged.
+
+## Litolff Bassoon bars 84-85: the upper A is natural (Sean 2026-12-29)
+
+Asked by the manager session on one tile (`out/print/ties-1229/slip_bassoon84.png`, answers.json n 17, DECISIONS
+2026-12-29), "Is the upper note under the red tie A natural or A-flat?" -- Sean: *"A natural"*. The print has a
+natural before each of the two A's in bar 84. Pocket p4 (and so full-size p3) Bassoon 84 `An2+Ab3/2~` becomes
+`An2+An3/2~`, and 85 `A2+Ab3/2` becomes `A2+A3/2`. Pocket p4 was rebuilt and the full-size carry re-run, with the
+usual misses unchanged. A compare by place shows only those two bars changed on each plate.

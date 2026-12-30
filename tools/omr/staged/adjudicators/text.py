@@ -10,7 +10,8 @@ from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from ..adjudicate import (Candidate, Checkable, Evidence, Mode, Ruling,
                           decision, is_relocated_copy)
-from ..record import ABSTAIN, Kind, Q, Scope, Subject
+from ..record import ABSTAIN, Kind, Outcome, Q, Scope, Subject
+from .. import small_rules as _small_rules                # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON)
 from . import structure as _structure
 
 
@@ -2202,7 +2203,10 @@ def _near_miss_words(ev: Evidence, mine: str) -> List[Dict[str, Any]]:
     composed_from=(Q.DIRECTION_WORD,),
     scope=Kind.CELL,
     wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS,
-           Q.SLOT_INDEX, Q.CLEF, Q.GLYPH_BOX, Q.CELL_BOX, Q.LETTER_MOLD_FILL),   # ROADMAP 2.710 (LETTER_MOLD_FILL: `_letter_mold_words`, switch OMR_LETTER_MOLDS_FILL)   # ROADMAP 2.602 r2 (CELL_BOX: a near-miss word never crosses its barline)       # ROADMAP 2.588 r2 (GLYPH_BOX: a window that holds a note); ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
+           Q.SLOT_INDEX, Q.CLEF, Q.GLYPH_BOX, Q.CELL_BOX, Q.LETTER_MOLD_FILL,
+           Q.GLYPH_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST),
+    # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON): the last three name the notes at an "a 2" (`_part_words_by_the_line`)
+    # ROADMAP 2.710 (LETTER_MOLD_FILL: `_letter_mold_words`, switch OMR_LETTER_MOLDS_FILL)   # ROADMAP 2.602 r2 (CELL_BOX: a near-miss word never crosses its barline)       # ROADMAP 2.588 r2 (GLYPH_BOX: a window that holds a note); ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
     # ⚠️ The subjects are the cells `Q.DIRECTION_WORD` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()`. That is what makes the reader-unavailable state
@@ -2264,6 +2268,11 @@ def adjudicate_direction(ev: Evidence) -> Ruling:
     `read_directions`, a change to the reader itself. That is not a wiring
     change and is deliberately not made here.
     """
+    # ROADMAP 2.721: an "a 2" / "1." printed between a staff striking two notes there and one striking a single note is the single line's. ONE
+    # verdict says both that it left this bar and which bar has it: the receiving bar may hold no word of its own and is then never asked.
+    away = _part_words_by_the_line(ev) if _small_rules.on("part_word") else []
+    moved: Dict[str, Any] = {"words_of_the_staff_below": away} if away else {}
+    given_below = frozenset(w["witness"]["row"] for w in away)
     # ⚠️ SELF_AND_DESCENDANTS, AND THE DEFAULT WOULD HAVE READ NOTHING. A
     # word is gathered on the CANDIDATE's own glyph subject -- one row per
     # piece of word-shaped ink -- while the page-wide states are filed on the
@@ -2272,7 +2281,7 @@ def adjudicate_direction(ev: Evidence) -> Ruling:
     # the "declared input that could never answer" shape, which this path has
     # now hit three times (`Q.STEM`'s 916 unread rows, `arc_owner`'s frame,
     # `wedge_anchor`'s ORDER position).
-    rows = ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS)
+    rows = [r for r in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS) if r.id not in given_below]
     if rows:
         # ⚠️ ORDERED BY PAGE x, the only frame these carry. It is used to
         # order marks WITHIN one bar and is never compared against a notehead
@@ -2311,12 +2320,12 @@ def adjudicate_direction(ev: Evidence) -> Ruling:
                 held.append({**w, **why})
         if not kept:
             return Ruling.abstain("held_back", held_back=held,
-                                  n_held_back=len(held))
+                                  n_held_back=len(held), **moved)
         return Ruling(value=[w["text"] for w in kept], reason="in_lexicon",
                       used=tuple(r.id for r in rows),
                       detail={"words": kept, "n_words": len(kept),
                               "held_back": held, "n_held_back": len(held),
-                              **_unread_line_extras(ev)})
+                              **_unread_line_extras(ev), **moved})
 
     blocked = [a for a in ev.refusals(Q.DIRECTION_WORD,
                        scope=Scope.SELF_AND_DESCENDANTS)
@@ -2327,15 +2336,17 @@ def adjudicate_direction(ev: Evidence) -> Ruling:
         # whole family is built around; see the docstring.
         return Ruling.abstain(ABSTAIN.READER_UNAVAILABLE,
                               blocked_rows=len(blocked),
-                              note=(blocked[0].detail or {}).get("note"))
+                              note=(blocked[0].detail or {}).get("note"), **moved)
     off = [a for a in ev.refusals(Q.DIRECTION_WORD,
                        scope=Scope.SELF_AND_DESCENDANTS)
            if a.reason == ABSTAIN.OUT_OF_SCOPE]
     if off:
-        return Ruling.abstain(ABSTAIN.OUT_OF_SCOPE, blocked_rows=len(off))
+        return Ruling.abstain(ABSTAIN.OUT_OF_SCOPE, blocked_rows=len(off), **moved)
 
     refusals = ev.refusals(Q.DIRECTION_WORD,
                        scope=Scope.SELF_AND_DESCENDANTS)
+    if not refusals and moved:                    # ROADMAP 2.721: its only words were the staff below's; it carries none
+        return Ruling(value=[], reason="no_words", detail=moved)
     if not refusals:
         # No row of any kind. `subjects_from` means this cannot be reached
         # from a real gather -- a subject EXISTS because a row named it -- so
@@ -2357,7 +2368,56 @@ def adjudicate_direction(ev: Evidence) -> Ruling:
                               n for r, n in reasons.items()
                               if r in (ABSTAIN.NO_READING,
                                        ABSTAIN.NOT_IN_LEXICON)),
-                          **_unread_line_extras(ev)})
+                          **_unread_line_extras(ev), **moved})
+
+
+def _part_words_by_the_line(ev: Evidence) -> List[Dict[str, Any]]:
+    """ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, rule `part_word`): this bar's part words that are the staff below's, each with the bar it goes to
+    (`cell`). INK OR BOX: where the word stands -- ink (its line's own components); how many notes a staff strikes there -- the heads kept as heads,
+    counted by their boxes (where to look), so the answer is written GUESSED (blue) with both owners."""
+    me, system = ev.subject, ev.subject.at(Kind.SYSTEM)
+    words = [r for r in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS)
+             if _small_rules.is_part_word(r.value) and (r.detail or {}).get("placement") == "below" and (r.detail or {}).get("bbox_page_px")]
+    if not words:
+        return []
+    below, events, away = Subject(Kind.STAFF, page=me.page, system=me.system, staff=me.staff + 1), _gap_staff_events(ev, system), []
+    theirs = [o.detail["bbox_page_px"] for o in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=below)
+              if (o.detail or {}).get("bbox_page_px") and _small_rules.is_part_word(o.value)]
+    for r in words:
+        box = [float(v) for v in r.detail["bbox_page_px"]]
+        cell = next((c.subject.cell for c in ev.rows(Q.CELL_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=below)
+                     if isinstance(c.value, (list, tuple)) and len(c.value) == 4 and c.value[0] <= (box[0] + box[2]) / 2 < c.value[2]), None)
+        if cell is None or any(abs(b[0] - box[0]) <= 2 * (box[2] - box[0]) for b in theirs):
+            continue          # NEVER a second "a 2" on a staff that has its own there
+        n_above = _heads_struck_at(events.get(me.at(Kind.STAFF).to_key(), ()), r.subject.cell, box)
+        n_below = _heads_struck_at(events.get(below.to_key(), ()), cell, box)
+        if not _small_rules.part_word_is_the_staff_belows(n_above, n_below):
+            continue
+        away.append({"cell": Subject(Kind.CELL, page=me.page, system=me.system, staff=me.staff + 1, cell=cell).to_key(),
+                     "x_page": r.detail.get("x_page"), "box": box, "text": str(r.value), "rule": _small_rules.PART_WORD_RULE,
+                     "witness": {"row": r.id, "staff": me.at(Kind.STAFF).to_key(), "box": box, "text": str(r.value)},
+                     "guess_candidates": [{"value": str(r.value), "owner": "this staff: a single line at the word", "support": 1.0},
+                                          {"value": str(r.value), "owner": "the staff above, under which it is printed: two notes at the word",
+                                           "support": 0.0}]})
+    return away
+
+
+def _heads_struck_at(events: Sequence[Dict[str, Any]], cell: Optional[int], box: Sequence[float]) -> Optional[int]:
+    """How many noteheads the staff strikes at a word: the column of this bar's heads the word stands most over, else the next one to its right, no
+    further on than the word's own width. None = no head there. (Taking the first head that ends right of the word's start gave Brahms p4 Clarinet
+    75 the two-note chord BEFORE the single note its "a 2" stands over.)"""
+    heads = sorted((e for e in events if e["kind"] == "notehead" and e["cell"] == cell), key=lambda e: e["cx"])
+    cols: List[List[Dict[str, Any]]] = []
+    for e in heads:
+        if cols and e["cx"] - cols[-1][0]["cx"] <= 1.2 * (cols[-1][0]["x1"] - cols[-1][0]["x0"]):
+            cols[-1].append(e)
+        else:
+            cols.append([e])
+    over = [(min(box[2], max(e["x1"] for e in c)) - max(box[0], min(e["x0"] for e in c)), c) for c in cols]
+    best = max((o for o in over if o[0] > 0), key=lambda o: o[0], default=None)
+    if best is None:
+        best = next((o for o in over if o[1][0]["x0"] >= box[2] and o[1][0]["x0"] - box[2] <= box[2] - box[0]), None)
+    return len({round(e["cy"]) for e in best[1]}) if best else None
 
 
 def _term_groups(text: str):
@@ -2595,6 +2655,32 @@ def _comes_in_at(events: Sequence[Dict[str, Any]], before: Sequence[Dict[str, An
     return True, (not last) or last[-1]["kind"] == "rest"
 
 
+def _rests_the_whole_bar(ev: Evidence, cell: Subject, events: Sequence[Dict[str, Any]]) -> Optional[bool]:
+    """ROADMAP 2.721 (`OMR_SMALL_PRINT_RULES`, rule `gap_dynamic`). True where this bar of this staff was READ as one whole rest and nothing else
+    (its length DECIDED here, from its own shape and ink); False where a note is read in it; None where it cannot be told: no rest read, a rest open
+    or refused, or a notehead box refused for any reason but being a second box or another staff's ink."""
+    if any(e["kind"] == "notehead" for e in events):
+        return False
+    if len(events) != 1:
+        return None
+    rest = Subject.from_key(events[0]["key"])
+    d = ev.verdict(Q.DURATION, subject=rest)
+    if d is None or d.outcome is not Outcome.DECIDED or str((d.detail or {}).get("rest") or "").lower() != "restwhole":
+        return None
+    staff = cell.at(Kind.STAFF).to_key()
+    for row in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        if (row.detail or {}).get("category") not in ("notehead", "rest") or row.subject.to_key() == rest.to_key():
+            continue
+        owner = ev.verdict(Q.GLYPH_OWNER, subject=row.subject)
+        if owner is not None and owner.value and str(owner.value) != staff:
+            continue
+        q = Q.NOTEHEAD_IS_NOT_A_NOTEHEAD if row.detail["category"] == "notehead" else Q.REST_IS_NOT_A_REST
+        no = ev.verdict(q, subject=row.subject)
+        if no is None or no.value is not True or not str(no.reason or "").endswith(("duplicate_box", "belongs_to_a_nearer_staff")):
+            return None
+    return True
+
+
 @decision(
     quantity=Q.DYNAMIC_GAP_OWNER,
     checkable=Checkable.UNCHECKABLE,
@@ -2602,9 +2688,10 @@ def _comes_in_at(events: Sequence[Dict[str, Any]], before: Sequence[Dict[str, An
                    Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST),
     scope=Kind.CELL,
     wants=(Q.DYNAMIC_IN_A_GAP, Q.DYNAMIC_PAGE_READ, Q.VOICES, Q.GLYPH_BOX, Q.GLYPH_OWNER,
-           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST),
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST,
+           Q.DURATION),       # ROADMAP 2.721 (OMR_SMALL_PRINT_RULES, ON): is the rest above read as a whole rest
     subjects_from=Q.DYNAMIC_IN_A_GAP,
-    reasons=("every_gap_dynamic_stays_above", "a_part_comes_in_below"),
+    reasons=("every_gap_dynamic_stays_above", "a_part_comes_in_below", _small_rules.STAFF_ABOVE_RESTS_REASON),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_dynamic_gap_owner(ev: Evidence) -> Ruling:
@@ -2650,6 +2737,7 @@ def adjudicate_dynamic_gap_owner(ev: Evidence) -> Ruling:
         if heads_y:
             top = streams[min(heads_y)[1]]
     narrowed: List[str] = []
+    the_playing_staffs: List[str] = []        # ROADMAP 2.721: the marks this bar's staff owns because the staff above rests the bar
     facts = []
     from .. import dynamic_mark as _dmk
     for g in gaps:
@@ -2675,8 +2763,21 @@ def adjudicate_dynamic_gap_owner(ev: Evidence) -> Ruling:
         facts.append({"page_read_row": d.get("page_read_row"), "spelling": str(g.value), "voices_below_differ": differ,
                       "below_top_comes_in": b_at and b_in, "above_comes_in": a_at and a_in, "above_carries": carries,
                       "above_strikes_here": strikes, "below_has_its_own_here": own_here, "narrowed": res["narrowed"]})
+        if _small_rules.on("gap_dynamic") and d.get("page_read_row"):
+            rests = _rests_the_whole_bar(ev, owner, above)
+            plays = any(e["kind"] == "notehead" and e["x1"] >= float(bb[0]) - reach for e in mine)
+            facts[-1].update(above_rests_the_bar=rests, below_plays_from_here=plays)
+            if _small_rules.gap_mark_is_the_playing_staffs(rests, plays, own_here):
+                the_playing_staffs.append(str(d["page_read_row"]))
+                continue
         if res["narrowed"] and d.get("page_read_row"):
             narrowed.append(str(d["page_read_row"]))
+    if the_playing_staffs and not narrowed:
+        return Ruling(value=sorted(the_playing_staffs), reason=_small_rules.STAFF_ABOVE_RESTS_REASON,
+                      detail={"marks": facts, "switch": _small_rules.ENV})
+    if the_playing_staffs:                    # beside an open mark of the same bar: both are this bar's or only the sure one is
+        return Ruling.narrow([Candidate(sorted(narrowed + the_playing_staffs), 0.0), Candidate(sorted(the_playing_staffs), 0.0)],
+                             "a_part_comes_in_below", marks=facts, switch=_dmk.SWITCH)
     if not narrowed:
         return Ruling(value=[], reason="every_gap_dynamic_stays_above", detail={"marks": facts, "switch": _dmk.SWITCH})
     return Ruling.narrow([Candidate(sorted(narrowed), 0.0), Candidate([], 0.0)], "a_part_comes_in_below",
