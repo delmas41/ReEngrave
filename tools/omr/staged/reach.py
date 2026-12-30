@@ -570,6 +570,8 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.728: four slur rules, the last steps of the page arc pass, and their switches (`OMR_ARC_IN_PIECES_IS_ONE_CURVE`, `OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`,
     # `OMR_ARC_NEVER_SHARES_ONLY_ONE_END`, `OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE`, all built OFF): marks runs of `Q.PAGE_ARC_BINDING`; files no row of its own.
     "arc_whole_curve.py",
+    # ROADMAP 2.734: the switch (`OMR_ARC_BOUND_FIRST_THEN_NAMED`, built OFF) and pure helpers of the arc pass's tie-or-slur step and `export._record_tie_spans`; files no row of its own.
+    "arc_named_after.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",
     # ROADMAP 2.698. A hairpin read as two strokes meeting at a point (switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, ON since landing run 16; it replaces the one-piece

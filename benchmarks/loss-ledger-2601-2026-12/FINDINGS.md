@@ -13291,7 +13291,7 @@ Then main (landing runs 20-21) was merged in, and three reads were replayed on t
 
 A slur or tie counts twice here, once for each end.
 
-**2. Question for Sean:** none from these three.
+**2. Nothing to ask** from these three.
 
 **3. Judged right->wrong: 0. Right->gone: 0.** Counted bar by bar with `bt.py compare --no-record` on every answered page these reads hold.
 Gained, the three together: 15 slurs (p1 2, p4 1, p14 4, p25 4; Litolff p2 2, p3 2), 2 ties (Brahms p25, Litolff p7), 1 pitch (Litolff p7).
@@ -13375,3 +13375,35 @@ The wide sets ran one commit before the last never of rule A; the lane's own fil
 
 **Not done.** Not landed, no switch flipped, the whole fast tier not run (the manager runs it at the shared landing), the case book not used (it has no slurs). `judged score` proves nothing here (0 arc answers matched).
 Rows 3 and 25 need the bar-by-bar pairing in EXPORT, outside this lane's fence. ROADMAP 2.734 is a later section of its own.
+
+## LANE 2.734 (2026-12-29): A CURVE IS BOUND TO ITS TWO NOTES FIRST AND NAMED AFTERWARDS (STAGED; ADJUDICATE and EXPORT; built OFF)
+
+**The cause.** The binder already named a curve by the place of its two notes and the sign before the second. Three wires were wrong. It asked only one of our two sign readers, so a natural the other had read was "unknown" (Brahms p25 Clarinet 490-491).
+It took a box the detector called a flat for a flat, though its ink is the barline and a curve's tail (Litolff p3 Clarinet 94-95). And EXPORT dropped a tie whose two notes carried two pitch names, though the tie itself says they are one note.
+**The process lesson.** When a step says "unknown", ask first whether another reader already knows. No new reading was needed here: every fact was on the record.
+
+**The rule** (Sean, *"Yes"*, DECISIONS 2026-12-29): two neighbouring notes on one line or space with no changing sign before the second are tied, and the second has the first one's pitch; a sign that makes the second a different note makes the curve a slur.
+Switch `OMR_ARC_BOUND_FIRST_THEN_NAMED`, one code path for this lane's changed-sign, pair and one-end rules and for 2.637's ink judge.
+
+**1. What changed in the file** (`lane_report`, 2.734 alone against unset):
+- Litolff p1-2: ties +4, pitches ~1. Litolff p3: ties +6, slurs -2 (the two open curves at Clarinet 94 are now the ties), pitches ~1, blue +1, words +1 -1.
+- Brahms p1, 19, 25: words -1 (the open curve at Clarinet 490 is now a full slur). Brahms p4, p5, p14 and Litolff p7-9: nothing.
+
+**2. No question for Sean arose.**
+
+**3. Judged right->wrong 0, right->gone 0**, alone and with the seven. How counted: `bt.py compare` on his twelve answered pages.
+- Alone: **5 ties, 2 pitches, 1 slur come right.** Flutes 49 and 50 F6, Horn 103 G3, Clarinet 94-95 C5 and B flat 4; the two pitches are Flute 49 and Horn 103; the slur is Clarinet 490, F natural kept, the D tie under it kept.
+- All eight together: **34 slurs, 10 ties, 3 pitches.** The seven had 32, 5, 1; this rule adds 1, 5, 2. The last slur (Litolff p8) comes from what landed on main since the seven were scored.
+
+**Ink or box.** The sign: its owner verdict, or its whole shape read from the page's ink (`Q.SIGN_BEFORE_NOTE`): ink. Whether a box is a sign: its ink (`Q.SIGN_BY_ITS_INK`): ink. The curve's ends and the two places: the binder's own, not touched. No size of ours is used, so it is written plain.
+
+**The nevers**, each with a test on a real case.
+- A sign seen and read by neither reader: written blue with both readings, drawn as a slur because a slur changes no note. **No curve on the twelve pages is such a case**, so this is shown only by the test (Clarinet 490 with its reading taken away).
+- The second note is never renamed where a sign's ink stands before it, read or not, unless both signs say the same.
+- Never across a printed clef.
+- Two places read a step apart stay as today. **Flute 356 is therefore untouched**: the trace's version would have tied it with both notes named C6 where his are B5.
+
+**How it sits with landed rules.** 2.252 and 2.611 (a tie carries its accidental) still go first and cover one step name; this covers two. The two-voice path of `_record_tie_spans` is not touched. 2.697's chord rule now hears the second sign reader too.
+**Fence in EXPORT:** `_record_tie_spans` and one new helper `_a_clef_stands_at_either`; none of the functions of lanes 2.544 r2 or 2.736.
+
+TESTS_PLACEHOLDER

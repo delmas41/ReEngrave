@@ -1,6 +1,6 @@
 """ROADMAP 2.726: cut the REAL staves of a judged case out of a decided log, for `tools/omr/tests/test_arc_with_its_neighbours_2_726.py`.
 
-    build_fixture.py LOGDIR OUT.json.gz [2.728]
+    build_fixture.py LOGDIR OUT.json.gz [2.728 | 2.734]
 
 LOGDIR holds `NAME.pkl.gz`: the log of a saved read as it stood when `adjudicate_page_arc_binding` was asked (GATHER rows plus every verdict decided before it).
 Each cut keeps, of the quantities that decision `wants`, the rows of the named staves and the page's strokes, claims and arc runs round them; it is refused unless the
@@ -17,6 +17,7 @@ import sys
 from tools.omr.staged import adjudicate as A
 from tools.omr.staged import arc_with_its_neighbours as N
 from tools.omr.staged import arc_whole_curve as C
+from tools.omr.staged import arc_named_after as NA
 from tools.omr.staged import record as R
 from tools.omr.staged.record import Q
 from tools.omr.tests.arc_cut import bind, load_cut
@@ -48,6 +49,12 @@ CASES_2728 = {
     "one_end_viola_p1": ("bra11925", 1, ["1/10"], [2], C.ENV_ONE_END, "Brahms p1 Viola bar 18", "a slur of its own: 'Yes it is'"),
     "one_end_opposite_p1": ("bra11925", 1, ["0/3"], [159], C.ENV_ONE_END, "Brahms p1 Bassoon bar 11", "one slur for each player"),
     "outer_horn_p3": ("lit3", 3, ["0/4"], [76], C.ENV_OUTER, "Litolff p3 Horn bars 89-90", "his ties, no slur"),
+}
+
+#: ROADMAP 2.734
+CASES_2734 = {
+    "clarinet_490_p25": ("bra11925", 25, ["1/2"], [5, 104], NA.ENV, "Brahms p25 Clarinet bars 490-491", "F sharp to F natural: a slur; the D under it a tie"),
+    "clarinet_94_p3": ("lit3", 3, ["0/2"], [101, 104], NA.ENV, "Litolff p3 Clarinet bars 94-95", "his ties C5 and B flat 4; no sign printed"),
 }
 
 
@@ -92,7 +99,7 @@ def seen(e):
 
 def main(src, dst, lane="2.726"):
     out, name0, log = {}, None, None
-    for name, (read, page, staves, ords, env, where, truth) in sorted((CASES_2728 if lane == "2.728" else CASES).items(), key=lambda t: t[1][0]):
+    for name, (read, page, staves, ords, env, where, truth) in sorted({"2.728": CASES_2728, "2.734": CASES_2734}.get(lane, CASES).items(), key=lambda t: t[1][0]):
         if read != name0:
             gc.disable()
             log, name0 = pickle.load(gzip.open(os.path.join(src, read + ".pkl.gz"))), read

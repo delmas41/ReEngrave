@@ -293,3 +293,6 @@ ANSWERED	2026-12-29	ROADMAP.md	PROBE BACK 2026-12-29; SAVED FOR LATER	docs/DECIS
 ANSWERED	2026-12-29	ROADMAP.md	STARTED the same day on his yes, `lane-2.721`	docs/DECISIONS.md	THE LANE ON THE SIX SMALL RULES FROM THE ENGRAVING BOOK IS STARTED	Sean 12-29: "Yes"
 ANSWERED	2026-12-29	ROADMAP.md	one of the two is a slip in the truth	docs/DECISIONS.md	TWO SLIPS IN HIS RECORDED BARS CORRECTED	Sean 12-29: "Oboe only"; "Yes"
 ANSWERED	2026-12-29	ROADMAP.md	read clean apart from one place that waits for Sean	docs/DECISIONS.md	STARTS ON THEIR FIRST NOTE, AFTER THE EIGHTH REST	Sean 12-29: "On the basses first note"
+NOT-A-QUESTION	2026-12-29	benchmarks/loss-ledger-2601-2026-12/FINDINGS.md	3 of the 20 are on Brahms p19 bars he has not answered			bars of his truth not yet answered; no question put
+NOT-A-QUESTION	2026-12-29	benchmarks/loss-ledger-2601-2026-12/FINDINGS.md	one blue curve not in the 70, and two on Brahms p19 bars he has not answered			bars of his truth not yet answered; no question put
+ANSWERED	2026-12-29	benchmarks/loss-ledger-2601-2026-12/FINDINGS.md	is the long curve under the staff a second slur for the lower notes, yes or no?	out/print/questions-1229b/answers.json	Yes a slur under also	the long curve is a second slur, for the lower notes

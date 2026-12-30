@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 463 flag predicates; 34 record calls this map cannot resolve.
+Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 464 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -283,7 +283,7 @@ A sharp, flat or natural in front of a head.
 - **read by EVALUATE** (14): `consequences.py:_key_mark_stands_where_a_key_can`, `consequences.py:_narrow_boxed_sign_by_its_size`, `consequences.py:_signed_spelling_plan`, `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `consequences.py:narrow_sign_two_readings`, `other_staff_sign.py:_plan` +6 more
 - **read by INFER** (4): `infer rule choose_flat_bowl_too_tall`, `infer rule choose_sharp_uprights_too_short`, `infer rule choose_sign_two_readings`, `infer rule choose_signed_spelling`
 - **read by EXPORT** (5): `export.py:_accidental_census`, `export.py:_file_signs`, `export.py:_has_printed_accidental`, `export.py:sign_before_note_guess_of`, `export.py:sign_by_its_ink_guess_of`
-- **read by tools** (1): `chord_tie_pair.py:_PageInk.__init__`
+- **read by tools** (2): `arc_named_after.py:a_sign_stands`, `chord_tie_pair.py:_PageInk.__init__`
 - **written** (declared): `<accidental>` and the sounding `<alter>`, READ or GUESSED.
 - **flags on its readers' paths** (as the code resolves them today): `page_claim_names.accidental_boxed_as_other_enabled()=ON`, `page_claim_names.rests_enabled()=ON`, `page_pass.ledger_enabled()=ON`
 - **open gaps**: none derived
@@ -1803,6 +1803,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_arc_binding` read by ADJUDICATE: `adjudicators/held_chord_ties.py:adjudicate_held_chord_tie`
 - `page_arc_binding` read by EVALUATE: `rule settle_page_arc_by_sounding`
 - `page_arc_binding` read by EXPORT: `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_count_arcs_kind_from_box`, `export.py:_found_head_stem_mates`
+- `page_arc_binding` read only OFF by default: `arc_named_after.py:ties_of_the_page`
 - `page_arc_binding` belongs to: `--mark arc`
 
 ### `page_beam` (Q.PAGE_BEAM) -- ONLY-BEHIND-AN-OFF-FLAG
@@ -1998,11 +1999,13 @@ Which edition and movement this is; scanned or engraved.
 ### `sign_before_note` (Q.SIGN_BEFORE_NOTE) -- LIVE
 
 - `sign_before_note` decided by: ADJUDICATE `adjudicators/sign_before_note_ink.py:adjudicate_sign_before_note`
-- `sign_before_note` declared in `wants` (not a read): `adjudicate_held_chord_tie`
-- `sign_before_note` read by ADJUDICATE: `adjudicators/held_chord_ties.py:adjudicate_held_chord_tie`
+- `sign_before_note` declared in `wants` (not a read): `adjudicate_held_chord_tie`, `adjudicate_page_arc_binding`
+- `sign_before_note` read by ADJUDICATE: `adjudicators/held_chord_ties.py:adjudicate_held_chord_tie`, `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_printed_alteration`
 - `sign_before_note` read by EVALUATE: `consequences.py:_signed_spelling_plan`, `consequences.py:apply_sign_read_before_its_note`, `other_staff_sign.py:_plan`, `rule apply_sign_read_before_its_note`, `rule narrow_sign_two_readings`, `signed_spelling.py:open_signs_on_staff`
 - `sign_before_note` read by INFER: `infer rule choose_sign_two_readings`, `infer rule choose_signed_spelling`
 - `sign_before_note` read by EXPORT: `export.py:sign_before_note_guess_of`
+- `sign_before_note` read by tools: `arc_named_after.py:a_sign_stands`
+- `sign_before_note` read only OFF by default: `adjudicators/ownership.py:_arc_neighbour_reads`, `chord_tie_pair.py:_PageInk.__init__`
 - `sign_before_note` belongs to: `--mark accidental`
 
 ### `sign_before_note_ink` (Q.SIGN_BEFORE_NOTE_INK) -- LIVE
@@ -2016,8 +2019,8 @@ Which edition and movement this is; scanned or engraved.
 ### `sign_by_its_ink` (Q.SIGN_BY_ITS_INK) -- LIVE
 
 - `sign_by_its_ink` decided by: ADJUDICATE `adjudicators/sign_by_its_ink.py:adjudicate_sign_by_its_ink`
-- `sign_by_its_ink` declared in `wants` (not a read): `adjudicate_sign_before_note`
-- `sign_by_its_ink` read by ADJUDICATE: `adjudicators/sign_before_note_ink.py:_signs_of_the_staves`
+- `sign_by_its_ink` declared in `wants` (not a read): `adjudicate_page_arc_binding`, `adjudicate_sign_before_note`
+- `sign_by_its_ink` read by ADJUDICATE: `adjudicators/ownership.py:_accidental_state`, `adjudicators/sign_before_note_ink.py:_signs_of_the_staves`
 - `sign_by_its_ink` read by EVALUATE: `other_staff_sign.py:_plan`, `signed_spelling.py:open_signs_on_staff`
 - `sign_by_its_ink` read by INFER: `infer rule choose_signed_spelling`
 - `sign_by_its_ink` read by EXPORT: `export.py:sign_by_its_ink_guess_of`
