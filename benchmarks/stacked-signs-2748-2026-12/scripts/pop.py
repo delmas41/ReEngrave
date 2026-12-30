@@ -3,9 +3,11 @@ import sys; sys.path.insert(0,'/Users/seanjohnson/Desktop/ReEngrave/.claude/work
 import pickle,json,re,collections,numpy as np
 from tools.omr.staged import head_place_ink as H
 S='/private/tmp/claude-501/s/856574397030/scratchpad/probeEH/'
-P=pickle.load(open(S+'pop.pkl','rb'))
-CL=pickle.load(open(S+'cl.pkl','rb'))
-P[('bra',1)]['lines']=json.load(open('/private/tmp/claude-501/s/939606582134/scratchpad/probe-DF-r12/sl_brahms_p1.json'))
+import os
+HELD='_h' if os.environ.get('HELD') else ''
+P=pickle.load(open(S+'pop%s.pkl'%HELD,'rb'))
+CL=pickle.load(open(S+'cl%s.pkl'%HELD,'rb'))
+if not HELD: P[('bra',1)]['lines']=json.load(open('/private/tmp/claude-501/s/939606582134/scratchpad/probe-DF-r12/sl_brahms_p1.json'))
 TOP={'treble':5*7+3,'bass':3*7+5,'alto':4*7+4,'tenor':4*7+2}
 ST=dict(C=0,D=1,E=2,F=3,G=4,A=5,B=6)
 def kindof(n):
@@ -50,7 +52,7 @@ def cases():
                 out.append(n)
     return out
 if __name__=='__main__':
-    C=cases(); pickle.dump(C,open(S+'cases.pkl','wb'))
+    C=cases(); pickle.dump(C,open(S+'cases%s.pkl'%HELD,'wb'))
     T=collections.Counter()
     for n in C: T[(n['pub'],'chord' if n['n']>1 else 'single','printed '+n['printed'] if n['printed'] else 'none',n['status'],n['acconly'])]+=1
     for a,b in sorted(T.items()): print(a,b)

@@ -1,6 +1,6 @@
 """ROUND 3: round 2 plus the chord read together: one upright belongs to one sign, given to the head it fits best; a flat has nothing standing above its bowl."""
 import read1; from read1 import *
-PR=pickle.load(open(S+'prof3.pkl','rb')); read1.PR={i:dict(raw=p) for i,p in PR.items()}
+PR=pickle.load(open(S+'prof3%s.pkl'%HELD,'rb')); read1.PR={i:dict(raw=p) for i,p in PR.items()}
 OPT=dict(tr=1.15,bridge=1.0)
 def cand(p,kind,mod,used=()):
     """used: [(x, top, foot)] uprights already another head's sign, heights in spaces from THIS head (up is minus)"""

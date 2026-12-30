@@ -46,7 +46,7 @@ def prof3(n,y=None):
     p['Ub'],p['Db']=bridged(w,h,sp); p['lim']=prev_limit2(n); p['yy']=y; p['a']=np.packbits(a);p['st']=np.packbits(st); p['sh']=a.shape
     return p
 if __name__=='__main__':
-    C=pickle.load(open(S+'cases.pkl','rb')); out={}
+    C=pickle.load(open(S+'cases%s.pkl'%HELD,'rb')); out={}
     for i in sorted(range(len(C)),key=lambda i:(C[i]['pub'],C[i]['page'])): out[i]=prof3(C[i])
-    pickle.dump(out,open(S+'prof3.pkl','wb'))
+    pickle.dump(out,open(S+'prof3%s.pkl'%HELD,'wb'))
     print('moved',sum(abs(out[i]['yy']-C[i]['y'])>.25*C[i]['sp'] for i in out))

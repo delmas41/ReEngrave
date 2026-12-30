@@ -1,7 +1,7 @@
 """ROUND 1: each head read at its own height from the uprights standing there. Shapes learned on the edition's OTHER pages (single signs written right)."""
 from pop import *
 import warnings; warnings.filterwarnings('ignore')
-C=pickle.load(open(S+'cases.pkl','rb')); PR=pickle.load(open(S+'prof.pkl','rb'))
+C=pickle.load(open(S+'cases%s.pkl'%HELD,'rb')); PR={}
 CFG=dict(src='raw')
 from lost18 import L18
 def is18(n): return n['printed'] and n['status']=='lost' and (n['pub'],n['ins'],str(n['bar'])) in L18

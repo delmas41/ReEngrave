@@ -1,4 +1,4 @@
-"""ROUND 4: round 3, with the flat held to its whole shape: a bowl standing at the note's height beside its upright (a line, a ledger line, a flag or a barline is no bowl),
+"""ROUNDS 4 and 5 (OPT rim: a flat's bowl falls away on the right, a natural's right side stands square): round 3, with the flat held to its whole shape: a bowl standing at the note's height beside its upright (a line, a ledger line, a flag or a barline is no bowl),
 and nothing hanging below it on the right where a natural's tail hangs, even a broken piece of one."""
 import read1,read3; from read3 import *
 OPT.update(nobowl=8,frag=6,fmin=.22)
@@ -25,6 +25,7 @@ def cand(p,kind,mod,used=()):
         m2=m&(x<=x[i]+.75)
         if ((Db[m]>=1.15)&(Db[m]<=2.6)).any() or (F[m2]>=OPT['fmin']).any(): c+=OPT['frag']
         if ((Ub[m]>=OPT['tr'])&(Ub[m]<=2.6)).any(): c+=3
+        if OPT.get('rim') and (on[m2]&(U[m2]>=.95)&(D[m2]>=.6)).any(): c+=6
         if c<best[0]: best=(c,x[i],None)
     return best
 def show(ans,dbg,only=None):
