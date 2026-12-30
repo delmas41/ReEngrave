@@ -40,6 +40,7 @@ CASES_2728 = {
     "tip_violin_p3": ("lit3", 3, ["1/7"], [31, 48, 97], C.ENV_TIP, "Litolff p3 Violin I bars 91, 101-102, 108", "his slurs"),
     "tip_never_p1": ("bra11925", 1, ["1/9"], [59, 87, 125], C.ENV_TIP, "Brahms p1 Violin II bars 16-18", "his tie at 87; 125 is right today"),
     "tip_unread_pitch_p1": ("lit12", 1, ["1/0"], [9], C.ENV_TIP, "Litolff p1 Flutes bars 46-47", "his ties on both notes; the first chord's places are unread"),
+    "tip_other_staff_p14": ("bra14", 14, ["1/6", "1/7"], [67], C.ENV_TIP, "Brahms p14, second system, staff 6", "another staff's slur"),
     "tip_tie_inside_p1": ("bra11925", 1, ["1/10"], [112], C.ENV_TIP, "Brahms p1 Viola bars 17-18", "his tie F3-F3 and the slur outside it, touching: traced as one"),
     "tip_tie_has_its_own_p1": ("bra11925", 1, ["0/0"], [133, 139], C.ENV_TIP, "Brahms p1 Flute bar 11", "his tie (133) and his slur outside it (139)"),
     "one_end_second_tie_p1": ("bra11925", 1, ["0/0"], [171, 172], C.ENV_ONE_END, "Brahms p1 Flute bar 12", "his two ties, one for each player"),

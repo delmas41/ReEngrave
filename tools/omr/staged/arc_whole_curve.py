@@ -10,7 +10,7 @@ RULE B, ONE CURVE IN PIECES (`OMR_ARC_IN_PIECES_IS_ONE_CURVE`): two pieces are o
   NEVER where they meet in a corner: that is two curves. Also never: two curves each already bound whole; a piece two others could go on from.
   GUESSED (blue): how small a gap and how smooth a turn are sizes of OURS (Probe DZ: 249 pairs of complete neighbours all meet in a corner).
 RULE A, THE END (`OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`): a slur ends on the note its tip stands over. Where the tip has not passed the middle of a note with its own
-  staccato dot, it ends on the note before. NEVER where that leaves two neighbours of one pitch (a tie's place); never where the end stood between two notes, one of them a tie's; never a curve with no bend; never an end that goes on in another curve.
+  staccato dot, it ends on the note before. NEVER where that leaves two neighbours of one pitch (a tie's place); never where the end stood between two notes, one of them a tie's; never where an end stands nearer another staff's note; never a curve with no bend; never an end that goes on in another curve.
   The first half is Sean's convention as it stands (the closest note where the ink ends) and is written PLAIN. The dot clause is OUR reading of his bars, not his words: it narrows
   his 2026-12-27 "Second note", rests on Litolff alone, and is GUESSED (blue).
 RULE C, TWO SLURS NEVER SHARE ONLY ONE END (`OMR_ARC_NEVER_SHARES_ONLY_ONE_END`): the shorter one inside is not a slur: it is a tie if its two notes are neighbours of one pitch,
@@ -375,6 +375,11 @@ def join_pieces(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[A
             blue(q["entry"], RULE_PIECES, WORD_PIECES, ["one slur", "two curves"], "how small the gap and how smooth the turn must be are sizes seen on two plates only")
 
 
+def _nearer_another_staff(e: Dict[str, Any]) -> bool:
+    """Whether the binder found a note of another staff nearer an end of this refused curve (Brahms p14 Clarinet, run 67: rule one of 2.726 moves it to its own staff; it is no curve of this one)."""
+    return e.get("status") != "written" and any((e.get(s) or {}).get("unbound") == "nearer_note_on_another_staff" for s in ("left", "right"))
+
+
 def _a_tie_may_stand_inside(P: _Page, c: Dict[str, Any], ends: Sequence[int]) -> bool:
     """Whether the binder left an end between two notes, one of them the other end's neighbour of one pitch: a tie and a slur that touch are traced as one curve (Brahms p1 Viola 17: his
     tie F3-F3 and the slur outside it meet at the left), and which of the two the tip belongs to is not read. Never where that tie has a curve of its own."""
@@ -407,6 +412,8 @@ def ends_by_tips(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[
         v = moved_ends(c["columns"], c["tips"], today if written else [t if t is not None else None for t in today], dotted, c["bow"], on, c["sp"])
         if v.get("refused", "") is None and not written and None not in today and today[0] < today[1]:
             continue          # both its ends were named and it was refused for another reason: not this rule's question
+        if v.get("ends") and _nearer_another_staff(e):
+            v = dict(v, ends=None, refused="an_end_stands_nearer_another_staffs_note")
         if v.get("ends") and _a_tie_may_stand_inside(P, c, v["ends"]):
             v = dict(v, ends=None, refused="its_end_stood_between_a_tie_and_a_slur")
         if not v.get("ends"):

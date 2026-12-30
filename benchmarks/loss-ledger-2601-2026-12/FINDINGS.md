@@ -13266,3 +13266,112 @@ stop: one more start than stops in the file. Both players hold the note; a notat
 Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
 that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
 19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
+
+## LANE 2.726: A CURVE IS JUDGED WITH ITS NEIGHBOURS (STAGED, ADJUDICATE; built 2026-12-29, all switches OFF, not landed)
+
+**The cause.** The curve is traced on the page, and each curve is then judged alone. The binder never asked whose notes stand at the tips, whether a second player's slur runs beside it, or whether the second note prints a sign that changes it.
+**The process lesson.** A right answer that turned wrong was, all six times, our own mistake and not a limit of the rule: an unread pitch taken as "a different pitch"; three heads printed in one piece on a ledger line read as one head; a tie
+already written overturned (our own test had called it "his slur"); a tie and a slur traced as one curve and named the slur; one player's tie named twice; and another staff's slur taken by rule A. Scoring on his bars through the whole pipeline found them; the dry runs did not.
+Two showed only on the longest read, and one only when rule A ran ALONE (rule 1 hid it): **a rule is not clean until every read it fires on is scored, alone and together.** **A test's label must be read off his answer, not off the probe's table.**
+
+**Measured on** the branch before main was merged (code base 08853751b), from saved reads only: no gather, no page read. Scored against the truth of main a48315a03. Pages: Brahms 1, 4, 5, 14, 19, 25; Litolff full size 1, 2, 3, 7, 8, 9.
+Then main (landing runs 20-21) was merged in, and three reads were replayed on the merged tree (Brahms p14, Litolff p1-2 and p3): the same gains, right->wrong 0.
+**Unset is byte-identical** (MusicXML and report): on all seven reads against the old base, and on the merged tree against main (Litolff p1-2).
+
+**1. What changed in the file** (`lane_report`'s own counts, the three rules together against unset):
+| read | file changes |
+|---|---|
+| Brahms p1, 19, 25 | ties -2, slurs +6, blue marks +8, words +6 -7 |
+| Brahms p4 | slurs -2, blue +2, words +1 -1 |
+| Brahms p5 | slurs +2, blue +2, words +3 -3 |
+| Brahms p14 | slurs +2 -6, blue +8, words +6 -2 |
+| Litolff p1-2 | blue +6, words +4 -2 |
+| Litolff p3 | slurs +2 -2, blue +5, words +5 -2 |
+| Litolff p7-9 | ties +2, pitches ~1, blue +4, words +2 -2 |
+
+A slur or tie counts twice here, once for each end.
+
+**2. Question for Sean:** none from these three.
+
+**3. Judged right->wrong: 0. Right->gone: 0.** Counted bar by bar with `bt.py compare --no-record` on every answered page these reads hold.
+Gained, the three together: 15 slurs (p1 2, p4 1, p14 4, p25 4; Litolff p2 2, p3 2), 2 ties (Brahms p25, Litolff p7), 1 pitch (Litolff p7).
+`judged score` gives the same totals in both arms (Litolff p3 and p1-2, Brahms p14), but it matched **0 arc answers** on these records, so it proves nothing about slurs. The case book holds no slurs (rules.md 6.12) and was not used.
+
+| rule, switch | reads (dry run) | alone, on his bars | written | ink or box |
+|---|---|---|---|---|
+| 1, WHOSE NOTES `OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES` | moves 18 curves: B 9, L 9 | slurs +7 (B 5, L 2), tie +1, pitch +1; right->wrong 0 | blue: "stand at" and "about as near" are two sizes of ours | tips, heads, staff space: ink. A box only cuts a head out of a stroke it is printed in one piece with, or makes the rule abstain |
+| 2, THE PAIR `OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER` | writes 8: B 4, L 4 | slurs +4 (B 2, L 2); right->wrong 0 | blue: "side by side" is a size of ours | tips, heads, places, columns: ink |
+| 3, THE CHANGED SIGN `OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR` | 4, all Brahms p25 (Flute, Clarinet, Horn 481; Horn 490) | slurs +4, tie +1 (his Horn slur had been written as a tie); right->wrong 0 | plain: only his convention decides | places, columns, tip: ink. The sign: its decided owner. A rest between: its box, which can only make the rule abstain |
+
+**How they sit with what is landed.**
+- 2.637 (tie or slur by ink): rule 1 only names the staff; 2.637 still names the kind.
+- 2.672 / 2.697 (a held chord is tied whole or not at all): rule 2 refuses a side whose outer notes keep their place.
+- 2.703 (halves over a system end): rule 3 takes only what 2.703 leaves open because the next note carries a sign.
+- 2.709 (a slur at its beats) and 2.621 (seen, drawn blue): both run at EXPORT and see only what is still refused.
+- None of the probe's dead list is rebuilt: no nearest-note replacement, no tracing through a crossing, no thickness, no splitting of curves.
+
+**Still lost, back to the ledger** (Probe DZ's row numbers): 4, 10, 36, 41, 64 (no rule here fires); 54 (rule 1's size not met); 30, 31 (Bassoon bar 11: one head's ink is not read); 27 (Clarinet 490: the natural is boxed as a sharp).
+Rule 3 looks for the next system on the same page only.
+
+## LANE 2.728: A SLUR IS ONE WHOLE CURVE AND ENDS WHERE ITS INK ENDS (same branch, same stage; all switches OFF, not landed)
+
+**The cause.** A slur breaks where it runs into a hairpin arm, a barline or a staff line; the piece was then written as a curve of its own. And a tip read correctly was given to the neighbouring note.
+**The process lesson.** As above. Also: "inside the longer curve" is not enough to call something a piece of it. Two of the probe's thirteen were a hairpin arm eight spaces away; a piece must lie on the longer curve's own line.
+
+**1. What changed in the file, all seven rules together against unset:**
+| read | file changes |
+|---|---|
+| Brahms p1, 19, 25 | ties +4 -2, slurs +6 -10, blue +16, words +10 -14 |
+| Brahms p4 | slurs +1 -3, blue +2, words +1 -1 |
+| Brahms p5 | slurs +2, blue +2, words +3 -3 |
+| Brahms p14 | slurs +3 -7, blue +10, words +7 -5 |
+| Litolff p1-2 | slurs +1 -3, blue +8, words +5 -2 |
+| Litolff p3 | ties +2, slurs +7 -9, blue +16 -1, words +11 -6 |
+| Litolff p7-9 | ties +2, slurs +2 -6, pitches ~1, blue +7 -1, words +4 -5 |
+
+**2. One real question arose**, on the staccato-dot half of rule A, which is our reading of his bars and rests on Litolff alone:
+*"This short slur comes down just before the note with the staccato dot. Does it end on the second note, or on the third note, the one with the dot?"* Crop: `benchmarks/arc-with-its-neighbours-2726/question_dotted_note.png` (Litolff p3, Violin I; one thin red box, nothing of ours).
+
+**3. Judged right->wrong: 0. Right->gone: 0, the seven together.**
+Gained: **32 slurs, 5 ties, 1 pitch.** Nothing right was lost on any of the twelve pages.
+
+| page | slurs: ours was wrong / not written / only drawn blue | ties |
+|---|---|---|
+| Brahms p1 | 3 / 1 / 4 | 2 |
+| Brahms p4 | 0 / 0 / 1 | |
+| Brahms p14 | 2 / 1 / 2 | |
+| Brahms p25 | 0 / 3 / 1 | 1 |
+| Litolff p1 | 1 / 0 / 0 | |
+| Litolff p2 | 1 / 2 / 0 | |
+| Litolff p3 | 2 / 1 / 4 | 1 |
+| Litolff p7 | | 1, and its pitch |
+| Litolff p9 | 2 / 0 / 1 | |
+
+Brahms p5 and p19 and Litolff p8 did not move. Every bar of p19 is now answered, so no changed curve stands in an unanswered bar there.
+
+| rule, switch | reads (dry run) | alone, on his bars | written | ink or box |
+|---|---|---|---|---|
+| A, THE END `OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER` | B 10, L 13 | slurs +8 (B 1, L 7); right->wrong 0 | plain where the tip stands over a note (his convention); blue for the dot half | tip, bend, columns, dots: ink |
+| B, PIECES `OMR_ARC_IN_PIECES_IS_ONE_CURVE` | 4 joins: B 3, L 1 | slurs +5 (B 4, L 1); right->wrong 0 | blue; plain where a piece joins a curve or tie already written plain | both pieces' lines: ink |
+| C, NEVER ONLY ONE END `OMR_ARC_NEVER_SHARES_ONLY_ONE_END` | 3 become ties; 1 more is a piece once rule A has written its longer slur; all Brahms p1 | ties +2, slurs +2; right->wrong 0 | blue for a tie | both curves, columns, places: ink. The sign: its decided owner |
+| D, SAME OUTER NOTE `OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE` | 2, both Litolff (p3 bar 89, p9 bar 288) | tie +1, slurs +2; right->wrong 0 | blue: one publisher, two cases | places and columns: ink |
+
+**Rule C drops nothing silently.** Of the probe's thirteen: 53, 87, 157 become ties; 171 is refused, because another curve is already that tie (it is the other player's tie, and today's reading of it is right); 79 is filed on the longer slur's own two notes (only with rule A on, which writes that longer slur); 2 and 125 are refused and stay as they are, because Sean said they are his slurs (Brahms p1 bar 18: Violin II *"It is"*,
+Viola *"Yes it is"*); 59 and 127 are refused as a hairpin arm; rows 3 and 25 are not reached, because the longer curve there is written by the old bar-by-bar pairing in EXPORT, outside this lane's fence. None changed is his slur on the corrected truth.
+**Rule C and D follow his newer ruling** (2026-12-29): only a sign that makes the second note different stops a tie. An unread sign makes them abstain.
+**Three nevers were added after scoring** (each has a test on his bar that fails without it).
+- A: never where the end stood between two notes, one of them a tie's, unless that tie has a curve of its own. Brahms p1 Viola 17: his tie and the slur outside it touch and were traced as one curve.
+- A: never where an end stands nearer another staff's note (the binder had already filed that). Brahms p14, run 67: rule 1 moves this curve to its own staff; rule A alone bound it here and lost a right slur.
+- C: never a tie another curve already is. Brahms p1 Flute 12: the upper player's tie would have been given to the lower player's note.
+
+**Row 69 was not a slur of his.** Bars 279-281 are his tie; rule B there now leaves the tie and takes our extra blue curve away.
+
+**What it costs.** Some curves that were already right and plain are now blue, because the rule that touched them rests on a size of ours: Brahms p14 Violin I 3, Viola 1, Horn tie 1; Brahms p5 Horn tie; Litolff p1 bar 26 and p2 Bassoon; several ties on Litolff p3.
+
+**Sizes, all ours, seen on two plates** (staff spaces at the curve): gap 3.5, overlap 1.5, step 1.0, turn 25 degrees, corner 5 degrees, bent 0.3, dot 2.2, next note 2.0, at a column 1.25, on the longer curve's line 0.5, one printed head 2.2.
+
+**Tests.** This lane's own two files: 50 passed. Every arc, tie and slur test file (83): 1,123 passed unset and 1,123 with all seven ON. Registry, flag, reach, capture, claims, scorer, flow-map and index tests: 433 passed. `staged.check`: 255 open, unset and ON, the same as main's own number.
+The wide sets ran one commit before the last never of rule A; the lane's own files ran after it.
+
+**Not done.** Not landed, no switch flipped, the whole fast tier not run (the manager runs it at the shared landing), the case book not used (it has no slurs). `judged score` proves nothing here (0 arc answers matched).
+Rows 3 and 25 need the bar-by-bar pairing in EXPORT, outside this lane's fence. ROADMAP 2.734 is a later section of its own.

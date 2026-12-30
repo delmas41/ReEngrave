@@ -118,6 +118,14 @@ def test_tip_never_an_end_that_goes_on_in_another_curve():
     assert ask()["refused"] == "the_end_goes_on_in_another_curve" and ask(never_goes_on=False)["ends"] == (0, 2)
 
 
+def test_tip_never_where_an_end_stands_nearer_another_staffs_note(monkeypatch):
+    """Brahms p14, run 67: rule A alone bound another staff's curve here and one of his right slurs was gone from the file."""
+    e = _runs("tip_other_staff_p14")[67]
+    assert e["status"] == "abstained" and e[W.TIP_KEY]["refused"] == "an_end_stands_nearer_another_staffs_note"
+    monkeypatch.setattr(W, "_nearer_another_staff", lambda e: False)
+    assert _runs("tip_other_staff_p14")[67]["status"] == "written"
+
+
 def test_tip_never_where_a_tie_may_stand_inside(monkeypatch):
     """Brahms p1 Viola bars 17-18: his tie F3-F3 and the slur outside it touch and are traced as one curve. The first build named it the slur and his tie was gone from the file."""
     e = _runs("tip_tie_inside_p1")[112]
