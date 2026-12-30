@@ -12860,7 +12860,7 @@ them was `rest_dot`'s cannot be told from what is recorded. Gate counts are in t
 
 ## LANDING RUN 21 (2026-12-29): 2.536 step 2 ON by default, `OMR_TIE_FOLLOWS_ITS_HEAD` (branch `land-run-21`)
 
-Sean, 2026-12-29: **"Turn on the two-voice tie switch"**. STAGED EXPORT only; no code of the rule changed, only its default (deny-list).
+Sean, 2026-12-29: **"Turn on the two-voice tie switch"**. **LIMIT: the gain is in the MusicXML only; the LilyPond PDF does not draw a tie across two voices (table below).** STAGED EXPORT only; no code of the rule changed, only its default (deny-list).
 
 **Why it had been held (2.536, 12-15), and why that no longer holds.** Its own test asked for four ties gained on his pages and got one (only
 three pages were answered), and counted orphan ends per voice, which a cross-voice tie is by construction; nothing was print-checked, LilyPond
@@ -12897,5 +12897,15 @@ answers (`judged score-file`, both plates): right->wrong 0, no change of any kin
 
 **One thing to know.** At one unison (Brahms 19, part P10, bar 32 into 33) both voices now start a tie and the next bar, written once, takes one
 stop: one more start than stops in the file. Both players hold the note; a notation program may show the second voice's tie as open.
-**LilyPond** (Brahms 5 only): three more ties written, the same compile warnings before and after; not looked at on the engraved page.
+**LilyPond does NOT draw these ties, and the switch does not fix that.** All 13 ties across two voices that the switch adds to the MusicXML
+(Brahms 5: Flute 80-81 two, Bassoon 80-81 two, Horn 94 G4 and D5; Brahms 14: Flute 263 two; Brahms 19: Horn 354, 355, Violin 367, five), one line each:
 
+| where | (a) MusicXML, both notes | (b) `~` in the .ly | (c) drawn |
+|---|---|---|---|
+| Brahms 5 Flute 80-81, Bassoon 80-81, Horn 94 | yes | yes (new with the switch ON) | **no** |
+| Brahms 14 Flute 263 | yes | yes (there with the switch off too) | **no** |
+| Brahms 19 Horn 354, 355, Violin 367 | yes | yes (there with the switch off too) | **no** |
+
+Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
+that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
+19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
