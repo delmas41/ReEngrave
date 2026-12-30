@@ -39,6 +39,7 @@ CASES_2728 = {
     "pieces_corner_p2": ("lit12", 2, ["1/4"], [108, 121], C.ENV_PIECES, "Litolff p2 Violin I bars 78-82", "two slurs"),
     "tip_violin_p3": ("lit3", 3, ["1/7"], [31, 48, 97], C.ENV_TIP, "Litolff p3 Violin I bars 91, 101-102, 108", "his slurs"),
     "tip_never_p1": ("bra11925", 1, ["1/9"], [59, 87, 125], C.ENV_TIP, "Brahms p1 Violin II bars 16-18", "his tie at 87; 125 is right today"),
+    "tip_unread_pitch_p1": ("lit12", 1, ["1/0"], [9], C.ENV_TIP, "Litolff p1 Flutes bars 46-47", "his ties on both notes; the first chord's places are unread"),
     "one_end_violin2_p1": ("bra11925", 1, ["1/9"], [57, 59, 87, 91, 125], C.ENV_ONE_END, "Brahms p1 Violin II bars 16-18", "87 his tie; 125 a slur of its own: 'It is'"),
     "one_end_viola_p1": ("bra11925", 1, ["1/10"], [2], C.ENV_ONE_END, "Brahms p1 Viola bar 18", "a slur of its own: 'Yes it is'"),
     "one_end_opposite_p1": ("bra11925", 1, ["0/3"], [159], C.ENV_ONE_END, "Brahms p1 Bassoon bar 11", "one slur for each player"),

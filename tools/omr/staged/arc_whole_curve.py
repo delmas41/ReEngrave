@@ -156,6 +156,15 @@ def end_by_tip(cols: Sequence[Dict[str, Any]], x: float, right: bool, dotted: Se
     return (over[0], "over") if len(over) == 1 else (None, None)
 
 
+UNREAD_PITCH = "whether_its_two_notes_are_one_pitch_is_not_read"
+
+
+def one_pitch(a: Sequence[Dict[str, Any]], b: Sequence[Dict[str, Any]]) -> Optional[bool]:
+    """Whether two neighbouring columns hold a note of one place: True, False, or None where a note's place is unread and could be it (rule 8: unread is not "different")."""
+    pa, pb = ({h.get("place") for h in x} for x in (a, b))
+    return True if (pa & pb) - {None} else None if None in pa | pb else False
+
+
 def moved_ends(cols: Sequence[Dict[str, Any]], tips: Sequence[Sequence[float]], today: Sequence[Optional[int]], dotted: Sequence[bool], bow: float, goes_on_: bool, sp: float,
                never_one_pitch: bool = True, never_no_bend: bool = True, never_goes_on: bool = True) -> Dict[str, Any]:
     """PURE. Rule A for one curve: `today` is each end's column as bound now (None = unbound). `{"ends": (i, j), "how": [...]}` or `{"refused": word}` (None: nothing to say)."""
@@ -165,8 +174,9 @@ def moved_ends(cols: Sequence[Dict[str, Any]], tips: Sequence[Sequence[float]], 
         return {"refused": None}
     out = {"was": list(today), "how": [g[1] for g in got]}
     a, b = cols[ends[0]], cols[ends[1]]
-    if never_one_pitch and ends[1] - ends[0] == 1 and ({h.get("place") for h in a["heads"]} & {h.get("place") for h in b["heads"]}):
-        return dict(out, refused="it_would_join_two_neighbours_of_one_pitch")          # an unread place is never told apart from another: `None` meets `None`
+    same = one_pitch(a["heads"], b["heads"]) if never_one_pitch and ends[1] - ends[0] == 1 else False
+    if same is not False:
+        return dict(out, refused="it_would_join_two_neighbours_of_one_pitch" if same else UNREAD_PITCH)
     if never_no_bend and abs(bow) < BENT_SPACES:
         return dict(out, refused="the_curve_shows_no_bend")
     if never_goes_on and goes_on_:
@@ -183,7 +193,7 @@ def apart(line: Sequence[Tuple[float, float]], other: Sequence[Tuple[float, floa
 
 def inner_of_one_end(short: Dict[str, Any], long: Dict[str, Any], never_opposite: bool = True, never_whole: bool = True,
                      never_off_line: bool = True) -> Dict[str, Any]:
-    """PURE. Rule C for two curves of one staff: `{"cols": (i, j), "bow": spaces, "same_note": True where its two notes are neighbours of one pitch}`, `short["apart"]` the
+    """PURE. Rule C for two curves of one staff: `{"cols": (i, j), "bow": spaces, "same_note": True where its two notes are neighbours of one pitch, None where that is not read}`, `short["apart"]` the
     distance between their lines.
     `{"is": "tie" | "piece"}` or `{"refused": word}` (None: they do not share exactly one end, the shorter inside)."""
     (a, b), (c, d) = short["cols"], long["cols"]
@@ -193,6 +203,8 @@ def inner_of_one_end(short: Dict[str, Any], long: Dict[str, Any], never_opposite
         return {"refused": "they_bend_opposite_ways_one_for_each_player"}
     if short["same_note"]:
         return {"is": "tie"}
+    if short["same_note"] is None:
+        return {"refused": UNREAD_PITCH}
     if never_whole and abs(short["bow"]) >= BENT_SPACES:
         return {"refused": "the_inner_curve_is_printed_whole_over_two_different_notes"}
     if never_off_line and short["apart"] > ON_LINE_SPACES:
@@ -320,12 +332,15 @@ def join_pieces(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[A
                     q["entry"][PIECES_KEY] = {"refused": "an_end_of_the_whole_curve_names_no_note", "candidates": [b["entry"].get("row") if q is a else a["entry"].get("row")], "margin": v["margin"]}
             continue
         ca, cb = whole["columns"][ends[0]], whole["columns"][ends[1]]
-        if ends[1] - ends[0] == 1 and {h.get("place") for h in ca["heads"]} & {h.get("place") for h in cb["heads"]}:
+        same = one_pitch(ca["heads"], cb["heads"]) if ends[1] - ends[0] == 1 else False
+        if same is not False:
             # a tie's place: one piece may already BE that tie, whole -- then the other piece is its tail; otherwise the pieces stay as they were read
             tie = next((q["entry"] for q in (a, b) if q["status"] == "written" and q["kind"] == "tie" and [P.col_of(whole, q["entry"].get(k)) for k in ("start", "stop")] == ends), None)
             for q in [cs[k] for k in firsts] + [b]:
                 if tie is not None and q["entry"] is not tie and q["status"] != "written":
                     P.write(q["entry"], "tie", str(tie["start"]), str(tie["stop"]), RULE_PIECES, PIECES_KEY, {"with": tie.get("row"), "gap": v["gap"], "turn": v["turn"], "margin": v["margin"]})
+                elif tie is None and q["status"] != "written":
+                    q["entry"][PIECES_KEY] = {"refused": "it_would_join_two_neighbours_of_one_pitch" if same else UNREAD_PITCH, "candidates": ["tie", "slur"], "margin": v["margin"]}
             continue
         start, stop = P.head_at(whole, ends[0], a["entry"], "left"), P.head_at(whole, ends[1], b["entry"], "right")
         for q, o in [(cs[k], b) for k in firsts] + [(b, a)]:
@@ -378,7 +393,7 @@ def never_only_one_end(ev: Any, page: Any, out: List[Dict[str, Any]], items: Seq
             i, j = c["cols"]
             a, b = c["columns"][i]["heads"], c["columns"][j]["heads"]
             c["same"] = [(p, q) for p in a for q in b if j - i == 1 and p.get("place") is not None and p["place"] == q.get("place")]
-            c["same_note"] = bool(c["same"])
+            c["same_note"] = one_pitch(a, b) if j - i == 1 else False
             got = [(o, inner_of_one_end(dict(c, apart=apart(c["line"], o["line"], c["sp"])), o)) for o in longs if o is not c]
             fit = [(o, v) for o, v in got if v.get("is")]
             if not fit:

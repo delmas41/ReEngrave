@@ -91,6 +91,14 @@ def test_tip_nevers(monkeypatch, run, word, never):
     assert _runs("tip_never_p1")[run].get("kind") == "slur"          # without the never a slur is invented
 
 
+def test_tip_unread_is_never_different(monkeypatch):
+    """Litolff p1 Flutes bars 46-47: his ties; the first chord's places are unread. The first build wrote a slur over his tie here (the whole pipeline showed it, the dry run did not)."""
+    e = _runs("tip_unread_pitch_p1")[9]
+    assert e["status"] == "abstained" and e[W.TIP_KEY]["refused"] == W.UNREAD_PITCH
+    monkeypatch.setattr(W, "one_pitch", lambda a, b: bool(({h["place"] for h in a} & {h["place"] for h in b}) - {None}))
+    assert _runs("tip_unread_pitch_p1")[9]["kind"] == "slur"
+
+
 def test_tip_never_an_end_that_goes_on_in_another_curve():
     h = lambda x, p: {"x0": x, "x1": x + 1.3, "heads": [{"place": p}]}          # noqa: E731
     cols = [h(0, 1), h(5, 3), h(10, 5)]
@@ -129,6 +137,10 @@ def test_one_end_never_where_the_two_bend_opposite_ways(monkeypatch):
     ask = W.inner_of_one_end
     monkeypatch.setattr(W, "inner_of_one_end", lambda s, o: ask(s, o, never_opposite=False))
     assert (_runs("one_end_opposite_p1")[159].get(W.ONE_END_KEY) or {}).get("refused") != "they_bend_opposite_ways_one_for_each_player"
+
+
+def test_one_end_unread_pitch_is_no_piece_and_no_tie():
+    assert W.inner_of_one_end({"cols": (2, 3), "bow": 0.1, "same_note": None, "apart": 0.1}, {"cols": (0, 3), "bow": 1.0})["refused"] == W.UNREAD_PITCH
 
 
 def test_one_end_pure_a_piece_on_the_longer_line_goes_with_it():
