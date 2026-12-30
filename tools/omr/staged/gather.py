@@ -19870,8 +19870,13 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                 # ROADMAP 2.722: a box the reader misspelled where a word read on another staff of the system is found again by its own ink (2.588's echo, at its own bar)
                 # is that word, at that ink: never unread text, which would be given whatever word another staff prints at that x (Brahms p14 bar 281)
                 _there = _page_words.word_found_again(_echoed, g.at(R.Kind.STAFF).to_key(), shared["bbox_page_px"])
-                if _there is not None:
-                    info["word_there"][ci], shared["bbox_page_px"] = _there
+                if _there is not None:                     # the word stands in the bar its own first letter stands in (Litolff p7, the Violas' `sempre più`: 217, not 218)
+                    info["word_there"][ci], (x0, y0, x1, y1), _bar = _there
+                    shared.update(bbox_page_px=[x0, y0, x1, y1], x_center_page=(x0 + x1) / 2.0, y_center_page=(y0 + y1) / 2.0, x_page=int(x0))
+                    g = R.glyph(p, key[0], key[1], _bar, _DIRECTION_GLYPH_BASE + ci)
+                    if not any(k != ci and (cc.staff_index, cc.measure_index) == (cand.staff_index, cand.measure_index) for k, cc in enumerate(candidates)):
+                        touched.discard(R.cell(p, key[0], key[1], int(cand.measure_index)).to_key())
+                    touched.add(g.at(R.Kind.CELL).to_key())
             log.abstain(g, Q.DIRECTION_WORD, reader=READERS.PAGE_WORDS if _off_the_page else READERS.SURYA,
                         frame=FRAME_PAGE, reason=ABSTAIN.NO_READING,
                         page_n_read=n_read,

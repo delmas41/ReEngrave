@@ -326,7 +326,7 @@ def test_a_misspelled_box_where_another_staffs_word_is_found_by_its_ink_is_that_
     e = lambda box, score, staff="staff/14/1/9": dict(staff=staff, box=box, score=score, cell=8)
     dim, piu = ("dim.", [e([5261, 6620, 5408, 6672], 0.657)]), ("piu", [e([5251, 6619, 5376, 6685], 0.948)])
     line = [5238, 6615, 5443, 6697]
-    assert PW.word_found_again([dim, piu, ("unis.", None)], "staff/14/1/9", line) == ("piu", [5251, 6619, 5376, 6685])
+    assert PW.word_found_again([dim, piu, ("unis.", None)], "staff/14/1/9", line) == ("piu", [5251, 6619, 5376, 6685], 8)
     assert PW.word_found_again([dim], "staff/14/1/9", line) is None                                    # never below the bar for writing a word
     assert PW.word_found_again([piu], "staff/14/1/8", line) is None
     assert PW.word_found_again([piu], "staff/14/1/9", [4700, 6615, 5443, 6697]) is None               # a longer line of type is not that one word
