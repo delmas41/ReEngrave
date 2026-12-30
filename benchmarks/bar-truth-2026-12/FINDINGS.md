@@ -765,3 +765,11 @@ print of page 8 system 0 and on the end of page 7. 38 bars recorded; tiles 26 an
 - Tiles 26 and 27 (Bassoon 140-141) were not in his answer. They are held.
 
 Page 8: 38 of 275 bars judged.
+
+## Litolff Bassoon bars 84-85: the upper A is natural (Sean 2026-12-29)
+
+Asked by the manager session on one tile (`out/print/ties-1229/slip_bassoon84.png`, answers.json n 17, DECISIONS
+2026-12-29), "Is the upper note under the red tie A natural or A-flat?" -- Sean: *"A natural"*. The print has a
+natural before each of the two A's in bar 84. Pocket p4 (and so full-size p3) Bassoon 84 `An2+Ab3/2~` becomes
+`An2+An3/2~`, and 85 `A2+Ab3/2` becomes `A2+A3/2`. Pocket p4 was rebuilt and the full-size carry re-run, with the
+usual misses unchanged. A compare by place shows only those two bars changed on each plate.
