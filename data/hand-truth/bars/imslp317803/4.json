@@ -5830,8 +5830,8 @@
     ]
    },
    "events": "G5/4 En5/8 G4/4 E5/8",
-   "marks": "hairpin-cresc@1 slur-start@2.5",
-   "note": null,
+   "marks": "hairpin-cresc@1 slur-start@1",
+   "note": "the slur into bar 74 starts on the E-natural eighth (Sean 2026-12-29)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -5845,9 +5845,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-04 b2be87153",
+    "sheets": "manager session question tile out/print/questions-1229b/1_brahms_p4_oboe_bar73.png (answers.json n 3; DECISIONS 2026-12-29)",
     "n": 124,
-    "said": "124 missing slur from 8th note into next bar"
+    "said": "124 missing slur from 8th note into next bar. [Later, 2026-12-29, asked on the boxed tile whether the slur starts on the E-natural right after the first quarter or on the last eighth:] \"On the E Nat\""
    }
   },
   {
@@ -9575,8 +9575,8 @@
     ]
    },
    "events": "Bb2/4 r/8 Db3/4.~",
-   "marks": "cresc.@0 slur-stop@0 slur-start@1 hairpin-cresc@1.5",
-   "note": null,
+   "marks": "cresc.@0 slur-stop@0 slur-start@1.5 hairpin-cresc@1.5",
+   "note": "the longer curve into bar 73 starts on the D-flat (Sean 2026-12-29), not at the rest",
    "kinds_complete": [
     "notes",
     "rests",
@@ -9590,9 +9590,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "large tile of Viola, Cello, Contrabass bars 71-73 (manager session; DECISIONS 2026-12-26 651a5c9c7); bar 70 checked on the print crop",
+    "sheets": "manager session question tile out/print/questions-1229b/2_brahms_p4_contrabass_bar72.png (answers.json n 4; DECISIONS 2026-12-29); earlier: large tile of Viola, Cello, Contrabass bars 71-73 (DECISIONS 2026-12-26 651a5c9c7)",
     "n": 203,
-    "said": "Shown a large tile of Viola, Cello and Contrabass bars 71-73, the two hairpins printed under the Contrabass staff boxed and lettered A (bar 71) and B (bar 72 into 73), and asked \"Are the boxed hairpins A and B the Contrabass's?\" -- Sean: \"Yes, both\"."
+    "said": "Shown a large tile of Viola, Cello and Contrabass bars 71-73, the two hairpins printed under the Contrabass staff boxed and lettered A (bar 71) and B (bar 72 into 73), and asked \"Are the boxed hairpins A and B the Contrabass's?\" -- Sean: \"Yes, both\". [Later, 2026-12-29, asked whether the longer curve into bar 73 starts on the D-flat or on the eighth rest before it:] \"On the D flat\""
    }
   },
   {
