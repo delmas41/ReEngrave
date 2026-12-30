@@ -1,4 +1,4 @@
-"""ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, default ON since 2026-12-29): six small engraving rules, each with its never.
+"""ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, default ON since 2026-12-29, `rest_dot` alone built OFF): six small engraving rules, each with its never.
 
 Every bar here is REAL: a bar of Sean's answered pages (`data/hand-truth/bars`, cited by edition page and bar) or a bar of the same prints we looked at,
 said so where it is used. `data_small_rules_2721.json` holds the page rows of those bars, cut from the saved reads."""
@@ -47,10 +47,11 @@ def _ev(rows, glyph, quantity):
 
 def test_the_switch_is_on_unless_turned_off_and_can_name_one_rule(monkeypatch):
     monkeypatch.delenv(SR.ENV, raising=False)
-    assert all(SR.on(r) for r in SR.RULES)
+    landed = [r for r in SR.RULES if r != "rest_dot"]                 # `rest_dot` does not match his dotted-rest ruling
+    assert [r for r in SR.RULES if SR.on(r)] == landed
     for v in ("", "1", "on"):
         monkeypatch.setenv(SR.ENV, v)
-        assert all(SR.on(r) for r in SR.RULES), v
+        assert [r for r in SR.RULES if SR.on(r)] == landed, v
     for v in ("0", "false", "no", " OFF "):
         monkeypatch.setenv(SR.ENV, v)
         assert not any(SR.on(r) for r in SR.RULES), v
@@ -192,10 +193,12 @@ def test_never_on_a_rest_that_is_not_read(name, change, monkeypatch):
 
 # ── rest_dot ────────────────────────────────────────────────────────────
 
-def test_a_dot_beside_a_rest_is_set_aside_and_the_rest_written_blue(switch):
+def test_a_dot_beside_a_rest_is_set_aside_and_the_rest_written_blue(switch, monkeypatch):
     """Litolff p8 Trumpet 250, his `r/8 G4+G5/8*3`: the eighth rest was read dotted. The rule never refuses the dot: the rest is written without it,
     a guess that carries the dotted length and names the dot."""
     from tools.omr.staged import export as E
+    if switch:
+        monkeypatch.setenv(SR.ENV, "rest_dot")                        # built OFF: only naming it turns it on
     _case, log, _new = _case_log("trumpet_250")
     v = A.adjudicate_one(log, A.REGISTRY[Q.DURATION], Subject.from_key("glyph/8/0/5/3/16"))
     assert v.outcome is Outcome.DECIDED and v.value["is_rest"], v
@@ -287,10 +290,11 @@ def test_never_moved_onto_a_staff_that_is_not_read_or_has_its_own(name, monkeypa
     assert v.value == ["a 2"] and not (v.detail or {}).get("words_of_the_staff_below"), v
 
 
-def test_export_writes_the_moved_word_below_and_never_loses_it():
+def test_export_writes_the_moved_word_below_and_never_loses_it(monkeypatch):
     """EXPORT: on the receiving bar; where the file has no such bar, in the bar it is printed under."""
     from types import SimpleNamespace as NS
     from tools.omr.staged import export as E
+    monkeypatch.setenv(SR.ENV, "1")                                   # off, the record is not asked at all
     w = {"cell": OBOE_78, "text": "a 2", "x_page": 5195.0, "rule": SR.PART_WORD_RULE}
     v = {"id": "vrd:1", "quantity": "direction", "subject": FLUTE_78, "value": [], "outcome": "decided", "detail": {"words_of_the_staff_below": [w]}}
     rec = E.Record({"record": {"observations": [], "verdicts": [v], "abstentions": []}})

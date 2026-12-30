@@ -8997,7 +8997,9 @@ def _dynamic_guess_xml(payload: str, indent: str) -> str:
 
 def _words_of_the_staff_below(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, List[Dict[str, Any]]]:
     """ROADMAP 2.721 (rule `part_word`): {bar: the "a 2" / "1." words ADJUDICATE gave it from the staff above}. The word is never lost: where the
-    staff below has no such bar in the file it is written in the bar it is printed under, the same blue."""
+    staff below has no such bar in the file it is written in the bar it is printed under, the same blue. Off: the record is not asked at all."""
+    if not _small_rules.on("part_word"):
+        return {}
     here = {f"cell/{run.page}/{run.system}/{run.staff}/{i}" for run in runs.values() for i in range(run.n_measures)}
     out: Dict[str, List[Dict[str, Any]]] = collections.defaultdict(list)
     for sub in sorted({v["subject"] for v in rec.verdicts_of(Q.DIRECTION)}):

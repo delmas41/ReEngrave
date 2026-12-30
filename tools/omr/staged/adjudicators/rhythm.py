@@ -7029,7 +7029,7 @@ def _rest_ruling(ev: Evidence, rest_rows) -> Ruling:
         used.append(box[-1].id)
     if space_row:
         used.append(space_row[-1].id)
-    # ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, default ON): a rest carries no augmentation dot. NOT CONFIRMED for other scores
+    # ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, rule `rest_dot`, default OFF): a rest carries no augmentation dot. NOT CONFIRMED by Sean
     # (`small_rules`), so the dot is not refused: the rest is written without it, GUESSED (blue), the dotted length its other candidate.
     dotted_rest, dots = (list(dots), []) if dots and _small_rules.on("rest_dot") else ([], dots)
     total, add = base, base

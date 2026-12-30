@@ -1,4 +1,4 @@
-"""ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, default ON since 2026-12-29, landing run 20): small engraving rules Sean's answered pages almost never break, CONNECTED where the value is
+"""ROADMAP 2.721 (switch `OMR_SMALL_PRINT_RULES`, default ON since 2026-12-29, landing run 20; `rest_dot` alone is built OFF): small engraving rules Sean's answered pages almost never break, CONNECTED where the value is
 already decided. Pure rules and the switch only: this module reads no record and files no row. Counts below are his 13 answered pages (Litolff 1 2 3 5 7
 8 9, Brahms 1 4 5 14 19 25).
 
@@ -10,8 +10,10 @@ already decided. Pure rules and the switch only: this module reads no record and
     goes wrong: the bar's red words name the beat to look at. NEVER a value, never a colour on the note, never a word in a bar that adds up. (The rule
     as first worded named the crossing note itself; on his pages that note was the wrong one in only 3 of 15 bars, so it is not what this says.)
 `rest_dot` (ADJUDICATE, `rhythm._rest_ruling`) -- CONVENTION ASSUMED: a rest carries no augmentation dot; the length is made with more rests. WHAT WOULD
-    FALSIFY IT: one dotted rest on a page of the score being read -- other scores do print them, in compound time above all. NOT CONFIRMED by Sean.
+    FALSIFY IT: one dotted rest on a page of the score being read -- other scores do print them, in compound time above all. NOT CONFIRMED: Sean ruled the
+    same day that a dot no note can own makes a dotted rest, habit and date only leaning a doubtful one (`docs/page-facts.md` section 1).
     So the rule never REFUSES a dot: the rest is written without it, GUESSED (blue), carrying the dotted length as its other candidate.
+    BUILT OFF (`DEFAULT_OFF`): a flat never does not match that ruling; only a comma list that names it turns it on.
 `whole_rest` -- a whole rest never stands inside a line of notes: it is the resting player's whole bar. Three places where that was known and not used:
     EXPORT `_place_notes` (a head box refused "not a notehead" whose own ink ADJUDICATE read as a whole rest is that rest), EXPORT
     `_size_rest_alone_in_its_voice_core` (a whole rest alone in its voice is the bar however the voices were told apart), ADJUDICATE
@@ -29,18 +31,19 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 ENV = "OMR_SMALL_PRINT_RULES"
 RULES = ("gap_dynamic", "beat_place", "rest_dot", "whole_rest", "fermata", "part_word")
+DEFAULT_OFF = ("rest_dot",)     # built, not landed: does not match Sean's dotted-rest ruling; on only where a comma list names it
 
 
 def on(rule: str) -> bool:
-    """`OMR_SMALL_PRINT_RULES`, default ON (deny-list: only `0/false/no/off` turns every rule off; unset and empty are ON). A comma list of rule names
-    turns only those on (a dry run of one rule alone)."""
+    """`OMR_SMALL_PRINT_RULES`, default ON (deny-list: only `0/false/no/off` turns every rule off; unset and empty are ON) for every rule but those in
+    `DEFAULT_OFF`. A comma list of rule names turns only those on (a dry run of one rule alone, or a test of a default-off rule)."""
     if rule not in RULES:
         raise ValueError("no small rule named %r" % (rule,))
     v = os.environ.get(ENV, "").strip().lower()
     if v in ("0", "false", "no", "off"):
         return False
     named = {p.strip() for p in v.split(",")} & set(RULES)
-    return rule in named if named else True
+    return rule in named if named else rule not in DEFAULT_OFF
 
 
 # ── gap_dynamic ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
