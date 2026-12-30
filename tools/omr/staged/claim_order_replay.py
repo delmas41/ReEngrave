@@ -463,8 +463,9 @@ def verdict_lines(v: Dict[str, Any]) -> List[str]:
 #: the readers `gather()` calls AFTER the page-wide pass, inside its page loop, in order (pinned to `gather()`'s source by `gather_shape`)
 POST_PASS: Tuple[str, ...] = ("gather_dynamic_letters_ink", "gather_half_note_heads_along_stem", "gather_signs_before_notes", "gather_far_chord_stem_walk",
                              "gather_note_stems", "gather_letter_mold_page", "gather_family_positions")
-#: calls among a post-pass reader's ARGUMENTS that are no reader (ROADMAP 2.710, landing run 16: the page's grey raster handed to the mold look)
-POST_PASS_ARGUMENTS: Tuple[str, ...] = ("_lm_gray",)
+#: calls among a post-pass reader's ARGUMENTS that are no reader (ROADMAP 2.710, landing run 16: the page's grey raster handed to the mold look;
+#: ROADMAP 2.722, landing run 23: `append` keeps the page's sure-word look for the word fills after the last page)
+POST_PASS_ARGUMENTS: Tuple[str, ...] = ("_lm_gray", "append")
 #: the module each post-pass reader lives in, where it is not gather.py or positions.py (ROADMAP 2.644: the dynamic's own-ink letters;
 #: ROADMAP 2.653: the sign before a note, read from the page's ink)
 POST_PASS_MODULES: Dict[str, str] = {"gather_dynamic_letters_ink": "tools.omr.staged.dynamic_letters_ink",
