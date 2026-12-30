@@ -33,6 +33,11 @@ SWITCHES = ("OMR_SIGNED_SPELLING_FIRST", "OMR_OTHER_STAFF_SIGN", "OMR_SIGN_HEIGH
 R1 = {"OMR_SIGNED_SPELLING_FIRST": "1"}
 R2 = {"OMR_OTHER_STAFF_SIGN": "1"}
 BOTH = {"OMR_SIGNED_SPELLING_FIRST": "1", "OMR_OTHER_STAFF_SIGN": "1"}
+#: the OLD arm ("unset" in these tests' words: the tree without the lane's rules). Rules 1 and 2 are ON by default since landing run 11
+#: (2026-12-27), so leaving a switch out of the environment no longer turns it off.
+OFF = {s: "0" for s in SWITCHES}
+#: the two later switches (also ON since landing run 11) that now read Violin 101's sign as HIS natural: held off where the case is the flat reading
+FLAT_AS_CUT = {"OMR_SIGN_TWO_READINGS": "0", "OMR_FLAT_BOWL_TOO_TALL": "0"}
 
 _FX: dict = {}
 _OUT: dict = {}
@@ -53,13 +58,13 @@ def _written(case: str, env: dict) -> dict:
     if k not in _OUT:
         fx = _fixture(case.split(".")[0])
         key = tuple(fx["cases"][case]["key"])
-        saved = {s: os.environ.pop(s, None) for s in SWITCHES}
+        saved = {s: os.environ.pop(s, None) for s in (*SWITCHES, *env)}
         try:
-            os.environ.update(env)
+            os.environ.update({**OFF, **env})
             sl, _ = CB.slice_rows(fx["record"], key, "book")
             j, xml, _ = CB.decide(sl)
         finally:
-            for s in SWITCHES:
+            for s in saved:
                 os.environ.pop(s, None)
                 if saved[s] is not None:
                     os.environ[s] = saved[s]
@@ -115,7 +120,7 @@ def test_never_a_right_note_moved_never_plain(case, env):
 def test_violin_101_a_flat_stays_blue():
     """Litolff p3 Violin 101: his A natural 5, squeezed in a chord, read by the strokes as a flat. No rule of this lane may write it plain."""
     for env in (R1, R2, BOTH):
-        w = _written("f013.p3.s1.st7.c3", env)
+        w = _written("f013.p3.s1.st7.c3", {**env, **FLAT_AS_CUT})
         assert w["glyph/3/1/7/3/4"] == ("A-15", True) and w["glyph/3/1/7/3/5"] == ("A-15", True)
 
 
@@ -139,10 +144,12 @@ def _decided_log(case: str):
     sl, _ = CB.slice_rows(fx["record"], tuple(fx["cases"][case]["key"]), "book")
     saved = {s: os.environ.pop(s, None) for s in SWITCHES}
     try:
+        os.environ.update(OFF)
         log, _ = RR.rebuild_gather(sl)
         RR.run_stages(log)
     finally:
         for s, v in saved.items():
+            os.environ.pop(s, None)
             if v is not None:
                 os.environ[s] = v
     return log
