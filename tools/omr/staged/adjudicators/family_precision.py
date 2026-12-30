@@ -151,6 +151,7 @@ from .. import geometry as _geom
 from .. import margins as _margins
 from .. import one_ink as _one_ink
 from .. import rest_ink as _rest_ink
+from .. import wedge_not_a_rest as _wedge
 from . import key_slots as _key_slots
 from . import inside_meter as _inside_meter
 from . import claimed_by as _claimed_by
@@ -2199,6 +2200,7 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
            Q.CELL_STAFF_SPACE, Q.STEM, Q.STEM_SLASH, Q.STEM_HEAD_CONTACT,
            Q.LETTER_LOOK_COVER, Q.REST_INK_CONTACT, Q.CLAIMED_AREA, Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER,
            Q.GLYPH_STROKES,
+           Q.MARK_GROUP,       # ROADMAP 2.730 rule 2 (OMR_STACCATO_WEDGE_IS_NEVER_A_REST, OFF): a head's own ink centre
            Q.NOTE_STEM_AT,     # ROADMAP 2.687 move 4: GATHER's mark "this box's ink is a note's stem"
            Q.PAGE_STROKE),     # ROADMAP 2.373: the one gate, asked by ink; ROADMAP 2.567: `Q.PAGE_STROKE`, the page strokes `rest_flag.measure` joins by ink (OMR_REST_NEVER_ON_A_FLAG)
     subjects_from=Q.REST,
@@ -2228,7 +2230,8 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
                                      "rest_stroke_into_a_head",
                                      "rest_owner_refused", "rest_holds_a_stem",
                                      "rest_is_an_accidentals_ink",
-                                     BOX_IS_A_NOTE_STEM),     # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, default ON)
+                                     BOX_IS_A_NOTE_STEM,     # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, default ON)
+                                     "rest_is_a_staccato_wedge"),     # ROADMAP 2.730 rule 2 (OMR_STACCATO_WEDGE_IS_NEVER_A_REST, OFF)
     mode=Mode.ADDITIVE,
 )
 def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
@@ -2464,7 +2467,57 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
             from ..record import Candidate
             return Ruling.narrow((Candidate(value=False, support=1.0), Candidate(value=True, support=1.0)), "rest_holds_a_stem",
                                  used=tuple(list(used) + ([owner_vid] if owner_vid else [])), **detail)
+    wedge = _staccato_wedge_refusal(ev, box_row, detail)       # ROADMAP 2.730 rule 2, LAST: only a box no rule above touched
+    if wedge is not None:
+        return wedge
     return Ruling(value=False, reason="rest", used=used, detail=detail)
+
+
+def _staccato_wedge_refusal(ev: Evidence, box_row, detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.730 rule 2 (`wedge_not_a_rest`, switch OFF: None, nothing read): an eighth-or-shorter rest box whose OWN stroke ink has no tail
+    and stands over or under a note is that note's staccato. The mark's height and place are its stroke ink; the note is its head's ink centre
+    (`Q.MARK_GROUP`, a head with no head ink is not asked) and its stem's ink ends (`Q.NOTE_STEM_AT`). The box only converts canonical units to
+    page pixels. NEVER where any of these is unread (cannot tell is not "no tail")."""
+    if not _wedge.enabled() or box_row is None:
+        return None
+    kind = str(box_row.value[0])
+    if not kind.lower().startswith(("rest8th", "rest16th", "rest32nd")):
+        return None
+    gs = ev.rows(Q.GLYPH_STROKES)
+    mark = _wedge.ink_box((gs[-1].detail or {}).get("page_ink") or ()) if gs else None
+    if mark is None:
+        return None
+    cell = ev.subject.at(Kind.CELL)
+    space = ev.rows(Q.CELL_STAFF_SPACE, subject=cell)
+    page = (box_row.detail or {}).get("bbox_page_px")
+    if not space or not page or len(box_row.value) < 5 or not float(box_row.value[4]):
+        return None
+    sp = float(space[-1].value) * (page[3] - page[1]) / float(box_row.value[4])
+    if sp <= 0 or not _wedge.has_no_tail(mark, sp):
+        return None
+    heads = []
+    for r in ev.rows(Q.MARK_GROUP, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        d = r.detail or {}
+        centre = d.get("ink_centre")
+        if d.get("family") != "notehead" or not centre or not d.get("head_ink_px"):
+            continue
+        refused = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+        if refused is not None and refused.outcome is Outcome.DECIDED and refused.value is True:
+            continue
+        ends = []
+        for row in ev.rows(Q.NOTE_STEM_AT, subject=r.subject):
+            for j in (row.detail or {}).get("joins") or ():
+                box, up, down = j.get("head_rows"), j.get("past_up"), j.get("past_down")
+                if not box or up is None or down is None:
+                    continue
+                ends.append(("up", box[0] - up) if up > down else ("down", box[1] + down))
+        heads.append({"key": r.subject.to_key(), "cx": float(centre[0]), "cy": float(centre[1]), "ends": ends, "row": r.id})
+    at = _wedge.note_at(mark, heads, sp)
+    if not at:
+        return None
+    detail.update(wedge_ink=[round(float(v), 1) for v in mark], wedge_height_sp=round((mark[3] - mark[1]) / sp, 2),
+                  notes=[k for k, _w in at], where=at[0][1])
+    return Ruling(value=True, reason="rest_is_a_staccato_wedge", used=(box_row.id, gs[-1].id), detail=detail)
 
 
 @decision(

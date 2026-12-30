@@ -311,7 +311,7 @@ def _unwritten_marks(rec: Any, parts: Sequence[Sequence[Any]], fates: Dict[str, 
                 continue
         tallies["hairpin"][r] += 1
         _lost("hairpin", sub, r, box)
-    for m in _note_marks_unwritten(rec, heads_by_system):       # ROADMAP 2.719 (nothing with the switch OFF)
+    for m in _note_marks_unwritten(rec, heads_by_system) + _wedges_unwritten(rec):       # ROADMAP 2.719 / 2.730 (nothing with the switches OFF)
         if m["reason"] == "written":
             written_same[NOTE_MARK].append((tuple(m["key"][:3]), m["box"]))
             continue
@@ -385,6 +385,25 @@ def _note_marks_unwritten(rec: Any, heads_by_system: Dict[Tuple[int, int], List[
             key = min(near)[1] if near else None
         out.append({"fam": NOTE_MARK, "sub": o["id"], "cls": o["value"] + ("Below" if g.get("over") is False else ""), "reason": reason, "box": b, "key": key})
     return [m for m in out if m["key"] is not None or m["reason"] != "written"]
+
+
+def _wedges_unwritten(rec: Any) -> List[Dict[str, Any]]:
+    """ROADMAP 2.730 rule 2: a staccato wedge whose note was not written (`export._place_wedge_staccatos`) keeps a word at its spot."""
+    from .record import Q
+    unplaced = rec.__dict__.get("_wedge_unplaced") or {}
+    if not unplaced:
+        return []
+    out: List[Dict[str, Any]] = []
+    for o in rec.obs_of(Q.GLYPH_BOX):
+        note = unplaced.get(o["subject"])
+        b = (o.get("detail") or {}).get("bbox_page_px")
+        if note is None or not b:
+            continue
+        key = _key(note) or _key(o["subject"])
+        if key is not None:
+            out.append({"fam": NOTE_MARK, "sub": o["subject"], "cls": "staccato", "reason": "wedge_note_not_written",
+                        "box": [float(t) for t in b], "key": key})
+    return out
 
 
 def check_note_marks(rec: Any, report: Dict[str, Any]) -> List[str]:

@@ -943,6 +943,12 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.669 rule 3. `sign_height_ink.py` is PURE (rows in, one height out; the flag): it files no row --
     # `adjudicators/ownership._sign_height_of` reads `Q.SIGN_BEFORE_NOTE_INK` and calls it, behind OMR_SIGN_HEIGHT_FROM_INK (built OFF).
     "sign_height_ink.py",
+    # ROADMAP 2.730 rule 1. PURE (written heads in; which middle head to leave out and which pair to mark out) with the switch
+    # `OMR_SAME_SIDE_STEP_NEVER_BOTH` (OFF), read by `export._apply_same_side`; files no row.
+    "same_side.py",
+    # ROADMAP 2.730 rule 2. PURE (a mark's ink and the notes' ink in; whether it has no tail and which note it stands at out) with the switch
+    # `OMR_STACCATO_WEDGE_IS_NEVER_A_REST` (OFF), read by `adjudicators/family_precision` and `export._place_wedge_staccatos`; files no row.
+    "wedge_not_a_rest.py",
 })
 
 

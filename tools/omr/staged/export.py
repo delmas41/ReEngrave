@@ -2338,6 +2338,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
     ornaments_dropped = _place_ornaments(rec, runs)
     slash_tremolos = _place_slash_tremolos(rec, runs)          # ROADMAP 2.458 (flag OFF: nothing placed, the file is as before)
     note_marks = _place_note_marks(rec, runs)                  # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON; OFF: {} and nothing placed)
+    wedge_staccatos = _place_wedge_staccatos(rec, runs)         # ROADMAP 2.730 rule 2 (switch OFF: {} and nothing placed)
 
     # ── the join ────────────────────────────────────────────────────────────
     join = rec.value(Q.PART_PARTITION, "document") or {}
@@ -2503,6 +2504,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         **provenance_extra,
         **({"slash_tremolos": slash_tremolos} if slash_tremolos else {}),       # ROADMAP 2.458 (absent with the flag OFF)
         **({"note_marks": note_marks} if note_marks else {}),                   # ROADMAP 2.719 (absent with the switch OFF)
+        **({"wedge_staccatos": wedge_staccatos} if wedge_staccatos else {}),    # ROADMAP 2.730 (absent with the switch OFF)
     }
     # ROADMAP 2.551 (flag turned off: None, the key is absent and nothing below changes): the held-out staves' systems, marked unread
     held_marked = _held_out_marked(rec, runs, parts, unidentified, notes_dropped_by_system)
@@ -3824,6 +3826,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
         if relocated is not None:
             relocated["heads"] = relocated.get("heads", 0) + 1
     _place_found_whole_rests(rec, runs, held_out, relocated, fates)
+    _apply_same_side(rec, runs, lambda g: _drop("same_side_middle", _again(g)))     # ROADMAP 2.730 rule 1 (switch OFF: nothing), before any copy of a head is made
     _join_narrowed_heads_to_their_stem(runs)      # ROADMAP 2.687 round 4 change 3 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, default ON: sets nothing)
     # ⚠️ ROADMAP 2.90, AFTER relocation (a relocated head joins a chord too) and
     # BEFORE 2.89's refusal: which bars keep the heads' decided stem directions.
@@ -8714,6 +8717,42 @@ def _place_note_marks(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, Any]:
 _NOTE_MARK_ELEMENT = {"staccato": "staccato", "staccatissimo": "staccatissimo", "accent": "accent", "trill": "trill-mark"}
 
 
+def _place_wedge_staccatos(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, Any]:
+    """ROADMAP 2.730 rule 2 (`wedge_not_a_rest`, switch OFF: {} and nothing placed): every box ADJUDICATE refused as a rest because its ink is a
+    staccato wedge puts that staccato, GUESSED (blue), on the written note it stands at. A note that already carries a staccato is not given a
+    second; a note that was not written is counted and gets a red word at the spot (`seen_not_written`)."""
+    from . import wedge_not_a_rest as _wr
+    if not _wr.enabled():
+        return {}
+    heads: Dict[str, Dict[str, Any]] = {}
+    for run in runs.values():
+        for cell in run.cells.values():
+            for det in cell.detections:
+                if det.get("category") == "notehead" and det.get("glyph"):
+                    heads[str(det["glyph"])] = det
+    out: Dict[str, int] = collections.Counter()
+    unplaced: Dict[str, str] = {}
+    for v in rec.verdicts_of(Q.REST_IS_NOT_A_REST):
+        if rec.verdict(Q.REST_IS_NOT_A_REST, v["subject"]) is not v or v.get("reason") != _wr.REASON or v.get("value") is not True:
+            continue
+        out["wedges"] += 1
+        d = v.get("detail") or {}
+        head = next((heads[k] for k in d.get("notes") or () if k in heads), None)
+        if head is None:
+            out["note_not_written"] += 1
+            unplaced[str(v["subject"])] = str((d.get("notes") or [""])[0])
+            continue
+        if any(m["kind"] in ("staccato", "staccatissimo") for m in head.get("note_marks") or ()) \
+                or any("stacc" in str(a) for a in head.get("articulations") or ()):
+            out["note_already_has_one"] += 1
+            continue
+        out["written"] += 1
+        head.setdefault("note_marks", []).append({"kind": "staccato", "guessed": True, "candidates": ["staccato", "eighth rest"], "wedge": True})
+        _decided("_place_wedge_staccatos", head.get("glyph"), "staccato on this note", None, "a small mark with no tail, standing at the note")
+    rec.__dict__["_wedge_unplaced"] = unplaced          # read by `seen_not_written._wedges_unwritten`
+    return dict(out)
+
+
 def _guessed_marks_blue(xml: str, head: Dict[str, Any]) -> str:
     """ROADMAP 2.719: a doubtful mark (`note_marks`, `guessed`) is drawn blue on the MARK, the note keeps its own colour, and its candidates ride the
     note as `reengrave:mark-guessed {json}` (never `reengrave:guessed`, which says the NOTE is a guess). Anything else is returned unchanged."""
@@ -8731,6 +8770,9 @@ def _guessed_marks_blue(xml: str, head: Dict[str, Any]) -> str:
 def _count_note_marks(counters: Dict[str, int], head: Dict[str, Any], doubled: bool) -> None:
     """ROADMAP 2.719: counted where the note is written; a condensed copy's is the same mark written twice."""
     for m in head.get("note_marks") or ():
+        if m.get("wedge"):                  # ROADMAP 2.730: not one of `Q.NOTE_MARK`'s, so outside that reader's balance
+            counters["wedge_staccatos_written"] += 1
+            continue
         counters["note_marks_on_a_doubled_copy" if doubled else "note_marks"] += 1
         if m["guessed"] and not doubled:
             counters["note_marks_guessed"] += 1
@@ -13600,6 +13642,8 @@ def _gap_box_is_scrap(reason: Optional[str]) -> bool:
 #: (2.80 tile 1).
 _NOT_A_GAP_REASONS = frozenset({
     "owned_by_another_staff", "mark_group_duplicate",
+    "same_side_middle",     # ROADMAP 2.730 rule 1: the middle of three heads in one column, folded into the head above it (which is written)
+    "not_a_rest:rest_is_a_staccato_wedge",     # ROADMAP 2.730 rule 2: that ink is a note's staccato, written on the note
     "not_a_notehead:belongs_to_a_nearer_staff",
     # 2026-11-22 (`OMR_RELOCATE_AT_EXPORT`): a box owned elsewhere whose own ink is not one head, or whose ink is another
     # named mark, is not a note of any staff
@@ -14533,15 +14577,57 @@ def _one_head_boxed_twice(rec: "Record") -> Dict[str, str]:
     out = _one_head_boxed_twice_by_pictures(rec)
     from . import half_note_heads_along_stem as _HN
     if not _HN.enabled():
-        return out
+        return _with_same_side_folds(rec, out)
     hn = _half_note_heads_seen_again(rec)
     if not hn:
-        return out
+        return _with_same_side_folds(rec, out)
     decided = _half_note_heads_decided(rec)
     joined = {s: hn.get(k, k) for s, k in out.items() if s not in decided}
     joined = {s: k for s, k in joined.items() if s != k}
     joined.update(hn)
-    return joined
+    return _with_same_side_folds(rec, joined)
+
+
+def _with_same_side_folds(rec: "Record", out: Dict[str, str]) -> Dict[str, str]:
+    """ROADMAP 2.730 rule 1: `out` with each middle head `_apply_same_side` took out pointed at the head above it, so an arc bound to it ends there.
+    Empty before the heads are placed, and always with the switch off."""
+    folded = getattr(rec, "_same_side_folded", None) or {}    # set by `_apply_same_side`; a record not yet placed carries none
+    if not folded:
+        return out
+    joined = {s: folded.get(k, k) for s, k in out.items()}
+    joined.update(folded)
+    return {s: k for s, k in joined.items() if s != k}
+
+
+def _apply_same_side(rec: "Record", runs: Dict[str, "StaffRun"], drop: Any) -> None:
+    """ROADMAP 2.730 rule 1 (`same_side`, switch OFF: nothing), once every head stands in its bar: the middle of three heads in one column on one
+    side of a stem is taken out (counted `same_side_middle`; an arc bound to it ends on the head above, `_with_same_side_folds`), and two alone a
+    step apart are both written GUESSED (blue) with each other's pitch as the other candidate."""
+    rec.__dict__["_same_side_folded"] = {}
+    from . import same_side as _ss
+    if not _ss.enabled():
+        return
+    for run in runs.values():
+        for ci, cell in run.cells.items():
+            heads = _ss.heads_of(rec, (run.page, run.system, run.staff, ci), cell.detections)
+            folded, blue, _facts = _ss.read_heads(heads)
+            if not folded and not blue:
+                continue
+            pitch = {h["key"]: h["pitch"] for h in heads}
+            for det in cell.detections:
+                partner = blue.get(det.get("glyph"))
+                if partner is not None:
+                    _add_guess(det, {"stage": "EXPORT", "rule": _ss.GUESS_RULE, "quantity": Q.PITCH,
+                                     "candidates": [{"value": det.get("pitch"), "support": 1.0, "source": "this head"},
+                                                    {"value": pitch[partner], "support": 0.0,
+                                                     "source": "the head a step away on the same side of the stem"}],
+                                     "chosen": {"value": det.get("pitch")}}, "same_side_step")
+            gone = [det for det in cell.detections if det.get("glyph") in folded]
+            cell.detections[:] = [det for det in cell.detections if det.get("glyph") not in folded]
+            for det in gone:
+                drop(det["glyph"])
+            rec.__dict__["_same_side_folded"].update(folded)
+
 
 
 def _half_note_heads_decided(rec: "Record") -> frozenset:
