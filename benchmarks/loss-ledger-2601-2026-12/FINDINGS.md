@@ -12827,3 +12827,106 @@ run. Sean's judged answers were not replayed. Litolff p5, any page outside the 1
 
 **One truth question, if wanted** (not put to him): Brahms page 5, Cello bar 96, last note: E-flat or F? Crop: `crops/04.png` in
 the probe's scratch folder. The Contrabass has the same note.
+
+## 2.727 (2026-12-29; Opus lane, branch `lane-2.727`; STAGED GATHER, shared reader `annotate/first_ledger_ink.py`): THE FIRST LEDGER LINE SEEN THROUGH THE HEAD'S OWN MIDDLE PLACES IT -- 3 LOST NOTES READ AT HIS PLACE, 0 RIGHT CHANGED; BUILT OFF
+
+**CAUSE.** The staff-edge reader (2.635 A) saw the ledger line come out of both sides of the head at its middle, and also saw the head touch
+the staff or the note next to it. It took that as a contradiction and said nothing. The in-staff ink reader (2.593,
+`head_place_from_ink`, `Q.NOTEHEAD_STAFF_POSITION_INK`) had already read the same head into the first space, and that place was written.
+CORRECTION TO PROBE DY: on Trumpet 288, Viola 293 and Oboe 102 the written place is an INK row, not "the box's middle"; the box only
+sent the head to the wrong reader.
+
+**PROCESS LESSON.** A reader that says "my witnesses disagree" is often holding the answer: look at which witnesses, not only at the
+silence. And a rule dropped on one counterexample must be looked up again when Sean corrects that bar.
+
+**THE OLD COUNTEREXAMPLE, RE-READ.** 2.631 round 6 dropped "a line through beats a line at the edge" on Brahms p4 Horn 78 and on his
+2026-10-06 ruling; Probe DF E1 dropped it on Horn 78 alone. Today's truth has C3 + C4 there (*"C octaves"*), so it is a case FOR the rule.
+The 10-06 ruling prefers a visible ledger at the head's edge to a line HIDDEN inside the head; here the line's two ends are visible, and
+the line at the edge is the staff's own. No other counterexample: of the 1,574 staff-edge heads re-run, none he has answered moves off his place.
+
+**THE RULE AS BUILT** (switch `OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE`, allow-list, default OFF; wording OURS). A note at the edge of the
+staff is on the first ledger line when you can see that line come out of the middle of ITS head on both sides, even if the head also
+touches the staff or the note next to it. NEVER where the ends are at the head's top or bottom, or hidden; NEVER on a line through only
+the head next to it (narrower than Probe DY's dry run, which let the neighbour's line place this head by counting a third); NEVER where two
+lines give different counts. Written plain: his convention covers it (page-facts "a ledger THROUGH a head (stubs on both sides)
+means the head is ON it"), and the lane adds no number. The reader's own older bounds for "middle" (0.25 to 0.75 of the head's height) are
+used as landed in 2.635; the lines here stand at 0.45 to 0.63.
+INK: the line's ends, the head's rows, the count, the place. BOX: which head to look at, which side of the staff, black or hollow, and
+whether the head is asked at all.
+
+**WHAT IT CAPTURES** (all 1,574 staff-edge heads of the twelve truth pages; unset gives the filed answer on 1,574 of 1,574). ON, 13 heads
+change from silent to "ledger 1": the 3 lost (Horn 78, Trumpet 288, Viola 293), 7 of the 13 right ones at the place they already have, and
+3 with no note of his matched, whose box is already there or is a duplicate of Viola 293's. The other 6 right ones stay silent.
+
+**1. THE EXPORTED FILE** (no new gather: landing run 19's saved gathers, the staff-edge rows re-filed by the real GATHER filer, then
+ADJUDICATE to EXPORT by `pipeline.decide`; control: with the switch off every re-filed row equals the saved one. The kinds are from the
+shared `lane_report` diff, called on the two files; the `lane_report` command itself needs a gather for a GATHER switch and was not run).
+
+| plate and pages | notes | what changed |
+|---|---|---|
+| Brahms p4 | 1080 -> 1080 | 1 pitch: Horn 78, D4 -> C4; its blue mark gone |
+| Litolff p7, 8, 9 | 2050 -> 2050 | 2 pitches: Trumpet 288, D4 -> C4; Viola 293, E-flat 3 -> D3 |
+| Litolff p3 | 899 -> 899 | 1 blue mark gone: Oboe 94, A-flat 5, right before and after |
+| Litolff p1, 2; Brahms p14 | 1376; 891 | nothing (the rule fires on 4 right heads, each at the place it has) |
+
+Red marks: the same in every file. Brahms p1, 5, 19, 25 were not decided again: the rule changes no head there.
+
+Unset against the file lane 2.721 made from the same gathers with its own switch unset: byte-identical on all five files (bra4, lit789, lit3, bra14, lit12).
+
+**2. SEAN.** No question arose.
+
+**3. JUDGED right->wrong 0.** His answered bars on those pages (`bt.py compare`): pitch wrong->right 3, right->wrong 0, right->gone 0,
+unwritten->wrong 0. `judged score`: identical in both arms, but it finds few of his tiles on these pages (66 right, 4 wrong
+over the five files), so the bars are the real check. The case book was not used: it re-runs nothing in GATHER ([6.12]); the answered bars above are its substitute.
+
+**TESTS.** The symbol test set with the registry, flag, ledger, reach, wiring, docs and ink-rules page tests (78 files): unset 1068 passed, 2 xfailed;
+ON 1065 passed, 2 xfailed, 3 failed (the three pins below). `staged.check`: 255 open unset and ON, line for line the same as main (255). The whole fast tier was not run.
+
+**FOR THE LANDING.** With the switch ON three pins in `test_off_staff_own_ink_2_635.py` fail as they should
+(`test_where_the_ink_cannot_say_the_reader_is_silent`, `test_a_silent_head_in_the_first_space_files_nothing_on_the_head_and_is_counted`,
+`test_a_silent_head_keeps_todays_answer_exactly`): they hold Horn 78 and Viola 293 silent, on Horn 78's old truth. The flip must change them.
+A real page read, if the manager wants one: Brahms p4 and Litolff p9, control Litolff p7.
+
+### 2.727 part B1, dry run: the 2.631 finder as a second witness
+
+Asked with the finder as it stands on main (`first_ledger_ink.find`, the round-6 port), on every head beyond the staff with his answer.
+NOT A SECOND SOURCE: it reads the same ledger strokes off the same raster as the count. Where both speak they count once ([4.7]).
+
+| today's place came from | lost: his / elsewhere / silent | right: his / elsewhere / silent |
+|---|---|---|
+| ledger count REFUSED (box middle, blue) | Litolff 3 / 0 / 2 | Litolff 7 / 0 / 16; Brahms 2 / 0 / 3 |
+| ledger count read | Brahms 2 / 0 / 2; Litolff 0 / 0 / 3 | Litolff 340 / 2 / 196; Brahms 442 / 1 / 145 |
+| staff-edge reader silent | Litolff 0 / 1 / 2; Brahms 0 / 0 / 1 | Litolff 6 / 0 / 53; Brahms 0 / 0 / 9 |
+
+- **Against a count that was read: DOES NOT PASS.** It would read 2 (Brahms Flutes 356, 361) and break 3 (Brahms Horn 272, plainly on the
+  first ledger; Litolff Flute 250, Bassoon 296). Probe DY's "0 of 969" is round 7's finder and comparison; the port on main is not spotless.
+- **One box over two stacked heads (4): DOES NOT PASS.** It reads 0: elsewhere on Oboe 102, silent on Flutes 54 and Bassoon 298 twice.
+- **Where the count was REFUSED: PASSES, SMALL, ONE PUBLISHER.** (1) A head whose ledger count was refused and is written at its box's
+  middle: lost 5 (all Litolff), right 28 (Litolff 23, Brahms 5). (2) *Where we could not count a far note's ledger lines from its box, count them from the
+  note's own ink; never where that ink cannot say, never against a count that was read.* (3) Reads 3 (Litolff Flutes 55, Horn 104,
+  Flute 228), names his place on all 9 right heads where it speaks, changes 0 right, invents 0: of the other boxes it would re-place, none is a written
+  note. X = 3, Brahms 0. It replaces a box's answer with ink where the first reader gave none, so it is not a second vote.
+  Not built. Trumpets 48 and Flutes 50 stay silent.
+
+### 2.727 part B2, dry run: why ten misplaced notes are plain
+
+| notes | who wrote the place as READ | rule |
+|---|---|---|
+| Brahms Horn 274, Violin 277, Flute 356; Litolff Flutes 54, Bassoon 298 twice (6) | ADJUDICATE `adjudicate_notehead_position`, DECIDED | `ledger_position`: a count that was read is a reading |
+| Litolff Trumpet 288, Viola 293, Oboe 102 (3) | GATHER's in-staff ink reader; no place ruling exists; EVALUATE `restate_pitch` names the pitch | the staff-edge reader's silence is kept only on the page's census row, which nothing reads |
+| Litolff Oboe 229 (1) | the same reader, inside the staff | `head_place_from_ink` |
+
+So only one of the ten was decided inside the staff, and none is a refused count: **a refused count is already written blue** (2.248).
+Why "every box fallback blue" died: it marked 7 wrong and turned 179 right notes blue. The narrower statements, wrong | right plain notes that turn blue:
+
+| statement | Litolff | Brahms | verdict |
+|---|---|---|---|
+| a head at the staff's edge whose ledger question went unanswered is blue | 3 / 35 | 0 / 7 | does not pass |
+| the same after 2.727 (Oboe 102 is left) | 1 / 35 | 0 / 7 | does not pass |
+| only where the ink named some other place | 1 / 2 | 0 / 0 | one publisher, one note |
+| a count that was read, where the box stands at another place | 1 / 277 | 3 / 20 | does not pass on Litolff |
+
+**DOES NOT PASS on both publishers in any form.** Two of the ten are answered by Part A.
+
+**BACK TO THE LEDGER, not chased:** the four wrong Brahms counts, Brahms Clarinet 66, Litolff Oboe 229, the four heads under one box over two.
+NOT CHECKED: Litolff p5 (no current read), any third publisher, the whole fast tier.
