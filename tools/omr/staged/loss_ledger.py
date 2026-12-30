@@ -479,9 +479,13 @@ class Symbols:
         self.unprinted: Dict[str, dict] = {}
         self.loose_by_cell: Dict[Tuple[int, int, int, int], List[dict]] = collections.defaultdict(list)
         self.red: Dict[Tuple[int, int, int, int], List[str]] = collections.defaultdict(list)
+        self.export_fates: Dict[str, dict] = {}         # ROADMAP 2.738 (d): EXPORT's own word for each box it held
+        self.export_words_saved = False
         if path is None:
             return
         d = json.loads(path.read_text())
+        self.export_words_saved = isinstance(d.get("export_fates"), dict)
+        self.export_fates = d.get("export_fates") or {}
         for h in d.get("hosts") or []:
             pl = place_of(h.get("rg"))
             if not pl or pl[0] not in keep:
@@ -647,6 +651,30 @@ def stage_of_decider(decider: Optional[str]) -> str:
     return WRONG
 
 
+#: ROADMAP 2.738 (d): what the ledger says where the read was saved without EXPORT's own words (before 2026-12-29), or with none for this box
+NO_EXPORT_WORDS = "EXPORT's own reason was not saved with this read"
+NO_REASON = "no reason filed"
+
+
+def export_reason(ctx: Ctx, sub: str, red: Optional[str]) -> str:
+    """ROADMAP 2.738 (d). Why EXPORT did not write a box whose value was decided, in EXPORT's own word for THAT box (`_place_notes`' hold counter, one
+    word per box, saved by `lane_report.run_arm` as `export_fates`), else its bar's red reason. `no reason filed` is said only where the words
+    were saved and hold none for it: a read without them says so. The slip this ends came twice (2.580, Probe EC): the ledger read the bar's
+    reason and never the note's, so 84 held notes showed as unexplained."""
+    row = ctx.sym.export_fates.get(sub)
+    if row:
+        return "EXPORT held it: %s" % row["why"]
+    if red:
+        return "the bar's red reason: %s" % red
+    return NO_REASON if ctx.sym.export_words_saved else NO_EXPORT_WORDS
+
+
+def export_shown(ctx: Ctx, sub: str) -> dict:
+    """What the file shows for a box EXPORT held (`shown`: the bar its red word stands in, or `nothing`); empty where no words were saved."""
+    row = ctx.sym.export_fates.get(sub)
+    return {"shown": row.get("shown") or "nothing"} if row else {}
+
+
 def head_fate(ctx: Ctx, b: Box, place: Tuple[int, int, int, int], what: str = "head") -> dict:
     """What the record did with one unwritten head box, first stage that let it go."""
     s = b.subject
@@ -671,8 +699,8 @@ def head_fate(ctx: Ctx, b: Box, place: Tuple[int, int, int, int], what: str = "h
                     % (du["reason"], red_of(ctx, place) or "no red reason filed"), red=red_of(ctx, place), **ev)
     if du and du["outcome"] == "decided":
         r = red_of(ctx, place)
-        return fate(NOT_WRITTEN, "export", ("the bar's red reason: %s" % r) if r else "no reason filed", how="decided (%s, %s beats) and not written; bar: %s"
-                    % (du["reason"], du.get("beats"), r or "no red reason filed"), **ev)
+        return fate(NOT_WRITTEN, "export", export_reason(ctx, s, r), how="decided (%s, %s beats) and not written; bar: %s"
+                    % (du["reason"], du.get("beats"), r or "no red reason filed"), **ev, **export_shown(ctx, s))
     if nn is None and du is None:
         if ctx.rec.lean:
             npos = ctx.rec.standing(s, "notehead_position")
@@ -1005,8 +1033,8 @@ def rest_loss(ctx: Ctx, it: dict) -> dict:
         if du and du["outcome"] in ("narrowed", "abstained"):
             return fate(OPEN, du["decider"], du["reason"], du["margin"], how="rest box %s, length left open: %s" % (b.cls, du["reason"]), box=s, **ev)
         if du and du["outcome"] == "decided":
-            return fate(NOT_WRITTEN, "export", ("the bar's red reason: %s" % red) if red else "no reason filed",
-                        how="rest box %s decided (%s) and not written" % (b.cls, du["reason"]), box=s, **ev)
+            return fate(NOT_WRITTEN, "export", export_reason(ctx, s, red),
+                        how="rest box %s decided (%s) and not written" % (b.cls, du["reason"]), box=s, **ev, **export_shown(ctx, s))
         refusals = [r.split(":", 1)[1] for r in ctx.sym.red.get(place, []) if "rest_box_refused" in r]
         if refusals:
             return fate(REFUSED, "rest_is_not_a_rest (named by the exporter's red-bar reason)", refusals[0].split(":", 1)[-1],

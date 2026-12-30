@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 460 flag predicates; 34 record calls this map cannot resolve.
+Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 467 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -615,6 +615,7 @@ Which edition and movement this is; scanned or engraved.
 - **hands on** (facts): `document_identity`, `input_domain`, `movement_spans`
 - **decided by** (ADJUDICATE): `adjudicate_movement_start` -> `movement_spans`
 - **read by ADJUDICATE** (7): `adjudicators/header.py:_movement_spans`, `adjudicators/header.py:_proved_engraved`, `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/rhythm.py:_movement_spans`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_value_from_ink_height`
+- **read by EVALUATE** (1): `consequences.py:carry_part_transposition.base`
 - **open gaps**: none derived
 
 ## PART 2 -- by fact
@@ -842,7 +843,7 @@ Which edition and movement this is; scanned or engraved.
 - `cell_staff_space` read by GATHER: `gather.py:_gather_keysig_markers`
 - `cell_staff_space` read by ADJUDICATE: `adjudicators/aug_dot_join.py:dot_is_a_speck`, `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_cell_staff_space`, `adjudicators/family_precision.py:_rest_on_a_slashed_stem_refusal`, `adjudicators/header.py:_cell0_space`, `adjudicators/key_slots.py:cell_space`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/narrow_rest.py:adjudicate_narrow_box_is_an_eighth_rest`, `adjudicators/notehead_precision.py:_cell_staff_space`, `adjudicators/notehead_precision.py:_cell_staff_space_at`, `adjudicators/ownership.py:_head_extent`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_long_chord_stem_tip`, `adjudicators/ownership.py:_sign_goes_with_its_note`, `adjudicators/ownership.py:_tall_end_step`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/rhythm.py:_at_the_free_tip`, `adjudicators/rhythm.py:_join_tolerance`, `adjudicators/rhythm.py:_meter_digit_witness_cells`, `adjudicators/rhythm.py:_one_flag_one_stroke`, `adjudicators/rhythm.py:_page_one_hook_flag_length`, `adjudicators/rhythm.py:_rest_ruling`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/sign_by_its_ink.py:adjudicate_sign_by_its_ink`, `adjudicators/stem_value.py:adjudicate_stem_value`
 - `cell_staff_space` read by EXPORT: `export.py:_plan_relocation`
-- `cell_staff_space` read only OFF by default: `adjudicators/family_precision.py:_key_slot_refusal`, `adjudicators/rhythm.py:_staccato_on_its_own`, `adjudicators/stem_value.py:adjudicate_head_stem`
+- `cell_staff_space` read only OFF by default: `adjudicators/family_precision.py:_key_slot_refusal`, `adjudicators/rhythm.py:_staccato_on_its_own`, `adjudicators/stem_value.py:adjudicate_head_stem`, `ink_at_export.py:in_cell_frame`
 - `cell_staff_space` belongs to: `--mark notehead`
 
 ### `claimed_area` (Q.CLAIMED_AREA) -- LIVE
@@ -930,6 +931,7 @@ Which edition and movement this is; scanned or engraved.
 - `document_identity` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`
 - `document_identity` read by GATHER: `gather.py:gather_document_identity`
 - `document_identity` read by ADJUDICATE: `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_value_from_ink_height`
+- `document_identity` read by EVALUATE: `consequences.py:carry_part_transposition.base`
 - `document_identity` belongs to: `--mark document`
 
 ### `dossier_fact` (Q.DOSSIER_FACT) -- READ-ONLY-INSIDE-GATHER
@@ -1640,7 +1642,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_class` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_event`, `adjudicate_head_stem`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_head_contact`, `adjudicate_tuplet`, `adjudicate_unison_voices`
 - `notehead_class` read by ADJUDICATE: `adjudicators/family_precision.py:_cell_notehead_boxes`, `adjudicators/notehead_precision.py:_cell_notehead_boxes`, `adjudicators/rhythm.py:_attached_dots`, `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`, `adjudicators/rhythm.py:_cell_head_boxes`, `adjudicators/rhythm.py:_dot_page_context`, `adjudicators/rhythm.py:_head_class`, `adjudicators/rhythm.py:_is_second_only`, `adjudicators/rhythm.py:_pos_verdicts`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_tuplet`, `adjudicators/stem_value.py:_cell_heads`
 - `notehead_class` read by EXPORT: `export.py:_file_dropped_heads`, `export.py:_notehead_page_boxes`, `export.py:_place_notes`, `export.py:_refused_head_context`, `export.py:to_musicxml`, `lilypond.py:to_lilypond`
-- `notehead_class` read only OFF by default: `adjudicators/rhythm.py:_staccato_heads`, `adjudicators/stem_value.py:_one_stem_per_head`, `adjudicators/stem_value.py:_stem_of_a_second`
+- `notehead_class` read only OFF by default: `adjudicators/rhythm.py:_staccato_heads`, `adjudicators/stem_value.py:_one_stem_per_head`, `adjudicators/stem_value.py:_stem_of_a_second`, `export.py:to_musicxml`
 - `notehead_class` belongs to: `--mark notehead`, `--mark box`
 
 ### `notehead_ink` (Q.NOTEHEAD_INK) -- LIVE
@@ -1950,6 +1952,7 @@ Which edition and movement this is; scanned or engraved.
 - `rest` read by ADJUDICATE: `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_cell_rest_boxes`, `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/notehead_precision.py:_rest_twin_refusal`, `adjudicators/rhythm.py:_attached_dots`, `adjudicators/rhythm.py:_bar_lengths_for`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/stroke_owner.py:_rest_shape_vetoes`
 - `rest` read by EXPORT: `export.py:_file_dropped_heads`, `export.py:_place_notes`, `export.py:to_musicxml`, `lilypond.py:to_lilypond`
 - `rest` read by tools: `seen_not_written.py:_unwritten_marks`
+- `rest` read only OFF by default: `export.py:to_musicxml`
 - `rest` belongs to: `--mark rest`
 
 ### `rest_ink_contact` (Q.REST_INK_CONTACT) -- LIVE

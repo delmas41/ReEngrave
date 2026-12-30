@@ -836,6 +836,7 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
             work: pathlib.Path, count_pages: Sequence[int], gather_record: Optional[pathlib.Path] = None) -> Dict[str, Any]:
     """One (plate, arm) in THIS process: set the flags, replay or load, export traced, write the arm's files."""
     from . import export as E
+    from . import ink_at_export as _ink_end
     from .judged import _QUANTITIES as JQ
     for name, off, on in flags:
         os.environ[name] = on if arm == "on" else off
@@ -897,6 +898,8 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
                red_bars=_count(red.get("bars") if isinstance(red, dict) else red), bars_held_out=_count(report.get("bars_held_out_sum")),
                notes_not_written=report.get("notes_not_written_total"), control=control,
                red_bar_reasons=_RBR.restrict(report["red_bar_reasons"], cp),      # ROADMAP 2.464: unread / red / partial by first-loss reason
+               # ROADMAP 2.738 (d): EXPORT's own word for each head or rest box it did not write, and the bar its red word stands in (`loss_ledger.export_reason`)
+               export_fates=_ink_end.export_fates(E.filing_of(report), {o["subject"] for o in glyph_obs if page_of(o["subject"]) in cp}),
                # ROADMAP 2.323: not-printed copies (print-object="no", counted on the sample pages) and `<forward>` elements (the whole file)
                unprinted=sym["unprinted"], part_names=sym.get("part_names"),
                unprinted_copies=sum(1 for u in sym["unprinted"] if u["page"] is None or u["page"] in cp), forwards=sym["forwards"],

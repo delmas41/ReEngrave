@@ -6,7 +6,7 @@
 
 ## Summary
 
-1. **776 rule exits** are sorted (740 declared reasons on 72 decisions, less 70 positive exits and 72 stubs, plus 45 EVALUATE/INFER/post-pass rules and 133 guard modules): **219 CONVENTION** (A), **10 ERASURE** (B), **114 DOUBLE-COUNT** (C), **199 OTHER** (D), **234 UNSURE** (U).
+1. **777 rule exits** are sorted (740 declared reasons on 72 decisions, less 70 positive exits and 72 stubs, plus 45 EVALUATE/INFER/post-pass rules and 134 guard modules): **220 CONVENTION** (A), **10 ERASURE** (B), **114 DOUBLE-COUNT** (C), **199 OTHER** (D), **234 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
@@ -429,6 +429,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `head_place_second.py` | U | NOT YET CLASSIFIED | - | open |
 | `header_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `held_chord_ties.py` | A | the other note of a held two-note chord on one stem is tied too (pure helpers for `adjudicate_held_chord_tie` and the exporter: the switch, one stem from two strokes, a plain tie) | ROADMAP 2.672 (switch OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, OFF) | built OFF |
+| `ink_at_export.py` | A | every solid notehead standing on a stem is a written note, or the red word stands at its spot in its own part; never where a beam runs into it, never a clef's ink, never flatter than a head, never on a stub; it marks, it does not read (ROADMAP 2.736, OFF) | Sean 2026-12-29 (Later stages should not be able to just drop ink) + 2026-10-26 (all ink is accounted for one time) | kept |
 | `ink_attachment.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_owner.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_shape_layer.py` | U | NOT YET CLASSIFIED | - | open |
