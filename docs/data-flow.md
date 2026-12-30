@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 456 flag predicates; 34 record calls this map cannot resolve.
+Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 457 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -148,7 +148,7 @@ The oval of a note; the line or space it sits on is the pitch.
 - **read by EXPORT** (37): `export.py:_arc_follows_guess_index`, `export.py:_file_dropped_heads`, `export.py:_fold_far_positions`, `export.py:_fold_has_printed_accidental`, `export.py:_half_note_heads_decided`, `export.py:_half_note_heads_seen_again`, `export.py:_half_note_heads_seen_again.stands`, `export.py:_head_own_extent` +29 more
 - **read by tools** (6): `bar_length.py:bar_length`, `chord_tie_pair.py:_PageInk.staff_of`, `head_extent.py:refused_as_head`, `ink_owner.py:ask`, `not_dropped.py:same_mark_boxes`, `seen_not_written.py:_unwritten_marks`
 - **written** (declared): one `<note>` per head: plain when READ, blue when GUESSED; a bar it cannot read is marked red and nothing is invented.
-- **flags on its readers' paths** (as the code resolves them today): `dyad_head_rescue.step_enabled()=ON`, `far_chord_stem_walk.enabled()=ON`, `gather.stems_from_strokes_retires_scans()=OFF`, `half_note_heads_along_stem.enabled()=ON`, `head_place_ink.enabled()=ON`, `page_own_hollow_heads.enabled()=ON`, `page_pass.ledger_enabled()=ON`, `second_hollow.enabled()=OFF`, `stacked_upper.enabled()=ON`, `stem_end_heads.chord_rings_enabled()=ON`, `stem_end_heads.ink_enabled()=ON`
+- **flags on its readers' paths** (as the code resolves them today): `dyad_head_rescue.step_enabled()=ON`, `far_chord_stem_walk.enabled()=ON`, `gather.stems_from_strokes_retires_scans()=OFF`, `half_note_heads_along_stem.enabled()=ON`, `head_place_ink.enabled()=ON`, `own_ink (None by default)`, `page_own_hollow_heads.enabled()=ON`, `page_pass.ledger_enabled()=ON`, `second_hollow.enabled()=OFF`, `stacked_upper.enabled()=ON`, `stem_end_heads.chord_rings_enabled()=ON`, `stem_end_heads.ink_enabled()=ON`
 - **old readers beside it** (declared; running derived): `gather.py:cluster_marks` still runs; `page_marks.py:link` still runs
 - **open gaps** (3):
   - STARVED: `second_hollow` is read and every row that would file it is behind an off flag: gather.py:gather_second_hollow (called only from gather.py:gather where if detector is not None and _SH.enabled() is False by default)
@@ -1226,7 +1226,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_strokes` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_box_strokes`, `inferences.py:_ink_runs_past_the_crop`
 - `glyph_strokes` read by EXPORT: `export.py:_draw_seen_not_joined`, `export.py:_rest_block_strokes`, `export.py:_unattached_dot_fate`
 - `glyph_strokes` read by tools: `ink_owner.py:_mark_claims`, `ink_owner.py:ask`, `ink_owner.py:head_read_sets_aside`, `ink_owner.py:stems_standing_on_the_head`, `not_dropped.py:_page_strokes_of`
-- `glyph_strokes` read only OFF by default: `adjudicators/rhythm.py:_staccato_page_ink`
+- `glyph_strokes` read only OFF by default: `adjudicators/notehead_precision.py:_solid_head_on_its_stem_kept`, `adjudicators/rhythm.py:_staccato_page_ink`
 - `glyph_strokes` belongs to: `--mark ink`
 
 ### `group_symbol` (Q.GROUP_SYMBOL) -- LIVE
@@ -1628,6 +1628,7 @@ Which edition and movement this is; scanned or engraved.
 - `note_stem_at` abstained by (not a producer): `note_stems.py:file_page`
 - `note_stem_at` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_duration`, `adjudicate_head_stem`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_direction`, `adjudicate_unison_voices`
 - `note_stem_at` read by ADJUDICATE: `adjudicators/family_precision.py:_box_on_a_note_stem`, `adjudicators/notehead_precision.py:_box_on_the_beam_at_a_stems_end`, `adjudicators/rhythm.py:_page_stems`, `adjudicators/stem_value.py:_head_stem_from_the_note_stem`
+- `note_stem_at` read only OFF by default: `adjudicators/notehead_precision.py:_solid_head_on_its_stem_kept`
 - `note_stem_at` belongs to: `--mark stem`
 
 ### `notehead_class` (Q.NOTEHEAD_CLASS) -- LIVE
@@ -1647,6 +1648,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_ink` abstained by (not a producer): `gather.py:gather_notehead_ink`
 - `notehead_ink` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`
 - `notehead_ink` read by ADJUDICATE: `adjudicators/notehead_precision.py:_hollow_ink_reading`, `adjudicators/notehead_precision.py:_hollow_ring_kept`, `adjudicators/notehead_precision.py:_notehead_ink_net`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`, `adjudicators/rhythm.py:_bridged_stem`, `adjudicators/rhythm.py:_head_is_open`, `adjudicators/rhythm.py:_head_reads_hollow_first`, `adjudicators/rhythm.py:_head_reads_hollow_on_bridged_box`, `adjudicators/rhythm.py:_head_reads_hollow_on_located_box`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:adjudicate_duration`
+- `notehead_ink` read only OFF by default: `adjudicators/notehead_precision.py:_solid_head_on_its_stem_kept`
 - `notehead_ink` belongs to: `--mark notehead`
 
 ### `notehead_is_a_whole_rest` (Q.NOTEHEAD_IS_A_WHOLE_REST) -- LIVE

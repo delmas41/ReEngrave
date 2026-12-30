@@ -87,11 +87,12 @@ def a_step_from(box: Sequence[float], head_box: Sequence[float], space: float) -
     return dy >= ALONG_SPACES or (dy >= STEP_SPACES and dx >= ACROSS_SPACES)
 
 
-def candidates_for_cell(stems: Sequence[Any], existing: Sequence[Any], pool: Sequence[Any], grid: Tuple[float, float]
-                        ) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+def candidates_for_cell(stems: Sequence[Any], existing: Sequence[Any], pool: Sequence[Any], grid: Tuple[float, float],
+                        own_ink: Any = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Pure: `(kept, refused)`. `existing` = the cell's detections so far (any reader), `pool` = head-class detections below the cut
     (head-sized; a tall one already split by holes into head-sized ones). Each kept dict: `det`, `stem_index`, `partner` (index in
-    `existing`), `score`. One candidate per ink (highest score)."""
+    `existing`), `score`. One candidate per ink (highest score). `own_ink` (ROADMAP 2.737 rule 1; None = today): another mark's box does not
+    refuse a candidate where `own_ink.head(box)` reads a solid notehead on a stem from the ink."""
     from . import stem_end_heads as SEH
     _top, half = grid
     space = 2.0 * half
@@ -109,7 +110,7 @@ def candidates_for_cell(stems: Sequence[Any], existing: Sequence[Any], pool: Seq
         why = None
         if any(SEH.same_ink(b, hb) or _share_inside(b, hb) >= COVERED_SHARE for _i, hb in heads):
             why = "a_head_covers_it"
-        elif any(SEH.same_ink(b, ob) for ob, _c in others):
+        elif any(SEH.same_ink(b, ob) for ob, _c in others) and not (own_ink is not None and own_ink.head(b)):
             why = "another_mark_holds_it"
         elif any(SEH.same_ink(b, SEH._box(k["det"])) for k in kept):
             why = "same_ink_as_a_kept_candidate"
@@ -544,7 +545,7 @@ def _share(a: Sequence[float], c: Sequence[float]) -> float:
 def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence[Sequence[float]], seen: Sequence[Sequence[float]],
                         foreign: Sequence[Sequence[float]], space_px: float, line_ys: Sequence[float],
                         slit_fn: Any, window_fn: Any = None, bar_span: Optional[Sequence[float]] = None,
-                        header_right: Optional[float] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+                        header_right: Optional[float] = None, own_ink: Any = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Pure (ROADMAP 2.461): the chord heads a sub-cut head candidate `cand` (page px) stands for -- `(reads, refusals)`.
 
     `heads` = the cell's head boxes (page px, any reader: the read heads whose stems are tried), `seen` = every head box on the page
@@ -552,7 +553,8 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
     (page px, measured locally). Each read: `step` (half spaces below the top line), `place`, `box` (the head's ink across, its step's
     head height along), `value` ('filled' / 'hollow'), `extent_sp`, `stem`, `partner` (index in `heads`), `slit`. Each refusal: `step`,
     `why`. One read per place. `bar_span` = the bar's barline x's (page px): a stroke there is the barline, never a stem;
-    `header_right` = in a system's first bar, the right edge of its clef / key / meter: no note stands before it."""
+    `header_right` = in a system's first bar, the right edge of its clef / key / meter: no note stands before it. `own_ink` (ROADMAP 2.737 rule
+    1; None = today): another mark's box does not refuse the place where `own_ink.head_page(place)` reads a solid notehead on a stem."""
     import numpy as np
     from . import head_ink
     from . import stem_end_heads as SEH
@@ -598,7 +600,8 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
                 why = "not_the_candidates_place"
             elif _a_read_heads_step(b, pl, ys, k, ladder, seen, sp):
                 why = "a_read_head"
-            elif any(f[0] <= (pl[0] + pl[2]) / 2.0 <= f[2] and f[1] <= ys <= f[3] for f in foreign):
+            elif any(f[0] <= (pl[0] + pl[2]) / 2.0 <= f[2] and f[1] <= ys <= f[3] for f in foreign) and not (
+                    own_ink is not None and own_ink.head_page(pl)):
                 why = "another_mark"
             if why is not None:
                 refused.append({"step": k, "why": why})

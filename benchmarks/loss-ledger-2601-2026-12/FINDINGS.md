@@ -12909,3 +12909,42 @@ stop: one more start than stops in the file. Both players hold the note; a notat
 Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
 that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
 19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
+
+## LANE 2.737 (2026-12-29): a box keeps only the ink of its own mark -- rule 1 built OFF, dry run only (branch `lane-2.737`)
+
+**Cause (STAGED GATHER, second looks for a head).** A weak head was refused, or its stem never looked at, because another mark's BOX lay over it; the
+head's own ink was not asked. At one place the same happens at ADJUDICATE (Horn 8, boxed whole as an f).
+**Process lesson.** A cause read off one refusal is only the first gate. ED named the box for four notes; behind it Clarinet 352 and Viola 367 also
+have no stem in the early finder (the real one was thrown out as a twin of the sharp's upright, what is left is the flag's tail).
+
+**The rule.** A solid notehead against a stem that runs on past it is a note, whatever box lies over it. NEVER without a stem, where a beam runs into
+it, inside a clef, meter, brace or bracket, or (lone look) on a stem whose head is already boxed. It removes only the box's refusal.
+
+**Harness.** ED's page pixels and rows, the product's own two looks. With the switch off it gives back every head and every refusal the record holds
+on all twelve pages; four pages (Brahms 5, 14, 25, Litolff 1) show 2 to 5 refusals more than the record (not looked into). Brahms 19 and Litolff 1
+were run again on the final code; the other ten ran just before the width limit was tightened, which can only free fewer.
+
+| page | heads the second looks read, off -> on | added |
+|---|---|---|
+| Brahms 1, 4, 5, 14, 25 | 9, 5, 18, 5, 7 -> the same | - |
+| Brahms 19 | 6 -> 8 | Violin II 356 Ab4 (under a false rest); Clarinet 352 C#5 (under its flag) |
+| Litolff 1 | 16 -> 17 | Horn 32 E5 (under a false natural); his bar: r/8 E4+E5/8 three times |
+| Litolff 2, 3, 7, 8, 9 | 2, 12, 11, 6, 17 -> the same | - |
+| total | 114 -> 117 | gone or moved: 0 |
+
+**ADJUDICATE (Horn 8).** Of 96 heads refused because a dynamic (17) or a rest (79) holds their ink, one is freed: Horn 8. Page 1 decided again from its
+filed rows, off against on: it becomes a C4 eighth, a tie to the next C4 appears and the hairpin starts at it, all as in his bar truth. The false f stays
+written and now stands at this note.
+
+**The ink test can be fooled.** Asked everywhere along every boxed sign, flag, beam, rest and letter of the twelve pages it also passes flags' roots,
+filled-in naturals and sharps, some beam ends and two clefs (27 of the 31 places with no boxed head, looked at one by one -- our look; the width limit was then tightened,
+and 4 beam passes are left of 11). No look offered a candidate at any of them. On pages outside the twelve this is not checked.
+
+**ED's eight.** Reached: Horn 8 (ADJUDICATE), Clarinet 352, Violin II 356 (GATHER). Not reached: Viola 367 (rule 2), Viola 370 (`fill_unread`, rule 3),
+Bassoon 89 (refused later: ink too tall), Cello 274 and the Litolff p9 head at 3608,6437 (heads read already; ED puts both on held-out staves).
+
+**Ink or box.** Stem, side, height, width, how far the stem runs past: ink. Where to look: box. Never-inside-a-clef: box. Pitch, value, owner: untouched.
+
+**Not checked.** No page read. Whether the three GATHER heads pass every later test and are written plain, blue or red; whether the flag or rest whose box
+lay over them still reads as before; the exported file; judged right->wrong. The refused looks now file their place in page px and
+`solid_head_on_a_stem` (switch on only) for lane 2.736 to count; a stem skipped because a box owns it still files nothing.

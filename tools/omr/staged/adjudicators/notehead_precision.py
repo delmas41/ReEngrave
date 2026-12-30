@@ -626,6 +626,8 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[
     ring = _dynamic_ink_ring_kept(ev, box_row, got)
     if ring is not None and ring.get("kept"):
         return None
+    if _solid_head_on_its_stem_kept(ev, box_row, got):
+        return None
     detail = {"class": box_row.value[0], "ink_owner": {k: got[k] for k in ("owner", "share", "held_px", "own_px", "margin")}}
     if ring is not None:
         detail["closed_ring"] = ring
@@ -641,6 +643,21 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[
         r = Ruling(value=True, reason="claimed_by:page_claim", used=used, detail=detail)
     return _margins.attach(r, margin=float(got["margin"]), axis="ink_share_held", unit="fraction of the box's own ink an earlier claim holds",
                            band=None, would_choose=(True,))
+
+
+def _solid_head_on_its_stem_kept(ev: Evidence, box_row, got: Dict[str, Any]) -> bool:
+    """ROADMAP 2.737 rule 1 at ADJUDICATE (switch `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`, default OFF: False). A dynamic's or a rest's hold on a head's ink is made from its BOX
+    (`ink_owner.dynamic_ink_claims`, `rest_ink_claims`): Brahms p1 Horn bar 8, the C4 of his bar truth, boxed whole as an f, lost its head AND its stem to that box, so
+    2.383's guard "the head has a stem of its own" never fired. THE RULE: a solid notehead touching a stem that runs on past it is a note; the letter keeps its
+    letter. NEVER without a stem, never an ink-traced claim (a tremolo, an accidental's page ink). From ink: the stem's touch and how far it runs past
+    (`Q.NOTE_STEM_AT`), the solid middle (`Q.NOTEHEAD_INK`, line rows out), the head's own stroke and its size (`Q.GLYPH_STROKES`)."""
+    from .. import box_own_ink as _BOI
+    if not _BOI.own_ink_enabled() or str(got.get("owner") or "") not in ("dynamic", "rest") or not str(box_row.value[0]).startswith("noteheadBlack"):
+        return False
+    at, ink, gs = ev.rows(Q.NOTE_STEM_AT), ev.rows(Q.NOTEHEAD_INK), ev.rows(Q.GLYPH_STROKES)
+    if not at or not ink or not gs:
+        return False
+    return _BOI.filed_solid_head_on_a_stem(at[-1].detail or {}, ink[-1].detail or {}, (gs[-1].detail or {}).get("page_ink") or ())
 
 
 def _dynamic_ink_ring_kept(ev: Evidence, box_row, got: Dict[str, Any]) -> Optional[Dict[str, Any]]:
