@@ -46,8 +46,8 @@ def test_unset_files_nothing_of_these_rules():
 
 # ───────────────────────────── one: whose notes ─────────────────────────────
 
-def test_whose_two_slurs_go_to_the_timpani_whose_notes_stand_at_their_ends():
-    off, on = _runs("whose_timpani_bassoon_p14", on=False), _runs("whose_timpani_bassoon_p14")
+def test_whose_two_slurs_go_to_the_violin_whose_notes_stand_at_their_ends():
+    off, on = _runs("whose_violin_not_timpani_p14", on=False), _runs("whose_violin_not_timpani_p14")
     for o in (24, 67):
         assert off[o]["status"] == "abstained" and off[o]["home"] == "staff/14/1/6"
         assert (on[o]["status"], on[o]["kind"], on[o]["home"]) == ("written", "slur", "staff/14/1/7")

@@ -64,7 +64,12 @@ OUR_BLUE_REASON_WORDS = frozenset({"tie or slur: follows a guessed note", "slur 
                                    "tie: the other note of a held chord on one stem is tied",  # (2.672: `held_chord_ties.WORD`)
                                    # (2.726: `arc_with_its_neighbours.WORD_WHOSE_NOTES`, `WORD_PAIR`)
                                    "slur or tie: the notes of this staff stand at both its ends",
-                                   "slur: one above and one below between the same two chords, one per player"})
+                                   "slur: one above and one below between the same two chords, one per player",
+                                   # ROADMAP 2.728, four rules (built OFF): the words `arc_whole_curve` writes on a curve it GUESSED
+                                   "slur: two pieces that go on bending the same way are one curve",
+                                   "slur: its tip stands before the middle of a dotted note, so it ends on the note before",
+                                   "tie: inside a longer slur, between two neighbours of one pitch",
+                                   "tie: the outer note on the curve's side is the same in both chords"})
 #: ROADMAP 2.628 r2: the blue words that FLAG a guessed header fact -- "clef" (2.481 / 2.628) and "key" (2.380's guessed key change, 2.628 r2's filled key).
 #: Ours, never printed on the page: not a word of his, so neither right nor wrong nor extra; counted on their own line (`guess_flags_in`).
 GUESS_FLAG_WORDS = frozenset({"clef", "key"})

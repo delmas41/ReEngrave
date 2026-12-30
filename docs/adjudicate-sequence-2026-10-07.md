@@ -292,3 +292,9 @@ no decision added or moved. `page_arc_binding` gains three steps: whose notes
 after `chord_tie_pair.read_chords`). Its declared inputs gain clef,
 key_signature, slot_index and part_partition, all decided before it and read
 only with the third switch on. Unset, none of the three does anything.
+
+2026-12-29, ROADMAP 2.728 (built OFF, four switches, `arc_whole_curve`): no
+decision added or moved. `page_arc_binding` gains four last steps, in this
+order: pieces into whole curves, the end under the tip, two slurs never share
+only one end, the same outer note is a tie. Its declared inputs gain
+`note_mark` (GATHER's staccato ink), read only with the tip switch on.

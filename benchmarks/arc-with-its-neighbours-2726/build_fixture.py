@@ -1,8 +1,8 @@
 """ROADMAP 2.726: cut the REAL staves of a judged case out of a decided log, for `tools/omr/tests/test_arc_with_its_neighbours_2_726.py`.
 
-    build_fixture.py LOGDIR OUT.json.gz
+    build_fixture.py LOGDIR OUT.json.gz [2.728]
 
-LOGDIR holds `NAME.pkl`: the log of a saved read as it stood when `adjudicate_page_arc_binding` was asked (GATHER rows plus every verdict decided before it).
+LOGDIR holds `NAME.pkl.gz`: the log of a saved read as it stood when `adjudicate_page_arc_binding` was asked (GATHER rows plus every verdict decided before it).
 Each cut keeps, of the quantities that decision `wants`, the rows of the named staves and the page's strokes, claims and arc runs round them; it is refused unless the
 page pass over the CUT files the named runs exactly as over the WHOLE page, with the switch unset and with it on.
 """
@@ -16,6 +16,7 @@ import sys
 
 from tools.omr.staged import adjudicate as A
 from tools.omr.staged import arc_with_its_neighbours as N
+from tools.omr.staged import arc_whole_curve as C
 from tools.omr.staged import record as R
 from tools.omr.staged.record import Q
 from tools.omr.tests.arc_cut import bind, load_cut
@@ -23,13 +24,25 @@ from tools.omr.tests.arc_cut import bind, load_cut
 W, P, S = N.ENV_WHOSE_NOTES, N.ENV_PAIR, N.ENV_CHANGED_SIGN
 #: name: (read, page, staves, run ordinals watched, switch, where, what his truth or the print says)
 CASES = {
-    "whose_timpani_bassoon_p14": ("bra14", 14, ["1/6", "1/7"], [24, 67], W, "Brahms p14 bars 273, 277", "his slurs; ours had them on the staff above"),
+    "whose_violin_not_timpani_p14": ("bra14", 14, ["1/6", "1/7"], [24, 67], W, "Brahms p14 bars 273, 277", "his Violin I slurs; our file also had them on the Timpani staff above"),
     "whose_one_end_only_p4": ("bra4", 4, None, None, W, "Brahms p4", "a tip at another staff's note, the other end at none"),
     "pair_flutes_p1": ("bra11925", 1, ["0/0"], [139, 142, 160, 163, 171, 172], P, "Brahms p1 Flute bar 11", "his four slurs; the tie inside stays a tie"),
     "pair_bassoons_p2": ("lit12", 2, ["1/2"], [37, 39, 73, 75], P, "Litolff p2 Bassoons bar 71", "his two slurs"),
     "sign_flute_p25": ("bra11925", 25, ["0/0", "1/0"], [18, 118], S, "Brahms p25 Flute bars 481-482, a system break", "his slur, D-flat to D"),
     "sign_horn_p25": ("bra11925", 25, ["1/5"], [89], S, "Brahms p25 Horn bars 490-491", "his slur"),
     "sign_repeats_p1": ("bra11925", 1, ["0/1", "1/1"], [209], S, "Brahms p1 Oboe, a system break", "his tie: the flat is only printed again"),
+}
+#: ROADMAP 2.728
+CASES_2728 = {
+    "pieces_oboe_p1": ("bra11925", 1, ["0/1"], [37, 61], C.ENV_PIECES, "Brahms p1 Oboe bar 8", "his one slur over the bar; a hairpin breaks it"),
+    "pieces_violin_p9": ("lit789", 9, ["0/8"], [0, 10, 85], C.ENV_PIECES, "Litolff p9 Violin bars 279-281", "his one slur, traced in three pieces"),
+    "pieces_corner_p2": ("lit12", 2, ["1/4"], [108, 121], C.ENV_PIECES, "Litolff p2 Violin I bars 78-82", "two slurs"),
+    "tip_violin_p3": ("lit3", 3, ["1/7"], [31, 48, 97], C.ENV_TIP, "Litolff p3 Violin I bars 91, 101-102, 108", "his slurs"),
+    "tip_never_p1": ("bra11925", 1, ["1/9"], [59, 87, 125], C.ENV_TIP, "Brahms p1 Violin II bars 16-18", "his tie at 87; 125 is right today"),
+    "one_end_violin2_p1": ("bra11925", 1, ["1/9"], [57, 59, 87, 91, 125], C.ENV_ONE_END, "Brahms p1 Violin II bars 16-18", "87 his tie; 125 a slur of its own: 'It is'"),
+    "one_end_viola_p1": ("bra11925", 1, ["1/10"], [2], C.ENV_ONE_END, "Brahms p1 Viola bar 18", "a slur of its own: 'Yes it is'"),
+    "one_end_opposite_p1": ("bra11925", 1, ["0/3"], [159], C.ENV_ONE_END, "Brahms p1 Bassoon bar 11", "one slur for each player"),
+    "outer_horn_p3": ("lit3", 3, ["0/4"], [76], C.ENV_OUTER, "Litolff p3 Horn bars 89-90", "his ties, no slur"),
 }
 
 
@@ -69,15 +82,15 @@ def cut(log, page, staves, ordinals):
 
 
 def seen(e):
-    return {k: v for k, v in e.items() if k in ("status", "kind", "why", "home", "start", "stop", "rule", N.STAFF_KEY, N.PAIR_KEY, N.SIGN_KEY, "kind_evidence")}
+    return {k: v for k, v in e.items() if k in ("status", "kind", "why", "home", "start", "stop", "rule", N.STAFF_KEY, N.PAIR_KEY, N.SIGN_KEY, C.PIECES_KEY, C.TIP_KEY, C.ONE_END_KEY, C.OUTER_KEY, "kind_evidence")}
 
 
-def main(src, dst):
+def main(src, dst, lane="2.726"):
     out, name0, log = {}, None, None
-    for name, (read, page, staves, ords, env, where, truth) in sorted(CASES.items(), key=lambda t: t[1][0]):
+    for name, (read, page, staves, ords, env, where, truth) in sorted((CASES_2728 if lane == "2.728" else CASES).items(), key=lambda t: t[1][0]):
         if read != name0:
             gc.disable()
-            log, name0 = pickle.load(open(os.path.join(src, read + ".pkl"), "rb")), read
+            log, name0 = pickle.load(gzip.open(os.path.join(src, read + ".pkl.gz"))), read
             gc.enable()
         full = bind(log, page, {env: "1"})
         if staves is None:

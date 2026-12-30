@@ -1,4 +1,4 @@
-"""Test helper (ROADMAP 2.726): the page arc pass over a small cut of a real, decided log (`benchmarks/arc-with-its-neighbours-2726/build_fixture.py`)."""
+"""Test helper (ROADMAP 2.726, 2.728): the page arc pass over a small cut of a real, decided log (`benchmarks/arc-with-its-neighbours-2726/build_fixture.py`)."""
 import os
 
 from tools.omr.staged import adjudicate as A
@@ -26,8 +26,9 @@ def load_cut(rows):
 
 def bind(log, page, env):
     """`adjudicate_page_arc_binding` on this log with only these lane switches set: its `detail["runs"]`."""
+    from tools.omr.staged import arc_whole_curve as W
     from tools.omr.staged import arc_with_its_neighbours as N
-    names = (N.ENV_WHOSE_NOTES, N.ENV_PAIR, N.ENV_CHANGED_SIGN)
+    names = (N.ENV_WHOSE_NOTES, N.ENV_PAIR, N.ENV_CHANGED_SIGN, W.ENV_PIECES, W.ENV_TIP, W.ENV_ONE_END, W.ENV_OUTER)
     was = {k: os.environ.pop(k, None) for k in names}
     os.environ.update(env)
     try:

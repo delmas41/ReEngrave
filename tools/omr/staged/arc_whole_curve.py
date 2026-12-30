@@ -69,6 +69,7 @@ CORNER_DEGREES = 5.0          # B: turning back by more than this is a corner
 BENT_SPACES = 0.3          # A, C: a curve bent less than this shows no bend
 DOT_SPACES = 2.2          # A: how far over or under its head a note's own staccato dot stands
 NEXT_NOTE_SPACES = 2.0          # A: the dotted note stands this close after the note before
+ON_LINE_SPACES = 0.5          # C: a piece of a curve meets that curve's own line within this much
 AT_COLUMN_SPACES = 1.25          # C: a tip names a column within this reach across
 
 RULE_PIECES, WORD_PIECES = "arc_in_pieces_is_one_curve", "slur: two pieces that go on bending the same way are one curve"
@@ -175,8 +176,15 @@ def moved_ends(cols: Sequence[Dict[str, Any]], tips: Sequence[Sequence[float]], 
 
 # ───────────────────────────── rule C ─────────────────────────────
 
-def inner_of_one_end(short: Dict[str, Any], long: Dict[str, Any], never_opposite: bool = True, never_whole: bool = True) -> Dict[str, Any]:
-    """PURE. Rule C for two curves of one staff: `{"cols": (i, j), "bow": spaces, "same_note": True where its two notes are neighbours of one pitch}`.
+def apart(line: Sequence[Tuple[float, float]], other: Sequence[Tuple[float, float]], sp: float) -> float:
+    """How far the nearest point of one traced line stands from another, in spaces."""
+    return min((math.hypot(x - u, y - w) for x, y in line for u, w in other), default=float("inf")) / sp
+
+
+def inner_of_one_end(short: Dict[str, Any], long: Dict[str, Any], never_opposite: bool = True, never_whole: bool = True,
+                     never_off_line: bool = True) -> Dict[str, Any]:
+    """PURE. Rule C for two curves of one staff: `{"cols": (i, j), "bow": spaces, "same_note": True where its two notes are neighbours of one pitch}`, `short["apart"]` the
+    distance between their lines.
     `{"is": "tie" | "piece"}` or `{"refused": word}` (None: they do not share exactly one end, the shorter inside)."""
     (a, b), (c, d) = short["cols"], long["cols"]
     if (a == c) == (b == d) or a < c or b > d:
@@ -187,6 +195,8 @@ def inner_of_one_end(short: Dict[str, Any], long: Dict[str, Any], never_opposite
         return {"is": "tie"}
     if never_whole and abs(short["bow"]) >= BENT_SPACES:
         return {"refused": "the_inner_curve_is_printed_whole_over_two_different_notes"}
+    if never_off_line and short["apart"] > ON_LINE_SPACES:
+        return {"refused": "it_does_not_lie_on_the_longer_curves_line"}          # a hairpin's arm, another mark: not this curve's ink
     return {"is": "piece"}
 
 
@@ -369,18 +379,19 @@ def never_only_one_end(ev: Any, page: Any, out: List[Dict[str, Any]], items: Seq
             a, b = c["columns"][i]["heads"], c["columns"][j]["heads"]
             c["same"] = [(p, q) for p in a for q in b if j - i == 1 and p.get("place") is not None and p["place"] == q.get("place")]
             c["same_note"] = bool(c["same"])
-            got = [(o, inner_of_one_end(c, o)) for o in longs if o is not c]
+            got = [(o, inner_of_one_end(dict(c, apart=apart(c["line"], o["line"], c["sp"])), o)) for o in longs if o is not c]
             fit = [(o, v) for o, v in got if v.get("is")]
             if not fit:
                 w = next(((o, v) for o, v in got if v["refused"]), None)
                 if w:
-                    c["entry"][ONE_END_KEY] = {"refused": w[1]["refused"], "candidates": [w[0]["entry"].get("row")], "margin": round(abs(c["bow"]) - BENT_SPACES, 3)}
+                    c["entry"][ONE_END_KEY] = {"refused": w[1]["refused"], "candidates": [w[0]["entry"].get("row")], "margin": round(abs(c["bow"]) - BENT_SPACES, 3),
+                                               "apart": round(apart(c["line"], w[0]["line"], c["sp"]), 2)}
                 continue
             done.append((c, max(fit, key=lambda t: t[0]["cols"][1] - t[0]["cols"][0])))
         for c, (o, v) in done:
             e = c["entry"]
             e.pop("ink_judged_guessed", None)
-            ev_ = {"of": o["entry"].get("row"), "margin": round(BENT_SPACES - abs(c["bow"]), 3)}
+            ev_ = {"of": o["entry"].get("row"), "margin": round(BENT_SPACES - abs(c["bow"]), 3), "apart": round(apart(c["line"], o["line"], c["sp"]), 2)}
             if v["is"] == "tie":
                 p, q = (c["same"][0] if c["side"] == "above" else c["same"][-1])
                 if set(q["keys"]) & P.ink.signed:
