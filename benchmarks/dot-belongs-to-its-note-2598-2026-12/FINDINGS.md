@@ -117,3 +117,44 @@ no longer exists); 63 minutes. `data/on-read-2026-12-18/{report.txt,unjudged.txt
 - Not seen: Litolff p3 and Brahms p1 (truth pages outside the sample); a fresh gather (the rule is ADJUDICATE only).
 
 **Verdict (OURS):** meets the general criteria (DECISIONS 2026-12-14); sent to a small landing agent to switch ON.
+
+## Probe EE (2026-12-30; ROADMAP 2.741; STAGED; read-only, builds nothing): augmentation dots lost or invented, on notes and on rests -- NOT A LANE: the dot is right on about 99 in 100; what is left has no one cause, and an ink finder for the unboxed dot does not pass the dry run
+
+**Cause.** A dot is still found by the detector's BOX, not by the ink at the note's dot place: a real dot the detector did not box is never seen (4 notes), and a boxed one can be handed to another box of the same head (2 notes). Outside that there is no shared cause. **Process lesson.** A "lost dot" count taken from note lengths is half other things (an extra note moving the beat, a head read as hollow, a dot the plate never printed); check each one on the print and the record before calling it a dot fault. And the 12-30 judged case (Brahms p19 Clarinet 352) has NO dot printed on this scan.
+
+**The count** (`zsh probe-EE/run.sh`: every written dotted length against his answered bars; one row per note mark). Saved files of different ages, newest per page: Brahms p1 p14 p19 from 12-30, p4 p5 p25 from 12-29, p8 from the 12-26 night file; Litolff full size p1 p3 p5 p9 12-29/30, p2 p8 12-29, p7 12-26 night. No page was read.
+
+| | right | written, dot missing or length wrong on a dotted note | dot we write that he does not | dotted note not written at all (heads, not dots) |
+|---|---|---|---|---|
+| Brahms | 1,267 | 11 | 6 rows | 31 |
+| Litolff full size | 1 | 0 | 0 (3 on the 12-26 night file, specks, gone under 2.713) | 0 |
+
+**Rests: nothing to count.** His answered bars on both publishers hold NO printed dotted rest (every dotted rest there is an `s/4.` spacer of the two-voice notation), and we write none in those bars. So the 12-29 ruling on dotted rests cannot be measured here.
+
+**The 11 lost rows by first cause** (`probe-EE/trace.py`, `dump.py`; the dot's ink by `claim_readout`'s page canvas, `ink_at_dot.py`). Values are read today from the dot's BOX (`rhythm._attached_dots`, `adjudicate_dot_role`); the head's side is partly ink (`aug_dot_join.head_oval_from_ink`, `Q.DOT_STAFF_POSITION` local ink).
+
+| first cause | notes | stage |
+|---|---|---|
+| printed dot never boxed; its ink has NO owner | Brahms p1 Horn 22 (lower note), p5 Horn 91 (dot joined to the slur's start), p8 Bassoon 144 two notes | GATHER |
+| boxed, but the written head fails the place check and the dot goes to another box of the same note | p19 Viola 359 (dot level with a ledger-line head, read "on a line"; given to the neighbour strip's copy of the head); p8 Clarinet 136 (head's place unreadable; given to a refused cut piece) | ADJUDICATE `dot_role` |
+| not a dot fault: an extra note moved the beat | p4 Clarinet 66 (extra G5), p14 Viola 274 (extra G3) | -- |
+| not a dot fault: head value wrong | p8 Clarinet 143 (black head read hollow; its dot box abstained `dot_role_ambiguous`); p4 Cello 75 (read a sixteenth; not traced) | ADJUDICATE |
+| no dot printed on this scan | p19 Clarinet 352 | print |
+
+**The 6 invented rows.** Five are dots: p5 Contrabass 86 (a speck, 24 px, that passes the speck rule), p5 Oboe 83 (a piece of a slur boxed as a dot), p8 Viola 63 (a second speck box: written double-dotted), p8 Oboe 145 (two voices joined on one stem, the upper note's dot shared to the lower), p5 Cello 79 (C3 eighth written dotted with no dot box near; its duration verdict cites the dot of the A3 far to its left -- NOT explained). Two further rows (p19 Violin 356, Viola 367) are a real dotted note written one beat early, not an invented dot, so the table's 6 is 4 length-only rows plus these 2; with Viola 63 (filed as "other value") the invented DOTS are 5.
+
+**Checked and excluded: 15 string-chord notes written without the dot their chord mates carry.** The count above cannot see them (the scorer reads a chord's length from its first note). Looked at on the print: none has a dot printed beside it. This is Sean's 2026-12-12 string reprint ("no dot where none is printed") working, not a loss.
+
+**The rule tried (ours), and its never.** "A small round solid dot standing just right of a note, level with it or in the space beside it, is that note's dot. Never: a speck; a dot above or below a note (a staccato); ink joined to a slur or a beam; ink another mark owns."
+
+**Dry run** (`probe-EE/dry_run.py`, every written note of all his answered bars, both publishers; adds only). Window from 0.7 space above to 0.45 below the head, dot not over or under another head: finds 2 of the lost (Bassoon 144, Viola 359), INVENTS 1 (Litolff p9 Cello 297, a blob larger than a dot). Horn 22 and Bassoon 144's second dot are free unowned ink by the canvas but outside the script's finder (lower-voice dot below the window; the two notes of the bar share one row). A wider window (-1.0 to +0.7) invents 20, nearly all Litolff staccato dots. The same finder sees no free dot on 210 of 853 dots we already write right, so it can never be used to REMOVE a dot, and it removes none of the 5 invented ones safely.
+
+**Verdict under rule 6.8.** Reads at most 4 notes of about 1,300 dotted ones, invents at least 1 as written: no lane. Leftovers go to the loss ledger (ROADMAP 2.601): the unboxed dot is the detector's box standing in for the ink; the two wrong-box bindings belong with the head-copy and head-place work.
+
+**For the bar-truth session (truth file NOT edited).** Brahms p19 Clarinet 352 records `Bb5/4.`; the print has no dot, and his 2026-12-29 ruling is that recorded bars hold only printed dots (said of staccatos).
+
+**One question for Sean (not sent).** Tile `out/print/probe-EE/tile_brahms_p19_clarinet_352.png`: "There is no dot after the boxed note on our scan, though the bar needs one and the oboes and bassoons have it. Should the reader write the dot in blue because the bar needs it, or leave the bar red?" Today's rule (4.3) says red.
+
+**What was tried before.** 2.127 (a dot seen beside a note must not leave it plain), 2.128 (a dot's staff place), 2.151 (a dot boxed as a head), 2.180 (place over wedge shape), 2.598 (never another mark's ink), 2.663 C (speck), 2.713 (no dot on a note that fills the bar), 2.719 (staccato by ink). 2.721 `rest_dot` ("a rest carries no dot") stopped landing run 20: its two `TestADottedRestIsDotted` tests failed with it on, and it rested on our own convention, which his dotted-rest ruling of the same day contradicts; it is built OFF.
+
+**Not checked.** `loss_ledger` was not run (no mini-records beside these saved files); first causes are traced by hand from the records. p8 is a 12-26 file, so later landings are not in it. The 31 unwritten dotted notes and the 16 extra dotted notes were paired by pitch only (13 are the same note written on another beat), not traced. No case-book run.
