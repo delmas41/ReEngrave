@@ -3354,12 +3354,42 @@ def _dot_read_from_the_page(log: Log, v: Verdict) -> bool:
             and not _is_guessed_length(log, v))
 
 
+def _a_mark_still_unexplained(log: Log, cell: Subject, beats: Sequence[_Beat]) -> Optional[str]:
+    """Does a note, rest or flag boxed in this bar stand where no READ note or rest stands? Then the bar may be short by that mark, not by a
+    dot (the class of the box, or None). Found on the first replay: two Brahms p19 Violin bars (quarter, eighth, dotted quarter) whose eighth
+    was boxed as rests and a bare flag, so the quarter alone looked one dot short. Exempt: a box a barline claims, and ink DECIDED to be
+    another staff's. WHERE a box stands is all that is read off it. NEVER seen here: an eighth the detector drew no box on at all."""
+    mine = {m.subject.glyph for b in beats for m in b.members}
+    boxes = []
+    for r in log.rows(Q.GLYPH_BOX, cell, scope=Scope.SELF_AND_DESCENDANTS):
+        v = r.value
+        if r.subject.glyph is None or not isinstance(v, (list, tuple)) or len(v) < 5:
+            continue
+        boxes.append((r.subject, str(v[0]), float(v[1]), float(v[1]) + float(v[3])))
+    columns = [(x0, x1) for sub, _cls, x0, x1 in boxes if sub.glyph in mine]
+    from .adjudicate import is_relocated_copy
+    for sub, cls, x0, x1 in boxes:
+        if sub.glyph in mine or not cls.startswith(("notehead", "rest", "flag")):
+            continue
+        if any(x0 < c1 and c0 < x1 for c0, c1 in columns):
+            continue
+        refused = log.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
+        if refused is not None and refused.outcome is Outcome.DECIDED and refused.value is True and refused.reason == "claimed_by:barline":
+            continue
+        owner = log.verdict(Q.GLYPH_OWNER, sub)
+        if owner is not None and owner.outcome is Outcome.DECIDED and is_relocated_copy(sub, owner.value):
+            continue
+        return cls
+    return None
+
+
 def dot_other_parts_print(log: Log, cell: Subject) -> Tuple[Optional[str], Optional[Dict[str, Any]]]:
     """ROADMAP 2.745 (`OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE`, default OFF). `(None, plan)` where this staff's bar takes the dot,
     else `(why, None)`. THE RULE, as a musician says it: where a bar is short by exactly one dot, and another part of the system prints that
     dot on a note at the same beat, with the same note lengths on the same beats in that bar, the note takes the dot, written blue ("the same
     rhythm" is our wording). NEVER: where no other part prints the dot; where the bar is short by anything else; written plain; a tuplet
-    invented; the bar alone (the other part's READ dot is the evidence, the bar only says one is owed). CONVENTION CONFIRMED (Sean 2026-12-30,
+    invented; the bar alone (the other part's READ dot is the evidence, the bar only says one is owed); where a note, rest or flag boxed in
+    this bar stands in no read note's place (the bar may be short by THAT). CONVENTION CONFIRMED (Sean 2026-12-30,
     "Write it blue", "Yes, as a rule") on one case: Brahms p19 Clarinet bar 352."""
     from .consequences import _bar_beats_at
     meter = log.verdict(Q.METER, cell.at(Kind.SYSTEM))
@@ -3382,6 +3412,8 @@ def dot_other_parts_print(log: Log, cell: Subject) -> Tuple[Optional[str], Optio
         return "bar_not_short_by_one_dot", None
     if any(_is_guessed_length(log, m) for b in ours for m in b.members):
         return "a_length_in_the_bar_is_already_guessed", None
+    if _a_mark_still_unexplained(log, cell, ours) is not None:
+        return "a_mark_in_the_bar_is_still_unexplained", None
     roots = _printed_meter_roots(log, meter, cell)
     if not roots:
         return "meter_not_from_the_print", None

@@ -4,9 +4,13 @@
 THE REAL CASE: Brahms p19 bar 352, Clarinet. The scan prints no dot after its quarter; Flute, Oboe, Bassoon and strings print theirs. Sean
 2026-12-30: "Write it blue", "Yes, as a rule".
 
-THE FIXTURE is that bar on every staff of its system, cut from a re-decide of the saved 2.737 gather of Brahms p0/p14/p19 (commit 1625f520e383,
-`OMR_BOX_KEEPS_ONLY_ITS_OWN_INK=1`): the meter verdict and its printed readings, the boxes, and each mark's standing verdicts (their
-`considered`/`correlated` lists dropped). Nothing is drawn. Each NEVER changes ONE saved value of that bar and must then refuse.
+THE FIXTURE is that bar, and two Violin bars of the same page the first replay got WRONG, each on every staff of its system, cut from a
+re-decide of the saved 2.737 gather of Brahms p0/p14/p19 (commit 1625f520e383, every switch unset at deciding): the meter verdicts and their
+printed readings, the boxes, and each mark's standing verdicts (their `considered`/`correlated` lists dropped). Nothing is drawn. Each NEVER
+changes ONE saved value of the Clarinet bar and must then refuse.
+
+THE TWO WRONG BARS (system 0 and system 1, bar index 5): the print is quarter, EIGHTH, dotted quarter. The eighth was boxed as rests (refused)
+or as a bare flag, so the quarter alone looked one dot short of the parts that play two dotted quarters. They must refuse.
 """
 from __future__ import annotations
 
@@ -91,8 +95,23 @@ class TestTheCase(unittest.TestCase):
 
     def test_it_fires_nowhere_else_in_the_bar(self):
         log = _log()
-        fired = [c.staff for c in log.subjects(Kind.CELL) if I.dot_other_parts_print(log, c)[0] is None]
-        self.assertEqual(fired, [2])
+        fired = [(c.system, c.staff, c.cell) for c in log.subjects(Kind.CELL) if I.dot_other_parts_print(log, c)[0] is None]
+        self.assertEqual(fired, [(0, 2, 1)])
+
+
+class TestTheTwoViolinBarsTheFirstReplayGotWrong(unittest.TestCase):
+    BARS = (Subject(Kind.CELL, page=19, system=0, staff=10, cell=5), Subject(Kind.CELL, page=19, system=1, staff=10, cell=5))
+
+    def test_a_bar_with_a_mark_still_unexplained_is_never_dotted(self):
+        log = _log()
+        for cell in self.BARS:
+            self.assertEqual(I.dot_other_parts_print(log, cell)[0], "a_mark_in_the_bar_is_still_unexplained", cell.to_key())
+
+    def test_the_control_without_that_refusal_both_bars_take_a_wrong_dot(self):
+        log = _log()
+        with mock.patch.object(I, "_a_mark_still_unexplained", return_value=None):
+            for cell in self.BARS:
+                self.assertIsNone(I.dot_other_parts_print(log, cell)[0], cell.to_key())
 
 
 class TestNever(unittest.TestCase):
