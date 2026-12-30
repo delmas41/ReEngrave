@@ -81,13 +81,14 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    page_arc_runs page_arc_runs_not_witnessed page_arc_tie_pairs_replaced arc_notes_reachable_at_a_stem
    arc_across_systems_edge_pieces_in_a_part arc_across_systems_end_inside_its_run arc_across_systems_joined_by_height
    arc_across_systems_ambiguous slur_spans_across_systems arc_across_systems_two_voices arc_across_systems_no_pickup
+   tied_bars_written_in_the_lower_voice tied_bar_left_its_ties_lead_into_both_voices tied_bar_left_a_tied_stem_read_up tied_bar_left_two_players_on_the_tied_beat tied_bar_notes_stem_written_as_read tied_bar_notes_stem_not_read tied_bar_notes_chord_stem_read_both_ways tie_kept_beside_another_curve open_arc_red_words_replaced_by_the_kept_tie
    slur_spans_from_page_binding slur_spans_marked tie_carries_the_accidental tie_carries_the_accidental_within_a_bar tie_links_marked tie_links_crossing_a_barline
    tie_chains_marked tie_chains_over_two_notes tie_spans_marked slur_bound_ends_in_two_voices slur_end_moved_to_its_heads_written_box
    tie_end_moved_to_its_marks_written_box tie_spans_across_systems tie_links_crossing_a_system_break arc_across_systems_edge_pieces
    page_arc_slurs_in_file page_arc_ties_in_file tacet_bars_padded bars_with_events direction_words measure_rests_read fermatas
    two_voice_bars_written_as_flag_off dynamics notes_written_in_red_bars beam_groups_from_the_one_count notes articulations
    dot_role_articulations ornaments beams beamed_events guessed_notes pitches_altered_by_the_key rests two_voice_bars_placed_in_time
-   two_voice_bars_placed_past_a_cut_off_piece two_voice_cut_off_pieces_not_counted
+   two_voice_bars_placed_past_a_cut_off_piece two_voice_cut_off_pieces_not_counted two_voice_bars_placed_over_a_guessed_length
    two_voice_forwards_written two_voice_unison_copies_kept two_voice_unison_copies_kept_rest two_voice_unison_bars_one_note_at_a_time
    two_voice_bars two_voice_bars_from_exporter_stems notes_unison_second_voice unison_copies_written unison_copy_notes_written
    accidentals_printed ties measure_rests_sized_by_the_file_meter measure_rests_sized_by_a_carried_meter guessed_rests
@@ -97,6 +98,7 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    unread_gaps_written unread_gap_units two_voice_unison_copies_kept_note guessed_words two_voice_unison_copies_kept_chord_upper
    two_voice_unison_copies_kept_chord_lower two_voice_unison_bars_string rests_placed_in_the_silent_voice
    two_voice_unison_copies_kept_chord_whole notes_doubled_to_condensed_slot dot_role_articulations_on_a_doubled_copy
+   solid_head_words_written held_staff_words_written
    accidentals_printed_on_a_doubled_copy bars_held_out_sum notes_held_out_sum bars_held_out_sum_on_a_doubled_staff
    bars_held_out_unread_mark notes_held_out_unread_mark bars_held_out_unread_mark_on_a_doubled_staff two_voice_bars_held_out_by_unread_mark
    bars_with_a_possible_unread_mark parts divisions wedges tuplet_notes notes_in_partial_gaps
@@ -114,7 +116,8 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    notes_after_a_guessed_note_in_an_unjudged_bar
    arcs_marked_for_an_unread_note two_voice_bars_refused_a_stream_has_no_written_note unread_mates_marked
    two_voice_bars_refused_event_straddles_two_streams two_voice_bars_not_placed_the_fuller_voice_does_not_come_to_the_bar
-   two_voice_bars_not_placed_a_value_was_not_read tie_carry_undone_not_written tie_carry_within_a_bar_undone_not_written bars_marked_clef_unread bars_marked_key_unread
+   two_voice_bars_not_placed_a_value_was_not_read two_voice_bars_over_a_guessed_length_left_a_players_line_comes_out_short
+   two_voice_bars_over_a_guessed_length_left_its_copy_would_be_written_plain tie_carry_undone_not_written tie_carry_within_a_bar_undone_not_written bars_marked_clef_unread bars_marked_key_unread
    rests_duplicated_across_voices voices_placed_by_x_refused two_voice_bars_refused_a_stream_is_another_staffs_heads""")
 _s("guessed", "blue marks (GUESSED): the file carries them flagged; a guess may still be wrong", COUNT="notes rests dynamics total by_rule")
 _s("guess_guard_hits", "where a later step met a note already carrying a guess (2.412)", COUNT="hits log")
@@ -344,6 +347,15 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("page_own_hollow_heads", "refused_by_why"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("page_own_hollow_heads", "closest_refusals"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("written", "notes_after_a_guessed_note_in_an_unjudged_bar"): "2.603 r2 (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
+    ("written", "tied_bars_written_in_the_lower_voice"): "2.544 r2 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
+    ("written", "tied_bar_left_its_ties_lead_into_both_voices"): "2.544 r2 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
+    ("written", "tied_bar_notes_stem_written_as_read"): "2.544 r3 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
+    ("written", "tied_bar_notes_stem_not_read"): "2.544 r3 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
+    ("written", "tied_bar_notes_chord_stem_read_both_ways"): "2.544 r3 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
+    ("written", "tied_bar_left_two_players_on_the_tied_beat"): "2.544 r2 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
+    ("written", "tied_bar_left_a_tied_stem_read_up"): "2.544 r2 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
+    ("written", "open_arc_red_words_replaced_by_the_kept_tie"): "2.544 r2 (only with OMR_TIE_UNDER_ANOTHER_CURVE_STAYS on)",
+    ("written", "tie_kept_beside_another_curve"): "2.544 r2 (only with OMR_TIE_UNDER_ANOTHER_CURVE_STAYS on)",
     ("written", "tie_carries_the_accidental_within_a_bar"): "2.611 (unless OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR is off)",
     ("written", "tie_carry_within_a_bar_undone_not_written"): "2.611 (unless OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR is off)",
     ("written", "notes_before_the_hole_made_plain_by_column"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
@@ -356,6 +368,11 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("written", "rests_in_a_kept_bar_stay_blue"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
     ("written", "two_voice_bars_placed_past_a_cut_off_piece"): "2.633 (unless OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS is off)",
     ("written", "two_voice_cut_off_pieces_not_counted"): "2.633 (unless OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS is off)",
+    ("written", "two_voice_bars_placed_over_a_guessed_length"): "2.724 (only with OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH on)",
+    ("written", "two_voice_bars_over_a_guessed_length_left_a_players_line_comes_out_short"): "2.724 (only with OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH on)",
+    ("written", "two_voice_bars_over_a_guessed_length_left_its_copy_would_be_written_plain"): "2.724 (only with OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH on)",
+    ("written", "solid_head_words_written"): "2.736 (only with OMR_SOLID_HEAD_WRITTEN_OR_MARKED on)",
+    ("written", "held_staff_words_written"): "2.738 (c) (only with OMR_HELD_STAFF_ALWAYS_SHOWN on)",
 }
 
 

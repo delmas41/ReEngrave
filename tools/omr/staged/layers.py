@@ -1092,6 +1092,7 @@ def report_counters(report: Mapping[str, Any]) -> Dict[str, Any]:
             out["balances"][k] = v
     for k in ("notes_not_written_total", "arcs_not_written", "arcs_not_written_total", "articulations_not_written", "dot_role_not_placed",
               "wedges_not_written", "fermatas_not_written", "ornaments_not_written", "direction_words_not_written", "seen_not_written",
+              "solid_heads", "silent_exits",      # ROADMAP 2.736 / 2.738 (only with their switches on)
               "unclaimed_classes", "families"):
         if k in report:
             v = report[k]

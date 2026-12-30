@@ -48,6 +48,7 @@ def ink_read_the_place(rec: Any, sub: str) -> bool:
     where the half-note reader read it (`Q.HALF_NOTE_HEAD_PLACE` decided), where the pitch names an ink second look, or where the head-place
     row carries an ink reading that is the row's own step. A place that is only the box's (`rounded` with no ink reading, or an ink reading
     that names another step, or "no reading of this head's ink fits") is not one."""
+    from .head_place_ink import place_rows
     from .record import Q
     for q in (Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE):
         v = rec.verdict(q, sub)
@@ -58,16 +59,15 @@ def ink_read_the_place(rec: Any, sub: str) -> bool:
     pv = rec.verdict(Q.PITCH, sub)
     if pv is not None and any(t in str(pv.get("reason")) for t in _INK_PITCH_REASONS):
         return True
-    for quantity in (Q.NOTEHEAD_STAFF_POSITION_INK, Q.NOTEHEAD_STAFF_POSITION):
-        for o in rec.obs(quantity, sub):
-            d = o.get("detail") or {}
-            if d.get("head_place_refused") == "no reading of this head's ink fits":
-                return False
-            if d.get("head_place_from_ink") is not None:
+    for o in place_rows(rec.obs(Q.NOTEHEAD_STAFF_POSITION_INK, sub), rec.obs(Q.NOTEHEAD_STAFF_POSITION, sub)):
+        d = o.get("detail") or {}
+        if d.get("head_place_refused") == "no reading of this head's ink fits":
+            return False
+        if d.get("head_place_from_ink") is not None:
+            return True
+        for k in ("hole_ink_position", "ink_centre_position_float"):
+            if isinstance(d.get(k), (int, float)) and int(round(d[k])) == d.get("rounded"):
                 return True
-            for k in ("hole_ink_position", "ink_centre_position_float"):
-                if isinstance(d.get(k), (int, float)) and int(round(d[k])) == d.get("rounded"):
-                    return True
     return False
 
 

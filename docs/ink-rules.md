@@ -6,7 +6,7 @@
 
 ## Summary
 
-1. **776 rule exits** are sorted (740 declared reasons on 72 decisions, less 70 positive exits and 72 stubs, plus 45 EVALUATE/INFER/post-pass rules and 133 guard modules): **219 CONVENTION** (A), **10 ERASURE** (B), **114 DOUBLE-COUNT** (C), **199 OTHER** (D), **234 UNSURE** (U).
+1. **780 rule exits** are sorted (741 declared reasons on 72 decisions, less 70 positive exits and 72 stubs, plus 45 EVALUATE/INFER/post-pass rules and 136 guard modules): **222 CONVENTION** (A), **10 ERASURE** (B), **115 DOUBLE-COUNT** (C), **199 OTHER** (D), **234 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
@@ -162,6 +162,7 @@ Positive exits (the rule answered; not counted as rules): `adjudicate_duration`:
 | a rest stays within its staff band | A | farther outside the staff than the class is ever printed | `adjudicate_rest_is_not_a_rest` (family_precision): `rest_outside_its_staff` | 9 / 184 | 4 / 56 | 2.33 | kept |
 | whole rest judged by its own ink (OMR_WHOLE_REST_HANGS) | C | a whole rest is a block: a box whose only ink is a vertical or a curve is refused; a block-shaped stroke an arc box claims just as well is written GUESSED, never READ | `adjudicate_rest_is_not_a_rest` (family_precision): `whole_rest_ink_not_a_block`, `claim_narrowed:arc` | 0 / 0 | 0 / 1 | Sean 2026-10-29 (a displaced whole rest in a multi-voice bar is real: no staff-position band) | convention kept (A); flag OFF by default |
 | rest flush against the crop edge | U | a notehead sliced by the cell's crop edge reads as a rest | `adjudicate_rest_is_not_a_rest` (family_precision): `rest_clipped_by_crop` | 81 / 568 | 30 / 176 | no Sean ruling found; code docstring only | open: C if neighbour-staff bleed, A if only a crop edge |
+| a rest box whose own ink is a note's staccato wedge | C | a small mark with no tail at a note is that note's staccato, never a rest (switch OMR_STACCATO_WEDGE_IS_NEVER_A_REST) | `adjudicate_rest_is_not_a_rest` (family_precision): `rest_is_a_staccato_wedge` | 0 / 0 | 0 / 0 | Sean 2026-12-29 (page fact 'A rest is never as small as a staccato wedge'); ROADMAP 2.730 | new: OFF |
 | rest on a dynamic letter | C | letters read as a rest | `adjudicate_rest_is_not_a_rest` (family_precision): `rest_on_a_dynamic_letter` | 3 / 0 | 2 / 0 | Sean 2026-10-13 (2.107) | retires with 2.205 |
 | rest box on a clef, key or meter | C | no rest stands in the key slots or where the time signature stands; the claimed-area register refuses a rest on that ink | `adjudicate_rest_is_not_a_rest` (family_precision): `rest_in_a_key_signature_slot`, `rest_is_a_meter_digit`, `inside_the_meter`, `claimed_by:meter`, `claimed_by:clef`, `claimed_by:leading_column`, `claimed_by:key_signature`, `claim_narrowed:clef`, `claim_narrowed:meter`, `claim_narrowed:leading_column`, `claim_narrowed:key_signature` | 30 / 33 | 16 / 7 | Sean 2026-10-12 (page-facts s2) for the convention; 2.181 register for the mechanism | convention kept (A); the mechanism retires with 2.205 |
 
@@ -429,6 +430,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `head_place_second.py` | U | NOT YET CLASSIFIED | - | open |
 | `header_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `held_chord_ties.py` | A | the other note of a held two-note chord on one stem is tied too (pure helpers for `adjudicate_held_chord_tie` and the exporter: the switch, one stem from two strokes, a plain tie) | ROADMAP 2.672 (switch OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, OFF) | built OFF |
+| `ink_at_export.py` | A | every solid notehead standing on a stem is a written note, or the red word stands at its spot in its own part; never where a beam runs into it, never a clef's ink, never flatter than a head, never on a stub; it marks, it does not read (ROADMAP 2.736, OFF) | Sean 2026-12-29 (Later stages should not be able to just drop ink) + 2026-10-26 (all ink is accounted for one time) | kept |
 | `ink_attachment.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_owner.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_shape_layer.py` | U | NOT YET CLASSIFIED | - | open |
@@ -476,6 +478,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `provenance.py` | U | NOT YET CLASSIFIED | - | open |
 | `rest_flag.py` | U | NOT YET CLASSIFIED | - | open |
 | `rest_ink.py` | C | does a rest box's own ink run on into a notehead? (measure for the rest/head pair rule) | Sean 2026-10-16 (2.150b) | retires with 2.205 |
+| `same_side.py` | A | two notes a step apart on the same side of one stem are never both written: the middle of three is left out, a pair alone is written blue with both pitches; never opposite sides, never a third apart, never a step the head's own ink did not read | Sean 2026-12-22 ('Never 2 notes on the same side that close to each other'); ROADMAP 2.730 | new: OFF (OMR_SAME_SIDE_STEP_NEVER_BOTH) |
 | `second_hollow.py` | U | a SECOND detector at GATHER for hollow heads only | ROADMAP 2.114 | open: a second reading of the same ink |
 | `second_on_one_stem.py` | A | the two heads of a second found along one stem's ink, the higher on the right, sound together: one chord at one onset, the tie follows each head, on a wind staff the lower head is the lower voice; never two heads on the same side, never the higher on the left, never heads from two stems, never beyond the staff, never a black head (ROADMAP 2.625, OFF) | Sean 2026-10-26 (stem shares seconds which put note heads on both sides of the stem) + 2026-11-13 (higher on the right: Yes, always) + 2026-12-22 (a step apart: always opposite sides) + 2026-12-14 (winds: several notes are different voices) | kept |
 | `seen_not_written.py` | U | NOT YET CLASSIFIED | - | open |
@@ -499,6 +502,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `tie_or_slur_by_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `traced_slur_at_beats.py` | A | a curve the page reader traced that the binder wrote as no slur is written as a plain slur from the note at its left tip's beat to the note at its right tip's beat, each tip measured to the heads' own ink; never a tie's place, never a stroke that does not bend, never a piece of a longer curve, never twice on two beats (pure helpers for `export._traced_slurs_at_beats`) | ROADMAP 2.709 (flag OMR_TRACED_SLUR_WRITTEN_AT_ITS_BEATS, ON) | kept |
 | `tremolo_note.py` | A | a tremolo slash bound by ink to the note its stem grows from and written as the repeat it means (pure helpers for `adjudicate_tremolo_binding` and the exporter) | ROADMAP 2.458 (flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, OFF) | kept |
+| `wedge_not_a_rest.py` | A | a small mark with no tail standing at a note is that note's staccato, never a rest; never where the stroke ink is unread, never standing at no note | page-facts, 'A rest is never as small as a staccato wedge' (Sean 2026-12-29); ROADMAP 2.730 | new: OFF (OMR_STACCATO_WEDGE_IS_NEVER_A_REST) |
 | `word_admission.py` | U | NOT YET CLASSIFIED | - | open |
 | `word_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `word_ink_5c.py` | U | NOT YET CLASSIFIED | - | open |
