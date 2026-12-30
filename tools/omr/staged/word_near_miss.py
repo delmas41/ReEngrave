@@ -161,11 +161,7 @@ COPY_CONFIRM_MIN = ECHO_RECORD_FLOOR
 
 
 def copy_confirm_enabled() -> bool:
-    """Its own switch; and always with the words read off the untouched page (ROADMAP 2.722): that reader files a misspelling it knows no word for as unread
-    text, and another staff's word standing over it in the system is no evidence of what it says (Brahms p14 bar 281: `più p` under the Violas was given
-    the Oboes' `dim.`). A word is written there only where its letters are found on this staff's own ink."""
-    from . import page_words as _page_words
-    return os.environ.get(COPY_CONFIRM_ENV, "0").strip().lower() in ("1", "true", "yes", "on") or _page_words.enabled()
+    return os.environ.get(COPY_CONFIRM_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
 
 
 def echoes_wanted() -> bool:

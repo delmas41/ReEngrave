@@ -52,10 +52,7 @@ class T(unittest.TestCase):
     def test_flag_off_by_default(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(WN.COPY_CONFIRM_ENV, None)
-            os.environ.pop("OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE", None)
             self.assertFalse(WN.copy_confirm_enabled())
-            os.environ["OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE"] = "1"          # ROADMAP 2.722: that reader never takes another staff's word unseen
-            self.assertTrue(WN.copy_confirm_enabled())
 
     def test_reach_dynamic_words_only_when_all_words_switch_is_off(self):
         # 2.588 r4 landed `OMR_WORD_INK_ECHO_ALL_WORDS` default ON (2026-12-18); with it set to 0 the reach is dynamic words only.

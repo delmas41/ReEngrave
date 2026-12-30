@@ -38,8 +38,7 @@ def _log():
 
 
 def _decided(flag):
-    # these saved rows are the wiped-page reader's and hold no ink echoes: with ROADMAP 2.722's switch on a copied word is also asked of this staff's own ink
-    with mock.patch.dict(os.environ, {FLAG: flag, "OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE": ""}):
+    with mock.patch.dict(os.environ, {FLAG: flag}):
         return _log()
 
 

@@ -19830,8 +19830,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
 
     n_read = int(info.get("n_read") or 0)
     n_obs = 0
-    _echoed: List[Tuple[str, Any]] = []                    # ROADMAP 2.722: every read word with its echoes, and the words to file once these are weighed
-    _to_file: List[Any] = []
+    _echoed: List[Tuple[str, Any]] = []    # ROADMAP 2.722: the page's read words with their echoes (they stand before the unread boxes in `candidates`)
     _echo_state: Dict[str, Any] = {}       # ROADMAP 2.588 r3: the page's ink and staff-line rows, made once
     touched = set()
     for ci, cand in enumerate(candidates):
@@ -19867,6 +19866,12 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             # split is recoverable. ⚠️ Making it per-crop means returning the
             # per-rung readings from `read_directions`, which is a change to
             # the reader and is NOT a wiring change.
+            if _off_the_page and not info["word_there"].get(ci):
+                # ROADMAP 2.722: a box the reader misspelled where a word read on another staff of the system is found again by its own ink (2.588's echo, at its own bar)
+                # is that word, at that ink: never unread text, which would be given whatever word another staff prints at that x (Brahms p14 bar 281)
+                _there = _page_words.word_found_again(_echoed, g.at(R.Kind.STAFF).to_key(), shared["bbox_page_px"])
+                if _there is not None:
+                    info["word_there"][ci], shared["bbox_page_px"] = _there
             log.abstain(g, Q.DIRECTION_WORD, reader=READERS.PAGE_WORDS if _off_the_page else READERS.SURYA,
                         frame=FRAME_PAGE, reason=ABSTAIN.NO_READING,
                         page_n_read=n_read,
@@ -19905,6 +19910,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             # system (`word_near_miss.ink_echoes`). Recording only; ADJUDICATE (`text._ink_echo_words`) writes it, blue.
             _echoes = _word_ink_echoes(pws, page_dict, cand, d, key_of_page_staff, p, _echo_state) \
                 if _word_near_miss.echoes_wanted() else None   # the echo, and the two copies confirmed by the same ink test
+            _echoed.append((d.text, _echoes))
             reader = (READERS.TESSERACT if d.reader == "tesseract"
                       else READERS.APPLE_TEXT if d.reader == "apple"
                       else READERS.SURYA)
@@ -19947,18 +19953,9 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                 # letters are no dynamic.
                 _pw_look.held.append((info["held"][ci], _file))
                 log.abstain(g, Q.DIRECTION_WORD, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING, page_readings=[d.text], word_there=d.text, **shared)
-                _echoed.append((d.text, _echoes))
                 continue
-            if _off_the_page:
-                _echoed.append((d.text, _echoes))
-                _to_file.append(_file)
-            else:
-                _file()
+            _file()
             n_obs += 1
-    if _off_the_page:                                      # ROADMAP 2.722: one place on a staff is said to hold one word of the system, the one that fits it best
-        _page_words.only_the_best_word_there(_echoed)
-        for _f in _to_file:
-            _f()
 
     # ⚠️ EVERY CELL ENDS WITH EXACTLY ONE STATE, so `coverage()`'s `abstained`
     # dict is a partition over the page's bars rather than a selection. A bar
