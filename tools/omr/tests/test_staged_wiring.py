@@ -16,7 +16,10 @@ the log would pass with the decision reading it at the wrong scope.
 from __future__ import annotations
 
 import ast
+import pathlib
+import tempfile
 import unittest
+from unittest import mock
 
 from tools.omr.staged import adjudicate, gather, wiring
 from tools.omr.staged import record as R
@@ -203,9 +206,19 @@ def elsewhere(r):
             self.assertIn(k, keys)
 
     def test_the_replay_and_the_bench_are_instruments_not_readers(self):
+        # The case these two came from: their `<stem>.gate.json` closed `Q.DIRECTION_WORD.gate` by a substring. ROADMAP 2.655 r2 removed that key
+        # (212c027cb), so the rule is held on a key this tree writes and nothing reads: named by an instrument it stays unread, by any other file it
+        # does not.
         from tools.omr.staged import claim_order_bench, claim_order_replay
-        self.assertTrue(claim_order_bench.DERIVED_CHECK and claim_order_replay.DERIVED_CHECK)
-        self.assertIn("Q.DIRECTION_WORD.gate", {d["key"] for d in wiring.details()["unread"]})
+        for module in (claim_order_bench, claim_order_replay):
+            self.assertTrue(wiring._declares_derived_check(pathlib.Path(module.__file__)), module.__name__)
+        key = "Q.CLAIMED_AREA.twins"
+        for marker, still_unread in (("DERIVED_CHECK = True\n", True), ("", False)):
+            with tempfile.TemporaryDirectory() as tmp:
+                (pathlib.Path(tmp) / "instrument.py").write_text(marker + 'NAME = "x.twins.json"\n')
+                with mock.patch.object(wiring, "_CALLSITE_ROOTS", wiring._CALLSITE_ROOTS + (tmp,)):
+                    unread = {d["key"] for d in wiring.details()["unread"]}
+            self.assertEqual(key in unread, still_unread, repr(marker))
 
 
 class TestTheRunCorroboration(unittest.TestCase):
