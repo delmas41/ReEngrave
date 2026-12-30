@@ -5880,7 +5880,42 @@ def _tied_bars_keep_their_voice(bars: Sequence[Tuple[Optional["Cell"], Optional[
             continue
         for i in members:
             bars[i][0].written_voice = 2
+            _stems_as_read(bars[i][0], counters)
         counters["tied_bars_written_in_the_lower_voice"] = counters.get("tied_bars_written_in_the_lower_voice", 0) + len(members)
+
+
+#: ROADMAP 2.544 r3: the head's key for a stem the MusicXML writes ("up"/"down"); set only by `_stems_as_read`
+STEM_WRITTEN = "stem_written_as_read"
+_STEM_BEFORE = re.compile(r"\n([ \t]*)(<notehead[ >]|<beam |<notations>|</note>)")
+
+
+def _stems_as_read(cell: "Cell", counters: Dict[str, int]) -> None:
+    """ROADMAP 2.544 r3 (`OMR_TIED_BAR_KEEPS_ITS_VOICE`; Sibelius 2026-12-29 turned every stem down in a bar holding voice 2 alone): each note of a bar the
+    rule moved is written with its stem as it was READ from the ink (`stem_direction_read`, the decided `Q.STEM_DIRECTION`). NEVER a guess: a note whose
+    stem was not read, or a chord read both ways, gets none, counted; a whole note has no stem. NEVER any other bar."""
+    def add(key: str) -> None:
+        counters[key] = counters.get(key, 0) + 1
+    for ev in _events(cell):
+        heads = ev.get("noteheads") or ()
+        read = {h.get("stem_direction_read") for h in heads} & {"up", "down"}
+        for h in heads:
+            if h.get("duration_type") in ("whole", "breve"):
+                continue
+            if h.get("stem_direction_read") not in ("up", "down"):
+                add("tied_bar_notes_stem_not_read")
+            elif len(read) == 2:
+                add("tied_bar_notes_chord_stem_read_both_ways")
+            else:
+                h[STEM_WRITTEN] = h["stem_direction_read"]
+                add("tied_bar_notes_stem_written_as_read")
+
+
+def _with_read_stem(xml: str, stem: Optional[str]) -> str:
+    """`<stem>` in its schema place (after type/dot/accidental/time-modification, before notehead/beam/notations); unchanged for `stem` None."""
+    if stem is None:
+        return xml
+    return _STEM_BEFORE.sub(lambda m: "\n" + m.group(1) + ("  " if m.group(2) == "</note>" else "") + "<stem>%s</stem>\n" % stem
+                            + m.group(1) + m.group(2), xml, count=1)
 
 
 def _in_its_written_voice(cell: Optional["Cell"], lines: List[str]) -> List[str]:
@@ -15097,6 +15132,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 # carried to in the bar passes nothing either.
                 accidental=head.get("printed_accidental"),
                 ), counters), head.get("guess"), (note_slur_runs(ev, heads) if n == 0 and head.get("guess") else None)))))
+            out[-1] = _with_read_stem(out[-1], head.get(STEM_WRITTEN))          # ROADMAP 2.544 r3 (no key on any bar the tied-bar rule did not move)
             counters["notes"] += 1
             if head.get("unison_twin") and not doubled:
                 # ROADMAP 2.175: the second voice of a head with a stem each way; subtracted in `to_musicxml`'s balance

@@ -12993,3 +12993,26 @@ fillers); this moves the whole bar after pairing and gives LilyPond the context.
 `_a_written_curve_joins`, `_open_runs_written_as_a_kept_tie`, `lilypond._bars_in_one_context` (a one-voice bar joined to a moved one by a slur, hairpin or tie shares its
 context; no case on these pages), and the two switches. Tie and slur naming and the pitch-name refusal (2.734) are not touched.
 Scratch: `.../856574397030/scratchpad/l2544/` (`table.py`, `kinds.py`, `score.py`, `ties.py`).
+
+### Lane 2.544, round 3 (2026-12-29): a moved bar's stems are written as they were read
+
+**CAUSE.** Our MusicXML writes no `<stem>`, so a program picks the direction from the voice. The manager opened round 2's Brahms file in Sibelius: no extra
+rest, the ties ARE drawn, but every stem in a bar holding voice 2 alone points DOWN, also Horn 357's octaves, printed up.
+**PROCESS LESSON.** The .ly was right because it is told `\oneVoice`; the MusicXML had no such word. A voice change is checked in both files' readers.
+
+**THE RULE** (same switch, `OMR_TIED_BAR_KEEPS_ITS_VOICE`): in a bar the rule moved, each note is written with its stem as READ from the ink
+(`stem_direction_read`, the decided `Q.STEM_DIRECTION`). Never a guess: not read, or a chord read both ways, gets none and is counted; a whole note has none;
+never any other bar. New: `export._stems_as_read`, `_with_read_stem`; changed: `_tied_bars_keep_their_voice`, `_measure_events_xml` (one line).
+
+| page | bars | notes | stem written | not read |
+|---|---|---|---|---|
+| Brahms 5 | Flute 81, Bassoon 81, Horn 95 | 8 | 6 down | 2 |
+| Brahms 14 | Flute 264 | 4 | 4 down | 0 |
+| Brahms 19 | Horn 352-354, 356, 357, Violin 368-370 | 33 | 27 down, 6 up | 0 |
+
+The six up are Horn 357's three octaves. The two not read are Flute 81 F6 and Bassoon 81 F4: his answers list each in BOTH voices, so there is no one
+direction; a program will still choose there. Chords read both ways: 0.
+**Three measures, changed bars only.** (1) Brahms: 43 `<stem>` elements and nothing else against round 2; Litolff: nothing. Unset byte-identical (xml and .ly);
+every .ly byte-identical to round 2, so the thirteen ties are drawn as before. (2) No tiles. (3) His bars right->wrong 0, right->gone 0 on all thirteen pages; the
+scorer does not read stems.
+**NOT CHECKED:** the new file in Sibelius. Test: the real record of Horn 355-357 (`fixtures/tied_bar_stems_brahms_p19_horn_2544.json.gz`), no stem with the switch off.

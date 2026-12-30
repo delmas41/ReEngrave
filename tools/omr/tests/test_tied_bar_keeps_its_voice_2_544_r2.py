@@ -30,12 +30,12 @@ def voice_rule(monkeypatch):
     return set_
 
 
-def _notes():
-    out = SX.to_musicxml({"record": json.loads(gzip.open(FIX, "rt").read())})
+def _notes(fix=FIX):
+    out = SX.to_musicxml({"record": json.loads(gzip.open(fix, "rt").read())})
     xml = out[0] if isinstance(out, tuple) else out
     root = ET.fromstring(xml.encode() if isinstance(xml, str) else xml)
     return [dict(bar=int(m.get("number")), pitch=(n.findtext("pitch/step") or "rest") + (n.findtext("pitch/octave") or ""), type=n.findtext("type"),
-                 dots=len(n.findall("dot")), voice=n.findtext("voice"), ties=[t.get("type") for t in n.findall("tie")])
+                 dots=len(n.findall("dot")), voice=n.findtext("voice"), stem=n.findtext("stem"), order=[c.tag for c in n], ties=[t.get("type") for t in n.findall("tie")])
             for p in root.findall("part")[:1] for m in p.findall("measure") for n in m.findall("note")]
 
 
@@ -64,12 +64,50 @@ def test_the_real_case_is_one_voice_with_the_switch_on(voice_rule):
     after, lily_after = _notes(), _lily_bars()
     assert _tie_voices(after) == ({"2"}, {"2"})
     assert {n["voice"] for n in after if n["bar"] == 3} == {"2"}                   # the whole bar, never one note split off it
-    plain = lambda ns: [{k: v for k, v in n.items() if k != "voice"} for n in ns]
+    plain = lambda ns: [{k: v for k, v in n.items() if k not in ("voice", "stem", "order")} for n in ns]
     assert plain(before) == plain(after)                                           # no note, rest, value, tie or order moved
     assert [n for n in before if n["bar"] != 3] == [n for n in after if n["bar"] != 3]
     body = lily_before[2][:-len(" |")]
     assert lily_after[2] == '\\context Voice = "2" { \\oneVoice ' + body + " } |"
     assert lily_after[:2] + lily_after[3:] == lily_before[:2] + lily_before[3:]
+
+
+# --- r3: a moved bar's stems are written as read (Sibelius turned every stem down in a bar holding voice 2 alone)
+
+
+HORN_FIX = FIX.with_name("tied_bar_stems_brahms_p19_horn_2544.json.gz")
+
+
+def test_horn_357_octaves_keep_their_stems_up(voice_rule):
+    """Brahms p19 Horn, his bars 355-357 (the real record's rows, file bars 5-7): 357 is B4+F5 stems down, then three octaves E4-E5 printed stems up."""
+    voice_rule(False)
+    before = _notes(HORN_FIX)
+    assert [n for n in before if n["stem"]] == []                                  # with the switch off no stem is written: a program chooses
+    voice_rule(True)
+    after = _notes(HORN_FIX)
+    assert [(n["pitch"], n["stem"]) for n in after if n["bar"] == 7] == [("B4", "down"), ("F5", "down")] + [("E4", "up"), ("E5", "up")] * 3
+    assert {n["stem"] for n in after if n["bar"] == 6} == {"down"} and {n["voice"] for n in after if n["bar"] in (6, 7)} == {"2"}
+    assert [n for n in after if n["bar"] == 5] == [n for n in before if n["bar"] == 5]          # the bar in two voices: no stem, nothing moved
+    schema = ["chord", "pitch", "rest", "duration", "tie", "voice", "type", "dot", "accidental", "time-modification", "stem", "notehead", "beam", "notations"]
+    for n in after:
+        places = [schema.index(t) for t in n["order"]]
+        assert places == sorted(places)
+
+
+def test_a_stem_that_was_not_read_is_not_written(monkeypatch):
+    unread, down, up, whole = {}, {"stem_direction_read": "down"}, {"stem_direction_read": "up"}, {"stem_direction_read": "up", "duration_type": "whole"}
+    lone, counters = {"stem_direction_read": "up", "duration_type": "quarter"}, {}
+    monkeypatch.setattr(SX, "_events", lambda cell: [{"noteheads": [unread]}, {"noteheads": [down, up]}, {"noteheads": [whole]}, {"noteheads": [lone]}, {"rest": {}}])
+    SX._stems_as_read(None, counters)
+    assert [h.get(SX.STEM_WRITTEN) for h in (unread, down, up, whole, lone)] == [None, None, None, None, "up"]
+    assert counters == {"tied_bar_notes_stem_not_read": 1, "tied_bar_notes_chord_stem_read_both_ways": 2, "tied_bar_notes_stem_written_as_read": 1}
+
+
+def test_the_stem_stands_before_a_notehead_and_a_beam():
+    xml = "      <note>\n        <type>eighth</type>\n        <dot/>\n%s      </note>"
+    for tail in ('        <notehead filled="yes">normal</notehead>\n', '        <beam number="1">begin</beam>\n', "        <notations>\n        </notations>\n", ""):
+        assert SX._with_read_stem(xml % tail, "up") == xml % ("        <stem>up</stem>\n" + tail)
+    assert SX._with_read_stem(xml % "", None) == xml % ""
 
 
 def test_the_switches_are_off_unless_named(monkeypatch):

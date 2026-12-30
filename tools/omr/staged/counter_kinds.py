@@ -81,7 +81,7 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    page_arc_runs page_arc_runs_not_witnessed page_arc_tie_pairs_replaced arc_notes_reachable_at_a_stem
    arc_across_systems_edge_pieces_in_a_part arc_across_systems_end_inside_its_run arc_across_systems_joined_by_height
    arc_across_systems_ambiguous slur_spans_across_systems arc_across_systems_two_voices arc_across_systems_no_pickup
-   tied_bars_written_in_the_lower_voice tied_bar_left_its_ties_lead_into_both_voices tied_bar_left_a_tied_stem_read_up tied_bar_left_two_players_on_the_tied_beat tie_kept_beside_another_curve open_arc_red_words_replaced_by_the_kept_tie
+   tied_bars_written_in_the_lower_voice tied_bar_left_its_ties_lead_into_both_voices tied_bar_left_a_tied_stem_read_up tied_bar_left_two_players_on_the_tied_beat tied_bar_notes_stem_written_as_read tied_bar_notes_stem_not_read tied_bar_notes_chord_stem_read_both_ways tie_kept_beside_another_curve open_arc_red_words_replaced_by_the_kept_tie
    slur_spans_from_page_binding slur_spans_marked tie_carries_the_accidental tie_carries_the_accidental_within_a_bar tie_links_marked tie_links_crossing_a_barline
    tie_chains_marked tie_chains_over_two_notes tie_spans_marked slur_bound_ends_in_two_voices slur_end_moved_to_its_heads_written_box
    tie_end_moved_to_its_marks_written_box tie_spans_across_systems tie_links_crossing_a_system_break arc_across_systems_edge_pieces
@@ -347,6 +347,9 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("written", "notes_after_a_guessed_note_in_an_unjudged_bar"): "2.603 r2 (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("written", "tied_bars_written_in_the_lower_voice"): "2.544 r2 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
     ("written", "tied_bar_left_its_ties_lead_into_both_voices"): "2.544 r2 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
+    ("written", "tied_bar_notes_stem_written_as_read"): "2.544 r3 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
+    ("written", "tied_bar_notes_stem_not_read"): "2.544 r3 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
+    ("written", "tied_bar_notes_chord_stem_read_both_ways"): "2.544 r3 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
     ("written", "tied_bar_left_two_players_on_the_tied_beat"): "2.544 r2 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
     ("written", "tied_bar_left_a_tied_stem_read_up"): "2.544 r2 (only with OMR_TIED_BAR_KEEPS_ITS_VOICE on)",
     ("written", "open_arc_red_words_replaced_by_the_kept_tie"): "2.544 r2 (only with OMR_TIE_UNDER_ANOTHER_CURVE_STAYS on)",
