@@ -44,13 +44,19 @@ def test_unset_files_nothing_of_these_rules():
 
 # ───────────────────────────── B: one curve in pieces ─────────────────────────────
 
-@pytest.mark.parametrize("name", ["pieces_oboe_p1", "pieces_violin_p9"])
-def test_pieces_are_one_slur_from_the_first_note_to_the_last(name):
-    off, on = _runs(name, on=False), _runs(name)
+def test_pieces_are_one_slur_from_the_first_note_to_the_last():
+    off, on = _runs("pieces_oboe_p1", on=False), _runs("pieces_oboe_p1")
     assert any(e["status"] == "abstained" for e in off.values())
     assert {(e["status"], e["kind"]) for e in on.values()} == {("written", "slur")}
     assert len({(e["start"], e["stop"]) for e in on.values()}) == 1          # every piece on the same two notes: EXPORT writes one curve and nothing is dropped
     assert all(e["ink_judged_guessed"]["rule"] == W.RULE_PIECES for e in on.values())
+
+
+def test_pieces_of_a_written_tie_go_with_it_and_never_overturn_it(monkeypatch):
+    """Litolff p9 Violin bars 280-281: a flaw in the print breaks his tie in three; one piece is written as the tie. The first build made one slur of them from the note before."""
+    off, on = _runs("pieces_violin_p9", on=False), _runs("pieces_violin_p9")
+    assert [k for k, e in off.items() if e["status"] == "written" and e["kind"] == "tie"] == [85] and on[85] == off[85]
+    assert {(e["kind"], e["start"], e["stop"]) for e in on.values()} == {("tie", off[85]["start"], off[85]["stop"])}
 
 
 def test_pieces_never_where_they_meet_in_a_corner(monkeypatch):

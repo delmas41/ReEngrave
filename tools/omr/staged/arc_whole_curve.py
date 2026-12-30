@@ -322,11 +322,25 @@ def join_pieces(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[A
             continue
         whole = dict(a, tips=[a["tips"][0], b["tips"][1]], own=a["own"] | b["own"])
         whole["columns"] = P.columns(a["home"], whole["own"], a["sp"])
-        ends = []
+        ends, named = [], []
         for s, c, side in ((0, a, "left"), (1, b, "right")):
             j_, _how = end_by_tip(whole["columns"], whole["tips"][s][0], s == 1, [False] * len(whole["columns"]), a["sp"])
+            named.append(j_)
             e = c["entry"]
             ends.append(j_ if j_ is not None else P.col_of(whole, e.get("start" if s == 0 else "stop") or (e.get(side) or {}).get("head")))
+        tie = next((q["entry"] for q in [cs[k] for k in firsts] + [b] if q["status"] == "written" and q["kind"] == "tie"), None)
+        if tie is not None:
+            # a piece already written as a tie stands, and the other pieces of its curve go with it -- never where the ink's own tip stands over another note than the tie's
+            at = [P.col_of(whole, tie.get(k)) for k in ("start", "stop")]
+            other = any(n is not None and n != t for n, t in zip(named, at))
+            for q in [cs[k] for k in firsts] + [b]:
+                if q["status"] == "written":
+                    continue
+                if other:
+                    q["entry"][PIECES_KEY] = {"refused": "the_other_piece_is_a_written_tie_of_other_notes", "candidates": [tie.get("row")], "margin": v["margin"]}
+                else:
+                    P.write(q["entry"], "tie", str(tie["start"]), str(tie["stop"]), RULE_PIECES, PIECES_KEY, {"with": tie.get("row"), "gap": v["gap"], "turn": v["turn"], "margin": v["margin"]})
+            continue
         if None in ends or ends[0] >= ends[1]:
             for q in (a, b):
                 if q["status"] != "written":
@@ -335,12 +349,8 @@ def join_pieces(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[A
         ca, cb = whole["columns"][ends[0]], whole["columns"][ends[1]]
         same = one_pitch(ca["heads"], cb["heads"]) if ends[1] - ends[0] == 1 else False
         if same is not False:
-            # a tie's place: one piece may already BE that tie, whole -- then the other piece is its tail; otherwise the pieces stay as they were read
-            tie = next((q["entry"] for q in (a, b) if q["status"] == "written" and q["kind"] == "tie" and [P.col_of(whole, q["entry"].get(k)) for k in ("start", "stop")] == ends), None)
-            for q in [cs[k] for k in firsts] + [b]:
-                if tie is not None and q["entry"] is not tie and q["status"] != "written":
-                    P.write(q["entry"], "tie", str(tie["start"]), str(tie["stop"]), RULE_PIECES, PIECES_KEY, {"with": tie.get("row"), "gap": v["gap"], "turn": v["turn"], "margin": v["margin"]})
-                elif tie is None and q["status"] != "written":
+            for q in [cs[k] for k in firsts] + [b]:          # a tie's place: the pieces stay as they were read
+                if q["status"] != "written":
                     q["entry"][PIECES_KEY] = {"refused": "it_would_join_two_neighbours_of_one_pitch" if same else UNREAD_PITCH, "candidates": ["tie", "slur"], "margin": v["margin"]}
             continue
         start, stop = P.head_at(whole, ends[0], a["entry"], "left"), P.head_at(whole, ends[1], b["entry"], "right")
