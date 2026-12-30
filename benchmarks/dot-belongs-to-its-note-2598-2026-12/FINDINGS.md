@@ -140,3 +140,5 @@ Judged right -> wrong 0; invented 0.
 **Gathers used** (newest that decides a meter): Brahms p0/1 and p0/14/19 lane 2.737 (12-30, p19 with and without `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`); Brahms p4 p5 p8 p25 and Litolff p5 p7 p8 p9 the 12-26 night case-book gathers (older than the GATHER readers landed since); Litolff p1-3 lane 2.726 (12-30). Not checked: most of Brahms p8 (on the 12-26 gather 44 of its cells have no decided meter; only 9 non-empty cells were testable); no page read.
 
 Tests: `tools/omr/tests/test_staged_dot_other_parts_print_2_745.py` (14).
+
+Controls (re-decided Brahms p0/14/19 with `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK=1`). Switch unset: MusicXML and LilyPond byte-identical to origin/main. Switch ON: only the Clarinet bar changes -- the Bb5 is written dotted, blue; the bar adds up, so its red mark, the second voice and the two guessed-onset flags go, and the C#5 eighth returns as a chord with the A5. `staged.check` open=255, unset and ON.
