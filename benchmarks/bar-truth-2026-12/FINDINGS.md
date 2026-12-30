@@ -731,3 +731,9 @@ was taken from the print, it is labelled OURS.
 
 A compare by place of the four rebuilt pages and the carry against the tree before: those nine bars and the one
 carried bar, nothing else.
+
+### Brahms p19 complete: tiles 254-271 answered (2026-12-29)
+
+Sheet 25 (batch 7, rest bars): all eighteen good (*"254 through 271 are all good"*). Page 19 has all 271 bars
+judged. Bar truth now holds 13 whole pages: Brahms 1, 4, 5, 14, 19 and 25, and Litolff 2, 3, 4, 6, 8, 9 and 10
+(pocket edition, carried to full size).
