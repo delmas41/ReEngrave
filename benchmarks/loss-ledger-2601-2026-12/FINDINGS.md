@@ -12699,3 +12699,38 @@ and the bar then fills exactly, place the players and write the copy blue. ANSWE
 **Left blue:** Brahms p1 0/0/3 and 0/0/4 (a slur through the flag), p4 1/9/3 and p5 0/11/3 (letters at the tip), p4 1/11/4 (named a slash); Litolff p7 1/3/14 and
 p8 1/8/11/5 (the flag is broken from its root); the upstream ones. For the loss ledger, not a refusal: Brahms p4 1/13/8/1 Contrabass F2, his eighth,
 is written a plain sixteenth: the beam reader reads two levels in a slur that crosses the flag.
+
+---
+
+## PROBE EB (ROADMAP 2.732): the ties we lose (2026-12-29, read-only, STAGED)
+
+### Part 0 -- is a lost tie a lost note?
+
+Files: the 12-29 recount's exported files (12 pages; ROADMAP 2.731's read had only just started). Truth: main 2fd179330 -- newer than the
+recount's own (Brahms p19 is now whole, nine marks corrected), so the ledger was run again on the same files: 38 ties of his lost as a first
+loss, not 33. (The recount's "34" held one tie WE write and he does not have: Horn 481.) Matched by place, by the ledger's own `root` and
+`hangs_on`; both ends of every tie were looked up, pitch, place and length. No crop was needed to sort a row.
+
+| his ties, both ends loaded | Brahms | Litolff | both |
+|---|---|---|---|
+| all | 511 | 433 | 944 |
+| (a) written right | 460 | 389 | 849 |
+| **lost** | **51** | **44** | **95** |
+| (b) lost, both notes written right | 18 | 12 | 30 |
+| (c) lost, a note of the two wrong in pitch | 15 | 18 | 33 |
+| (d) lost, a note of the two not written | 4 | 11 | 15 |
+| (e) lost, a note at a wrong beat, or an extra head at one end | 9 | 2 | 11 |
+| (f) lost where the line breaks (both ends loaded, both notes right) | 5 | 1 | 6 |
+| **(c)+(d)+(e), share of the lost** | **28 of 51, 55%** | **31 of 44, 70%** | **59 of 95, 62%** |
+
+Set apart, in no count above: 24 ties (Brahms 20, Litolff 4) that leave the last bar of a page whose next page was not in the read. Litolff
+p5 has only an older file (12-28 tree): 52 ties, 45 right, 7 lost (4 a note wrong or missing, 2 at a line break, 1 with both notes right).
+
+(g) Ties WE write in his bars that are not his: 19 (Brahms 14, Litolff 5) of 868 written. 17 of the 19 are his own tie, on a note we
+wrote at a wrong pitch or a wrong beat, or on a second copy of the head (Flutes 52): the curve was read and joined, the note was wrong.
+The two left: Horn 481 Bb4 (a real extra) and Violin 356 Ab4 (the tie sits on the Ab4 before the one we did not write).
+
+**His guess is right for most of them:** about six lost ties in ten have a note that is wrong, missing or misplaced (Litolff seven in ten).
+Three in ten have both notes right and are the tie's own loss; the rest stand at a line break.
+The two (e) rows of Litolff (Flutes 52, a head written twice; Timpani 251, an extra D2) were first losses in the ledger, which does not hang
+a tie on an extra head.
