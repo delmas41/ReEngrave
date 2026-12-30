@@ -12789,14 +12789,19 @@ Litolff 3 and Brahms 4 (the same gather decided and exported on both trees), and
 **Not proved.** Four "look at beat 1" words on Brahms p19 stand in bars that are not in the truth, so they are unchecked. The whole fast tier (one run, at the shared landing). A page GATHERED with this lane and 2.714 together (only 2.714's gathers decided again). Rules 1, 3 and 6 rest on one bar each, so their nevers are tested more than their reach; rule 5 adds nothing on his
 13 pages; the convention behind rule 3 is ours (`small_rules.py`). Files, on this machine only: `/private/tmp/claude-501/s/939606582134/scratchpad/l2721/` (`rec/` real reads ON; `rout/unset`, `rout/on`, `tog/unset`, `tog/on` the two files of each read; `fin.sh`, `pagediff.py`).
 
-## LANDING RUN 20 (2026-12-29): 2.721 ON by default (branch `land-run-20`)
+## LANDING RUN 20 (2026-12-29): STOPPED at the fast tier, 2.721 not landed (branch `land-run-20`)
 
 Sean, asked "land now on its own, or together with the small builds": **"Now"** (16:06, to the manager session then). `OMR_SMALL_PRINT_RULES` is ON
 by default, deny-list (`0/false/no/off` turns every rule off; a comma list of rule names still runs only those). No extra page read (6.9): the lane
 changes ADJUDICATE and EXPORT only, and its real reads with the first page loaded and 2.714's saved gathers decided again already show
 right->wrong 0. The files compared below are the lane's, made before the flip with the switch unset against ON; nothing was measured anew.
 
-**Gate on the merged tree.** Fast tier GATE_TIER. `staged.check` 255 open (main 255). `docindex --check` 0/0/0. Data-flow page current. Lane test
+**Gate on the merged tree: FAILED.** Fast tier 5 failed, 16,660 passed, 16 skipped, 6 xfailed (53m34s on a loaded machine). The five, all from this lane:
+(1) three of `test_letter_molds_2710.py::test_the_file_says_what_a_guessed_word_was_read_from`, switch ON and OFF alike:
+`export._words_of_the_staff_below` calls `rec.verdicts_of` whatever the switch says, and the test's stand-in record has no such method;
+(2) `test_staged_duration.py::TestADottedRestIsDotted` `test_a_dotted_rest_is_one_and_a_half` and
+`test_ONE_dot_cannot_be_taken_by_BOTH_a_rest_and_a_note`, ON only (both pass at 0): rule `rest_dot` writes the rest without the dot these read.
+The lane ran its touched, registry and flag tests, which did not include these two files. Nothing was changed to get past them. `staged.check` 255 open (main 255). `docindex --check` 0/0/0. Data-flow page current. Lane test
 set (with the arc-ink controls) 89 passed with the switch unset and 89 with it at 0; registry and flag tests 111 passed.
 
 **Three tests that were pinned to the switch off.** `test_resting_players_whole_bar_2_627`: "off, the rest's own claim is read as another mark's
