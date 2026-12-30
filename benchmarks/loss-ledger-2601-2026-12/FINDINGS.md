@@ -12964,3 +12964,44 @@ already-boxed: box. Pitch of a rule 2 head: the ink's place. Value, owner: untou
 
 **Not checked.** No page read. Whether the four GATHER heads pass every later test and are written plain, blue or red; whether the flag or rest whose box lay
 over them still reads as before; the exported file; judged right->wrong; pages outside the twelve.
+
+### Rule 3 (2026-12-29): the head's height from its own page, a broken stem, fill unread; the natural's twin not built
+
+**Cause.** Three notes (Viola 370, Trumpet 278, Viola 288) each have a solid head on a real stem and a weak box pointing at it; one later test could not say, and
+"cannot tell" was filed as no head: two on the slit through the head (open or full), one on a break of a few rows in the stem.
+**Process lesson.** Name the look that owns the note before building. Viola 288 was built into the lone look first: 0 gained, 1 invented (a brace at Brahms p14). Its stem
+already carries the C3, so it is the chord look's; moved there it is read.
+
+**Supersedes the figures above** where they differ: every head count here is from one later code state. Off -> on, heads read by the two looks, twelve pages, gone 0 in every arm:
+
+| arm | heads | added over off |
+|---|---|---|
+| off | 114 | every head and every refusal of the record given back |
+| rules 1 + 2 | 118 | Violin II 356, Clarinet 352, Horn 32, Viola 367 (as before, now with the page's own height) |
+| + 3a broken stem (alone: 116) | 120 | Viola 288 Eb3 (Litolff p9); Clarinet 84 D5 (Litolff p3: read today by the later ring look, here one look earlier) |
+| + 3c fill (alone: 115) | 120 | Trumpet 278 C5 (Litolff p9), Viola 370 B3 (Brahms p19; needs rule 1) |
+| all | 122 | the eight above: seven notes unwritten today and one read earlier; not a note: 0 |
+
+**3c, `OMR_SOLID_HEAD_ON_ITS_STEM_IS_FILLED` (built OFF).** Where the slit cannot say open or full, a head whose own ink is solid beside a stem is full. NEVER an open head. Both
+ways: of 5 refusals `fill_unread`, 3 pass (two notes) and 2 do not; of 1,497 boxed half notes 9 pass, all black heads by our look.
+**Trumpet 278 traced:** cell `9/0/5/4` is the Trumpet's bar 278 in his truth, `C4+C5/4 r/4`; the head at 2097,1839 is the C5 in the third space, the C4 is boxed.
+
+**3a, `OMR_STEM_BROKEN_BY_A_HAIR_IS_ONE_STEM` (built OFF).** The stem joining a chord's two heads may be broken by a gap no taller than its staff's own lines are thick. NEVER onto a
+speck, never where an unbroken stroke already joins them. The gap is the page's measure; that it is one line's thickness is ours. Of 5,639 stems of written notes 4,866 would not
+change under a 0.2-space bridge and 1 would grow past a stem's length; the chord look asks only where no stroke was found.
+
+**3b, the natural's twin: counted, NOT built.** Of the strokes the early finder drops as a twin, 284 real stems end in a solid head and all 284 heads are boxed already. The others:
+Viola 367 (rule 2 reads it) and three treble clefs. A dry run with the dropped strokes put back read one head more over rules 1 + 2, at Bassoon 263, on the A line where his truth has
+B natural: a wrong note. Bassoon 263 is one box over two fused heads, not a twin.
+
+**The height floor.** The fixed 0.95 space is gone from GATHER: a head is at least nine tenths as tall as the middle black head of its own page (measured by ink; under 30 heads =
+cannot tell, nothing freed). Per page the floor is 0.96-1.03 spaces. Against the page's middle head, what fooled the old test stands at 0.86 or less, the found heads at 1.03-1.24,
+Horn 8 at 0.945. The size is the page's own; **the nine tenths is still our cut on twelve pages of two scores, so it may only NARROW (CLAUDE.md 4.7)**. A low percentile of the page's
+heads was tried and fails on Litolff (p1's own fifth percentile is 0.79, below its fooled 0.88). Therefore a head read only because rule 1 set a box aside is now written GUESSED
+(blue), at GATHER's looks and at ADJUDICATE; rule 2's and 3's heads are the chord rescue's own, guessed already. ADJUDICATE's own test (Horn 8) still uses the fixed 0.75 on filed rows.
+
+**Brahms p1 decided again** (rule 1 off against on, this code): the same 9 verdicts differ, all Horn 8's bar; the C4 is now narrowed (blue), with its eighth, tie and hairpin.
+**Tests:** the symbol's set 1,143 pass unset and 1,143 with all four switches on; `staged.check` 255 both ways.
+**ED's eight now:** reached Horn 8, Clarinet 352, Violin II 356, Viola 367, Viola 370; not Bassoon 89, Cello 274, Litolff p9 at 3608,6437 (reasons above).
+**Not checked:** no page read; whether the seven pass every later test, their colour, value and owner in the file; judged right->wrong; pages outside the twelve.
+
