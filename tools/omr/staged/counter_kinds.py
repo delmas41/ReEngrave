@@ -98,6 +98,7 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    unread_gaps_written unread_gap_units two_voice_unison_copies_kept_note guessed_words two_voice_unison_copies_kept_chord_upper
    two_voice_unison_copies_kept_chord_lower two_voice_unison_bars_string rests_placed_in_the_silent_voice
    two_voice_unison_copies_kept_chord_whole notes_doubled_to_condensed_slot dot_role_articulations_on_a_doubled_copy
+   solid_head_words_written held_staff_words_written
    accidentals_printed_on_a_doubled_copy bars_held_out_sum notes_held_out_sum bars_held_out_sum_on_a_doubled_staff
    bars_held_out_unread_mark notes_held_out_unread_mark bars_held_out_unread_mark_on_a_doubled_staff two_voice_bars_held_out_by_unread_mark
    bars_with_a_possible_unread_mark parts divisions wedges tuplet_notes notes_in_partial_gaps
@@ -370,6 +371,8 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("written", "two_voice_bars_placed_over_a_guessed_length"): "2.724 (only with OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH on)",
     ("written", "two_voice_bars_over_a_guessed_length_left_a_players_line_comes_out_short"): "2.724 (only with OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH on)",
     ("written", "two_voice_bars_over_a_guessed_length_left_its_copy_would_be_written_plain"): "2.724 (only with OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH on)",
+    ("written", "solid_head_words_written"): "2.736 (only with OMR_SOLID_HEAD_WRITTEN_OR_MARKED on)",
+    ("written", "held_staff_words_written"): "2.738 (c) (only with OMR_HELD_STAFF_ALWAYS_SHOWN on)",
 }
 
 
