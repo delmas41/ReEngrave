@@ -12857,3 +12857,101 @@ and no other rule changes a bar on Litolff p8. So from the first table above (re
 466 -> 463 gone; red words on p8 stay 11. The four whole rests, Horn 22 `pp` and the "a 2" do not move. In the second table (2.714's gathers decided
 again) Trumpet 250 also leaves the notes row, but the per-kind totals are summed over six Litolff pages and were not recorded by rule: how much of
 them was `rest_dot`'s cannot be told from what is recorded. Gate counts are in the landing commit message.
+
+## PROBE EC (ROADMAP 2.733; filed 2026-12-29) -- NOTEHEADS BOXED AND THEN REFUSED OR LOST: 110 OF THE 155 ROWS ARE STAVES HELD OUT UNNAMED, 18 MORE COME RIGHT WITH THE FIRST PAGE LOADED, 27 STAND; OF THOSE THE LARGEST LIKENESS IS A HEAD OUR SECOND LOOK FOUND AND REFUSED, TELLING NOBODY
+
+Read-only, STAGED, nothing built, no gather, no page read. Scripts and tiles: `/private/tmp/claude-501/s/856574397030/scratchpad/probeEC/`. Rows: the 12-29
+recount (`recount-1229/rows_tagged.json`). "Replay" = the 12-26 gathers decided again with the header page (`r2714b/rp`); it lacks later GATHER readers.
+Labels taken from looking at a crop are OURS. `claim_readout ink` failed on the Litolff p3 record (no cell map); claims were read from the rows.
+
+**CAUSE.** Where the detector scores a head under its 0.25 cut, a second look (`yolo_rescue_stem_head`, GATHER) goes to the spot, asks for a found stem, a free
+patch of ink and a clear fill, and refuses when any of those three OTHER readings failed. The refusal is an abstention row with no subject, so no later stage
+and no red mark can act on it. **PROCESS LESSON.** "Never boxed" and "no reason filed" are the ledger's words, not facts about the page: the first hid a refusal on
+file in 9 of Sean's ten tiles, the second hid a named, counted hold on 84 of 85 rows (`loss_ledger` reads only the bar's red reason, never EXPORT's drop counter:
+2.580 found the same slip on 12-17).
+
+### Part 0: with the first page loaded
+Replay, judged on pitch and length: p7 44 rows -> 43 right, 1 wrong (Violin II 224, A3 written B3); p8 14 -> 14; p9 51 -> 51. Still lost 0. NOT confirmed on
+2.731's read, which was stopped 12-29 18:59 with no output.
+
+### Part 1: what was tried on "a head that is there and not written"
+| attempt | what it tried | measured | fate | left open |
+|---|---|---|---|---|
+| 2.55 (10-01) | look again at 0.10 in a bar with no head or rest | no count in its row | ON | a box over a tied pair is one head |
+| 2.179 (10-20) | a stem with no head: look at its end at 0.05 | Litolff notes 2,703 -> 2,811; Brahms +12 | ON | needs a found stem |
+| 2.212 (10-27) | join twin boxes on one head | 0 right->wrong, no pitch change | PARKED by Sean | - |
+| 2.267 (11-04) | why a chord's other head has no box | 14 of 14 have a candidate under the cut | measured | - |
+| 2.268 (11-04) | rescue that candidate on the stem of a boxed head | 14 heads; Sean's tiles 12 of 12 | ON | black Brahms chords barely reached: no stem through a boxed head |
+| 2.404 (12-08) | ink that is not a note claims first | - | ON | a false claim takes a real head |
+| 2.438, 2.444 (12-12) | a hollow head by its ring at a stem's end; a chord's other rings | Litolff 89 of 92 rings are heads; +29 halves | ON | worn or touching rings |
+| 2.441 (12-12) | two heads a step apart are not copies | Litolff p4/9/14 +7 | ON | - |
+| 2.461 / 2.469 (12-14) | the half-seen chord note at its step | first +16, half wrong; mended | ON | refusals record no margin |
+| 2.523 (12-14) | trace: chord members left out | 11 of 24 still out | STOPPED: no cause reaches 8 | - |
+| 2.571, 2.573 (12-16) | the second ring touching a read one | finds 0 of the lost | DEAD (diagnosis did not hold) | - |
+| 2.574 (12-16) | a worn hollow head read loosely by slit + 0.05 candidate | micro test failed | NOT BUILT | retrain or park, put to Sean |
+| 2.578, 2.582 (12-17) | are real heads thrown out as copies? | 53 of 69 true copies, 5 real notes | NOT BUILT (head counter wrong on 17 of 82) | - |
+| 2.580 (12-17) | heads kept and not written | all 14 had a named reason | premise false | the same slip came back in this recount |
+| 2.584 (12-17) | two heads as one shape | 20 of 89 right thirds moved | CLOSED, "no seventh" | - |
+| 2.603, 2.610, 2.614 (12-19..22) | a hollow head like this page's own; along its stem | 2.614's proof: 41 of 42, right changed 0 | all three ON | hollow heads only |
+| 2.682 Probe DJ (12-26) | 26 unwritten notes traced | chord mates; refused heads leave no mark | no lane | "never boxed" four not looked at |
+| 2.684b, 2.688 (12-27) | a refused head leaves a mark; a refusal measures one head's ink | reads 5, changes 0 | ON | works on boxed heads only; Bassoons 78, Viola 294, touching signs |
+| 2.673 Probe DF (15 rounds, 12-25..26) | chord heads by line and hole | rule reads 8, changes 0, invents 0 | NOT BUILT, the build put to Sean 12-26 | far chord heads only |
+| 2.706, 2.707 (12-27..28) | letters never notes; text claims its ink | - | 2.707 ON | the false "f" on Brahms Horn 8 stands |
+| 2.712 (12-28) | two players on one staff | - | DROPPED by Sean | - |
+| 2.720 (12-29) | a note and a sign that touch share ink | reads 4, changes 0 | SAVED for the next lane in that code | Violin 95, Viola 295 |
+
+Growing or shrinking: the 12-28 recount has cause C06 on Litolff at 12+19 (was 13+20) and C05 at 7+8 (same). The jump to 127 on 12-29 is the 109 held-out rows.
+2.182a, 2.346, 2.600, 2.625, 2.627, 2.633, 2.636, 2.687 and 2.724 touch these bars but are not attempts on this loss. 2.721 landed 12-29 (whole rests). `data-flow --gaps` was
+generated and not read through.
+
+**(a) SETTLED by Sean.** Head first, stem second, beam or flag third (10-16). A stem always sticks out past its notes at one end (12-29). A hollow head stands on one side of
+its stem, a slash on both (12-23, 12-27). Two notes a step apart are on opposite sides of the stem (12-22). Touching stacked heads are a third apart (12-23). Boxes identify, the ink is
+read (12-16). Where a word or dynamic runs into a head, the touching ink is the note's (12-02). A note and a sign share the ink where they touch (12-28). A flat never carries
+a head (12-02). Nothing boxed or seen is dropped (12-24). An older wrong uncovered does not hold a lane (12-23).
+**(b) DEAD.** Counting heads by a waist, as one shape, or by touching rings (2.573, 2.582, 2.584: right pairs break). A looser twin rule (2.523: 5 pass, 1 real). Lowering the
+cut page-wide (2.461's never). NEW: a red mark at every refused second look (below).
+**(c) NEVER TRIED or stopped short.** The page's own stroke list as a witness for a SOLID head with no box (every try on ink alone was for hollow heads). A refused second
+look asked again after the other marks are settled. The spot word of a note given to another staff standing in the OWNER's part.
+
+### Part 2: all 155 rows (C06 127 + C05 28)
+| | Litolff | Brahms | all |
+|---|---|---|---|
+| staff held out unnamed: the test's limit | 110 | 0 | 110 |
+| comes right in the replay with the header page | 13 | 5 | 18 |
+| stands | 15 | 12 | 27 |
+
+The 18: 14 are a two-player bar where the other player's whole rest is written 4 beats for lack of a meter and pushes his note (Litolff 12, Brahms Horn 66, 67); Horn 68; Horns 59 and Viola 79 (a dot
+left open, settled by the meter); Contrabass 88. Why Litolff 120 and Brahms 7: 109 of the 120 are the held-out staves.
+
+**The "85, no reason filed": 84 are held-out staves, 1 is Brahms Horn 78.** EXPORT drops the 84 at `export.py:3518` `_drop("staff_not_identified")`, a named, counted hold Sean asked for
+(09-17 "hold out - I want truth"): correct, not a breach of [3.3]. ONE breach of [4.2]: `_held_out_marked` marks a part that lacks a staff on that system; where no part lacks one the
+hold is only listed (`systems_no_part_marked`). The 14 rows of Litolff p8 are hidden that way (read from the code; not traced in the p8 log).
+
+**The 27 by first cause.**
+| first cause | L | B | marks |
+|---|---|---|---|
+| 1. The second look had a weak head at the spot and refused it: held by another mark's box (Horns 32 natural 0.27, Flute 109 fermata, Bassoon 102 ff, Clarinet 352 flag); fill unread (Trumpet 278); no stem found (Viola 288); one box over two heads (Oboe 102) | 6 | 1 | 6 silent, 1 red |
+| 2. The head IS written, on the wrong beat, because another mark of the bar was lost or false: heads claimed as a sign (Violin 95, Viola 295 twice), an unboxed Eb5 (Oboe 111), a rest boxed as a sharp (Violin I 25), a chord mate placed a line off (Flute 250), a wedge written as a rest (Cello 92), an eighth written as a quarter (Cello 485) | 6 | 2 | 7 silent, 1 red |
+| 3. Boxed, then refused by ADJUDICATE: `claimed_by:page_claim` (Horn 8), `too_narrow` (Viola 480), `stem_end_ink_disagrees` (Bassoon 89), `tremolo_slash_crosses_stem` (Viola 89), `head_cut_piece` (Bassoons 78, Trumpet 103); left open `stem_end_ink_only` (Viola 294) | 3 | 4 | 2 silent, 5 red |
+| 4. Given to its right staff and not written there (Horn 78 `relocation_value_disagrees_with_its_chord`; Violin 96, whose own staff holds only a cut-off piece of it); the red word stands in the NEIGHBOUR's part | 0 | 2 | silent in his part |
+| 5. Its dot left its length open (Violin 274, Violin 489) | 0 | 2 | red |
+| 6. One box over a hollow third, no second candidate filed (Flute 490) | 0 | 1 | silent |
+
+"Given to another staff" (11): 8 are held-out staves. The other 3 (Violin 95, Oboe 111, Viola 295) are given to HIS OWN staff, rightly, and are written there: cause 2, not an owner fault. The C05 "boxed as a rest" rows
+are mostly real rests beside the note, not a head read as a rest.
+RIGHT side. Solid head-sized marks on a stem, from the page's stroke list, 12 pages: 5,200; a head box covers 5,190; written 5,126. Boxed and not written: 51 on held-out staves, 13 elsewhere (Brahms 12, Litolff 1).
+Cause 4, in the replays: 15 notes dropped on the way to another staff; 3 are his lost notes (Horn 8, Horn 78, Violin 96), and all 3 words stand in the neighbour's part; the other 12 words mark nothing he is missing.
+No slip in his bars was found.
+
+### Part 3
+**Candidate A: a solid notehead on a stem with no head box is a note.**
+(1) Situation, by the page's stroke list (ink): a separate solid mark 1.1-1.95 by 0.75-1.25 spaces, fill 0.65 or more, touching a stroke of 2 spaces or more, no head box on it: 10 places. Lost: Brahms 4 (p19 Clarinet 352, Violin II 356, Viola 367, Viola B3 in system 2),
+Litolff 3 (p3 Bassoon 110, p9 Trumpet 278, Viola 288). Not a note: 3 beam pieces (Brahms p4, p5, p19). Right: 5,126 of the same marks are boxed and written; the rule does not touch them.
+(2) The rule (OURS): a solid mark the size of a notehead, touching a stem, is a note on the line or space where it stands. Never where a beam runs into it.
+(3) Dry run outside the pipeline: reads 7, right line or space 7 of 7, changes 0 right, invents 0. Looser sizes: 8 (adds Horns 32) and 1 false; the loosest: 9 and 27 false (rest heads, the bowl of a p). Stricter: 6 and 0.
+LIMITS: sizes and the "never" were set after seeing these cases, on the pages that score them; length, accidental and beat were not run through the stages; only 3 of the 7 are rows of this recount's C05/C06 (the others sit under other causes). It is a candidate, X = 7, NOT a proven lane: it wants pages it has not seen.
+**Candidate B: a red mark at every refused second look: NO LANE.** 2,208 places with no head box (Brahms 2,016, Litolff 192); 35 stand at a height where his bar has a note we lack or have wrong (Brahms 29, Litolff 6). The candidate's score does not separate.
+**Candidate C: the word, or the note, in the owner's part: X = 3, Brahms only.** Too small alone; for the next lane in `_file_dropped_heads`.
+Causes 2, 3, 5, 6: no lane; no one ink situation (cause 3 is six different tests; 2.720 already holds three rows of cause 2).
+
+**NOT CHECKED.** 2.731's read; causes on Brahms p14 with a header page; whether a red mark alone would redden bars now right; the two-way count of each ADJUDICATE test (2.688 has it on older gathers); any page outside the twelve (Litolff 1 2 3 7 8 9, Brahms 1 4 5 14 19 25; Litolff p5 was not in the saved reads); whether 2.724 or 2.721 moves a row.
