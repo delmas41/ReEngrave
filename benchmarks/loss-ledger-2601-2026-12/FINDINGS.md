@@ -12799,7 +12799,7 @@ Row 50 (Bassoon 111) goes with the meter but its pitch stays wrong: a head read 
 **CANDIDATE 2: A STACCATO WEDGE IS NEVER A REST. It clears the gate. Brahms only.**
 1. *Situation:* an eighth rest written from a mark whose box is under a staff space tall: Brahms 13, of them 4 wedges (Cello 92, Contrabass 88, Horn 357, Oboe 358) and 9 real rests boxed at the knob; Litolff 0 of 81.
 2. *Rule (ours, not put to Sean):* "An eighth rest has a tail that runs down about two spaces. A small wedge standing by itself over a note, with no tail, is that note's staccato. Never judged by the box: a real rest is often boxed only at its knob."
-3. *Dry run by ink height:* wedges 0.45 to 0.62 of a space, the 9 knob-boxed rests 1.3 or more; takes 4, changes 0 of 1,300 right rests, invents 0. Both tests are needed (small box AND short ink): ink height alone also drops 4 real rests the staff-line cut broke.
+3. *Dry run by ink height:* wedges 0.45 to 0.62 of a space, the 9 knob-boxed rests 1.3 or more; takes 4, changes 0 of 1,300 right rests, invents 0. Both tests are needed (small box AND short ink): ink height alone also drops 3 real rests the staff-line cut broke.
 **Size: 4 false rests, with 6 rows in Cello 92 and Contrabass 88 and about 9 in Horn 357 hanging on them.** One publisher, four cases: a thin proof.
 
 **FAILED: a black head no stem touches is not a note.** 21 such heads written; 3 false (the letter in Viola 274, the two on the sharp), 18 right. Refusing or bluing them costs more than it finds. No lane; the letters still wait for the words to be read.
