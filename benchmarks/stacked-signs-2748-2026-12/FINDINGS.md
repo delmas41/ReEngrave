@@ -39,7 +39,7 @@ For each head of a chord, at its own height, on the 600-dpi page with the staff 
 4. A flat needs a real bowl and no tail: reads 13 (1 wrong), changes 0, invents 2.
 5. A flat's bowl falls away at the right: reads 13, wrong 0, changes 0, invents 1.
    Held-out checks of round 5 as it stood:
-   - Brahms p25 (his truth; none of the 18 there): 122 right signs read, 18 silent, 0 changed, 0 invented.
+   - Brahms p25 (his truth; none of the 18 there): 122 right signs read, 19 silent, 0 changed, 0 invented.
    - Five pages he has not answered (Litolff 4, 6; Brahms 3, 13, 18), our own heads, judged by OUR look at the print: 18 disagreements with today, 15 the reader right, **3 the reader wrong**: a clean natural read as a sharp on a chord, two eighth rests read as flats (one on a chord).
 6. A sharp's or natural's two uprights must be two strokes (round 5 used both edges of one); ink already named a rest is never a flat: **reads 12, wrong 0, changes 0, invents 1** (Litolff Oboe 268, small cadenza notes; two single notes on two stems, not a chord). On the unanswered pages 15 disagreements, all 15 the reader right by our look. Those pages taught round 6, so they are no longer held out. p25 after round 6: 0 changed, 0 invented.
 
