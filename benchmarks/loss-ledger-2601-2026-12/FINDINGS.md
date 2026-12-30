@@ -12795,3 +12795,146 @@ barline; T4 other staves tie at the same barline; T5 the same tie a bar earlier;
 T10 the tie's height as a third witness; T11 seat all curves of a staff together; T12 the curve's own build. T3 was built (2.672, 2.697); T8 went into Probe DU.
 Stopped short: the ten places with a slur and a tie at one note (2.620).
 Stopped short, and found again below: a tie the binder DECIDED and EXPORT drops because its two notes were put in two voices (2.536 step 2, 2.544).
+
+### Part 2 -- each lost tie to its first cause (STAGED)
+
+**The cause.** About half of the lost ties (50 of 95) wait on a note that is wrong in its own right; the tie comes back when the note does.
+The other 45 are the tie's own: the curve was not traced, or was traced and not joined, or was joined and then dropped by EXPORT.
+**The process lesson.** "A note at one end is wrong" is not the same as "the note is why the tie is lost". For 9 of Part 0's 59 the second
+note is wrong only because the tie was lost: it prints no sign and takes the first note's through the tie. So Part 0's 59 (62%) reads
+50 (53%) once direction is asked: Brahms 21 of 51, Litolff 29 of 44.
+
+**Method.** The seven reads of the 12-29 recount, from their saved gathers, on this tree; no gather, no page read. Control: with nothing changed
+six of the seven come out byte-identical to the saved file (Brahms 1/19/25 was not run as a control). Every lost tie's crop was looked at.
+`claim_readout ink` does not run on these records (`KeyError: 'edition_path'`: a small record has no edition block).
+Values: the curve is INK (`page_arc`); which notes its ends name is read from the curve's own tips against head boxes and inked head places; the
+place of a head is ink where its ink was read, else the box.
+
+**Test 1, put the right note in.** After ADJUDICATE's readings and before the arc binding, his bar's note (place, name, sign, length) stands in for
+ours; phantom heads and rests refused. A ceiling, not a rule. Nothing right went wrong.
+
+| | Brahms back / still lost | Litolff back / still lost |
+|---|---|---|
+| (c) wrong pitch | 6 / 9 | 12 / 6 |
+| (d) not written | 2 / 2 | 9 / 2 |
+| (e) wrong beat, extra head | 9 / 0 | 2 / 0 |
+| all | 17 / 11 | 23 / 8 |
+
+8 of the 59 needed a head drawn by hand where no box ever was; 6 of those came back (34 of 51 without them). Of the 19 ties we write that are not
+his, 18 go; Horn 481 Bb4 stays; one new one appears (Cello 283, Litolff). Still lost, second cause: curve never read 6; read only in part 2; given to
+the next staff 3; dropped by EXPORT for two voices 5; our ink reader places the head elsewhere than his bar 2; EXPORT refuses the note itself 1.
+
+**The 95 by first cause**
+
+| first cause | Brahms | Litolff | right ties in the same situation |
+|---|---|---|---|
+| NOTE: read a step or more off | 4 | 9 | - |
+| NOTE: a head never boxed, refused, or two read as one | 6 | 4 | - |
+| NOTE: its sign not read | 3 | 6 | - |
+| NOTE: a length, a rest or a phantom head moves it | 8 | 2 | - |
+| NOTE: the whole staff not named, so not written | 0 | 8 | - |
+| **notes, together** | **21** | **29** | |
+| CURVE never traced (on a staff line, under a longer curve, or through letters) | 6 | 5 | half or more inside the staff lines: B 125, L 98; under a longer curve: B 149, L 35 |
+| JOINED RIGHT, dropped by EXPORT: its two notes are in two voices | 12 | 0 | 0 |
+| an end names no note (another curve goes on there, two columns, loose ink) | 4 | 4 | not counted |
+| given to the staff next to it | 1 | 1 | nearer another staff than its own: B 59, L 28 |
+| both ends named; place or sign of a head in doubt, so no kind | 0 | 3 | not counted |
+| joined to a wrong note | 2 | 1 | - |
+| line break | 5 | 1 | B 10, L 11 |
+| **the tie's own** | **30** | **15** | |
+
+(The first row block counts each tie once at its first cause. The 9 turned round are: never traced 8, 15, 72; dropped for two voices 20, 25, 40, 42;
+end names no note 18; next staff 73. The line-break row holds Contrabassoon 361, whose inner curve was never traced.)
+
+**What each cause is, and why**
+
+- *Two voices* (Flute 80, 263; Bassoon 80; Horn 94, 354, 355; Violin 367). All twelve are one shape: a bar that begins with one head written for two
+  players puts the next one-stem chord in the second voice; the bar on the other side is written in one voice, the first. The binder joined the
+  right two notes as a tie, and `export._record_tie_spans` drops it (`tie_ends_in_two_voices`), unmarked. Across a line break 2.703 already
+  writes such a tie; inside a line it does not.
+- *Never traced.* The curve runs along a staff line (Oboe 355, Horn 274, 278, Bassoon 251), lies under a longer curve (Contrabassoon 360,
+  361, Violin 354, Contrabass 82) or goes through letters (Cello 94, Horns 62). About 220 right ties lie mostly inside the staff lines, so the
+  line alone is not the reason. Not solved here.
+- *Next staff.* Every such curve hangs between two staves, and the staff it was given has no note at its ends. This is lane 2.726's rule 1 ("whose notes")
+  on ties: counted by a dry run on all 253 unjoined curves, asking the staff on the other side for two neighbouring notes of one place, one at each end:
+  10 curves fit (Brahms 5, Litolff 5), all 10 are his ties, 0 are not. Seven are right in the file today by the older reader; Horn 84, 273, 274 are lost.
+- *Place in doubt.* Flutes 45 and 46 (Litolff): one hollow head has two boxes; the curve holds the one the file does not write, and the two boxes
+  were read a step apart. The same thing stops Oboes 48 (line break) and Oboe 102 Ab5. The move to the written box works 33 times on these pages.
+- *Line break, and what 2.703 (`OMR_ARC_SYSTEM_END_JOIN_BY_INK`) saw.* Bassoon 14: the left half was traced and given to the staff above; 2.703 never got
+  it. Contrabassoon 361: neither half of the inner curve was traced. Horn 361: both halves were traced; the tie and the slur both leave that one E4
+  below it, only one curve was traced after the break, so which of the two it continues could not be told
+  (`edge_to_first_note_pickup_unpaired_there`, twice). Cello 361 and Contrabass 361: left halves traced and given to the staff above; the inner right half
+  was not traced. Oboes 48 (Litolff): the left half is bound to the box the file does not write, so it is no piece of any part.
+- *Notes that carry most ties:* the unnamed Cello staff of Litolff p9 (8 ties); a head a step off holds two ties at once (Flutes 50 and 53, Horn 273,
+  Bassoon 297). 13 ties hang on 10 such heads.
+
+**Could the read itself be the reason?** Likely for the eight Cello ties of Litolff p9: the page was read without the movement's first page and the staff
+was never named. Possible for the rows where a rest or length moves the note (Brahms p4, p5, p14 were read with no meter). The 2.731 read will show it.
+
+**Probe DZ's rows.** Its seven lost ties filed as slurs are all among the 95. Lane 2.728's
+shared-end rule reaches Viola 11, Violin 16, Violin 273; its rule D reaches Horn 89. Not reached by either lane: Clarinet 10, Violin 94, Bassoon 251.
+
+**A row that may be a slip in his bar:** Litolff Bassoon 84 Ab3: a natural stands before the upper note. Tile `slip_bassoon84.png`; not asked.
+
+### His rule: the arc is written first, tie or slur asked afterwards
+
+His words (2026-12-29): *"Is it possible to have ties function similar to slurs, where initially we write them without caring about the pitch? And then if we
+notice that the arc goes from one note to the next, and those two notes are on the same line or space, and the second one doesn't have an accidental,
+then we call it a tie and transfer the pitch from the first one to the second one."* And: *"As far as accidentals, I just mean an accidental that would
+make it different than what the first note was."*
+
+**Where it is decided today.** ADJUDICATE `ownership._page_binding` (inner `_relation`): the two heads' places on the staff and the second head's sign,
+never the pitch name. So it is nearly his rule already. The pitch name comes in later, at EXPORT (`_record_tie_spans`), which drops a tie whose two
+written pitches differ. That costs 3 of the 95 (Flutes 49, 50, Horn 103).
+
+**The 95 lost ties in his four terms**
+
+| | Brahms today | Brahms, his rule | Litolff today | Litolff, his rule |
+|---|---|---|---|---|
+| 1 a tie on the right two notes | 12 | 13 | 4 | 9 |
+| 2 a slur on the right two notes | 0 | 0 | 4 | 4 |
+| 3 on a wrong note | 2 | 2 | 4 | 4 |
+| 4 not written at all | 37 | 36 | 32 | 27 |
+
+Today's 69 not written: ink never read 15; ink read, never joined 28 (7 drawn blue with the kind open, counting two of the next group and one never read);
+joined, then dropped at EXPORT 26 (two voices 12, one of its notes not in the file 12, pitch names 2). Under his rule 63: ink never read 15, never
+joined 22, two voices 12, a note not in the file 14.
+**So the arc survives on the right two notes for 20 of the 95 today and 26 under his rule; pitch is seldom what stops it.**
+The 19 ties we write that are not his: 18 stand on the right two notes (name, beat or place in the bar wrong), 1 is not there at all (Horn 481); the
+same under his rule.
+
+**Tie or slur under his rule** (dry run through EXPORT, all twelve pages): lost ties back on their notes 6: Flutes 49, 50, Clarinet 94 Bb4 and C5, Horn 103
+(Litolff), Flute 356 (Brahms, on the right heads but both named C6; his is B5). Right ties lost 0. Slurs of his that are right today and turn into ties 0.
+One false tie and one right note made wrong: Clarinet 490-491, where a sign on the second note was seen and not read. Its never: a sign seen
+and not read is not "no sign"; with that never Clarinet 94 goes too, and the gain is 4.
+Two heights: where the two heads are a quarter to under half a space apart the place cannot be told; an earlier run that called those slurs lost 3
+right Horn ties. Those stay as today.
+
+**His slurs between neighbours:** Brahms 92 of 319, Litolff 76 of 106. On one line or space: 29 (23 of them chords). All 6 single-note cases carry a sign that changes
+the note, so his rule calls every one a slur. No repeated single note under a slur without a sign exists in his bars.
+**Signs on the second note at one place:** 14 curves (Brahms 13, Litolff 1). One that only repeats the first note's sign: 0. One known to change it: 4. In 10 the first note
+prints none, and what it sounds decides. This is the same rule as lane 2.726's "the changed sign"; the two agree.
+**Passing the pitch on:** the second note's name changes in 169 pairs, in 166 of them only the sign (EXPORT does this today). In 3 the step changes: Flutes 49 and Horn
+103, the first note right; Flute 356, neither right.
+**Group (c), 33 ties:** 19 have the two heads on one line or space with only the sign wrong; 14 have a head read a step or more off.
+**Does the curve itself tell a tie from a slur?** Not by its build: length and flatness overlap throughout (430 and 338 ties against 267 and 83 slurs).
+
+### Part 3 -- one rule clears its dry run, on one publisher
+
+**A tied chord keeps its player across the barline.**
+1. *The ink situation:* a curve read and joined to two notes of one place, the notes written in two voices. Lost 13 (Brahms 13, Litolff 0: the twelve above and Horn 94 G4, which
+   comes back with its neighbour). Right 0. Litolff p1 p2 p3 p7 p8 p9 have none; 2.536 counted 3 in the whole Litolff movement.
+2. *The rule (ours, to be put to him):* a note held over a barline belongs to the same player on both sides; a bar written in one voice takes the voice of the note tied into it.
+   Never where that bar already has two voices, never between two different places, never where the curve was not joined.
+3. *Dry run on the exported files:* reads 13, changes 0 right, invents 0 (ties right: p5 109 to 115, p14 49 to 51, p1/19/25 247 to 252). 15 bars change voice; one passage (Contrabassoon,
+   Brahms) moves as a chain of five bars. Two Horn ties still cross, in a bar with two voices.
+*What was tried:* `OMR_TIE_FOLLOWS_ITS_HEAD` (2.536, on main, OFF) writes the tie across the two voices and gives the same 13 in MusicXML. **LilyPond does not draw such a
+tie** (checked on Flute 80-81 with the meter put in by hand: 2 ties unterminated; with the bar in one voice both are drawn). `OMR_TIED_NOTES_ONE_VOICE` (2.544, branch only) is this rule; it was
+sent back because no bar it changed was on his pages. Thirteen are now. **Litolff has no case on these pages, so rule 6.8's "both publishers" is not met;** whether it opens is Sean's and the manager's call.
+
+**No lane** for the others. Curves never traced (12): no reading separates them from the 220 right ones on the lines; untried: following the curve from both notes inward (2.666's T1).
+Ends that name nothing (8): four different stops, each one or two rows. His own rule: worth 4 to 6 ties, wanted by him for another reason (the arc survives).
+
+**(a) Settled:** place on the staff and a changing sign decide, not the name; the curve's build does not. **(b) Dead:** as in Part 1. **(c) Never tried:** T1; one head with two boxes at a
+curve's end when the two were read a step apart; two curves leaving one note at a line's end with one curve after it.
+**Not checked:** Brahms 1/19/25 as a control; whole movements; the 24 page-edge ties; stems of the bars whose voice changes; the 2.731 read.
