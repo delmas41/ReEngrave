@@ -12909,3 +12909,55 @@ stop: one more start than stops in the file. Both players hold the note; a notat
 Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
 that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
 19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
+
+
+## LANE 2.736 (with 2.738 b-e), 2026-12-29: the last stage may not drop ink without saying so. STAGED EXPORT + ledger, four switches, all OFF.
+
+**Cause.** Every guard we had (2.333, 2.640, 2.684) asks what became of a BOX. A note no box was drawn for, or whose box a wider one took, has no
+subject, so no guard could speak for it. The misplaced words have a second cause: `_file_dropped_heads` took the bar from the strip the box was CUT
+from, and asked for the decided owner for one reason word only. The ledger's "no reason filed" has a third: EXPORT's word per note was never saved
+with a read. 2.580 found that on 12-17 and built nothing, so it came back.
+**Process lesson.** Add up the ink, not the boxes; and a finding with no code behind it returns.
+
+**What guarded before.** `seen_not_written.py` guards boxed marks and trusts "claimed by a written mark" by box; `staged.check` guards wiring,
+producers, margins and flags. Neither looks at ink. The new module `ink_at_export.py` runs after `seen_not_written` and reads what it filed.
+
+**The rule** (`OMR_SOLID_HEAD_WRITTEN_OR_MARKED`): every solid notehead standing on a stem is a written note, or the red word "unread note" stands at
+its spot in its own part. No pitch, no length. Nevers, each counted by name: a beam runs into it; a clef's ink; flatter than a head (under 0.8 space);
+a stem under 2.5 spaces; a written note's box, or a red word's, over a third of it; a staff held out.
+
+**Unseen pages first (the look is mine, not Sean's).** Probe ED's rule unchanged on the 31 other pages of both movements: 33 places, 22 real, 3
+already written, 8 not notes (3 pieces of a C clef, 2 whole rests a flat's upright touches, 2 letters p, 1 eighth rest). With the four added clauses:
+the same 9 on ED's twelve pages, 22 of 22 real on the others. The clauses were set on those same crops, so there is NO page left that is unseen by
+the final rule; each size rests on 2 or 3 marks (shortest real stem 2.63 spaces against the 2.5 limit).
+
+**What changed in the exported file, thirteen truth pages, all four ON against unset. Only red words; no note, rest, tie or mark moves.**
+
+| plate | words added (2.736) | words moved to their own part | words taken out of a neighbour's part |
+|---|---|---|---|
+| Brahms | 6: Horn 8, Clarinet 352 and 365, Violin II 356, Viola 367 and 370 | 4: Horn 78, Violin 96; p1 Horn to Contrabassoon, p1 Trumpet to Horn | 0 |
+| Litolff | 4: Bassoon 110, Clarinet 159 (p5, not one of ED's pages), Trumpet 278, Viola 288 | 2: p1 Horn to Bassoon, p8 staff 9 to staff 8 | 3: p9 Viola, three notes of the staff below it, which is held out (its bars are red) |
+
+- Judged right->wrong 0, right->gone 0, on every page, each part alone and all together (every verdict count is the same).
+- Red words ADDED by 2.736 to a bar fully right against his bars: 0. All 10 stand in a bar where the ledger or his bars show a note lost or wrong.
+- COST of the move: 3 words now stand in a fully right bar (Brahms p1 Contrabassoon, system bar 2; Litolff p1 Bassoon bar 8; Litolff p8 staff 8,
+  system bar 6). They were false words before too, in 4 fully right bars of the neighbours. By my look at the crops they lie on a meter's 8, an arc
+  or a hollow head already written. Moving is right about the PART; it does not make a false word true.
+- The 9 and the 2: all nine marked in their own part, both moved. On p19 three of the marks stand in bars already written red.
+
+**A held-out staff no part can carry** (`OMR_HELD_STAFF_ALWAYS_SHOWN`): EC was right that the code has the gap and wrong that it happened on Litolff p8.
+There the red bars stand in three parts, and in every saved record (thirteen pages and both movements) no system falls in the gap. So it changes
+nothing today. Forced on record rows of Litolff p7-9, it writes "unread staff below" on the staff beside it in both files and nothing else.
+
+**The ledger** (no switch; a tool). Lost or wrong items of his whose value was decided and not written, whose reason we could not name: 156 -> 0 on the
+thirteen pages, the same files read twice. 125 are notes of a staff held out, 22 more have no pitch read (not traced one by one).
+A read saved before this says "EXPORT's own reason was not saved with this read".
+
+**Silent exits** (`OMR_SILENT_EXITS_COUNTED`, report only) count every unwritten head and rest box by how it ends and why, and GATHER's refused second
+looks (Litolff 2,006, Brahms 5,042 on these records). No new red word: a word on each is dead (ED).
+
+**Ink or box.** Ink: the head's length, thickness, fill, height; its stem and the stem's length; the beam; the clef's claim; its staff, from the
+lines, ledger lines or stem. Horn 8 fell to "nearest staff" (right on the print). Box: "is it written", "does a word stand there", which bar.
+For the move: the owner is the record's decided owner; five of the six came from the page owner or a ledger line, Litolff p8 from distance.
+
+**Not checked:** a third publisher; hollow heads; Sean's eye on any of the 22 unseen marks; the drawn LilyPond page; the fast tier.

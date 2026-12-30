@@ -13768,18 +13768,19 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
         s = _parse_subject(sub)
         run = runs.get(_staff_key(s["page"] or 0, s["system"] or 0, s["staff"] or 0))
         cell_i, spot = s["cell"] or 0, None
-        if (reason == "relocation_inside_owner_view" and refused_head_leaves_a_mark_enabled()) or _ink_end.own_part_enabled():
+        own_part = _ink_end.own_part_enabled()              # needs 2.684's switch: its two guards below
+        if refused_head_leaves_a_mark_enabled() and (reason == "relocation_inside_owner_view" or own_part):
             # ROADMAP 2.738 (b) (`OMR_RED_WORD_IN_ITS_OWN_PART`, default OFF): whatever the reason, not only that one
             owner = _owner_run_of(rec, runs, sub, run)     # ROADMAP 2.684 (b): the mark goes to the part that owns the head ...
             if owner is not run and owner is not None:
                 if refused_ctx is None:
                     refused_ctx = _refused_head_context(rec, fates, page_box)
-                if _ink_end.own_part_enabled() and owner.key in held_out:                   # 2.738 (b): its own staff has no part: that staff's bars are written red, and no neighbour says it lost a note
+                if own_part and _staff_key(owner.page, owner.system, owner.staff) in held_out:                   # 2.738 (b): its own staff has no part: that staff's bars are written red, and no neighbour says it lost a note
                     out[_ink_end.OWN_STAFF_HELD_OUT] += 1
                     _file(sub, _ME.REFUSED, _ink_end.OWN_STAFF_HELD_OUT, "_file_dropped_heads")
                     continue
                 if _relocated_head_is_head_tall(rec, sub, refused_ctx) and not _owner_writes_its_pitch(rec, sub, owner, refused_ctx):
-                    if _ink_end.own_part_enabled():         # 2.738 (b): the owner's own bar at the head's x, and the head's place in THAT bar's frame
+                    if own_part:                            # 2.738 (b): the owner's own bar at the head's x, and the head's place in THAT bar's frame
                         _ci = _ink_end.cell_at(owner, (b[0] + b[2]) / 2.0)
                         spot = _ink_end.in_cell_frame(rec, owner, _ci, b) if _ci is not None else None
                         if spot is not None and owner.cells.get(_ci) is not None:
@@ -13788,6 +13789,7 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
                         else:
                             spot = None
                             out["own_part_has_no_bar_there"] += 1
+                            run = owner if reason == "relocation_inside_owner_view" else run        # 2.684 (b)'s own move stands
                     else:
                         run = owner                         # ... a head's height, and the owner's bar does not already write it
         cell = run.cells.get(cell_i) if run is not None else None
@@ -15477,7 +15479,8 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
             {o["subject"] for o in rec.obs_of(Q.NOTEHEAD_CLASS)}, {o["subject"] for o in rec.obs_of(Q.REST)},
             [(b["page"], b["system"], b["staff"], b["cell"]) for lst in (red_bars, held_bars, marked_bars, unread_bars, partial_bars)
              for b in lst if all(k in b for k in ("page", "system", "staff", "cell"))],
-            [a for a in rec.abstentions if a.get("quantity") == Q.GLYPH_BOX and a.get("reader") == "yolo_rescue_stem_head"])
+            [a for a in rec.abstentions if a.get("quantity") == Q.GLYPH_BOX and a.get("reader") == "yolo_rescue_stem_head"],
+            held_staves=_FILED.staves if _FILED is not None else ())
     # ROADMAP 2.333: only present when the flag is on, so OFF writes the report it always wrote.
     if dropped_head_marks_mode() != "off":
         report["dropped_head_marks"] = {

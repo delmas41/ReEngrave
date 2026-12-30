@@ -1167,8 +1167,11 @@ def _meter_unread_prefix(bar: _Bar, counters: Dict[str, int]) -> str:
 
 def _render_bar(bar: _Bar, wedges: Dict[int, str],
                 counters: Dict[str, int]) -> str:
-    beside = "".join('\\mark \\markup { \\with-color #red "%s" } ' % _ly_escape(w) for w in bar.held_neighbours)       # ROADMAP 2.738 (c)
-    return beside + _meter_unread_prefix(bar, counters) + _render_bar_body(bar, wedges, counters)
+    prefix = _meter_unread_prefix(bar, counters)
+    if bar.held_neighbours:         # ROADMAP 2.738 (c): LilyPond prints one mark at a moment, so the words share it (with the unread meter's where both stand)
+        words = list(bar.held_neighbours) + ([SX.UNREAD_BAR_MARK_WORDS[SX.METER_RETURN_NOT_READ_REASON]] if bar.meter_unread else [])
+        prefix = '\\mark \\markup { \\with-color #red "%s" } ' % _ly_escape("; ".join(words))
+    return prefix + _render_bar_body(bar, wedges, counters)
 
 
 def _dyns_of(events: Sequence[Dict[str, Any]], voice: int, first: str, counters: Dict[str, int]) -> Dict[int, str]:

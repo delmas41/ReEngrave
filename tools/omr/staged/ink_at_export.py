@@ -55,7 +55,7 @@ def solid_heads_enabled() -> bool:
 
 
 def own_part_enabled() -> bool:
-    """`OMR_RED_WORD_IN_ITS_OWN_PART` -- default OFF (allow-list)."""
+    """`OMR_RED_WORD_IN_ITS_OWN_PART` -- default OFF (allow-list). Acts only with `OMR_REFUSED_HEAD_LEAVES_A_MARK` (default ON): it uses its two guards."""
     return os.environ.get(OWN_PART_ENV, "0").strip().lower() in _ON
 
 
@@ -186,7 +186,7 @@ def staff_of_mark(s: Mapping[str, Any], stem: Mapping[str, Any], staves: Mapping
 
 def cell_at(run: Any, page_x: float) -> Optional[int]:
     """The bar of `run` that `page_x` stands in (`StaffRun.cell_boxes`, page px corners: BOX)."""
-    hits = [(abs((c[0] + c[2]) / 2.0 - page_x), ci) for ci, c in (run.cell_boxes or {}).items() if c[0] <= page_x <= c[2]]
+    hits = [(abs((c[0] + c[2]) / 2.0 - page_x), ci) for ci, c in (getattr(run, "cell_boxes", None) or {}).items() if c[0] <= page_x <= c[2]]
     return min(hits)[1] if hits else None
 
 
@@ -332,12 +332,13 @@ def held_staff_words(held: Sequence[Any], shown: Iterable[Tuple[int, int]], name
 
 # ── 2.738 (e): what ends with nothing shown ─────────────────────────────────────────────────────────────────────────────────────────────────
 def silent_exits(fates: Mapping[str, str], marks: Mapping[str, Sequence[Sequence[Any]]], heads: Iterable[str], rests: Iterable[str],
-                 marked_bars: Iterable[Sequence[int]], second_looks: Iterable[Mapping[str, Any]]) -> Dict[str, Any]:
+                 marked_bars: Iterable[Sequence[int]], second_looks: Iterable[Mapping[str, Any]],
+                 held_staves: Iterable[str] = ()) -> Dict[str, Any]:
     """Every head and rest box the exporter did not write, by how it ends and by reason: `red_word` (a word stands at its spot), `written_ink`
     (a second box on a written mark), `on_a_held_out_staff` (that staff's bars are written red), `in_a_marked_bar` (its bar is red, held or in part) or `silent` (the file shows nothing). And GATHER's
     refused second looks at a weak head, by reason: they never became a box, so EXPORT has nothing to show for them. Counts only."""
     from . import mark_ends as ME
-    bars = {tuple(b) for b in marked_bars}
+    bars, held = {tuple(b) for b in marked_bars}, set(held_staves)
     out: Dict[str, Any] = {}
     for fam, subs in (("heads", set(heads)), ("rests", set(rests))):
         t: Dict[str, "collections.Counter[str]"] = collections.defaultdict(collections.Counter)
@@ -347,7 +348,7 @@ def silent_exits(fates: Mapping[str, str], marks: Mapping[str, Sequence[Sequence
                 continue
             whats = {r[0] for r in marks.get(sub) or ()}
             end = ("red_word" if ME.SPOT in whats else "written_ink" if ME.SAME in whats or "duplicate" in why or "twin" in why else
-                   HELD_OUT if why == "staff_not_identified" or any(r[1] == OWN_STAFF_HELD_OUT for r in marks.get(sub) or ()) else
+                   HELD_OUT if "/".join(sub.split("/")[1:4]) in held or why == "staff_not_identified" or any(r[1] == OWN_STAFF_HELD_OUT for r in marks.get(sub) or ()) else
                    "in_a_marked_bar" if tuple(int(x) for x in sub.split("/")[1:5]) in bars else "silent")
             t[end][why] += 1
         out[fam] = {e: dict(sorted(c.items())) for e, c in sorted(t.items())}

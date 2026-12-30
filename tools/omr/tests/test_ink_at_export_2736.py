@@ -171,6 +171,18 @@ def test_a_held_staff_a_part_already_carries_is_not_said_twice(monkeypatch):
     assert rep["shown_beside_it"] == [] and not any(r.held_neighbours for r in runs.values())
 
 
+def test_the_lilypond_file_says_it_once_with_the_unread_meter():
+    """LilyPond prints one mark at a moment: two held staves and an unread meter share it."""
+    import collections
+    from tools.omr.staged import lilypond as LY
+    bar = LY._Bar("empty", {"beats": 4, "beat_type": 4})
+    plain = LY._render_bar(bar, {}, collections.Counter())
+    bar.held_neighbours, bar.meter_unread = ("unread staff above", "unread staff below"), True
+    out = LY._render_bar(bar, {}, collections.Counter())
+    assert "unread staff" not in plain and out.count("\\mark ") == 1
+    assert "unread staff above; unread staff below; " in out and out.endswith(plain)
+
+
 # ── 2.738 (d) ──
 class _Ctx:
     def __init__(self, sym):
@@ -206,6 +218,8 @@ def test_every_unwritten_box_is_counted_by_how_it_ends():
              "glyph/4/0/0/0/4": "owned_by_another_staff", "glyph/4/0/0/1/5": "not_a_notehead:too_narrow"}
     marks = {"glyph/4/0/0/0/3": [[ME.SPOT, "", "", None]], "glyph/4/0/0/0/4": [[ME.SAME, "", "", None]]}
     r = IX.silent_exits(fates, marks, list(fates), [], [(4, 0, 0, 1)], [{"detail": {"why": "ink:stem_inside_the_ink"}}])
+    held = IX.silent_exits({"glyph/9/1/10/8/1": "no_pitch"}, {}, ["glyph/9/1/10/8/1"], [], [], [], held_staves=["9/1/10"])       # the staff Litolff p9 holds out
+    assert held["heads"] == {IX.HELD_OUT: {"no_pitch": 1}} and held["heads_silent"] == 0
     assert r["heads"] == {"in_a_marked_bar": {"not_a_notehead:too_narrow": 1}, "red_word": {"duration_narrowed": 1},
                           "silent": {"not_a_notehead:clipped_fragment": 1}, "written_ink": {"owned_by_another_staff": 1}}
     assert r["heads_silent"] == 1 and r["second_looks_refused"] == {"ink:stem_inside_the_ink": 1}
