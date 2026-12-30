@@ -284,9 +284,9 @@ once, never rule by rule; a lane runs its symbol's test set ON and unset
 checks; a failure in the shared run is traced to its lane and that lane is
 dropped. (2) Before any page read a lane replays each rule ALONE against
 Sean's judged answers (on only the bars it fires on, `[6.12]`) and
-drops what fails; its page reads come LAST, once, on its
-final code -- only the pages its dry run changes plus one control -- and are
-the proof; the manager scores the saved files. (3) At most three lanes are in their test-and-read phase on the
+drops what fails; the page read comes LAST, once, for all lanes landing
+together -- every new switch ON against off -- and is the proof; a
+right→wrong is traced to its lane. (3) At most three lanes are in their test-and-read phase on the
 machine at once. `[6.10]`
 
 **Tests.** `pytest -m "not slow" tools/omr/tests` is the fast tier; a new
