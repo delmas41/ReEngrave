@@ -5738,16 +5738,17 @@ def _tie_pairs_in_chain_order(pairs: Dict[Tuple[str, str], Any], alias: Dict[str
     return [items[i] for i in order]
 
 
-#: ROADMAP 2.536 step 2 (default OFF; "1"/"true"/"yes"/"on" turns it on): a tie the record decides follows its heads into whatever voices they are written in.
+#: ROADMAP 2.536 step 2 (default ON since 2026-12-29, Sean "Turn on the two-voice tie switch"; deny-list: "0"/"false"/"no"/"off" turns it off): a tie the record
+#: decides follows its heads into whatever voices they are written in.
 TIE_FOLLOWS_HEAD_ENV = "OMR_TIE_FOLLOWS_ITS_HEAD"
 
 
 def tie_follows_its_head_enabled() -> bool:
-    """ROADMAP 2.536 step 2 (`OMR_TIE_FOLLOWS_ITS_HEAD`, default OFF). THE RULE, as a musician would say it: a tie the record decides between two notes
+    """ROADMAP 2.536 step 2 (`OMR_TIE_FOLLOWS_ITS_HEAD`, default ON). THE RULE, as a musician would say it: a tie the record decides between two notes
     of one pitch is written on both notes, whichever voice each note is written in -- a held note tied into a bar where the staff divides into two
     voices keeps its tie. Never a tie between notes of two pitches (refused before this, `tie_pitch_contradiction`); never a tie the record does not
     hold; never one end alone (both heads are in the file, or nothing is written and the half-written mark of 2.343 stands)."""
-    return os.environ.get(TIE_FOLLOWS_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(TIE_FOLLOWS_HEAD_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _has_printed_accidental(rec: Record, head: str) -> bool:

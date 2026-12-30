@@ -12968,6 +12968,58 @@ and no other rule changes a bar on Litolff p8. So from the first table above (re
 again) Trumpet 250 also leaves the notes row, but the per-kind totals are summed over six Litolff pages and were not recorded by rule: how much of
 them was `rest_dot`'s cannot be told from what is recorded. Gate counts are in the landing commit message.
 
+## LANDING RUN 21 (2026-12-29): 2.536 step 2 ON by default, `OMR_TIE_FOLLOWS_ITS_HEAD` (branch `land-run-21`)
+
+Sean, 2026-12-29: **"Turn on the two-voice tie switch"**. **LIMIT: the gain is in the MusicXML only; the LilyPond PDF does not draw a tie across two voices (table below).** STAGED EXPORT only; no code of the rule changed, only its default (deny-list).
+
+**Why it had been held (2.536, 12-15), and why that no longer holds.** Its own test asked for four ties gained on his pages and got one (only
+three pages were answered), and counted orphan ends per voice, which a cross-voice tie is by construction; nothing was print-checked, LilyPond
+was not looked at, and the manager's reading was that the voice placing is the lane to open (2.544). Now all thirteen pages are answered, Probe
+EB found the drop costs 12 of 95 lost ties (all Brahms), and Sean asked for it. No judged right->wrong and no ruling of his is against it. The
+voice placing is still open.
+
+**Proof (no gather, no page read).** Each saved decided record exported twice on one tree (2.721 landed), switch unset (then OFF) and 1, scored
+against the recorded bars. Records: lane 2.721's `tog/on` (the 12-29 real gathers of 2.714 decided on its tree) for 12 pages; Litolff 5 from
+`rout/unset/lit035` (a real gather that predates run 19's readers, the newest there is). Scratch `.../856574397030/scratchpad/land21/`.
+
+| publisher, page | his ties | right OFF -> ON | ties written that he says are not | right->wrong | right->gone |
+|---|---|---|---|---|---|
+| Brahms 1 | 118 | 112 -> 112 | 0 -> 0 | 0 | 0 |
+| Brahms 4 | 59 | 57 -> 57 | 0 -> 0 | 0 | 0 |
+| Brahms 5 | 121 | 109 -> 115 | 0 -> 0 | 0 | 0 |
+| Brahms 14 | 60 | 49 -> 51 | 0 -> 0 | 0 | 0 |
+| Brahms 19 | 83 | 67 -> 72 | 1 -> 1 | 0 | 0 |
+| Brahms 25 | 70 | 68 -> 68 | 1 -> 1 | 0 | 0 |
+| Litolff 1 | 71 | 67 -> 67 | 0 -> 0 | 0 | 0 |
+| Litolff 2 | 71 | 65 -> 65 | 0 -> 0 | 0 | 0 |
+| Litolff 3 | 87 | 76 -> 76 | 0 -> 0 | 0 | 0 |
+| Litolff 5 | 52 | 46 -> 46 | 0 -> 0 | 0 | 0 |
+| Litolff 7 | 40 | 38 -> 38 | 0 -> 0 | 0 | 0 |
+| Litolff 8 | 50 | 48 -> 48 | 0 -> 0 | 0 | 0 |
+| Litolff 9 | 114 | 95 -> 95 | 0 -> 0 | 0 | 0 |
+
+Every other verdict move on his bars: four pitches wrong -> right (Brahms 5: 2, 14: 1, 19: 1; the tied-to note now carries the flat). Judged
+answers (`judged score-file`, both plates): right->wrong 0, no change of any kind.
+
+**What else moved in the file, one line per plate.**
+- Brahms: 15 more tie starts (14 stops), 29 notes changed, 25 by the tie alone and 4 with a carried flat; 12 bars differ beyond ties (those flats and two blue marks on Brahms 5); notes, slurs, red unchanged; blue 90 -> 92 on page 5.
+- Litolff: nothing; the files of all seven pages carry the same ties, notes, slurs, red and blue.
+
+**One thing to know.** At one unison (Brahms 19, part P10, bar 32 into 33) both voices now start a tie and the next bar, written once, takes one
+stop: one more start than stops in the file. Both players hold the note; a notation program may show the second voice's tie as open.
+**LilyPond does NOT draw these ties, and the switch does not fix that.** All 13 ties across two voices that the switch adds to the MusicXML
+(Brahms 5: Flute 80-81 two, Bassoon 80-81 two, Horn 94 G4 and D5; Brahms 14: Flute 263 two; Brahms 19: Horn 354, 355, Violin 367, five), one line each:
+
+| where | (a) MusicXML, both notes | (b) `~` in the .ly | (c) drawn |
+|---|---|---|---|
+| Brahms 5 Flute 80-81, Bassoon 80-81, Horn 94 | yes | yes (new with the switch ON) | **no** |
+| Brahms 14 Flute 263 | yes | yes (there with the switch off too) | **no** |
+| Brahms 19 Horn 354, 355, Violin 367 | yes | yes (there with the switch off too) | **no** |
+
+Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
+that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
+19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
+
 ## LANE 2.730 (2026-12-29) -- TWO SMALL RULES FROM PROBE EA, both built OFF (branch `lane-2.730`)
 
 **Cause.** (1) Two witnesses already counted TWO heads where we wrote three -- the stem join's ink count (`crowded` on `Q.HEAD_STEM`, all four removed heads carry it) and the 2.614 half-note reader -- and nothing consumed either: the reader abstains where a head is beyond the staff (Viola) or gives the extra box no head and leaves it (Horn 236). (2) The four wedges were boxed as eighth rests AND already read as staccatissimo from their own ink (2.719): one mark written twice, because no rule asked whether a box's ink had a rest's tail. **Lesson:** before building a binding, look at what the landed reader already wrote; the probe's "staccato lost" was only the extra rest.
@@ -12994,4 +13046,3 @@ them was `rest_dot`'s cannot be told from what is recorded. Gate counts are in t
 Judged right->wrong 0, right->gone 0, each rule alone; both together is byte-identical to rule 2 alone on p5 and p19, and rule 2 changes nothing on Litolff. **Right notes turned blue by rule 1: 3** (two E-flat 6 in Flutes 54-55, A-flat 6 in Flute 241); wrong notes turned blue: 4. Matches Probe EA's dry run.
 
 **Not exercised / not checked:** all four wedge notes already carried the staccato, so the code that writes it, and its red-word fallback, never ran on real data. `judged score` not run (bar truth only). Litolff p1-5 not re-decided for rule 2 (the record-level count shows no candidate). No page read, no fast tier. The data-flow page is left for the landing to regenerate.
-
