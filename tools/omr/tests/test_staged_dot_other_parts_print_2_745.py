@@ -70,7 +70,7 @@ def _dotted_elsewhere(verdicts):
 
 def _rule() -> infer.Rule:
     infer._ensure_rules()                  # noqa: SLF001
-    (r,) = [r for r in infer.RULES if r.inference is infer.Inference.DOT_THE_OTHER_PARTS_PRINT]
+    (r,) = [r for r in infer.RULES if r.inference.value == "dot_the_other_parts_print"]
     return r
 
 

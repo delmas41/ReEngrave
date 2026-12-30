@@ -137,6 +137,6 @@ no longer exists); 63 minutes. `data/on-read-2026-12-18/{report.txt,unjudged.txt
 - Brahms p1, p4, p14, p25 and Litolff full size p1, p2, p3, p5, p7, p8, p9: no firing.
 Judged right -> wrong 0; invented 0.
 
-**Gathers used** (newest that decides a meter): Brahms p0/1 and p0/14/19 lane 2.737 (12-30, p19 with and without `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`); Brahms p4 p5 p8 p25 and Litolff p5 p7 p8 p9 the 12-26 night case-book gathers (older than the GATHER readers landed since); Litolff p1-3 lane 2.726 (12-30). Not checked: Brahms p8 mostly (meter not decided on the 12-26 gather, 9 of his bars' cells testable), and nothing with a page read.
+**Gathers used** (newest that decides a meter): Brahms p0/1 and p0/14/19 lane 2.737 (12-30, p19 with and without `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`); Brahms p4 p5 p8 p25 and Litolff p5 p7 p8 p9 the 12-26 night case-book gathers (older than the GATHER readers landed since); Litolff p1-3 lane 2.726 (12-30). Not checked: most of Brahms p8 (on the 12-26 gather 44 of its cells have no decided meter; only 9 non-empty cells were testable); no page read.
 
 Tests: `tools/omr/tests/test_staged_dot_other_parts_print_2_745.py` (14).
