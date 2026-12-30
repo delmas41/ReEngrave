@@ -175,6 +175,8 @@ step, after the heads are read (ROADMAP 2.223).
   *"Whichever fills only Blue"*; until then, 2026-10-17, only the LONGER; a black head with no stem joined, quarter or eighth:
   either, Sean 2026-12-09). Both values are the note's own, narrowed from its ink; the bar never brings a third. Not built: 2.597's switch allows only the longer.
   A DECIDED note is never moved by the bar.
+**A third exception, 2026-12-30: the dot one part lacks and the others print.** Probe EE (ROADMAP 2.741) found that Brahms p19 Clarinet bar 352, counted as a lost dot, has no dot on the scan though the Oboe and Bassoon beside it print theirs. Shown the tile and asked whether to write the dot in blue because the bar needs it or leave the bar red, Sean: *"Write it blue"*. Asked whether that holds as a rule ("Should a missing dot always be written blue when the bar needs it and the other parts print it?"), Sean: *"Yes, as a rule"*. The bar still supplies nothing by itself: the dot is printed, on the other parts; the bar only says one is owed. One case on his answered pages; not yet built.
+
 ### 4.4 The written value comes from the shape
 
 - **The written value comes from the shape; a tuplet exists only where its

@@ -133,11 +133,11 @@ heads are read (`docs/plan-2026-10-28-page-claim-order.md`). `[3.4]`
 - **A note is an eighth only on evidence** — a flag or beam read on its
   stem, or a value shared from it. Bar arithmetic may CONFIRM a value the
   page already supports; it never SUPPLIES one, and never shortens a note
-  with no flag and no beam seen. Two exceptions, both written GUESSED (blue):
+  with no flag and no beam seen. Three exceptions, all GUESSED (blue):
   a bar holding ONE event under a known meter may take the value that fills
-  it; and where every other note in the bar is DECIDED and one note is
-  narrowed to exactly two values, the bar may choose whichever of the two
-  fills it. A DECIDED note is never moved by the bar. `[4.3]`
+  it; where every other note in the bar is DECIDED and one note is
+  narrowed to exactly two values, the bar may choose whichever
+  fills it; and a bar one dot short takes it where other parts print it. A DECIDED note is never moved by the bar. `[4.3]`
 - **The written value comes from the shape; a tuplet exists only where its
   marking is seen.** A bar that adds up only under an unmarked tuplet
   confirms nothing. `[4.4]`
@@ -284,8 +284,8 @@ once, never rule by rule; a lane runs its symbol's test set ON and unset
 checks; a failure in the shared run is traced to its lane and that lane is
 dropped. (2) Before any page read a lane replays each rule ALONE against
 Sean's judged answers (on only the bars it fires on, `[6.12]`) and
-drops what fails; the page read comes LAST, once, for all lanes landing
-together -- every new switch ON against off -- and is the proof; a
+drops what fails; the page read comes LAST, once, for all landing lanes,
+every new switch ON against off, and is the proof; a
 right→wrong is traced to its lane. (3) At most three lanes are in their test-and-read phase on the
 machine at once. `[6.10]`
 
