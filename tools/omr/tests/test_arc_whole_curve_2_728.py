@@ -169,17 +169,21 @@ def test_outer_note_the_same_at_both_ends_is_a_tie():
     assert off["kind"] == "slur" and (on["kind"], on["status"]) == ("tie", "written") and on["ink_judged_guessed"]["rule"] == W.RULE_OUTER
 
 
-def test_outer_never_where_a_sign_changes_the_note(monkeypatch):
-    """The same two chords with a sign on the second note (no page of ours prints one there): the slur stands."""
-    stop = _runs("outer_horn_p3")[76]["stop"]
+@pytest.mark.parametrize("sign,kind", [("changes", "slur"), ("repeats", "tie"), (None, "slur")])
+def test_outer_only_a_sign_that_changes_the_note_stops_the_tie(monkeypatch, sign, kind):
+    """The same two chords with a sign on the second note (no page of ours prints one there). Sean 2026-12-29: "I just mean an accidental that would make it different than what the
+    first note was." A sign whose meaning is not read is no answer: the slur stands."""
     new = W._Page.__init__
 
     def signed(self, *a):
         new(self, *a)
-        self.ink.signed = set(self.ink.signed) | {stop} | {k for v in self.columns("staff/3/0/4", (), 36.0) for h in v["heads"] if stop in h["keys"] for k in h["keys"]}
+        heads = [h for c in self.curves() if c["entry"]["ordinal"] == 76 for v in c["columns"] for h in v["heads"]]
+        self.ink.signed = {k for h in heads for k in h["keys"]}
     monkeypatch.setattr(W._Page, "__init__", signed)
+    monkeypatch.setattr(W._Signs, "stands", lambda self, *a: "natural")
+    monkeypatch.setattr(W._Signs, "own", lambda self, h: {"changes": "sharp", "repeats": "natural", None: None}[sign])
     e = _runs("outer_horn_p3")[76]
-    assert e["kind"] == "slur" and e[W.OUTER_KEY]["refused"] == "a_sign_stands_before_the_second_note"
+    assert e["kind"] == kind and ("refused" in e[W.OUTER_KEY]) == (kind == "slur")
 
 
 def test_our_blue_words_are_not_words_of_the_page():

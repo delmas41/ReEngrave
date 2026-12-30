@@ -30,7 +30,7 @@ import math
 import os
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from .arc_with_its_neighbours import blue, told_apart
+from .arc_with_its_neighbours import _Signs, blue, told_apart
 
 ENV_PIECES = "OMR_ARC_IN_PIECES_IS_ONE_CURVE"
 ENV_TIP = "OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER"
@@ -224,6 +224,7 @@ class _Page:
         self.dots = [[float(v) for v in r.detail["bbox_page_px"]] for r in ev.rows(Q.NOTE_MARK, subject=page)
                      if r.value in ("staccato", "staccatissimo") and (r.detail or {}).get("standing") == "READ" and (r.detail or {}).get("bbox_page_px")] if self.ink.notes else []
         self.memo: Dict[Any, Any] = {}
+        self.ev, self.page, self.signs = ev, page, None
 
     def curves(self) -> List[Dict[str, Any]]:
         if not self.ink.notes:
@@ -252,6 +253,20 @@ class _Page:
                            or h["x0"] - 0.1 * sp <= (d[0] + d[2]) / 2.0 <= h["x1"] + 0.1 * sp and (0 < d[1] - h["cy"] < (DOT_SPACES + 0.5) * sp if h is bot else False)
                            for d in self.dots for h in ((top, bot) if top is not bot else (top,))))
         return res
+
+    def sign_stops_the_tie(self, c: Dict[str, Any], p: Dict[str, Any], q: Dict[str, Any]) -> Optional[str]:
+        """Sean 2026-12-29: *"I just mean an accidental that would make it different than what the first note was"* -- a sign that only repeats the first note does not stop a tie.
+        The word of the refusal where the second note's sign changes the note, or where how either note stands is not read; None where no sign stops it."""
+        from . import record as R
+        if not set(q["keys"]) & self.ink.signed:
+            return None
+        if self.signs is None:
+            self.signs = _Signs(self.ev, self.page)
+        heads = [h for col in c["columns"] for h in col["heads"]]
+        own, first = self.signs.own(q), self.signs.stands(p, heads, R.Subject.from_key(c["home"]))
+        if own in (None, False) or first is None:
+            return "whether_the_second_notes_sign_changes_it_is_not_read"
+        return "the_second_notes_sign_changes_it" if own != first else None
 
     @staticmethod
     def col_of(c: Dict[str, Any], key: Any) -> Optional[int]:
@@ -420,8 +435,9 @@ def never_only_one_end(ev: Any, page: Any, out: List[Dict[str, Any]], items: Seq
             ev_ = {"of": o["entry"].get("row"), "margin": round(BENT_SPACES - abs(c["bow"]), 3), "apart": round(apart(c["line"], o["line"], c["sp"]), 2)}
             if v["is"] == "tie":
                 p, q = (c["same"][0] if c["side"] == "above" else c["same"][-1])
-                if set(q["keys"]) & P.ink.signed:
-                    e[ONE_END_KEY] = {"refused": "the_second_note_prints_its_own_sign", "candidates": [o["entry"].get("row")], "margin": ev_["margin"]}
+                stopped = P.sign_stops_the_tie(c, p, q)
+                if stopped:
+                    e[ONE_END_KEY] = {"refused": stopped, "candidates": [o["entry"].get("row")], "margin": ev_["margin"]}
                     continue
                 start, stop = P.pick(p["keys"], e, "left"), P.pick(q["keys"], e, "right")
                 if any(x is not e and x.get("status") == "written" and x.get("kind") == "tie" and (x.get("start"), x.get("stop")) == (start, stop) for x in out):
@@ -450,8 +466,9 @@ def same_outer_note(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequen
         p, q = (a[0], b[0]) if c["side"] == "above" else (a[-1], b[-1])
         if p.get("place") is None or p["place"] != q.get("place"):
             continue
-        if never_sign and set(q["keys"]) & P.ink.signed:
-            e[OUTER_KEY] = {"refused": "a_sign_stands_before_the_second_note", "candidates": ["tie", "slur"], "margin": None}
+        stopped = P.sign_stops_the_tie(c, p, q) if never_sign else None
+        if stopped:
+            e[OUTER_KEY] = {"refused": stopped, "candidates": ["tie", "slur"], "margin": None}
             continue
         start, stop = P.pick(p["keys"], e, "left"), P.pick(q["keys"], e, "right")
         e.pop("ink_judged_guessed", None)
