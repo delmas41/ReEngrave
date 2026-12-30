@@ -13511,3 +13511,118 @@ stop: one more start than stops in the file. Both players hold the note; a notat
 Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
 that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
 19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
+
+## TRACE 2.734: CLARINET 490-491 AND THE TIE ORDER (2026-12-29, read-only, STAGED)
+
+Branch `trace-2.734` (from `probe-EB-r2` 4a16fbb74 with main 5b9e59a31). Nothing built, no gather, no page read. Records: the 12-29 recount's. His bars: main's
+`data/hand-truth/bars` (Brahms p25 last changed 2628173af, Litolff p3 43d2639a0). Crops: `out/print/tie-order-1229/`. Scripts: scratch `trace2734/`.
+
+**The cause.** Nothing is wrong with his order at Clarinet 490-491. The natural before the second note WAS read, plainly, by one of our two sign readers, before the
+curve was named. The step that names the curve asks only the other reader. At Clarinet 94, the case the leave-open version gives up, no sign is printed at all.
+**Process lesson.** "Seen and not read" was one reader's answer taken for the record's. Before a rule is given an exception, ask every reader of that ink what it filed.
+
+### A. Clarinet 490-491 (Brahms, PDF page index 25; second system, staff 2, cells 8 and 9)
+
+0. **Print (our look, `A_clarinet490_print.png`).** Bar 490: D5 and F5 on one stem, dotted halves, a sharp before the F. Bar 491: the same two places, a natural before the F.
+   One flat in the key. One curve over the top notes, one under the bottom notes. The sharp is the only sign in bar 490. **His bars:** `D5~+F#5/2.` then `D5+Fn5/2.~`, slur 490 to 491; his
+   words there: *"121 should have an arc on top and an arc on bottom going in"*; the note beside them: tie on D5, slur F#5 to Fn5.
+1. **Our file today.** F#5 right. F5 right (blue: its place was in doubt between F and G). D5 to D5 tie right. The upper curve is on the right two notes as a dashed blue curve, kind open:
+   neither right nor wrong. The printed natural itself is not in our file and nothing says so.
+2. **The natural, stage by stage.**
+   - GATHER, detector: one box, called a sharp, 0.35 (`glyph/25/1/2/9/16`). Its strokes were read as a natural (`accidental_staff_position`, `sign_own_ink`).
+   - GATHER, `sign_before_note_ink` (2.653): `natural`, `plain`, "the whole shape of a natural as this page prints it" (cover 0.986, bar 0.848; 1,490 px of ink).
+   - ADJUDICATE `adjudicate_accidental_owner`: ABSTAINED `ambiguous_height`. Two heads are printed but the detector drew three boxes; the middle one is the gap between the F and the D
+     (`A_clarinet491_boxes.png`, blue). The sign stands 0.59 of a step from that box and 0.79 from the F's, closer together than the 0.5 it needs. The F's box covers only the upper part of its head.
+   - ADJUDICATE `adjudicate_sign_by_its_ink`: ABSTAINED `no_note_level_just_after`.
+   - ADJUDICATE `adjudicate_sign_before_note`: **DECIDED natural, on the F** (`vrd:251153`). It runs before the curve is named (`adjudicate.ORDER`).
+   - The binder: `O._accidental_state` = `unknown`, `O._printed_alteration` = None. Both read `Q.ACCIDENTAL_OWNER` only; neither reads `Q.SIGN_BEFORE_NOTE`. Hence `same_pitch_accidental_unknown`.
+   - EVALUATE `apply_sign_read_before_its_note`: silent. Its never: one head boxed twice and read at two pitches (the F box F5, the gap box E5).
+3. **Why the F is right today.** By the key. The place gives F, the key has one flat (B), and bar 490's sharp ends at the barline. The natural played no part.
+4. **Under his order as dry-run (`hisrule.py`).** Same place at both ends (0 and 0), no note between. First sign: sharp, known. Second sign: None, because only the first reader was asked. So "no
+   changing sign", so a tie, and the F# is carried: F#5, wrong. The first note is RIGHT, so this is not a first note's error carried over.
+5. **The cause: (d), a reading we have that the deciding step does not ask.** Not (a) and not (b). (c) is true of the music: a slur between two different notes in one space, told from a tie by
+   the sign alone. **Tried by replay:** his plain order, with the binder also hearing `Q.SIGN_BEFORE_NOTE` where it is DECIDED. Bar 490 becomes a full slur (right; today only a dashed
+   curve), F5 stays right, the D5 tie stays, and nothing else on pages 1, 19 and 25 differs from the plain order.
+6. **It is a slur in print and in his bar.** The false tie would be our error, not a slip of his. No tile cut: he has answered it.
+
+### B. Clarinet 94 into 95 (Litolff p3, first system, staff 2)
+
+- **Print (our look, `B_clarinet94_print.png`, `B_clarinet95_close.png`):** B flat and C a second apart, half notes, tied over and under into two quarters. A flat before the B in bar 94. **No sign in bar 95.**
+  His bars: `Bb4+C5/2~`, `Bb4+C5/4`. All four notes are right in our file today; both ties are missing (a dashed curve, kind open).
+- **The "sign":** a detector box called a flat, 0.26 (`glyph/3/0/2/12/12`), lying on the barline's edge and the tail of the lower curve. Every reader that looked at its ink declined: strokes
+  `no_stem`, `sign_by_its_ink` `ink_reads_no_kind`, the owner `no_candidate`. The ink reader filed nothing before the C.
+- **Why leave-open drops it:** `_accidental_state` answers `unknown` for any sign box near the head that has no owner, whatever its ink is. C5 is lost to that; B flat 4 is lost with it, because its tie
+  is written only as the partner of the C's (`held_chord_on_one_stem_ties_both`).
+- Nothing there to read. Both ties are right under the plain order.
+
+### C. Both ways, twelve pages
+
+Every page curve the binder joined to two heads on one line or space with no note between: **822 pairs** (Brahms 464, Litolff 358). His kind by his bars; 49 matched by note name or
+by hand because our beat, name or note is missing there. "Not in the file" = one of the two notes is not written.
+
+| the second note's sign | pairs | his ties | his slurs | today's file | his plain order |
+|---|---|---|---|---|---|
+| none seen | 812 | 812 | 0 | tie 761, not written 14, a note not in the file 37 | tie 763, not written 12, a note not in the file 37 |
+| seen and read, same as the first | 0 | 0 | 0 | - | - |
+| seen and read, changes it | 8 | 0 | 8 | slur 6, kind open 2 | the same |
+| called "seen and not read" | 2 | 1 (Clarinet 94) | 1 (Clarinet 490) | kind open 2 | tie 2: one right, one wrong |
+
+- **The two orders differ on 4 of the 822:** Flutes 49 and 50 (right under his), Clarinet 94 (right under his), Clarinet 490 (wrong under his unless the second reader is heard).
+- **On one line or space the sign alone tells tie from slur here:** 812 of 812 without a sign are his ties; 9 of 9 with a printed changing sign are his slurs.
+- The 2 left open with a sign read (Horn 490, Cello 270) are open because one end of the curve "continues in another curve", not because of the sign.
+- Outside the table: 8 pairs where the two places disagree (5 his ties, 3 his slurs), and ties made by the chord rules (Horn 103, the B flat of Clarinet 94).
+- **The probe's 14 is right:** 14 curves carry a sign tied to the second note, 4 known to change, 10 waiting on what the first sounds. Five of the 14 have a note between, one has its places in doubt. The two above are beside the 14.
+
+**Six, four or three: all three are true of different things.**
+
+| lost tie | what stops it today | plain | leave-open | tie and BOTH notes right by his bars |
+|---|---|---|---|---|
+| Flutes 49 F6 | EXPORT: names F6, G6 | yes | yes | yes (bar 50 G6 becomes F6) |
+| Flutes 50 F6 | EXPORT: names G6, F6 | yes | yes | yes |
+| Horn 103 G3 | EXPORT: names G3, A3 | yes | yes | yes (bar 104 A3 becomes G3) |
+| Clarinet 94 C5 | binder: a sign box that is no sign | yes | no | yes |
+| Clarinet 94 Bb4 | goes with the C | yes | no | yes |
+| Flute 356 B5 | binder: places disagree | yes | yes | **NO**: both notes are C6, his are B5 |
+
+Plain: 6 on the right heads, 5 right in full. Leave-open: 4 and 3. Round 2's "3 rows" are those 3.
+
+**The probe's dry run did two more things it did not report.** (i) Four more notes came right by taking the first note's name: Flute 81 Gb6, Bassoon 81 Gb4, Flute 264 Db6, Violin 368 F#5. Main has
+the first three right already since landing run 21 (replayed); the fourth was not checked there. So they are not a gain of his order. (ii) Two false slurs, Flutes 45-46 and 46-47 (Litolff p1), where
+today bar 45 has an open curve; and two of his slurs came right (Bassoons 71, 73). All of (ii), and Flute 356, come from a second rule inside `hisrule.py`: where the two places read differ, the
+measured heights decide. Replayed without it, all five go back to today. **That rule is not his order and should not ride with it.**
+
+### How common the hazard is
+
+- Heads written on the twelve pages: 7,109. By the binder's test ("a sign box near it that no note owns") **163 of them have a sign seen and not tied** (135 boxes; Brahms 113 heads, Litolff 50).
+  The ink reader names a sign for 19 of the 163, guesses at 10, names none for 134. Those 134 were not looked at one by one.
+- From his bars and our key, 20 of the 163 are notes where the page should print a sign and no reader ties or names one (Brahms 14, Litolff 6). None is the second note of a curve.
+- Signs with no box and no reading at all: at most 70 of about 1,400 notes that should print one. This is an upper count, by a rough rule, not looked at. None is a changing sign at the
+  second note of one of the 822 pairs. That is the case no order can catch.
+
+### D. Options (OUR reading, not put to him)
+
+1. **Plain order.** A curve between two neighbouring notes on one line or space is a tie and the second takes the first's pitch; *never where a sign before the second note makes it a different note.*
+   Built on one sign reader only: 5 ties and 2 names gained, Clarinet 490 a false tie and 491 made wrong.
+2. **Plain order, asking both sign readers.** The same rule and the same never; a sign counts as read if either reader read it. **Replayed on all
+   twelve pages: 5 ties, 1 slur (Clarinet 490) and 2 names (Flutes 50 F6, Horn 104 G3) come right; no right tie, slur or note goes wrong; no false tie or slur is added.** The second reader changed one
+   curve's answer, this one. (Without the "one height measured" rule, so Flute 356 stays as today.)
+3. **Plain order, and a sign seen but read by neither leaves that one curve blue with both readings.** *Never where the ink reads as no sign.* With both readers heard, no curve on these pages is such a
+   case, so it costs nothing here and guards other pages. If a bare sign box is enough to leave it open, it costs both ties of Clarinet 94.
+4. **Today's order.** Loses the 5 ties, writes nothing wrong at Clarinet 490 (curve open).
+
+**What must be true for the plain order to be safe on other pages:** a changing sign before the second of two joined notes is always read by one of the two readers. On these pages it was, 9 of 9.
+Nine cases, on two publishers, is few.
+
+### The probe said / the record shows
+
+| the probe said | the record shows |
+|---|---|
+| Clarinet 490: a sign seen and not read | read as a natural, plain, and decided on that note; the binder does not ask that reader |
+| Clarinet 94: the same case | no sign is printed; the box lies on the barline and the curve's tail |
+| 6 ties back | on the right heads, yes; Flute 356 has both notes wrong, so 5 |
+| one false tie and one wrong note are the whole cost | also two false slurs in Flutes 45-47, from a rule that is not his order |
+| - | four more notes came right through the carried pitch; main already has at least three |
+
+**Not checked:** the 134 heads and 70 notes above one by one; curves never joined at both ends; pages beyond the twelve.
+The replays used the records decided on the 12-29 recount's tree, from the binder on. The last ones ran on this branch's tree, whose other landings also moved rests and beats; only
+ties, slurs and the names above were compared, and in the pages where the second reader changed nothing the code path is the plain one.
