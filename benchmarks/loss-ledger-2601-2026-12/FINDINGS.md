@@ -13459,3 +13459,55 @@ end where its ink ends; tracing through a crossing; a curve calling for a missin
 **Not checked:** which reader wrote the plain slur in row 22; the claim rows were counted by place, not tied one by one to the curve; right ties in
 the same situation for the note causes; candidates 4 to 7; LilyPond by rendering; any page outside these twelve. Whether rows 35, 36 and the eight Cello rows are limits of
 the short read cannot be told from these records.
+
+## LANDING RUN 21 (2026-12-29): 2.536 step 2 ON by default, `OMR_TIE_FOLLOWS_ITS_HEAD` (branch `land-run-21`)
+
+Sean, 2026-12-29: **"Turn on the two-voice tie switch"**. **LIMIT: the gain is in the MusicXML only; the LilyPond PDF does not draw a tie across two voices (table below).** STAGED EXPORT only; no code of the rule changed, only its default (deny-list).
+
+**Why it had been held (2.536, 12-15), and why that no longer holds.** Its own test asked for four ties gained on his pages and got one (only
+three pages were answered), and counted orphan ends per voice, which a cross-voice tie is by construction; nothing was print-checked, LilyPond
+was not looked at, and the manager's reading was that the voice placing is the lane to open (2.544). Now all thirteen pages are answered, Probe
+EB found the drop costs 12 of 95 lost ties (all Brahms), and Sean asked for it. No judged right->wrong and no ruling of his is against it. The
+voice placing is still open.
+
+**Proof (no gather, no page read).** Each saved decided record exported twice on one tree (2.721 landed), switch unset (then OFF) and 1, scored
+against the recorded bars. Records: lane 2.721's `tog/on` (the 12-29 real gathers of 2.714 decided on its tree) for 12 pages; Litolff 5 from
+`rout/unset/lit035` (a real gather that predates run 19's readers, the newest there is). Scratch `.../856574397030/scratchpad/land21/`.
+
+| publisher, page | his ties | right OFF -> ON | ties written that he says are not | right->wrong | right->gone |
+|---|---|---|---|---|---|
+| Brahms 1 | 118 | 112 -> 112 | 0 -> 0 | 0 | 0 |
+| Brahms 4 | 59 | 57 -> 57 | 0 -> 0 | 0 | 0 |
+| Brahms 5 | 121 | 109 -> 115 | 0 -> 0 | 0 | 0 |
+| Brahms 14 | 60 | 49 -> 51 | 0 -> 0 | 0 | 0 |
+| Brahms 19 | 83 | 67 -> 72 | 1 -> 1 | 0 | 0 |
+| Brahms 25 | 70 | 68 -> 68 | 1 -> 1 | 0 | 0 |
+| Litolff 1 | 71 | 67 -> 67 | 0 -> 0 | 0 | 0 |
+| Litolff 2 | 71 | 65 -> 65 | 0 -> 0 | 0 | 0 |
+| Litolff 3 | 87 | 76 -> 76 | 0 -> 0 | 0 | 0 |
+| Litolff 5 | 52 | 46 -> 46 | 0 -> 0 | 0 | 0 |
+| Litolff 7 | 40 | 38 -> 38 | 0 -> 0 | 0 | 0 |
+| Litolff 8 | 50 | 48 -> 48 | 0 -> 0 | 0 | 0 |
+| Litolff 9 | 114 | 95 -> 95 | 0 -> 0 | 0 | 0 |
+
+Every other verdict move on his bars: four pitches wrong -> right (Brahms 5: 2, 14: 1, 19: 1; the tied-to note now carries the flat). Judged
+answers (`judged score-file`, both plates): right->wrong 0, no change of any kind.
+
+**What else moved in the file, one line per plate.**
+- Brahms: 15 more tie starts (14 stops), 29 notes changed, 25 by the tie alone and 4 with a carried flat; 12 bars differ beyond ties (those flats and two blue marks on Brahms 5); notes, slurs, red unchanged; blue 90 -> 92 on page 5.
+- Litolff: nothing; the files of all seven pages carry the same ties, notes, slurs, red and blue.
+
+**One thing to know.** At one unison (Brahms 19, part P10, bar 32 into 33) both voices now start a tie and the next bar, written once, takes one
+stop: one more start than stops in the file. Both players hold the note; a notation program may show the second voice's tie as open.
+**LilyPond does NOT draw these ties, and the switch does not fix that.** All 13 ties across two voices that the switch adds to the MusicXML
+(Brahms 5: Flute 80-81 two, Bassoon 80-81 two, Horn 94 G4 and D5; Brahms 14: Flute 263 two; Brahms 19: Horn 354, 355, Violin 367, five), one line each:
+
+| where | (a) MusicXML, both notes | (b) `~` in the .ly | (c) drawn |
+|---|---|---|---|
+| Brahms 5 Flute 80-81, Bassoon 80-81, Horn 94 | yes | yes (new with the switch ON) | **no** |
+| Brahms 14 Flute 263 | yes | yes (there with the switch off too) | **no** |
+| Brahms 19 Horn 354, 355, Violin 367 | yes | yes (there with the switch off too) | **no** |
+
+Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
+that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
+19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
