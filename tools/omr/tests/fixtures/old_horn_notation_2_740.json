@@ -1,0 +1,202 @@
+{
+ "source": "Brahms 1/i Breitkopf, PDF page 26, decided from the saved slice 2026-12-29 (ROADMAP 2.740)",
+ "identity": {
+  "value": "Breitkopf & Härtel (Brahms Sämtliche Werke)",
+  "detail": {
+   "tier": "catalog",
+   "edition_path": "editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf",
+   "publisher": "Breitkopf & Härtel (Brahms Sämtliche Werke)",
+   "publisher_year": null,
+   "plate": null,
+   "work_id": "brahms--symphony-1",
+   "composer": "Brahms, Johannes",
+   "image_type": "Normal Scan",
+   "has_text_layer": false,
+   "imslp_id": "317803",
+   "source_kind": "catalog"
+  }
+ },
+ "claimed_area": [
+  {
+   "subject": "staff/26/0/5",
+   "value": [
+    2330.1,
+    1672.8,
+    2396.7,
+    1759.1
+   ],
+   "reader": "cv_claimed_register",
+   "frame": "cell:2",
+   "detail": {
+    "cell": 2,
+    "owner": "clef",
+    "owner_row": null,
+    "owner_glyph": null,
+    "unit": "area",
+    "standing": "READ",
+    "source": "clef_pagewide",
+    "change": true,
+    "kind": "bass",
+    "family": "F",
+    "line": 4,
+    "residual": null,
+    "witnesses": [
+     "detector_box",
+     "f_dot_places"
+    ],
+    "detector_box": "glyph/26/0/5/2/0",
+    "shape": null,
+    "boxes_inside": {
+     "glyph/26/0/5/2/5": {
+      "ink_px": 81,
+      "inside_px": 0,
+      "ink_share_inside": 0.0,
+      "cls": "tie",
+      "box_cover": 0.0539
+     },
+     "glyph/26/0/5/2/7": {
+      "ink_px": 912,
+      "inside_px": 204,
+      "ink_share_inside": 0.2237,
+      "cls": "tie",
+      "box_cover": 0.1735
+     },
+     "glyph/26/0/5/2/8": {
+      "ink_px": 575,
+      "inside_px": 409,
+      "ink_share_inside": 0.7113,
+      "cls": "tie",
+      "box_cover": 0.1792
+     },
+     "glyph/26/0/5/2/9": {
+      "ink_px": 915,
+      "inside_px": 570,
+      "ink_share_inside": 0.623,
+      "cls": "tie",
+      "box_cover": 0.1528
+     },
+     "glyph/26/0/5/2/10": {
+      "ink_px": 2760,
+      "inside_px": 1474,
+      "ink_share_inside": 0.5341,
+      "cls": "tie",
+      "box_cover": 0.1418
+     },
+     "glyph/26/0/5/2/14": {
+      "ink_px": 1915,
+      "inside_px": 1118,
+      "ink_share_inside": 0.5838,
+      "cls": "tie",
+      "box_cover": 0.1475
+     }
+    },
+    "ink_left_of_clef": [
+     "glyph/26/0/5/2/1",
+     "glyph/26/0/5/2/2",
+     "glyph/26/0/5/2/3",
+     "glyph/26/0/5/2/4",
+     "glyph/26/0/5/2/6",
+     "glyph/26/0/5/2/11",
+     "glyph/26/0/5/2/13",
+     "glyph/26/0/5/2/15",
+     "glyph/26/0/5/2/16"
+    ],
+    "ink_right_of_clef": [
+     "glyph/26/0/5/2/5",
+     "glyph/26/0/5/2/7",
+     "glyph/26/0/5/2/8",
+     "glyph/26/0/5/2/9",
+     "glyph/26/0/5/2/10",
+     "glyph/26/0/5/2/12",
+     "glyph/26/0/5/2/14"
+    ],
+    "space_page_px": 27.75
+   }
+  },
+  {
+   "subject": "staff/26/1/5",
+   "value": [
+    4019.0,
+    5165.0,
+    4079.0,
+    5319.0
+   ],
+   "reader": "cv_claimed_register",
+   "frame": "cell:6",
+   "detail": {
+    "cell": 6,
+    "owner": "clef",
+    "owner_row": null,
+    "owner_glyph": null,
+    "unit": "area",
+    "standing": "READ",
+    "source": "clef_pagewide",
+    "change": true,
+    "kind": "treble",
+    "family": "G",
+    "line": 2,
+    "residual": null,
+    "witnesses": [
+     "detector_box",
+     "g_curl"
+    ],
+    "detector_box": "glyph/26/1/5/6/1",
+    "shape": {
+     "g_fill": {
+      "above": 0.001,
+      "below": 0.356
+     }
+    },
+    "boxes_inside": {
+     "glyph/26/1/5/6/8": {
+      "ink_px": 9810,
+      "inside_px": 3055,
+      "ink_share_inside": 0.3114,
+      "cls": "staff",
+      "box_cover": 0.1347
+     },
+     "glyph/26/1/5/6/13": {
+      "ink_px": 482,
+      "inside_px": 12,
+      "ink_share_inside": 0.0249,
+      "cls": "ledgerLine",
+      "box_cover": 0.024
+     }
+    },
+    "ink_left_of_clef": [
+     "glyph/26/1/5/6/0",
+     "glyph/26/1/5/6/3",
+     "glyph/26/1/5/6/4",
+     "glyph/26/1/5/6/10",
+     "glyph/26/1/5/6/11",
+     "glyph/26/1/5/6/15",
+     "glyph/26/1/5/6/16"
+    ],
+    "ink_right_of_clef": [
+     "glyph/26/1/5/6/2",
+     "glyph/26/1/5/6/5",
+     "glyph/26/1/5/6/6",
+     "glyph/26/1/5/6/7",
+     "glyph/26/1/5/6/8",
+     "glyph/26/1/5/6/9",
+     "glyph/26/1/5/6/12",
+     "glyph/26/1/5/6/13",
+     "glyph/26/1/5/6/14"
+    ],
+    "space_page_px": 27.5
+   }
+  }
+ ],
+ "staves": [
+  {
+   "staff": "staff/26/0/5",
+   "clef": "treble",
+   "label": "(C) Hr."
+  },
+  {
+   "staff": "staff/26/1/5",
+   "clef": "bass",
+   "label": "Hr. (C)"
+  }
+ ]
+}
