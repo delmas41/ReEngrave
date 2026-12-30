@@ -196,5 +196,16 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "lane 2.724"
+ },
+ {
+  "n": 19,
+  "date": "2026-12-29",
+  "tile": "q1_brahms_horns_in_C_bass_clef_bar_495.png",
+  "asked": "For the horn in C in bass clef here, which do you mean: an octave below written, or as written?",
+  "sean": "Sorry- sound as written",
+  "means": "As written",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.724"
  }
 ]
