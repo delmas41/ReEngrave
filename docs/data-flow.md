@@ -26,6 +26,8 @@ python3 -m tools.omr.staged.flow_map --check                # exit 1 if this pag
 
 Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 457 flag predicates; 34 record calls this map cannot resolve.
 
+Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 458 flag predicates; 34 record calls this map cannot resolve.
+
 ## The claim order (who owns which ink, earliest first)
 
 Stroke-owner tiers (`stroke_owner.TIERS`, then the consumers stem/beam/flag) and the plan's layer (`claim_order.LAYERS`); `claim_final.mark_only()` called with the defaults; `claimed_by._ORDER` is the register consult.

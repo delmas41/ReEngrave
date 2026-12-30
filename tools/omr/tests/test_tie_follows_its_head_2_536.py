@@ -118,6 +118,7 @@ def test_one_reader_a_pair_whose_box_another_heads_run_replaced_is_dropped_there
     `paired_by_page_binding`) names box `3/1/3/4/4`, which a WRITTEN page run on two OTHER heads (`4/3 -> 5/3`) also names; the reader drops
     the pair (`page_arc_tie_pairs_replaced`) -- the loss the control met -- while the raw view keeps it. Pinned so a change to that rule is seen."""
     monkeypatch.setenv("OMR_PAGE_ARC_WRITE", "1")
+    monkeypatch.setenv(SX.TIE_UNDER_ANOTHER_CURVE_ENV, "0")          # ROADMAP 2.544 r2 (OFF): with it on this very pair stays
     Q = SX.Q
     pair = {"id": "v1", "subject": "glyph/3/1/3/3/0", "quantity": Q.TIE_PAIR, "outcome": "decided", "reason": "paired_by_page_binding",
             "value": {"start": "glyph/3/1/3/3/1", "stop": "glyph/3/1/3/4/3"}}

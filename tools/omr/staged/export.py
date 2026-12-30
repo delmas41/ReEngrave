@@ -1528,6 +1528,9 @@ class Cell:
     #: ROADMAP 2.333 (flag `OMR_DROPPED_HEAD_MARKS`, default `spot`): heads of THIS bar refused on the way out that may be real notes
     #: (`_file_dropped_heads`), `{"sub", "reason", "x", "w"}`. EMPTY unless the flag is `bar` or `spot`.
     dropped_heads: List[Dict[str, Any]] = field(default_factory=list)
+    #: ROADMAP 2.544 r2 (flag `OMR_TIED_BAR_KEEPS_ITS_VOICE`): 2 on a bar written as ONE voice whose tied note comes from (or goes to) the lower
+    #: voice of the bar beside it (`_tied_bars_keep_their_voice`): both writers write the whole bar in that voice. 0: voice 1, as before.
+    written_voice: int = 0
 
 
 def _clef_change_cells(rec: Any) -> Dict[str, set]:
@@ -5028,6 +5031,11 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
                     if _slur_over_this_tie_only(plan, key, ties["pairs"][key]):
                         counts.append(("tie_kept_under_its_slur", 1))
                         continue
+                    if tie_under_another_curve_stays_enabled() and not _a_written_curve_joins(plan, key):
+                        if "paired_by_page_binding" in (ties.get("reasons") or {}).get(key, ()):
+                            counts.append(("tie_kept_beside_another_curve", 1))          # ROADMAP 2.544 r2
+                            ties.setdefault("kept_beside", {})[key] = [str(b) for b in ties["pairs"][key]]
+                            continue
                     del ties["pairs"][key]
                     n += 1
             counts.append(("page_arc_tie_pairs_replaced", n))
@@ -5080,6 +5088,24 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
                 n += 1
         counts.append(("held_chord_tie_pairs_added", n))
     return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
+
+
+#: ROADMAP 2.544 r2, rule 2 (default OFF; "1"/"true"/"yes"/"on" turns it on)
+TIE_UNDER_ANOTHER_CURVE_ENV = "OMR_TIE_UNDER_ANOTHER_CURVE_STAYS"
+
+
+def tie_under_another_curve_stays_enabled() -> bool:
+    """ROADMAP 2.544 r2 (`OMR_TIE_UNDER_ANOTHER_CURVE_STAYS`, default OFF; STAGED EXPORT, read in `_arc_reading`). THE RULE, as a musician would say it: a
+    tie read at both its notes stays when another curve -- the slur over it, a neighbour's tie crossing it -- is written; it gives way only to a written
+    curve that joins those same two notes (page-facts: ties and slurs stand together; of stacked arcs the nearer is the tie). NEVER where the written
+    curve joins the same two notes (one curve, written once); NEVER a pair the old nearest-heads reading made (retired by Sean's 2.305 r9 ruling): only a
+    pair a reader bound at BOTH ends (`paired_by_page_binding`)."""
+    return os.environ.get(TIE_UNDER_ANOTHER_CURVE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _a_written_curve_joins(plan: Dict[str, Any], key: Tuple[str, str]) -> bool:
+    """Whether a WRITTEN page-ink run (tie or slur) joins exactly these two notes."""
+    return any((str(r["start"]), str(r["stop"])) == key for r in plan["written"])
 
 
 def _slur_over_this_tie_only(plan: Dict[str, Any], key: Tuple[str, str], boxes: Sequence[str]) -> bool:
@@ -5746,6 +5772,157 @@ def tie_follows_its_head_enabled() -> bool:
     voices keeps its tie. Never a tie between notes of two pitches (refused before this, `tie_pitch_contradiction`); never a tie the record does not
     hold; never one end alone (both heads are in the file, or nothing is written and the half-written mark of 2.343 stands)."""
     return os.environ.get(TIE_FOLLOWS_HEAD_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+#: ROADMAP 2.544 r2, rule 1 (default OFF; "1"/"true"/"yes"/"on" turns it on)
+TIED_BAR_VOICE_ENV = "OMR_TIED_BAR_KEEPS_ITS_VOICE"
+
+
+def tied_bar_keeps_its_voice_enabled() -> bool:
+    """ROADMAP 2.544 r2 (`OMR_TIED_BAR_KEEPS_ITS_VOICE`, default OFF; STAGED EXPORT). THE RULE, as a musician would say it (ours, not yet put to Sean): a
+    note held over a barline stays with the same player, so a bar written in ONE voice is written in the voice of the note it is tied to in the bar
+    beside it. Only the voice of the whole bar changes: no note, rest, value, beat, pitch or stem. NEVER a tied note whose stem was READ up put into the
+    lower voice; NEVER where the tied note stands on one beat with another note whose stem was read the OTHER way (two players there: Brahms p1 Bassoon 15,
+    his answer "the first eighth is two voices" -- moving the bar would carry the first player's notes into the second's voice); NEVER where the bar's ties lead into both voices; NEVER a bar already written in two voices; NEVER by a tie the file does not write (so
+    never between two places on the staff). It rides `OMR_TIE_FOLLOWS_ITS_HEAD`: with that off such a tie is not in the file and nothing moves."""
+    return os.environ.get(TIED_BAR_VOICE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _stands_with_another_stem(cell: Optional["Cell"], head: Dict[str, Any]) -> bool:
+    """Whether `head`'s own beat in this bar holds a note whose stem was READ the other way than another's there: two players on that beat (ROADMAP 2.544 r2)."""
+    for ev in _events(cell):
+        heads = ev.get("noteheads") or ()
+        if any(h is head for h in heads):
+            return {"up", "down"} <= {h.get("stem_direction_read") for h in heads}
+    return False
+
+
+def _written_voices_by_bar(rec: Record, part: Sequence["StaffRun"]) -> List[Tuple[Optional["Cell"], Optional[Dict[int, Set[int]]]]]:
+    """Per bar of the part, in `_flatten_part`'s order: `(cell, None)` for a bar written as one voice, `(cell, {id(head): {voice, ...}})` for a bar
+    the writer parts, `(None, None)` for a bar with nothing in it. The writer's own split (`_voice_split`, with the bar's own decline), never `Q.VOICES` raw."""
+    out: List[Tuple[Optional[Cell], Optional[Dict[int, Set[int]]]]] = []
+    divs = _divisions([list(part)])
+    in_force = None
+    try:
+        for run, i in _part_cells_in_order(part):
+            meter = _meter_dict(meter_at(run.meter, i))
+            in_force = meter if meter is not None else in_force
+            cell = run.cells.get(i)
+            one_chord.bar_declines(False)
+            events = _events(cell)
+            if not events:
+                out.append((None, None))
+                continue
+            one_chord.bar_declines(_two_stems_declined(rec, run, i, cell, in_force, divs))
+            events = _events(cell)
+            streams = _voice_split(rec, run, i, events, [])
+            if streams is None:
+                out.append((cell, None))
+                continue
+            voices: Dict[int, Set[int]] = {}
+            for number, st in enumerate(streams, start=1):
+                for ev in st:
+                    for h in ev.get("noteheads") or ():
+                        voices.setdefault(id(h), set()).add(number)
+            out.append((cell, voices))
+    finally:
+        one_chord.bar_declines(False)
+    return out
+
+
+def _tied_bars_keep_their_voice(bars: Sequence[Tuple[Optional["Cell"], Optional[Dict[int, Set[int]]]]], tie_spans: Sequence[tuple],
+                                counters: Dict[str, int]) -> None:
+    """ROADMAP 2.544 r2 (`OMR_TIED_BAR_KEEPS_ITS_VOICE`; see `tied_bar_keeps_its_voice_enabled` for the rule and its nevers). `bars` is
+    `_written_voices_by_bar`; `tie_spans` the ties the file writes, `((bar, _), (bar, _), first, last)`. One-voice bars tied to each other are one held
+    line and move together or not at all; the line takes voice 2 where every two-voice bar it is tied into holds the tied note in the lower voice."""
+    group = list(range(len(bars)))
+
+    def root(i: int) -> int:
+        while group[i] != i:
+            i = group[i]
+        return i
+    single = [c is not None and v is None for c, v in bars]
+    wants: List[Tuple[int, Set[int]]] = []
+    up: Set[int] = set()
+    shared: Set[int] = set()
+    links = []
+    for (sm, _sx), (tm, _tx), first, last in tie_spans:
+        if tm - sm != 1:
+            continue                  # inside one bar nothing changes voice; a tie joins two ADJACENT notes
+        links.append((sm, tm))
+        for here, there, own, other in ((sm, tm, first, last), (tm, sm, last, first)):
+            if not single[here]:
+                continue
+            if own.get("stem_direction_read") == "up":
+                up.add(here)
+            if _stands_with_another_stem(bars[here][0], own):
+                shared.add(here)
+            if not single[there] and bars[there][1]:
+                wants.append((here, set(bars[there][1].get(id(other)) or ())))
+    for a, b in links:
+        if single[a] and single[b]:
+            group[root(a)] = root(b)
+    lines: Dict[int, List[Set[int]]] = {}
+    for i, vs in wants:
+        lines.setdefault(root(i), []).append(vs)
+    for r, asked in lines.items():
+        if not any(vs == {2} for vs in asked):
+            continue
+        members = [i for i in range(len(bars)) if single[i] and root(i) == r]
+        if any(2 not in vs for vs in asked):
+            counters["tied_bar_left_its_ties_lead_into_both_voices"] = counters.get("tied_bar_left_its_ties_lead_into_both_voices", 0) + 1
+            continue
+        if any(i in up for i in members):
+            counters["tied_bar_left_a_tied_stem_read_up"] = counters.get("tied_bar_left_a_tied_stem_read_up", 0) + 1
+            continue
+        if any(i in shared for i in members):
+            counters["tied_bar_left_two_players_on_the_tied_beat"] = counters.get("tied_bar_left_two_players_on_the_tied_beat", 0) + 1
+            continue
+        for i in members:
+            bars[i][0].written_voice = 2
+            _stems_as_read(bars[i][0], counters)
+        counters["tied_bars_written_in_the_lower_voice"] = counters.get("tied_bars_written_in_the_lower_voice", 0) + len(members)
+
+
+#: ROADMAP 2.544 r3: the head's key for a stem the MusicXML writes ("up"/"down"); set only by `_stems_as_read`
+STEM_WRITTEN = "stem_written_as_read"
+_STEM_BEFORE = re.compile(r"\n([ \t]*)(<notehead[ >]|<beam |<notations>|</note>)")
+
+
+def _stems_as_read(cell: "Cell", counters: Dict[str, int]) -> None:
+    """ROADMAP 2.544 r3 (`OMR_TIED_BAR_KEEPS_ITS_VOICE`; Sibelius 2026-12-29 turned every stem down in a bar holding voice 2 alone): each note of a bar the
+    rule moved is written with its stem as it was READ from the ink (`stem_direction_read`, the decided `Q.STEM_DIRECTION`). NEVER a guess: a note whose
+    stem was not read, or a chord read both ways, gets none, counted; a whole note has no stem. NEVER any other bar."""
+    def add(key: str) -> None:
+        counters[key] = counters.get(key, 0) + 1
+    for ev in _events(cell):
+        heads = ev.get("noteheads") or ()
+        read = {h.get("stem_direction_read") for h in heads} & {"up", "down"}
+        for h in heads:
+            if h.get("duration_type") in ("whole", "breve"):
+                continue
+            if h.get("stem_direction_read") not in ("up", "down"):
+                add("tied_bar_notes_stem_not_read")
+            elif len(read) == 2:
+                add("tied_bar_notes_chord_stem_read_both_ways")
+            else:
+                h[STEM_WRITTEN] = h["stem_direction_read"]
+                add("tied_bar_notes_stem_written_as_read")
+
+
+def _with_read_stem(xml: str, stem: Optional[str]) -> str:
+    """`<stem>` in its schema place (after type/dot/accidental/time-modification, before notehead/beam/notations); unchanged for `stem` None."""
+    if stem is None:
+        return xml
+    return _STEM_BEFORE.sub(lambda m: "\n" + m.group(1) + ("  " if m.group(2) == "</note>" else "") + "<stem>%s</stem>\n" % stem
+                            + m.group(1) + m.group(2), xml, count=1)
+
+
+def _in_its_written_voice(cell: Optional["Cell"], lines: List[str]) -> List[str]:
+    """One bar's MusicXML lines in the voice `_tied_bars_keep_their_voice` gave the bar; unchanged for every other bar (and for a bar in two voices)."""
+    if cell is None or cell.written_voice != 2 or any("<voice>2</voice>" in ln for ln in lines):
+        return lines
+    return [ln.replace("<voice>1</voice>", "<voice>2</voice>") for ln in lines]
 
 
 def _has_printed_accidental(rec: Record, head: str) -> bool:
@@ -7186,8 +7363,32 @@ def _traced_slurs_at_beats(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_
     return out
 
 
+def _open_runs_written_as_a_kept_tie(parts: Sequence[Sequence[StaffRun]], open_runs: Sequence[Dict[str, Any]],
+                                     kept: Dict[Tuple[str, str], List[str]]) -> set:
+    """ROADMAP 2.544 r2, rule 2: the rows of the open runs whose curve the file now writes as a kept tie -- the run was seen in one of that tie's own boxes and
+    names BOTH its notes, the first as its start and the second as its stop -- so no red words ask about a curve that is in the file. NEVER a tie that was
+    not written on both its notes in the end; NEVER a run that names only one of them."""
+    if not kept or not open_runs:
+        return set()
+    tied: Dict[str, set] = {}
+    for part in parts:
+        for m in _flatten_part(part)[0]:
+            for d in m["detections"] or ():
+                if d.get("glyph") and d.get("category") == "notehead":
+                    tied.setdefault(str(d["glyph"]), set()).update(k for k in ("tied_to_next", "tied_from_prev") if d.get(k))
+    rows: set = set()
+    for (a, b), boxes in kept.items():
+        if "tied_to_next" not in tied.get(a, ()) or "tied_from_prev" not in tied.get(b, ()):
+            continue
+        for r_ in open_runs:
+            named = {(str(g_), role_) for g_, role_ in _not_dropped.open_run_notes(r_)}
+            if (a, "start") in named and (b, "stop") in named and {str(w) for w in r_.get("witnesses") or ()} & set(boxes):
+                rows.add(str(r_.get("row")))
+    return rows
+
+
 def _drop_open_words_of_written_runs(parts: Sequence[Sequence[StaffRun]], open_runs: Sequence[Dict[str, Any]], rows: set,
-                                     counters: Dict[str, int]) -> None:
+                                     counters: Dict[str, int], count_as: str = "traced_slur_at_beats_red_words_replaced_by_its_slur") -> None:
     """ROADMAP 2.709: an open run now written plain at its beats -- its own red words go (the slur stands for it); another open run's words at
     that note stay. The same rule `_draw_seen_not_joined` applies to a run it draws blue."""
     if not rows or not open_runs:
@@ -7213,7 +7414,7 @@ def _drop_open_words_of_written_runs(parts: Sequence[Sequence[StaffRun]], open_r
                 w_ = d.get("open_arc_words")
                 if w_ and (ARC_KIND_UNREAD_WORD, role_) in w_:
                     w_.remove((ARC_KIND_UNREAD_WORD, role_))
-                    counters["traced_slur_at_beats_red_words_replaced_by_its_slur"] += 1
+                    counters[count_as] = counters.get(count_as, 0) + 1
 
 
 def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_plan: Dict[str, Any],
@@ -7588,6 +7789,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         n_spans = 0
         part_slurs: List[Tuple[int, Any, Any, Any]] = []          # ROADMAP 2.595 r5: (number, first, last, start measure) of this part's slurs
         part_ties: List[Tuple[Any, Any]] = []
+        part_tie_spans: List[tuple] = []
         for kind, pools in by_kind.items():
             if kind == "tie" and record_ties is not None:
                 # ⚠️ ROADMAP 3.2b. The record's pairs, not the tie POOL's
@@ -7643,6 +7845,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                     if n > 2:
                         counters["tie_chains_over_two_notes"] += 1
                 part_ties.extend((sp[2], sp[3]) for sp in spans)
+                part_tie_spans.extend(spans)
                 for (_a, _b, first, last) in spans:
                     # ⚠️ A TIE IS NOT NUMBERED. MusicXML `<tie>`/`<tied>` join
                     # the two notes they name and carry no `number=`, so there
@@ -7672,6 +7875,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                 part_slurs.append((number, first, last, _a))
                 seen_slur_spans.setdefault(part_i, []).append((number, _a, _b))
                 counters["slur_spans_marked"] += 1
+        if part_tie_spans and tied_bar_keeps_its_voice_enabled():
+            _tied_bars_keep_their_voice(_written_voices_by_bar(rec, part), part_tie_spans, counters)          # ROADMAP 2.544 r2, rule 1
         if part_slurs and part_ties and _page_arc_bind.unread_kind_drawn_enabled():
             _mark_slur_over_its_own_tie(part_slurs, part_ties, counters)
         # ⚠️ A merged arc that binds fewer than two noteheads of one voice is
@@ -7687,6 +7892,9 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         # its open red words go, and a kind-unread run's words are not marked
         beat_rows = {c[len("page_arc/"):] for c in beat_slurs if c in bound_written and c not in bound_slurs}
         _drop_open_words_of_written_runs(parts, open_runs, beat_rows, counters)
+    kept_rows = _open_runs_written_as_a_kept_tie(parts, open_runs, (reading["ties"] or {}).get("kept_beside") or {})          # ROADMAP 2.544 r2, rule 2
+    if kept_rows:
+        _drop_open_words_of_written_runs(parts, open_runs, kept_rows, counters, "open_arc_red_words_replaced_by_the_kept_tie")
     if pa_plan is not None and _arc_seen.enabled():
         # ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON): a traced arc line whose ink is in no arc of the file is drawn once, blue, its kind
         # open -- AFTER every part's arcs, so the file's own curves are known (the guard by notes) and no note, voice or chord is touched
@@ -11236,6 +11444,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                 prev["clef"] = _clef_mid[0]           # ROADMAP 2.593 r7: written after its marks in this bar; the next bar needs no clef of its own
                 counters["clefs_written_at_their_ink"] += 1
             lines.extend(_bl_right)
+            lines[_bar_line0:] = _in_its_written_voice(cell_here, lines[_bar_line0:])          # ROADMAP 2.544 r2 (a bar no tie moved: unchanged)
             _file_bar(run, i, lines, _bar_line0, pid)
             lines.append("    </measure>")
     one_chord.bar_declines(False)
@@ -15006,6 +15215,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 # carried to in the bar passes nothing either.
                 accidental=head.get("printed_accidental"),
                 ), counters), head.get("guess"), (note_slur_runs(ev, heads) if n == 0 and head.get("guess") else None)))))
+            out[-1] = _with_read_stem(out[-1], head.get(STEM_WRITTEN))          # ROADMAP 2.544 r3 (no key on any bar the tied-bar rule did not move)
             counters["notes"] += 1
             if head.get("unison_twin") and not doubled:
                 # ROADMAP 2.175: the second voice of a head with a stem each way; subtracted in `to_musicxml`'s balance
