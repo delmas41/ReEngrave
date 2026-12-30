@@ -23,7 +23,7 @@ On both: Tesseract on the whole page at half size adds exact words of four lette
 
 INK OR BOX, per value. WHAT the word says: ink (read from the page picture). WHERE it stands and what it claims: ink (its letters' pieces inside the
 reader's box, `letter_ink`; the reader's box only where no letter piece can be cut free, and the row says so, `place_by`). WHOSE it is: ink (the middle of
-its letters against the staff lines, and the kind of word: `owner_of`). WHICH BAR: ink (its first letter's x against the bar's box).
+its letters against the staff lines, and the kind of word: `owner_of`). WHICH BAR: ink (its first letter's x against the bar's box; a part name's middle).
 
 CONVENTION: player marks, part names, tempo and technique words are printed over their staff, expression and dynamic words under it (docs/page-facts.md).
 OURS, measured on two plates: every number below. They were frozen on Brahms (Breitkopf) and Litolff and held on two unseen scores (2.716 section 4).
@@ -78,6 +78,8 @@ BOX_LOWEST, BOX_TALLEST = 0.6, 3.4
 
 #: a staff line runs through a word when it lies at least this far (spaces) inside its ink (`letter_molds.ON_LINE_MIN`)
 ON_LINE_MIN = 0.15
+#: ... and letters stand on both sides of it over at least this share of the word's width (ours: `arco` on its line 0.75, `ten.` touched by a note 0.55)
+THROUGH_WIDTH = 0.67
 
 _DARK = 90          # on the 0..255 ink picture (255 = black)
 
@@ -328,6 +330,7 @@ class Word:
     fit: Optional[float] = None
     read_as: str = ""
     metronome: str = ""
+    crossed: Optional[List[float]] = None           # the staff lines that run through its letters (`lines_through`); None: not asked
 
 
 @dataclass
@@ -492,6 +495,23 @@ def letter_ink(im: np.ndarray, s: float, b: Sequence[float]) -> Tuple[List[float
     return back(u), "ink", [back(p) for p in sorted(mine)] if others else []
 
 
+def lines_through(im: np.ndarray, s: float, b: Sequence[float], staves: Sequence[Staff]) -> List[float]:
+    """The staff lines that run through a word's letters: letters stand on both sides of the line, over most of the word's width. NEVER by its box alone: a
+    note that touches one letter of `ten.` pulls the box over the line, and the word does not stand on it."""
+    x0, y0, x1, y1 = (int(round(float(v) * s)) for v in b)
+    out = []
+    for st in staves:
+        for ly in st.lines:
+            y = int(round(ly * s))
+            if not float(b[1]) + ON_LINE_MIN * st.sp < ly < float(b[3]) - ON_LINE_MIN * st.sp:
+                continue
+            over, under = im[max(0, y0):max(0, y - 1), max(0, x0):x1] > _DARK, im[y + 2:y1, max(0, x0):x1] > _DARK
+            over, under = over[over.mean(1) < 0.9], under[under.mean(1) < 0.9]        # a row all ink is what is left of the line itself
+            if over.size and under.size and min(over.any(0).mean(), under.any(0).mean()) >= THROUGH_WIDTH:
+                out.append(float(ly))
+    return out
+
+
 def _runs_out_of_its_box(im: np.ndarray, s: float, b: Sequence[float]) -> bool:
     """A lone "1." stands free: no ink of its box runs out of it."""
     import cv2
@@ -626,7 +646,7 @@ def owner_of(w: Word, staves: Sequence[Staff]) -> Optional[Tuple[int, str]]:
     s = a or b
     if printed_over_its_staff(w):
         s = b or a
-        if a is not None and b is not None and any(w.box[1] + ON_LINE_MIN * a.sp < ly < w.box[3] - ON_LINE_MIN * a.sp for ly in a.lines):
+        if a is not None and b is not None and any(ly in (w.crossed or ()) for ly in a.lines):
             s = a                       # the upper staff's own line runs through its letters: it stands on that staff, not in the gap (2.710 r3)
     return s.index, ("above" if y < (s.top + s.bottom) / 2.0 else "below")
 
@@ -788,6 +808,7 @@ def guessed_words(lk: PageLook, pats: Sequence[Tuple[str, np.ndarray, int]], pri
             held.append(q["b"])
     for w in got:
         w.box, w.place_by, _l = letter_ink(im, s, w.box)
+        w.crossed = lines_through(im, s, w.box, lk.staves)
     near_held = [Word(w.words, w.text, list(w.box), "held", w.reader, w.place_by, read_as=w.read_as) for w, _a, _k in lk.held]
     # a sure word beside a guessed one is one phrase with it, and the phrase is guessed
     return [w for w in phrases(got + near_held, lk.boxes, sp, scope) if w.how != "held"], refused
@@ -859,7 +880,7 @@ def written_words(lk: PageLook, scope: Any = None) -> List[Word]:
     out = []
     for w in lk.sure:
         box, by, letters = letter_ink(im, lk.scale, w.box)
-        out.append(Word(w.words, w.text, box, w.how, w.reader, by, letters, None, w.read_as))
+        out.append(Word(w.words, w.text, box, w.how, w.reader, by, letters, None, w.read_as, crossed=lines_through(im, lk.scale, box, lk.staves)))
     joined = phrases(out, lk.boxes, lk.staves[0].sp, scope)
     for w in joined:                             # a phrase claims its letters where any of its words stands in other ink
         if len(w.words) > 1:
@@ -890,9 +911,12 @@ def _metronome_after(w: Word, boxes: Sequence[Dict[str, Any]], sp: float) -> str
 
 
 def bar_of(w: Word, look: "PageLook", staff: int) -> Optional[int]:
-    """The bar a word stands in: its first letter's."""
+    """The bar a word stands in: its first letter's. A part's name goes with the notes it names: where a barline runs through it, the bar most of it stands in."""
+    from .. import direction_lexicon as DL
     from .. import direction_text as DT
-    return DT._measure_at(look.spans.get(staff) or [], int(w.box[0] + 0.5 * look.staves[0].sp))
+    part = any(c == "part" and fold(t) in w.words for t, c in DL.TERMS.items())
+    x = (w.box[0] + w.box[2]) / 2.0 if part else w.box[0] + 0.5 * look.staves[0].sp
+    return DT._measure_at(look.spans.get(staff) or [], int(x))
 
 
 def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, int]], scope: Any = None) -> Tuple[List[Any], List[Any], Dict[str, Any], PageLook]:

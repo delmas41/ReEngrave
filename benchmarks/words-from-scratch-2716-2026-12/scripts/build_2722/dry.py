@@ -27,6 +27,7 @@ T=collections.Counter(); H=collections.Counter(); lost=[]; ext=[]; wb=[]
 for pl in ('bra','lit'):
     P=sorted(int(re.search(r'p(\d+)\.pkl',f).group(1)) for f in glob.glob(f'{L}/r2/mv/{pl}.p*.pkl')); P=[p for p in P if pool=='all' or (pl,p) in TR]
     K={p:page(pl,p) for p in P}; K={p:k for p,k in K.items() if k}
+    for k in K.values(): k.held=getattr(k,'held',[])
     if pool!='alone': cs=PW.copies(list(K.values())); pats=PW.patterns(cs); pr=PW.printed_forms(cs); print(pl,[(k,n) for k,_,n in pats],pr)
     for p in P:
         if (pl,p) not in TR: continue

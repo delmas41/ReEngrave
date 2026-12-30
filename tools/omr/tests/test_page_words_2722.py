@@ -5,6 +5,8 @@ Controls are REAL page pixels with the readers' own readings of them (`data_page
 `benchmarks/words-from-scratch-2716-2026-12/scripts/build_2722/make_fixture.py`):
   sempre -- Litolff p7, first system, bars 217-218: `sempre piu` under eight staves; the reader spells it exactly on five, `senpre` under the Flute, and
             nothing of `sempre` under the staff above the last;
+  ten    -- Litolff p8 bar 252: `ten.` over the Violins' fermata note, the note of the staff above touching its `e`;
+  arco   -- Brahms p25 bar 478: `arco` standing on the lowest line of its own staff (Viola);
   piu    -- Brahms p4, bars 57-60: three `pesante` over their staves and an "a 2".
 The readers themselves are not run here: their words are handed in. Each never has a test that fails without it."""
 import json
@@ -142,6 +144,21 @@ def test_whose_word(fx):
     lk = _look(fx["piu"])
     got = {w.words[0]: PW.owner_of(w, lk.staves) for w in PW.written_words(lk)}
     assert got["a2"] == (5, "above")                       # a player mark is printed over its staff
+
+
+@pytest.mark.parametrize("window, word, which", [("ten", "ten", 1), ("arco", "arco", 0)])
+def test_a_word_on_its_own_staffs_line_is_that_staffs(fx, window, word, which):
+    """`arco`: the staff's line runs through its letters, so it is not the staff's below. `ten.`: only the note that touches it meets the line; it is over the next staff."""
+    lk = _look(fx[window])
+    w = next(w for w in PW.written_words(lk) if w.words == (word,))
+    assert PW.owner_of(w, lk.staves)[0] == lk.staves[which].index
+
+
+def test_a_part_name_goes_with_the_bar_most_of_it_stands_in(fx):
+    lk = _look(fx["piu"])
+    lk.spans = {0: [(7, 0, 100), (8, 100, 400)]}
+    at = lambda words: PW.bar_of(PW.Word(words, "", [60.0, 0.0, 260.0, 40.0], "exact", "apple"), lk, 0)
+    assert at(("basso",)) == 8 and at(("cresc",)) == 7
 
 
 def test_without_the_macs_reader_an_a_due_is_never_sure_alone(fx):

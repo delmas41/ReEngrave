@@ -19906,6 +19906,8 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                 # ROADMAP 2.722: a near misspelling stands beside this word on its line: the two are one phrase, or this word alone, once the score's patterns are
                 # known (`gather_page_word_fills` files it then, as it is, where the phrase does not come together).
                 _file = (lambda *a, _w=info["held"][ci], **k: _pw_look.held.append((_w, a, k)))
+                log.abstain(g, Q.DIRECTION_WORD, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING, page_readings=[d.text],
+                            held_for_its_phrase=True, **shared)      # until then the place is known as text: its letters are no dynamic
             _file(g, Q.DIRECTION_WORD, d.text, reader=reader,
                         frame=FRAME_PAGE,
                         category=d.category, terms=list(d.terms),
