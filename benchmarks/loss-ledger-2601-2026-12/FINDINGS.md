@@ -12940,3 +12940,472 @@ Dorico or Sibelius do with one inside a bar. LilyPond carries one `\transpositio
 range) would disagree with his rule off our truth pages; none seen on them. (2) Lane 2.724(b) builds the same bass-clef rule
 differently (no switch, plate year only): land one, not both. (3) Only Brahms carries a period; other composers need a sourced one.
 
+
+## PROBE DY (ROADMAP 2.723), PART 1 -- EVERY ATTEMPT AT "A NOTE WRITTEN A STEP OR MORE OFF ITS LINE OR SPACE" (filed 2026-12-29; read-only; STAGED unless a row says otherwise; written BEFORE any page or crop was looked at)
+
+Asked for by Sean, 2026-12-29: *"We have spent a lot of turns on trying to figure out notes placed a step or more off. Make sure the probe knows all that we have done before. So that it knows how to start looking."* The numbers are the lanes' own, read from ROADMAP, this file and DECISIONS, not measured again here. The fate column WAS checked against the tree on 2026-12-29 (`test_flag_default_direction.default_on_flags` for a switch, `git grep` on origin/main, `merge-base --is-ancestor` for a branch). "N read, M broken" = lost notes put right, right notes made wrong. Lit = Litolff, Bra = Breitkopf Brahms.
+
+**Where the place is read today.** Inside the staff: the head's own ink (`head_place_ink.head_place`), hollow heads also by the walk along the stem and the page's own pictures; where the ink cannot tell, THE BOX'S MIDDLE. At the staff's edge: `first_ledger_ink`. Beyond the staff: a count of ledger lines (`far_head_reader` -> `ledger_grid.derive_note_first_step`); a refused count is written BLUE at THE BOX'S MIDDLE. `adjudicate_notehead_position` decides, `consequences.restate_pitch` names the pitch. So the box still answers in two places, both fallbacks.
+
+| # | what it tried, as a musician would say it | what it measured | fate, and why | what it left open |
+|---|---|---|---|---|
+| 1 | 2.6d/2.6g: see ledger lines in the ink, not only where the detector boxed them | 345 far notes with no owner: 0 credited | on main (owner only) | says nothing of place |
+| 2 | 2.39/2.39b/2.41: one standard box, moved onto the head's ink | place: old and new split about evenly | box size on main; place NOT wired | head-sized boxes off their head |
+| 3 | 2.50/2.212: put a hollow head at the middle of its white | box "almost always right and better" (Sean 10-01); 2.212 broke 2 far heads | REJECTED; narrow form is row 11 | -- |
+| 4 | 2.48: trace the five lines along the whole staff | 11 read, 134 broken | REJECTED/PARKED; each bar's own five lines used instead (2.57, ON) | -- |
+| 5 | 2.44 and the Sept study: carry the staff's spacing outward | Lit far 31 right of 47; Lit ledger lines 1.03-1.14 of a space, Bra 1.00 | DEAD: hand-drawn lines, a step wrong by the 4th | -- |
+| 6 | 2.44d: spacing and count together, agree = take it | Lit 28/8/8 | REJECTED (Sean 10-27, ledger lines only); not wired | -- |
+| 7 | 2.44e/2.56/2.57c/2.59: start at the note, find its own line, count in to the staff | Lit truth set 25/14/5 -> 40/3/1; Bra 11/0/0 | ON (`OMR_FARHEAD_LEDGER`): today's reader | heads whose ink is not one head |
+| 8 | head pictures and ovals for far heads | Lit 16/20/8 against the count's 25/14/5 | REJECTED 10-02/04 | -- |
+| 9 | 2.217: count ledger lines from the stroke map | wrong 9 of 9 on Sean's tiles | PARKED, not on main | -- |
+| 10 | 2.248, ink extent for every head | in-staff moves: 4 of 6 were not heads | OFF (`OMR_HEAD_INK_EXTENT`); its blue mark for an unread count is ON | the blue mark is at the box's middle |
+| 11 | 2.252: a hollow head stands where its one hole stands | 11 of 11 tiles | ON; in the staff only | refuses most stacked uppers |
+| 12 | 2.255/2.312/2.388/2.480: make the count succeed; count to the head's ink; size from the page | 2.255 tiles 6 -> 11 of 12; 2.312 about 12 pitches | ON. Refusing the head outright NOT landed: *"Stay blue"* (12-03) | one head fused with ledger stubs, or a stack |
+| 13 | 2.454/2.469/2.494/2.502-2.505: re-place every head, or stacked uppers, from ink | best: 9 read, 5 broken | stopped; 2.461/2.469 (a chord's half-seen note) ON | each acted on every head |
+| 14 | 2.516: the two stacked heads share the ink between them | 5 of 8 read, 0 of 36 broken | ON | 9 stacked heads |
+| 15 | 2.515/2.579: retrain the part that places the box | upper box -0.23 against -0.21 | CLOSED | -- |
+| 16 | 2.557/2.576: a hollow head on its last ledger, or in the space beyond | 3 of 7 read, 2 broken | parked, NOT on main | touching heads each need their own ink |
+| 17 | 2.582/2.584: read the stack as one shape by its two ends | not clean twice | CLOSED | -- |
+| 18 | 2.575: why is the count so often unread? | 246 of 305 right by count; the 8 blue ones all right | trace; not a cause | heads one line off with a DECIDED count |
+| 19 | **2.593: a head's place from its own ink against its own lines** (16 rounds) | Lit 37 pitches read, 1 broken (Horn 94, blue) | ON 12-19 | ink not its own: fused heads, a line through a hollow head |
+| 20 | Probes AA, AC, BM: read place at the far head by ink | 7 of 54; 6 of 46 with 39 broken; 9 of 37 with 44 broken | FAILED | needs the head's own ink first |
+| 21 | 2.604 / 2.603: keep a far hollow head its ledgers name; find an unboxed one | +9 notes; 22 of 30 | ON; add notes, move none | -- |
+| 22 | Probes AM, AZ, BB, BA: wider hole limit; re-measured staff lines; own line thickness; hollow size | 2 broken a scan; 0; 0; 6 read (2.616) | first three DEAD; 2.616 ON | hollow heads ARE bigger; a bigger oval alone reads 0 |
+| 23 | 2.609/AS/AT/AU -> 2.610: match a hollow head to the page's own half notes | in staff 35 pitches, 0 broken; beyond it 5 of 32, 23 broken | ON in staff; DEAD beyond | -- |
+| 24 | AY -> 2.614: ask each line and space along the stem "is a half note here?" | 41 of 42 read, 0 of 312 broken | ON; hollow, in staff and at its edge | black heads and far heads failed |
+| 25 | 2.626: a half note's place read but not decided is blue | honesty, not place | ON | -- |
+| 26 | **2.631 rounds 1-8: a finder of the head's own ink and its own ledger lines** | right heads 969 agree / 0 differ / 247 silent; lost: reads 22 of 41 | PROVED, NEVER BUILT; not on main except row 27 | reads only what stage shows; 19 silent |
+| 27 | 2.635 A: is a head at the staff's edge on a ledger, touching, or clear | 13 read, 0 broken | ON 12-24 | C (the edge line only touches the head) stopped: reads 3 of 7, moved 1 right head later explained by row 31 |
+| 28 | Probe CC: a head RESTING on its last ledger is written on the next one out | 14 lost against 315 right; second-witness finder reads 3, 0 of 1,151 broken; its staff-edge rule 2 of 2 (Trumpet 288, Viola 293) | not opened: too few | ready second witness |
+| 29 | Probes CG, CT, CX | 3 right 1 wrong; 3 read with 3 invented a page; no reach | CLOSED | -- |
+| 30 | 2.662: count lines first, then erase them (Sean's idea) | (d) 14 read 8 broken; (d2) 14 read 0 broken, tuned on the same pages; "off the counted line = wrong box" 16 caught, 53 right ones thrown out | study | a speck or tie tip joined across white to a ledger row |
+| 31 | **2.667 A: a ledger line is taken away only when neither side shows it** | 14 pitches moved, 12 of 12 with truth right | ON 12-26 | page owner drops the ink candidate (19 far notes) |
+| 32 | 2.667 B (streak in the white) / part 2 (guess at the ink, not the box) | 0 reach / about 2, once wrong | on main, OFF | -- |
+| 33 | DF 1-3, 5-9: chord's top and bottom; each hole; ink past the last ledger; the along-stem question beyond the staff; a line needs a real end; widest gap | 74-215, 19, 88, 4, 89 broken, 1 broken | DEAD | -- |
+| 34 | DF 10-11: white cut in two along a slant = on a line | 187 of 187 on three publishers; reads 2, then 0 | true fact, NOT BUILT | reach |
+| 35 | DF 12, 14, 15 -> 2.685: count the lines the STEM crosses; heads a third apart | 8 read, 0 broken | ON 12-27, blue | whole re-gather owed |
+| 36 | DF 13: two touching heads on one stem are a third | 287 of 287; reads 4 | partly in row 35 | pairs whose stem gives no walk |
+| 37 | 2.688: a refusal test measures ONE head's ink | 5 read | ON 12-27 | Flutes 51 one off, blue |
+| 38 | DK, DM, DN, 2.720: is it the carry, the chord, touching heads, a sign's ink? | carry clean; Lit chord note lost 6.6% against 1.8%; touching heads refuted; 1 real loss | not lanes for place | -- |
+| 39 | 2.651 / 2.625 / ties-and-slurs study / DV: use the tie or curve | 6 pitches by the far tie; curve shape as witness DEAD | 2.651, 2.625 ON | chain vote sets 3 (dry run) |
+
+**Two earlier counts were partly not losses.** 2.532: 5 of 13; 2.631 round 7: 12 of 53. The truth file, or a bar whose notes had slid. Any "step off" list is cleaned for those first.
+
+### (a) SETTLED -- his conventions, never to be asked again
+- No far note without a ledger line; it touches the outer line, touches a ledger, or has one through it (09-29). The line named as its own is the ink's: *"It can only be an ink read for the lines"* (10-01). A wide gap is a place to look, never a line to assume (10-01, 10-07).
+- *"yes, a line through the head means it's on the line"* (10-04). A ledger showing at the head's staff side beats one hidden inside it (10-06). A line on one side of the head is enough (10-01). A head touching the outer line with no ledger is in the first space out (10-01).
+- Ledger lines are the only witness of a far place: *"I lean towards just focusing on ledger lines"* (10-27); and of its staff (09-28, 10-28). Counts, not distances: *"measurements don't work"* (12-23). *"scans will shift the geometry ... measuring locally"* (09-30).
+- An unread far place: *"Stay blue"* (12-03). Boxes only identify; the read comes from the ink (12-16).
+- Two heads straight above one another and touching are a third: *"I think so. I can't imagine. 4th touching"* (12-23). Heads a step apart stand on opposite sides of the stem (12-22). Size is per kind of head (12-21). A worn or open ring is still a hollow head (12-16).
+- Where one box covers two heads no line runs through a head, it falls between them; count the lines first, and a box off the counted line is a wrong box (12-25).
+
+### (b) DEAD -- do not rebuild
+Carrying the staff's spacing or the ledgers' own spacing outward (5, 33, 36: hand-drawn). Geometry joined to the count (6). Head pictures or ovals beyond the staff (8, 23). A hollow head's middle or a chord's top and bottom as the place (3, 17, 33: ink is shared). The count from the stroke map (9). One staff line traced end to end (4). Retraining the box (15). Any reader that re-places EVERY head (13, 20). The curve's shape as a witness of place (39). Turning every box fallback blue or red (18, DF 8: 179 right notes for a few).
+
+### (c) NEVER TRIED, or stopped short of a verdict
+1. The 2.631 finder as a second witness beyond the staff's edge (26): 0 of 969 right heads contradicted, never wired.
+2. CC's resting-head witness and its staff-edge rule (28): Trumpet 288 and Viola 293 read, 0 broken, not built for size alone.
+3. 2.635 C (27): its one broken right head was later explained; never replayed after 2.667 A.
+4. The white cut on a slant (34) and the touching third where no stem walk exists (36): true facts with small reach.
+5. The page owner dropping the ink place when it gives a note to another staff (31): named, never fixed.
+6. A speck or tie tip joined to a ledger row (30): one case proved by experiment; no rule for ink claimed by another mark before the count.
+7. Inside the staff, BLACK heads whose ink is not theirs alone (19, 24): only hollow heads have the along-the-stem question.
+
+### PROBE DY (ROADMAP 2.723), PART 2: the 30 notes still a step or more off on today's code
+
+STAGED. Read-only; no page reads. Rows: the recount of 2026-12-29 (30: Brahms 14, Litolff 16; Litolff p5 has no current read). Each was
+followed with `note_journey` and its record rows, and its crop looked at. The groups are ONE AGENT'S LOOK at the crops plus the rows.
+
+**CAUSE.** Only 17 of the 30 are place errors, 16 of them at the staff's edge or on ledger lines and 1 inside the staff. They are not one
+fault, but in 12 of the 17 the ledger lines are visible on the page and the BOX still settled the place: the ledger reader was silent or
+refused and the box's middle was written (8), or the box lay over two heads (4). The other 5: a wrong ledger count 4, inside the staff 1.
+10 of the 17 are written plain, with nothing to warn the reader; Trumpet 288 and Viola 293 are two of them.
+
+**PROCESS LESSON.** When Sean corrects a bar, look up which rules that bar had killed. "A line seen through the head beats the head's
+touching the staff" was dropped twice (2.631 round 6; Probe DF E1) on one counterexample, Brahms Horn 78, then recorded as D3+D4. On
+2026-12-28 Sean corrected it to C3+C4 (*"C octaves"*, c1ac230c4). Nobody went back to the rule.
+
+| first cause | Brahms | Litolff | value used | who was here before, and why it did not reach these |
+|---|---|---|---|---|
+| Staff edge: the first ledger line runs through the head, which also touches the staff or the head beside it; the edge reader calls that a contradiction and is silent (Horn 78; Trumpet 288, Viola 293) | 1 | 2 | box middle | 2.635 A asks the right question; its answer was held back by Horn 78's old truth |
+| One box over two stacked hollow heads, or half of each (Flutes 54, Oboe 102, Bassoon 298 twice) | 0 | 4 | box says which ink to count | DF E2; 2.685's walk speaks only when it agrees with exactly one written head |
+| Ledger count refused, on the distance between lines or for no line at the box (Trumpets 48, Flutes 50, Flutes 55, Horn 104, Flute 228) | 0 | 5 | box middle | 2.255 widened the limit; 2.631 r8 and 2.667 part 2 found small, unsafe reach |
+| Ledger count read, but wrong by one place (Horn 274, Violin 277, Flutes 356, 361) | 4 | 0 | ink | "centre over count" is dead (DF: the count is right 418 to 4) |
+| Inside the staff: hollow head on the middle line (Oboe 229) | 0 | 1 | ink | DF E3; the along-the-stem reader is silent here |
+| **place errors** | **5** | **12** | | |
+| Not a place error: another mark or a slid bar paired with his note (Brahms Cello 16, Clarinet 66, Cello 75, Bassoon 263 and 277 twice each; Litolff Violin 95, Oboe 111) | 7 | 2 | | Bassoon 277: the sharp before the chord is boxed as two heads. Clarinet 66 is not understood |
+| His recorded note may differ from the print (Brahms p5 Cello and Contrabass 96; Litolff Viola 66, Horn 249) | 2 | 2 | | by one agent's look, ours matches the print |
+
+### PROBE DY (ROADMAP 2.723), PART 3: one rule clears the bar; it is small
+
+**1. The ink situation, both ways, by the reader's own rule.** A head at the staff's edge where `first_ledger_ink` SEES the ends of a
+ledger line level with the head's middle, and is silent only because another witness says "in a space" (the head touches the staff's own
+line, or meets the head beside it). The reader was re-run outside the pipeline on all 1,574 edge heads of the 12 truth pages and
+reproduced every filed answer (1,574 of 1,574). The situation holds 19 heads: LOST 3 (Brahms 1, Litolff 2), RIGHT 13 (Brahms 5, Litolff 8),
+3 with no note of his matched. `claim_readout ink` was not run: this is about where a head stands, not whose ink it is.
+
+**2. The rule** (wording OURS, from Sean's "a line through the head is on the line" and "touching stacked heads are a third apart"). *A note
+at the edge of the staff is on the first ledger line when you can see that line come out of the middle of its head, even if the head
+also touches the staff or the note next to it.* NEVER where the line's ends are at the head's top or bottom; never where they are hidden
+(his 2026-10-06 ruling, a visible ledger at the edge beats a hidden one, is untouched); never where two lines give different counts.
+
+**3. Dry run** (a scratch copy of the reader, one line changed). Reads 3 of 3 lost at his place: Horn 78, Trumpet 288, Viola 293. On the 13
+right it names his place 13 times: 0 changed. Of the 3 unmatched, 2 keep the place their box had and the third is a box already refused
+as a duplicate of Viola 293's head: 0 invented. It only acts where the reader is silent today, so no spoken answer can move. Of his 663 right
+first-space notes, 0 show a line through the head at ledger one. **X = 3 of the 17** (Brahms 1, Litolff 2).
+
+**Tried and not passed.**
+
+- The stem walk over the ledger count for a single head: 3 lost gained, 17 right heads moved to a wrong place. Dead (as DF round 15).
+- The stem walk placing BOTH heads where it agrees with neither: gains 2, 0 right heads fire. But that is one chord on one publisher
+  (Bassoon 298), and 2.685's written never forbids it. Kept as a fact, not a lane.
+- A count refused only because a gap is SHORT: the raw count is right 8 of 8, but on-the-line or beyond it still comes from the box.
+  Gains 1 (Flutes 55), still misses Horn 104. No lane.
+- The four wrong Brahms counts: no rule found; the walk is right on 2 and silent on 2.
+
+**NOT CHECKED.** No exported file was made: that the three notes come out right in the file is read from the code of `position.py`, not
+run. Sean's judged answers were not replayed. Litolff p5, any page outside the 12 and any third publisher were not looked at. No test was run.
+
+**One truth question, if wanted** (not put to him): Brahms page 5, Cello bar 96, last note: E-flat or F? Crop: `crops/04.png` in
+the probe's scratch folder. The Contrabass has the same note.
+
+## 2.727 (2026-12-29; Opus lane, branch `lane-2.727`; STAGED GATHER, shared reader `annotate/first_ledger_ink.py`): THE FIRST LEDGER LINE SEEN THROUGH THE HEAD'S OWN MIDDLE PLACES IT -- 3 LOST NOTES READ AT HIS PLACE, 0 RIGHT CHANGED; BUILT OFF
+
+**CAUSE.** The staff-edge reader (2.635 A) saw the ledger line come out of both sides of the head at its middle, and also saw the head touch
+the staff or the note next to it. It took that as a contradiction and said nothing. The in-staff ink reader (2.593,
+`head_place_from_ink`, `Q.NOTEHEAD_STAFF_POSITION_INK`) had already read the same head into the first space, and that place was written.
+CORRECTION TO PROBE DY: on Trumpet 288, Viola 293 and Oboe 102 the written place is an INK row, not "the box's middle"; the box only
+sent the head to the wrong reader.
+
+**PROCESS LESSON.** A reader that says "my witnesses disagree" is often holding the answer: look at which witnesses, not only at the
+silence. And a rule dropped on one counterexample must be looked up again when Sean corrects that bar.
+
+**THE OLD COUNTEREXAMPLE, RE-READ.** 2.631 round 6 dropped "a line through beats a line at the edge" on Brahms p4 Horn 78 and on his
+2026-10-06 ruling; Probe DF E1 dropped it on Horn 78 alone. Today's truth has C3 + C4 there (*"C octaves"*), so it is a case FOR the rule.
+The 10-06 ruling prefers a visible ledger at the head's edge to a line HIDDEN inside the head; here the line's two ends are visible, and
+the line at the edge is the staff's own. No other counterexample: of the 1,574 staff-edge heads re-run, none he has answered moves off his place.
+
+**THE RULE AS BUILT** (switch `OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE`, allow-list, default OFF; wording OURS). A note at the edge of the
+staff is on the first ledger line when you can see that line come out of the middle of ITS head on both sides, even if the head also
+touches the staff or the note next to it. NEVER where the ends are at the head's top or bottom, or hidden; NEVER on a line through only
+the head next to it (narrower than Probe DY's dry run, which let the neighbour's line place this head by counting a third); NEVER where two
+lines give different counts. Written plain: his convention covers it (page-facts "a ledger THROUGH a head (stubs on both sides)
+means the head is ON it"), and the lane adds no number. The reader's own older bounds for "middle" (0.25 to 0.75 of the head's height) are
+used as landed in 2.635; the lines here stand at 0.45 to 0.63.
+INK: the line's ends, the head's rows, the count, the place. BOX: which head to look at, which side of the staff, black or hollow, and
+whether the head is asked at all.
+
+**WHAT IT CAPTURES** (all 1,574 staff-edge heads of the twelve truth pages; unset gives the filed answer on 1,574 of 1,574). ON, 13 heads
+change from silent to "ledger 1": the 3 lost (Horn 78, Trumpet 288, Viola 293), 7 of the 13 right ones at the place they already have, and
+3 with no note of his matched, whose box is already there or is a duplicate of Viola 293's. The other 6 right ones stay silent.
+
+**1. THE EXPORTED FILE** (no new gather: landing run 19's saved gathers, the staff-edge rows re-filed by the real GATHER filer, then
+ADJUDICATE to EXPORT by `pipeline.decide`; control: with the switch off every re-filed row equals the saved one. The kinds are from the
+shared `lane_report` diff, called on the two files; the `lane_report` command itself needs a gather for a GATHER switch and was not run).
+
+| plate and pages | notes | what changed |
+|---|---|---|
+| Brahms p4 | 1080 -> 1080 | 1 pitch: Horn 78, D4 -> C4; its blue mark gone |
+| Litolff p7, 8, 9 | 2050 -> 2050 | 2 pitches: Trumpet 288, D4 -> C4; Viola 293, E-flat 3 -> D3 |
+| Litolff p3 | 899 -> 899 | 1 blue mark gone: Oboe 94, A-flat 5, right before and after |
+| Litolff p1, 2; Brahms p14 | 1376; 891 | nothing (the rule fires on 4 right heads, each at the place it has) |
+
+Red marks: the same in every file. Brahms p1, 5, 19, 25 were not decided again: the rule changes no head there.
+
+Unset against the file lane 2.721 made from the same gathers with its own switch unset: byte-identical on all five files (bra4, lit789, lit3, bra14, lit12).
+
+**2. SEAN.** No question arose.
+
+**3. JUDGED right->wrong 0.** His answered bars on those pages (`bt.py compare`): pitch wrong->right 3, right->wrong 0, right->gone 0,
+unwritten->wrong 0. `judged score`: identical in both arms, but it finds few of his tiles on these pages (66 right, 4 wrong
+over the five files), so the bars are the real check. The case book was not used: it re-runs nothing in GATHER ([6.12]); the answered bars above are its substitute.
+
+**TESTS.** The symbol test set with the registry, flag, ledger, reach, wiring, docs and ink-rules page tests (78 files): unset 1068 passed, 2 xfailed;
+ON 1065 passed, 2 xfailed, 3 failed (the three pins below). `staged.check`: 255 open unset and ON, line for line the same as main (255). The whole fast tier was not run.
+
+**FOR THE LANDING.** With the switch ON three pins in `test_off_staff_own_ink_2_635.py` fail as they should
+(`test_where_the_ink_cannot_say_the_reader_is_silent`, `test_a_silent_head_in_the_first_space_files_nothing_on_the_head_and_is_counted`,
+`test_a_silent_head_keeps_todays_answer_exactly`): they hold Horn 78 and Viola 293 silent, on Horn 78's old truth. The flip must change them.
+A real page read, if the manager wants one: Brahms p4 and Litolff p9, control Litolff p7.
+
+### 2.727 part B1, dry run: the 2.631 finder as a second witness
+
+Asked with the finder as it stands on main (`first_ledger_ink.find`, the round-6 port), on every head beyond the staff with his answer.
+NOT A SECOND SOURCE: it reads the same ledger strokes off the same raster as the count. Where both speak they count once ([4.7]).
+
+| today's place came from | lost: his / elsewhere / silent | right: his / elsewhere / silent |
+|---|---|---|
+| ledger count REFUSED (box middle, blue) | Litolff 3 / 0 / 2 | Litolff 7 / 0 / 16; Brahms 2 / 0 / 3 |
+| ledger count read | Brahms 2 / 0 / 2; Litolff 0 / 0 / 3 | Litolff 340 / 2 / 196; Brahms 442 / 1 / 145 |
+| staff-edge reader silent | Litolff 0 / 1 / 2; Brahms 0 / 0 / 1 | Litolff 6 / 0 / 53; Brahms 0 / 0 / 9 |
+
+- **Against a count that was read: DOES NOT PASS.** It would read 2 (Brahms Flutes 356, 361) and break 3 (Brahms Horn 272, plainly on the
+  first ledger; Litolff Flute 250, Bassoon 296). Probe DY's "0 of 969" is round 7's finder and comparison; the port on main is not spotless.
+- **One box over two stacked heads (4): DOES NOT PASS.** It reads 0: elsewhere on Oboe 102, silent on Flutes 54 and Bassoon 298 twice.
+- **Where the count was REFUSED: PASSES, SMALL, ONE PUBLISHER.** (1) A head whose ledger count was refused and is written at its box's
+  middle: lost 5 (all Litolff), right 28 (Litolff 23, Brahms 5). (2) *Where we could not count a far note's ledger lines from its box, count them from the
+  note's own ink; never where that ink cannot say, never against a count that was read.* (3) Reads 3 (Litolff Flutes 55, Horn 104,
+  Flute 228), names his place on all 9 right heads where it speaks, changes 0 right, invents 0: of the other boxes it would re-place, none is a written
+  note. X = 3, Brahms 0. It replaces a box's answer with ink where the first reader gave none, so it is not a second vote.
+  Not built. Trumpets 48 and Flutes 50 stay silent.
+
+### 2.727 part B2, dry run: why ten misplaced notes are plain
+
+| notes | who wrote the place as READ | rule |
+|---|---|---|
+| Brahms Horn 274, Violin 277, Flute 356; Litolff Flutes 54, Bassoon 298 twice (6) | ADJUDICATE `adjudicate_notehead_position`, DECIDED | `ledger_position`: a count that was read is a reading |
+| Litolff Trumpet 288, Viola 293, Oboe 102 (3) | GATHER's in-staff ink reader; no place ruling exists; EVALUATE `restate_pitch` names the pitch | the staff-edge reader's silence is kept only on the page's census row, which nothing reads |
+| Litolff Oboe 229 (1) | the same reader, inside the staff | `head_place_from_ink` |
+
+So only one of the ten was decided inside the staff, and none is a refused count: **a refused count is already written blue** (2.248).
+Why "every box fallback blue" died: it marked 7 wrong and turned 179 right notes blue. The narrower statements, wrong | right plain notes that turn blue:
+
+| statement | Litolff | Brahms | verdict |
+|---|---|---|---|
+| a head at the staff's edge whose ledger question went unanswered is blue | 3 / 35 | 0 / 7 | does not pass |
+| the same after 2.727 (Oboe 102 is left) | 1 / 35 | 0 / 7 | does not pass |
+| only where the ink named some other place | 1 / 2 | 0 / 0 | one publisher, one note |
+| a count that was read, where the box stands at another place | 1 / 277 | 3 / 20 | does not pass on Litolff |
+
+**DOES NOT PASS on both publishers in any form.** Two of the ten are answered by Part A.
+
+**BACK TO THE LEDGER, not chased:** the four wrong Brahms counts, Brahms Clarinet 66, Litolff Oboe 229, the four heads under one box over two.
+NOT CHECKED: Litolff p5 (no current read), any third publisher, the whole fast tier.
+
+## LANE 2.724 (2026-12-29, branch `lane-2.724`): three small builds Sean's answers of 2026-12-29 owe
+
+**The cause.** (a) The two-player placement treats a length INFER or ADJUDICATE guessed, with its candidates, the same as a length nobody read
+(`a_value_was_not_read`). The guess does reach EXPORT labelled; nothing is lost upstream. (b) and (c): his answers were missing, not a mechanism.
+
+**The process lesson.** A bar's sum can vouch for one thing at a time. The first form of (a) passed every Litolff page and his own bar, and then on Brahms p5 took the
+red mark off Cello bar 92 and hid a rest we had invented there: the two "players" of that bar were themselves only worked out from the bar's sum.
+It showed only because the whole movement was exported and scored on his pages, not only the bar he was asked about.
+
+**(c) words only.** `note_ink._boxes_on_a_blot_at_a_stems_end`: "NOT CONFIRMED" is now his *"Yes it does"*. No behaviour changed.
+
+**(b) a horn in bass clef before 1900** (`part_transposition.bass_clef_horn`, EVALUATE `carry_part_transposition`). Horn in F in bass clef is written a fourth below its
+sound. The date is the plate's, from the catalog's publisher line, believed only where it is not a plate number (one catalog row gives "1688", from "Part. B. 1688").
+Held, each with its own reason: no date known; printed from 1900 on; the composition and the plate on different sides of 1900. Proved by tests only.
+CORRECTED 2026-12-29: this said "0 such staves on our pages". Wrong. Brahms PDF index 26, horns in C, change to bass clef at the end of bar 494 and back in bar 507 (looked at on the
+print). The rule does not reach them: the crook is C, the clef changes inside the staff (held), and the catalog has no year for this edition. No staff in the file changes.
+OURS, to be put back to him: every other crook, written an octave above its treble-clef row.
+
+**(a) the second player's notes over a guessed length** (`OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH`, EXPORT, OFF). THE RULE: where the only thing in the way of the second
+player's line is a length we guessed, and with that guess each player's line fills the bar exactly, his notes are written, in blue. NEVER where a length was not read at all;
+where a line comes out short or long; plain; or where the page does not show two players (only a rest standing over a note says so).
+
+**It does not work inside the fence alone.** With only `_place_items_in_time` and its helpers the exported file does not change by one line, on either movement: the bars placed
+that way were already written the same. What his answer asks for is the not-printed copy, and its writer `export._unison_copy_lines` strips every guess, so the copy would be plain.
+The rule therefore asks the writer first and leaves the bar where the copy would be plain. Three lines in `_unison_copy_lines` make it work; they are their own commit.
+
+Proof, EXPORT re-run from saved records; no gather, no page read. ON below is with the three lines. Unset is byte-identical to main on all six files.
+
+| record | bars it fires on | not-printed copies written blue | "does not add up" |
+| --- | --- | --- | --- |
+| Litolff movement (night of 12-26) | 28 | 16 | 86 -> 86 |
+| Brahms movement (night of 12-26) | 43 | 55 | 237 -> 234 |
+| Litolff p0+3+5, p0+8+9, Brahms p0+1 (12-29 reads) | 3, 2, 4 | 1, 1, 0 | same |
+| Litolff p3 as he was asked (replay) | 2 | 1 | 14 -> 13 |
+
+By kind, `lane_report`'s own comparison (`parse_symbols`, `diff_arms`) run on the saved files, not the whole command, which would replay a gather (it does not list not-printed notes):
+Litolff `flags -4 | beams +4` (four notes now beamed). Brahms: `rests -1 | slurs +18 -14 | blue marks -5 | words +1 -5` (the rest was printed twice and is now printed once; the words are our own red and blue
+marks; the blue marks lost are read notes in bars that are no longer red).
+In Brahms 23 neighbouring bars change too: joined by a slur or tie to a bar now placed, they are no longer held to one voice. Their 21 new copies are plain because
+every length in those bars is READ (2.323's rule, unchanged).
+
+- **His bar, Litolff p3 Clarinets 110.** Since 2.714 round 2 the length is READ and today's file already has the copy. The case as he saw it was rebuilt by replaying page 3 on
+  commit dd01deef1 (same output as landing run 19's replay). There: unset refused and red; ON, F5's copy is written blue, the extra A5 goes, the red mark goes.
+- **His answered bars.** The rule fires on 17 bars he has answered (Litolff 10, counting 110 and 101 from the replay; Brahms 7): every length he gave is the length written.
+  Right->wrong 0 on Litolff p1, 2, 3, 5, 7, 8, 9 and Brahms p1, 4, 5, 14, 19, 25 (`bar_truth compare`, by place). The scorer does not look at not-printed copies.
+- **Red marks that go** on pages he has not answered: Brahms Oboe 141, Bassoon 125, Contrabassoon 446. Looked at on the print by the lane (not Sean): the lengths are as printed in all
+  three, and the first two are two players. Flute 410 is right on the print too and stays red: the cost of the last never. Contrabassoon 446 is one player: `staff_unison_family` counts it as an ordinary wind staff (an older fault, the same where every length
+  is read), so it gets a hidden copy for a player who does not exist. Not changed here.
+- Pages read alone know no meter, so the rule fires 0 times there; it acts on whole movements.
+- The case book has no drawer for a bar's players or its rests, so it cannot test this rule; his bars were scored directly.
+- Ink or box: (a) reads no new value. It uses the lengths, places and players already decided; the players come from stems and heads, the places across the bar from boxes (2.439, unchanged).
+
+Left: `_x_placed_streams` bars whose every note stands under or over a rest cannot be told from real two-player bars inside `_place_items_in_time`; 1 such bar in the two movements, and it does not fill.
+
+**Tests.** The symbol sets 416 passed, ON and unset, before the writer's three lines; 162 passed, ON and unset, after them. Registry and flag checks 197 passed, 1 failed:
+`test_staged_wiring ... test_the_replay_and_the_bench_are_instruments_not_readers` (`Q.DIRECTION_WORD.gate`), which fails the same on main 664dc7c8a. `staged.check` 255 on main, 255 on the
+branch unset and ON (before the three lines).
+
+## LANE 2.544 ROUND 2 (2026-12-29): A TIED BAR KEEPS ITS VOICE; A TIE STAYS UNDER ANOTHER CURVE
+
+STAGED EXPORT only. Two rules, two switches, both built OFF; unset, both files are byte-identical to main on all eight exports (thirteen truth pages).
+Saved records re-exported (12 pages: lane 2.721's `tog/on`; Litolff 5: `rout/unset/lit035`); no gather, no page read. Case book: yes, his bars only.
+
+**CAUSE.** (1) EXPORT decides a bar's voices one bar at a time and pairs the ties afterwards, so a note held over the barline is voice 2 in the parted bar and
+voice 1 in the plain bar beside it; LilyPond draws no tie between two voices. (2) `_arc_reading` gave up a tie read at both its notes as soon as any
+written curve named one of the same detector boxes, whichever notes that curve joins.
+**PROCESS LESSON.** `bar_truth` compares notes, values and ties, not voices, so it scored right->wrong 0 while round 2's first build put five bars of the
+first bassoon's line into the second's voice (Brahms 1, 15-19). His bars were read by eye for every bar that moved, and that is what found it.
+
+**RULE 1, `OMR_TIED_BAR_KEEPS_ITS_VOICE`** (ours, not yet put to Sean): a bar written in one voice is written in the voice of the note it is tied to in the bar
+beside it. NEVER a tied stem read up into the lower voice; never where the tied note shares its beat with a stem read the other way (two players there);
+never where the bar's ties lead into both voices; never a bar in two voices. The whole bar changes voice, nothing else.
+**RULE 2, `OMR_TIE_UNDER_ANOTHER_CURVE_STAYS`**: a tie read at both its notes gives way only to a written curve on those same two notes; never a pair of the
+retired nearest-heads reading (2.305 r9). On Brahms 4 that is 1 tie kept against 53 given up as before.
+
+**1. What changed in the exported file** (both ON against unset; no note, rest, value, or order of notes moves on any page)
+- Brahms: 12 bars change voice; ties +6 on both notes (rule 2); three notes gain their flat; two blue dashed "ends not joined" curves go (they ARE two of
+  those ties); one more blue note (a carried guessed flat); two tie starts and one stop leave UNPRINTED unison copies.
+- Litolff: rule 1 changes nothing, both files byte-identical (it has no such tie); rule 2 ties +2 on both notes, one red "tie or slur unread" goes.
+
+**2. Tiles:** none sent. **3. His bars:** right->wrong 0, unwritten->wrong 0, right->gone 0 on all thirteen pages, each rule alone and both.
+
+| publisher, page | his ties | right, unset -> rule 1 -> rule 2 -> both |
+|---|---|---|
+| Brahms 1 | 118 | 112 -> 112 -> 113 -> 113 |
+| Brahms 4 | 59 | 57 -> 57 -> 58 -> 58 |
+| Brahms 5 | 121 | 115 -> 115 -> 115 -> 115 |
+| Brahms 14 | 60 | 51 -> 51 -> 52 -> 52 |
+| Brahms 19 | 83 | 72 -> 72 -> 75 -> 75 |
+| Brahms 25 | 70 | 68, no change |
+| Litolff 1, 2, 5, 7, 8 | 284 | 264, no change |
+| Litolff 3 | 87 | 76 -> 76 -> 77 -> 77 |
+| Litolff 9 | 114 | 95 -> 95 -> 96 -> 96 |
+
+Pitches wrong -> right: 3 (Brahms 19: Contrabassoon 361 and Contrabass 361 Fb4, Violin 355 Cb5). His judged answers (`judged score-file`, all eight exports, both ON against unset): no answer changes status; right->wrong 0.
+`staged.check` 255 with the switches unset and ON.
+
+**The thirteen (rule 1).** All were already in the MusicXML on both notes and as `~` in the .ly, in two voices, and none was drawn. With the rule all
+thirteen are in ONE voice and DRAWN (LilyPond's own list of the ties it created): Brahms 5 Flute 80-81 Ab5, Gb6; Bassoon 80-81 Ab3, Gb4; Horn 94-95 G4, D5;
+Brahms 14 Flute 263-264 Ab5, Db6; Brahms 19 Horn 354-355 D5, F5 and 355-356 D5, F5; Violin 367-368 F#5.
+A FOURTEENTH, not in run 21's list: Brahms 1 Bassoon 14-15 Db3. In both files, NOT drawn, before and after: bar 15's first beat is two players (his note:
+"the first eighth is two voices (stems up and down)") and the file writes it as one. Its cause is that bar's voices, not the tie.
+
+**The eight (rule 2)**, all now in the MusicXML on both notes, in the .ly and drawn: Brahms 1 Violin 16 C4; Brahms 4 Bassoon 71 G4; Brahms 14 Horn 278 G4;
+Brahms 19 Contrabassoon 360 Fb4, Contrabass 360 Fb4, Violin 354 Cb5; Litolff 3 Horn 89 C4; Litolff 9 Bassoon 296 Eb4. Four of them (Bassoon 71, Horn 278,
+Horn 89, Bassoon 296) were ALREADY drawn: a `~` on a chord ties every note the two chords share, so the .ly showed them though the MusicXML did not.
+
+**The dashed curve and the word.** Round 2's replay did not add a dashed curve: it took away two (Brahms 1 Violin 16, Brahms 19 Contrabass 360), each the
+kept tie itself, which his bars have as a tie. It added one red "arc: tie or slur unread" on Brahms 1 Violin 17, about that same curve; wrong, so rule 2
+now takes back the red words of an open curve seen in the tie's own box that names both its notes. On Litolff 9 one red word GOES the same way.
+
+**The unison at Brahms 19, P10, bar 32 into 33 (Violin 367-368).** The record decides ONE tie. Bar 32's F#5 is one note written for both voices, one copy
+unprinted; the copy also carried a start, because the next bar stood in ITS voice. With rule 1 the next bar is in the printed note's voice, the existing
+`_drop_dangling_unison_ties` drops the copy's start, and one start meets one stop.
+
+**The bars that change voice, 12** (round 1 counted fifteen): Brahms 5 Flute 81, Bassoon 81, Horn 95; 14 Flute 264; 19 Horn 352, 353, 354, 356, 357 and
+Violin 368, 369, 370. LilyPond's list of every stem (with direction) and rest (with place) is the same before and after on all of them: the .ly bar is set in
+that voice's context with `\oneVoice`. Bar 357 holds three octaves E4-E5 with stems READ UP, not tied; they go with their bar.
+
+**Ink or box.** Tie pairs: the record's `tie_pair` (a box pair bound at both notes) and `page_arc_binding` (ink). Which curve replaces a tie: before, a shared
+BOX; now the NOTES the traced curve is bound to (ink); the shared box only says where to look. Stem direction: `stem_direction_read` (ink). Voice of the
+neighbour bar: the writer's own split.
+
+**Not fixed, seen here.** (a) Horn 352-354: his two short hairpins are right in the MusicXML; the .ly lacks one start and one end mark, so before LilyPond ran one
+of them ten bars on to the next `f`; with rule 1 it draws none. An older fault of the .ly writer. (b) A tie from the UPPER voice of a parted bar into a
+plain bar is not drawn either; not counted, not touched.
+
+**NOT CHECKED.** How Finale, Sibelius or MuseScore shows a bar that holds only voice 2: our MusicXML writes no `<stem>`, so a program may turn those stems
+down (bar 357's octaves are printed up) or fill voice 1 with a rest. His answered bars list these held notes in the FIRST line of the parted bar
+(Flute 80, Horn 94, Flute 263, Violin 367), which would need the lower-stemmed notes in the upper voice there; the brief forbids that against a read stem,
+so it was not tried. A whole movement and a page with its meter read. `bar_truth` does not see voices.
+
+**From the old lane (`origin/lane-2.544`):** no code. Kept as ideas: the cause; never against a stem read up; never where another tie leads to the other
+voice; a held line moves whole or not at all; only ties the file writes. Rewritten: it split the plain bar in two and moved the tied note alone (needing a meter and
+fillers); this moves the whole bar after pairing and gives LilyPond the context. Its switch `OMR_TIED_NOTES_ONE_VOICE` is not on this branch.
+
+**Functions.** Changed: `export._arc_reading`, `_pair_arcs`, `_part_xml`, `_drop_open_words_of_written_runs` (its counter's name), `Cell`; `lilypond._collect_bars`,
+`_render_bar`, `_staff_block`, `_Bar`. New: `_stands_with_another_stem`, `_written_voices_by_bar`, `_tied_bars_keep_their_voice`, `_in_its_written_voice`,
+`_a_written_curve_joins`, `_open_runs_written_as_a_kept_tie`, `lilypond._bars_in_one_context` (a one-voice bar joined to a moved one by a slur, hairpin or tie shares its
+context; no case on these pages), and the two switches. Tie and slur naming and the pitch-name refusal (2.734) are not touched.
+Scratch: `.../856574397030/scratchpad/l2544/` (`table.py`, `kinds.py`, `score.py`, `ties.py`).
+
+### Lane 2.544, round 3 (2026-12-29): a moved bar's stems are written as they were read
+
+**CAUSE.** Our MusicXML writes no `<stem>`, so a program picks the direction from the voice. The manager opened round 2's Brahms file in Sibelius: no extra
+rest, the ties ARE drawn, but every stem in a bar holding voice 2 alone points DOWN, also Horn 357's octaves, printed up.
+**PROCESS LESSON.** The .ly was right because it is told `\oneVoice`; the MusicXML had no such word. A voice change is checked in both files' readers.
+
+**THE RULE** (same switch, `OMR_TIED_BAR_KEEPS_ITS_VOICE`): in a bar the rule moved, each note is written with its stem as READ from the ink
+(`stem_direction_read`, the decided `Q.STEM_DIRECTION`). Never a guess: not read, or a chord read both ways, gets none and is counted; a whole note has none;
+never any other bar. New: `export._stems_as_read`, `_with_read_stem`; changed: `_tied_bars_keep_their_voice`, `_measure_events_xml` (one line).
+
+| page | bars | notes | stem written | not read |
+|---|---|---|---|---|
+| Brahms 5 | Flute 81, Bassoon 81, Horn 95 | 8 | 6 down | 2 |
+| Brahms 14 | Flute 264 | 4 | 4 down | 0 |
+| Brahms 19 | Horn 352-354, 356, 357, Violin 368-370 | 33 | 27 down, 6 up | 0 |
+
+The six up are Horn 357's three octaves. The two not read are Flute 81 F6 and Bassoon 81 F4: his answers list each in BOTH voices, so there is no one
+direction; a program will still choose there. Chords read both ways: 0.
+**Three measures, changed bars only.** (1) Brahms: 43 `<stem>` elements and nothing else against round 2; Litolff: nothing. Unset byte-identical (xml and .ly);
+every .ly byte-identical to round 2, so the thirteen ties are drawn as before. (2) No tiles. (3) His bars right->wrong 0, right->gone 0 on all thirteen pages; the
+scorer does not read stems.
+**NOT CHECKED:** the new file in Sibelius. Test: the real record of Horn 355-357 (`fixtures/tied_bar_stems_brahms_p19_horn_2544.json.gz`), no stem with the switch off.
+
+
+## LANE 2.736 (with 2.738 b-e), 2026-12-29: the last stage may not drop ink without saying so. STAGED EXPORT + ledger, four switches, all OFF.
+
+**Cause.** Every guard we had (2.333, 2.640, 2.684) asks what became of a BOX. A note no box was drawn for, or whose box a wider one took, has no
+subject, so no guard could speak for it. The misplaced words have a second cause: `_file_dropped_heads` took the bar from the strip the box was CUT
+from, and asked for the decided owner for one reason word only. The ledger's "no reason filed" has a third: EXPORT's word per note was never saved
+with a read. 2.580 found that on 12-17 and built nothing, so it came back.
+**Process lesson.** Add up the ink, not the boxes; and a finding with no code behind it returns.
+
+**What guarded before.** `seen_not_written.py` guards boxed marks and trusts "claimed by a written mark" by box; `staged.check` guards wiring,
+producers, margins and flags. Neither looks at ink. The new module `ink_at_export.py` runs after `seen_not_written` and reads what it filed.
+
+**The rule** (`OMR_SOLID_HEAD_WRITTEN_OR_MARKED`): every solid notehead standing on a stem is a written note, or the red word "unread note" stands at
+its spot in its own part. No pitch, no length. Nevers, each counted by name: a beam runs into it; a clef's ink; flatter than a head (under 0.8 space);
+a stem under 2.5 spaces; a written note's box, or a red word's, over a third of it; a staff held out.
+
+**Unseen pages first (the look is mine, not Sean's).** Probe ED's rule unchanged on the 31 other pages of both movements: 33 places, 22 real, 3
+already written, 8 not notes (3 pieces of a C clef, 2 whole rests a flat's upright touches, 2 letters p, 1 eighth rest). With the four added clauses:
+the same 9 on ED's twelve pages, 22 of 22 real on the others. The clauses were set on those same crops, so there is NO page left that is unseen by
+the final rule; each size rests on 2 or 3 marks (shortest real stem 2.63 spaces against the 2.5 limit).
+
+**What changed in the exported file, thirteen truth pages, all four ON against unset. Only red words; no note, rest, tie or mark moves.**
+
+| plate | words added (2.736) | words moved to their own part | words taken out of a neighbour's part |
+|---|---|---|---|
+| Brahms | 6: Horn 8, Clarinet 352 and 365, Violin II 356, Viola 367 and 370 | 4: Horn 78, Violin 96; p1 Horn to Contrabassoon, p1 Trumpet to Horn | 0 |
+| Litolff | 4: Bassoon 110, Clarinet 159 (p5, not one of ED's pages), Trumpet 278, Viola 288 | 2: p1 Horn to Bassoon, p8 staff 9 to staff 8 | 3: p9 Viola, three notes of the staff below it, which is held out (its bars are red) |
+
+- Judged right->wrong 0, right->gone 0, on every page, each part alone and all together (every verdict count is the same).
+- Red words ADDED by 2.736 to a bar fully right against his bars: 0. All 10 stand in a bar where the ledger or his bars show a note lost or wrong.
+- COST of the move: 3 words now stand in a fully right bar (Brahms p1 Contrabassoon, system bar 2; Litolff p1 Bassoon bar 8; Litolff p8 staff 8,
+  system bar 6). They were false words before too, in 4 fully right bars of the neighbours. By my look at the crops they lie on a meter's 8, an arc
+  or a hollow head already written. Moving is right about the PART; it does not make a false word true.
+- The 9 and the 2: all nine marked in their own part, both moved. On p19 three of the marks stand in bars already written red.
+
+**A held-out staff no part can carry** (`OMR_HELD_STAFF_ALWAYS_SHOWN`): EC was right that the code has the gap and wrong that it happened on Litolff p8.
+There the red bars stand in three parts, and in every saved record (thirteen pages and both movements) no system falls in the gap. So it changes
+nothing today. Forced on record rows of Litolff p7-9, it writes "unread staff below" on the staff beside it in both files and nothing else.
+
+**The ledger** (no switch; a tool). Lost or wrong items of his whose value was decided and not written, whose reason we could not name: 156 -> 0 on the
+thirteen pages, the same files read twice. 125 are notes of a staff held out, 22 more have no pitch read (not traced one by one).
+A read saved before this says "EXPORT's own reason was not saved with this read".
+
+**Silent exits** (`OMR_SILENT_EXITS_COUNTED`, report only) count every unwritten head and rest box by how it ends and why, and GATHER's refused second
+looks (Litolff 2,006, Brahms 5,042 on these records). No new red word: a word on each is dead (ED).
+
+**Ink or box.** Ink: the head's length, thickness, fill, height; its stem and the stem's length; the beam; the clef's claim; its staff, from the
+lines, ledger lines or stem. Horn 8 fell to "nearest staff" (right on the print). Box: "is it written", "does a word stand there", which bar.
+For the move: the owner is the record's decided owner; five of the six came from the page owner or a ledger line, Litolff p8 from distance.
+
+**Not checked:** a third publisher; hollow heads; Sean's eye on any of the 22 unseen marks; the drawn LilyPond page; the fast tier.
+
+## LANE 2.740 round 2 (2026-12-30): one bass-clef rule, and ownership before the range test (supersedes "NOT FIXED HERE" and open item 2 above)
+
+**One rule.** 2.724 (b)'s unswitched bass-clef horn rule (landing run 22) is removed. Switch unset: a horn in bass clef is held
+("old or new notation not decided") whatever the plate's year, and the saved page-26 slice exports byte-identical to main before run 22
+(114305e3d). Switch ON gives 2.724 (b)'s answer where both reach (F bass, plate before 1900: a fourth below the sound) and adds the
+composer's period. Where 2.671 closes on its labelled default, or on an octave lower by range, his ruling replaces it (no guess note);
+a reading closed "as written" by the part's own notes stands.
+
+**Order (under the switch only).** A note `Q.GLYPH_OWNER` gave to another staff, or left without an owner, is no witness to the range
+test. Of the three notes that vetoed an octave lower: page 19 G6 is the staff above's (moved to G2), page 6 G6 has no owner
+(`far_no_rungs`), page 6 B6 is given to the horn by distance and stays -- one note, below the two-note bar, so no veto. 19 of 165
+witnesses leave. With no period and no year, 2.671 alone then writes these Brahms horns an octave lower by range (146 witnesses; as
+written excluded by 19, octave lower out 1); a part with no note out of range takes its default, "as written", with its note.
+
+**Horn bar 136, E5 to E-flat5.** `OMR_OTHER_STAFF_SIGN` (2.669 rule 2) compares players by SOUNDING pitch and skips a staff with no
+decided transposition; once the horn has one, another staff's printed flat reaches this note. No accidental code is touched by 2.740.
+
+**Measured again** (same slice, final code): the ON file is identical to round 1's (1 note, 51 red marks, the horn-C part's
+`<transpose>`); `staged.check` 255 unset, ON and on origin/main; the lane's test set 232 passed, 17 failed unset and ON, all in
+`test_accidental_spelling_2669_cases.py`.

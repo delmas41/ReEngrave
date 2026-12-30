@@ -1,11 +1,11 @@
 {
  "source": "Brahms 1/i Breitkopf, PDF page 26, decided from the saved slice 2026-12-29 (ROADMAP 2.740)",
  "identity": {
-  "value": "Breitkopf & Härtel (Brahms Sämtliche Werke)",
+  "value": "Breitkopf & H\u00e4rtel (Brahms S\u00e4mtliche Werke)",
   "detail": {
    "tier": "catalog",
    "edition_path": "editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf",
-   "publisher": "Breitkopf & Härtel (Brahms Sämtliche Werke)",
+   "publisher": "Breitkopf & H\u00e4rtel (Brahms S\u00e4mtliche Werke)",
    "publisher_year": null,
    "plate": null,
    "work_id": "brahms--symphony-1",
@@ -197,6 +197,44 @@
    "staff": "staff/26/1/5",
    "clef": "bass",
    "label": "Hr. (C)"
+  }
+ ],
+ "vetoing_notes": [
+  {
+   "subject": "glyph/6/1/4/0/5",
+   "pitch": {
+    "value": "G6",
+    "reason": "position_and_clef"
+   },
+   "owner": {
+    "value": null,
+    "outcome": "abstained",
+    "reason": "far_no_rungs"
+   }
+  },
+  {
+   "subject": "glyph/6/1/4/0/10",
+   "pitch": {
+    "value": "B6",
+    "reason": "position_and_clef"
+   },
+   "owner": {
+    "value": "staff/6/1/4",
+    "outcome": "decided",
+    "reason": "distance"
+   }
+  },
+  {
+   "subject": "glyph/19/1/5/0/22",
+   "pitch": {
+    "value": "G6",
+    "reason": "position_and_clef"
+   },
+   "owner": {
+    "value": "staff/19/1/4",
+    "outcome": "decided",
+    "reason": "staff_band_no_box"
+   }
   }
  ]
 }

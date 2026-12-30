@@ -3190,7 +3190,11 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
     (DECIDED `Q.PITCH` from position and clef, no candidates -- never a guessed head) on every staff of the part in that same crook and
     clef, sounded under each reading, against the instrument's sounding range (`part_transposition.octave_by_range`). One reading fits:
     it follows (`octave_by_range`). The default (Adler) fits and so does the other: a LABELLED default (`octave_by_default`, written
-    with a note at the part). The pure body: `part_transposition.decide_staff`."""
+    with a note at the part). The pure body: `part_transposition.decide_staff`.
+
+    ROADMAP 2.740 (`OMR_OLD_HORN_NOTATION`, default OFF): a note ADJUDICATE gave to another staff, or left without an owner, is no
+    witness to the range test (`move_glyph` restates its pitch only after this rule), and horns of the old notation take Sean's reading
+    (`part_transposition.apply_old_notation`)."""
     from . import part_transposition as PT
     if not PT.enabled():
         return []
@@ -3226,6 +3230,7 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
     if reason == PT.OPEN:
         row = detail["open"]["row"]
         witnesses: List[Tuple[str, str]] = []
+        owner_first, not_its_own = PT.old_notation_enabled(), 0      # ROADMAP 2.740: ownership settles before a note may witness
         for st in staves:
             got = base(st) if st != subject else (value, reason, detail)
             if got[1] != PT.OPEN or got[2]["open"]["row"] != row:
@@ -3234,9 +3239,17 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
                 if log.verdict(Q.PITCH, pv.subject) is not pv or pv.outcome is not Outcome.DECIDED or pv.candidates \
                         or pv.reason not in ("position_and_clef", "position_and_clef_change"):
                     continue
+                if owner_first:
+                    ov = log.verdict(Q.GLYPH_OWNER, pv.subject)     # ADJUDICATE's word, filed; `move_glyph` restates the pitch only later
+                    if ov is not None and (ov.outcome is not Outcome.DECIDED or ov.value != st.to_key()):
+                        not_its_own += 1
+                        used.append(ov.id)
+                        continue
                 witnesses.append((str(pv.value), "%s/%s/%s" % (pv.subject.page, pv.subject.system, pv.subject.cell)))
         chosen, outcome, rdetail = PT.octave_by_range(witnesses, detail["open"]["candidates"], detail["open"]["default"],
                                                       PT.RANGES.get(row[0]), instrument=str(row[0]).lower())
+        if owner_first:
+            rdetail = dict(rdetail, left_out_not_this_staffs=not_its_own)
         detail.update(range_test=rdetail, octave=outcome)
         reason = outcome
         if chosen is not None:

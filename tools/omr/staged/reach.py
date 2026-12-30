@@ -545,6 +545,10 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.640: pure rules and the switch (`OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD`, LANDED ON 2026-12-24) for the exporter's red word at the spot of a mark seen
     # and not written (`export._file_seen_not_written`, the LilyPond twin `lilypond._attach_seen_mark_words`); files no row of its own.
     "seen_not_written.py",
+    # ROADMAP 2.736 / 2.738: the pure rules and four switches (`OMR_SOLID_HEAD_WRITTEN_OR_MARKED`, `OMR_RED_WORD_IN_ITS_OWN_PART`, `OMR_HELD_STAFF_ALWAYS_SHOWN`,
+    # `OMR_SILENT_EXITS_COUNTED`, all built 2026-12-29, default OFF) for "the last stage may not drop ink without saying so" (`export._file_solid_heads`,
+    # `_file_dropped_heads`, `_held_out_marked`, the report's `silent_exits`, the LilyPond twin); reads page rows, files no row of its own.
+    "ink_at_export.py",
     # ROADMAP 2.715: the pure placement and the switch (`OMR_MARK_WRITTEN_AT_ITS_NOTE`, default ON) for a dynamic or word written at the note it is printed with
     # (`export._part_xml`, the LilyPond twin `lilypond._collect_bars`); reads page rows, files no row of its own.
     "mark_place.py",

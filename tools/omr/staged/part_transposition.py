@@ -46,6 +46,12 @@ CONVENTION FROM REFERENCES / WHAT WOULD FALSIFY IT / NOT CONFIRMED BY SEAN (the 
   NOT CONFIRMED BY SEAN: any row; that the old bass-clef horn notation is the one on our plates; that Brahms's unmarked "in C" horns
   are basso.
 
+RULED BY SEAN 2026-12-29, HORNS IN THE OLD NOTATION (ROADMAP 2.740; switch `OMR_OLD_HORN_NOTATION`, default OFF; `apply_old_notation`).
+Composers of the classical and romantic periods (the dossier's `composer_period`), else a plate engraved before 1900: a horn in C in treble
+clef sounds an octave lower and in bass clef as written; the horn in F in bass clef is written a fourth below its sound. OURS: another crook
+keeps the same octave between its two clefs. It is the ONLY bass-clef horn rule (lane 2.724 (b)'s unswitched copy is removed): with the
+switch off a horn in bass clef is held, as above. Under the switch the range test also reads only notes whose owning staff is this one.
+
 Pure: no record, no file. The switch predicate lives here so every stage asks one function.
 """
 from __future__ import annotations
@@ -168,9 +174,11 @@ def apply_old_notation(value: Optional[Dict[str, Any]], reason: str, detail: Dic
     if any(k not in rows for k in kinds):
         return same
     mixed = any(k != clef for k in clefs_inside)
-    if not mixed and clef == "treble" and (value is not None or reason not in _FILLABLE or pitch != "C"):
-        return same                           # a treble-clef reading 2.671 writes is never changed here
     d, c, o = rows[clef]
+    agrees = value is not None and (value.get("diatonic"), value.get("chromatic"), value.get("octave_change")) == (d, c, o)
+    if not mixed and clef == "treble" and not (pitch == "C" and (reason == "octave_by_default" or (value is None and reason in _FILLABLE)
+                                                                  or (reason == "octave_turned_by_range" and agrees))):
+        return same                           # a treble-clef reading from a printed word or the part's own notes is never changed here
     ours = "bass" in kinds and pitch not in _SEAN_CROOKS
     out = {"instrument": "Horn", "pitch": pitch, "register": register, "diatonic": d, "chromatic": c, "octave_change": o,
            "source": SEAN_OLD, "note": OURS_OLD_NOTE if ours else None, "old_notation": True,

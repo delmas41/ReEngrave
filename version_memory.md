@@ -10,6 +10,14 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-30 -- Landing run 22: four lanes landed with their switches OFF (2.727, 2.724, 2.544 round 2, 2.736/2.738); 2.730 left out
+
+STAGED. No default flipped. 2.727 (`OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE`), 2.724 (`OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH`, with a5bccac6d
+outside its fence in `export._unison_copy_lines`, inert while off; the bass-clef horn rule in `part_transposition` carries no switch), 2.544
+round 2 (`OMR_TIED_BAR_KEEPS_ITS_VOICE`, `OMR_TIE_UNDER_ANOTHER_CURVE_STAYS`), 2.736/2.738 (`OMR_SOLID_HEAD_WRITTEN_OR_MARKED`,
+`OMR_RED_WORD_IN_ITS_OWN_PART`, `OMR_HELD_STAFF_ALWAYS_SHOWN`, `OMR_SILENT_EXITS_COUNTED`). Export of saved records Brahms p19 and Litolff p3
+byte-identical to origin/main. 2.730 dropped on three fast-tier failures (ROADMAP 2.730). main `610e6dd16`.
+
 ## 2026-12-29 -- Landing run 21: 2.536 step 2, the two-voice tie switch, ON by default
 
 STAGED EXPORT only. `OMR_TIE_FOLLOWS_ITS_HEAD` is ON by default (deny-list; 0/false/no/off turns it off), on Sean's "Turn on the two-voice tie
