@@ -12297,7 +12297,7 @@ def _players_fill_the_bar(items: Sequence[Tuple[Dict[str, Any], Optional[int]]],
 #: ROADMAP 2.724 (a). THE RULE, as a musician says it: where the only thing in the way of the second player's line is a length we GUESSED, and with
 #: that guess each player's line fills the bar exactly, the second player's notes are written, in blue. Sean 2026-12-29, shown Litolff p3 Clarinets
 #: bar 110 and asked "Yes, in blue" or "No, leave them out, as we do now": "Yes".
-#: NEVER where a length was not read at all; never where a player's line comes out short or long; never plain; never a length chosen here (the
+#: NEVER where a length was not read at all; never where the page does not show two players (only a rest over a note says so); never where a player's line comes out short or long; never plain; never a length chosen here (the
 #: guess stands on the note already, with its candidates); never a read note moved.
 SECOND_PLAYER_OVER_A_GUESSED_LENGTH_ENV = "OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH"
 SECOND_PLAYER_OVER_A_GUESSED_LENGTH_RULE = "second_player_over_a_guessed_length"
@@ -12317,9 +12317,11 @@ def _length_guesses(e: Dict[str, Any]) -> List[Dict[str, Any]]:
 
 def _every_length_read_or_guessed(items: Sequence[Tuple[Dict[str, Any], Optional[int]]]) -> bool:
     """True where each mark's length is READ, or GUESSED upstream with the candidates it was chosen from. A note standing beside one whose value
-    nobody read (`unread_mate_beside`), a mark with no length, or a guess that names no candidates is not that."""
+    nobody read (`unread_mate_beside`), a mark with no length, or a guess that names no candidates is not that. Nor is a bar with a note whose
+    player the page does not name (`_x_placed_streams`, 2.439: two players worked out from a rest over a note, the bar's sum the only proof):
+    that sum cannot vouch for the split and for a guessed length at once (Brahms Cello bar 92: a rest we invented, its bar no longer marked)."""
     for e, _v in items:
-        if e.get("unread_mate_beside") or not e.get("duration_beats"):
+        if e.get("unread_mate_beside") or not e.get("duration_beats") or (_v is None and e.get("kind") != "rest"):
             return False
         gs = _length_guesses(e)
         if not _event_duration_certain(e) and not (gs and all(g.get("candidates") for g in gs)):

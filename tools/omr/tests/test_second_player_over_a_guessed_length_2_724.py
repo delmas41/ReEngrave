@@ -7,7 +7,7 @@ NEVER where a length was not read at all; never where a player's line comes out 
 THE CASES ARE REAL (rule 7): the arguments `_place_items_in_time` was called with (`data_second_player_guessed_length_2_724.json`). `clarinets_110` is
 HIS bar as it stood when he was asked: page 3 re-read from its saved gather on the tree and switches the question was cut from (landing run 19 with
 2.714 round 1, commit dd01deef1); today's reader reads that length, so today's record no longer holds the case. The others are from the saved
-reads of 2026-12-29, except `litolff_p0_forward`, from the night of 2026-12-26: its list of unwritten glyphs is emptied here, because in the real
+reads of 2026-12-29, except two from the night of 2026-12-26: `brahms_p5_cello_92`, and `litolff_p0_forward`, whose list of unwritten glyphs is emptied here, because in the real
 bar that older refusal comes first and this rule's own never would not be reached."""
 import collections
 import copy
@@ -118,6 +118,17 @@ class TestItsNevers(unittest.TestCase):
         placed, ctr, _ = _place("litolff_p0_forward", blue_copies=True)
         self.assertIsNone(placed)
         self.assertEqual(ctr[LEFT + "a_players_line_comes_out_short"], 1)
+
+    def test_two_players_worked_out_from_a_rest_over_a_note_are_not_two_players_here(self):
+        """Brahms p5 Cello bar 92 (his truth: Bb2 quarter, eighth rest, Bb2 eighth, two eighth rests, one line): one rest of the bar is our invention. The bar's sum was the only proof
+        that two players stand there; over a guessed length it took the red mark off the bar and hid that rest. Able to fail: the same bar with
+        every note given a player is placed."""
+        placed, ctr, _ = _place("brahms_p5_cello_92", blue_copies=True)
+        self.assertIsNone(placed)
+        self.assertEqual(dict(ctr), {REFUSED: 1})
+        named = copy.deepcopy(CASES["brahms_p5_cello_92"])
+        named["items"] = [[e, 0 if v is None and e["kind"] == "chord" else v] for e, v in named["items"]]
+        self.assertIsNotNone(_place(named, blue_copies=True)[0])
 
     def _spoiled(self, spoil):
         c = copy.deepcopy(CASES["clarinets_110"])
