@@ -23,6 +23,7 @@ from ..adjudicate import Checkable, Evidence, Mode, Ruling, Term, decision, tall
 from .. import record as R
 from .. import one_ink as _one_ink
 from .. import arc_claim as _arc_claim
+from .. import arc_named_after as _ANA
 from .. import second_on_one_stem as _second_on_one_stem
 from .. import far_tie_by_ledger_count as _far_tie
 from .. import arc_open_end as _AOE
@@ -2657,6 +2658,11 @@ def _step_with_extent(ev: Evidence, row: Any, extent: Optional[Dict[str, Any]]) 
     return _head_step(ev, row)
 
 
+def _hears_both_sign_readers(ev: Evidence) -> bool:
+    """ROADMAP 2.734 (`OMR_ARC_BOUND_FIRST_THEN_NAMED`): the page arc pass asks both sign readers whether a note prints a sign, and takes a box whose ink reads as no sign for none."""
+    return _ANA.enabled() and Q.SIGN_BEFORE_NOTE in ev._spec.wants
+
+
 def _accidental_state(ev: Evidence, head: Tuple) -> str:
     """`printed` / `unknown` / `none` -- is a printed accidental on this head?
 
@@ -2668,6 +2674,11 @@ def _accidental_state(ev: Evidence, head: Tuple) -> str:
     key = row.subject.to_key()
     cell = row.subject.at(Kind.CELL)
     state = "none"
+    both = _hears_both_sign_readers(ev)
+    if both:
+        state = _ANA.second_reading(ev.verdicts(Q.SIGN_BEFORE_NOTE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell), key)[0]
+        if state == "printed":
+            return state
     for a in ev.rows(Q.ACCIDENTAL_STAFF_POSITION,
                      scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
         ow = ev.verdict(Q.ACCIDENTAL_OWNER, subject=a.subject)
@@ -2676,6 +2687,8 @@ def _accidental_state(ev: Evidence, head: Tuple) -> str:
                 return "printed"
             continue
         if ow is not None and ow.reason in _ACC_NOT_AN_ACCIDENTAL:
+            continue
+        if both and _ANA.box_is_no_sign(ev.verdict(Q.SIGN_BY_ITS_INK, subject=a.subject)):
             continue
         for b in ev.rows(Q.GLYPH_BOX, subject=a.subject):
             pb = (b.detail or {}).get("bbox_page_px")
@@ -2702,6 +2715,8 @@ def _printed_alteration(ev: Evidence, head: Tuple) -> Optional[str]:
         ow = ev.verdict(Q.ACCIDENTAL_OWNER, subject=a.subject)
         if ow is not None and ow.outcome is Outcome.DECIDED and ow.value == key:
             seen.add((ow.detail or {}).get("alteration"))
+    if not seen and _hears_both_sign_readers(ev):
+        return _ANA.second_reading(ev.verdicts(Q.SIGN_BEFORE_NOTE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell), key)[1]
     return next(iter(seen)) if len(seen) == 1 and None not in seen else None
 
 
@@ -7816,6 +7831,7 @@ def _file_refused_binding(ev: Evidence, entry: Dict[str, Any], b: Dict[str, Any]
 def _arc_neighbour_reads(ev: Evidence, page: Any) -> Dict[str, Any]:
     """What ROADMAP 2.726's rule three and 2.728's four rules ask of the page beside the curves and heads (`arc_with_its_neighbours`, `arc_whole_curve`), each read at its own subject."""
     return {"signs": lambda: ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=page),
+            "signs_before": lambda: ev.verdicts(Q.SIGN_BEFORE_NOTE, scope=Scope.SELF_AND_DESCENDANTS, subject=page) if _hears_both_sign_readers(ev) else (),
             "clef": lambda staff: ev.verdict(Q.CLEF, subject=staff),
             "key": lambda staff: ev.verdict(Q.KEY_SIGNATURE, subject=staff),
             "slot": lambda staff: ev.verdict(Q.SLOT_INDEX, subject=staff),
@@ -8406,7 +8422,8 @@ def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, A
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER,
            Q.CELL_STAFF_SPACE, Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES,
            Q.CLEF, Q.KEY_SIGNATURE, Q.SLOT_INDEX, Q.PART_PARTITION,          # ROADMAP 2.726 rule three
-           Q.NOTE_MARK),          # ROADMAP 2.728 rule A: a note's own staccato, its ink
+           Q.NOTE_MARK,          # ROADMAP 2.728 rule A: a note's own staccato, its ink
+           Q.SIGN_BEFORE_NOTE, Q.SIGN_BY_ITS_INK),          # ROADMAP 2.734: the second sign reader, and whether a box called a sign reads as one
     subjects_from=Q.PAGE_ARC,
     reasons=("bound", "none_bound", "no_witnessed_run"),
     mode=Mode.ADDITIVE,

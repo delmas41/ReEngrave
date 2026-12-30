@@ -322,6 +322,9 @@ class _Signs:
         for v in reads["signs"]():
             if v.outcome is Outcome.DECIDED and isinstance(v.value, str):
                 self.of.setdefault(v.value, set()).add(_ALT.get(str((v.detail or {}).get("alteration"))))
+        for v in reads["signs_before"]():          # ROADMAP 2.734: the second sign reader (empty with its switch off); it never speaks where the first gave the note a sign
+            if v.outcome is Outcome.DECIDED:
+                self.of.setdefault(v.subject.to_key(), set()).add(_ALT.get(str((v.detail or {}).get("alteration"))))
 
     def own(self, head: Dict[str, Any]) -> Any:
         """The alteration this note's own printed sign gives; None where it prints none, `False` where its signs do not agree or are not read."""

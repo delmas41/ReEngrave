@@ -83,6 +83,7 @@ from .record import Q, meter_at
 from . import staccato_ink as _staccato_ink        # ROADMAP 2.629 rule C (one printed dot written once)
 from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what this module files of every mark, bar and decision of its own (no byte of the file depends on it)
 from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default ON): a dynamic or word is written at the note it is printed with
+from . import arc_named_after as _arc_named_after   # ROADMAP 2.734 (switch OMR_ARC_BOUND_FIRST_THEN_NAMED, default OFF)
 from . import small_rules as _small_rules           # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON)
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
 
@@ -5969,6 +5970,15 @@ def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str,
             counters["open_arc_runs_held_for_a_mark"] = counters.get("open_arc_runs_held_for_a_mark", 0) + 1
 
 
+def _a_clef_stands_at_either(rec: Record, start: str, stop: str) -> bool:
+    """ROADMAP 2.734's never: a clef printed in either note's bar, or between them (one line, two pitches), or two notes of two staves."""
+    a, b = start.split("/"), stop.split("/")
+    if a[:4] != b[:4]:
+        return True
+    staff = "staff/" + "/".join(a[1:4])
+    return any(int(a[4]) <= bar <= int(b[4]) for bar in set(_clef_changes_by_bar(rec, staff)) | set(_clef_mid_bars(rec, staff)))
+
+
 def _record_tie_spans(measures: Sequence[Dict[str, Any]],
                       ties: Dict[str, Any], voice_of: Dict[int, int],
                       dropped: Dict[str, int], rec: Optional[Record] = None,
@@ -6006,6 +6016,7 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
     seen_spans: set = set()
     spans = []
     within_bar = rec is not None and tie_carry_enabled() and tie_carry_within_bar_enabled()
+    named_first = _arc_named_after.ties_of_the_page(rec) if rec is not None and _arc_named_after.enabled() else None
     for (start, stop), arcs in (_tie_pairs_in_chain_order(ties["pairs"], alias) if within_bar else ties["pairs"].items()):
         orig = (start, stop)
         if voice_on or _one_id:
@@ -6069,6 +6080,18 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
                         if _add_guess(d, dict(g0, stage="EXPORT", rule="tie_carries_a_guessed_alteration", carried_from=start), "tie_carry"):
                             if counters is not None:
                                 counters["tie_carried_a_guessed_alteration"] = counters.get("tie_carried_a_guessed_alteration", 0) + 1
+            p1 = p0
+        elif p0 != p1 and p0 and p1 and named_first is not None and orig in named_first and not _a_clef_stands_at_either(rec, start, stop) \
+                and not (_legacy._pitch_step(p0) == _legacy._pitch_step(p1) and _fold_has_printed_accidental(rec, stop)):
+            # ROADMAP 2.734 (`OMR_ARC_BOUND_FIRST_THEN_NAMED`, default OFF; Sean 2026-12-29): the page arc pass bound this curve to two neighbouring notes on one line or space with no
+            # changing sign -- it is a tie whatever the two pitch NAMES say, and the second note has the first one's pitch. Undone below, as the carry above, where no link is written.
+            carried = [d for d in (last, twins.get(stop)) if d is not None and d.get("pitch") == p1]
+            for d in carried:
+                d["pitch_before_tie_carry"] = p1
+                d["pitch"] = p0
+                _decided("_record_tie_spans", d.get("glyph"), "pitch %s" % p0, p1, "a tie on one line or space: the second note has the first note's pitch")
+            if counters is not None:
+                counters["tie_names_the_second_note"] = counters.get("tie_names_the_second_note", 0) + 1
             p1 = p0
         else:
             carried = []
