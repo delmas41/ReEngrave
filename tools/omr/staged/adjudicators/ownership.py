@@ -8638,7 +8638,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         _AWC.never_only_one_end(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule C
     if _AWC.outer_enabled():
         _AWC.same_outer_note(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule D
-    if _hears_both_sign_readers(ev):
+    if _ANA.enabled():
         _ANA.leave_blue_where_a_sign_is_not_read(out)          # ROADMAP 2.734 (built OFF): after every rule that could name it
     if _AWN.whose_notes_enabled():
         _AWN.finish(out)          # ROADMAP 2.726: what these rules wrote is GUESSED (blue)
