@@ -10,6 +10,14 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-29 -- Landing run 20: 2.721 five small engraving rules ON; `rest_dot` built OFF
+
+STAGED ADJUDICATE and EXPORT, no GATHER change. `OMR_SMALL_PRINT_RULES` is ON by default for five rules (a resting player's whole rest is his bar; a
+dynamic under a resting staff is the playing staff's; "a 2" / "1." go to the single line; a missing fermata gets a red word; a red bar says which beat
+to look at). `rest_dot` is built OFF: a flat "a rest carries no dot" does not match Sean's dotted-rest ruling of the same day, so Litolff p8 Trumpet
+250 stays as before. The `part_word` export reader now does nothing when its rule is off. `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` "LANDING
+RUN 20, second try".
+
 ## 2026-12-29 -- Landing run 20 STOPPED: 2.721 six small engraving rules, NOT landed
 
 On branch `land-run-20` only, not on main: `OMR_SMALL_PRINT_RULES` ON by default (deny-list; 0/false/no/off turns it off). STAGED ADJUDICATE and EXPORT, no GATHER change. A resting player's

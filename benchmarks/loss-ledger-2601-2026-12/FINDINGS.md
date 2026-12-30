@@ -12843,3 +12843,17 @@ other notes of his; the printed eighth rest is still unread). The pages p1, p2, 
 notehead), which rule 6 moves to the staff below. (b) Litolff page index 0: the Bassoons' printed second fermata is not read; rule 5 only says so
 with a red word.
 
+
+## LANDING RUN 20, second try (2026-12-29): five rules ON, `rest_dot` built OFF
+
+The manager's two decisions after the stop. (1) `rest_dot` does not land: it rested on our own convention (CLAUDE.md 2.5), and the same day Sean ruled
+that a dot no note can own makes a dotted rest, habit and date only leaning a doubtful one (`docs/page-facts.md` section 1), which a flat never does
+not match. It is in `small_rules.DEFAULT_OFF`; only a comma list naming it turns it on. The two `TestADottedRestIsDotted` tests pass unchanged.
+(2) `export._words_of_the_staff_below` returns at once when `part_word` is off.
+
+**What moved, with `rest_dot` off** (no new page read or replay). The per-rule replay recorded `rest_dot` on 1 bar, 13 items, Litolff p8 Trumpet 250,
+and no other rule changes a bar on Litolff p8. So from the first table above (reads with a meter) take out all of p8: red bars cleared 2 -> 1 (p9 Flute
+284); unread now written 12 -> 4 right (p5, p9), the 2 wrong (p5 Clarinet 163) unchanged; p8's 5 wrong->right gone; blue +2 events -> +1 (p5); notes
+466 -> 463 gone; red words on p8 stay 11. The four whole rests, Horn 22 `pp` and the "a 2" do not move. In the second table (2.714's gathers decided
+again) Trumpet 250 also leaves the notes row, but the per-kind totals are summed over six Litolff pages and were not recorded by rule: how much of
+them was `rest_dot`'s cannot be told from what is recorded. Gate counts are in the landing commit message.
