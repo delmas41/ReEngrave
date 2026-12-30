@@ -12331,8 +12331,7 @@ def _every_length_read_or_guessed(items: Sequence[Tuple[Dict[str, Any], Optional
 
 def _copies_come_out_blue(divisions: int) -> bool:
     """Does the writer of a second player's not-printed note keep the guess put on it? Asked of the writer itself, so that no such note can be
-    written plain: `_unison_copy_lines` drops every guess today (`_UNISON_COPY_HEAD_KEYS`), and until it keeps `ev["guess"]` a bar that needs
-    one is left as it is."""
+    written plain: where `_unison_copy_lines` does not keep `ev["guess"]`, a bar that needs one is left as it is."""
     of = {"kind": "chord", "x_position": 0.0, "noteheads": [{"pitch": "C4", "duration_beats": 1.0, "duration_type": "quarter", "dots": 0}]}
     ev = _unison_copy_event(of, divisions, 0.0, divisions)
     ev["guess"] = {"rule": SECOND_PLAYER_OVER_A_GUESSED_LENGTH_RULE, "quantity": Q.DURATION, "candidates": []}
@@ -14667,6 +14666,9 @@ def _unison_copy_lines(ev: Dict[str, Any], divisions: int, voice: int) -> List[s
             heads = heads[-1:]
         stripped = {"kind": of.get("kind", "chord"), "x_position": of.get("x_position"),
                     "noteheads": [{k: h[k] for k in _UNISON_COPY_HEAD_KEYS if k in h} for h in heads]}
+    if ev.get("guess"):         # ROADMAP 2.724 (a): the second player's note rests on a guessed length: blue, with its candidates
+        for m in ([stripped["rest"]] if stripped["kind"] == "rest" else stripped["noteheads"]):
+            m["guess"] = ev["guess"]
     lines, _units = _measure_events_xml([stripped], divisions, collections.Counter(), voice=voice)
     return [re.sub(r"<note(?=[ >])", '<note print-object="no" print-spacing="no"', ln, count=1) for ln in lines]
 

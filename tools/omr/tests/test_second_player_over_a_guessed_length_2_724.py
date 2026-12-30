@@ -82,6 +82,17 @@ class TestHisBar(unittest.TestCase):
         self.assertIsNone(placed)
         self.assertEqual(dict(ctr), {REFUSED: 1, LEFT + "its_copy_would_be_written_plain": 1})
 
+    def test_the_copys_writer_keeps_the_guess(self):
+        """The writer itself, not a stand-in: his bar is placed, and the not-printed F5 comes out blue with its candidates."""
+        placed, _ctr, _ = _place("clarinets_110")
+        self.assertIsNotNone(placed)
+        (cp,) = _copies(placed)
+        xml = "".join(E._unison_copy_lines(cp, CASES["clarinets_110"]["divisions"], 1))
+        for want in ('print-object="no"', E.GUESS_COLOR, "<step>F</step>", RULE, '"candidates"'):
+            self.assertIn(want, xml)
+        cp.pop("guess")                                                                   # a copy that rests on nothing guessed stays as it was
+        self.assertNotIn(E.GUESS_COLOR, "".join(E._unison_copy_lines(cp, CASES["clarinets_110"]["divisions"], 1)))
+
     def test_never_plain_whatever_the_writer_does_today(self):
         """With the writer as it stands: either the bar is left, or every copy of it comes out blue."""
         for name, c in CASES.items():
