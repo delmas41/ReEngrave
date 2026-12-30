@@ -13,8 +13,19 @@ second note makes it a different note: that is a slur. Never where a sign's ink 
 slur changes no note) and nothing is overwritten. Never where a clef is printed in either bar (one line, two pitches). A detector box whose ink reads as no sign is no sign.
 
 NOT IN IT: two places read a step apart are left as today (no height decides them).
-INK OR BOX: the places and the curve's ends are the binder's own, unchanged. The sign -- its owner verdict, or the whole shape read from the page's ink (`Q.SIGN_BEFORE_NOTE`); whether a
-box is a sign at all -- its ink (`Q.SIGN_BY_ITS_INK`). The box only says where the ink was looked at. No size of ours decides anything: written PLAIN, as every tie of the binder's is.
+THE REPAIR (ROADMAP 2.744, Sean 2026-12-30: *"Build the tie order repair"*). "One line or space" counts only where the INK of BOTH heads says so, each against its own bar's lines
+(the far head's ledger count, the half note read along its stem, or the first look at its own ink -- `ownership._plain_ink_place`), and the first note is written there (or was
+renamed from ink). NEVER a name copied across a curve on a box's word, and never a tie drawn plain without that read. The case: Litolff p5 Flute 168-169, F6 (misread, its ink
+reading no place) tied to E6 and the E flat renamed F sharp, plain.
+ * shown by ink: the tie stands as it was, and may give the second note the first one's pitch;
+ * not shown: the curve stays bound and OPEN -- blue, "tie or slur: its ink does not say which", both readings carried; NEITHER note's pitch is changed by this rule. Where the two
+   notes are written at two names no tie element can stand (EXPORT's `tie_pitch_contradiction`, as with the switch off) and no slur is invented in its place: the two notes carry
+   the blue. Where they are written at one name the tie is still drawn, blue: a slur between two notes of one pitch would break Sean's page fact.
+The rule never changes a curve's kind.
+
+INK OR BOX: whether two heads stand on one line or space is read from INK (2.744); where the ink is silent the written places are the boxes' and only BLUE rests on them. The curve's
+ends are the binder's own, unchanged. The sign -- its owner verdict, or the whole shape read from the page's ink (`Q.SIGN_BEFORE_NOTE`); whether a
+box is a sign at all -- its ink (`Q.SIGN_BY_ITS_INK`). The box only says where the ink was looked at. No size of ours decides anything.
 """
 from __future__ import annotations
 
@@ -23,6 +34,7 @@ from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 ENV = "OMR_ARC_BOUND_FIRST_THEN_NAMED"
 RULE_SIGN_NOT_READ = "sign_seen_before_the_second_note_and_not_read"
+RULE_PLACE_NOT_READ = "one_place_not_read_from_both_heads_ink"
 
 
 def enabled() -> bool:
@@ -69,6 +81,35 @@ def leave_blue_where_a_sign_is_not_read(out: List[Dict[str, Any]]) -> None:
         taken.add(pair)
 
 
+def one_place_shown(written_a: Optional[int], written_b: Optional[int], ink_a: Optional[int], ink_b: Optional[int]) -> bool:
+    """PURE. ROADMAP 2.744. `written_*`: the line or space each note is written at today; `ink_*`: the one its own head's ink reads plainly (None: it reads none). True where both
+    heads' ink reads ONE place, and the first note is written there or both notes are already written at one place -- else its name is a box's word and may not be copied."""
+    if ink_a is None or ink_a != ink_b:
+        return False
+    return written_a == ink_a or (written_a is not None and written_a == written_b)
+
+
+def name_ties_by_ink(out: List[Dict[str, Any]], written_of: Any, ink_of: Any) -> None:
+    """ROADMAP 2.744, over a page's runs, after every rule that could write a tie: each written tie is shown by ink (`one_place_by_ink`) or left open, blue. Ties are taken chain
+    by chain, so a note already renamed from ink is read as written where the ink put it. `ink_of` / `written_of`: note key -> line or space."""
+    from .tie_or_slur_by_ink import guessed_carrier
+    pending = [e for e in out if e.get("status") == "written" and e.get("kind") == "tie"]
+    renamed: Dict[str, int] = {}
+    while pending:
+        stops = {str(e["stop"]) for e in pending}
+        ready = [e for e in pending if str(e["start"]) not in stops] or pending[:1]
+        for e in ready:
+            a, b = str(e["start"]), str(e["stop"])
+            ia, ib = ink_of(a), ink_of(b)
+            e["places_by_ink"] = [ia, ib]
+            if one_place_shown(renamed.get(a, written_of(a)), written_of(b), ia, ib):
+                e["one_place_by_ink"] = ia          # EXPORT renames the second note on this alone
+                renamed[b] = ia
+            elif not e.get("ink_judged_guessed"):
+                e["ink_judged_guessed"] = guessed_carrier("tie", RULE_PLACE_NOT_READ)
+        pending = [e for e in pending if not any(e is r for r in ready)]
+
+
 def a_sign_stands(rec: Any, head: str) -> bool:
     """EXPORT: the second sign reader saw a sign's ink before `head`, read or not (`Q.SIGN_BEFORE_NOTE` decided or narrowed): its pitch is never overwritten."""
     from .record import Q
@@ -80,7 +121,7 @@ def a_sign_stands(rec: Any, head: str) -> bool:
 
 
 def ties_of_the_page(rec: Any) -> Dict[Tuple[str, str], Any]:
-    """EXPORT: the ties the page arc pass wrote, `{(start, stop): run}`: each named by the place of its two notes and the second one's sign."""
+    """EXPORT: the ties the page arc pass wrote, `{(start, stop): run}`. A run renames its second note only where it carries `one_place_by_ink` (2.744)."""
     from .record import Q
     out: Dict[Tuple[str, str], Any] = {}
     for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):

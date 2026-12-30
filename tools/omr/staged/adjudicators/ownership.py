@@ -8185,6 +8185,51 @@ def _plain_ink_place(ev: Evidence, key: str) -> Tuple[Optional[int], bool]:
     return None, narrowed
 
 
+def _written_place(ev: Evidence, key: str) -> Optional[int]:
+    """ROADMAP 2.744: the line or space `restate_pitch` will write this note at (ledger count, half note read along its stem, else its place row)."""
+    sub = R.Subject.from_key(key)
+    for q in (Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE):
+        v = ev.verdict(q, subject=sub)
+        if v is not None and v.outcome is Outcome.DECIDED and v.value is not None:
+            return int(v.value)
+    rows = _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=sub), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=sub))
+    return int(round(float(rows[0].value))) if rows and rows[0].value is not None else None
+
+
+def _name_ties_by_both_heads_ink(ev: Evidence, page: Any, out: List[Dict[str, Any]]) -> None:
+    """ROADMAP 2.744 (under `OMR_ARC_BOUND_FIRST_THEN_NAMED`; the rule is `arc_named_after`'s docstring). A printed head boxed twice (one page head, or one claimed area) takes the
+    one place its boxes' ink agrees on, as 2.637 reads it (`tie_or_slur_by_ink.place_of_group`)."""
+    from .. import tie_or_slur_by_ink as TSI
+    members: Dict[str, set] = {}
+    for crow in ev.rows(Q.CLAIMED_AREA, subject=page):
+        cd = crow.detail or {}
+        if cd.get("standing", "READ") == "READ" and cd.get("owner") == "head" and cd.get("members"):
+            mem = {str(k) for k in cd["members"]}
+            for k in mem:
+                members.setdefault(k, set()).update(mem)
+    heads_of: Dict[str, Dict[str, set]] = {}
+
+    def group(key: str) -> set:
+        staff = R.Subject.from_key(key).at(Kind.STAFF)
+        sk = staff.to_key()
+        if sk not in heads_of:
+            gid: Dict[str, List[str]] = {}
+            for row in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=staff):
+                if (row.detail or {}).get("category") != "notehead":
+                    continue
+                mg = ev.rows(Q.MARK_GROUP, subject=row.subject)
+                if mg and (mg[-1].detail or {}).get("identity") == "page_head":
+                    gid.setdefault(str(mg[-1].value), []).append(row.subject.to_key())
+            heads_of[sk] = {k: set(mem) for mem in gid.values() for k in mem}
+        return heads_of[sk].get(key, set()) | members.get(key, set())
+
+    def ink_of(key: str) -> Optional[int]:
+        own = _plain_ink_place(ev, key)[0]
+        return TSI.place_of_group(own, [_plain_ink_place(ev, m)[0] for m in group(key) if m != key])[0]
+
+    _ANA.name_ties_by_ink(out, lambda k: _written_place(ev, k), ink_of)
+
+
 def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, Any]], items: Sequence[Tuple[Any, Dict[str, Any]]]) -> None:
     """ROADMAP 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, LANDED ON 2026-12-24; THE RULE AND ITS NEVERS ARE `tie_or_slur_by_ink`'s docstring). The page pass's LAST step:
     every run the binder WROTE (rule 5: no other run is asked) is judged by its ink --
@@ -8640,6 +8685,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         _AWC.same_outer_note(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule D
     if _ANA.enabled():
         _ANA.leave_blue_where_a_sign_is_not_read(out)          # ROADMAP 2.734 (built OFF): after every rule that could name it
+        _name_ties_by_both_heads_ink(ev, page, out)          # ROADMAP 2.744: one line or space only where both heads' ink says so
     if _AWN.whose_notes_enabled():
         _AWN.finish(out)          # ROADMAP 2.726: what these rules wrote is GUESSED (blue)
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)

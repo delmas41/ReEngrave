@@ -6305,10 +6305,12 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
                             if counters is not None:
                                 counters["tie_carried_a_guessed_alteration"] = counters.get("tie_carried_a_guessed_alteration", 0) + 1
             p1 = p0
-        elif p0 != p1 and p0 and p1 and named_first is not None and orig in named_first and not _a_clef_stands_at_either(rec, start, stop) \
+        elif p0 != p1 and p0 and p1 and named_first is not None and orig in named_first and named_first[orig].get("one_place_by_ink") is not None \
+                and not _a_clef_stands_at_either(rec, start, stop) \
                 and (named_first[orig].get("accidental") == "restated" or not (_fold_has_printed_accidental(rec, stop) or _arc_named_after.a_sign_stands(rec, stop))):
             # ROADMAP 2.734 (`OMR_ARC_BOUND_FIRST_THEN_NAMED`, default OFF; Sean 2026-12-29): the page arc pass bound this curve to two neighbouring notes on one line or space with no
             # changing sign -- it is a tie whatever the two pitch NAMES say, and the second note has the first one's pitch. Undone below, as the carry above, where no link is written.
+            # 2.744: "one line or space" is what BOTH heads' INK read (`one_place_by_ink`), never a box's word.
             carried = [d for d in (last, twins.get(stop)) if d is not None and d.get("pitch") == p1]
             for d in carried:
                 d["pitch_before_tie_carry"] = p1

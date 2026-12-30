@@ -77,8 +77,14 @@ def test_never_a_tie_where_the_ink_under_the_box_does_read_as_a_sign():
 
 # ───────────────────────────── EXPORT ─────────────────────────────
 
-def _export(monkeypatch, name, on=True, add=(), clef=()):
+def _export(monkeypatch, name, on=True, add=(), clef=(), shown=True):
+    """ROADMAP 2.744: the copy is made only where the run says both heads' ink read one place (`one_place_by_ink`). These cuts are from before that was filed: `shown`
+    files it, to test the copy and its other nevers; `shown=False` is the cut as the binder leaves a head whose ink reads no place."""
     c = copy.deepcopy(EXPORTED[name])
+    for v in c["verdicts"]:
+        for r in (v.get("detail") or {}).get("runs") or ():
+            if shown and r.get("kind") == "tie":
+                r["one_place_by_ink"] = 0
     monkeypatch.setenv(N.ENV, "1" if on else "0")
     rec = SX.Record({"record": {"observations": c["observations"], "verdicts": c["verdicts"] + list(add), "abstentions": []}})
     monkeypatch.setattr(SX, "_clef_changes_by_bar", lambda *_a: {b: "bass" for b in clef})
@@ -122,3 +128,9 @@ def test_never_across_a_printed_clef(monkeypatch):
 def test_never_a_tie_the_page_arc_pass_did_not_name(monkeypatch):
     monkeypatch.setattr(N, "ties_of_the_page", lambda _rec: {})
     assert _export(monkeypatch, "horn_103_p3")[0][G103]["pitch"] == "A3"
+
+
+@pytest.mark.parametrize("name,head,own", [("flutes_49_p2", F49, "G6"), ("horn_103_p3", G103, "A3")])
+def test_never_a_name_copied_where_the_run_does_not_say_one_place_by_ink(monkeypatch, name, head, own):
+    """ROADMAP 2.744. On the real reads Flute 49 (ledger count not fitting) and Horn 103 (the same) read NO place from their own ink: these two gains of 2.734 are withdrawn."""
+    assert _export(monkeypatch, name, shown=False)[0][head]["pitch"] == own

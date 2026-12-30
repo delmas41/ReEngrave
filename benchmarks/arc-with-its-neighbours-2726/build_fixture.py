@@ -1,6 +1,6 @@
 """ROADMAP 2.726: cut the REAL staves of a judged case out of a decided log, for `tools/omr/tests/test_arc_with_its_neighbours_2_726.py`.
 
-    build_fixture.py LOGDIR OUT.json.gz [2.728 | 2.734]
+    build_fixture.py LOGDIR OUT.json.gz [2.728 | 2.734 | 2.744]
 
 LOGDIR holds `NAME.pkl.gz`: the log of a saved read as it stood when `adjudicate_page_arc_binding` was asked (GATHER rows plus every verdict decided before it).
 Each cut keeps, of the quantities that decision `wants`, the rows of the named staves and the page's strokes, claims and arc runs round them; it is refused unless the
@@ -58,6 +58,11 @@ CASES_2734 = {
     "clarinet_94_p3": ("lit3", 3, ["0/2"], [101, 104], NA.ENV, "Litolff p3 Clarinet bars 94-95", "his ties C5 and B flat 4; no sign printed"),
 }
 
+#: ROADMAP 2.744 (LOGDIR's `lit45.pkl.gz`: the saved 12-30 gather of Litolff p4-5 decided with 2.734 on)
+CASES_2744 = {
+    "flute_168_p5": ("lit45", 5, ["1/0"], [57], NA.ENV, "Litolff p5 Flute bars 168-169, top note", "his E flat 6 in bar 169; bar 168's head is misread"),
+}
+
 
 def near(b, area, m):
     return b[0] < area[2] + m and b[2] > area[0] - m and b[1] < area[3] + m and b[3] > area[1] - m
@@ -95,12 +100,13 @@ def cut(log, page, staves, ordinals):
 
 
 def seen(e):
-    return {k: v for k, v in e.items() if k in ("status", "kind", "why", "home", "start", "stop", "rule", N.STAFF_KEY, N.PAIR_KEY, N.SIGN_KEY, C.PIECES_KEY, C.TIP_KEY, C.ONE_END_KEY, C.OUTER_KEY, "kind_evidence")}
+    return {k: v for k, v in e.items() if k in ("status", "kind", "why", "home", "start", "stop", "rule", N.STAFF_KEY, N.PAIR_KEY, N.SIGN_KEY, C.PIECES_KEY, C.TIP_KEY, C.ONE_END_KEY, C.OUTER_KEY, "kind_evidence",
+                                               "places_by_ink", "one_place_by_ink")}
 
 
 def main(src, dst, lane="2.726"):
     out, name0, log = {}, None, None
-    for name, (read, page, staves, ords, env, where, truth) in sorted({"2.728": CASES_2728, "2.734": CASES_2734}.get(lane, CASES).items(), key=lambda t: t[1][0]):
+    for name, (read, page, staves, ords, env, where, truth) in sorted({"2.728": CASES_2728, "2.734": CASES_2734, "2.744": CASES_2744}.get(lane, CASES).items(), key=lambda t: t[1][0]):
         if read != name0:
             gc.disable()
             log, name0 = pickle.load(gzip.open(os.path.join(src, read + ".pkl.gz"))), read
