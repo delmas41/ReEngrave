@@ -275,6 +275,9 @@ def ink_confirms(echoes: Iterable[Dict[str, Any]], staff_key: str, box: Sequence
     """2.588 round 3b: a copy of a READ word onto another staff is confirmed only where that word's own letters were found on THIS staff's
     ink (`ink_echoes`, score >= ECHO_MIN) at the place being written: the echo's box and `box` share rows and at least half the echo's
     width. Never confirmed from the reading alone (Litolff p8 Clarinet 218: a near reading of `sempre a`, itself a wrong reading)."""
+    from . import page_words as _page_words
+    if _page_words.enabled():                  # ROADMAP 2.722: a word is written by its shape at the bar for writing a word by its shape, never at a lower one because another staff prints it
+        floor = None                           # (Brahms p14 bar 281: `dim.` over the printed `più p` 0.66, `più` itself 0.95)
     b = [float(v) for v in box]
     for e in echoes or ():
         if e.get("staff") != staff_key or float(e.get("score") or 0.0) < (ECHO_MIN if floor is None else floor):
