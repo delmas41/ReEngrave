@@ -238,3 +238,21 @@ def test_a_dynamic_read_in_one_box_with_a_word_keeps_its_own_ink(fx, sempre):
         dyn = (b[0], w.box[0]) if PW.fold(t) == "pdolce" else (w.box[2], b[2])
         assert dyn[1] - dyn[0] > 1.3 * lk.staves[0].sp, (t, b, w.box)             # the p stands outside the word's place
         assert w.text in ("dolce", "più", "sempre più")
+
+
+def test_a_word_known_by_its_shape_is_text_before_the_dynamics_are_read(sempre):
+    """`sempre` is misspelled under the Flute and the Violas: its p is no dynamic (`dynamic_mark.file_page` reads `word_there`)."""
+    got = PW.words_there(sempre.look)
+    assert sorted((PW.owner_of(w, sempre.look.staves)[0], w.words[0]) for w in got) == [(0, "sempre"), (7, "sempre")]
+    assert PW.words_there(NS(**{**vars(sempre.look), "own_copies": []})) == []                 # no pattern, nothing said
+
+
+def test_a_guessed_dynamic_beside_its_word_is_not_written_twice(monkeypatch):
+    """Litolff p1 bar 18, Clarinets: `p cresc.`, the p a blue guess of its own ink: with the switch on the word stands beside it, no second, plain p."""
+    from tools.omr.tests.test_staged_word_dynamic_marking import _run_with
+    markings = [{"text": "p cresc.", "word": "cresc.", "dynamics": ["p"], "word_first": False, "absorbs_dynamics": ["p"], "reason": "beside_it"}]
+    guess = json.dumps({"text": "p", "guess": {"rule": "x"}})
+    for on, want in (("1", [(10.0, "dynamics_guess"), (40.0, "words")]), ("", [(10.0, "dynamics_guess"), (40.0, "marking")])):
+        monkeypatch.setenv(PW.ENV, on)
+        _SX, cell = _run_with([(10.0, "dynamics_guess", guess), (40.0, "words", "cresc.")], markings)
+        assert [(x, k) for x, k, _t in cell.directions] == want

@@ -1471,7 +1471,7 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> List[Dict[str,
     for w in log.refusals(Q.DIRECTION_WORD, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
         d = w.detail or {}
         if d.get("bbox_page_px") and getattr(w, "reason", None) == ABSTAIN.NO_READING:
-            texts.append({"key": w.subject.to_key(), "bbox": [float(v) for v in d["bbox_page_px"]], "text": None, "read": False,
+            texts.append({"key": w.subject.to_key(), "bbox": [float(v) for v in d["bbox_page_px"]], "text": d.get("word_there"), "read": False,      # `word_there` (ROADMAP 2.722): the shape of a word stands there
                           "readings": d.get("readings") or []})
     staves: Dict[Tuple[int, int], List[float]] = {}
     for r in log.rows(Q.STAFF_LINES, psub, scope=R.Scope.SELF_AND_DESCENDANTS):

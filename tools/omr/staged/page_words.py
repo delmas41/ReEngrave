@@ -331,6 +331,7 @@ class Word:
     fit: Optional[float] = None
     read_as: str = ""
     metronome: str = ""
+    shared: bool = False       # a dynamic's ink still stands in the box: no copy of the word is cut from it
     crossed: Optional[List[float]] = None           # the staff lines that run through its letters (`lines_through`); None: not asked
 
 
@@ -347,6 +348,8 @@ class PageLook:
     keys: Dict[int, Tuple[int, int]] = field(default_factory=dict)                 # page staff index -> (system, staff)
     spans: Dict[int, List[Tuple[int, int, int]]] = field(default_factory=dict)     # page staff index -> its bars, (bar, x0, x1)
 
+    alone: List[Word] = field(default_factory=list)      # the words `guessed_words` found, one by one, before phrases were joined
+    own_copies: Optional[List[Tuple[str, np.ndarray, str]]] = None      # this page's own share of the patterns, cut once
     held: List[Tuple[Word, Callable[[], None]]] = field(default_factory=list)      # sure words beside a near misspelling, and what files each as it is
 
     def ink(self) -> np.ndarray:
@@ -579,7 +582,9 @@ def sure_words(first: Sequence[Dict[str, Any]], whole: Sequence[Dict[str, Any]],
                 continue
             if src == "whole_page" and any(overlap(b, r.box) > 0.3 for r in out):
                 continue
-            out.append(Word((e,), _printed(w["t"], e), without_the_dynamic(im, s, str(w["t"]), e, b), src, "apple" if src == "exact" and mac else "tesseract", read_as=str(w["t"])))
+            own = without_the_dynamic(im, s, str(w["t"]), e, b)
+            out.append(Word((e,), _printed(w["t"], e), own, src, "apple" if src == "exact" and mac else "tesseract", read_as=str(w["t"]),
+                            shared=fold(str(w["t"])) != e and own == [float(v) for v in b]))
     return out
 
 
@@ -693,7 +698,7 @@ def _ncc(a: np.ndarray, b: np.ndarray) -> Tuple[float, int, int]:
 
 
 def copies(looks: Sequence[PageLook]) -> List[Tuple[str, np.ndarray, str]]:
-    """`(word, its ink, as printed)` of every single sure word whose spelling is the word and nothing else."""
+    """`(word, its ink, as printed)` of every single sure word whose spelling is the word (a dynamic read with it cut off) and nothing else."""
     out = []
     for lk in looks:
         im = None
@@ -701,7 +706,7 @@ def copies(looks: Sequence[PageLook]) -> List[Tuple[str, np.ndarray, str]]:
         due = [] if lk.mac else [Word(("a2",), "a 2", [float(v) for v in q["b"]], "unsure", "tesseract", read_as=q["t"]) for q in lk.boxes
                                  if fold(q["t"]) == "a2" and not left_of_the_staff(lk.staves, q["b"])]
         for w in list(lk.sure) + due:
-            if len(w.words) != 1 or len(w.words[0]) < 2 or fold(w.read_as) != w.words[0]:
+            if len(w.words) != 1 or len(w.words[0]) < 2 or w.shared or _without_dynamic(fold(w.read_as)) != w.words[0]:
                 continue
             im = lk.ink() if im is None else im
             c, lab, keep, _st, _o = _pieces(im, lk.scale, w.box)
@@ -838,9 +843,24 @@ def guessed_words(lk: PageLook, pats: Sequence[Tuple[str, np.ndarray, int]], pri
     for w in got:
         w.box, w.place_by, _l = letter_ink(im, s, w.box)
         w.crossed = lines_through(im, s, w.box, lk.staves)
+    lk.alone = [w for w in got]
     near_held = [Word(w.words, w.text, list(w.box), "held", w.reader, w.place_by, read_as=w.read_as) for w, _f in lk.held]
     # a sure word beside a guessed one is one phrase with it, and the phrase is guessed
     return [w for w in phrases(got + near_held, lk.boxes, sp, scope) if w.how != "held"], refused
+
+
+def words_there(lk: PageLook, before: Sequence[PageLook] = (), scope: Any = None) -> List[Word]:
+    """The words this page shows by the shape of the sure words of the pages read so far, one by one: known as TEXT before the dynamics are read, so the p of a
+    misspelled `più` is no dynamic. They are written, blue, only after the last page (`gather.gather_page_word_fills`), by every page's patterns."""
+    for k in [*before, lk]:
+        if k.own_copies is None:
+            k.own_copies = copies([k])
+    cs = [c for k in [*before, lk] for c in k.own_copies]
+    pats = patterns(cs)
+    if not pats:
+        return []
+    guessed_words(lk, pats, printed_forms(cs), scope)
+    return [w for w in lk.alone if len(w.words[0]) >= 3]
 
 
 def stands_by_a_misspelling(w: Word, lk: PageLook, sure: Sequence[Word], scope: Any = None) -> bool:
@@ -956,7 +976,7 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
     from .. import direction_text as DT
     from . import dynamic_page_read as DPR
     staves = staves_of(pws)
-    info: Dict[str, Any] = {"n_read": 0, "rejected": [], "conflicts": [], "by_reader": {}, "seen": {}, "page_readings": {}, "letters": {}, "place_by": {}, "held": {}}
+    info: Dict[str, Any] = {"n_read": 0, "rejected": [], "conflicts": [], "by_reader": {}, "seen": {}, "page_readings": {}, "letters": {}, "place_by": {}, "held": {}, "word_there": {}}
     gray = DPR.gray_of(pws)
     if not staves or gray is None:
         return [], [], dict(info, candidates=[]), PageLook(int(getattr(pws.page, "page_index", 0)), b"", 1.0, [], [], [])
@@ -994,13 +1014,25 @@ def for_gather(pws: Any, page_dict: Dict[str, Any], keys: Dict[int, Tuple[int, i
             category=hit.category if hit is not None else (listed[0] if listed else "part"), placement=c.placement,
             terms=tuple(hit.terms) if hit is not None else tuple(w.words), reader=w.reader, library=tuple(hit.library) if hit is not None else (),
             other_language=bool(hit.other_language) if hit is not None else False, metronome=w.metronome, candidate_index=ci))
-    for q in lk.boxes:
-        if not looks_like_a_word(q, staves) or any(overlap(q["b"], w.box) > 0.4 for w in words):
-            continue
-        c = candidate(Word((fold(q["t"]),), q["t"], [float(v) for v in q["b"]], "refused", "", place_by="box"))
+    lines: List[Dict[str, Any]] = []
+    for q in sorted((q for q in lk.boxes if looks_like_a_word(q, staves) and not any(overlap(q["b"], w.box) > 0.4 for w in words)), key=lambda q: q["b"][0]):
+        # misspelled boxes that follow each other on one line of type are ONE unread text (`ardiuas piip` for `sempre più`), never a dynamic's own letters
+        ln = next((l for l in lines if _follows(l["last"], q["b"], staves[0].sp)), None) if fold(q["t"]) not in DL._DYNAMIC_LETTERS else None
+        if ln is None:
+            lines.append(dict(t=[q["t"]], b=[float(v) for v in q["b"]], last=q["b"] if fold(q["t"]) not in DL._DYNAMIC_LETTERS else [0.0, -9e3, 0.0, -9e3]))
+        else:
+            ln["t"].append(q["t"])
+            ln["last"], ln["b"] = q["b"], [min(ln["b"][0], q["b"][0]), min(ln["b"][1], q["b"][1]), max(ln["b"][2], q["b"][2]), max(ln["b"][3], q["b"][3])]
+    for ln in lines:
+        c = candidate(Word((fold(ln["t"][0]),), " ".join(ln["t"]), ln["b"], "refused", "", place_by="box"))
         if c is not None:
-            info["page_readings"][len(cands)] = [q["t"]]
-            info["rejected"].append(q["t"])
+            info["page_readings"][len(cands)] = ln["t"]
+            info["rejected"].extend(ln["t"])
             cands.append(c)
-    info["n_read"], info["candidates"] = len(found) + len(info["page_readings"]), cands
+    for w in words_there(lk, getattr(pws, "page_words_before", None) or (), scope):
+        c = candidate(w)
+        if c is not None:
+            info["page_readings"][len(cands)], info["word_there"][len(cands)] = [w.read_as], w.text
+            cands.append(c)
+    info["n_read"], info["candidates"] = len(found) + len(info["page_readings"]) - len(info["word_there"]), cands
     return cands, found, info, lk

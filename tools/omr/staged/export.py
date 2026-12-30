@@ -83,6 +83,7 @@ from .record import Q, meter_at
 from . import staccato_ink as _staccato_ink        # ROADMAP 2.629 rule C (one printed dot written once)
 from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what this module files of every mark, bar and decision of its own (no byte of the file depends on it)
 from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default ON): a dynamic or word is written at the note it is printed with
+from . import page_words as _page_words             # ROADMAP 2.722 (switch, default OFF): the words are read off the untouched page
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
 
 
@@ -9061,6 +9062,12 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
                                  if kind == "dynamics" and text == dyn), None)
                     if d_at is not None:
                         x = min(x, entries.pop(d_at)[0])
+                if _page_words.enabled() and m.get("reason") != "read_together" and any(
+                        kind == "dynamics_guess" and json.loads(text).get("text") in (m.get("dynamics") or ()) for _x, kind, text in entries):
+                    # ROADMAP 2.722: the dynamic beside this word is a GUESS and stands in the bar already, blue: the word is written beside it. NEVER the
+                    # same printed dynamic a second time, plain, inside the word's marking (Litolff p1 bar 18, `p cresc.` under the Clarinets)
+                    entries.append((x, "words", str(m.get("word"))))
+                    continue
                 dyns = list(m.get("dynamics") or ())
                 for t in list(gone):
                     if t in dyns:       # ROADMAP 2.550: this bar's dynamic now stands at its note in another bar; the word stays here

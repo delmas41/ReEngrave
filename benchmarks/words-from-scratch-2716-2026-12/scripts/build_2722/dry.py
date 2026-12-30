@@ -6,6 +6,13 @@ from tools.omr.staged import page_words as PW, bar_truth as BT
 L='/private/tmp/claude-501/s/939606582134/scratchpad/l2716'; OUT='/private/tmp/claude-501/s/856574397030/scratchpad/l2722/r2'; os.makedirs(OUT,exist_ok=True)
 arm,pool=sys.argv[1],sys.argv[2].split('=')[1]; WR=json.load(open(L+'/r2/words_x.json')); ED={'bra':'imslp317803','lit':'imslp575951'}
 TR=sorted({(w['pl'],w['p']) for w in WR}); mac=arm=='mac'
+def upgrade(k):
+    """A look saved before the glued dynamic was cut off its word, brought to today's form."""
+    k.held=getattr(k,'held',[]); k.alone=[]; k.own_copies=None; im=k.ink()
+    for w in k.sure:
+        own=PW.without_the_dynamic(im,k.scale,w.read_as,w.words[0],w.box) if len(w.words)==1 else w.box
+        w.shared=len(w.words)==1 and PW.fold(w.read_as)!=w.words[0] and own==w.box; w.box=own
+    return k
 def page(pl,p):
     c=f'{OUT}/{arm}.{pl}.p{p}.look.pkl'
     if os.path.exists(c): return pickle.load(open(c,'rb'))
@@ -27,10 +34,7 @@ T=collections.Counter(); H=collections.Counter(); lost=[]; ext=[]; wb=[]
 for pl in ('bra','lit'):
     P=sorted(int(re.search(r'p(\d+)\.pkl',f).group(1)) for f in glob.glob(f'{L}/r2/mv/{pl}.p*.pkl')); P=[p for p in P if pool=='all' or (pl,p) in TR]
     K={p:page(pl,p) for p in P}; K={p:k for p,k in K.items() if k}
-    for k in K.values(): k.held=getattr(k,'held',[])
-    for k in K.values():                                                   # a look saved before the glued dynamic was cut off its word
-        im=k.ink()
-        for w in k.sure: w.box=PW.without_the_dynamic(im,k.scale,w.read_as,w.words[0],w.box) if len(w.words)==1 else w.box
+    for k in K.values(): upgrade(k)
     if pool!='alone': cs=PW.copies(list(K.values())); pats=PW.patterns(cs); pr=PW.printed_forms(cs); print(pl,[(k,n) for k,_,n in pats],pr)
     for p in P:
         if (pl,p) not in TR: continue

@@ -19877,6 +19877,8 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         # ROADMAP 2.722: what the reader saw there. Not `readings`: a misspelling is a word only where its shape agrees, and the near-spelling rules
                         # of ADJUDICATE (2.588, 2.602) read `readings` on spelling alone.
                         **({"page_readings": list(info["page_readings"].get(ci, ()))} if _off_the_page else {}),
+                        # ... and the word its shape shows there (or None): text, so its letters are no dynamic (`dynamic_mark.file_page`)
+                        **({"word_there": info["word_there"].get(ci)} if _off_the_page else {}),
                         **shared)
             continue
         if _off_the_page:
@@ -19939,7 +19941,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                 # known (`gather_page_word_fills` files it then, as it is, where the phrase does not come together). Until then the place is known as text: its
                 # letters are no dynamic.
                 _pw_look.held.append((info["held"][ci], _file))
-                log.abstain(g, Q.DIRECTION_WORD, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING, page_readings=[d.text], **shared)
+                log.abstain(g, Q.DIRECTION_WORD, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING, page_readings=[d.text], word_there=d.text, **shared)
                 continue
             _file()
             n_obs += 1
@@ -20801,6 +20803,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
                                  surya_fallback=surya_fallback,
                                  ocr_fallback=ocr_fallback)
+            pws.page_words_before = _page_words_state.pages        # ROADMAP 2.722: the sure words of the pages read so far (empty with the switch unset)
             gather_direction_words(log, pws, cells, local, detections,  # hard edge: last
                                    roster=roster, work_id=work_id)
             # ROADMAP 2.221 m1 / m1b (flags OMR_CLAIM_WORDS_FIRST / OMR_CLAIM_BRACKETS_FIRST, default ON): AFTER the word reader (reads its
