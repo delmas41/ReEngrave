@@ -230,7 +230,7 @@ The unset side is the 2026-12-29 gathers of lane 2.714b, and for Litolff p5 this
 
 Words right on the six pages: Brahms 32 to 43, Litolff 43 to 48. **Right to wrong 0; right to gone 1.**
 
-**The one lost mark is this reader's fault and is NOT fixed.** Brahms p4, Clarinet, bar 75: `a 2` stands straight over a note with a staccato dot. The word's ink box
+**The one lost mark is this reader's fault; it is fixed on `lane-2.722-dotfix` (section 12), not on `lane-2.722`.** Brahms p4, Clarinet, bar 75: `a 2` stands straight over a note with a staccato dot. The word's ink box
 takes in the dot (it ends at y 4521, the old reader's at 4506), and the dot is no longer written. The rule it breaks: never a claim on ink another mark holds. Look at
 `page_words.letter_ink`: a dot under a word that is not a full stop on its line is not a letter. No code was changed after the reads. The replays did not show it because they keep the old ink claims.
 
@@ -253,3 +253,23 @@ Case book: not used, as rules.md 6.12 says for a GATHER reader and for words (th
 **What was tried before, and how this fits.** 2.602 LANDED (five word-admission switches; still apply). 2.605 LANDED (a run owns its reader server; not touched). 2.617 LANDED (scorer: `più f` is one mark). 2.658 LANDED (a word in a
 bar with no notes; unchanged). 2.695 read-only (most lost words are lost at the reading; the reason for this build). 2.701 probe on letter molds, then 2.710 LANDED (molds; this reader's fills are filed first so a word is filled once).
 2.707 LANDED (text marks claim their own ink; this reader files into it). 2.715 LANDED (a word is written at its note; unchanged). 2.694 and 2.665 LANDED (dynamics read once; they now see the words known by shape).
+
+## 12. A note's dot beside a word is not the word's (branch `lane-2.722-dotfix`, same switch, default OFF)
+
+**Cause.** `page_words.letter_ink` took every separate piece of ink in or near the reader's box as a letter, without asking whether it stands on the word's line. **Process lesson**: the replays
+keep the old ink claims, so they cannot show a mark lost to a claim; a word's claim is checked against the small marks beside it.
+
+**Rule** (`page_words.not_the_words`; every value from ink). A word's ink is its letters, the dots and accents over them, and the full stop on their line. Not the word's: a mark that begins under the
+letters' feet; a mark over their tops where no letter carries a dot or accent, or past a last letter that carries none. NEVER the full stop, the dot of an i, or a broken bit of a letter that goes
+under the line. The first form also refused a mark before the first letter; it cut the broken half off the a of `a 2` (Brahms p9, p10, p16, p24) and was dropped. Both broken bits are now tests.
+
+**What it captures.** Saved pictures of 42 pages (Brahms p1-26, Litolff p0-15), 618 words, code before against after: the same words on the same staves; 24 words give up a mark (Brahms 20, Litolff 4), each looked
+at, no letter, i-dot or full stop lost. That is bar 75 and 23 other places. On the six pages read ON: bar 75 and 7 others (Brahms p4 `cresc.`, `pesante`, two more `a 2`; Litolff p5 `arco.`, two `cresc.`); some are
+specks or a dot of the word above, not a note's dot. The mark reader run again on the ON record of Brahms p4 with the words' ink cut this way: 205 marks as recorded, then 206; the one gained is the staccato of bar 75, none lost. Only
+that one had been lost there. Litolff p5 has no such mark and is unchanged. In this check 3 of the 5 words of p4 and 2 of the 3 of p5 were narrowed; the others stand in claims not matched by place.
+
+**Left as they were** (the ink does not settle it): a mark at letter height past the end (Brahms p12 `cresc`), a point on the line before the word (Brahms p22 `marc.`, p19 `pesante`), a mark over a word that has an i.
+
+**Checks.** The symbol's test set: unset 935 passed, 8 skipped; ON 935 passed, 8 skipped. `staged.check` with the switch ON: open=255. Five real windows of a mark by a word fail on the old code (Brahms p4 bar 75 among them)
+and pass now; ten words with their own full stop from both publishers, three dotted i's and two broken letters pass. Dry run 247 of 257, 0 invented, as before. Replays: words right Brahms p4 21, Litolff p5 20, p7 16, the same
+as before the fix; right to wrong 0. Unset: Litolff p7 replayed is byte-identical. **Not checked**: no page gathered; Brahms p14, Litolff p8 and p9 not replayed (no word's ink changes there).

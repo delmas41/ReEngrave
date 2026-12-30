@@ -463,7 +463,35 @@ def _cut(c: np.ndarray, lab: np.ndarray, keep: Sequence[int]) -> np.ndarray:
     return np.where(cv2.dilate(k.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0, c, 0)[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 
 
-def letter_ink(im: np.ndarray, s: float, b: Sequence[float]) -> Tuple[List[float], str, List[List[float]]]:
+def not_the_words(pieces: Sequence[Sequence[int]], text: str = "") -> List[int]:
+    """Which separate pieces of ink are no part of the word, by the line its letters stand on (their own feet and tops; a letter is a piece at least half
+    as high as the highest one). A word's ink is its letters, the dots and accents over them, and the full stop on their line. So never the word's:
+      a mark that begins under the letters' feet (the staccato dot of the note below, Brahms p4 bar 75 under `a 2`);
+      a mark standing mostly over the letters' tops where no letter carries a dot or an accent (`cresc.`), or past a last letter that carries none (`dim.`).
+    NEVER the full stop of `cresc.`, which begins above the letters' feet, nor the dot of an i, nor a broken bit of a letter that goes under the line (the
+    foot of a p, the tail of a g): a bit nearer to that letter than its own size, and not round as a dot is. A mark at letter height may be a piece of a broken letter, and one over a
+    word with an i may be its dot: neither can be told, and both stay."""
+    high = max(p[3] - p[1] for p in pieces)
+    letters = [p for p in pieces if 2 * (p[3] - p[1]) >= high]
+    feet, tops = float(np.median([p[3] for p in letters])), float(min(p[1] for p in letters))
+    most = float(np.median([p[1] for p in letters]))                 # past the last letter: over the line most letters reach, not the d of `dim.`
+    last, deep = max(p[2] for p in letters), [p for p in letters if 4 * (p[3] - feet) > feet - most]
+    chars = [unicodedata.normalize("NFD", c) for c in unicodedata.normalize("NFC", text.lower()) if not c.isspace() and c != "."]
+    dotted = lambda cs: any(c in "ij'" or len(c) > 1 for c in cs)
+    gap = lambda p, q: max(p[0] - q[2], q[0] - p[2], p[1] - q[3], q[1] - p[3], 0)
+    out = []
+    for i, p in enumerate(pieces):
+        if p in letters:
+            continue
+        short, long = sorted((p[2] - p[0], p[3] - p[1]))
+        under = p[1] >= feet and (2 * long <= 3 * short or all(gap(p, q) >= long for q in deep))
+        over = bool(chars) and ((p[1] + p[3] <= 2 * tops and not dotted(chars)) or (p[0] >= last and p[1] + p[3] <= 2 * most and not dotted(chars[-1:])))
+        if under or over:
+            out.append(i)
+    return out
+
+
+def letter_ink(im: np.ndarray, s: float, b: Sequence[float], text: str = "") -> Tuple[List[float], str, List[List[float]]]:
     """A word's place by its own letters: the pieces of ink that lie mostly in the reader's box and end near it. Returns the box round them, `ink` (or
     `box` where the pieces do not hold two thirds of the read width: the letters could not be cut free), and each piece's own box where other
     ink stands in the word's box (a stem, a slur, a beam: that ink is not the word's)."""
@@ -491,12 +519,15 @@ def letter_ink(im: np.ndarray, s: float, b: Sequence[float]) -> Tuple[List[float
             others = True
     if not mine:
         return [float(v) for v in b], "box", []
+    away = [mine[i] for i in not_the_words(mine, text)]              # a staccato dot by the word is its note's
+    mine = [p for p in mine if p not in away]
     u = [min(p[0] for p in mine), min(p[1] for p in mine), max(p[2] for p in mine), max(p[3] for p in mine)]
     covered = np.zeros(int(np.ceil(x1 - x0)) + 1, bool)
     for p in mine:
         covered[max(0, int(p[0] - x0)):max(0, int(p[2] - x0) + 1)] = True
     if u[2] - u[0] < 0.67 * (x1 - x0) or covered.mean() < 0.5:
         return [float(v) for v in b], "box", []
+    others = others or any(p[0] < u[2] and p[2] > u[0] and p[1] < u[3] and p[3] > u[1] for p in away)
     back = lambda p: [round(float(v) / s, 1) for v in p]
     return back(u), "ink", [back(p) for p in sorted(mine)] if others else []
 
@@ -848,7 +879,7 @@ def guessed_words(lk: PageLook, pats: Sequence[Tuple[str, np.ndarray, int]], pri
             got.append(Word((h["k"],), show(h["k"]), [float(v) for v in q["b"]], "misspelled", SOURCE, fit=h["v"], read_as=q["t"]))
             held.append(q["b"])
     for w in got:
-        w.box, w.place_by, _l = letter_ink(im, s, w.box)
+        w.box, w.place_by, _l = letter_ink(im, s, w.box, w.text)
         w.crossed = lines_through(im, s, w.box, lk.staves)
     lk.alone = [w for w in got]
     near_held = [Word(w.words, w.text, list(w.box), "held", w.reader, w.place_by, read_as=w.read_as) for w, _f in lk.held]
@@ -940,7 +971,7 @@ def written_words(lk: PageLook, scope: Any = None) -> List[Word]:
     im = lk.ink()
     out = []
     for w in lk.sure:
-        box, by, letters = letter_ink(im, lk.scale, w.box)
+        box, by, letters = letter_ink(im, lk.scale, w.box, w.text)
         out.append(Word(w.words, w.text, box, w.how, w.reader, by, letters, None, w.read_as, crossed=lines_through(im, lk.scale, box, lk.staves)))
     joined = phrases(out, lk.boxes, lk.staves[0].sp, scope)
     for w in joined:                             # a phrase claims its letters where any of its words stands in other ink
