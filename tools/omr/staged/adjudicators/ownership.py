@@ -8227,7 +8227,10 @@ def _name_ties_by_both_heads_ink(ev: Evidence, page: Any, out: List[Dict[str, An
         own = _plain_ink_place(ev, key)[0]
         return TSI.place_of_group(own, [_plain_ink_place(ev, m)[0] for m in group(key) if m != key])[0]
 
-    _ANA.name_ties_by_ink(out, lambda k: _written_place(ev, k), ink_of)
+    def boxes_read(key: str) -> List[Tuple[str, int]]:
+        return [(m, q) for m, q in ((m, _plain_ink_place(ev, m)[0]) for m in sorted(group(key)) if m != key) if q is not None]
+
+    _ANA.name_ties_by_ink(out, lambda k: _written_place(ev, k), ink_of, boxes_read)
 
 
 def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, Any]], items: Sequence[Tuple[Any, Dict[str, Any]]]) -> None:

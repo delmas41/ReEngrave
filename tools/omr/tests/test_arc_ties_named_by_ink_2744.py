@@ -78,3 +78,10 @@ def test_a_chain_is_read_from_the_first_note_on_and_no_kind_changes():
     out = [{"status": "written", "kind": "tie", "start": "a", "stop": "b"}, {"status": "written", "kind": "tie", "start": "b", "stop": "c"}]
     N.name_ties_by_ink(out, written.get, ink.get)
     assert not any("one_place_by_ink" in e for e in out) and all(e["ink_judged_guessed"]["chosen"] == "tie" for e in out)
+
+
+def test_a_box_of_the_same_mark_reading_another_place_is_listed_so_export_never_renames_from_it():
+    """Brahms p13 Clarinet: E5 and the C5 a third under it grouped as ONE mark. The run's box reads E5 as the first note does, the box the file writes reads C5."""
+    out = [{"status": "written", "kind": "tie", "start": "e", "stop": "e_box"}]
+    N.name_ties_by_ink(out, {"e": 1, "e_box": 1}.get, {"e": 1, "e_box": 1}.get, lambda k: [("c_box", 3)] if k == "e_box" else [])
+    assert out[0]["one_place_by_ink"] == 1 and out[0]["boxes_at_another_place"] == ["c_box"]

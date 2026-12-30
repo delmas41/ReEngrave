@@ -89,9 +89,10 @@ def one_place_shown(written_a: Optional[int], written_b: Optional[int], ink_a: O
     return written_a == ink_a or (written_a is not None and written_a == written_b)
 
 
-def name_ties_by_ink(out: List[Dict[str, Any]], written_of: Any, ink_of: Any) -> None:
+def name_ties_by_ink(out: List[Dict[str, Any]], written_of: Any, ink_of: Any, boxes_read: Any = lambda k: ()) -> None:
     """ROADMAP 2.744, over a page's runs, after every rule that could write a tie: each written tie is shown by ink (`one_place_by_ink`) or left open, blue. Ties are taken chain
-    by chain, so a note already renamed from ink is read as written where the ink put it. `ink_of` / `written_of`: note key -> line or space."""
+    by chain, so a note already renamed from ink is read as written where the ink put it. `ink_of` / `written_of`: note key -> line or space; `boxes_read`: note key -> `(box, place)` of
+    the other boxes of its printed head."""
     from .tie_or_slur_by_ink import guessed_carrier
     pending = [e for e in out if e.get("status") == "written" and e.get("kind") == "tie"]
     renamed: Dict[str, int] = {}
@@ -102,8 +103,13 @@ def name_ties_by_ink(out: List[Dict[str, Any]], written_of: Any, ink_of: Any) ->
             a, b = str(e["start"]), str(e["stop"])
             ia, ib = ink_of(a), ink_of(b)
             e["places_by_ink"] = [ia, ib]
-            if one_place_shown(renamed.get(a, written_of(a)), written_of(b), ia, ib):
+            wa, wb = renamed.get(a, written_of(a)), written_of(b)
+            if one_place_shown(wa, wb, ia, ib):
                 e["one_place_by_ink"] = ia          # EXPORT renames the second note on this alone
+                # a box of either head's mark reading another place: EXPORT renames nothing it writes from that box (two heads wrongly grouped as one mark, Brahms p13 Clarinet)
+                other = [m for k in (a, b) for m, q in boxes_read(k) if q != ia]
+                if other:
+                    e["boxes_at_another_place"] = other
                 renamed[b] = ia
             elif not e.get("ink_judged_guessed"):
                 e["ink_judged_guessed"] = guessed_carrier("tie", RULE_PLACE_NOT_READ)
