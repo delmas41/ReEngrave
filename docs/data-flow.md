@@ -903,6 +903,7 @@ Which edition and movement this is; scanned or engraved.
 - `direction` read by EVALUATE: `rule pair_word_and_dynamic`
 - `direction` read by EXPORT: `export.py:_place_direction_words`, `export.py:to_musicxml`
 - `direction` read by tools: `mark_place.py:mark_extent`
+- `direction` read only OFF by default: `export.py:_guessed_modifier_with_its_dynamic`
 - `direction` belongs to: `--mark word`
 
 ### `direction_band_position` (Q.DIRECTION_BAND_POSITION) -- NOT-IN-USE

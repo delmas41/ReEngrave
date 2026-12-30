@@ -19,6 +19,16 @@ from tools.omr.staged import adjudicators  # noqa: F401
 from tools.omr.staged import record as R
 from tools.omr.staged.record import Log, Q
 
+
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _the_wiped_page_reader(monkeypatch):
+    """These saved rows are the wiped-page reader's and hold no ink echoes: with ROADMAP 2.722's switch on a copied word is also asked of this staff's own ink
+    (`test_copied_word_on_its_staff_2_588r3c.py`)."""
+    monkeypatch.delenv("OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE", raising=False)
+
 ROWS = json.loads(pathlib.Path(__file__).with_name("data_unread_word_sibling_2_303p1.json").read_text())
 FLAG = "OMR_UNREAD_WORD_SIBLING"
 
