@@ -12747,7 +12747,9 @@ Switch states were read by calling the code of main with an empty environment, n
 | 2.166, 2.205-2.305 (`OMR_PAGE_ARCS`, `OMR_PAGE_ARC_WRITE`) | read every curve once over the whole page | ties L +34, B +70 | ON | - |
 | 2.223 (`OMR_TIE_CARRIES_ACCIDENTAL`) | a tie carries its sign over the barline | - | ON | needs the tie bound first |
 | 2.250, 2.252 (`OMR_HEAD_HOLE_POSITION`) | ties written as slurs because the end head was read a step off: read the head from its hole | ties 10 of 12 tiles | ON | - |
-| 2.343 (`OMR_TIE_FOLLOWS_ITS_HEAD`) | a tie whose other note is missing is marked | - | ON | - |
+| 2.343 | a tie whose other note is missing is marked | - | ON | - |
+| 2.536 step 2 (`OMR_TIE_FOLLOWS_ITS_HEAD`) | a decided tie whose two notes were put in two voices is written on both notes | 51 such ties dropped (Mozart 11, Litolff 3, Brahms 37); on his three pages then +1, right to wrong 0 | OFF, held on size | not print-checked; the voices are wrong there, not the tie |
+| 2.544 (`OMR_TIED_NOTES_ONE_VOICE`, branch only) | two tied notes stay in one voice | 36 refusals, +19 ties, 0 items moved on his pages | OFF, not on main | "recount on a reading made after 2.595" |
 | 2.484 | what is lost at a system break | 67 wait on a note | stopped after the trace | the notes |
 | 2.586 | ties over the barline lost at beat 0 | of 69, 51 were a note's fault, 18 the curve's; an ADJUDICATE rule gained 3, broke 1 | not built | the lower curve of a chord lost in the staff lines |
 | 2.591 | a tie from a right note names its other note | 76 curves one step apart: 10 ties, 60 slurs | dead as a rule; about 6 reachable | may a tie turn a plain note blue? |
@@ -12792,3 +12794,4 @@ ends (8 wrong for 4). Tracing through a crossing (0 of 25). A curve that calls f
 barline; T4 other staves tie at the same barline; T5 the same tie a bar earlier; T6 the rhythm asks for it; T7 a dot forbids a tie; T9 the thick middle;
 T10 the tie's height as a third witness; T11 seat all curves of a staff together; T12 the curve's own build. T3 was built (2.672, 2.697); T8 went into Probe DU.
 Stopped short: the ten places with a slur and a tie at one note (2.620).
+Stopped short, and found again below: a tie the binder DECIDED and EXPORT drops because its two notes were put in two voices (2.536 step 2, 2.544).
