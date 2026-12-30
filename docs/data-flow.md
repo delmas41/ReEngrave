@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 456 flag predicates; 34 record calls this map cannot resolve.
+Today: 179 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 457 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -615,6 +615,7 @@ Which edition and movement this is; scanned or engraved.
 - **hands on** (facts): `document_identity`, `input_domain`, `movement_spans`
 - **decided by** (ADJUDICATE): `adjudicate_movement_start` -> `movement_spans`
 - **read by ADJUDICATE** (7): `adjudicators/header.py:_movement_spans`, `adjudicators/header.py:_proved_engraved`, `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/rhythm.py:_movement_spans`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_value_from_ink_height`
+- **read by EVALUATE** (1): `consequences.py:carry_part_transposition.base`
 - **open gaps**: none derived
 
 ## PART 2 -- by fact
@@ -930,6 +931,7 @@ Which edition and movement this is; scanned or engraved.
 - `document_identity` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`
 - `document_identity` read by GATHER: `gather.py:gather_document_identity`
 - `document_identity` read by ADJUDICATE: `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_value_from_ink_height`
+- `document_identity` read by EVALUATE: `consequences.py:carry_part_transposition.base`
 - `document_identity` belongs to: `--mark document`
 
 ### `dossier_fact` (Q.DOSSIER_FACT) -- READ-ONLY-INSIDE-GATHER

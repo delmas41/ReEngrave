@@ -39,11 +39,17 @@ CONVENTION FROM REFERENCES / WHAT WOULD FALSIFY IT / NOT CONFIRMED BY SEAN (the 
   RULED BY SEAN 2026-12-25 ("I trust Adler over the others. One way would be able to look at the range."): a horn "in C" or "in B" with
   NO alto/basso word, treble clef, takes Adler's reading (C as written, B-flat a tone lower) as the DEFAULT, and the part's own plainly
   read notes against the horn's SOUNDING range (a reading is excluded only on two plainly read notes out of range on two bars) (`RANGES`, Adler p.315: B1-F5, pedals G1-Bb1 in range) close the octave
-  (`octave_by_range`). HELD (abstain, nothing written, the part marked with its reason; `HELD_BY_CLEF`): ANY horn, trumpet or cornet
-  staff in BASS clef (Sean 2026-12-25: "We need more information to decide that. Research."); a crook or pitch word the table lacks; a staff whose clef changes inside it (the
+  (`octave_by_range`).
+  RULED BY SEAN 2026-12-29, A HORN IN BASS CLEF (ROADMAP 2.724; DECISIONS): "any score pre-1900 that has a bass clef for the French horn,
+  assume fourth down" -- written a fourth BELOW where it sounds, so it sounds a fourth above the written note (`bass_clef_horn`). His figure
+  is the horn in F; OURS, not his: another crook sounds one octave above its own treble-clef row. NOT RULED and still HELD, each with its
+  own reason: a plate from 1900 on; a composition and a plate on different sides of 1900 (he did not say which date counts); a score whose
+  date is not known; a crook whose treble-clef octave is itself open (no alto/basso word on "in C" / "in B").
+  HELD (abstain, nothing written, the part marked with its reason; `HELD_BY_CLEF`): ANY trumpet or cornet staff in BASS clef, and the horn's
+  cases above; a crook or pitch word the table lacks; a staff whose clef changes inside it (the
   whole staff on that system abstains, not only from the change: the clef change's bar is not a quantity this lane reads); name and key
   signature disagreeing. TIMPANI: never a transposition (the name is the tuning).
-  NOT CONFIRMED BY SEAN: any row; that the old bass-clef horn notation is the one on our plates; that Brahms's unmarked "in C" horns
+  NOT CONFIRMED BY SEAN: any row but the horn in F in bass clef before 1900; that Brahms's unmarked "in C" horns
   are basso.
 
 Pure: no record, no file. The switch predicate lives here so every stage asks one function.
@@ -123,11 +129,24 @@ INTERVALS: Dict[Tuple[str, Optional[str], Optional[str], str, Optional[str]], Di
     ("Piccolo", None, None, "treble", None): _w(0, 0, 1),
     ("Contrabassoon", None, None, "bass", None): _w(0, 0, -1),
 }
-#: HELD whatever the crook: (instrument, clef) -> reason. ONE data row per case, easy to open later. A horn in bass clef: Sean 2026-12-25
-#: "I don't know about the transposition. We need more information to decide that. Research." (old notation sounds an octave from the
-#: new; no book gives a page test). Trumpets and cornets in bass clef: the books give no row.
+#: The score's era, from its dates (`score_era`): the one value Sean's 2026-12-29 ruling is written for, and the three it is not.
+BEFORE_1900 = "before_1900"
+FROM_1900 = "from_1900_on"
+DATES_SPLIT = "dates_on_both_sides_of_1900"
+#: a horn in bass clef that stays HELD: era (None = no date known) -> reason
+HORN_BASS_HELD: Dict[Optional[str], str] = {
+    None: "held_horn_in_bass_clef_the_date_of_the_score_is_not_known",
+    FROM_1900: "held_horn_in_bass_clef_printed_from_1900_on_not_ruled",
+    DATES_SPLIT: "held_horn_in_bass_clef_dates_on_both_sides_of_1900_not_ruled",
+}
+HELD_HORN_BASS_OCTAVE_OPEN = "held_horn_in_bass_clef_the_octave_of_its_crook_is_open"
+SEAN_BASS_HORN = "Sean 2026-12-29 (horn in F, bass clef, before 1900)"
+OURS_BASS_HORN = "OURS, from Sean 2026-12-29: one octave above this crook's treble-clef row"
+
+#: HELD whatever the crook: (instrument, clef) -> reason. ONE data row per case, easy to open later. A horn in bass clef is held only where
+#: the score is not known to be from before 1900 (`bass_clef_horn`, Sean 2026-12-29). Trumpets and cornets in bass clef: the books give no row.
 HELD_BY_CLEF: Dict[Tuple[str, str], str] = {
-    ("Horn", "bass"): "held_horn_in_bass_clef_old_or_new_notation_not_decided",
+    ("Horn", "bass"): HORN_BASS_HELD[None],
     ("Trumpet", "bass"): HELD_BASS_CLEF,
     ("Cornet", "bass"): HELD_BASS_CLEF,
 }
@@ -243,17 +262,64 @@ def read_named(label: Optional[str]) -> Dict[str, Any]:
     return out
 
 
+# ── the score's date, and the horn in bass clef ───────────────────────────────────────────────────────────────────────────────────
+def edition_year(publisher: Optional[str], year: Any) -> Optional[int]:
+    """The year the catalog gives this plate (`Q.DOCUMENT_IDENTITY`'s `publisher` and `publisher_year`), or None. The catalog takes the first
+    four figures that look like a year, so a PLATE NUMBER can stand there ("Breitkopf und Haertel, Leipzig, plate Part. B. 1688"): a year is
+    believed only where it is printed before the word "plate" in the publisher's own line."""
+    y = str(year or "").strip()
+    if not re.fullmatch(r"\d{4}", y):
+        return None
+    before_plate = re.split(r"\bplates?\b", str(publisher or ""), maxsplit=1, flags=re.I)[0]
+    return int(y) if re.search(r"\b%s\b" % y, before_plate) else None
+
+
+def score_era(plate: Optional[int], composed: Optional[int] = None) -> Optional[str]:
+    """`BEFORE_1900` / `FROM_1900` / `DATES_SPLIT`, or None where the dates known do not say. Sean 2026-12-29 ruled "any score pre-1900" and
+    did not say which date counts, so both must be before 1900. A plate from before 1900 settles both (music is not printed before it is
+    composed); a composition from before 1900 settles nothing alone (its plate may be later). `composed` has no source in the library today
+    (no dossier and no catalog record carries it): the caller passes the plate's year only."""
+    if plate is not None and composed is not None and (plate < 1900) != (composed < 1900):
+        return DATES_SPLIT
+    if plate is not None:
+        return BEFORE_1900 if plate < 1900 else FROM_1900
+    return FROM_1900 if composed is not None and composed >= 1900 else None
+
+
+def bass_clef_horn(pitch: Optional[str], register: Optional[str], era: Optional[str]) -> Dict[str, Any]:
+    """A horn staff in BASS clef, as `interval_for` returns it. THE RULE (Sean 2026-12-29): in a score from before 1900 it is written a
+    fourth below where it sounds. The horn in F: treble clef sounds a fifth lower than written, bass clef a fourth higher -- the same note an
+    octave up. OURS: every other crook the same, its own treble-clef row an octave up. NEVER for a score not known to be from before 1900,
+    never where the crook's treble-clef row leaves the octave open, never a crook the table lacks."""
+    none = {"diatonic": None, "chromatic": None, "octave_change": None, "status": HELD, "source": SEAN_BASS_HORN}
+    if era != BEFORE_1900:
+        return dict(none, why=HORN_BASS_HELD.get(era, HORN_BASS_HELD[None]))
+    row = INTERVALS.get(("Horn", pitch, register, "treble", None))
+    if row is None:
+        return dict(none, status=None, source=None, why="no_row")
+    if row["status"] != WRITTEN:
+        return dict(none, why=HELD_HORN_BASS_OCTAVE_OPEN)
+    d, c, o = row["diatonic"], row["chromatic"], row["octave_change"] + 1
+    if o == 1 and c < 0:                    # "a fifth down, an octave up" is said as a fourth up
+        d, c, o = d + 7, c + 12, 0
+    return {"diatonic": d, "chromatic": c, "octave_change": o, "status": WRITTEN,
+            "source": SEAN_BASS_HORN if pitch == "F" else OURS_BASS_HORN, "why": None}
+
+
 # ── the interval, and the sounding pitch ──────────────────────────────────────────────────────────────────────────────────────────
 def interval_for(instrument: Optional[str], pitch: Optional[str], register: Optional[str], clef: Optional[str],
                  era: Optional[str] = None) -> Dict[str, Any]:
     """`{"diatonic", "chromatic", "octave_change", "status", "source", "why"}` from `INTERVALS`; the numbers None and `why` set where
-    the row is held or absent (`HELD_NO_WORD`, `HELD_BASS_CLEF`, `clef_not_read`, `no_row`, `no_row_for_this_clef`)."""
+    the row is held or absent (`HELD_NO_WORD`, `HELD_BASS_CLEF`, `HORN_BASS_HELD`, `clef_not_read`, `no_row`, `no_row_for_this_clef`).
+    `era`: `score_era`'s word, read only for a horn in bass clef."""
     none = {"diatonic": None, "chromatic": None, "octave_change": None, "status": None, "source": None}
     if clef is None:
         return dict(none, why="clef_not_read")
+    if (instrument, clef) == ("Horn", "bass"):
+        return bass_clef_horn(pitch, register, era)
     if (instrument, clef) in HELD_BY_CLEF:
         return dict(none, status=HELD, source=BOOKS, why=HELD_BY_CLEF[(instrument, clef)])
-    row = INTERVALS.get((instrument, pitch, register, clef, era))
+    row = INTERVALS.get((instrument, pitch, register, clef, None))      # `era` is asked for the horn in bass clef only (above)
     if row is None:
         if any(k[0] == instrument and k[1] == pitch and k[2] == register for k in INTERVALS):
             return dict(none, why="no_row_for_this_clef")
@@ -418,6 +484,7 @@ CARRY_PAST = frozenset({"no_label_read", "prints_no_pitch"})
 #: the reasons that MARK the part in the file (red "transposition?"): something printed or read disagrees
 MARKED = frozenset({"name_and_key_signature_disagree", "a_pitch_is_printed_here_and_not_read", "name_and_instrument_disagree",
                     "its_part_prints_two_pitches_at_one_system", "its_clef_changes_inside_the_staff", *("interval_" + r for r in HELD_BY_CLEF.values()),
+                    *("interval_" + r for r in HORN_BASS_HELD.values()), "interval_" + HELD_HORN_BASS_OCTAVE_OPEN,
                     "interval_no_row", "interval_no_row_for_this_clef", "no_octave_fits_the_range", "both_octaves_fit_no_default",
                     "range_entry_not_filled"})
 #: the decided reasons that carry a NOTE at the part (a labelled default: "nothing uncertain is written unmarked")
@@ -428,8 +495,8 @@ KEY_WITNESS_FAMILY = "woodwind"
 
 def decide_staff(*, named: Optional[Dict[str, Any]], instrument: Optional[str], clef: Optional[str], here: Tuple[int, int],
                  mates: Sequence[Tuple[Tuple[int, int], str, Dict[str, Any]]], key_written: Optional[int],
-                 system_concert: Optional[int], shared: bool = False, clefs_inside: Sequence[Optional[str]] = ()
-                 ) -> Tuple[Optional[Dict[str, Any]], str, Dict[str, Any]]:
+                 system_concert: Optional[int], shared: bool = False, clefs_inside: Sequence[Optional[str]] = (),
+                 era: Optional[str] = None) -> Tuple[Optional[Dict[str, Any]], str, Dict[str, Any]]:
     """`(value or None, reason, detail)` for one staff's `Q.PART_TRANSPOSITION`.
 
     `named`: this staff's own `Q.TRANSPOSITION_NAMED` (a `read_named` dict; `pitch` None when it abstained), or None if none was filed;
@@ -437,7 +504,7 @@ def decide_staff(*, named: Optional[Dict[str, Any]], instrument: Optional[str], 
     of every OTHER staff of its DECIDED slot; `key_written`: its own decided key (fifths) or None; `system_concert`: the concert key the
     system's concert-pitch staves read (their most common decided key) or None; `shared`: the staff (or its part) is printed for two
     instruments ("Flauto II e Piccolo"); `clefs_inside`: the kinds of the clefs printed INSIDE the staff (None: a change whose kind is
-    unread). An `OPEN` row returns `(None, "octave_open", detail)` with the candidates in `detail["open"]`: the range step
+    unread); `era`: `score_era`'s word, asked only for a horn in bass clef. An `OPEN` row returns `(None, "octave_open", detail)` with the candidates in `detail["open"]`: the range step
     (`octave_by_range`, called by the EVALUATE rule with the part's plainly read notes) closes it."""
     from tools.omr import instruments as I
     inst = I.instrument_named(instrument) if instrument else None
@@ -495,7 +562,9 @@ def decide_staff(*, named: Optional[Dict[str, Any]], instrument: Optional[str], 
     detail["key_check"] = check
     if check == "disagrees":
         return None, "name_and_key_signature_disagree", detail
-    iv = interval_for(inst.name, pitch, register, clef)
+    iv = interval_for(inst.name, pitch, register, clef, era)
+    if (inst.name, clef) == ("Horn", "bass"):
+        detail["era"] = era
     detail["row"] = iv.get("status") or iv.get("why")
     detail["row_source"] = iv.get("source")
     if iv.get("status") == OPEN:
@@ -503,7 +572,7 @@ def decide_staff(*, named: Optional[Dict[str, Any]], instrument: Optional[str], 
         return None, OPEN, detail
     if iv["chromatic"] is None:
         # ROADMAP 2.675 (1): the two words a missing row gives are NAMED here, so the reason-word checks can see who returns them;
-        # every other `why` is one of `HELD_BY_CLEF`'s, joined as before. The words returned are exactly as they were.
+        # every other `why` is one of `HELD_BY_CLEF`'s or the bass-clef horn's (`HORN_BASS_HELD`), joined as before. The words returned are exactly as they were.
         if iv["why"] == "no_row":
             return None, "interval_no_row", detail
         if iv["why"] == "no_row_for_this_clef":

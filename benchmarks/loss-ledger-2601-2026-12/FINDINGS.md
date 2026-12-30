@@ -13140,3 +13140,61 @@ Why "every box fallback blue" died: it marked 7 wrong and turned 179 right notes
 
 **BACK TO THE LEDGER, not chased:** the four wrong Brahms counts, Brahms Clarinet 66, Litolff Oboe 229, the four heads under one box over two.
 NOT CHECKED: Litolff p5 (no current read), any third publisher, the whole fast tier.
+
+## LANE 2.724 (2026-12-29, branch `lane-2.724`): three small builds Sean's answers of 2026-12-29 owe
+
+**The cause.** (a) The two-player placement treats a length INFER or ADJUDICATE guessed, with its candidates, the same as a length nobody read
+(`a_value_was_not_read`). The guess does reach EXPORT labelled; nothing is lost upstream. (b) and (c): his answers were missing, not a mechanism.
+
+**The process lesson.** A bar's sum can vouch for one thing at a time. The first form of (a) passed every Litolff page and his own bar, and then on Brahms p5 took the
+red mark off Cello bar 92 and hid a rest we had invented there: the two "players" of that bar were themselves only worked out from the bar's sum.
+It showed only because the whole movement was exported and scored on his pages, not only the bar he was asked about.
+
+**(c) words only.** `note_ink._boxes_on_a_blot_at_a_stems_end`: "NOT CONFIRMED" is now his *"Yes it does"*. No behaviour changed.
+
+**(b) a horn in bass clef before 1900** (`part_transposition.bass_clef_horn`, EVALUATE `carry_part_transposition`). Horn in F in bass clef is written a fourth below its
+sound. The date is the plate's, from the catalog's publisher line, believed only where it is not a plate number (one catalog row gives "1688", from "Part. B. 1688").
+Held, each with its own reason: no date known; printed from 1900 on; the composition and the plate on different sides of 1900. Proved by tests only.
+CORRECTED 2026-12-29: this said "0 such staves on our pages". Wrong. Brahms PDF index 26, horns in C, change to bass clef at the end of bar 494 and back in bar 507 (looked at on the
+print). The rule does not reach them: the crook is C, the clef changes inside the staff (held), and the catalog has no year for this edition. No staff in the file changes.
+OURS, to be put back to him: every other crook, written an octave above its treble-clef row.
+
+**(a) the second player's notes over a guessed length** (`OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH`, EXPORT, OFF). THE RULE: where the only thing in the way of the second
+player's line is a length we guessed, and with that guess each player's line fills the bar exactly, his notes are written, in blue. NEVER where a length was not read at all;
+where a line comes out short or long; plain; or where the page does not show two players (only a rest standing over a note says so).
+
+**It does not work inside the fence alone.** With only `_place_items_in_time` and its helpers the exported file does not change by one line, on either movement: the bars placed
+that way were already written the same. What his answer asks for is the not-printed copy, and its writer `export._unison_copy_lines` strips every guess, so the copy would be plain.
+The rule therefore asks the writer first and leaves the bar where the copy would be plain. Three lines in `_unison_copy_lines` make it work; they are their own commit.
+
+Proof, EXPORT re-run from saved records; no gather, no page read. ON below is with the three lines. Unset is byte-identical to main on all six files.
+
+| record | bars it fires on | not-printed copies written blue | "does not add up" |
+| --- | --- | --- | --- |
+| Litolff movement (night of 12-26) | 28 | 16 | 86 -> 86 |
+| Brahms movement (night of 12-26) | 43 | 55 | 237 -> 234 |
+| Litolff p0+3+5, p0+8+9, Brahms p0+1 (12-29 reads) | 3, 2, 4 | 1, 1, 0 | same |
+| Litolff p3 as he was asked (replay) | 2 | 1 | 14 -> 13 |
+
+By kind, `lane_report`'s own comparison (`parse_symbols`, `diff_arms`) run on the saved files, not the whole command, which would replay a gather (it does not list not-printed notes):
+Litolff `flags -4 | beams +4` (four notes now beamed). Brahms: `rests -1 | slurs +18 -14 | blue marks -5 | words +1 -5` (the rest was printed twice and is now printed once; the words are our own red and blue
+marks; the blue marks lost are read notes in bars that are no longer red).
+In Brahms 23 neighbouring bars change too: joined by a slur or tie to a bar now placed, they are no longer held to one voice. Their 21 new copies are plain because
+every length in those bars is READ (2.323's rule, unchanged).
+
+- **His bar, Litolff p3 Clarinets 110.** Since 2.714 round 2 the length is READ and today's file already has the copy. The case as he saw it was rebuilt by replaying page 3 on
+  commit dd01deef1 (same output as landing run 19's replay). There: unset refused and red; ON, F5's copy is written blue, the extra A5 goes, the red mark goes.
+- **His answered bars.** The rule fires on 17 bars he has answered (Litolff 10, counting 110 and 101 from the replay; Brahms 7): every length he gave is the length written.
+  Right->wrong 0 on Litolff p1, 2, 3, 5, 7, 8, 9 and Brahms p1, 4, 5, 14, 19, 25 (`bar_truth compare`, by place). The scorer does not look at not-printed copies.
+- **Red marks that go** on pages he has not answered: Brahms Oboe 141, Bassoon 125, Contrabassoon 446. Looked at on the print by the lane (not Sean): the lengths are as printed in all
+  three, and the first two are two players. Flute 410 is right on the print too and stays red: the cost of the last never. Contrabassoon 446 is one player: `staff_unison_family` counts it as an ordinary wind staff (an older fault, the same where every length
+  is read), so it gets a hidden copy for a player who does not exist. Not changed here.
+- Pages read alone know no meter, so the rule fires 0 times there; it acts on whole movements.
+- The case book has no drawer for a bar's players or its rests, so it cannot test this rule; his bars were scored directly.
+- Ink or box: (a) reads no new value. It uses the lengths, places and players already decided; the players come from stems and heads, the places across the bar from boxes (2.439, unchanged).
+
+Left: `_x_placed_streams` bars whose every note stands under or over a rest cannot be told from real two-player bars inside `_place_items_in_time`; 1 such bar in the two movements, and it does not fill.
+
+**Tests.** The symbol sets 416 passed, ON and unset, before the writer's three lines; 162 passed, ON and unset, after them. Registry and flag checks 197 passed, 1 failed:
+`test_staged_wiring ... test_the_replay_and_the_bench_are_instruments_not_readers` (`Q.DIRECTION_WORD.gate`), which fails the same on main 664dc7c8a. `staged.check` 255 on main, 255 on the
+branch unset and ON (before the three lines).

@@ -1148,7 +1148,8 @@ def _boxes_on_a_blot_at_a_stems_end(page: Page, notes: List["Note"], by_head: Di
     half, and the two were held for disagreeing -- the printed half note was not written.  Read on the ink: every head of the stem stands on ONE side of it, and
     that side gives its way (page fact: stem up, the head left of it; stem down, right); the box is the last at the end that way leaves free; the stem's
     line stops before the box's middle, and ink too wide for a stem runs on from there deeper than one head (`DEEPER_THAN_A_HEAD_SP`).
-    CONVENTION ASSUMED: a stem always shows past its last head.  WHAT WOULD FALSIFY IT: a printed chord whose stem stops inside its last head.  NOT CONFIRMED.
+    CONVENTION, CONFIRMED BY SEAN 2026-12-29: a stem always sticks out past its notes at one end.  Shown Litolff's first page, Bassoons bar 7 (the down stem
+    running into the lump of ink) and asked if that is always so, on single notes and chords alike: "Yes it does" (page-facts, stems; DECISIONS 2026-12-29).
 
     NEVER the stem's only head; never a stem with heads on both sides (a second, two stems in one line); never where the stem shows past the box, however
     little (Litolff page 8, Oboe bar 249, a real octave); never where two boxes stand in the mass (two heads a third apart are that deep)."""
