@@ -218,6 +218,9 @@ class _Bar:
     #: ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`): a clef change printed after this bar's marks -- written after them (an event
     #: carries it, `ev["clef_after"]`; a decided whole-bar rest, which is rebuilt from the meter, carries it here)
     clef_after: Optional[str] = None
+    #: ROADMAP 2.544 r2 (`OMR_TIED_BAR_KEEPS_ITS_VOICE`): 2 on a one-voice bar whose tied note belongs to the lower voice of the bar beside it
+    #: (`Cell.written_voice`): the bar stands in that voice's own context, so LilyPond draws the tie.
+    written_voice: int = 0
 
 
 def _lily_gap_text(gap_units: int, divisions: int,
@@ -889,6 +892,9 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                     % (run.page, run.system, run.staff, len(bars) - _run_first_bar, run.n_measures))
             bars[_run_first_bar + meter_unread_cell].meter_unread = True
             counters["meters_not_read"] += 1
+        if len(bars) - _run_first_bar == run.n_measures:
+            for _j, _b in enumerate(bars[_run_first_bar:]):          # ROADMAP 2.544 r2 (0 on every bar with the switch unset)
+                _b.written_voice = getattr(run.cells.get(_j), "written_voice", 0)
         if SX.header_clef_guessed_at(run, 0) and len(bars) > _run_first_bar:
             # ROADMAP 2.481: the run's header clef rests on no clef mark read -- its first bar says so in blue (as MusicXML does)
             bars[_run_first_bar].clef_guess = True
@@ -1161,7 +1167,12 @@ def _meter_unread_prefix(bar: _Bar, counters: Dict[str, int]) -> str:
 
 def _render_bar(bar: _Bar, wedges: Dict[int, str],
                 counters: Dict[str, int]) -> str:
-    return _meter_unread_prefix(bar, counters) + _render_bar_body(bar, wedges, counters)
+    text = _render_bar_body(bar, wedges, counters)
+    if bar.written_voice == 2 and (bar.kind == "single" or (bar.kind == "partial" and len(bar.pieces or ()) == 1)):
+        # ROADMAP 2.544 r2: the bar in the lower voice's own context (`\\\\` names its two voices "1" and "2"), so a tie into or out of it is drawn;
+        # `\\oneVoice`: the bar is still printed as ONE voice -- its stems and rests stand as they did
+        text = '\\context Voice = "2" { \\oneVoice ' + text[:-len(" |")] + " } |"
+    return _meter_unread_prefix(bar, counters) + text
 
 
 def _dyns_of(events: Sequence[Dict[str, Any]], voice: int, first: str, counters: Dict[str, int]) -> Dict[int, str]:
