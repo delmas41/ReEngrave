@@ -12713,7 +12713,9 @@ It showed only because the whole movement was exported and scored on his pages, 
 
 **(b) a horn in bass clef before 1900** (`part_transposition.bass_clef_horn`, EVALUATE `carry_part_transposition`). Horn in F in bass clef is written a fourth below its
 sound. The date is the plate's, from the catalog's publisher line, believed only where it is not a plate number (one catalog row gives "1688", from "Part. B. 1688").
-Held, each with its own reason: no date known; printed from 1900 on; the composition and the plate on different sides of 1900. 0 such staves on our pages: tests only.
+Held, each with its own reason: no date known; printed from 1900 on; the composition and the plate on different sides of 1900. Proved by tests only.
+CORRECTED 2026-12-29: this said "0 such staves on our pages". Wrong. Brahms PDF index 26, horns in C, change to bass clef at the end of bar 494 and back in bar 507 (looked at on the
+print). The rule does not reach them: the crook is C, the clef changes inside the staff (held), and the catalog has no year for this edition. No staff in the file changes.
 OURS, to be put back to him: every other crook, written an octave above its treble-clef row.
 
 **(a) the second player's notes over a guessed length** (`OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH`, EXPORT, OFF). THE RULE: where the only thing in the way of the second
