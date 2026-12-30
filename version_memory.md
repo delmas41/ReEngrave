@@ -10,6 +10,18 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-30 -- Landing run 23: six branches landed with their switches OFF (2.737, 2.726/2.728/2.734, 2.730, 2.740, 2.722 and its dot fix, two test fixes)
+
+STAGED. No default flipped. Sixteen new switches, all OFF: `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`, `OMR_LONE_NOTE_SECOND_LOOK`,
+`OMR_STEM_BROKEN_BY_A_HAIR_IS_ONE_STEM`, `OMR_SOLID_HEAD_ON_ITS_STEM_IS_FILLED` (2.737); `OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`,
+`OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER`, `OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR`, `OMR_ARC_IN_PIECES_IS_ONE_CURVE`,
+`OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`, `OMR_ARC_NEVER_SHARES_ONLY_ONE_END`, `OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE`,
+`OMR_ARC_BOUND_FIRST_THEN_NAMED` (2.726/2.728/2.734); `OMR_SAME_SIDE_STEP_NEVER_BOTH`, `OMR_STACCATO_WEDGE_IS_NEVER_A_REST` (2.730);
+`OMR_OLD_HORN_NOTATION` (2.740, which also removes run 22's unswitched bass-clef horn rule); `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE` (2.722).
+By hand: one import block in `export.py` (both lanes' lines kept); `append` added to `claim_order_replay.POST_PASS_ARGUMENTS` for 2.722's
+page-loop list. Fast tier 16,886 passed, 3 failed (that replay registration, then its file 14 passed), 16 skipped, 6 xfailed; staged.check 255.
+Unset, saved gathers re-decided: Brahms p19 and Litolff full-size p3 byte-identical to main. main `b719aea58`.
+
 ## 2026-12-30 -- Landing run 22: four lanes landed with their switches OFF (2.727, 2.724, 2.544 round 2, 2.736/2.738); 2.730 left out
 
 STAGED. No default flipped. 2.727 (`OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE`), 2.724 (`OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH`, with a5bccac6d
