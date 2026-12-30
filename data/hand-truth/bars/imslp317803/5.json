@@ -8658,9 +8658,9 @@
      7035.0
     ]
    },
-   "events": "Gb3/4 r/8 F3/4 r/8",
+   "events": "Gb3/4 r/8 Eb3/4 r/8",
    "marks": "accent@1.5",
-   "note": null,
+   "note": "the second note, under the accent, is E-flat, not F (Sean 2026-12-29)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -8674,11 +8674,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p5.jsonl",
-    "sheets": "batch-06 cfd761493",
+    "sheets": "manager session question tile out/print/questions-1229b/brahms_p5_cello_bar96_last_note.png (answers.json n 2; DECISIONS 2026-12-29 BRAHMS p5 CELLO BAR 96)",
     "n": 201,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "good. [Later, 2026-12-29, told his recorded bar has F in the Cello and the Contrabass and asked of the boxed Cello note: \"E-flat or F?\"] \"Eb\""
+   }
   },
   {
    "place": {
@@ -9018,9 +9017,9 @@
      7317.0
     ]
    },
-   "events": "Gb3/4 r/8 F3/4 r/8",
+   "events": "Gb3/4 r/8 Eb3/4 r/8",
    "marks": "accent@1.5",
-   "note": null,
+   "note": "the second note, under the accent, is E-flat, not F (Sean 2026-12-29)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -9034,11 +9033,10 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p5.jsonl",
-    "sheets": "batch-06 cfd761493",
+    "sheets": "manager session question tile out/print/questions-1229b/brahms_p5_cello_bar96_last_note.png (answers.json n 2; DECISIONS 2026-12-29 BRAHMS p5 CELLO BAR 96)",
     "n": 211,
-    "said": "good"
-   },
-   "marks_from": "shown on the tile he answered"
+    "said": "good. [Later, 2026-12-29, on the same tile, after \"Eb\" for the Cello:] \"Contrabass is Eb also\""
+   }
   }
  ]
 }

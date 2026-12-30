@@ -697,3 +697,43 @@ the wrong side. Changes:
   after a tied one. The events are unchanged, and the row says so.
 
 Page 19 now has 200 of 271 bars judged.
+
+### Brahms p19 tiles 201-253 answered (2026-12-29)
+
+Sheets 21-24 (batch 6, sheets 46c425fab; sheet 24 holds the rest bars, tiles 230-253). Forty-nine good (his
+"230 through 253 are good").
+
+Tiles 212-213 (Cello 362-363) and 221-222 (Contrabass 362-363): he named the flats on the F's (first and last note
+of 362; the third note of 363, whose first note is tied in). The reading already has `Fb4` throughout, and the old
+sheets drew these F's without their signs. The events are unchanged and each row says so. His aside about the
+clef ("space clef. C") he settled himself: it is bass clef, as drawn.
+
+Page 19 now has 253 of 271 bars judged.
+
+### Nine corrections from the manager's question tiles (2026-12-29)
+
+Sean answered each on one large tile (`out/print/questions-1229b/`, answers.json n 2-9; one DECISIONS line each,
+2026-12-29). Each answer is recorded as a later answer to the bar's tile, with his earlier words kept. Where a bar
+was taken from the print, it is labelled OURS.
+
+- Brahms p5 bar 96, Cello and Contrabass: the second note, under the accent, becomes `Eb3` (*"Eb"*; *"Contrabass is
+  Eb also"*). The Contrabass head on the tile sits in the same space.
+- Brahms p4 Oboe 73: the slur into bar 74 starts on the E-natural (*"On the E Nat"*): `slur-start@2.5` becomes `@1`.
+- Brahms p4 Contrabass 72: the longer curve starts on the D-flat (*"On the D flat"*): `slur-start@1` becomes `@1.5`.
+  The Cello above, not asked, already records `slur-start@1.5`, so it does not have the same slip.
+- Brahms p1 Bassoon: the long slur from bar 18 ends on bar 21's first note (*"the note after the bar line."*). Bar 20's
+  `slur-stop@2.5` becomes `slur-through@0`; bar 21 already records the stop.
+- Brahms p1 Violin II and Viola, bar 18: the short inner curve is a slur of its own (*"It is"*, *"Yes it is"*). Each
+  gains `slur-start@1 slur-stop@1.5` beside the longer `@1`-`@2`. These are the first recorded bars where two slurs
+  share one end.
+- Litolff p9, pocket edition (full-size p8), Bassoons 261: both slurs from bar 260 end on the second note (*"On the
+  second note"*, twice): `slur2-stop@0` becomes `@1`. This was carried to full-size p8.
+
+A compare by place of the four rebuilt pages and the carry against the tree before: those nine bars and the one
+carried bar, nothing else.
+
+### Brahms p19 complete: tiles 254-271 answered (2026-12-29)
+
+Sheet 25 (batch 7, rest bars): all eighteen good (*"254 through 271 are all good"*). Page 19 has all 271 bars
+judged. Bar truth now holds 13 whole pages: Brahms 1, 4, 5, 14, 19 and 25, and Litolff 2, 3, 4, 6, 8, 9 and 10
+(pocket edition, carried to full size).
