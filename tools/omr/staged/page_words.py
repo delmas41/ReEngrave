@@ -45,7 +45,7 @@ import subprocess
 import tempfile
 import unicodedata
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -346,7 +346,7 @@ class PageLook:
     keys: Dict[int, Tuple[int, int]] = field(default_factory=dict)                 # page staff index -> (system, staff)
     spans: Dict[int, List[Tuple[int, int, int]]] = field(default_factory=dict)     # page staff index -> its bars, (bar, x0, x1)
 
-    held: List[Tuple[Word, Tuple[Any, ...], Dict[str, Any]]] = field(default_factory=list)      # sure words beside a near misspelling, and the row each would file
+    held: List[Tuple[Word, Callable[[], None]]] = field(default_factory=list)      # sure words beside a near misspelling, and what files each as it is
 
     def ink(self) -> np.ndarray:
         import cv2
@@ -809,7 +809,7 @@ def guessed_words(lk: PageLook, pats: Sequence[Tuple[str, np.ndarray, int]], pri
     for w in got:
         w.box, w.place_by, _l = letter_ink(im, s, w.box)
         w.crossed = lines_through(im, s, w.box, lk.staves)
-    near_held = [Word(w.words, w.text, list(w.box), "held", w.reader, w.place_by, read_as=w.read_as) for w, _a, _k in lk.held]
+    near_held = [Word(w.words, w.text, list(w.box), "held", w.reader, w.place_by, read_as=w.read_as) for w, _f in lk.held]
     # a sure word beside a guessed one is one phrase with it, and the phrase is guessed
     return [w for w in phrases(got + near_held, lk.boxes, sp, scope) if w.how != "held"], refused
 

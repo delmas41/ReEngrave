@@ -16892,9 +16892,9 @@ def gather_page_word_fills(log: Log, state: Any, molds: Any, *, progress: bool =
             continue
         p, sp = look.page, look.staves[0].sp
         words, refused = PW.guessed_words(look, pats, printed)
-        for w, a, k in look.held:                          # a sure word whose phrase did not come together is written as it is
+        for w, file_it in look.held:                       # a sure word whose phrase did not come together is written as it is
             if not any(PW.overlap(w.box, g.box) > 0.9 for g in words):
-                log.observe(*a, **k)
+                file_it()
         read = looks[p].unpack("read") if p in looks else None
         for w in words:
             own = PW.owner_of(w, look.staves)
@@ -19901,45 +19901,47 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             reader = (READERS.TESSERACT if d.reader == "tesseract"
                       else READERS.APPLE_TEXT if d.reader == "apple"
                       else READERS.SURYA)
-            _file = log.observe
+            def _file(g: Any = g, d: Any = d, reader: str = reader, _echoes: Any = _echoes, shared: Dict[str, Any] = shared) -> None:
+                log.observe(g, Q.DIRECTION_WORD, d.text, reader=reader,
+                            frame=FRAME_PAGE,
+                            category=d.category, terms=list(d.terms),
+                            winning_reader=d.reader,
+                            dynamics=list(d.dynamics),
+                            # ROADMAP 2.67b: what the terms library added, and
+                            # the languages this work's words were read in.
+                            library=list(getattr(d, "library", ()) or ()),
+                            other_language=bool(getattr(d, "other_language",
+                                                        False)),
+                            **({"metronome": d.metronome} if getattr(d, "metronome", "") else {}),
+                            lexicon_scope=(scope.to_json() if scope is not None
+                                           else None),
+                            # ONE marking: the word and the dynamic it includes.
+                            # The glyph subjects below are the detector's own
+                            # dynamic boxes, exported once, inside this marking.
+                            includes_dynamic_glyphs=[
+                                R.glyph(p, Subject.from_key(ck).system,
+                                        Subject.from_key(ck).staff,
+                                        Subject.from_key(ck).cell, int(di)).to_key()
+                                for ck, di, _b in d.dynamic_links if ck],
+                            readers_run=[n for n, _f in readers],
+                            # ⚠️ RECORDED, NOT RE-ASKED. Where the two rungs read
+                            # one crop differently the reader takes Surya by a
+                            # documented precedence and counts the disagreement.
+                            # That arbitration stays inside the reader in a wiring
+                            # pass; moving the two rungs into the record as two
+                            # independent rows is the obvious next step and is
+                            # deliberately not taken here.
+                            page_conflicts=len(info.get("conflicts") or ()),
+                            **({"ink_echoes": _echoes} if _echoes is not None else {}),
+                            **shared)
             if _off_the_page and ci in info["held"]:
                 # ROADMAP 2.722: a near misspelling stands beside this word on its line: the two are one phrase, or this word alone, once the score's patterns are
-                # known (`gather_page_word_fills` files it then, as it is, where the phrase does not come together).
-                _file = (lambda *a, _w=info["held"][ci], **k: _pw_look.held.append((_w, a, k)))
-                log.abstain(g, Q.DIRECTION_WORD, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING, page_readings=[d.text],
-                            held_for_its_phrase=True, **shared)      # until then the place is known as text: its letters are no dynamic
-            _file(g, Q.DIRECTION_WORD, d.text, reader=reader,
-                        frame=FRAME_PAGE,
-                        category=d.category, terms=list(d.terms),
-                        winning_reader=d.reader,
-                        dynamics=list(d.dynamics),
-                        # ROADMAP 2.67b: what the terms library added, and
-                        # the languages this work's words were read in.
-                        library=list(getattr(d, "library", ()) or ()),
-                        other_language=bool(getattr(d, "other_language",
-                                                    False)),
-                        **({"metronome": d.metronome} if getattr(d, "metronome", "") else {}),
-                        lexicon_scope=(scope.to_json() if scope is not None
-                                       else None),
-                        # ONE marking: the word and the dynamic it includes.
-                        # The glyph subjects below are the detector's own
-                        # dynamic boxes, exported once, inside this marking.
-                        includes_dynamic_glyphs=[
-                            R.glyph(p, Subject.from_key(ck).system,
-                                    Subject.from_key(ck).staff,
-                                    Subject.from_key(ck).cell, int(di)).to_key()
-                            for ck, di, _b in d.dynamic_links if ck],
-                        readers_run=[n for n, _f in readers],
-                        # ⚠️ RECORDED, NOT RE-ASKED. Where the two rungs read
-                        # one crop differently the reader takes Surya by a
-                        # documented precedence and counts the disagreement.
-                        # That arbitration stays inside the reader in a wiring
-                        # pass; moving the two rungs into the record as two
-                        # independent rows is the obvious next step and is
-                        # deliberately not taken here.
-                        page_conflicts=len(info.get("conflicts") or ()),
-                        **({"ink_echoes": _echoes} if _echoes is not None else {}),
-                        **shared)
+                # known (`gather_page_word_fills` files it then, as it is, where the phrase does not come together). Until then the place is known as text: its
+                # letters are no dynamic.
+                _pw_look.held.append((info["held"][ci], _file))
+                log.abstain(g, Q.DIRECTION_WORD, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING, page_readings=[d.text], **shared)
+                continue
+            _file()
             n_obs += 1
 
     # ⚠️ EVERY CELL ENDS WITH EXACTLY ONE STATE, so `coverage()`'s `abstained`

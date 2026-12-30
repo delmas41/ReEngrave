@@ -213,7 +213,7 @@ def test_the_fills_are_guessed_and_claim_nothing(monkeypatch, fx):
 
 def test_a_held_word_is_written_as_it_is_where_the_phrase_does_not_come_together(monkeypatch, fx):
     log, pws = _gather(monkeypatch, fx["sempre"])
-    assert [w.words for w, _a, _k in pws.page_words_look.held] == [("piu",)]
+    assert [w.words for w, _f in pws.page_words_look.held] == [("piu",)]
     monkeypatch.setattr(PW, "patterns", lambda _c: [])
     seen = {r.id for r in log.all_rows()}
     assert G.gather_page_word_fills(log, PW.State([pws.page_words_look]), None) == 0

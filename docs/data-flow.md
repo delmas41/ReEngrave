@@ -912,7 +912,7 @@ Which edition and movement this is; scanned or engraved.
 
 ### `direction_word` (Q.DIRECTION_WORD) -- LIVE
 
-- `direction_word` filed by: GATHER `gather.py:gather_direction_words`
+- `direction_word` filed by: GATHER `gather.py:gather_direction_words._file`
 - `direction_word` abstained by (not a producer): `gather.py:_direction_cells_abstain`, `gather.py:gather_direction_words`
 - `direction_word` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_direction`, `adjudicate_dynamic`, `adjudicate_movement_start`, `adjudicate_unread_mark`, `adjudicate_wedge_anchor`
 - `direction_word` read by GATHER: `dynamic_letters_ink.py:file_page`, `dynamic_mark.py:file_page`, `dynamic_page_read.py:file_page`, `gather.py:gather_letter_mold_page`, `gather.py:gather_page_claims`, `gather.py:gather_text_word_echo_claims`
