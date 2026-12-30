@@ -210,7 +210,7 @@ class _LetterEv:
         raise AssertionError(q)
 
     def verdict(self, _q, subject=None):
-        return None if self.v is None else NS(id="v", value=self.v)
+        return None if self.v is None else NS(id="v", value=self.v, detail={})
 
 
 @pytest.mark.parametrize("i,is_note", [(0, True), (1, False), (2, False), (3, False)])
@@ -256,7 +256,7 @@ def test_rule_2s_switch_is_off_unless_asked(monkeypatch):
     assert BOI.lone_note_enabled()
 
 
-def _second_look(name, call, places, monkeypatch, on, extra=()):
+def _second_look(name, call, places, monkeypatch, on, extra=(), floor=None):
     """GATHER's own step over the candidates the chord look refused for want of a mate, at page `places`; what it files and what it still refuses."""
     from tools.omr.staged import gather as G
     from tools.omr.staged import record as R
@@ -265,7 +265,7 @@ def _second_look(name, call, places, monkeypatch, on, extra=()):
     c = NS(page_index=0, staff_index=0, measure_index=0, bbox_page_px=f["bbox"], upscale_factor=f["up"])
     existing = [det(v) for v in call["ex"]] + list(extra)
     pws = NS(page=NS(binary=page(name)))
-    lone_ink = BOI.cell_ink(pws, c, call["grid"], existing, on=BOI.lone_note_enabled())
+    lone_ink = BOI.cell_ink(pws, c, call["grid"], existing, on=BOI.lone_note_enabled(), floor=floor)
     refused = [{"det": Det("noteheadBlackOnLine", *(int(round(v)) for v in ((p[0] - f["bbox"][0]) * f["up"], (p[1] - f["bbox"][1]) * f["up"],
                                                                          (p[2] - p[0]) * f["up"], (p[3] - p[1]) * f["up"])), 0.18, "notehead"),
                 "why": "no_stem_through_a_boxed_head", "score": 0.18} for p in places]
@@ -304,3 +304,71 @@ def test_the_lone_look_never_reads_a_stem_that_has_its_head_and_says_what_it_tes
     h = y1 - y0
     got, left = _second_look("va_367", call, [[x0, y0 - 3 * h, x1, y1 - 3 * h]], monkeypatch, True)          # up the stem: its flag
     assert got == [] and left[0]["lone_look"] not in ("solid_on_a_stem", None)
+
+
+# ---- the head's height from the page's own heads, and rule 1's heads stay a guess
+
+def test_the_height_a_head_needs_is_the_pages_own(monkeypatch):
+    """The floor is a share of the page's own middle head height; too few heads = cannot tell; a taller floor refuses, a lower one lets the flag's root by."""
+    f, b = FIX["horn8"], page("horn8")
+    one = (f["place"], f["sp"])
+    own = BOI.solid_head_on_its_stem(b, *one)["height_sp"]
+    assert BOI.page_head_floor(b, [one] * (BOI.OWN_HEIGHT_MIN_HEADS - 1)) is None
+    assert BOI.page_head_floor(b, [one] * BOI.OWN_HEIGHT_MIN_HEADS) == pytest.approx(BOI.OWN_HEIGHT_SHARE * own, abs=0.01)
+    assert not BOI.solid_head_on_its_stem(b, *one, floor=own + 0.05)["head"]
+    r = FIX["flag_root"]
+    assert not BOI.solid_head_on_its_stem(page("flag_root"), r["place"], r["sp"], floor=0.9 * 1.13)["head"]
+
+
+# ---- rule 3a (switch `OMR_STEM_BROKEN_BY_A_HAIR_IS_ONE_STEM`): a stem broken by a hair's gap is one stem
+
+def _step_look(name, **kw):
+    from tools.omr.staged import gather as G
+    c = next(c for c in FIX[name]["calls"] if c["fn"] == "step")
+    return DHR.chord_heads_at_step(page(name), c["cb"], c["hc"], c["seen"], c["foreign"], c["sp"], c["ly"], G.head_interior_white, G.notehead_ink_under,
+                                   bar_span=c["span"], header_right=c["hr"], **kw)
+
+
+def test_viola_288_a_chords_stem_broken_by_a_hair_is_one_stem(monkeypatch):
+    """Litolff p9 Viola 288, C3+Eb3 in his truth: the C3 is boxed, the Eb3 was refused `no_stem_joins_it` for a gap of a few rows in the stem."""
+    f = FIX["va_288"]
+    c = NS(staff_line_thickness_canonical=f["thick"], upscale_factor=f["up"])
+    monkeypatch.setenv(BOI.HAIR_BREAK_ENV, "0")
+    assert BOI.hair_px(c) == 0
+    reads, refused = _step_look("va_288", hair=BOI.hair_px(c))
+    assert reads == [] and any(r["why"] == "no_stem_joins_it" for r in refused)   # SEEN FAILING
+    monkeypatch.setenv(BOI.HAIR_BREAK_ENV, "1")
+    reads, _refused = _step_look("va_288", hair=BOI.hair_px(c))
+    assert len(reads) == 1 and reads[0]["value"] == "filled" and reads[0]["stem"]["broken_by_a_hair"]
+    assert _step_look("va_288", hair=1)[0] == []                                  # NEVER across a break taller than allowed
+
+
+def test_a_break_is_crossed_only_onto_a_stroke_never_onto_a_speck():
+    b = np.full((60, 5), 255, np.uint8)
+    b[10:30, 2] = 0
+    b[33:55, 2] = 0                                                               # three rows of paper, then a stroke
+    assert BOI.run_over_a_hair(b, 2, 20, 0) == (20, 10, 29) and BOI.run_over_a_hair(b, 2, 20, 2) == (20, 10, 29)
+    assert BOI.run_over_a_hair(b, 2, 20, 3) == (45, 10, 54)
+    b[34:55, 2] = 255                                                             # one pixel only: a speck
+    assert BOI.run_over_a_hair(b, 2, 20, 3) == (20, 10, 29)
+
+
+# ---- rule 3c (switch `OMR_SOLID_HEAD_ON_ITS_STEM_IS_FILLED`): the fill the slit cannot say is read off the solid head
+
+@pytest.mark.parametrize("name", ["va_370", "tr_278"])
+def test_a_solid_head_on_its_stem_is_filled(name, monkeypatch):
+    """Viola 370 (Brahms p19) and Trumpet 278, his C4+C5 quarter (Litolff p9): refused `fill_unread`, read as filled with the switch."""
+    f = FIX[name]
+    ink = BOI.CellInk(page(name), f["bbox"], f["up"], next(c for c in f["calls"] if c["fn"] == "step")["sp"] * f["up"], [])
+    reads, refused = _step_look(name, own_ink=ink)
+    assert reads == [] and any(r["why"] == "fill_unread" for r in refused)       # SEEN FAILING
+    reads, _refused = _step_look(name, own_ink=ink, full_ink=ink)
+    assert len(reads) == 1 and reads[0]["value"] == "filled"
+
+
+def test_never_a_half_notes_open_head():
+    f, b = FIX["half_note"], page("half_note")
+    x0, y0, x1, y1 = f["place"]
+    for dx in (-6, 0, 6):
+        for dy in (-6, 0, 6):
+            assert not BOI.solid_head_on_its_stem(b, [x0 + dx, y0 + dy, x1 + dx, y1 + dy], f["sp"], floor=0.5)["head"]

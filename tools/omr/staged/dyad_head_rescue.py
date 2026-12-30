@@ -545,7 +545,8 @@ def _share(a: Sequence[float], c: Sequence[float]) -> float:
 def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence[Sequence[float]], seen: Sequence[Sequence[float]],
                         foreign: Sequence[Sequence[float]], space_px: float, line_ys: Sequence[float],
                         slit_fn: Any, window_fn: Any = None, bar_span: Optional[Sequence[float]] = None,
-                        header_right: Optional[float] = None, own_ink: Any = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+                        header_right: Optional[float] = None, own_ink: Any = None,
+                        full_ink: Any = None, hair: int = 0) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
     """Pure (ROADMAP 2.461): the chord heads a sub-cut head candidate `cand` (page px) stands for -- `(reads, refusals)`.
 
     `heads` = the cell's head boxes (page px, any reader: the read heads whose stems are tried), `seen` = every head box on the page
@@ -554,7 +555,9 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
     head height along), `value` ('filled' / 'hollow'), `extent_sp`, `stem`, `partner` (index in `heads`), `slit`. Each refusal: `step`,
     `why`. One read per place. `bar_span` = the bar's barline x's (page px): a stroke there is the barline, never a stem;
     `header_right` = in a system's first bar, the right edge of its clef / key / meter: no note stands before it. `own_ink` (ROADMAP 2.737 rule
-    1; None = today): another mark's box does not refuse the place where `own_ink.head_page(place)` reads a solid notehead on a stem."""
+    1; None = today): another mark's box does not refuse the place where `own_ink.head_page(place)` reads a solid notehead on a stem.
+    `full_ink` (rule 3c; None = today): where the slit cannot say open or full, `full_ink.head_page(place)` reads a solid notehead on its stem as filled.
+    `hair` (rule 3a; 0 = today): where no unbroken stroke joins the two, a stem broken by at most that many rows of paper is one stem."""
     import numpy as np
     from . import head_ink
     from . import stem_end_heads as SEH
@@ -576,6 +579,9 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
             # ROADMAP 2.469: the stem reaches the head's ink on its mate's side (a chord's end head takes its stem at its near half,
             # Litolff p3 Cl 50 / Va 49), never only its middle row
             st = SEH.stem_through(b, h, hy, ys - (1 if ys > hy else -1) * STEP_STEM_REACH_SPACES * sp, sp)
+            if st is None and hair:
+                st = SEH.stem_through(b, h, hy, ys - (1 if ys > hy else -1) * STEP_STEM_REACH_SPACES * sp, sp, hair)
+                st = None if st is None else dict(st, broken_by_a_hair=True)
             if st is None:
                 refused.append({"step": k, "why": "no_stem_joins_it"})
                 continue
@@ -660,6 +666,8 @@ def chord_heads_at_step(page_binary: Any, cand: Sequence[float], heads: Sequence
             cx0, cx1 = (tx0, min(tx1, sx + 0.1 * sp)) if left else (max(tx0, sx - 0.1 * sp), tx1)
             w_sp, h_sp = (cx1 - cx0) / sp, (ty1 - ty0) / sp
             value = head_ink.fill_from_slit(got.get("slit"))[0]
+            if value is None and full_ink is not None and full_ink.head_page(pl):
+                value = "filled"
             cy0, cy1 = int(round(ys - 0.25 * sp)), int(round(ys + 0.25 * sp))
             cw = x1 - x0
             core = b[cy0:cy1, x0 + int(0.2 * cw):x1 - int(0.2 * cw)] == 0

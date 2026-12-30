@@ -64,6 +64,61 @@ def lone_note_enabled() -> bool:
     return os.environ.get(LONE_NOTE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: ROADMAP 2.737 rule 3
+HAIR_BREAK_ENV = "OMR_STEM_BROKEN_BY_A_HAIR_IS_ONE_STEM"
+SOLID_IS_FILLED_ENV = "OMR_SOLID_HEAD_ON_ITS_STEM_IS_FILLED"
+
+
+def hair_break_enabled() -> bool:
+    """`OMR_STEM_BROKEN_BY_A_HAIR_IS_ONE_STEM` (ROADMAP 2.737 rule 3a; the chord look's stem join), default OFF: only 1/true/yes/on turns it on."""
+    return os.environ.get(HAIR_BREAK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def solid_is_filled_enabled() -> bool:
+    """`OMR_SOLID_HEAD_ON_ITS_STEM_IS_FILLED` (ROADMAP 2.737 rule 3c), default OFF: only 1/true/yes/on turns it on."""
+    return os.environ.get(SOLID_IS_FILLED_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: the page's own head height: the middle one of its clean black heads (boxed at half confidence or better, solid on a stem by ink); a head is at least this
+#: share of it. The SIZE is the page's; the share is OURS, a measured cut (CLAUDE.md 4.7: it may only narrow): on the twelve truth pages every flag's root,
+#: filled natural and beam end stands at 0.86 or less of its page's heads, every lost head at 0.94 or more
+OWN_HEIGHT_SHARE = 0.9
+OWN_HEIGHT_MIN_HEADS = 30
+
+
+def page_head_floor(page_binary: Any, heads: Sequence[Tuple[Sequence[float], float]]) -> Optional[float]:
+    """Pure. How tall (spaces) a head must be on THIS page, from its own black heads `[(box page px, space px)]`; None = too few to tell."""
+    import numpy as np
+    hs = [g["height_sp"] for g in (solid_head_on_its_stem(page_binary, b, sp, floor=0.5) for b, sp in heads) if g["head"]]
+    return round(OWN_HEIGHT_SHARE * float(np.median(hs)), 3) if len(hs) >= OWN_HEIGHT_MIN_HEADS else None
+
+
+def hair_px(c: Any) -> int:
+    """How tall a break (page px) a stem of cell `c` may have and be one stem: as tall as the staff's own lines are thick here; 0 = the switch off, or no reading."""
+    thick, up = getattr(c, "staff_line_thickness_canonical", None), getattr(c, "upscale_factor", None)
+    return int(round(float(thick) / float(up))) if hair_break_enabled() and thick and up else 0
+
+
+def run_over_a_hair(b: Any, x: int, y: int, hair: int) -> Tuple[int, int, int]:
+    """`vertical_run` through (x, y); with `hair` > 0 it goes on across a break of at most `hair` rows of paper, onto a piece at least as long as the break is
+    allowed to be (a speck is no stem)."""
+    from .stem_end_heads import vertical_run
+    n, a, z = vertical_run(b, x, y)
+    if not n or hair <= 0:
+        return n, a, z
+    H = b.shape[0]
+    for up in (True, False):
+        while True:
+            k = next((d for d in range(2, hair + 2) if (a - d >= 0 and b[a - d, x] == 0 if up else z + d < H and b[z + d, x] == 0)), None)
+            if k is None:
+                break
+            m, a2, z2 = vertical_run(b, x, a - k if up else z + k)
+            if m < hair:
+                break
+            a, z = (a2, z) if up else (a, z2)
+    return z - a + 1, a, z
+
+
 def _upright(b: Any, x0: int, x1: int, rows: Sequence[int], sp: float) -> List[Tuple[int, int, int]]:
     """`(x, top, bottom)`: per column of `x0..x1`, the longest vertical ink run through one of `rows`."""
     from .stem_end_heads import vertical_run
@@ -75,9 +130,10 @@ def _upright(b: Any, x0: int, x1: int, rows: Sequence[int], sp: float) -> List[T
     return out
 
 
-def solid_head_on_its_stem(page_binary: Any, place: Sequence[float], space_px: float) -> Dict[str, Any]:
+def solid_head_on_its_stem(page_binary: Any, place: Sequence[float], space_px: float, floor: Optional[float] = None) -> Dict[str, Any]:
     """Pure. Is there a solid notehead against a stem at `place` (page px, only where to look)? `{"head": bool, "why", "stem" (x, top, bottom), "side" (the
-    side of the stem the head stands on), "box" (the head's own ink), "width_sp", "height_sp", "past_sp"}`; every value but `place` from the ink."""
+    side of the stem the head stands on), "box" (the head's own ink), "width_sp", "height_sp", "past_sp"}`; every value but `place` from the ink. `floor` = how tall a head
+    must be, in spaces (`page_head_floor`, this page's own; None = the fixed fallback)."""
     import numpy as np
     b = np.asarray(page_binary)
     H, W = b.shape[:2]
@@ -90,8 +146,8 @@ def solid_head_on_its_stem(page_binary: Any, place: Sequence[float], space_px: f
     for side, edge in (("right", float(place[0])), ("left", float(place[2]))):          # the head's side of its stem; the stem at the place's other edge
         cols = _upright(b, max(0, int(edge - 0.45 * sp)), min(W - 1, int(edge + 0.45 * sp)), rows, sp)
         for x, a, z in sorted(cols, key=lambda c: c[1] - c[2]):
-            got = _solid_beside(b, x, a, z, side, cy, sp)
-            if got["head"] and _other_end_has_its_head(b, got, sp):
+            got = _solid_beside(b, x, a, z, side, cy, sp, floor)
+            if got["head"] and _other_end_has_its_head(b, got, sp, floor):
                 got = dict(got, head=False, why="the_stems_other_end_has_its_head")
             if got["head"]:
                 return got
@@ -100,7 +156,7 @@ def solid_head_on_its_stem(page_binary: Any, place: Sequence[float], space_px: f
     return near or {"head": False, "why": "no_stem"}
 
 
-def _other_end_has_its_head(b: Any, got: Dict[str, Any], sp: float) -> bool:
+def _other_end_has_its_head(b: Any, got: Dict[str, Any], sp: float, floor: Optional[float] = None) -> bool:
     """The solid `got` stands at the very end of its stem and a solid head stands at the other end, on the side the convention puts it (bottom end: left
     of the stem; top end: right): the stem would stick out past its notes at neither end, so `got` is what hangs at the stem's tip."""
     x, a, z = got["stem"]
@@ -111,10 +167,10 @@ def _other_end_has_its_head(b: Any, got: Dict[str, Any], sp: float) -> bool:
         side, cy = "right", a + 0.5 * sp
     else:
         return False
-    return any(_solid_beside(b, x, a, z, side, cy + e * sp, sp)["head"] for e in (0.0, -0.3, 0.3))
+    return any(_solid_beside(b, x, a, z, side, cy + e * sp, sp, floor)["head"] for e in (0.0, -0.3, 0.3))
 
 
-def _solid_beside(b: Any, x: int, a: int, z: int, side: str, cy: float, sp: float) -> Dict[str, Any]:
+def _solid_beside(b: Any, x: int, a: int, z: int, side: str, cy: float, sp: float, floor: Optional[float] = None) -> Dict[str, Any]:
     import numpy as np
     H, W = b.shape[:2]
     d = 1 if side == "right" else -1
@@ -137,7 +193,7 @@ def _solid_beside(b: Any, x: int, a: int, z: int, side: str, cy: float, sp: floa
     top, bot = y0 + r0, y0 + r1 + 1
     h = (bot - top) / sp
     out.update(rank=1, height_sp=round(h, 2))
-    if not HEIGHT_SPACES[0] <= h <= HEIGHT_SPACES[1]:
+    if not (HEIGHT_SPACES[0] if floor is None else floor) <= h <= HEIGHT_SPACES[1]:
         return dict(out, why="not_a_head_tall")
     past = max(top - a, z + 1 - bot) / sp
     out.update(rank=2, past_sp=round(past, 2))
@@ -175,7 +231,7 @@ def _solid_beside(b: Any, x: int, a: int, z: int, side: str, cy: float, sp: floa
     return dict(out, head=True, box=[min(x, e), top, max(x, e) + 1, bot])
 
 
-def stem_ends_in_a_solid_head(page_binary: Any, stem_page: Sequence[float], space_px: float) -> Optional[Dict[str, Any]]:
+def stem_ends_in_a_solid_head(page_binary: Any, stem_page: Sequence[float], space_px: float, floor: Optional[float] = None) -> Optional[Dict[str, Any]]:
     """Pure. The solid notehead at an end of the stroke `stem_page` = (x, top, bottom) in page px, where the convention puts it (bottom end: left of the
     stem; top end: right), or None. Read on the ink; the stroke found must be this one (its x within a quarter space)."""
     from .stem_end_heads import seed_box
@@ -185,7 +241,7 @@ def stem_ends_in_a_solid_head(page_binary: Any, stem_page: Sequence[float], spac
         # the head's middle stands within half a space of the stroke's end, on its inner side
         for inward in (0.5, 0.25, 0.0):
             tip = (yb - inward * sp) if end == "bottom" else (yt + inward * sp)
-            got = solid_head_on_its_stem(page_binary, seed_box(x, tip, end, sp), sp)
+            got = solid_head_on_its_stem(page_binary, seed_box(x, tip, end, sp), sp, floor)
             if got["head"] and got["side"] == ("left" if end == "bottom" else "right") and abs(got["stem"][0] - x) <= 0.25 * sp:
                 return dict(got, end=end)
     return None
@@ -233,12 +289,12 @@ def letter_ink_is_a_notes(letter_ink: Sequence[Sequence[Any]], head_ink: Sequenc
     return {"share": round(share, 3), "head_stroke": head} if share >= LETTER_IS_A_NOTE_SHARE else None
 
 
-def refusal_place(page_binary: Any, box_page: Optional[Sequence[float]], space_px: float) -> Dict[str, Any]:
+def refusal_place(page_binary: Any, box_page: Optional[Sequence[float]], space_px: float, floor: Optional[float] = None) -> Dict[str, Any]:
     """What a refused second look says about its spot, for a later stage that adds up the ink (4.2: nothing seen is dropped without a word): the place in
     page px, and whether a solid notehead stands against a stem there (`solid_head_on_a_stem`, with its own ink box, or why not)."""
     if box_page is None:
         return {}
-    got = solid_head_on_its_stem(page_binary, box_page, space_px)
+    got = solid_head_on_its_stem(page_binary, box_page, space_px, floor)
     out: Dict[str, Any] = {"bbox_page_px": [round(float(v), 1) for v in box_page], "solid_head_on_a_stem": bool(got["head"])}
     if got["head"]:
         out.update(solid_head_ink_page_px=[int(v) for v in got["box"]], solid_head_stem_page=[int(v) for v in got["stem"]])
@@ -250,10 +306,12 @@ def refusal_place(page_binary: Any, box_page: Optional[Sequence[float]], space_p
 class CellInk:
     """The page's ink asked about one cell's boxes and strokes (canonical frame in, page px read): what the second looks hand to their pure rules."""
 
-    def __init__(self, page_binary: Any, bbox_page: Sequence[float], upscale: float, space_canonical: float, existing: Sequence[Any] = ()):
+    def __init__(self, page_binary: Any, bbox_page: Sequence[float], upscale: float, space_canonical: float, existing: Sequence[Any] = (),
+                 floor: Optional[float] = None):
         from .stem_end_heads import CLAIM_FLOOR, _box, is_head
         self.b, self.o, self.up = page_binary, (float(bbox_page[0]), float(bbox_page[1])), float(upscale)
         self.sp = float(space_canonical) / self.up
+        self.floor = floor
         self.heads = [self.to_page(_box(d)) for d in existing if is_head(d.smufl_name)]
         self.closed = [self.to_page(_box(d)) for d in existing if str(d.smufl_name).startswith(NO_NOTE_INSIDE) and float(d.confidence) >= CLAIM_FLOOR]
 
@@ -267,7 +325,7 @@ class CellInk:
     def head_page(self, place: Sequence[float]) -> bool:
         if self._in_a_closed_mark(place):
             return False
-        return bool(solid_head_on_its_stem(self.b, place, self.sp)["head"])
+        return bool(solid_head_on_its_stem(self.b, place, self.sp, self.floor)["head"])
 
     def _has_a_boxed_head(self, got: Dict[str, Any]) -> bool:
         """A head already boxed on the stroke `got["stem"]`, by the stroke's whole ink: the stem has its note, and the chord looks serve it (Brahms p4
@@ -279,7 +337,7 @@ class CellInk:
         """`head_page`, for the look at a stem with no boxed head: False where the stroke has one."""
         if self._in_a_closed_mark(place):
             return False
-        got = solid_head_on_its_stem(self.b, place, self.sp)
+        got = solid_head_on_its_stem(self.b, place, self.sp, self.floor)
         return bool(got["head"]) and not self._has_a_boxed_head(got)
 
     def lone_note(self, box: Sequence[float]) -> Dict[str, Any]:
@@ -290,7 +348,7 @@ class CellInk:
         pl = self.to_page(box)
         if self._in_a_closed_mark(pl):
             return {"head": False, "why": "inside_a_clef_or_meter"}
-        got = solid_head_on_its_stem(self.b, pl, self.sp)
+        got = solid_head_on_its_stem(self.b, pl, self.sp, self.floor)
         if not got["head"]:
             return got
         x0, y0, x1, y1 = got["box"]
@@ -306,17 +364,26 @@ class CellInk:
     def stem(self, s: Any) -> Optional[Dict[str, Any]]:
         from .stem_end_heads import stem_ends
         x, yt, yb = stem_ends(s)
-        got = stem_ends_in_a_solid_head(self.b, (self.o[0] + x / self.up, self.o[1] + yt / self.up, self.o[1] + yb / self.up), self.sp)
+        got = stem_ends_in_a_solid_head(self.b, (self.o[0] + x / self.up, self.o[1] + yt / self.up, self.o[1] + yb / self.up), self.sp, self.floor)
         if got is None or self._in_a_closed_mark(got["box"]):
             return None
         return None if self._has_a_boxed_head(got) else got
+
+    def freed(self, s: Any, d: Any, existing: Sequence[Any]) -> bool:
+        """The look reads head `d` on stem `s` only because rule 1 set another mark's box aside: ADJUDICATE writes it GUESSED (a measured cut may narrow,
+        never decide)."""
+        from . import stem_end_heads as SEH
+        others = [o for o in existing if float(o.confidence) >= SEH.CLAIM_FLOOR]
+        return SEH.owned_by_a_mark(s, [SEH._box(o) for o in others if str(o.smufl_name).startswith(SEH._OWNER_PREFIXES)], self.sp * self.up) or any(
+            SEH.same_ink(SEH._box(d), SEH._box(o)) for o in others
+            if str(o.smufl_name).startswith(SEH._OTHER_FAMILY_PREFIXES) and not str(o.smufl_name).startswith(SEH.BLOCK_RESTS))
 
     def skipped(self, s: Any, owner: str) -> Dict[str, Any]:
         """The words for a stem no look asks about because another mark's box owns it: where it is, whose box, and what the ink shows at its two ends."""
         from .stem_end_heads import stem_ends
         x, yt, yb = stem_ends(s)
         px, pt, pb = self.o[0] + x / self.up, self.o[1] + yt / self.up, self.o[1] + yb / self.up
-        got = stem_ends_in_a_solid_head(self.b, (px, pt, pb), self.sp)
+        got = stem_ends_in_a_solid_head(self.b, (px, pt, pb), self.sp, self.floor)
         return {"stem_page": [round(px, 1), round(pt, 1), round(pb, 1)], "owned_by": owner, "solid_head_on_a_stem": bool(got),
                 "its_head_is_boxed": bool(got) and self._has_a_boxed_head(got),
                 "bbox_page_px": [round(px - self.sp, 1), round(pt, 1), round(px + self.sp, 1), round(pb, 1)]}
@@ -324,13 +391,14 @@ class CellInk:
     def refused(self, det: Any) -> Dict[str, Any]:
         """`refusal_place` of a refused detection."""
         b = (det.x_canonical, det.y_canonical, det.x_canonical + det.width_canonical, det.y_canonical + det.height_canonical)
-        return refusal_place(self.b, self.to_page(b), self.sp)
+        return refusal_place(self.b, self.to_page(b), self.sp, self.floor)
 
 
-def cell_ink(pws: Any, c: Any, grid: Sequence[float], existing: Sequence[Any] = (), on: Optional[bool] = None) -> Optional[CellInk]:
+def cell_ink(pws: Any, c: Any, grid: Sequence[float], existing: Sequence[Any] = (), on: Optional[bool] = None,
+             floor: Optional[float] = None) -> Optional[CellInk]:
     """`CellInk` for cell `c` with rule 1's switch on (or `on`) and the raster in hand; None = today's looks, unchanged."""
     page_binary = getattr(getattr(pws, "page", None), "binary", None)
     bbox, up = getattr(c, "bbox_page_px", None), getattr(c, "upscale_factor", None)
     if not (own_ink_enabled() if on is None else on) or page_binary is None or not bbox or not up:
         return None
-    return CellInk(page_binary, bbox, up, 2.0 * float(grid[1]), existing)
+    return CellInk(page_binary, bbox, up, 2.0 * float(grid[1]), existing, floor)

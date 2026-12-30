@@ -741,15 +741,17 @@ def vertical_run(page_binary: Any, x: int, y: int) -> Tuple[int, int, int]:
     return z - a + 1, a, z
 
 
-def stem_through(page_binary: Any, ring: Sequence[float], ring_y: float, head_y: float, space_px: float) -> Optional[Dict[str, Any]]:
+def stem_through(page_binary: Any, ring: Sequence[float], ring_y: float, head_y: float, space_px: float, hair: int = 0) -> Optional[Dict[str, Any]]:
     """Pure: the stem the ring and the boxed head share BY INK -- a vertical run of `CHORD_STEM_MIN_SP` or more through the ring's row,
-    at its left or right edge, whose span also holds the boxed head's row. None where no one stroke joins them."""
+    at its left or right edge, whose span also holds the boxed head's row. None where no one stroke joins them.
+    `hair` (ROADMAP 2.737 rule 3a; 0 = none): the stroke may be broken by that many rows of paper (`box_own_ink.run_over_a_hair`)."""
+    from .box_own_ink import run_over_a_hair
     sp = float(space_px)
     for side, xs in (("left", range(int(ring[0] - 0.15 * sp), int(ring[0] + 0.35 * sp) + 1)),
                      ("right", range(int(ring[2] - 0.35 * sp), int(ring[2] + 0.15 * sp) + 1))):
         best = (0, 0, 0, None)
         for x in xs:
-            n, a, z = vertical_run(page_binary, x, int(round(ring_y)))
+            n, a, z = run_over_a_hair(page_binary, x, int(round(ring_y)), hair)
             if n > best[0]:
                 best = (n, a, z, x)
         n, a, z, x = best

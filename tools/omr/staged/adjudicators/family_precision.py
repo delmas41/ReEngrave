@@ -2660,7 +2660,8 @@ def _letter_is_a_note(ev: Evidence, detail: Dict[str, Any]) -> Optional[Ruling]:
         if hb.subject == ev.subject or not str(hb.value[0]).startswith("noteheadBlack"):
             continue
         v = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=hb.subject)
-        if v is None or v.value is not False:
+        # a head decided, or one rule 1 keeps as a guess (written blue): never one refused or in doubt for another reason
+        if v is None or not (v.value is False or (v.detail or {}).get("kept_by_its_solid_ink")):
             continue
         gs, at = ev.rows(Q.GLYPH_STROKES, subject=hb.subject), ev.rows(Q.NOTE_STEM_AT, subject=hb.subject)
         ids = {j.get("stem") for j in ((at[-1].detail or {}).get("joins") or ()) if j.get("by") == "touch"} if at else set()
