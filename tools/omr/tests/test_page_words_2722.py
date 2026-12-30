@@ -7,6 +7,7 @@ Controls are REAL page pixels with the readers' own readings of them (`data_page
             nothing of `sempre` under the staff above the last;
   ten    -- Litolff p8 bar 252: `ten.` over the Violins' fermata note, the note of the staff above touching its `e`;
   arco   -- Brahms p25 bar 478: `arco` standing on the lowest line of its own staff (Viola);
+  pdolce -- Brahms p14, last staves: `p dolce` twice, each read as one box `pdolce`;
   piu    -- Brahms p4, bars 57-60: three `pesante` over their staves and an "a 2".
 The readers themselves are not run here: their words are handed in. Each never has a test that fails without it."""
 import json
@@ -225,3 +226,15 @@ def test_unset_the_fills_file_nothing(monkeypatch, sempre):
     monkeypatch.delenv(PW.ENV, raising=False)
     log = Log()
     assert G.gather_page_word_fills(log, PW.State([sempre.look]), None) == 0 and not list(log.all_rows())
+
+
+def test_a_dynamic_read_in_one_box_with_a_word_keeps_its_own_ink(fx, sempre):
+    glued = {w["t"]: w["b"] for n in ("pdolce", "sempre") for w in fx[n].V if PW.fold(w["t"]) in ("pdolce", "piup")}
+    assert len(glued) == 3
+    looks = (_look(fx["pdolce"]), sempre.look)
+    for t, b in glued.items():
+        lk = looks[0] if PW.fold(t) == "pdolce" else looks[1]
+        (w,) = [w for w in PW.written_words(lk) for bb in [w.box] if min(bb[2], b[2]) - max(bb[0], b[0]) > 0 and min(bb[3], b[3]) - max(bb[1], b[1]) > 30]
+        dyn = (b[0], w.box[0]) if PW.fold(t) == "pdolce" else (w.box[2], b[2])
+        assert dyn[1] - dyn[0] > 1.3 * lk.staves[0].sp, (t, b, w.box)             # the p stands outside the word's place
+        assert w.text in ("dolce", "più", "sempre più")

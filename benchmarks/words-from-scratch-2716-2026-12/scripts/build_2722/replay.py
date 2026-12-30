@@ -17,27 +17,26 @@ if os.path.exists(stem+'.musicxml'): sys.exit(0)
 f=f'{S}/l2710r2/slices/{pl}.p{p}.slice.json.gz'; rec=json.loads(gzip.decompress(pathlib.Path(f).read_bytes())); rec=rec.get('record',rec); rec['verdicts']=[]
 okr,okq=READERS.all(),Q.all()
 for k in ('observations','abstentions'): rec[k]=[o for o in rec.get(k,[]) if o.get('reader') in okr and o.get('quantity') in okq]
-if arm=='on':
-    word=lambda o:o['quantity']==Q.DIRECTION_WORD or (o['quantity']==Q.LETTER_MOLD_FILL and (o.get('detail') or {}).get('kind')=='word') or (o['quantity']==Q.DYNAMIC_PAGE_READ and o['reader'] in (READERS.DYNAMIC_MARK,READERS.DYNAMIC_PAGE_READ))
-    gone={o['id'] for k in ('observations','abstentions') for o in rec[k] if word(o)}
-    def scrub(v):
-        if isinstance(v,dict): return {k:scrub(x) for k,x in v.items() if not (isinstance(x,str) and x in gone)}
-        if isinstance(v,(list,tuple)): return [scrub(x) for x in v if not (isinstance(x,str) and x in gone)]
-        return v
-    for k in ('observations','abstentions'): rec[k]=[dict(o,detail=scrub(o.get('detail') or {}),basis=scrub(o.get('basis') or [])) for o in rec[k] if not word(o)]
+# both arms read the dynamics again with `dynamic_mark` (the slices hold an older reader's), so the arms differ by the words alone
+word=lambda o:(arm=='on' and (o['quantity']==Q.DIRECTION_WORD or (o['quantity']==Q.LETTER_MOLD_FILL and (o.get('detail') or {}).get('kind')=='word'))) or (o['quantity']==Q.DYNAMIC_PAGE_READ and o['reader'] in (READERS.DYNAMIC_MARK,READERS.DYNAMIC_PAGE_READ))
+gone={o['id'] for k in ('observations','abstentions') for o in rec[k] if word(o)}
+def scrub(v):
+    if isinstance(v,dict): return {k:scrub(x) for k,x in v.items() if not (isinstance(x,str) and x in gone)}
+    if isinstance(v,(list,tuple)): return [scrub(x) for x in v if not (isinstance(x,str) and x in gone)]
+    return v
+for k in ('observations','abstentions'): rec[k]=[dict(o,detail=scrub(o.get('detail') or {}),basis=scrub(o.get('basis') or [])) for o in rec[k] if not word(o)]
 log,_=RR.rebuild_gather(rec); del rec
-if arm=='on':
+if True:
     try: (pws,cells),=CM.load_prepared(PDF[pl],[p])
     except CM.CellMapError: (pws,cells),=list(prepare_pages(PDF[pl],[p],dpi=600))
     local={}; n={}
     for s in sorted(pws.staves,key=lambda s:s.top_y): local[s.staff_index]=(s.system_index,n.get(s.system_index,0)); n[s.system_index]=n.get(s.system_index,0)+1
-    G.gather_direction_words(log,pws,cells,local,{})
+    if arm=='on': G.gather_direction_words(log,pws,cells,local,{})
     from tools.omr.staged import dynamic_mark as DMK,dynamic_page_read as DPR
     DMK.file_page(log,p,DPR.gray_of(pws))                                  # the dynamics are read after the words and look at them
-    looks=[lk for lk in (pickle.load(open(q,'rb')) for q in sorted(glob.glob(f'{MY}/r2/mac.{pl}.p*.look.pkl'))) if lk and lk.page!=p]       # the movement's other pages, saved readings
-    allc=PW.copies(looks+[pws.page_words_look]); PW.copies=lambda _l:allc
-    print('fills',G.gather_page_word_fills(log,PW.State([pws.page_words_look]),None,progress=True),flush=True)
+    if arm=='on': looks=[lk for lk in (pickle.load(open(q,'rb')) for q in sorted(glob.glob(f'{MY}/r2/mac.{pl}.p*.look.pkl'))) if lk and lk.page!=p]       # the movement's other pages, saved readings
+    if arm=='on': allc=PW.copies(looks+[pws.page_words_look]); PW.copies=lambda _l:allc
+    if arm=='on': print('fills',G.gather_page_word_fills(log,PW.State([pws.page_words_look]),None,progress=True),flush=True)
 RR.run_stages(log); res={'record':log.to_json(),'summary':log.summary()}; del log
-with gzip.open(stem+'.record.json.gz','wt',compresslevel=3) as g: json.dump(res,g,default=str)
 with L.traced_export(): xml,rep=E.to_musicxml(res)
 pathlib.Path(stem+'.musicxml').write_text(xml); pathlib.Path(stem+'.report.json').write_text(json.dumps(rep,default=str)); print('done',stem,round(time.time()-t0),'s',flush=True)

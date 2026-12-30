@@ -81,6 +81,7 @@ ON_LINE_MIN = 0.15
 #: ... and letters stand on both sides of it over at least this share of the word's width (ours: `arco` on its line 0.75, `ten.` touched by a note 0.55)
 THROUGH_WIDTH = 0.67
 
+DYNAMIC_TALLEST = 3.2   # staff spaces: an f reaches over and under its line of type
 _DARK = 90          # on the 0..255 ink picture (255 = black)
 
 
@@ -537,6 +538,34 @@ def _printed(raw: str, w: str) -> str:
     return t
 
 
+def without_the_dynamic(im: np.ndarray, s: float, raw: str, w: str, b: Sequence[float]) -> List[float]:
+    """A dynamic read in one box with a word (`più f`, `p dolce`): the word's place ends with its own last letter. The dynamic's
+    ink is the dynamic reader's, NEVER the word's. Where the two are run together in one piece of ink the box is left as read."""
+    f = fold(raw)
+    k = len(f) - len(w)
+    if k <= 0 or not (f.startswith(w) or f.endswith(w)) or f[len(w):] not in _DYNAMICS and f[:k] not in _DYNAMICS:
+        return [float(v) for v in b]
+    import cv2
+    first = f.endswith(w)
+    x0, y0, x1, y1 = (float(v) * s for v in b)
+    X0, Y0, q = max(0, int(x0 - NORM)), max(0, int(y0 - NORM)), 0.35 * NORM
+    _n, _lab, st, _ = cv2.connectedComponentsWithStats((im[Y0:int(y1 + NORM) + 1, X0:int(x1 + NORM) + 1] > _DARK).astype(np.uint8), 8)
+    each = (x1 - x0) / len(f)                                             # a letter's share of the width: a piece far wider is letters run together
+    ps = [(int(p[0]) + X0, int(p[0] + p[2]) + X0, int(p[3])) for p in st[1:] if p[4] >= 6 and y0 <= Y0 + p[1] + p[3] / 2 <= y1 and p[3] < DYNAMIC_TALLEST * NORM]
+    ps = sorted((p for p in ps if x0 - q <= (p[0] + p[1]) / 2 <= x1 + q), key=lambda p: p[0] + p[1], reverse=not first)
+    tall = [p for p in ps if p[2] >= 0.5 * (y1 - y0) and p[1] - p[0] >= 0.5 * NORM][:k]
+    if not tall or tall[0][1] - tall[0][0] > 1.8 * k * each:
+        return [float(v) for v in b]
+    if tall[0][1] - tall[0][0] > 1.8 * each:                              # `ff` run together is one piece
+        tall = tall[:1]
+    mid = (tall[-1][0] + tall[-1][1]) / 2
+    if first:
+        left = [p[0] for p in ps if p not in tall and (p[0] + p[1]) / 2 > mid]
+        return [min(left) / s, float(b[1]), float(b[2]), float(b[3])] if left else [float(v) for v in b]
+    left = [p[1] for p in ps if p not in tall and (p[0] + p[1]) / 2 < mid]
+    return [float(b[0]), float(b[1]), max(left) / s, float(b[3])] if left else [float(v) for v in b]
+
+
 def sure_words(first: Sequence[Dict[str, Any]], whole: Sequence[Dict[str, Any]], im: np.ndarray, s: float, staves: Sequence[Staff], mac: bool) -> List[Word]:
     """Step 1: the exactly spelled words of the page, one by one (phrases are joined after)."""
     sp, out = staves[0].sp, []
@@ -550,7 +579,7 @@ def sure_words(first: Sequence[Dict[str, Any]], whole: Sequence[Dict[str, Any]],
                 continue
             if src == "whole_page" and any(overlap(b, r.box) > 0.3 for r in out):
                 continue
-            out.append(Word((e,), _printed(w["t"], e), [float(v) for v in b], src, "apple" if src == "exact" and mac else "tesseract", read_as=str(w["t"])))
+            out.append(Word((e,), _printed(w["t"], e), without_the_dynamic(im, s, str(w["t"]), e, b), src, "apple" if src == "exact" and mac else "tesseract", read_as=str(w["t"])))
     return out
 
 
