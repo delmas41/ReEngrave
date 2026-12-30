@@ -12858,6 +12858,7 @@ and no other rule changes a bar on Litolff p8. So from the first table above (re
 again) Trumpet 250 also leaves the notes row, but the per-kind totals are summed over six Litolff pages and were not recorded by rule: how much of
 them was `rest_dot`'s cannot be told from what is recorded. Gate counts are in the landing commit message.
 
+<<<<<<< HEAD
 ## PROBE EC (ROADMAP 2.733; filed 2026-12-29) -- NOTEHEADS BOXED AND THEN REFUSED OR LOST: 110 OF THE 155 ROWS ARE STAVES HELD OUT UNNAMED, 18 MORE COME RIGHT WITH THE FIRST PAGE LOADED, 27 STAND; OF THOSE THE LARGEST LIKENESS IS A HEAD OUR SECOND LOOK FOUND AND REFUSED, TELLING NOBODY
 
 Read-only, STAGED, nothing built, no gather, no page read. Scripts and tiles: `/private/tmp/claude-501/s/856574397030/scratchpad/probeEC/`. Rows: the 12-29
@@ -12955,3 +12956,176 @@ LIMITS: sizes and the "never" were set after seeing these cases, on the pages th
 Causes 2, 3, 5, 6: no lane; no one ink situation (cause 3 is six different tests; 2.720 already holds three rows of cause 2).
 
 **NOT CHECKED.** 2.731's read; causes on Brahms p14 with a header page; whether a red mark alone would redden bars now right; the two-way count of each ADJUDICATE test (2.688 has it on older gathers); any page outside the twelve (Litolff 1 2 3 7 8 9, Brahms 1 4 5 14 19 25; Litolff p5 was not in the saved reads); whether 2.724 or 2.721 moves a row.
+=======
+## LANDING RUN 21 (2026-12-29): 2.536 step 2 ON by default, `OMR_TIE_FOLLOWS_ITS_HEAD` (branch `land-run-21`)
+
+Sean, 2026-12-29: **"Turn on the two-voice tie switch"**. **LIMIT: the gain is in the MusicXML only; the LilyPond PDF does not draw a tie across two voices (table below).** STAGED EXPORT only; no code of the rule changed, only its default (deny-list).
+
+**Why it had been held (2.536, 12-15), and why that no longer holds.** Its own test asked for four ties gained on his pages and got one (only
+three pages were answered), and counted orphan ends per voice, which a cross-voice tie is by construction; nothing was print-checked, LilyPond
+was not looked at, and the manager's reading was that the voice placing is the lane to open (2.544). Now all thirteen pages are answered, Probe
+EB found the drop costs 12 of 95 lost ties (all Brahms), and Sean asked for it. No judged right->wrong and no ruling of his is against it. The
+voice placing is still open.
+
+**Proof (no gather, no page read).** Each saved decided record exported twice on one tree (2.721 landed), switch unset (then OFF) and 1, scored
+against the recorded bars. Records: lane 2.721's `tog/on` (the 12-29 real gathers of 2.714 decided on its tree) for 12 pages; Litolff 5 from
+`rout/unset/lit035` (a real gather that predates run 19's readers, the newest there is). Scratch `.../856574397030/scratchpad/land21/`.
+
+| publisher, page | his ties | right OFF -> ON | ties written that he says are not | right->wrong | right->gone |
+|---|---|---|---|---|---|
+| Brahms 1 | 118 | 112 -> 112 | 0 -> 0 | 0 | 0 |
+| Brahms 4 | 59 | 57 -> 57 | 0 -> 0 | 0 | 0 |
+| Brahms 5 | 121 | 109 -> 115 | 0 -> 0 | 0 | 0 |
+| Brahms 14 | 60 | 49 -> 51 | 0 -> 0 | 0 | 0 |
+| Brahms 19 | 83 | 67 -> 72 | 1 -> 1 | 0 | 0 |
+| Brahms 25 | 70 | 68 -> 68 | 1 -> 1 | 0 | 0 |
+| Litolff 1 | 71 | 67 -> 67 | 0 -> 0 | 0 | 0 |
+| Litolff 2 | 71 | 65 -> 65 | 0 -> 0 | 0 | 0 |
+| Litolff 3 | 87 | 76 -> 76 | 0 -> 0 | 0 | 0 |
+| Litolff 5 | 52 | 46 -> 46 | 0 -> 0 | 0 | 0 |
+| Litolff 7 | 40 | 38 -> 38 | 0 -> 0 | 0 | 0 |
+| Litolff 8 | 50 | 48 -> 48 | 0 -> 0 | 0 | 0 |
+| Litolff 9 | 114 | 95 -> 95 | 0 -> 0 | 0 | 0 |
+
+Every other verdict move on his bars: four pitches wrong -> right (Brahms 5: 2, 14: 1, 19: 1; the tied-to note now carries the flat). Judged
+answers (`judged score-file`, both plates): right->wrong 0, no change of any kind.
+
+**What else moved in the file, one line per plate.**
+- Brahms: 15 more tie starts (14 stops), 29 notes changed, 25 by the tie alone and 4 with a carried flat; 12 bars differ beyond ties (those flats and two blue marks on Brahms 5); notes, slurs, red unchanged; blue 90 -> 92 on page 5.
+- Litolff: nothing; the files of all seven pages carry the same ties, notes, slurs, red and blue.
+
+**One thing to know.** At one unison (Brahms 19, part P10, bar 32 into 33) both voices now start a tie and the next bar, written once, takes one
+stop: one more start than stops in the file. Both players hold the note; a notation program may show the second voice's tie as open.
+**LilyPond does NOT draw these ties, and the switch does not fix that.** All 13 ties across two voices that the switch adds to the MusicXML
+(Brahms 5: Flute 80-81 two, Bassoon 80-81 two, Horn 94 G4 and D5; Brahms 14: Flute 263 two; Brahms 19: Horn 354, 355, Violin 367, five), one line each:
+
+| where | (a) MusicXML, both notes | (b) `~` in the .ly | (c) drawn |
+|---|---|---|---|
+| Brahms 5 Flute 80-81, Bassoon 80-81, Horn 94 | yes | yes (new with the switch ON) | **no** |
+| Brahms 14 Flute 263 | yes | yes (there with the switch off too) | **no** |
+| Brahms 19 Horn 354, 355, Violin 367 | yes | yes (there with the switch off too) | **no** |
+
+Cause: the `.ly` puts the first note inside a two-voice `<< { } \\ { } >>` bar and the second in the plain staff, and a LilyPond tie does not cross
+that. Checked by having LilyPond print every tie it creates: the ties drawn are the same OFF and ON (Brahms 5: 113 and 113; 14: 54 and 54;
+19 with the other two pages: 194 and 194), and Flute 80-81 was also looked at on the engraved page. The voice rule that would draw them is 2.544.
+>>>>>>> origin/main
+
+## PROBE ED (ROADMAP 2.735; filed 2026-12-29) -- A BOX MAY KEEP ONLY ITS OWN SHAPE: IT WORKS ONLY WITH "ON A STEM"; THE STEM WAS MOSTLY THERE; A REFUSED SECOND LOOK REMOVES NOTHING BUT TELLS NOBODY; AND 9 SOLID NOTES ON STEMS LEAVE THE FILE WITH NO WORD AT ALL
+
+Read-only, STAGED, nothing built, no gather, no detector run. One thing was run on page images: the existing stem finder alone, on 600 dpi renders of the twelve pages, to
+learn which test failed (that is not in the records). Pages: Brahms 1 4 5 14 19 25, Litolff full size 1 2 3 7 8 9. Rows: the 12-29 recount. His bars: origin/main, last change 6f620419b.
+Scripts: `/private/tmp/claude-501/s/856574397030/scratchpad/probeED/`. "Real" / "not a note" on a crop is OUR look, not Sean's.
+
+**CAUSE.** Each reader protects its own mark with a BOX, and a box is wider than its mark: a flag's box covers the head it hangs from, a false rest's box covers the stem. The second look obeys
+the box, not the ink, and it runs BEFORE the heads and other marks are known. When it refuses it files a row on the bar that no writing stage reads. So the ink is seen, filed, and never missed.
+**PROCESS LESSON.** We guard what happens to BOXES (most refused boxes are truly not notes, so marking them all is noise). Nobody adds up the INK. Counting ink at the end finds the leaks almost cleanly.
+
+### 1. "What if we don't allow a box to overwrite or claim an ink reading?"
+**Yes, for solid heads, if it says "on a stem".** Without those words it would free every whole rest: a whole rest has the same solid shape as a head.
+Situation (ink): a solid mark the size of a notehead (1.1-1.95 by 0.75-1.25 spaces, fill 0.65: EC's sizes, fitted) with at least half of it in another kind's box or claim: 442 places.
+| | already written as a note | not written, his note missing | not written, other |
+|---|---|---|---|
+| touching a stem | 291 | 7 | 1 (Violin II 356 at its place: also his; our matcher put it to one side) |
+| touching no stem | 6 | 2 (Flute 109 under a false fermata; Viola 295, touching a sign) | 135, nearly all whole rests |
+
+So on a stem: 8 places in 299 are unwritten. By name: Horn 8 (false f), Bassoon 89 (flag), Clarinet 352 (flag), Violin II 356 (false rest), Viola 367 (flag), Viola 370 (flag), Cello 274 (flag; held-out staff), and one natural's box on a
+held-out staff of Litolff p9 (no answer of his tied to it). All are heads by our look. Right marks disturbed: 0 of the 291 notes; the flags and dynamics keep their own ink; the 135 are protected only by "on a stem".
+Of the 8, the box itself is the first refusal in **4: Horn 8, Clarinet 352, Violin II 356, Viola 367**. Bassoon 89 is refused by its own ink reading (head and flag run together); Viola 370 was never offered as a weak head; two are on held-out staves.
+Line or space read from the ink's middle: right in all 7 with an answer of his.
+**Rule (OURS):** a box keeps only the ink shaped like its own mark; a solid notehead on a stem inside it belongs to the note. Never a solid mark with no stem: that may be a whole rest.
+**NOT RUN:** the look's later ink tests on 352 and 367, and length, accidental, beat, owner. So "4 reached", not "4 right".
+
+Against EC's blob rule (7 notes): both reach 352, 356, 367; EC's also 370, Bassoon 110, Trumpet 278, Viola 288; this one also Horn 8. Neither: Horns 32, Bassoon 102, Oboe 102 (both notes), Bassoon 263, Flute 109, Viola 295 (hollow, fused, or no stem touching).
+
+**How a box takes ink today (code).** GATHER, silent, files nothing: `stem_end_heads.owned_by_a_mark` (a rest, sign, clef, dynamic, meter, key, brace or repeat box at 0.25 over half a stem: the lone-note look skips it) and
+`claimed_by:<class>` in `gather._stem_end_head_ink`. GATHER, filed on the bar: `another_mark_stronger` (`stem_end_heads.candidates_for_cell`), `dyad:another_mark_holds_it` (`dyad_head_rescue.candidates_for_cell`: a box's overlap or centre),
+`dyad_step:another_mark` (`gather_chord_heads_at_step`), `page_own_hollow:inside_another_marks_box`, `chord_ring:*`. Stems: `line_detection.refuse_owned`. ADJUDICATE: `claimed_by:page_claim|barline` (`claim_final`, half the box's ink), `claimed_by:clef|meter|key_signature|leading_column|word|bracket` (`adjudicators/claimed_by.consult`),
+`claimed_by:rest|dot|dynamic|accidental|beam|articulation|text` (2.371), `claimed_by:whole_rest`, `stem_end_ink_claimed`, `on_a_dynamic_letter`, `tremolo_slash_crosses_stem`.
+
+### 2. "Why was the stem not found?"
+"No stem" in our words is mostly false. The look asks for a stem that ALSO carries another boxed note, so a note standing alone can never pass it.
+* **Violin II 356:** the stem WAS found, whole. A false quarter-rest box (0.35) lies over it, so it was called the rest's. Refused by a BOX.
+* **Bassoon 263:** the stem is whole. Two touching heads make it one wide stroke; the thin stem recovered from it was then thrown out as the twin of the natural's upright beside it, because this look is not told where the heads are. Refused by a rule on INK, run too early.
+* **Viola 288:** the ink is broken by 2 to 5 pixels just above the head. The upper piece was refused for standing at the bar's edge, the lower for being too wide.
+
+All 2,396 "no stem" refusals (the replay gives the same answer on 2,395; its stems match the filed ones on ten pages checked, 6 differences in 5,534; Litolff p3 and p7 not checked):
+| test that failed (all read from ink) | Brahms | Litolff | hiding a note of his (our look) |
+|---|---|---|---|
+| stroke too tall, over 8 spaces (barlines) | 1,855 | 58 | 0 |
+| no stroke of 2 spaces beside it | 146 | 80 | 1 (Oboe 268) |
+| too short / at the bar's edge | 49 / 47 | 26 / 11 | 0 / 0 |
+| too wide | 26 | 2 | 2 (Bassoon 263, Viola 288) |
+| twin of a neighbour (the sign rule) | 15 | 5 | 0 |
+| stem found, no other boxed note on it | 5 | 6 | 1 (Violin II 356) |
+
+The same tests on stems of notes we WRITE (5,639). The early look finds 5,054, the later finder 5,480; 461 are found only later. Strokes refused, real stem / not one: twin rule early 428 / 2,003, later 8 / 163; too tall 17 / 5,798; bar's edge 93 / 1,469 early; too wide 300 / 184
+(the thin stem inside is then usually recovered); too short 1,329 / 3,891 (mostly pieces of stems found whole). So the tests are right about barlines and signs; the twin rule is the one that loses real stems when run before the heads are known.
+**Rule 2a (OURS): give the early look the later stems. NO.** 10 refusals would pass: 2 lie on Bassoon 263's one wide head-pair, 1 is the white under it, 4 are sharps, 1 a clef, 2 a note already boxed.
+**Rule 2b (OURS): a quarter rest never owns a stroke that ends in a solid notehead.** 43 such strokes: 42 carry a note we already write, 1 is Violin II 356. The 559 rest strokes with no head at the end keep their rest. Reads 1, changes 0, invents 0. Too small alone; it is part of answer 1.
+
+### 3. "Can we make it so that a second look doesn't get rid of a note?"
+**The second look never got rid of one: it only fails to add.** Its one replacing path (a hollow ring for a too-large re-run box, 2.438) did not fire on these pages. Notes that WERE boxed are removed later, by ADJUDICATE and EXPORT (section 4).
+**Who reads a refusal: nobody who writes.** No ADJUDICATE, EVALUATE, INFER or EXPORT rule reads these rows; EXPORT counts one kind (page-own hollow) in its report, and the layers page can show them.
+Places refused with no head box on them: 2,281 (EC said 2,208; we merged the rows differently). EC said 35 stand at a height where his bar lacks a note; asking for the place as well leaves 19, plus Bassoon 102 by hand: **12 real, 1 doubtful (Flutes 74), 7 not notes.**
+| reason, by place | Brahms | Litolff | real |
+|---|---|---|---|
+| barline | 1,625 | 51 | 0 |
+| another mark's box | 198 | 38 | 4 (Clarinet 352, Viola 367, Horns 32, Bassoon 102) |
+| no stroke beside it | 72 | 31 | 1 (Oboe 268) |
+| the ink's own tests | 42 | 23 | 2 (Trumpet 278, Oboe 102 A-flat) |
+| edge / short / twin | 38 / 32 / 15 | 10 / 14 / 3 | 0 |
+| no stem joins it | 26 | 10 | 1 (Flutes 54) |
+| too wide | 21 | 2 | 2 (Bassoon 263, Viola 288) |
+| not a step from the boxed head | 10 | 15 | 1 (Oboe 102 F) |
+| stem found, no other boxed note | 5 | 0 | 1 (Violin II 356) |
+
+By reason alone every row is noise, and the weak score does not help (real 0.10-0.23; 412 noise places score as high as the middle real one).
+**Nearly all real: any reason + a solid notehead-shaped mark on a stem + no head box on that mark: 5 places, 5 real** (352, 356, 367, 278, 288). The same with a head box already on the mark: 10 places, 0 real. **Nearly all noise:** everything else, 7 real in about 2,265.
+So the note can be kept for those 5, as a red word or, once the later steps are tested, a blue note. The other 7 are hollow or run into other ink and have no safe test yet.
+
+### 4. Where notes and ink leave without a word (Sean 2026-12-29: "Later stages should not be able to just drop ink")
+10,494 notehead boxes on the twelve pages: 7,176 written; 1,644 a second box on a written note; 5 written as rests; 24 with a red word beside them; 139 in a bar that carries some red word; 157 on held-out staves; **1,349 with nothing (Brahms 1,152, Litolff 197).**
+By our look nearly all of the 1,349 are barlines, signs, letters, rests, flags, or half of a hollow note that IS written. The real ones we found: 6 notes of his and 3 grace notes (parked by Sean, 2.156). Not every one of the 1,349 was looked at.
+| exit | stage, function | filed / who reads it | shown to the user | boxes or places | real, his |
+|---|---|---|---|---|---|
+| a rest or sign box owns the stem | GATHER `owned_by_a_mark` | NOTHING filed | no | 5 unwritten strokes ending in a solid head | 1 besides Horn 8 (Violin II 356) |
+| the lone-note ink look refuses (claimed, not one head) | GATHER `_stem_end_head_ink` | mostly not filed | no | not counted: not in the record | not checked |
+| second look refuses | GATHER, all `why` words above | row on the bar; no writer | no | 2,281 | 12 |
+| solid head on a stem, never offered | GATHER, no code sees it | nothing | no | 2 | 2 (Viola 370, Bassoon 110) |
+| `claimed_by:*` | ADJUDICATE; EXPORT `_NOT_A_GAP_REASONS`, `_REFUSED_HEAD_OTHER_INK` | verdict; counted "not a gap" | no | 1,102 | 3 (Horn 8, Viola 295 twice) |
+| `too_narrow`, `clipped_fragment` | ADJUDICATE; EXPORT `_DROPPED_HEAD_SCRAPS` | verdict; called a scrap | no | 68 | 3 (Clarinet 365, Viola 480, Violin 96) + 3 grace notes |
+| `head_cut_piece`, `stacked_head_duplicate`, copies | ADJUDICATE; EXPORT `_refused_head_stays_silent` | verdict; "same ink" | no, rightly | 76 | 0 |
+| other shape refusals (beam, flag, arc, dot, letter ...) | ADJUDICATE | verdict | no | 51 | 0 |
+| all decided, box not written | EXPORT `mark_group_duplicate` and siblings (our reading; the drop word is not in the record) | counter | no | 40 | 0 |
+| given to another staff | EXPORT `_place_notes` / `_file_dropped_heads` | red word | IN THE NEIGHBOUR'S PART (Horn 78, Violin 96) | 12 silent | 2 with a misplaced word |
+| staff held out | EXPORT `_drop("staff_not_identified")` | counter; `_held_out_marked` | bars red in a part that lacks a staff; nothing where none does (`systems_no_part_marked`, Litolff p8: EC) | 157 | 86 at a missing height |
+
+EVALUATE and INFER: we found no exit of their own in the records; their code was not read line by line. EXPORT's other drops (`cell_past_the_last_bar`, `bar_count_not_decided`, `owner_staff_has_no_measures`, `relocation_collides`) are in `_NOT_A_GAP_REASONS`, so they would be silent; how often they fire is not in the records.
+**What guards exist and why they miss these.** `_file_dropped_heads` (2.333, 2.684b): boxed heads only, and by design not claimed ones or scraps. `seen_not_written.py` (2.640): boxed marks; it trusts "claimed by a written mark" by BOX. EXPORT's `Unbalanced` raises: totals of boxes, so a named drop always balances. `staged.check` (255 open) and
+`flow_map --gaps`: wiring, never one page's ink. `loss_ledger`: needs his answers and never reads EXPORT's drop counter.
+
+**One rule that would close the solid-head leaks (OURS, a candidate, dry-run from the records):** at the end, every solid notehead on a stem is a written note, or it gets the red word in the part that owns its staff. Never where a beam runs into it. Tests raise if one is left over.
+| solid notehead-sized marks on a stem | Brahms | Litolff | all |
+|---|---|---|---|
+| written | 3,442 | 1,684 | 5,126 |
+| on held-out staves | 0 | 51 | 51 |
+| **not written: real by our look** | 15 | 4 | **19** |
+| not written: beam pieces | 4 | 0 | 4 |
+
+Of the 19: **9 have no word anywhere** (Horn 8, Clarinet 352, Violin II 356, Clarinet 365, Viola 367, Viola 370, Bassoon 110, Trumpet 278, Viola 288); **2 have it in the neighbour's part** (Horn 78, Violin 96); 8 already have it (Cello 75, Viola 79, Bassoon 89, Violin 274, Viola 274, Viola 355, Violin 489, Horns 59). 18 are notes of his we lack or have wrong; Viola 274 was not tied to one.
+Cost: with the never, 0 new red marks on bars right today; without it, 4 (Brahms p4, p5 twice, p19), which is the control failing where it should. The never is a horizontal stroke half a space thick touching the mark: the 4 read 0.73-1.36, the 19 at most 0.31. Sizes and never are fitted on these pages.
+The same rule on BOXES instead of ink: 1,349 red words, in 583 or more bars whose every note is right. DEAD. On the page's own list of read heads (boxes merged by ink): 83, about 6 real. Not good enough.
+It does not cover hollow notes, notes run into other ink, or rests. It marks; it does not read the note.
+
+### Reach
+| | the 27 standing rows | his ten traced notes |
+|---|---|---|
+| 1. a box keeps only its own shape | 2 (Horn 8, Clarinet 352) | 4 (those, Violin II 356, Viola 367) |
+| EC's blob rule | 3 | 5 |
+| 4. account for every solid head on a stem | 9: 4 now silent, 2 moved to the right part, 3 already marked | 6 (Horn 8, Violin II 356, Viola 367, Clarinet 352, Trumpet 278, Viola 288) |
+Reached by none of the ten: Bassoon 263, Oboe 102 (both), Bassoon 102.
+
+**HISTORY.** Settled by Sean: head first, stem second (10-16); boxes identify, the ink is read (12-16); nothing boxed or seen is dropped (12-24); where a word runs into a head the ink is the note's (12-02). Dead: EC's list; NEW: later stems given to the early look (2a); a red word on every silent box.
+Never tried before this probe, as far as we found: giving the second look the heads when it asks for stems (tried here, 2a); adding up solid ink at EXPORT. Tiles for Sean: no question arose.
+
+**NOT CHECKED.** Any page outside the twelve; the second look's later ink tests on 352 and 367; length, accidental, beat and owner for any reached note; hollow heads in the accounting; how often EXPORT's own drop words fire; the rows EC says come right with the first page loaded; every tile of the 1,349 and of the 2,281.

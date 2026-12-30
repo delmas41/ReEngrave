@@ -10,6 +10,14 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-29 -- Landing run 21: 2.536 step 2, the two-voice tie switch, ON by default
+
+STAGED EXPORT only. `OMR_TIE_FOLLOWS_ITS_HEAD` is ON by default (deny-list; 0/false/no/off turns it off), on Sean's "Turn on the two-voice tie
+switch": a tie the record decides between two notes of one pitch is written on both IN THE MUSICXML, whichever voice each is in; the LilyPond PDF
+does NOT draw a tie across two voices, and this does not fix that (13 cases, 2.544). On the thirteen truth pages
+(re-exports of saved records) Brahms ties right 462 -> 475 of 511, Litolff unchanged, four tied-to notes now carry their flat, right->wrong 0,
+right->gone 0, judged wrong 0. `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` "LANDING RUN 21".
+
 ## 2026-12-29 -- Landing run 20: 2.721 five small engraving rules ON; `rest_dot` built OFF
 
 STAGED ADJUDICATE and EXPORT, no GATHER change. `OMR_SMALL_PRINT_RULES` is ON by default for five rules (a resting player's whole rest is his bar; a
