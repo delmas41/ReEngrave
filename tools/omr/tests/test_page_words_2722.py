@@ -332,3 +332,47 @@ def test_a_misspelled_box_where_another_staffs_word_is_found_by_its_ink_is_that_
     assert PW.word_found_again([piu], "staff/14/1/9", [4700, 6615, 5443, 6697]) is None               # a longer line of type is not that one word
     semp = ("sempre più", [e([3036, 2707, 3435, 2772], 0.803, "staff/7/0/7")])                         # Litolff p7, the Violas: `sempre` found, `più p` read `pruy`
     assert PW.word_found_again([semp], "staff/7/0/7", [3302, 2701, 3508, 2781])[0] == "sempre più"
+
+
+# ── a word's ink is its letters: the note's dot beside it is not the word's ──
+# `data_word_dots_2722.npz`: windows of the saved page pictures (as the reader sees them), each with one small mark named by eye: `a2_dot` is Brahms p4
+# Clarinet bar 75, a staccato dot under `a 2`; the `stop_` windows are words with their own full stop, both publishers.
+
+DOTS = pathlib.Path(__file__).with_name("data_word_dots_2722.npz")
+_META = json.loads(bytes(np.load(DOTS)["meta"]).decode())
+
+
+def _has(name):
+    """(the mark lies in the word's place, the word's place, the mark)."""
+    m = _META[name]
+    box, by, letters = PW.letter_ink(np.load(DOTS)[name], m["scale"], m["box"], m["text"])
+    assert by == "ink"
+    x, y = (m["mark"][0] + m["mark"][2]) / 2, (m["mark"][1] + m["mark"][3]) / 2
+    return any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in (letters or [box])), box, m
+
+
+@pytest.mark.parametrize("name", ["a2_dot", "under_pizz", "under_cresc_lit", "over_cresc", "after_dim"])
+def test_a_notes_dot_by_the_word_is_not_the_words(name):
+    has, box, m = _has(name)
+    assert not has
+    assert box[2] - box[0] > 0.8 * (m["box"][2] - m["box"][0])      # and the letters all stay
+
+
+@pytest.mark.parametrize("name", sorted(n for n in _META if n.startswith("stop_")))
+def test_a_words_own_full_stop_stays(name):
+    has, box, m = _has(name)
+    assert has and abs(box[2] - m["mark"][2]) <= 3                   # the full stop is the last ink of the word
+
+
+def test_the_dot_of_an_i_stays():
+    """`pizz.` and `dim.`: the word's place still begins at the dot of its i, over the short letters."""
+    for name in ("stop_bra_pizz", "stop_bra_dim", "stop_lit_dimin"):
+        m = _META[name]
+        im, s = np.load(DOTS)[name], m["scale"]
+        assert PW.letter_ink(im, s, m["box"], m["text"]) == PW.letter_ink(im, s, m["box"], "")
+
+
+@pytest.mark.parametrize("name", ["bit_p", "bit_a"])
+def test_a_broken_bit_of_a_letter_stays(name):
+    """The foot broken off the p of `pizz.` (Litolff p8) and the left half broken off the a of `a 2` (Brahms p16) are the word's."""
+    assert _has(name)[0]
