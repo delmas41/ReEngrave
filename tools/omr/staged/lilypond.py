@@ -198,6 +198,8 @@ class _Bar:
     #: ROADMAP 2.348 (a). True on a system's FIRST bar (first staff only, `SX._meter_unread_marker`) when the system's meter
     #: was never decided: the bar is written as it is (any kind, held or empty included) with the same red `meter?` mark above it.
     meter_unread: bool = False
+    #: ROADMAP 2.738 (c): the red words over a run's first bar for a staff beside it that no part could be named for (empty with the switch OFF).
+    held_neighbours: Tuple[str, ...] = ()
     #: ROADMAP 2.173 (flag `OMR_RED_BARS`). Set on a `"single"`/`"two_voice"`
     #: bar `_bar_holds_out` refused and the file writes red instead of holding
     #: out: `{"words": str, "want": Fraction (whole notes, the bar the
@@ -818,6 +820,8 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 _attach_dropped_head_spots(cell.dropped_heads, streams, events)
             if red is None and cell is not None and not condensed and SX._snw.enabled():
                 _attach_seen_mark_words(SX._snw.seen_marks_of(cell), streams, events)       # ROADMAP 2.640 (LANDED ON 2026-12-24): the MusicXML twin's red words
+            if cell is not None and not condensed:
+                _attach_seen_mark_words(SX._ink_end.solid_marks_of(cell), streams, events)      # ROADMAP 2.736 (none with it OFF): in a bar written red too
 
             if (len(events) == 1 and events[0].get("kind") == "rest"
                     and (events[0].get("rest") or {}).get("measure_rest")):
@@ -889,6 +893,8 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                     % (run.page, run.system, run.staff, len(bars) - _run_first_bar, run.n_measures))
             bars[_run_first_bar + meter_unread_cell].meter_unread = True
             counters["meters_not_read"] += 1
+        if run.held_neighbours and len(bars) > _run_first_bar:
+            bars[_run_first_bar].held_neighbours = tuple(run.held_neighbours)       # ROADMAP 2.738 (c) (none with it OFF)
         if SX.header_clef_guessed_at(run, 0) and len(bars) > _run_first_bar:
             # ROADMAP 2.481: the run's header clef rests on no clef mark read -- its first bar says so in blue (as MusicXML does)
             bars[_run_first_bar].clef_guess = True
@@ -1161,7 +1167,8 @@ def _meter_unread_prefix(bar: _Bar, counters: Dict[str, int]) -> str:
 
 def _render_bar(bar: _Bar, wedges: Dict[int, str],
                 counters: Dict[str, int]) -> str:
-    return _meter_unread_prefix(bar, counters) + _render_bar_body(bar, wedges, counters)
+    beside = "".join('\\mark \\markup { \\with-color #red "%s" } ' % _ly_escape(w) for w in bar.held_neighbours)       # ROADMAP 2.738 (c)
+    return beside + _meter_unread_prefix(bar, counters) + _render_bar_body(bar, wedges, counters)
 
 
 def _dyns_of(events: Sequence[Dict[str, Any]], voice: int, first: str, counters: Dict[str, int]) -> Dict[int, str]:
@@ -1522,6 +1529,7 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         SX._pair_arcs(rec, parts, counters))
     wedges_dropped = collections.Counter(SX._place_wedges(rec, parts, counters))
     SX._file_seen_not_written(rec, parts, fermatas_dropped, artics_dropped, ornaments_dropped, wedges_dropped)     # ROADMAP 2.640 (=0: files nothing)
+    SX._file_solid_heads(rec, parts)       # ROADMAP 2.736 (default OFF: files nothing)
 
     offsets, numbering = SX._document_bar_offsets(parts, SX._number_line_held_runs(rec))     # held staves: 2.527 + 2.551 (empty when turned off)
     spans = None if offsets is None else SX._spans_from_numbering(numbering)

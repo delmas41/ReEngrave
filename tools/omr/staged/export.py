@@ -85,6 +85,7 @@ from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what thi
 from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default ON): a dynamic or word is written at the note it is printed with
 from . import small_rules as _small_rules           # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON)
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
+from . import ink_at_export as _ink_end             # ROADMAP 2.736 / 2.738 (four switches, default OFF): the last stage may not drop ink without saying so
 
 
 #: `OMR_HOLD_OUT_UNIDENTIFIED` and `OMR_METER_SEGMENTS` — PROMOTED at roadmap
@@ -1776,6 +1777,9 @@ class StaffRun:
     n_measures_decided: bool = False
     name: Optional[str] = None
     cells: Dict[int, Cell] = field(default_factory=dict)
+    #: ROADMAP 2.738 (c) (`OMR_HELD_STAFF_ALWAYS_SHOWN`, default OFF: empty): the red words over this run's first bar for a staff printed next to it
+    #: that the join held out and no part carries red bars for (`_held_out_marked`)
+    held_neighbours: List[str] = field(default_factory=list)
     #: ROADMAP 2.251 step 2 (flag `OMR_CLEF_CARRY`): bar index -> the clef READ inside this staff that is in force from that bar on
     #: (the clef change written where it is printed; empty with the flag off or no change on the staff).
     clef_from_bar: Dict[int, str] = field(default_factory=dict)
@@ -2093,12 +2097,20 @@ def _held_out_marked(rec: Record, runs: Dict[str, "StaffRun"], parts: Sequence[S
     if _FILED is not None:      # ROADMAP 2.656 r2: a staff the join held out; its bars are written red (unread) in the part that lacks it
         for _hr in held:
             _FILED.staff(_hr.page, _hr.system, _hr.staff, "the join held this staff out: its bars are written red (unread), its notes into no part")
+    beside: Optional[List[Dict[str, Any]]] = None
+    if _ink_end.held_staff_shown_enabled():         # ROADMAP 2.738 (c): said on the staff printed next to it where no part lacks a staff
+        beside = _ink_end.held_staff_words(held, {k for k in by_sys if any(k in v for v in held_places.values())},
+                                           [r for p in parts for r in p if r.condensed_from is None])
+        for w in beside:
+            if w["on"] is not None:
+                runs[w["on"]].held_neighbours.append(w["words"])
     return {
         "flag": HELD_OUT_IS_MARKED_ENV,
         "systems": systems,
         # a held system no part could carry a mark for (every part has its own staff there): counted here, and nowhere visible
         "systems_no_part_marked": sorted(s for s, v in systems.items() if not v["parts_marked_unread"]),
         "held_places": {str(pi): ["%d/%d" % k for k in v] for pi, v in held_places.items()},
+        **({"shown_beside_it": beside} if beside is not None else {}),
     }
 
 
@@ -2277,9 +2289,10 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
     if _FILED is not None:          # ROADMAP 2.656 r2: the placer's own word for every head and rest box it walked
         for _fs, _fr in fates.items():
             _file(_fs, _ME.PLACED if _fr in ("written", "written_relocated") else _ME.REFUSED, _fr, "_place_notes")
-    rec.__dict__["_dropped_heads_filed"] = _file_dropped_heads(rec, runs, fates)     # ROADMAP 2.333: files nothing while the flag is off
+    rec.__dict__["_dropped_heads_filed"] = _file_dropped_heads(rec, runs, fates, held_out_runs)     # ROADMAP 2.333: files nothing while the flag is off
     if _snw.enabled():
         rec.__dict__["_snw_fates"] = dict(fates)       # ROADMAP 2.640 (LANDED ON 2026-12-24): the rests' fates, read after the wedges are placed
+    rec.__dict__["_export_fates"] = dict(fates)        # ROADMAP 2.736 / 2.738: the placer's word for every head and rest box (read only)
     rec.__dict__["_place_refused"] = _RBR.refused_fates(fates)     # ROADMAP 2.464: the boxes placement did not write, for the red-bar reasons (read only)
     # ⚠️ AN EQUALITY, and it is not decoration: it is the only thing that
     # catches a refusal added later at one call site and not the other, which
@@ -10662,6 +10675,9 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                 # ROADMAP 2.348 (a): this system's meter was never decided; said once, in red, above its first bar, whatever the bar holds
                 lines.append(_meter_return_direction_xml("      "))
                 counters["meters_not_read"] += 1
+            for _w in run.held_neighbours if i == 0 else ():       # ROADMAP 2.738 (c) (none with it OFF): a staff printed beside this one that no part could be named for
+                lines.append(_snw.spot_xml(_w, 0, UNREAD_BAR_MARK_COLOR))
+                counters["held_staff_words_written"] += 1
             cell_here = run.cells.get(i)
             # ROADMAP 2.314 r4: a bar the two-stems split cannot write adding up is written as flag OFF writes it (never broken by the flag)
             one_chord.bar_declines(False)
@@ -11194,6 +11210,10 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                             "rows": _rows})
                     lines.append(_unread_bracket_xml("start", 1))
                     lines.append(_red_bar_word_xml(_red_bar_words(held)))
+                    for _s in _ink_end.solid_marks_of(cell_here) if run.condensed_from is None else ():       # ROADMAP 2.736 (none with it OFF): WHICH note is missing
+                        lines.append(_snw.spot_xml(_s["word"], _dropped_head_onset(_s, split[0] if split[0] is not None else [events], divisions),
+                                                   UNREAD_BAR_MARK_COLOR))
+                        counters["solid_head_words_written"] += 1
                     _body = _measure_xml(rec, run, i, events, divisions,
                                          counters, split=split)
                     # Sean 2026-10-19: each note keeps ITS OWN status colour
@@ -11228,6 +11248,10 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                             lines.append(_snw.spot_xml(_s["word"], _dropped_head_onset(_s, split[0] if split[0] is not None else [events], divisions),
                                                        UNREAD_BAR_MARK_COLOR))
                             counters["seen_mark_words_written"] += 1
+                        for _s in _ink_end.solid_marks_of(cell_here) if run.condensed_from is None else ():       # ROADMAP 2.736 (none with it OFF)
+                            lines.append(_snw.spot_xml(_s["word"], _dropped_head_onset(_s, split[0] if split[0] is not None else [events], divisions),
+                                                       UNREAD_BAR_MARK_COLOR))
+                            counters["solid_head_words_written"] += 1
                         _witness_sink = None if _dh else _column_bar_open(run, judged)     # ROADMAP 2.630 (witness pass only): a bar that adds up, nothing held back
                         lines.extend(_measure_xml(rec, run, i, events, divisions,
                                                   counters, split=split))
@@ -13679,7 +13703,7 @@ def _refused_head_on_a_marked_head(rec: Record, sub: str, b: List[float], marked
     return False
 
 
-def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str, str]) -> Dict[str, int]:
+def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str, str], held_out: Any = ()) -> Dict[str, int]:
     """ROADMAP 2.333. File every refused head that may be a real note (the rule above) onto its bar's `Cell.dropped_heads`:
     `{"sub", "reason", "x", "w"}`, `x` in the canonical frame of an event's `x_position`. Reads `fates`, the boxes and the
     head class; decides nothing. Boxes on one ink are ONE dropped head (a box of its own staff before an `owned_by_another_staff` copy). Returns counts by outcome."""
@@ -13743,21 +13767,38 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
         v = canon.get(sub)
         s = _parse_subject(sub)
         run = runs.get(_staff_key(s["page"] or 0, s["system"] or 0, s["staff"] or 0))
-        if reason == "relocation_inside_owner_view" and refused_head_leaves_a_mark_enabled():
+        cell_i, spot = s["cell"] or 0, None
+        if (reason == "relocation_inside_owner_view" and refused_head_leaves_a_mark_enabled()) or _ink_end.own_part_enabled():
+            # ROADMAP 2.738 (b) (`OMR_RED_WORD_IN_ITS_OWN_PART`, default OFF): whatever the reason, not only that one
             owner = _owner_run_of(rec, runs, sub, run)     # ROADMAP 2.684 (b): the mark goes to the part that owns the head ...
             if owner is not run and owner is not None:
                 if refused_ctx is None:
                     refused_ctx = _refused_head_context(rec, fates, page_box)
+                if _ink_end.own_part_enabled() and owner.key in held_out:                   # 2.738 (b): its own staff has no part: that staff's bars are written red, and no neighbour says it lost a note
+                    out[_ink_end.OWN_STAFF_HELD_OUT] += 1
+                    _file(sub, _ME.REFUSED, _ink_end.OWN_STAFF_HELD_OUT, "_file_dropped_heads")
+                    continue
                 if _relocated_head_is_head_tall(rec, sub, refused_ctx) and not _owner_writes_its_pitch(rec, sub, owner, refused_ctx):
-                    run = owner                             # ... a head's height, and the owner's bar does not already write it
-        cell = run.cells.get(s["cell"] or 0) if run is not None else None
+                    if _ink_end.own_part_enabled():         # 2.738 (b): the owner's own bar at the head's x, and the head's place in THAT bar's frame
+                        _ci = _ink_end.cell_at(owner, (b[0] + b[2]) / 2.0)
+                        spot = _ink_end.in_cell_frame(rec, owner, _ci, b) if _ci is not None else None
+                        if spot is not None and owner.cells.get(_ci) is not None:
+                            run, cell_i = owner, _ci
+                            out["moved_to_its_own_part"] += 1
+                        else:
+                            spot = None
+                            out["own_part_has_no_bar_there"] += 1
+                    else:
+                        run = owner                         # ... a head's height, and the owner's bar does not already write it
+        cell = run.cells.get(cell_i) if run is not None else None
         if cell is None or not v or len(v) != 5:
             out["no_bar"] += 1
             continue
         kept[pg].append(b)
         kept_subs[pg].append((sub, b))
-        cell.dropped_heads.append({"sub": sub, "reason": reason, "x": float(v[1]) + float(v[3]) / 2.0, "w": float(v[3])})
-        _file(sub, _ME.SPOT, "a note not written: %s" % reason, "_file_dropped_heads", to="cell/%d/%d/%d/%d" % (run.page, run.system, run.staff, s["cell"] or 0))
+        at_x, at_w = spot if spot is not None else (float(v[1]) + float(v[3]) / 2.0, float(v[3]))
+        cell.dropped_heads.append({"sub": sub, "reason": reason, "x": at_x, "w": at_w})
+        _file(sub, _ME.SPOT, "a note not written: %s" % reason, "_file_dropped_heads", to="cell/%d/%d/%d/%d" % (run.page, run.system, run.staff, cell_i))
         out["filed"] += 1
     return dict(out)
 
@@ -13778,6 +13819,18 @@ def _file_seen_not_written(rec: Record, parts: Sequence[Sequence[StaffRun]], fer
     if _FILED is not None:      # ROADMAP 2.656 r2: each mark whose red word was filed at a bar
         for _row in rep.get("rows") or ():
             _file(_row.get("sub"), _ME.SPOT, _row.get("word"), "_file_seen_not_written", to="cell/%s" % "/".join(str(x) for x in (_row.get("spot") or ())))
+    return rep
+
+
+def _file_solid_heads(rec: Record, parts: Sequence[Sequence[StaffRun]]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.736 (`OMR_SOLID_HEAD_WRITTEN_OR_MARKED`, default OFF: None, files nothing): after every note and red word is placed, each solid
+    head on a stem the page shows and the file does not answer for gets the red word on its own staff's bar (`ink_at_export.file_solid_heads`)."""
+    if not _ink_end.solid_heads_enabled():
+        return None
+    rep = _ink_end.file_solid_heads(rec, parts, rec.__dict__.get("_export_fates") or {}, DROPPED_HEAD_SPOT_WORD)
+    for r in rep["rows"]:
+        if r["end"] == _ink_end.MARKED:
+            _file(r["sub"], _ME.SPOT, "a solid head on a stem, not written", "_file_solid_heads", to="cell/%s" % "/".join(str(x) for x in r["spot"]))
     return rep
 
 
@@ -15190,6 +15243,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # pass can see. Unlike the arcs it needs no merge -- see `_place_wedges`.
     wedges_dropped = collections.Counter(_place_wedges(rec, parts, counters))
     snw_report = _file_seen_not_written(rec, parts, fermatas_dropped, artics_dropped, ornaments_dropped, wedges_dropped)     # ROADMAP 2.640 (=0: None)
+    solid_report = _file_solid_heads(rec, parts)       # ROADMAP 2.736 (default OFF: None)
 
     # ⚠️ BEFORE any measure is rendered and AFTER the join, because the number
     # line is a fact about the DOCUMENT's systems while what gets written on it
@@ -15412,6 +15466,18 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
         _snw_marked += [(b["page"], b["system"], b["staff"], b["cell"]) for b in dropped_head_bars if b.get("mode") == "bar"]
         snw_report["balance"] = _snw.balance(snw_report, counters.get("seen_mark_words_written", 0), _snw_marked)
         report["seen_not_written"] = snw_report
+    if solid_report is not None:    # ROADMAP 2.736: only present when the switch is on
+        solid_report["balance"] = _ink_end.solid_balance(solid_report, counters.get("solid_head_words_written", 0), [
+            (b["page"], b["system"], b["staff"], b["cell"]) for lst in (held_bars, marked_bars, unread_bars, [p for p in partial_bars if p["status"] == "partial"])
+            for b in lst if all(k in b for k in ("page", "system", "staff", "cell"))])
+        report["solid_heads"] = solid_report
+    if _ink_end.silent_exits_enabled():     # ROADMAP 2.738 (e): only present when the switch is on
+        report["silent_exits"] = _ink_end.silent_exits(
+            rec.__dict__.get("_export_fates") or {}, _FILED.marks if _FILED is not None else {},
+            {o["subject"] for o in rec.obs_of(Q.NOTEHEAD_CLASS)}, {o["subject"] for o in rec.obs_of(Q.REST)},
+            [(b["page"], b["system"], b["staff"], b["cell"]) for lst in (red_bars, held_bars, marked_bars, unread_bars, partial_bars)
+             for b in lst if all(k in b for k in ("page", "system", "staff", "cell"))],
+            [a for a in rec.abstentions if a.get("quantity") == Q.GLYPH_BOX and a.get("reader") == "yolo_rescue_stem_head"])
     # ROADMAP 2.333: only present when the flag is on, so OFF writes the report it always wrote.
     if dropped_head_marks_mode() != "off":
         report["dropped_head_marks"] = {

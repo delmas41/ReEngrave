@@ -97,6 +97,7 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    unread_gaps_written unread_gap_units two_voice_unison_copies_kept_note guessed_words two_voice_unison_copies_kept_chord_upper
    two_voice_unison_copies_kept_chord_lower two_voice_unison_bars_string rests_placed_in_the_silent_voice
    two_voice_unison_copies_kept_chord_whole notes_doubled_to_condensed_slot dot_role_articulations_on_a_doubled_copy
+   solid_head_words_written held_staff_words_written
    accidentals_printed_on_a_doubled_copy bars_held_out_sum notes_held_out_sum bars_held_out_sum_on_a_doubled_staff
    bars_held_out_unread_mark notes_held_out_unread_mark bars_held_out_unread_mark_on_a_doubled_staff two_voice_bars_held_out_by_unread_mark
    bars_with_a_possible_unread_mark parts divisions wedges tuplet_notes notes_in_partial_gaps
@@ -356,6 +357,8 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("written", "rests_in_a_kept_bar_stay_blue"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
     ("written", "two_voice_bars_placed_past_a_cut_off_piece"): "2.633 (unless OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS is off)",
     ("written", "two_voice_cut_off_pieces_not_counted"): "2.633 (unless OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS is off)",
+    ("written", "solid_head_words_written"): "2.736 (only with OMR_SOLID_HEAD_WRITTEN_OR_MARKED on)",
+    ("written", "held_staff_words_written"): "2.738 (c) (only with OMR_HELD_STAFF_ALWAYS_SHOWN on)",
 }
 
 
