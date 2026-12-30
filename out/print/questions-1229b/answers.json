@@ -185,5 +185,49 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe EB"
+ },
+ {
+  "n": 18,
+  "date": "2026-12-29",
+  "tile": "q1_brahms_horns_in_C_bass_clef_bar_495.png",
+  "asked": "Do the notes after it sound where they are written, an octave higher, or an octave lower?",
+  "sean": "Should be octave below",
+  "means": "An octave below written; held until squared with his pre-1900 ruling",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.724"
+ },
+ {
+  "n": 19,
+  "date": "2026-12-29",
+  "tile": "q1_brahms_horns_in_C_bass_clef_bar_495.png",
+  "asked": "For the horn in C in bass clef here, which do you mean: an octave below written, or as written?",
+  "sean": "Sorry- sound as written",
+  "means": "As written",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.724"
+ },
+ {
+  "n": 20,
+  "date": "2026-12-29",
+  "tile": "q1_brahms_horns_in_C_bass_clef_bar_495.png",
+  "asked": "(his own statement after the horn in C tile)",
+  "sean": "Treble clef sounds an octave lower in this era -  bass clef for C horns sound as written",
+  "means": "Horn in C: treble an octave lower, bass clef as written",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.724"
+ },
+ {
+  "n": 21,
+  "date": "2026-12-29",
+  "tile": "q3_brahms_horns_in_C_bar_495_which_year.png",
+  "asked": "Which year counts: the year the music was written, or the year this edition was printed?",
+  "sean": "year of engraving",
+  "means": "The year the plates were engraved",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.724"
  }
 ]
