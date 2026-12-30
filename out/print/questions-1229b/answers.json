@@ -163,5 +163,16 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe EC, ROADMAP 2.733 / 2.735"
+ },
+ {
+  "n": 16,
+  "date": "2026-12-29",
+  "tile": "4_brahms_p5_contrabass_bar88.png",
+  "asked": "Is the small mark in the red box a staccato on the G below it, or a rest?",
+  "sean": "A stacato! A rest could never be that small.",
+  "means": "Staccato; a rest is never that small; either side of the stem",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.730"
  }
 ]
