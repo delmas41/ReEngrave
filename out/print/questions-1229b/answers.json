@@ -185,5 +185,16 @@
   "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
   "filed": "DECISIONS 2026-12-29",
   "from": "Probe EB"
+ },
+ {
+  "n": 18,
+  "date": "2026-12-29",
+  "tile": "q1_brahms_horns_in_C_bass_clef_bar_495.png",
+  "asked": "Do the notes after it sound where they are written, an octave higher, or an octave lower?",
+  "sean": "Should be octave below",
+  "means": "An octave below written; held until squared with his pre-1900 ruling",
+  "truth_corrected": "asked of the bar-truth session 2026-12-29; not yet made",
+  "filed": "DECISIONS 2026-12-29",
+  "from": "lane 2.724"
  }
 ]
