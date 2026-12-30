@@ -8394,7 +8394,8 @@ def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, A
     wants=(Q.PAGE_ARC, Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM, Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER,
            Q.CELL_STAFF_SPACE, Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES,
-           Q.CLEF, Q.KEY_SIGNATURE, Q.SLOT_INDEX, Q.PART_PARTITION),
+           Q.CLEF, Q.KEY_SIGNATURE, Q.SLOT_INDEX, Q.PART_PARTITION,          # ROADMAP 2.726 rule three
+           Q.NOTE_MARK),          # ROADMAP 2.728 rule A: a note's own staccato, its ink
     subjects_from=Q.PAGE_ARC,
     reasons=("bound", "none_bound", "no_witnessed_run"),
     mode=Mode.ADDITIVE,
@@ -8600,6 +8601,15 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         _AWN.write_pairs(ev, page, out, items)          # ROADMAP 2.726 rule two (built OFF)
     if _AWN.changed_sign_enabled():
         _AWN.name_changed_signs(ev, page, out, items)          # ROADMAP 2.726 rule three (built OFF): the kind is settled at EVALUATE
+    from .. import arc_whole_curve as _AWC          # ROADMAP 2.728, four rules (all built OFF), in this order: whole curves, then their ends, then what stands inside them
+    if _AWC.pieces_enabled():
+        _AWC.join_pieces(ev, page, out, items)          # rule B
+    if _AWC.tip_enabled():
+        _AWC.ends_by_tips(ev, page, out, items)          # rule A
+    if _AWC.one_end_enabled():
+        _AWC.never_only_one_end(ev, page, out, items)          # rule C
+    if _AWC.outer_enabled():
+        _AWC.same_outer_note(ev, page, out, items)          # rule D
     if _AWN.whose_notes_enabled():
         _AWN.finish(out)          # ROADMAP 2.726: what these rules wrote is GUESSED (blue)
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)
