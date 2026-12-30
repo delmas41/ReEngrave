@@ -76,10 +76,18 @@ def test_tip_names_the_note_it_stands_over():
     assert on[W.TIP_KEY]["how"] == ["over", "over"] and not on.get("ink_judged_guessed")          # Sean's convention as it stands: plain
 
 
-@pytest.mark.parametrize("run,stop", [(31, "glyph/3/1/7/2/3"), (97, "glyph/3/1/7/10/2")])
-def test_tip_before_the_middle_of_a_dotted_note_ends_on_the_note_before_and_is_guessed(run, stop):
-    e = _runs("tip_violin_p3")[run]
-    assert e["stop"] == stop and e[W.TIP_KEY]["how"][1] == "before_a_dotted_note" and e["ink_judged_guessed"]["word"] == W.WORD_TIP
+def test_tip_before_the_middle_of_a_dotted_note_ends_on_the_note_before_and_is_guessed():
+    e = _runs("tip_dot_p1")[45]
+    assert _runs("tip_dot_p1", on=False)[45]["stop"] == "glyph/1/1/7/8/5" and e["stop"] == "glyph/1/1/7/8/4" and e[W.TIP_KEY]["how"][1] == "before_a_dotted_note" and e["ink_judged_guessed"]["word"] == W.WORD_TIP
+
+
+def test_his_short_slur_before_a_staccato_dot_ends_on_the_second_note():
+    """JUDGED (Sean 2026-12-29, answers.json n 25, `out/print/questions-1229b/q6_litolff_p3_violin_short_slur_dotted_note.png`): asked whether it ends on the second note or the
+    dotted third, "On the second note". Run 31 is the curve in that tile's red box; 2/4 and 2/3 are the bar's first and second notes. The tip stands over the second, so it is written plain."""
+    assert _runs("tip_violin_p3", on=False)[31]["status"] == "abstained"
+    e = _runs("tip_violin_p3")[31]
+    assert (e["kind"], e["start"], e["stop"]) == ("slur", "glyph/3/1/7/2/4", "glyph/3/1/7/2/3")
+    assert e[W.TIP_KEY]["how"] == ["over", "over"] and not e.get("ink_judged_guessed")
 
 
 def test_heads_printed_in_one_piece_on_a_ledger_line_are_told_apart(monkeypatch):
@@ -90,7 +98,7 @@ def test_heads_printed_in_one_piece_on_a_ledger_line_are_told_apart(monkeypatch)
 
 def test_tip_dot_clause_needs_the_dots_own_ink(monkeypatch):
     monkeypatch.setattr(W._Page, "dotted", lambda self, c: [False] * len(c["columns"]))
-    assert "before_a_dotted_note" not in str({k: e.get(W.TIP_KEY) for k, e in _runs("tip_violin_p3").items()})
+    assert "before_a_dotted_note" not in str({k: e.get(W.TIP_KEY) for k, e in _runs("tip_dot_p1").items()})
 
 
 @pytest.mark.parametrize("run,word,never", [(87, "it_would_join_two_neighbours_of_one_pitch", "never_one_pitch"), (59, "the_curve_shows_no_bend", "never_no_bend")])

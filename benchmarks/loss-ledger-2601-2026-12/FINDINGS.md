@@ -13329,7 +13329,7 @@ Rule 3 looks for the next system on the same page only.
 | Litolff p3 | ties +2, slurs +7 -9, blue +16 -1, words +11 -6 |
 | Litolff p7-9 | ties +2, slurs +2 -6, pitches ~1, blue +7 -1, words +4 -5 |
 
-**2. One real question arose**, on the staccato-dot half of rule A, which is our reading of his bars and rests on Litolff alone:
+**2. One real question arose, and Sean answered it (2026-12-29): *"On the second note"*.** It was on the staccato-dot half of rule A. The question:
 *"This short slur comes down just before the note with the staccato dot. Does it end on the second note, or on the third note, the one with the dot?"* Crop: `benchmarks/arc-with-its-neighbours-2726/question_dotted_note.png` (Litolff p3, Violin I; one thin red box, nothing of ours).
 
 **3. Judged right->wrong: 0. Right->gone: 0, the seven together.**
@@ -13366,7 +13366,18 @@ Viola *"Yes it is"*); 59 and 127 are refused as a hairpin arm; rows 3 and 25 are
 
 **Row 69 was not a slur of his.** Bars 279-281 are his tie; rule B there now leaves the tie and takes our extra blue curve away.
 
-**What it costs.** Some curves that were already right and plain are now blue, because the rule that touched them rests on a size of ours: Brahms p14 Violin I 3, Viola 1, Horn tie 1; Brahms p5 Horn tie; Litolff p1 bar 26 and p2 Bassoon; several ties on Litolff p3.
+**His answer against rule A.** The curve in his tile is run 31 of Litolff p3. Unset, the page pass gives up on it; rule A ends it on the second note: his answer. But the tip already stands over that note, so the plain half says so by itself and the dot half was only turning it blue.
+Fixed: where the tip stands over the note before, the dot is not asked and the slur is written plain. Colour only; no end moves. The dot half stays for a tip that has left that note (it now decides two curves on the twelve pages: Litolff p1 run 45, p9 run 124), blue.
+His tile is a judged test (`test_his_short_slur_before_a_staccato_dot_ends_on_the_second_note`). It is not in the `judged_claims` registry: that holds "what is the ink in this box", and has no way to say where a slur ends.
+
+**What it costs: 12 curves right and plain today turn blue under the seven rules**, of 1,168 (counted with `bt.py`'s own scorer, which now also reads the colour of right curves; unset against the seven on the merged tree). Before the fix it was 15. 2.734 adds none.
+
+| plate | slurs | ties | where |
+|---|---|---|---|
+| Brahms | 4 of 268 | 2 of 466 | slurs: p14 Violin 273, 277, Viola 276; p19 Horn 360. Ties: p14 Horn 277; p1 Horn 8 |
+| Litolff | 1 of 83 | 5 of 351 | slur: p2 Bassoons 67. Ties: p3 Oboe 84, Bassoon 90, Horn 83 and 86; p9 Oboe 275 |
+
+Most of them the page pass had refused and the old bar-by-bar pairing happened to write; the rule now writes the same curve as a guess.
 
 **Sizes, all ours, seen on two plates** (staff spaces at the curve): gap 3.5, overlap 1.5, step 1.0, turn 25 degrees, corner 5 degrees, bent 0.3, dot 2.2, next note 2.0, at a column 1.25, on the longer curve's line 0.5, one printed head 2.2.
 
@@ -13375,6 +13386,8 @@ The wide sets ran one commit before the last never of rule A; the lane's own fil
 
 **Not done.** Not landed, no switch flipped, the whole fast tier not run (the manager runs it at the shared landing), the case book not used (it has no slurs). `judged score` proves nothing here (0 arc answers matched).
 Rows 3 and 25 need the bar-by-bar pairing in EXPORT, outside this lane's fence. ROADMAP 2.734 is a later section of its own.
+
+**Scored again on the merged tree** (2026-12-29, final code): the seven give 33 slurs, 5 ties, 1 pitch, right->wrong 0, right->gone 0. The one slur more is Litolff p8, from what landed on main in between.
 
 ## LANE 2.734 (2026-12-29): A CURVE IS BOUND TO ITS TWO NOTES FIRST AND NAMED AFTERWARDS (STAGED; ADJUDICATE and EXPORT; built OFF)
 
@@ -13393,7 +13406,7 @@ Switch `OMR_ARC_BOUND_FIRST_THEN_NAMED`, one code path for this lane's changed-s
 
 **3. Judged right->wrong 0, right->gone 0**, alone and with the seven. How counted: `bt.py compare` on his twelve answered pages.
 - Alone: **5 ties, 2 pitches, 1 slur come right.** Flutes 49 and 50 F6, Horn 103 G3, Clarinet 94-95 C5 and B flat 4; the two pitches are Flute 49 and Horn 103; the slur is Clarinet 490, F natural kept, the D tie under it kept.
-- All eight together: **34 slurs, 10 ties, 3 pitches.** The seven had 32, 5, 1; this rule adds 1, 5, 2. The last slur (Litolff p8) comes from what landed on main since the seven were scored.
+- All eight together: **34 slurs, 10 ties, 3 pitches.** The seven alone give 33, 5, 1 on the same tree; this rule adds 1, 5, 2.
 
 **Ink or box.** The sign: its owner verdict, or its whole shape read from the page's ink (`Q.SIGN_BEFORE_NOTE`): ink. Whether a box is a sign: its ink (`Q.SIGN_BY_ITS_INK`): ink. The curve's ends and the two places: the binder's own, not touched. No size of ours is used, so it is written plain.
 
@@ -13406,4 +13419,9 @@ Switch `OMR_ARC_BOUND_FIRST_THEN_NAMED`, one code path for this lane's changed-s
 **How it sits with landed rules.** 2.252 and 2.611 (a tie carries its accidental) still go first and cover one step name; this covers two. The two-voice path of `_record_tie_spans` is not touched. 2.697's chord rule now hears the second sign reader too.
 **Fence in EXPORT:** `_record_tie_spans` and one new helper `_a_clef_stands_at_either`; none of the functions of lanes 2.544 r2 or 2.736.
 
-TESTS_PLACEHOLDER
+**Unset is byte-identical to main** on all seven reads (twelve pages). The final code was replayed again on three of them, the same.
+
+**Tests.** Own file 11 passed. The 84 arc, tie and slur files: 1,135 passed unset and 1,135 with all eight ON. Registry, flag, reach, capture, claims, scorer, flow-map and index tests: 576 passed. `staged.check`: 255 open, unset and ON, main's own number.
+After those sets ran, only rule A's colour changed (above) with its tests; this lane's three files were run again with the index tests: 81 passed.
+
+**Not done.** Not landed, no switch flipped, the fast tier not run (the manager's), the case book not used (it has no curves), no page read again.

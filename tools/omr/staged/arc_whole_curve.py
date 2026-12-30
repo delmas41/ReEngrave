@@ -11,8 +11,9 @@ RULE B, ONE CURVE IN PIECES (`OMR_ARC_IN_PIECES_IS_ONE_CURVE`): two pieces are o
   GUESSED (blue): how small a gap and how smooth a turn are sizes of OURS (Probe DZ: 249 pairs of complete neighbours all meet in a corner).
 RULE A, THE END (`OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`): a slur ends on the note its tip stands over. Where the tip has not passed the middle of a note with its own
   staccato dot, it ends on the note before. NEVER where that leaves two neighbours of one pitch (a tie's place); never where the end stood between two notes, one of them a tie's; never where an end stands nearer another staff's note; never a curve with no bend; never an end that goes on in another curve.
-  The first half is Sean's convention as it stands (the closest note where the ink ends) and is written PLAIN. The dot clause is OUR reading of his bars, not his words: it narrows
-  his 2026-12-27 "Second note", rests on Litolff alone, and is GUESSED (blue).
+  The first half is Sean's convention as it stands (the closest note where the ink ends) and is written PLAIN. Sean's answer on Litolff p3
+  Violin I (2026-12-29: "On the second note") is of that half: the tip stands over the second note. The dot clause speaks only where the tip has left that note; it agrees with his
+  answer one step wider, its sizes are OURS and rest on Litolff alone, and it is GUESSED (blue).
 RULE C, TWO SLURS NEVER SHARE ONLY ONE END (`OMR_ARC_NEVER_SHARES_ONLY_ONE_END`): the shorter one inside is not a slur: it is a tie if its two notes are neighbours of one pitch,
   else a piece of the longer. NEVER the tie another curve already is; never where the two bend opposite ways, one for each player; never an inner curve printed whole over two different notes (Sean 2026-12-29, Brahms p1
   bar 18: Violin II *"It is"*, Viola *"Yes it is"*). NOTHING IS DROPPED: the piece is filed on the longer curve's own two notes, so EXPORT writes the two as one curve
@@ -148,11 +149,13 @@ def end_by_tip(cols: Sequence[Dict[str, Any]], x: float, right: bool, dotted: Se
     """PURE. Rule A for one tip: the column its tip stands over (`"over"`), or the note before a dotted one whose middle the tip has not passed (`"before_a_dotted_note"`, a right
     end only); `(None, None)`: the tip stands over no one column -- the rule does not speak."""
     mid = lambda c: (c["x0"] + c["x1"]) / 2.0          # noqa: E731
+    over = [j for j, c in enumerate(cols) if c["x0"] <= x <= c["x1"]]
     if right:
         j = next((j for j, c in enumerate(cols) if mid(c) > x), None)
+        if over == [(j or 0) - 1]:
+            return over[0], "over"          # the tip stands over the note before itself: the plain half says so, the dot is not asked (Sean 2026-12-29, "On the second note")
         if j and dotted[j] and not dotted[j - 1] and x > mid(cols[j - 1]) and cols[j]["x0"] - cols[j - 1]["x1"] < NEXT_NOTE_SPACES * sp:
             return j - 1, "before_a_dotted_note"
-    over = [j for j, c in enumerate(cols) if c["x0"] <= x <= c["x1"]]
     return (over[0], "over") if len(over) == 1 else (None, None)
 
 
@@ -425,7 +428,7 @@ def ends_by_tips(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[
         guessed = bool(e.get("ink_judged_guessed"))
         P.write(e, "slur", start, stop, RULE_TIP, TIP_KEY, {"how": v["how"], "margin": round(abs(c["bow"]) - BENT_SPACES, 3)})
         if "before_a_dotted_note" in v["how"] and not guessed:
-            blue(e, RULE_TIP, WORD_TIP, ["the note before", "the dotted note"], "ours, on one publisher: Sean's convention names the second note")
+            blue(e, RULE_TIP, WORD_TIP, ["the note before", "the dotted note"], "ours, on one publisher: a step wider than Sean's own case (On the second note)")
 
 
 def _already_a_tie(out: List[Dict[str, Any]], e: Dict[str, Any], start: str, stop: str) -> bool:
