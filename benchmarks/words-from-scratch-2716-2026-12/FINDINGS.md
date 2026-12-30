@@ -196,3 +196,60 @@ beside it (one change after freezing: it finds staves for the new scores; no set
 **Keep, data:** `r2/words_x.json` (the 257 printed words with places).
 **Pictures:** `round3_dvorak_written_1.png`, `_2.png`, `_3.png`, `round3_saint-saens_written.png` (every word written, with Apple); `round3_why_in_became_piu.png`;
 `round3_owner_rule_exceptions.png`; `round2_new_words_42_pages.png`; `round2_words_only_today_reads.png`; `round1/brahms_p1_bar16.png`; `round1/litolff_p5_bar145.png`.
+
+## 11. The build (ROADMAP 2.722, branch `lane-2.722`, code 8124917ae, switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF)
+
+**Cause.** Words were looked for last, bar by bar, on a page from which every detected box, slur, beam and stem had already been erased.
+**Process lesson.** The count of words found (247 of 257) said nothing about the marks beside them. Every right-to-wrong in the replays came from
+a word taking, or not taking, the letter next to it (the f of `più f`, the p of a misspelled `più`). Replay the neighbours of a mark, not only the mark.
+
+**Edits outside the word reader** (each acts only with the switch on): `dynamic_mark.file_page` (a letter inside a known word is the word's);
+`export._place_markings` (a guessed dynamic is not written a second time inside its word's marking) and `export._guessed_modifier_with_its_dynamic`
+(a guessed `più` is written in one direction with its dynamic, page-facts "`più f` is ONE dynamic"), with the matching lines in `_word_guess_xml`, the mark counter and
+`lilypond._direction_suffix`. Nothing in `adjudicators/` was edited. No conflict with the claim order ruled 2026-10-28.
+
+**The three lines (6.8).** (1) Situation: a printed word on his 13 truth pages, 257: today's reader has 189 right and 68 lost. (2) Rule: a word is read from the page as printed; exact spelling is
+sure; a misspelling is a word only where its shape agrees with the score's own sure copies, or with a word read on another staff of the system; NEVER a word where no
+letters stand, NEVER a guess written plain. (3) Dry run: 247 of 257 with the Mac's reader (Brahms 156, Litolff 91), 0 invented; 211 without it, 0 invented, 2 wrong.
+Run at bb3dda751; the code commits after it change how a word is filed and use the other staves' words, which the dry run does not count. Patterns there come from all the pages read so far, more than the few pages of one read.
+
+**What was read, and what was not.** Sean changed rule 6.10 (2) on 2026-12-30 (one shared page read after landing), so the lane's reads were stopped part way.
+Read with the switch ON, all five stages, on 8124917ae: Brahms p4, p14; Litolff p5, p7, p8, p9. **Not read ON: Brahms p1, p5, p19, p25; Litolff p1, p2, p3.**
+The unset side is the 2026-12-29 gathers of lane 2.714b, and for Litolff p5 this branch's own unset read.
+
+**Page reads, ON against unset, his truth on main 8a4986906** (`bar_truth compare` / `score`; words and dynamics right):
+
+| page | words right | dynamics right | wrong to right | unwritten to right | right to wrong | right to gone |
+|---|---|---|---|---|---|---|
+| Brahms p4 | 19 to 21 | 55 to 58 | word 3, dynamic 2 | word 2, dynamic 2 | 0 | **staccato 1** |
+| Brahms p14 | 13 to 22 | 31 to 32 | word 6, dynamic 2, pitch 1, value 1, extra note 1 | word 3, dynamic 1 | 0 | 0 |
+| Litolff p5 | 18 to 18 | 31 to 31 | 0 | 0 | 0 | 0 |
+| Litolff p7 | 7 to 9 | 41 to 41 | word 1 | word 1 | 0 | 0 |
+| Litolff p8 | 14 to 17 | 26 to 26 | word 1 | word 3 | 0 | 0 |
+| Litolff p9 | 4 to 4 | 74 to 75 | dynamic 1 | 0 | 0 | 0 |
+
+Words right on the six pages: Brahms 32 to 43, Litolff 43 to 48. **Right to wrong 0; right to gone 1.**
+
+**The one lost mark is this reader's fault and is NOT fixed.** Brahms p4, Clarinet, bar 75: `a 2` stands straight over a note with a staccato dot. The word's ink box
+takes in the dot (it ends at y 4521, the old reader's at 4506), and the dot is no longer written. The rule it breaks: never a claim on ink another mark holds. Look at
+`page_words.letter_ink`: a dot under a word that is not a full stop on its line is not a letter. No code was changed after the reads. The replays did not show it because they keep the old ink claims.
+
+**Replays before the reads** (saved gathers, words and dynamics read again; right to wrong 0 on every page): words right Brahms p4 17 to 21, p14 13 to 23, p25 31 to 37; Litolff p1 11 to 16, p3 12 to 13,
+p5 17 to 20, p7 14 to 16, p8 16 to 19. p7 and p14 ran on 8124917ae, the other six on f8238219b, one filing change earlier. Brahms p1, p5, p19 and Litolff p2, p9 were not replayed on
+late code. The Litolff p5 gain of the replay did not appear in the page read (18 to 18); why was not looked into.
+
+**Ink or box.** Place, start and end of a word, its staff and its bar: ink (its letters' own pieces). Spelling: the text reader on the page's ink. A misspelled word nothing explains keeps the text reader's box. Where a dynamic is run
+together with a word and cannot be cut, the word's pattern gives the place (ink).
+
+**Question for Sean.** No question arose.
+
+**Tests.** Symbol's test set (45 files) on 8124917ae: unset 917 passed, 8 skipped; ON 917 passed, 8 skipped. `staged.check` open=255 unset, open=255 ON. Unset proof: Brahms p14 read whole, unset, on ca04dc80c is byte-identical to the 12-29 file; the saved unset
+records of Brahms p14 and Litolff p5 exported again on 8124917ae are byte-identical. The later GATHER edits stand behind the switch; no whole unset read was made on 8124917ae.
+
+**Not done.** The dot fault above; the seven pages not read ON; the shared change report by kind (`lane_report`) and `judged score` were not run on the page reads, and his judged claims other than the bar truth
+were not counted; the fast tier (the landing's); origin/main is not merged into the branch. Still not read in the dry run (10): Brahms "1." three, più two, a 2 one; Litolff p5 pizz., p7 sempre più two, p8 arco.
+Case book: not used, as rules.md 6.12 says for a GATHER reader and for words (the brief said yes); the replay on his truth pages was used instead. Some sure words carry odd capitals as the Mac read them (`CreSC.`, `BassO.`).
+
+**What was tried before, and how this fits.** 2.602 LANDED (five word-admission switches; still apply). 2.605 LANDED (a run owns its reader server; not touched). 2.617 LANDED (scorer: `più f` is one mark). 2.658 LANDED (a word in a
+bar with no notes; unchanged). 2.695 read-only (most lost words are lost at the reading; the reason for this build). 2.701 probe on letter molds, then 2.710 LANDED (molds; this reader's fills are filed first so a word is filled once).
+2.707 LANDED (text marks claim their own ink; this reader files into it). 2.715 LANDED (a word is written at its note; unchanged). 2.694 and 2.665 LANDED (dynamics read once; they now see the words known by shape).
