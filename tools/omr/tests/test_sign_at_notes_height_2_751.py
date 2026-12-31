@@ -217,6 +217,8 @@ def _log(name, tie=None, family=None, before=False, spelled="natural", later=())
     for k in keys:
         _v(log, Subject.from_key(k), Q.NOTEHEAD_POSITION, c["places"][k])
         _v(log, Subject.from_key(k), Q.PITCH, c["his"][0] + c["his"][-1] if k == c["mark"] else "C1")
+    for k in c["not_notes"]:                                                  # the boxes the record refused as notes (Brahms Violin 363 has one before the chord)
+        _v(log, Subject.from_key(k), Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, True)
     if before:
         _v(log, Subject.from_key(c["mark"]), Q.SIGN_BEFORE_NOTE, "#")
     _v(log, Subject.from_key(c["mark"]), Q.ACCIDENTAL, spelled)
@@ -256,6 +258,14 @@ class TestTheStages(unittest.TestCase):
             X.sign_at_notes_height_guess_of(rec, c["mark"])                    # EXPORT never picks from an open one
         props = INF.choose_sign_at_notes_height(log, sub.at(Kind.STAFF))
         self.assertEqual([(p.subject.to_key(), p.value) for p in props], [(c["mark"], "natural")])
+
+    def test_no_reading_is_ever_decided(self):
+        """The cut-offs were tuned on two plates ([4.7]): `Q.SIGN_AT_NOTES_HEIGHT` narrows or abstains and is never Outcome.DECIDED."""
+        for name in TestTheSignLevelWithTheNote.READS:
+            log, c = _log(name, spelled="##")
+            v, _sub = _run(log, c)
+            self.assertEqual((v.outcome, v.value, v.quantity), (Outcome.NARROWED, None, Q.SIGN_AT_NOTES_HEIGHT), name)
+            self.assertFalse([w for w in log.verdicts(Q.SIGN_AT_NOTES_HEIGHT, Subject.from_key(c["mark"])) if w.outcome is Outcome.DECIDED], name)
 
     def test_where_the_spelling_agrees_nothing_opens(self):
         log, c = _log(self.NAME, spelled="natural")
