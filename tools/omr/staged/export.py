@@ -6242,6 +6242,30 @@ def _a_clef_stands_at_either(rec: Record, start: str, stop: str) -> bool:
     return any(int(a[4]) <= bar <= int(b[4]) for bar in set(_clef_changes_by_bar(rec, staff)) | set(_clef_mid_bars(rec, staff)))
 
 
+#: the guesses that are about a note's SIGN -- the one thing a tie carries from one note to the next
+_SIGN_GUESS_QUANTITIES = (Q.ACCIDENTAL, Q.SIGN_AT_NOTES_HEIGHT, Q.SIGN_BY_ITS_INK, Q.SIGN_BEFORE_NOTE)
+
+
+def _carry_the_sign_guess(rec: "Record", start: str, first: Dict[str, Any], carried: Sequence[Dict[str, Any]],
+                          counters: Optional[Dict[str, int]]) -> None:
+    """ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF; CLAUDE.md [4.1]): a note that takes its sign across a written
+    tie from a note whose sign is a GUESS is a guess too -- blue, carrying the first note's candidates and its own reading. `first` carries the
+    guess on itself (in a chain of ties too, the pairs being run first link first). NEVER a note that took no sign across the tie (`carried`),
+    never a changed pitch, never a note whose first note's sign was read."""
+    have = first.get("guess") or {}
+    g = next((x for x in [have] + list(have.get("also") or ()) if isinstance(x, dict) and x.get("quantity") in _SIGN_GUESS_QUANTITIES), None)
+    if g is None:
+        return
+    for d in carried:
+        cands = [dict(c) for c in g.get("candidates") or ()]
+        if all(c.get("value") != d["pitch_before_tie_carry"] for c in cands):
+            cands.append({"value": d["pitch_before_tie_carry"], "support": 1.0, "from": "this note without the tie"})
+        new = {k: v for k, v in g.items() if k != "also"}
+        new.update(stage="EXPORT", rule="tie_carries_a_guessed_alteration", carried_from=start, candidates=cands)
+        if _add_guess(d, new, "tie_carry") and counters is not None:
+            counters["tie_carried_a_guessed_alteration"] = counters.get("tie_carried_a_guessed_alteration", 0) + 1
+
+
 def _record_tie_spans(measures: Sequence[Dict[str, Any]],
                       ties: Dict[str, Any], voice_of: Dict[int, int],
                       dropped: Dict[str, int], rec: Optional[Record] = None,
@@ -6418,6 +6442,9 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
                 key_ = "tie_carries_the_accidental"
                 if sm == tm:
                     key_ = "tie_carries_the_accidental_within_a_bar"       # ROADMAP 2.611, beside the cross-barline count
+                from . import sign_at_notes_height as _SNH
+                if _SNH.enabled():
+                    _carry_the_sign_guess(rec, start, first, carried, counters)
             if counters is not None:
                 counters[key_] = counters.get(key_, 0) + 1
         ties["linked"].append({"start": start, "stop": stop,
