@@ -14215,3 +14215,99 @@ decided transposition; once the horn has one, another staff's printed flat reach
 **Measured again** (same slice, final code): the ON file is identical to round 1's (1 note, 51 red marks, the horn-C part's
 `<transpose>`); `staged.check` 255 unset, ON and on origin/main; the lane's test set 232 passed, 17 failed unset and ON, all in
 `test_accidental_spelling_2669_cases.py`.
+
+## ALL SWITCHES ON, ONE PAGE READ FOR LANDING RUNS 22 AND 23 (2026-12-30/31, ROADMAP 2.731)
+
+STAGED, all five stages. No code changed. ON arm: full reads on `6391fa1a2`, 24 switches on. OFF arm: lane 2.726's full reads, every switch
+unset (tree `6b4f069bc`); replayed on `6391fa1a2` with every switch unset, all nine exported files are byte-identical. 14 answered pages (7
+Brahms, 7 full-size Litolff; no pocket size), each with the page before it loaded. Scored again with main's Viola 168 correction: same
+result. `staged.check` gives the same output on and off (255 open); registry and flag tests on: 1094 passed, 6 skipped.
+
+**The switches.** OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE, OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH, OMR_TIED_BAR_KEEPS_ITS_VOICE,
+OMR_TIE_UNDER_ANOTHER_CURVE_STAYS, OMR_SOLID_HEAD_WRITTEN_OR_MARKED, OMR_RED_WORD_IN_ITS_OWN_PART, OMR_HELD_STAFF_ALWAYS_SHOWN,
+OMR_SILENT_EXITS_COUNTED (run 22); OMR_BOX_KEEPS_ONLY_ITS_OWN_INK, OMR_LONE_NOTE_SECOND_LOOK, OMR_STEM_BROKEN_BY_A_HAIR_IS_ONE_STEM,
+OMR_SOLID_HEAD_ON_ITS_STEM_IS_FILLED, OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES, OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER,
+OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR, OMR_ARC_IN_PIECES_IS_ONE_CURVE, OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER,
+OMR_ARC_NEVER_SHARES_ONLY_ONE_END, OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE, OMR_ARC_BOUND_FIRST_THEN_NAMED, OMR_SAME_SIDE_STEP_NEVER_BOTH,
+OMR_STACCATO_WEDGE_IS_NEVER_A_REST, OMR_OLD_HORN_NOTATION, OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE (run 23).
+
+**Result.** On his bars: right to wrong 34, right gone 12, new wrong 2. Brahms: right to wrong 30 (all marks), right gone 12 (all marks),
+new wrong 1 (a slur). Litolff: right to wrong 4 (2 pitches, 2 extra notes), new wrong 1 (a pitch). As it stands this does not land: 43 of
+the 48 come with the words switch.
+
+By kind, wrong to right / new right. Brahms: pitch 13/11, value 4/11, tie 6/3, slur 6/8, marks 44/29, extra notes removed 12, rests 2/0;
+and 12 curves drawn blue with the kind open became right. Litolff: pitch 7/3, value 0/4, tie 7/1, slur 7/3, marks 6/6, extra notes removed
+6, slash 0/1; 8 open curves became right.
+
+Coloured elements and notes, OFF to ON: Brahms red 420->386, blue 643->748, notes 4394->4398. Litolff red 345->326, blue 793->844, notes
+3883->3883.
+
+- Brahms p1: wrong to right 13 (extra notes 3, marks 5, pitch 1, slur 3, value 1); new right 14 (marks 6, pitch 3, slur 1, tie 1, value 3); right to wrong 22 (marks 22); new wrong 0; right gone 3 (marks 3); red 58->47, blue 83->122, notes 627->627; right notes turned blue 14, curves 1.
+- Brahms p4: wrong to right 8 (marks 6, pitch 1, tie 1); new right 3 (marks 3); right to wrong 0; new wrong 0; right gone 0; red 12->12, blue 89->83, notes 744->744; right notes turned blue 2, curves 0.
+- Brahms p5: wrong to right 12 (extra notes 2, marks 6, pitch 2, rest 2); new right 4 (marks 4); right to wrong 1 (marks 1); new wrong 0; right gone 0; red 44->42, blue 93->101, notes 770->770; right notes turned blue 1, curves 0.
+- Brahms p8: wrong to right 1 (marks 1); new right 2 (marks 2); right to wrong 1 (marks 1); new wrong 1 (slur 1); right gone 1 (marks 1); red 75->73, blue 76->108, notes 306->307; right notes turned blue 2, curves 0.
+- Brahms p14: wrong to right 16 (extra notes 1, marks 10, pitch 1, slur 2, tie 1, value 1); new right 6 (marks 5, slur 1); right to wrong 0; new wrong 0; right gone 0; red 78->75, blue 75->100, notes 587->586; right notes turned blue 9, curves 4.
+- Brahms p19: wrong to right 26 (extra notes 6, marks 6, pitch 8, slur 1, tie 3, value 2); new right 26 (marks 7, pitch 8, slur 1, tie 2, value 8); right to wrong 6 (marks 6); new wrong 0; right gone 5 (marks 5); red 64->57, blue 134->142, notes 769->773; right notes turned blue 3, curves 1.
+- Brahms p25: wrong to right 11 (marks 10, tie 1); new right 7 (marks 2, slur 5); right to wrong 0; new wrong 0; right gone 3 (marks 3); red 89->80, blue 93->92, notes 591->591; right notes turned blue 0, curves 0.
+- Litolff p1: wrong to right 1 (slur 1); new right 5 (marks 3, pitch 1, value 1); right to wrong 1 (pitch 1); new wrong 0; right gone 0; red 24->24, blue 115->122, notes 571->572; right notes turned blue 2, curves 0.
+- Litolff p2: wrong to right 5 (extra notes 2, marks 1, pitch 1, slur 1); new right 4 (marks 1, slur 2, tie 1); right to wrong 0; new wrong 0; right gone 0; red 9->4, blue 105->119, notes 395->393; right notes turned blue 8, curves 3.
+- Litolff p3: wrong to right 8 (marks 1, pitch 1, slur 2, tie 4); new right 2 (marks 1, slur 1); right to wrong 0; new wrong 0; right gone 0; red 38->35, blue 160->174, notes 747->747; right notes turned blue 9, curves 4.
+- Litolff p5: wrong to right 5 (extra notes 2, pitch 2, tie 1); new right 1 (value 1); right to wrong 3 (extra notes 2, pitch 1); new wrong 1 (pitch 1); right gone 0; red 11->11, blue 92->94, notes 615->616; right notes turned blue 0, curves 0.
+- Litolff p7: wrong to right 6 (extra notes 1, marks 3, pitch 1, tie 1); new right 1 (marks 1); right to wrong 0; new wrong 0; right gone 0; red 198->195, blue 103->107, notes 552->551; right notes turned blue 2, curves 0.
+- Litolff p8: wrong to right 1 (slur 1); new right 0; right to wrong 0; new wrong 0; right gone 0; red 48->43, blue 56->56, notes 356->356; right notes turned blue 1, curves 0.
+- Litolff p9: wrong to right 7 (extra notes 1, marks 1, pitch 2, slur 2, tie 1); new right 5 (pitch 2, slash 1, value 2); right to wrong 0; new wrong 0; right gone 0; red 17->14, blue 162->172, notes 647->648; right notes turned blue 4, curves 1.
+
+### Every right to wrong, right gone and new wrong
+
+**Words switch (43).** These stay when every later-stage switch is off, so they happen at GATHER; the words switch is named from the record
+(what it read or stopped reading at that place), not from a read with that one switch off.
+
+- Brahms p1, a "1." written where none is printed, in Flute 14, Flute 18, Oboe 9, Oboe 14, Contrabassoon 9, 19, 21, Horn (upper) 9, 14, 19,
+  20, 21, Horn (lower) 9, 14, 22, Trumpet 9, Timpani 19, Violin 9, Viola 9, Viola 19, Cello 9, Contrabass 9 (22 items). Crops: all 26
+  places the letter-pattern search called "1." on this page are barlines or bare staff; only the three the Mac reader read are a printed
+  "1.". On p8, 14 of 15 pattern finds are barlines. The file gains 25 "1." on p1 and 18 on p8, blue.
+- Brahms p1, "cresc." gone: Bassoon, Cello, Contrabass bar 16 (no longer read).
+- Brahms p19 bar 364, "più f" read as "più" only: the piu-f is gone in Flute, Oboe, Viola; in Bassoon and Contrabass it is a plain "f"
+  (was "più f"); an extra plain "p" (the p of "più") in Bassoon, Cello, Contrabass; an extra staccato in Oboe (probably the dot of the i;
+  not checked).
+- Brahms p19 bar 352, "a 2" gone: Flute, Horn.
+- Brahms p25, staccato gone: Cello 475, Bassoon 473, Violin 475. The "pizz." word box grew 15 px upward and takes in the dot (checked on
+  one of the three).
+- Brahms p5 Clarinet 84, an extra plain "p": the "a 2" of the staff below is no longer read and part of it is read as a dynamic.
+- Brahms p8 Clarinet 148, "p" gone ("p espr" no longer read); Clarinet 145, an extra blue "1".
+- Litolff p1 Clarinets 18, C#4 written Cb4, blue: the old "p cresc. f" box covered the sharp printed above it; the narrower "cresC." frees it
+  and it is then applied as a flat.
+
+**Lone-note second look, OMR_LONE_NOTE_SECOND_LOOK (3).** Litolff p5 Clarinet 159: a new head read by `lone_note_on_its_stem` shifts the
+bar: extra B4 and C5 (plain, in a red-marked bar), and the C5 at beat 1.5 now stands as a rest.
+
+**Slur and tie switches (2).** Both go away with the eight arc switches off: Litolff p5 Flute 169 E-flat6 written F-sharp6, blue; Brahms p8
+Oboe 141, a slur written from bar 142 to 145 where he has 141 to 145.
+
+No loss was traced to the other switches.
+
+### Plain right notes and curves that became blue
+
+57 right notes and 14 curves (7 ties, 7 slurs); the per-page numbers are in the lines above. The earlier slur-only read showed 14, 6 and 9
+on Brahms p1 and Litolff p2, p3; here 14, 8 and 9. By the flag on every note that turned plain to blue (78, right or not): the slur and tie
+rules 60 (goes to the staff whose notes it reaches 28, one slur per player 13, pieces are one curve 6, never shares only one end 6, ends on
+the note its tip stands over 4, other 3); notes newly written from their stem end (not written before) 10; the two-notes-a-step-apart rule 6;
+accidentals 2.
+
+### The things asked to look for
+
+- Brahms p4 (file page) Clarinet bar 75: "a 2" and the three staccatos are written: YES (also with the switches off).
+- The seven lost notes and Horn 8 are written and right: YES for all eight. Brahms p19 Violin II 356 (plain), Clarinet 352 (blue), Viola 367
+  (plain), Viola 370 (blue); Litolff p1 Horn 32 (blue); p9 Trumpet 278 (blue), Viola 288 (blue); Brahms p1 Horn 8 (blue).
+- Litolff p5 words 17 to 20: NO. 18 right and 3 unread, off and on.
+
+### Not checked
+
+No read with one gather switch off (the words attribution rests on the record). Pages he has not answered, including the lead-in pages. The
+words the file gains or loses outside his bars (e.g. new casings "cresC.", "CreSC.", "BassO."). How many of the gains belong to the words
+switch. The LilyPond PDF. The whole fast tier. Red and blue counts are coloured elements in the file, not symbols.
+
+No new question for Sean arose: the false "1." is a fault, not a missing convention.
+
+Files (session scratch, `.../856574397030/scratchpad/allon/`): `summary.txt`, `*.on.musicxml`, `*.on.rec.json` (kept), `*.p*.cmp.txt`,
+`ones_all.png` (the p1 "1." crops), `ones_bra78.png`.
