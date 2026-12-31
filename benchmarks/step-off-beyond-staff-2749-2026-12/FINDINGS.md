@@ -75,7 +75,7 @@ and Brahms p14, p19 equal the full reads byte for byte. 20 first losses beyond t
 **Fixed by a switch: 3**, all by `OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE` (2.727): Horn 78, Trumpet 288, Viola 293. The box and lone-head
 switches (2.737) and the same-side switch (2.730) fix none; 2.730 turns Flutes 54 and Viola 293 from plain to blue. None makes one worse.
 
-**Still lost: 17** (Litolff 13 with 19 hanging, Brahms 4 with 3 hanging):
+**Still lost: 17** (Litolff 13 with 18 hanging, Brahms 4 with 3 hanging):
 - FIRST CAUSE A, GATHER, the box is not on one head (lies across or half over touching or hollow heads) and the reader starts from it:
   Flutes 54 (plain, hang 4), Flutes 55, Oboe 102 (plain, 3), Flute 168 (1), Horn 169 (1), Violin 224 (plain), Bassoon 298 twice (plain, 4 and 2).
 - FIRST CAUSE B, GATHER, the box is on the head and the ledger count refuses, so ADJUDICATE leaves the place to the box's middle, blue:
@@ -97,7 +97,7 @@ alone with a model head; this compares the whole paper from the staff's edge lin
 - ROUND 2, every print on that staff in that system votes with its ledger count, no box; two must agree against a counted head, one against a
   refused one. 11 set right, 1 broken (Flute 274: one head of a touching chord compared alone).
 - ROUND 3, a chord is the same print only when every head matches; a head set right may then vote. **11 set right, 0 of 1,839 changed.**
-  Litolff 9: Flutes 50, 54, 55, Horn 104, Flute 168, Violin 224, Flute 228, Bassoon 298 twice. Brahms 2: Horn 274, Violin 277. 15 or more hang on them.
+  Litolff 9: Flutes 50, 54, 55, Horn 104, Flute 168, Violin 224, Flute 228, Bassoon 298 twice. Brahms 2: Horn 274, Violin 277. 16 hang on them.
 - ROUND 4, the frozen rule on pages it was not made on. Brahms p25 (answered): 191 right heads, 0 changed, no step loss there to read. Litolff p4 and
   p6 (not answered): fires 3 times, all 3 right by my look at the page, none by Sean. The other Brahms pages in that record are held only in small part: no evidence.
 
@@ -117,12 +117,17 @@ Five of the 11 rest on one print each or on a corrected one, because their own c
    on one print against a counted note, never from another staff or system, never for a sharp, flat or clef, and a chord only when every head matches."
 3. DRY RUN: reads 11, changes 0 of 1,839 right, invents 0 (it adds no notes).
 
-**A LANE, size 11**, INFER-side choice in blue among places read on the staff. First thing to measure in it: the two-print and one-print cases apart on Brahms p8 and
+**Size 11 and a clean dry run, but line 1 does not meet the rule as worded:** 6.8 wants the situation from ink claims, never a measure the probe
+builds, and the claims do not show this one (section 5). Whether the print comparison may stand in is the manager's to rule. If yes it is a lane: an INFER-side choice in blue among places read on the staff. First thing to measure in it: the two-print and one-print cases apart on Brahms p8 and
 p25 and Novello, with the score taken from the page's own spread instead of 0.93. The dry run was outside the pipeline; the file was not re-exported.
 
 ## 5. Ink claims (`claim_readout`)
 
-INKCLAIMS
+Read with `claim_readout`'s own page build, on the paper between the staff's edge line and the place we wrote, for every head of section 3.
+- It is claimed as head, ledger line and stem; almost nothing foreign. Among the 11 the exceptions are a curve (Flutes 50, 55) and the natural on Violin 277.
+- THE CLAIMS DO NOT TELL LOST FROM RIGHT. No ledger line claimed there at all: 360 of 926 right heads on Litolff and 339 of 791 on Brahms (p1 not run), as well as
+  Violin 277 and one Bassoon 298 head among the 11. Unclaimed ink: 0.15 of the ink for right heads on Litolff, 0.16 for lost ones.
+- So the situation in rule 6.8 line 1 is counted by comparing prints, a measure this probe built, and NOT by an ink claim.
 
 ## 6. Still lost after 2.727 and this rule: 6
 
@@ -136,7 +141,7 @@ INKCLAIMS
 
 1. The same print beside it: 11, measured above.
 2. Other staves at the same beat choosing between the count's place and the box's place, blue only: could touch the 5 left besides Viola 168. NOT MEASURED.
-3. The tied chain takes the place most of its notes stand at: 7 stand in a chain by my look (Flutes 50, 54, 55, Bassoon 298 twice, Oboe 102, Flute 356); two
+3. The tied chain takes the place most of its notes stand at: at least 7 stand in a chain by my look (Flutes 50, 54, 55, Bassoon 298 twice, Oboe 102, Flute 356); two
    (Oboe 102, Flute 356) are not reached by 1. Three chains dry-run before.
 4. Re-box: where two hollow heads touch, start the count from the ink's own two heads and not the box: 8 of cause A, but every earlier try here broke right notes.
 5. Ledger lines before the head is touched, read from the grey scan: 9 of causes B and C at most. NOT MEASURED.
@@ -147,7 +152,7 @@ Litolff p5, Viola bar 168: "Is the first low note the same note as the three aft
 
 ## 9. Not verified
 
-- The read with all switches ON together was not there by 17:10; switch effects are from each lane's own files.
+- The read with all switches ON together was not there by 17:00; switch effects are from each lane's own files.
 - Brahms p8 is not covered; p25 comes from a record of 12-28 on an older tree, switches unset.
 - The likenesses and the three held-out fires are one agent's look. Rounds 1-3 ran on switches-unset reads; the rule was not run together with 2.727.
 - Hanging counts are the loss ledger's. Heads whose bar has no written note to pair with his answer (26 on both plates) are outside the count.
