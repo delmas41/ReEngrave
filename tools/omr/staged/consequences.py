@@ -2282,16 +2282,20 @@ def move_glyph(log: Log, subject: Subject, owner: Verdict) -> List[Verdict]:
 
 
 UNREAD_CARRY_INFER_DECIDER_NAME = "infer:carry_clef_past_unread_mark"
+SAME_PRINT_INFER_DECIDER_NAME = "infer:same_print_same_place"          # ROADMAP 2.752
 
 
 def _carry_pitched(log: Log, subject: Subject) -> List[str]:
     """ROADMAP 2.374 r3 (flag `OMR_UNREAD_CARRY_ACCIDENTAL`, default ON since 2026-12-01): the ids of the pitches INFER wrote after an unread clef under `subject`,
-    declared so `evaluate.run_over` brings the two accidental rules back over them. Empty with the flag off (nothing is declared, nothing re-fires)."""
+    declared so `evaluate.run_over` brings the two accidental rules back over them. Empty with the flag off (nothing is declared, nothing re-fires).
+    ROADMAP 2.752: and the pitches INFER chose for a note printed like its neighbours (`OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; no such verdict
+    without it). Its pitch was open when the sign rules first ran, so the sign printed before the note was applied to nothing (Litolff p7 Violin II 224:
+    a natural A written A flat; Brahms p13: a printed flat lost)."""
     from . import clef_pagewide as _CP
     if not _CP.unread_carry_accidental_enabled():
         return []
     return [v.id for v in log.verdicts(Q.PITCH, subject, scope=Scope.SELF_AND_DESCENDANTS)
-            if v.decider == UNREAD_CARRY_INFER_DECIDER_NAME and v.outcome is Outcome.DECIDED]
+            if v.decider in (UNREAD_CARRY_INFER_DECIDER_NAME, SAME_PRINT_INFER_DECIDER_NAME) and v.outcome is Outcome.DECIDED]
 
 
 _KEY_MARK_CLASSES = ("keySharp", "keyFlat", "keyNatural")

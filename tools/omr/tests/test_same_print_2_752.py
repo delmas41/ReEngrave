@@ -179,3 +179,20 @@ def test_unset_the_ruling_is_todays_even_with_the_rows_there():
         v, me = decide(log, g, on=False), m["heads"][m["me"]]
         want = (Outcome.DECIDED, me["counted"]) if me["counted"] is not None else (Outcome.ABSTAINED, None)
         assert (v.outcome, v.value) == want, name
+
+
+def test_the_sign_printed_before_the_moved_note_still_governs_it():
+    """Litolff Violin II 224 is printed A NATURAL. Its pitch is open when the sign rules first run, so the sign must be applied again once INFER has
+    chosen; a pitch of any other decider is not brought back."""
+    from tools.omr.staged import evaluate
+    from tools.omr.staged.record import Verdict
+    for decider, want in (("infer:same_print_same_place", ["natural"]), ("infer:some_other_rule", [])):
+        log, g, _m = gathered("litolff_p7_violin2_224")
+        sign = R_glyph(0, 0, 0, g.cell, 90)
+        rec = lambda i, sub, q, val, dec, **d: log.record(Verdict(
+            id="vrd:9%d" % i, subject=sub, quantity=q, outcome=Outcome.DECIDED, value=val, decider=dec,
+            reason="position_and_clef" if q == Q.PITCH else "nearest_in_height", considered=(), basis=(), detail=d))
+        rec(1, sign, Q.ACCIDENTAL_OWNER, g.to_key(), "adjudicate_accidental_owner", alteration="natural")
+        p = rec(2, g, Q.PITCH, "A3", decider)
+        evaluate.run_over(log, [p])
+        assert [v.value for v in log.verdicts(Q.ACCIDENTAL, g)] == want, decider
