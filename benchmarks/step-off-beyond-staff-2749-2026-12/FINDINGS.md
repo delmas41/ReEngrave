@@ -156,3 +156,53 @@ Litolff p5, Viola bar 168: "Is the first low note the same note as the three aft
 - Brahms p8 is not covered; p25 comes from a record of 12-28 on an older tree, switches unset.
 - The likenesses and the three held-out fires are one agent's look. Rounds 1-3 ran on switches-unset reads; the rule was not run together with 2.727.
 - Hanging counts are the loss ledger's. Heads whose bar has no written note to pair with his answer (26 on both plates) are outside the count.
+
+# LANE 2.752: a note printed like its neighbours takes their place, in blue (2026-12-31)
+
+STAGED. Switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF. Rule: Sean 2026-12-30 on Litolff Violin II 224, "That is what blue is for - a good
+guess. Do it". Code: `tools/omr/staged/same_print.py` (GATHER files `Q.SAME_PRINT`; `rule`), `position._same_print_contests` (ADJUDICATE narrows),
+`consequences._same_print_pitch` (two pitches), `inferences.same_print_same_place` (INFER chooses), `export.same_print_guess_of` (blue).
+
+## Cause and process lesson
+
+CAUSE: a head beyond the staff is placed from its own ledger lines, beginning from its box; where the box is off or a line touches something, nobody asks
+the same print standing beside it. PROCESS LESSON: score the written FILE, sound and sign, not the place. The dry run called Violin II 224 right on its
+place; the first pipeline run wrote A FLAT where the plate prints A NATURAL, because the printed sign is applied before INFER has chosen the pitch. All three
+moved notes with a sign lost it. The existing connection that brings the sign rules back over notes INFER pitched named one INFER rule only; it now names this
+one too (`_carry_pitched`). `far_chord_third_by_stem_walk` (2.685, ON) is not named there either: read in the code, not measured.
+A second leak, also closed: a head boxed twice went from blue to plain because the box we moved now agreed with the other (Flutes 46, Brahms p18).
+
+## What was run
+
+The page's saved gathers (9 record sets) with this lane's own GATHER reader run on the page's pixels, then all later stages, unset against ON; for
+Litolff p4-5 also once through `claim_order_replay`. `gather()`'s own call was not run (no page reads); it is the call the replay makes.
+
+## The answered pages (Litolff 1, 2, 3, 5, 7, 8, 9; Brahms 1, 4, 5, 8, 14, 19, 25)
+
+- Right to wrong 0, on every kind of mark. Notes added 0, notes gone 0. Right plain notes turned blue 0. Judged tiles the same.
+- Litolff, wrong to right 6: Flutes 50 (F), Horn 104 (G), Violin II 224 (A natural), Flute 228 (D), Bassoon 298 (C and E flat). Ties: 2 to right, 3 now written.
+- Brahms, wrong to right 6: Horn 274 (G), Violin 277 (C natural), and four B flats after it (Violins I and II 277, 278) that had taken the natural.
+  Ties: 1 to right, 3 now written.
+- Of the probe's 11, NOT reached: Flutes 54 (one like note against a counted note: a never), Flutes 55 (its neighbour's own place is contested, so it
+  has no vote), Flute 168 (three boxes lie on two heads).
+
+## Pages Sean has not answered: MY LOOK, not Sean's
+
+Litolff p0 Bassoon 10 D to C; p4 one C to B flat; p6 none. Brahms p7 one A flat to B flat; p13 one E flat to D flat; p18 none written. All four right on the print.
+A second p4 note is moved in the record on a staff with no name, so it is not written.
+
+## Ink or box
+
+INK: the staff's edge line at the note, the paper compared, the likeness, the neighbours' places (their own ledger counts), the sign's shape.
+BOX: which heads there are, and where along the staff and how far out to cut the paper. The place itself is never a box's. The second pitch in the blue
+label is the note's own count, or the box's middle where that count refused.
+
+## Thin, and not verified
+
+- The likeness cut, .93, was chosen on these pages. At .90 and .91 two right Litolff notes go wrong; at .92 to .97 none; .95 reads 7, .96 reads 5, .97 reads 4.
+  It only NARROWS; the choice is a labelled guess. No other publisher was tried.
+- Two of the eight notes set right (Flutes 50, Horn 104) rest on ONE like note, their own count having refused.
+- Case book: not run. It runs no GATHER and this rule needs a new GATHER fact; the replay above decided all the bars it fires on.
+- `staged.check` is 256 open against 255 on the base, unset and ON: the one more is this new fact being filed only behind an off switch.
+- Unset: MusicXML and LilyPond byte for byte the same as main 8b5650f72 on Litolff p4-5 and Brahms p7-8. After the second leak was closed, only the two
+  record sets it touches (Litolff p0-3, Brahms p18-19) were read again; the other arms are from the commit before.
