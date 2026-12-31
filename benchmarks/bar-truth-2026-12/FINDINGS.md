@@ -773,3 +773,12 @@ Asked by the manager session on one tile (`out/print/ties-1229/slip_bassoon84.pn
 natural before each of the two A's in bar 84. Pocket p4 (and so full-size p3) Bassoon 84 `An2+Ab3/2~` becomes
 `An2+An3/2~`, and 85 `A2+Ab3/2` becomes `A2+A3/2`. Pocket p4 was rebuilt and the full-size carry re-run, with the
 usual misses unchanged. A compare by place shows only those two bars changed on each plate.
+
+## Litolff Viola bar 168: the first eighth is C (Sean 2026-12-30)
+
+Asked by the manager session on one tile (`out/print/step-off-1230/6_viola_168_question.png`, DECISIONS 2026-12-30,
+ROADMAP 2.749), "Is the note in the red box the same note as the three after it?" -- Sean: *"Yes, the same note"*.
+On the print the boxed head stands at the same height as the lower notes of the three chords after it. Pocket p6
+(and so full-size p5) Viola 168 `Bb2/8 C3+C4/8*3` becomes `C3/8 C3+C4/8*3`. The B-flat came from the program's
+reading, which his "216 is correct" passed. Rebuilt p6 and re-carried; a compare by place shows only this bar
+changed on each plate.
