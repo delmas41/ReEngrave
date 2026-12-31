@@ -14281,3 +14281,99 @@ Clarinet 490 slur comes right; no other moves. New red curves (with the new word
 Round 1's first build (curves turned to plain slurs, 5 judged marks broken) is not what this is: no note is renamed or carried, and the one-pitch ties stay ties.
 
 **Tests.** Real records: Flutes 49 and Horn 103 cuts (`test_arc_named_after_2_734.py`), Flute 168-169 (`test_arc_ties_named_by_ink_2744.py`). p4-5 Horn 168-169 (`arc_ties_red_horn_168_2_744.json.gz`). Arc/tie/slur set 1170 passed unset and ON before the voice fix, 1173 ON after it; flag/registry set ON 1354 passed, 11 skipped (1281 passed, 11 skipped on the final code, a smaller file list); `staged.check` 255 ON on the final code; arc set 1174 passed unset on the final code.
+
+## ROADMAP 2.743 (2026-12-30): WHAT IS LEFT ONCE THE NEW SWITCHES' LOSSES ARE SET ASIDE -- ON SIX PAGES, HEADS SHARING ONE STEM ARE THE LARGEST SINGLE SITUATION; THE CURVE ROWS TOGETHER ARE LARGER STILL BUT ARE THREE SITUATIONS AND THE LEFTOVERS OF SEVEN NEW RULES
+
+Read-only, STAGED. No page read, no gather, no heavy lock, no pipeline code, no crop looked at, nothing put to Sean. Branch `ledger-left-1230`.
+
+**Process lesson.** The newest count by cause the index points at (`docindex losses`, 12-28, nine pages) is not the newest one: the 12-29 recount sits on the unmerged branch `recount-2026-12-29`.
+And most lanes proved their gains on older records, not on today's base, so a set-aside is exact only for the two reads made on today's main. Rebuild the ledger from the newest unset read before ranking.
+
+**Base used (derived).** Lane 2.737's three UNSET real reads of 12-30 (Brahms 1, 14, 19; full-size Litolff 1, 3, 9; page 0 loaded), exported again with mini-records (`scripts_2743/mk.py`).
+Control: all three files byte-identical to the read's own files. Then `loss_ledger` against today's bar truth (totals AGREE with `bar_truth score` on every kind and page) and `scripts_2743/cause.py`
+(the 12-23 sort, verbatim). **An "item" is one thing the scorer counts: a note's pitch and its value are one each.** 24 ties and slurs whose other end is on an unread page are set aside by the ledger.
+**Six pages, not thirteen: Brahms 4, 5, 25 and Litolff 2, 5, 7, 8 are not in the figures below.**
+
+Lost or wrong, first + hanging (derived, `tab.py`): **Brahms 186+87 = 273, Litolff 94+50 = 144.**
+
+### 1. What each lane claims to fix (items of the table above that the lane's own ON arm makes right)
+
+Derived: `scripts_2743/gain.py` (scorer on each lane's saved unset and ON file) then `aside.py`. "Right lost" was 0 in every arm.
+
+| lane | state | items, Brahms p1 / p14 / p19 | items, Litolff p1 / p3 / p9 | proved by |
+| 2.737 box keeps its own ink | not landed | 4 / 0 / 19 | 2 / 0 / 4 = 29 | REAL page read, scored (lane's account: +30; the one item apart is a tie on Brahms 19) |
+| 2.726 + 2.728 + 2.734 curves | not landed | 7 / 4 / 0 | 1 / 11 / 2 = 25 | replay of saved records; Brahms p1 repeated today on a new read (same 7, unset file byte-identical to main) |
+| 2.722 words | not landed | not measured / 14 / not measured | 3 / not measured / 1 = 18 | p14 and p9 real reads against an older base, p1 replay; the per-lane reads were stopped |
+| 2.730 wedge; same side | not landed | 0 / 0 / 11; 0 | 0 / 0 / 1 = 12 | replay, older records (lane's account: 2 false rests gone on p19, two bars add up) |
+| 2.544 voice and tie under a curve | landed OFF | 1 / 1 / 6 | 0 / 1 / 1 = 10 (2 also claimed by the curve lanes) | replay |
+| 2.727 ledger line through the head | landed OFF | 0 | 0 / 0 / 3 | replay |
+| 2.724 (a) second player over a guessed length | landed OFF | 0 | 0 | its named bar (Litolff p3 Clarinet 110) is not a loss on today's read, and its saved arm moves nothing there |
+| 2.736 / 2.738 red word, silent exits | landed OFF | 0 | 0 | marks only; no item becomes right (lane's account) |
+| 2.740 horns | not landed | 0 | 0 | it moves PDF page 26's horns only (lane's account) |
+
+Set aside: **95 of 417 items** (Brahms 66, Litolff 29). Left: **322 (Brahms 207, Litolff 115).**
+**The set-aside is a claim, not a result.** Except for 2.737 and the Brahms p1 curve read, the lane arms' unset files differ from today's main by 2 to 215 items a page (older records, several read with no meter; `ctl.py`).
+2.726's own cost stands: 14 right notes on Brahms p1 drawn blue through guessed curves (read today).
+
+### 2. What is left, by ledger cause (derived, `aside.py`; items left, Brahms | Litolff)
+C11 slur 27 | 8 -- C01 head a step or more off 19 | 15 -- C04 note length 23 | 11 -- C06 head not written, other 14 | 17 -- C08a rest 11 | 14 -- C10 tie 9 | 9 -- C14 words 17 | 2 -- C05 head's ink taken 2 | 11 --
+C02a sign never read 12 | 0 -- C15 hairpin 10 | 0 -- C12c dynamic invented 10 | 0 -- C02b sign misread 7 | 2 -- everything else 46 | 26.
+These are ledger tags. The groups below are the same rows re-sorted by what the record says happened (`like.py`; the grouping is OURS).
+
+### 3. The same rows by first cause (first + hanging; derived `like.py`; the list is `scripts_2743/left_rows.tsv`)
+
+| situation | Brahms | Litolff | all |
+| head boxed, its step read wrong | 5+12 | 6+9 | 32 |
+| note length wrong (fill, flag, beam, or the bar chose) | 3+16 | 6+5 | 30 |
+| rest not found or left open | 2+9 | 5+9 | 25 |
+| curve seen, not joined to its two notes | 15+0 | 7+0 | 22 |
+| curve joined, written as the other kind or on other notes | 18+0 | 3+0 | 21 |
+| words (all claimed by 2.722, unmeasured on p1, p19, p3) | 17+0 | 2+0 | 19 |
+| head boxed, then refused or left open | 4+5 | 2+4 | 15 |
+| head's ink under another mark's box, or one box over two heads | 1+1 | 4+7 | 13 |
+| sign before the note never read | 8+4 | 0+0 | 12 |
+| hairpin / invented dynamic (Brahms only) | 10+0 each | 0 | 10 each |
+| sign misread / head given to the next staff / head never boxed / sign bound elsewhere | 5+2 / 1+1 / 1+2 / 5+0 | 2+0 / 3+4 / 2+2 / 1+1 | 9 / 9 / 7 / 7 |
+
+**The likeness across the head rows (derived, `chord.py`).** Of 29 first losses of a head (step wrong, refused, under a box, next staff, never boxed), **17 are a note that shares its beat with another on the same staff**
+(Litolff 11 of 17, against 46% of his Litolff notes; Brahms 6 of 12, against 50%, so on Brahms the likeness is NOT shown). With what hangs on them: **45 items (Litolff 11+20, Brahms 6+8).**
+
+### 4. The top five, one line each (causes as situations; the chord line cuts across the table above)
+
+1. **Heads on one stem** (45; 17 first). Two or more noteheads share a stem and we hold one box for two, a box between them, refuse one, or give one to the next staff. Litolff p9 Bassoon 298 (C4, Eb4), p9 Viola 294-295, p3 Oboe 102, p3 Bassoon 102;
+   Brahms p14 Bassoon 263, p14 Horn 274, p19 Flute 356 and 361. Tried: 2.673 Probe DF, 15 rounds (one rule built and ON, 2.685; "six first causes, not one"), 2.614, 2.720, 2.737, 2.739. **One-hour probe both ways: yes** -- heads in ink on each stem against heads written, on every stem that carries two, right ones included; the count must be from the ink, not from his chords.
+2. **A curve on the page not joined to its notes** (22, all first). A slur or tie is seen (11 of them drawn blue) and its two ends are not named. Brahms p1 Violin 16, Viola 11; p19 bar 361 over the system break (Contrabassoon, Horn, Cello, Contrabass; with the next line's rows 8); Litolff p1 Flutes 45-46, p3 Oboe 94, p9 Flute 294.
+   Tried: 2.595 (seven rounds), 2.657, 2.702-2.705, 2.703, 2.726, 2.728, 2.732. **Probe: countable** (page-curve run status against his ends), but these are the leftovers of 2.726 and rule 6.8 sends leftovers back.
+3. **A slur and a tie printed over the same two notes, the slur lost** (10, Brahms only, inside the 21 "written as the other kind"). Brahms p19 Horn 354, 355, 364, Violin 364-366; p1 Flute 11, Bassoon 11, Violin 12. Tried: the page fact "a tie and a slur very often stand together" (12-17), 2.726, 2.728, 2.544. **Probe: fails the both-publisher line** (Litolff 0 here).
+4. **A note's head is right and its length is not** (30; 14 first). A flag, beam or solid head is not used, or the bar chooses. Brahms p1 Flute 9, p19 Violin 352, 359; Litolff p1 Trumpets 44, p9 Bassoon 279, Viola 296. Tried: 2.686, 2.687, 2.713; dots are Probe EE (2.741), running.
+   **Probe: not as one** -- the record shows at least three situations; a crop look would have to split them first.
+5. **A rest we do not write** (25; 7 first). Three bars carry most of what hangs: Brahms p14 Viola 273 (an eighth rest against a mid-bar clef), Litolff p1 Flutes 18, p3 Horn 111. Tried: 2.625, 2.627, 2.707, 2.720. **Probe: small** (7 first losses in three or four situations).
+
+Also large and not a single situation: **the sign before a note** (28 = never read 12, misread 9, bound or left open 7; Brahms 24, Litolff 4). The never-read half is Brahms only.
+
+### 5. Where the sources disagree (none picked)
+- **Which count is newest.** `docindex losses` answers with 12-28 (nine pages); the 12-29 recount (twelve pages) is on `recount-2026-12-29` only.
+- **Ranking.** 12-29 (twelve pages, older main, nine of them with no meter; lane's account): head step 74, slur 70, words 69, head's ink taken 64, length 52. Today's six pages, before any set-aside (derived): head step 46, length 38, slur 54, words 28, head's ink taken 18. Different pages, main and meter; not comparable line by line.
+- **The four answered pages the 12-28 recount did not cover** (Litolff 2, 8; Brahms 4, 5): 12-29 has them as 45+13, 51+46, 48+37, 60+40, all read WITHOUT a meter (lane's account). Litolff p5 is in neither 12-29 nor this count. None of the five has been recounted on a read with a meter.
+- **2.737:** lane says +30 items; re-scored here 29.
+- **2.726 by page:** the lane's table and this re-score were not reconciled line by line (p14 slurs 5 vs 4, Litolff p9 3 vs 2; the lane also counts blue-to-named).
+- **Tie order 2.734:** 6 (probe EB round 1), 3 rows (round 2), +5 ties (lane replay) -- three figures (2.739 register).
+- **Words:** the 2.716 exploration reads 247 of 257 printed words against today's 189 (lane's account); the pipeline arms here move 18 items on three of six pages.
+- **2.724 (a):** its row says bar 110 comes right with three more lines; on today's read the bar is not a loss at all.
+- The scorer counts two of our own red range warnings on Brahms p1 (Horn 8, 15) as invented words, inside "words" above (as 12-29 noted on p4, p5).
+
+### 6. What to probe first, and what tonight's read must show
+**Heads on one stem.** It is the largest single situation on both publishers once the new switches are set aside, 28 of its 45 items hang on 17 first losses, ties mostly wait on notes (Probe EB), and it is countable both ways from saved gathers.
+Against it: Probe DF spent fifteen rounds there, the Brahms share is thin (6 first losses, no more than his chords' share of notes), and if all curve rows are counted as ONE cause they are larger (53, all first losses, Brahms 36, Litolff 17) -- I split them because the three curve situations have different causes and seven new curve rules have not met a full read.
+
+The ranking holds only if the all-switches read (13 pages, page 0 loaded, against the same pages unset) shows:
+1. judged and bar-truth right->wrong 0, so no row moves into the list;
+2. the 95 set-aside items actually right in the ON file (2.726's 25 and 2.722's 18 above all);
+3. heads-on-one-stem still the largest single situation on the recounted ledger (today 45 items, 17 first), with at least 5 first losses on EACH publisher over thirteen pages;
+4. curves not joined not risen (a new slur rule that leaves more curves drawn blue would put it first);
+5. the seven pages not counted here do not bring a larger one.
+If (3) fails on Brahms, the chord cause is a Litolff cause and the next candidate is the length split (4 above), after a crop look.
+
+### Not checked
+No crop, no print: every "ink situation" is read off the record's own reason words and his bars. The seven other truth pages (and Brahms p8, now partly answered). Invented marks as a separate count. Hanging rows under a claimed first loss are not removed unless the lane's arm itself makes them right.
+Whether Probe DF's three small rules are in the tree today was not checked against the code. `docindex dead` / `mark` were read for slurs, curves, chords and heads only.

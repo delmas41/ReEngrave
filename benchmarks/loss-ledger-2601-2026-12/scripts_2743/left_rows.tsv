@@ -1,0 +1,323 @@
+plate	page	system	staff	cell	where	item	his	ours	cause	likeness_group	first_loss	hanging	stage	reason
+brahms	1	0	0	1	Flute bar 9	beat 1.5 Ab6	0.5	1	C04 note length	V2 length: fill, flag or beam read wrong / chosen by the bar	True	4	ADJUDICATE: decided to another value	head_and_marks
+brahms	1	0	0	1	Flute bar 9	beat 2 B5	B5		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 1.5 Ab6
+brahms	1	0	0	1	Flute bar 9	beat 2 B5	1		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 1.5 Ab6
+brahms	1	0	0	1	Flute bar 9	beat 2 B5	tied		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 1.5 Ab6
+brahms	1	0	0	1	Flute bar 9	beat 2.5 B5	none	B5	C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 1.5 Ab6
+brahms	1	0	0	4	Flute bar 12	hairpin-dim #1	hairpin-dim		C15 hairpin	x C15 hairpin	True	0	ADJUDICATE: left open	the wedge anchoring left open: tip_unbound
+brahms	1	0	1	5	Oboe bar 13	1 #0	1		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_ink
+brahms	1	0	2	1	Clarinet bar 9	p #0	p		C12d dynamic not read / not written	x C12d dynamic not read / not written	True	0	EXPORT: decided, not written	the bar's dynamic read ["f"], not written
+brahms	1	0	2	2	Clarinet bar 10	beat 0 Bb4	tied	seen arc (kind open)	C10 tie not joined	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	decided slur
+brahms	1	0	2	5	Clarinet bar 13	extra p #1	none	p	C12c dynamic written where none is printed	x C12c dynamic written where none is printed	True	0	ADJUDICATE: kept where nothing is printed	boxed dynamicP
+brahms	1	0	3	5	Bassoon bar 13	beat 0.5 rest	a rest		C08a rest lost or wrong	R2 rest read, held or moved when the file is written	True	0	EXPORT: decided, not written	EXPORT held it: not_a_rest:rest_stroke_into_a_head
+brahms	1	0	3	5	Bassoon bar 13	beat 1 rest	a rest		C08a rest lost or wrong	R2 rest read, held or moved when the file is written	True	0	EXPORT: decided, not written	EXPORT held it: not_a_rest:rest_outside_its_staff
+brahms	1	0	3	5	Bassoon bar 13	beat 1.5 rest	a rest		C08a rest lost or wrong	R2 rest read, held or moved when the file is written	True	0	EXPORT: decided, not written	EXPORT held it: not_a_rest:rest_stroke_into_a_head
+brahms	1	0	3	5	Bassoon bar 13	p #1	p		C12d dynamic not read / not written	x C12d dynamic not read / not written	True	0	EXPORT: decided, not written	the bar's dynamic read ["p"], not written
+brahms	1	0	3	6	Bassoon bar 14	beat 0 E4	tied	not tied	C10 tie not joined	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: arc bound otherwise	page_binding_same_pitch_adjacent
+brahms	1	0	5	0	Horn bar 8	extra octavelowerbyrange:writtenf6wouldsoundabovethehorn;margin12semitones #0	none	octavelowerbyrange:writtenf6wouldsoundabovethehorn;margin12semitones	C14 words	x C14 words	True	0	cannot tell from the saved record	written where he has none; no detector class for a word
+brahms	1	0	9	0	Violin bar 8	beat 4.5 F5	none	F5	C07a extra note written	x C07a extra note written	True	0	ADJUDICATE: kept where nothing is printed	head box (detector) kept: notehead
+brahms	1	0	9	0	Violin bar 8	grace-en5 #0	grace-en5		C13 grace	x C13 grace	True	0	cannot tell from the saved record	no detector class for a grace
+brahms	1	0	9	0	Violin bar 8	grace-f5 #0	grace-f5		C13 grace	x C13 grace	True	0	cannot tell from the saved record	no detector class for a grace
+brahms	1	0	10	0	Violin bar 8	beat 4.5 Ab4	none	Ab4	C07a extra note written	x C07a extra note written	True	0	ADJUDICATE: kept where nothing is printed	head box (yolo_rescue_stem_head) kept: stem_end_ink_only
+brahms	1	0	10	0	Violin bar 8	grace-en4 #0	grace-en4		C13 grace	x C13 grace	True	0	cannot tell from the saved record	no detector class for a grace
+brahms	1	0	10	0	Violin bar 8	grace-f4 #0	grace-f4		C13 grace	x C13 grace	True	0	cannot tell from the saved record	no detector class for a grace
+brahms	1	0	10	1	Violin bar 9	beat 0 B3	B3	Bb3	C02a sign never read	S1 sign before the note never read	True	0	GATHER: never boxed	no sign read before the note
+brahms	1	0	11	3	Viola bar 11	extra fp #0	none	fp	C12c dynamic written where none is printed	x C12c dynamic written where none is printed	True	0	ADJUDICATE: kept where nothing is printed	boxed dynamicP
+brahms	1	0	11	3	Viola bar 11	hairpin-cresc #1	hairpin-cresc		C15 hairpin	x C15 hairpin	True	0	GATHER: never boxed	fewer wedges of his kind read in his bar (1) than of his that are written right (1): the lost one was never read
+brahms	1	0	12	0	Cello bar 8	hairpin-cresc #0	hairpin-cresc		C15 hairpin	x C15 hairpin	True	0	EXPORT: decided, not written	the wedge read in his bar was anchored (bound_page_wide), not written
+brahms	1	0	12	0	Cello bar 8	grace-en3 #0	grace-en3		C13 grace	x C13 grace	True	0	cannot tell from the saved record	no detector class for a grace
+brahms	1	0	12	0	Cello bar 8	grace-f3 #0	grace-f3		C13 grace	x C13 grace	True	0	cannot tell from the saved record	no detector class for a grace
+brahms	1	0	12	1	Cello bar 9	beat 2 B3	B3	Bb3	C02b sign read as another sign	S2 sign found, its shape read wrong	True	1	ADJUDICATE: decided to another value	a sign bound here, read as b
+brahms	1	0	12	1	Cello bar 9	beat 2.5 B3	B3	Bb3	C02b sign read as another sign	(hangs)	False	0	hangs on another loss	hangs on pitch beat 2 B3
+brahms	1	0	12	3	Cello bar 11	espr #0	espr		C14 words	x C14 words	True	0	EXPORT: decided, not written	a word read, not written
+brahms	1	1	0	2	Flute bar 17	1 #0	1		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_ink
+brahms	1	1	0	5	Flute bar 20	extra f #0	none	f	C12c dynamic written where none is printed	x C12c dynamic written where none is printed	True	0	ADJUDICATE: kept where nothing is printed	boxed dynamicF
+brahms	1	1	0	6	Flute bar 21	rehearsal-A #0	rehearsal-A		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_ink
+brahms	1	1	1	0	Oboe bar 15	1 #0	1		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_ink
+brahms	1	1	2	0	Clarinet bar 15	unnamed dynamic	none	an unnamed dynamic	C12c dynamic written where none is printed	x C12c dynamic written where none is printed	True	0	ADJUDICATE: kept where nothing is printed	boxed dynamicZ
+brahms	1	1	3	0	Bassoon bar 15	1 #0	1		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_ink
+brahms	1	1	5	0	Horn bar 15	extra octavelowerbyrange:writtenf6wouldsoundabovethehorn;margin12semitones #0	none	octavelowerbyrange:writtenf6wouldsoundabovethehorn;margin12semitones	C14 words	x C14 words	True	0	ADJUDICATE: kept where nothing is printed	read 'arco' (expression)
+brahms	1	1	6	7	Horn bar 22	beat 0 E4	3	2	C04 note length	V1 an augmentation dot not used	True	0	ADJUDICATE: decided to another value	head_and_marks
+brahms	1	1	7	6	Timpani bar 21	beat 0 G2	1 stroke		C16 slash (lane 2.623 open)	x C16 slash (lane 2.623 open)	True	0	cannot tell from the saved record	the page has 1 slash stem(s) bound to no head (count_not_told); the saved read does not place them in a bar
+brahms	1	1	8	0	Violin bar 15	hairpin-cresc #1	hairpin-cresc		C15 hairpin	x C15 hairpin	True	0	ADJUDICATE: left open	the wedge anchoring left open: inside_a_word
+brahms	1	1	9	1	Violin bar 16	hairpin-dim #1	hairpin-dim		C15 hairpin	x C15 hairpin	True	0	ADJUDICATE: left open	the wedge anchoring left open: inside_a_word
+brahms	1	1	10	1	Viola bar 16	cresc. #0	cresc.		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_reading
+brahms	1	1	11	1	Cello bar 16	beat 1.5 Ab2	Ab2	D4	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	8	ADJUDICATE: decided to another value	two or more steps off; its box stands at our height; no other box at his height
+brahms	1	1	11	1	Cello bar 16	beat 1.5 Ab2	0.5	2	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab2
+brahms	1	1	11	1	Cello bar 16	beat 2 Ab2	Ab2		C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab2
+brahms	1	1	11	1	Cello bar 16	beat 2 Ab2	0.5		C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab2
+brahms	1	1	11	1	Cello bar 16	beat 2.5 Ab2	Ab2		C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab2
+brahms	1	1	11	1	Cello bar 16	beat 2.5 Ab2	0.5		C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab2
+brahms	1	1	11	1	Cello bar 16	beat 3.5 Ab2	none	Ab2	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab2
+brahms	1	1	11	1	Cello bar 16	beat 4 Ab2	none	Ab2	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab2
+brahms	1	1	11	1	Cello bar 16	beat 4.5 Ab2	none	Ab2	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab2
+brahms	1	0	0	3	Flute bar 11	slur beat 2.5 -> bar 12 beat 0.5 #2	slur bar 11 beat 2.5 -> bar 12 beat 0.5		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	bound as a tie
+brahms	1	0	2	2	Clarinet bar 10	extra slur beat 0.5 -> bar 11 beat 0	none	slur bar 10 beat 0.5 -> bar 11 beat 0	C11 slur not joined / bound otherwise	A5 curve written where he has none	True	0	ADJUDICATE: kept where nothing is printed	page_binding_same_pitch_adjacent
+brahms	1	0	2	2	Clarinet bar 10	seen arc beat 0 -> bar 11 beat 0	tie	seen arc bar 10 beat 0 -> bar 11 beat 0	C10 tie not joined	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
+brahms	1	0	3	3	Bassoon bar 11	slur beat 2.5 -> bar 12 beat 0.5	slur bar 11 beat 2.5 -> bar 12 beat 0.5		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	bound as a tie
+brahms	1	0	3	3	Bassoon bar 11	slur beat 2.5 -> bar 12 beat 0.5 #2	slur bar 11 beat 2.5 -> bar 12 beat 0.5		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	bound as a tie
+brahms	1	0	9	0	Violin bar 8	slur beat 0.25 -> bar 8 beat 1.25	slur bar 8 beat 0.25 -> bar 8 beat 1.25	slur bar 8 beat 0 -> bar 8 beat 1.25	C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	page arc read at this note, not bound
+brahms	1	0	9	4	Violin bar 12	slur beat 1 -> bar 12 beat 2.5	slur bar 12 beat 1 -> bar 12 beat 2.5		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	bound as a tie
+brahms	1	1	8	1	Violin bar 16	seen arc beat 1.5 -> bar 16 beat 2	slur	seen arc bar 16 beat 1.5 -> bar 16 beat 2	C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
+brahms	1	1	9	1	Violin bar 16	seen arc beat 0 -> bar 16 beat 0.5	slur	seen arc bar 16 beat 0 -> bar 16 beat 0.5	C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
+brahms	1	1	9	1	Violin bar 16	seen arc beat 2.5 -> bar 17 beat 0	slur	seen arc bar 16 beat 2.5 -> bar 17 beat 0	C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
+brahms	1	0	11	0	Viola bar 8	slur beat 0 -> bar 8 beat 4 #2	slur bar 8 beat 0 -> bar 8 beat 4		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: arc bound otherwise	page_binding_different_pitch
+brahms	1	0	11	3	Viola bar 11	seen arc beat 2.5 -> bar 12 beat 0	slur	seen arc bar 11 beat 2.5 -> bar 12 beat 0	C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
+brahms	14	0	0	4	Flute bar 267	a2 #0	a2		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_ink
+brahms	14	0	3	0	Bassoon bar 263	beat 0 B3	B3		C06 head not written: other refusal / never boxed	N4 head never boxed	True	2	GATHER: never boxed	no box at its place
+brahms	14	0	3	0	Bassoon bar 263	beat 0 B3	0.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 B3
+brahms	14	0	3	0	Bassoon bar 263	beat 0 D4	D4		C06 head not written: other refusal / never boxed	N5 head boxed, refused or left open at ADJUDICATE	True	1	ADJUDICATE: left open	dot_seen_beside_a_plain_note
+brahms	14	0	3	0	Bassoon bar 263	beat 0 D4	0.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 D4
+brahms	14	0	3	0	Bassoon bar 263	staccato #0	staccato		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 B3
+brahms	14	0	8	8	Timpani bar 271	extra f #0	none	f	C12c dynamic written where none is printed	x C12c dynamic written where none is printed	True	0	ADJUDICATE: kept where nothing is printed	boxed dynamicF
+brahms	14	0	10	6	Violin bar 269	mf #0	mf		C12d dynamic not read / not written	x C12d dynamic not read / not written	True	0	ADJUDICATE: left open	boxed, the bar's dynamic read none: unspellable
+brahms	14	0	11	0	Viola bar 263	beat 0 D4	D4	D#4	C02b sign read as another sign	S2 sign found, its shape read wrong	True	0	ADJUDICATE: decided to another value	a sign bound here, read as #
+brahms	14	0	11	9	Viola bar 272	beat 0 Eb3	1 stroke		C16 slash (lane 2.623 open)	x C16 slash (lane 2.623 open)	True	0	GATHER: never boxed	no slash was claimed on its page (the binder saw none)
+brahms	14	0	13	6	Contrabass bar 269	extra f #0	none	f	C12c dynamic written where none is printed	x C12c dynamic written where none is printed	True	0	ADJUDICATE: kept where nothing is printed	boxed dynamicF
+brahms	14	1	0	0	Flute bar 273	rehearsal-H #0	rehearsal-H		C14 words	x C14 words	True	0	EXPORT: decided, not written	a word read, not written
+brahms	14	1	1	1	Oboe bar 274	beat 0 Db5	Db5	D5	C02c sign bound to another note / left open	S3 sign read, bound elsewhere or left open	True	0	ADJUDICATE: left open	sign box, owner left open: ambiguous_height
+brahms	14	1	3	3	Bassoon bar 276	beat 1.5 F#3	F#3	F3	C02a sign never read	S1 sign before the note never read	True	0	after GATHER: boxed, then lost (cannot tell where)	sign box, its height never read
+brahms	14	1	3	4	Bassoon bar 277	beat 0 D3	D3	Eb3	C01 head placed a step or more off	T bar time slid (EXPORT)	True	0	EXPORT: written at another beat or place	his note of another beat written here (the bar's time slid)
+brahms	14	1	3	4	Bassoon bar 277	beat 0 F#3	F#3	G3	C01 head placed a step or more off	T bar time slid (EXPORT)	True	0	EXPORT: written at another beat or place	his note of another beat written here (the bar's time slid)
+brahms	14	1	3	4	Bassoon bar 277	beat 1.5 Eb3	Eb3		C08b whole-bar rest written at a later beat	(hangs)	False	0	hangs on another loss	hangs on rest beat 1 rest
+brahms	14	1	3	4	Bassoon bar 277	beat 1.5 Eb3	1.5		C08b whole-bar rest written at a later beat	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Eb3
+brahms	14	1	3	4	Bassoon bar 277	beat 1.5 G3	G3		C08b whole-bar rest written at a later beat	(hangs)	False	0	hangs on another loss	hangs on rest beat 1 rest
+brahms	14	1	3	4	Bassoon bar 277	beat 1.5 G3	1.5		C08b whole-bar rest written at a later beat	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 G3
+brahms	14	1	3	4	Bassoon bar 277	beat 1 rest	a rest	F3+D3	C08b whole-bar rest written at a later beat	x C08b whole-bar rest written at a later beat	True	5	EXPORT: written at another beat or place	its rest box written at another beat
+brahms	14	1	3	4	Bassoon bar 277	beat 2.5 G3	none	G3	C07a extra note written	x C07a extra note written	True	0	ADJUDICATE: kept where nothing is printed	head box (detector) kept: notehead
+brahms	14	1	3	4	Bassoon bar 277	beat 2 Eb3	none	Eb3	C07a extra note written	x C07a extra note written	True	0	ADJUDICATE: kept where nothing is printed	head box (detector) kept: notehead
+brahms	14	1	3	4	Bassoon bar 277	beat 2 rest	none	rest	C07b extra rest written	x C07b extra rest written	True	0	ADJUDICATE: kept where nothing is printed	rest8th box (detector) kept: rest_class
+brahms	14	1	4	0	Horn bar 273	beat 0 G3	tied	not tied	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 G3
+brahms	14	1	4	1	Horn bar 274	beat 0 G3	G3	F3	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	2	ADJUDICATE: decided to another value	a step off; its box stands at his height; the box at his height: given to another staff
+brahms	14	1	4	1	Horn bar 274	beat 0 G3	tied		C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 G3
+brahms	14	1	4	1	Horn bar 274	beat 0 G4	tied	not tied	C10 tie not joined	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: arc bound otherwise	page_binding_same_pitch_adjacent
+brahms	14	1	7	4	Violin bar 277	beat 0 C6	C6	B5	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	0	ADJUDICATE: decided to another value	a step off; its box stands at his height; no other box at his height
+brahms	14	1	7	4	Violin bar 277	beat 1.5 Bb5	Bb5	B5	C02a sign never read	S1 sign before the note never read	True	2	GATHER: never boxed	no sign read before the note
+brahms	14	1	7	4	Violin bar 277	beat 1.5 Bb5	tied		C02a sign never read	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Bb5
+brahms	14	1	7	5	Violin bar 278	beat 0 Bb5	Bb5	B5	C02a sign never read	(hangs)	False	0	hangs on another loss	hangs on the tied-from note Violin bar 277 beat 1.5 Bb5 (its accidental is carried through a tie)
+brahms	14	1	8	0	Violin bar 273	beat 1.5 F5	tied	seen arc (kind open)	C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 F5
+brahms	14	1	8	0	Violin bar 273	unnamed dynamic	none	an unnamed dynamic	C12c dynamic written where none is printed	x C12c dynamic written where none is printed	True	0	ADJUDICATE: kept where nothing is printed	boxed dynamicP
+brahms	14	1	8	1	Violin bar 274	beat 0 F5	F5		C06 head not written: other refusal / never boxed	N5 head boxed, refused or left open at ADJUDICATE	True	2	ADJUDICATE: left open	dot_seen_beside_a_plain_note
+brahms	14	1	8	1	Violin bar 274	beat 0 F5	1.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 F5
+brahms	14	1	8	4	Violin bar 277	beat 1.5 Bb4	Bb4	B4	C02a sign never read	S1 sign before the note never read	True	1	GATHER: never boxed	no sign read before the note
+brahms	14	1	8	4	Violin bar 277	beat 1.5 Bb4	tied		C02a sign never read	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Bb4
+brahms	14	1	8	5	Violin bar 278	beat 0 Bb4	Bb4	B4	C02a sign never read	S1 sign before the note never read	True	0	GATHER: boxed as another kind	no sign read; its place boxed as a head (noteheadBlackInSpace)
+brahms	14	1	9	0	Viola bar 273	beat 1.5 D5	D5		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on rest beat 1 rest
+brahms	14	1	9	0	Viola bar 273	beat 1.5 D5	1.5		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 D5
+brahms	14	1	9	0	Viola bar 273	beat 1.5 B4	B4		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on rest beat 1 rest
+brahms	14	1	9	0	Viola bar 273	beat 1.5 B4	1.5		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 B4
+brahms	14	1	9	0	Viola bar 273	beat 1 rest	a rest	B4+D5	C08a rest lost or wrong	R1 rest not found or left open	True	9	ADJUDICATE: left open	in_the_header
+brahms	14	1	9	0	Viola bar 273	clef-alto #0	clef-alto		C17 clef (lane 2.624 landing)	x C17 clef (lane 2.624 landing)	True	0	GATHER: never boxed	no clef change read in its bar
+brahms	14	1	9	1	Viola bar 274	beat 1.5 C5	C5		C17 clef (lane 2.624 landing)	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab4
+brahms	14	1	9	1	Viola bar 274	beat 1.5 C5	1.5		C17 clef (lane 2.624 landing)	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab4
+brahms	14	1	9	1	Viola bar 274	beat 2.5 C5	none	C5	C17 clef (lane 2.624 landing)	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab4
+brahms	14	1	9	3	Viola bar 276	beat 1.5 F#4	F#4	F4	C02c sign bound to another note / left open	S3 sign read, bound elsewhere or left open	True	0	ADJUDICATE: left open	sign box, owner left open: ambiguous_height
+brahms	19	0	0	1	Flute bar 352	hairpin-dim #0	hairpin-dim		C15 hairpin	x C15 hairpin	True	0	GATHER: never boxed	no wedge read in his bar
+brahms	19	0	0	5	Flute bar 356	beat 1.5 B5	B5	C6	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	2	ADJUDICATE: decided to another value	a step off; its box stands at his height; no other box at his height
+brahms	19	0	0	5	Flute bar 356	beat 1.5 B5	tied		C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 B5
+brahms	19	0	0	6	Flute bar 357	beat 0 B5	B5	Bb5	C02a sign never read	S1 sign before the note never read	True	0	GATHER: boxed as another kind	no sign read; its place boxed as a head (noteheadBlackOnLine)
+brahms	19	0	0	7	Flute bar 358	a2 #0	a2		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_ink
+brahms	19	0	0	7	Flute bar 358	hairpin-dim #0	hairpin-dim		C15 hairpin	x C15 hairpin	True	0	GATHER: never boxed	no wedge read in his bar
+brahms	19	0	0	10	Flute bar 361	beat 0 Bb5	Bb5	Ab5	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	0	ADJUDICATE: decided to another value	a step off; its box stands at his height; no other box at his height
+brahms	19	0	1	1	Oboe bar 352	a2 #0	a2		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_reading
+brahms	19	0	1	4	Oboe bar 355	beat 1.5 Ab4	tied	not tied	C10 tie not joined	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	page arc read at this note, not bound
+brahms	19	0	1	7	Oboe bar 358	hairpin-dim #0	hairpin-dim		C15 hairpin	x C15 hairpin	True	0	ADJUDICATE: left open	the wedge anchoring left open: not_between_staves
+brahms	19	0	2	1	Clarinet bar 352	beat 1.5 Bb5	1.5	1	C04 note length	V1 an augmentation dot not used	True	0	ADJUDICATE: decided to another value	head_and_marks
+brahms	19	0	2	1	Clarinet bar 352	a2 #0	a2		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_reading
+brahms	19	0	2	1	Clarinet bar 352	hairpin-dim #0	hairpin-dim		C15 hairpin	x C15 hairpin	True	0	GATHER: never boxed	no wedge read in his bar
+brahms	19	0	3	1	Bassoon bar 352	beat 1.5 Ab4	Ab4	Ax4	C02b sign read as another sign	S2 sign found, its shape read wrong	True	1	ADJUDICATE: decided to another value	a sign bound here, read as ##
+brahms	19	0	3	1	Bassoon bar 352	a2 #0	a2		C02b sign read as another sign	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab4
+brahms	19	0	4	3	Contrabassoon bar 354	ff #0	ff	pp	C12b dynamic letters miscounted	x C12b dynamic letters miscounted	True	0	ADJUDICATE: decided to another value	the bar's dynamic read ["pp"] (read_once_from_the_page)
+brahms	19	0	4	10	Contrabassoon bar 361	beat 1.5 Fb4	tied	not tied	C10 tie not joined	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	page arc read at this note, not bound
+brahms	19	0	5	10	Horn bar 361	beat 1.5 E4	tied	not tied	C10 tie not joined	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	system_edge
+brahms	19	0	5	10	Horn bar 361	extra staccato #0	none	staccato	C13 staccato	x C13 staccato	True	0	ADJUDICATE: kept where nothing is printed	boxed articStaccatoBelow
+brahms	19	0	6	6	Horn bar 357	extra staccato #0	none	staccato	C13 staccato	x C13 staccato	True	0	ADJUDICATE: kept where nothing is printed	boxed articStaccatoBelow
+brahms	19	0	8	0	Timpani bar 351	beat 0 rest	a rest	Ab6	C08a rest lost or wrong	R1 rest not found or left open	True	0	after GATHER: boxed, then lost (cannot tell where)	the empty-bar search found rest ink, then lost
+brahms	19	0	8	0	Timpani bar 351	beat 1.5 F#6	none	F#6	C07a extra note written	x C07a extra note written	True	0	cannot tell from the saved record	the written note is not in the symbols file
+brahms	19	0	9	0	Violin bar 351	beat 0 Ab6	Ab6		C05 head not written: its ink taken by another mark	N3 the head's ink sits under another mark's box (or one box, two heads)	True	1	GATHER: its place inside another written note's box	one box, written as another note
+brahms	19	0	9	0	Violin bar 351	beat 0 Ab6	1.5		C05 head not written: its ink taken by another mark	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 Ab6
+brahms	19	0	9	0	Violin bar 351	beat 1.5 F#6	F#6		C06 head not written: other refusal / never boxed	N2 head given to the neighbouring staff	True	1	ADJUDICATE: given to another staff	owned_by_another_staff
+brahms	19	0	9	0	Violin bar 351	beat 1.5 F#6	1.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 F#6
+brahms	19	0	9	1	Violin bar 352	beat 0 G6	0.5	2	C04 note length	V2 length: fill, flag or beam read wrong / chosen by the bar	True	8	INFER: chosen	bar_fills_with_either
+brahms	19	0	9	1	Violin bar 352	beat 1.5 Ab6	Ab6		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 G6
+brahms	19	0	9	1	Violin bar 352	beat 1.5 Ab6	1.5		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 G6
+brahms	19	0	9	1	Violin bar 352	beat 0.5 rest	a rest		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 G6
+brahms	19	0	9	1	Violin bar 352	beat 1 rest	a rest		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 G6
+brahms	19	0	9	1	Violin bar 352	beat 3 Ab6	none	Ab6	C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 G6
+brahms	19	0	9	1	Violin bar 352	beat 2 rest	none	rest	C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 G6
+brahms	19	0	9	1	Violin bar 352	beat 2.5 rest	none	rest	C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 G6
+brahms	19	0	9	7	Violin bar 358	hairpin-dim #0	hairpin-dim		C15 hairpin	x C15 hairpin	True	0	GATHER: never boxed	no wedge read in his bar
+brahms	19	0	9	8	Violin bar 359	beat 0 E5	1	0.5	C04 note length	V2 length: fill, flag or beam read wrong / chosen by the bar	True	4	INFER: chosen	fewest_flags_seen
+brahms	19	0	9	8	Violin bar 359	beat 1.5 Bb5	Bb5		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 E5
+brahms	19	0	9	8	Violin bar 359	beat 1.5 Bb5	1.5		C04 note length	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Bb5
+brahms	19	0	9	8	Violin bar 359	beat 1 rest	a rest	Bb5	C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 E5
+brahms	19	0	9	8	Violin bar 359	beat 0.5 rest	none	rest	C07b extra rest written	x C07b extra rest written	True	0	ADJUDICATE: kept where nothing is printed	rest8th box (yolo_detector_view) kept: rest_class
+brahms	19	0	9	10	Violin bar 361	extra p #0	none	p	C12c dynamic written where none is printed	x C12c dynamic written where none is printed	True	0	ADJUDICATE: kept where nothing is printed	boxed dynamicM
+brahms	19	0	10	5	Violin bar 356	beat 1 Ab4	not tied	tied	C04 note length	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab4
+brahms	19	0	11	4	Viola bar 355	beat 1.5 D4	D4		C06 head not written: other refusal / never boxed	N5 head boxed, refused or left open at ADJUDICATE	True	1	ADJUDICATE: left open	dot_ink_no_box
+brahms	19	0	11	4	Viola bar 355	beat 1.5 D4	1.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 D4
+brahms	19	0	11	8	Viola bar 359	beat 1.5 Bb4	1.5	1	C04 note length	V1 an augmentation dot not used	True	0	ADJUDICATE: decided to another value	head_and_marks
+brahms	19	0	11	10	Viola bar 361	extra accent #0	none	accent	C13 accent	x C13 accent	True	0	cannot tell from the saved record	written where he has none; no detector class for a accent
+brahms	19	0	12	10	Cello bar 361	beat 1.5 Fb4	tied	not tied	C10 tie not joined	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	page arc read at this note, not bound
+brahms	19	0	12	10	Cello bar 361	accent #0	accent		C13 accent	x C13 accent	True	0	cannot tell from the saved record	no detector class for a accent
+brahms	19	0	13	10	Contrabass bar 361	beat 1.5 Fb4	tied	not tied	C10 tie not joined	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	decided slur
+brahms	19	1	1	3	Oboe bar 365	beat 0 E5	E5	Eb5	C02a sign never read	S1 sign before the note never read	True	0	GATHER: never boxed	no sign read before the note
+brahms	19	1	1	4	Oboe bar 366	beat 0 E5	E5	Eb5	C02b sign read as another sign	S2 sign found, its shape read wrong	True	0	ADJUDICATE: decided to another value	a sign bound here, read as b
+brahms	19	1	1	4	Oboe bar 366	beat 0 A5	A5	Ab5	C02c sign bound to another note / left open	S3 sign read, bound elsewhere or left open	True	0	ADJUDICATE: left open	sign box, owner left open: one_ink_absorbed
+brahms	19	1	2	2	Clarinet bar 364	piu-f #0	piu-f		C12d dynamic not read / not written	x C12d dynamic not read / not written	True	0	ADJUDICATE: left open	boxed, the bar's dynamic read none: unspellable
+brahms	19	1	2	3	Clarinet bar 365	beat 0 C#5	C#5		C06 head not written: other refusal / never boxed	N5 head boxed, refused or left open at ADJUDICATE	True	1	ADJUDICATE: refused	too_narrow
+brahms	19	1	2	3	Clarinet bar 365	beat 0 C#5	1.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 C#5
+brahms	19	1	3	0	Bassoon bar 362	beat 0 Cb4	Cb4	C4	C02c sign bound to another note / left open	S3 sign read, bound elsewhere or left open	True	0	ADJUDICATE: left open	sign box, owner left open: is_a_key_signature_marker
+brahms	19	1	4	2	Contrabassoon bar 364	beat 1.5 D4	D4	Db4	C02a sign never read	S1 sign before the note never read	True	1	after GATHER: boxed, then lost (cannot tell where)	sign box, its height never read
+brahms	19	1	4	2	Contrabassoon bar 364	piu-f #0	piu-f		C02a sign never read	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 D4
+brahms	19	1	5	0	Horn bar 362	extra staccato #0	none	staccato	C13 staccato	x C13 staccato	True	0	ADJUDICATE: kept where nothing is printed	boxed articStaccatoBelow
+brahms	19	1	5	1	Horn bar 363	extra staccato #0	none	staccato	C13 staccato	x C13 staccato	True	0	ADJUDICATE: kept where nothing is printed	boxed articStaccatoBelow
+brahms	19	1	5	2	Horn bar 364	piu-f #0	piu-f		C12d dynamic not read / not written	x C12d dynamic not read / not written	True	0	ADJUDICATE: refused	boxed, the bar's dynamic read none: owned_elsewhere
+brahms	19	1	5	2	Horn bar 364	a2 #0	a2		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_reading
+brahms	19	1	5	2	Horn bar 364	extra staccato #0	none	staccato	C13 staccato	x C13 staccato	True	0	ADJUDICATE: kept where nothing is printed	boxed articStaccatoBelow
+brahms	19	1	6	5	Horn bar 367	3 #0	3		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_ink
+brahms	19	1	8	1	Violin bar 363	beat 0 Db5	Db5	D#5	C02b sign read as another sign	S2 sign found, its shape read wrong	True	0	ADJUDICATE: decided to another value	a sign bound here, read as #
+brahms	19	1	8	2	Violin bar 364	piu-f #0	piu-f		C12d dynamic not read / not written	x C12d dynamic not read / not written	True	0	ADJUDICATE: left open	boxed, the bar's dynamic read none: unspellable
+brahms	19	1	9	0	Violin bar 362	beat 0 Cb5	Cb5	C5	C02c sign bound to another note / left open	S3 sign read, bound elsewhere or left open	True	0	ADJUDICATE: decided to another value	a sign box within a step, bound to another note
+brahms	19	1	9	2	Violin bar 364	piu-f #0	piu-f		C12d dynamic not read / not written	x C12d dynamic not read / not written	True	0	ADJUDICATE: left open	boxed, the bar's dynamic read none: unspellable
+brahms	19	1	10	2	Viola bar 364	extra p #0	none	p	C12c dynamic written where none is printed	x C12c dynamic written where none is printed	True	0	ADJUDICATE: kept where nothing is printed	boxed dynamicF
+brahms	19	1	11	2	Cello bar 364	piu-f #0	piu-f	f	C12b dynamic letters miscounted	x C12b dynamic letters miscounted	True	0	ADJUDICATE: decided to another value	the bar's dynamic read ["f"] (spelled)
+brahms	19	1	11	2	Cello bar 364	extra piuf #0	none	piuf	C14 words	x C14 words	True	0	ADJUDICATE: kept where nothing is printed	read 'piuf' (dynamic)
+brahms	19	1	11	3	Cello bar 365	extra p #0	none	p	C12c dynamic written where none is printed	x C12c dynamic written where none is printed	True	0	ADJUDICATE: kept where nothing is printed	boxed dynamicP
+brahms	19	0	0	5	Flute bar 356	extra slur beat 1.5 -> bar 357 beat 0	none	slur bar 356 beat 1.5 -> bar 357 beat 0	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 B5
+brahms	14	0	3	9	Bassoon bar 272	slur beat 1.5 -> bar 273 beat 0	slur bar 272 beat 1.5 -> bar 273 beat 0		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	decided tie
+brahms	14	1	3	4	Bassoon bar 277	slur beat 1.5 -> bar 279 beat 0	slur bar 277 beat 1.5 -> bar 279 beat 0	slur bar 277 beat 2.5 -> bar 279 beat 0	C08b whole-bar rest written at a later beat	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Eb3
+brahms	19	0	4	10	Contrabassoon bar 361	slur beat 1.5 -> bar 362 beat 1	slur bar 361 beat 1.5 -> bar 362 beat 1	seen arc bar 362 beat 0 -> bar 362 beat 1	C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	decided tie
+brahms	19	0	5	10	Horn bar 361	slur beat 1.5 -> bar 362 beat 1	slur bar 361 beat 1.5 -> bar 362 beat 1		C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	system_edge
+brahms	19	1	5	2	Horn bar 364	slur beat 1.5 -> bar 365 beat 1	slur bar 364 beat 1.5 -> bar 365 beat 1	seen arc bar 365 beat 0 -> bar 365 beat 1	C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	bound as a tie
+brahms	19	1	5	1	Horn bar 363	extra slur beat 1.5 -> bar 364 beat 1	none	slur bar 363 beat 1.5 -> bar 364 beat 1	C11 slur not joined / bound otherwise	A5 curve written where he has none	True	0	ADJUDICATE: kept where nothing is printed	page_binding_same_pitch_adjacent
+brahms	19	0	6	3	Horn bar 354	slur beat 1.5 -> bar 355 beat 1	slur bar 354 beat 1.5 -> bar 355 beat 1		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	bound as a tie
+brahms	19	0	6	4	Horn bar 355	slur beat 1.5 -> bar 356 beat 1	slur bar 355 beat 1.5 -> bar 356 beat 1		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	bound as a tie
+brahms	14	1	5	4	Horn bar 277	seen arc beat 1.5 -> bar 278 beat 0	slur	seen arc bar 277 beat 1.5 -> bar 278 beat 0	C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
+brahms	19	0	9	1	Violin bar 352	slur beat 1.5 -> bar 353 beat 0	slur bar 352 beat 1.5 -> bar 353 beat 0		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 G6
+brahms	19	0	9	8	Violin bar 359	slur beat 1.5 -> bar 360 beat 0	slur bar 359 beat 1.5 -> bar 360 beat 0	slur bar 359 beat 1 -> bar 360 beat 0	C04 note length	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Bb5
+brahms	19	1	8	2	Violin bar 364	slur beat 1.5 -> bar 365 beat 1	slur bar 364 beat 1.5 -> bar 365 beat 1		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	bound as a tie
+brahms	19	1	8	3	Violin bar 365	slur beat 1.5 -> bar 366 beat 1	slur bar 365 beat 1.5 -> bar 366 beat 1		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	bound as a tie
+brahms	19	1	8	4	Violin bar 366	slur beat 1.5 -> bar 367 beat 1	slur bar 366 beat 1.5 -> bar 367 beat 1		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	bound as a tie
+brahms	14	1	8	0	Violin bar 273	seen arc beat 1.5 -> bar 274 beat 1.5	slur	seen arc bar 273 beat 1.5 -> bar 274 beat 1.5	C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
+brahms	14	1	9	0	Viola bar 273	slur beat 1.5 -> bar 275 beat 0	slur bar 273 beat 1.5 -> bar 275 beat 0	slur bar 273 beat 1 -> bar 275 beat 0	C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 B4
+brahms	14	1	9	0	Viola bar 273	slur beat 1.5 -> bar 275 beat 0 #2	slur bar 273 beat 1.5 -> bar 275 beat 0	slur bar 273 beat 1 -> bar 275 beat 0	C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 B4
+brahms	19	0	12	10	Cello bar 361	slur beat 1.5 -> bar 362 beat 1	slur bar 361 beat 1.5 -> bar 362 beat 1	seen arc bar 362 beat 0 -> bar 362 beat 1	C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	decided tie
+brahms	19	1	11	2	Cello bar 364	extra slur beat 0 -> bar 364 beat 1	none	slur bar 364 beat 0 -> bar 364 beat 1	C11 slur not joined / bound otherwise	A5 curve written where he has none	True	0	ADJUDICATE: kept where nothing is printed	page_binding_same_pitch_adjacent
+brahms	19	0	13	10	Contrabass bar 361	slur beat 1.5 -> bar 362 beat 1	slur bar 361 beat 1.5 -> bar 362 beat 1	seen arc bar 362 beat 0 -> bar 362 beat 1	C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	page arc read at this note, not bound
+brahms	19	0	13	9	Contrabass bar 360	seen arc beat 1.5 -> bar 361 beat 0	slur	seen arc bar 360 beat 1.5 -> bar 361 beat 0	C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
+litolff-fullsize	1	0	0	1	Flutes bar 18	beat 1 G6	G6	F6	C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on rest beat 0 rest
+litolff-fullsize	1	0	0	1	Flutes bar 18	beat 1.5 D6	D6		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on rest beat 0 rest
+litolff-fullsize	1	0	0	1	Flutes bar 18	beat 1.5 D6	0.5		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 D6
+litolff-fullsize	1	0	0	1	Flutes bar 18	beat 1.5 F6	F6		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on rest beat 0 rest
+litolff-fullsize	1	0	0	1	Flutes bar 18	beat 1.5 F6	0.5		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 F6
+litolff-fullsize	1	0	0	1	Flutes bar 18	beat 0 rest	a rest	G6+D6	C08a rest lost or wrong	R1 rest not found or left open	True	5	ADJUDICATE: left open	no_ink_under_box
+litolff-fullsize	1	0	0	7	Flutes bar 24	fermata #0	fermata		C13 fermata	x C13 fermata	True	0	EXPORT: decided, not written	fermata_owner decided (contains_the_mark), not written
+litolff-fullsize	1	0	6	4	Timpani bar 21	extra fermata #1	none	fermata	C13 fermata	x C13 fermata	True	0	ADJUDICATE: kept where nothing is printed	boxed fermataAbove
+litolff-fullsize	1	0	7	8	Violin I bar 25	beat 0.5 Ab4	Ab4	A#4	C02c sign bound to another note / left open	S3 sign read, bound elsewhere or left open	True	1	ADJUDICATE: decided to another value	a sign box within a step, bound to another note
+litolff-fullsize	1	0	7	8	Violin I bar 25	beat 1 Ab4	Ab4	A#4	C02c sign bound to another note / left open	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0.5 Ab4
+litolff-fullsize	1	0	7	8	Violin I bar 25	beat 1.5 Ab4	Ab4		C05 head not written: its ink taken by another mark	N3 the head's ink sits under another mark's box (or one box, two heads)	True	1	GATHER: boxed as another kind	boxed as accidentalSharp
+litolff-fullsize	1	0	7	8	Violin I bar 25	beat 1.5 Ab4	0.5		C05 head not written: its ink taken by another mark	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab4
+litolff-fullsize	1	0	7	8	Violin I bar 25	beat 0 rest	a rest	A#4	C08a rest lost or wrong	R1 rest not found or left open	True	0	ADJUDICATE: left open	claimed_by_another_class
+litolff-fullsize	1	0	10	1	Cello & Bass bar 18	beat 0 rest	a rest		C08a rest lost or wrong	R1 rest not found or left open	True	0	GATHER: never boxed	no rest box; the empty-bar search found none
+litolff-fullsize	1	1	0	5	Flutes bar 39	sf #0	sf	f	C12a sf: the s not read	x C12a sf: the s not read	True	0	ADJUDICATE: decided to another value	the bar's dynamic read ["f"] (spelled)
+litolff-fullsize	1	1	0	7	Flutes bar 41	sf #0	sf	f	C12a sf: the s not read	x C12a sf: the s not read	True	0	ADJUDICATE: decided to another value	the bar's dynamic read ["f"] (spelled)
+litolff-fullsize	1	1	0	11	Flutes bar 45	beat 0 C6	tied	seen arc (kind open)	C10 tie not joined	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	decided slur
+litolff-fullsize	1	1	0	11	Flutes bar 45	beat 0 Eb6	tied	not tied	C10 tie not joined	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	step_conflict
+litolff-fullsize	1	1	0	12	Flutes bar 46	beat 0 Eb6	tied	seen arc (kind open)	C10 tie not joined	A2 curve bound to notes, written as the other kind or on other notes	True	0	ADJUDICATE: decided to another value	decided slur
+litolff-fullsize	1	1	3	3	Bassoons bar 37	beat 1 rest	a rest		C08a rest lost or wrong	R1 rest not found or left open	True	0	GATHER: never boxed	no rest box; the empty-bar search found none
+litolff-fullsize	1	1	5	10	Trumpets bar 44	beat 0 C4	1	2	C04 note length	V2 length: fill, flag or beam read wrong / chosen by the bar	True	1	EVALUATE: changed by a rule	stem_value_follows
+litolff-fullsize	1	1	5	10	Trumpets bar 44	beat 0 C5	1	2	C04 note length	V2 length: fill, flag or beam read wrong / chosen by the bar	True	0	ADJUDICATE: decided to another value	head_and_marks
+litolff-fullsize	1	1	5	10	Trumpets bar 44	beat 1 rest	a rest		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 C4
+litolff-fullsize	1	1	5	10	Trumpets bar 44	beat 2 rest	none	rest	C07b extra rest written	x C07b extra rest written	True	0	ADJUDICATE: kept where nothing is printed	restQuarter box (detector) kept: rest_class
+litolff-fullsize	1	1	5	14	Trumpets bar 48	beat 0 G3	G3	F3	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	0	ADJUDICATE: decided to another value	a step off; its box stands at our height; the box at his height: given to another staff
+litolff-fullsize	3	0	1	11	Oboe bar 94	beat 0 Ab5	tied	not tied	C10 tie not joined	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	end_unbound
+litolff-fullsize	3	0	6	11	Violin bar 94	ff #0	ff	fff	C12b dynamic letters miscounted	x C12b dynamic letters miscounted	True	0	ADJUDICATE: decided to another value	the bar's dynamic read ["fff"] (spelled)
+litolff-fullsize	3	0	6	12	Violin bar 95	beat 1 Bb5	Bb5	Ab5	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	0	ADJUDICATE: decided to another value	a step off; its box stands at our height; the box at his height: given to another staff
+litolff-fullsize	3	0	6	12	Violin bar 95	beat 1.5 Ab5	Ab5		C06 head not written: other refusal / never boxed	N2 head given to the neighbouring staff	True	2	ADJUDICATE: given to another staff	owned_by_another_staff
+litolff-fullsize	3	0	6	12	Violin bar 95	beat 1.5 Ab5	0.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab5
+litolff-fullsize	3	0	6	12	Violin bar 95	staccato #2	staccato		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Ab5
+litolff-fullsize	3	0	8	0	Viola bar 83	extra vcl #0	none	vcl	C14 words	x C14 words	True	0	ADJUDICATE: kept where nothing is printed	read 'Vcl.' (part)
+litolff-fullsize	3	0	9	0	Cello bar 83	vcl #0	vcl		C14 words	x C14 words	True	0	GATHER: never boxed	the text reader read nothing there: no_ink
+litolff-fullsize	3	0	9	0	Cello bar 83	extra clef-tenor #0	none	clef-tenor	C17 clef (lane 2.624 landing)	x C17 clef (lane 2.624 landing)	True	0	ADJUDICATE: kept where nothing is printed	boxed clefCTenor
+litolff-fullsize	3	0	9	11	Cello bar 94	beat 0 D4	tied	not tied	C10 tie not joined	A3 curve never traced	True	0	GATHER: never boxed	no arc run or box from this note
+litolff-fullsize	3	1	0	11	Flute bar 109	beat 1 Bb5	Bb5		C05 head not written: its ink taken by another mark	N3 the head's ink sits under another mark's box (or one box, two heads)	True	1	GATHER: boxed as another kind	boxed as fermataAbove
+litolff-fullsize	3	1	0	11	Flute bar 109	beat 1 Bb5	1		C05 head not written: its ink taken by another mark	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1 Bb5
+litolff-fullsize	3	1	0	11	Flute bar 109	extra fermata #0	none	fermata	C13 fermata	x C13 fermata	True	0	ADJUDICATE: kept where nothing is printed	boxed fermataAbove
+litolff-fullsize	3	1	1	4	Oboe bar 102	beat 0 F5	F5		C05 head not written: its ink taken by another mark	N3 the head's ink sits under another mark's box (or one box, two heads)	True	2	GATHER: its place inside another written note's box	one box, written as another note
+litolff-fullsize	3	1	1	4	Oboe bar 102	beat 0 F5	2		C05 head not written: its ink taken by another mark	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 F5
+litolff-fullsize	3	1	1	4	Oboe bar 102	beat 0 F5	tied		C05 head not written: its ink taken by another mark	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 F5
+litolff-fullsize	3	1	1	4	Oboe bar 102	beat 0 Ab5	Ab5	G5	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	3	ADJUDICATE: decided to another value	a step off; its box stands at our height; no other box at his height
+litolff-fullsize	3	1	1	4	Oboe bar 102	beat 0 Ab5	tied		C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 Ab5
+litolff-fullsize	3	1	1	13	Oboe bar 111	beat 0 Eb5	Eb5	Bb5	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	0	ADJUDICATE: decided to another value	two or more steps off; its box stands at our height; no other box at his height
+litolff-fullsize	3	1	1	13	Oboe bar 111	beat 1.5 Bb5	Bb5		C06 head not written: other refusal / never boxed	N2 head given to the neighbouring staff	True	1	ADJUDICATE: given to another staff	owned_by_another_staff
+litolff-fullsize	3	1	1	13	Oboe bar 111	beat 1.5 Bb5	0.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Bb5
+litolff-fullsize	3	1	2	4	Clarinet bar 102	ff #0	ff	fff	C12b dynamic letters miscounted	x C12b dynamic letters miscounted	True	0	ADJUDICATE: decided to another value	the bar's dynamic read ["fff"] (spelled)
+litolff-fullsize	3	1	3	4	Bassoon bar 102	beat 0 Ab4	Ab4		C05 head not written: its ink taken by another mark	N3 the head's ink sits under another mark's box (or one box, two heads)	True	3	GATHER: boxed as another kind	boxed as dynamicF
+litolff-fullsize	3	1	3	4	Bassoon bar 102	beat 0 Ab4	2		C05 head not written: its ink taken by another mark	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 Ab4
+litolff-fullsize	3	1	3	4	Bassoon bar 102	beat 0 Ab4	tied		C05 head not written: its ink taken by another mark	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 Ab4
+litolff-fullsize	3	1	3	12	Bassoon bar 110	beat 0 Eb3	Eb3		C06 head not written: other refusal / never boxed	N4 head never boxed	True	1	GATHER: never boxed	no box at its place
+litolff-fullsize	3	1	3	12	Bassoon bar 110	beat 0 Eb3	0.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 Eb3
+litolff-fullsize	3	1	3	13	Bassoon bar 111	beat 0 Eb4	Eb4	Ab3	C17 clef (lane 2.624 landing)	x C17 clef (lane 2.624 landing)	True	0	ADJUDICATE: decided to another value	two or more steps off; its box stands at our height; no other box at his height
+litolff-fullsize	3	1	3	13	Bassoon bar 111	clef-bass #0	clef-bass		C17 clef (lane 2.624 landing)	x C17 clef (lane 2.624 landing)	True	0	GATHER: never boxed	no clef change read in its bar
+litolff-fullsize	3	1	4	13	Horn bar 111	beat 1.5 G4	G4		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on rest beat 0 rest
+litolff-fullsize	3	1	4	13	Horn bar 111	beat 1.5 G4	0.5		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 G4
+litolff-fullsize	3	1	4	13	Horn bar 111	beat 1.5 G5	G5		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on rest beat 0 rest
+litolff-fullsize	3	1	4	13	Horn bar 111	beat 1.5 G5	0.5		C08a rest lost or wrong	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 G5
+litolff-fullsize	3	1	4	13	Horn bar 111	beat 0 rest	a rest	G5+G4	C08a rest lost or wrong	R1 rest not found or left open	True	4	GATHER: never boxed	no rest box; the empty-bar search found none
+litolff-fullsize	3	1	5	0	Trumpet bar 98	f #0	f	fp	C12b dynamic letters miscounted	x C12b dynamic letters miscounted	True	0	ADJUDICATE: decided to another value	the bar's dynamic read ["fp"] (read_once_from_the_page)
+litolff-fullsize	3	1	5	4	Trumpet bar 102	beat 0 F5	tied	not tied	C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 F5
+litolff-fullsize	3	1	5	5	Trumpet bar 103	beat 0 F5	F5		C06 head not written: other refusal / never boxed	N5 head boxed, refused or left open at ADJUDICATE	True	2	ADJUDICATE: refused	head_cut_piece
+litolff-fullsize	3	1	5	5	Trumpet bar 103	beat 0 F5	2		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 F5
+litolff-fullsize	3	1	7	4	Violin bar 102	beat 0.5 G4	none	G4	C07a extra note written	x C07a extra note written	True	0	ADJUDICATE: kept where nothing is printed	head box (detector) kept: claim_narrowed:word
+litolff-fullsize	3	1	8	5	Violin bar 103	staccato #0	staccato		C13 staccato	x C13 staccato	True	0	ADJUDICATE: left open	dot_role left open: ink_of_a_read_staccato
+litolff-fullsize	9	0	0	10	Flute bar 284	sf #0	sf		C12a sf: the s not read	x C12a sf: the s not read	True	0	ADJUDICATE: left open	boxed, the bar's dynamic read none: unspellable
+litolff-fullsize	9	0	1	9	Oboe bar 283	beat 0 E5	E5	Eb5	C02b sign read as another sign	S2 sign found, its shape read wrong	True	0	ADJUDICATE: decided to another value	a sign bound here, read as b
+litolff-fullsize	9	0	2	9	Clarinet bar 283	beat 0 F#4	F#4	Fb4	C02b sign read as another sign	S2 sign found, its shape read wrong	True	0	ADJUDICATE: decided to another value	a sign bound here, read as b
+litolff-fullsize	9	0	3	5	Bassoon bar 279	beat 0 F4	1	2	C04 note length	V2 length: fill, flag or beam read wrong / chosen by the bar	True	0	EVALUATE: changed by a rule	stem_value_follows
+litolff-fullsize	9	0	3	5	Bassoon bar 279	beat 0 Ab4	1	2	C04 note length	V2 length: fill, flag or beam read wrong / chosen by the bar	True	1	EVALUATE: changed by a rule	stem_value_follows
+litolff-fullsize	9	0	3	5	Bassoon bar 279	beat 1 rest	a rest		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 Ab4
+litolff-fullsize	9	0	3	5	Bassoon bar 279	beat 2 rest	none	rest	C07b extra rest written	x C07b extra rest written	True	0	ADJUDICATE: kept where nothing is printed	restQuarter box (detector) kept: rest_class
+litolff-fullsize	9	0	10	5	Cello bar 279	beat 0 C3	1 stroke		C16 slash (lane 2.623 open)	x C16 slash (lane 2.623 open)	True	0	GATHER: never boxed	no slash claimed on a stem of his bar
+litolff-fullsize	9	0	10	7	Cello bar 281	beat 0 C3	1 stroke		C16 slash (lane 2.623 open)	x C16 slash (lane 2.623 open)	True	0	GATHER: never boxed	no slash claimed on a stem of his bar
+litolff-fullsize	9	0	10	9	Cello bar 283	beat 0 C3	not tied	tied	C10 tie not joined	A3 curve never traced	True	0	GATHER: never boxed	no arc run or box from this note
+litolff-fullsize	9	1	0	6	Flute bar 294	beat 0 D6	tied	not tied	C10 tie not joined	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	end_unbound
+litolff-fullsize	9	1	1	9	Oboe bar 297	beat 0 F#5	tied	not tied	C02d accidental not carried through a tie	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 F#5
+litolff-fullsize	9	1	1	10	Oboe bar 298	beat 0 F#5	F#5	F5	C02d accidental not carried through a tie	x C02d accidental not carried through a tie	True	3	EXPORT: accidental not carried across a tie	accidental carried by a tie, not carried in our file
+litolff-fullsize	9	1	1	10	Oboe bar 298	beat 0 F#5	tied		C02d accidental not carried through a tie	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 F#5
+litolff-fullsize	9	1	1	10	Oboe bar 298	beat 0 Eb5	none	Eb5	C07a extra note written	x C07a extra note written	True	1	ADJUDICATE: kept where nothing is printed	head box (detector) kept: notehead
+litolff-fullsize	9	1	1	11	Oboe bar 299	beat 0 F#5	F#5	F5	C02d accidental not carried through a tie	(hangs)	False	0	hangs on another loss	hangs on the tied-from note Oboe bar 298 beat 0 F#5 (its accidental is carried through a tie)
+litolff-fullsize	9	1	3	9	Bassoon bar 297	beat 0 C4	tied	not tied	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 C4
+litolff-fullsize	9	1	3	9	Bassoon bar 297	beat 0 Eb4	tied	not tied	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 Eb4
+litolff-fullsize	9	1	3	10	Bassoon bar 298	beat 0 C4	C4	F4	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	4	ADJUDICATE: decided to another value	two or more steps off; its box stands at our height; the box at his height: refused
+litolff-fullsize	9	1	3	10	Bassoon bar 298	beat 0 C4	tied		C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 C4
+litolff-fullsize	9	1	3	10	Bassoon bar 298	beat 0 Eb4	Eb4	D4	C01 head placed a step or more off	N1 head boxed, its step read wrong (restate_pitch)	True	2	ADJUDICATE: decided to another value	a step off; its box stands at our height; no other box at his height
+litolff-fullsize	9	1	3	10	Bassoon bar 298	beat 0 Eb4	tied		C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 Eb4
+litolff-fullsize	9	1	9	6	Viola bar 294	beat 0 F3	F3		C06 head not written: other refusal / never boxed	N5 head boxed, refused or left open at ADJUDICATE	True	2	ADJUDICATE: left open	stem_end_ink_only
+litolff-fullsize	9	1	9	6	Viola bar 294	beat 0 F3	2		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 F3
+litolff-fullsize	9	1	9	6	Viola bar 294	beat 0 F3	slash		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 F3
+litolff-fullsize	9	1	9	7	Viola bar 295	beat 1.5 C3	C3		C06 head not written: other refusal / never boxed	N2 head given to the neighbouring staff	True	1	ADJUDICATE: given to another staff	owned_by_another_staff
+litolff-fullsize	9	1	9	7	Viola bar 295	beat 1.5 C3	0.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 C3
+litolff-fullsize	9	1	9	7	Viola bar 295	beat 1.5 Eb3	Eb3		C06 head not written: other refusal / never boxed	N4 head never boxed	True	1	GATHER: never boxed	no box at its place
+litolff-fullsize	9	1	9	7	Viola bar 295	beat 1.5 Eb3	0.5		C06 head not written: other refusal / never boxed	(hangs)	False	0	hangs on another loss	hangs on pitch beat 1.5 Eb3
+litolff-fullsize	9	1	9	8	Viola bar 296	beat 0 Eb3	0.5	1	C04 note length	V2 length: fill, flag or beam read wrong / chosen by the bar	True	3	ADJUDICATE: decided to another value	head_and_marks
+litolff-fullsize	9	1	9	8	Viola bar 296	beat 0 A3	0.5	1	C04 note length	V2 length: fill, flag or beam read wrong / chosen by the bar	True	0	ADJUDICATE: decided to another value	head_and_marks
+litolff-fullsize	9	1	9	8	Viola bar 296	beat 0.5 Eb5	Eb5		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 Eb3
+litolff-fullsize	9	1	9	8	Viola bar 296	beat 0.5 Eb5	0.5		C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 Eb3
+litolff-fullsize	9	1	9	8	Viola bar 296	beat 2 Eb5	none	Eb5	C04 note length	(hangs)	False	0	hangs on another loss	hangs on value beat 0 Eb3
+litolff-fullsize	1	1	0	11	Flutes bar 45	seen arc beat 0 -> bar 46 beat 0	tie	seen arc bar 45 beat 0 -> bar 46 beat 0	C10 tie not joined	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
+litolff-fullsize	1	1	0	12	Flutes bar 46	seen arc beat 0 -> bar 47 beat 0	tie	seen arc bar 46 beat 0 -> bar 47 beat 0	C10 tie not joined	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
+litolff-fullsize	3	1	9	10	Viola bar 108	slur beat 0 -> bar 108 beat 0.5	slur bar 108 beat 0 -> bar 108 beat 0.5		C11 slur not joined / bound otherwise	A2 curve bound to notes, written as the other kind or on other notes	True	0	cannot tell from the saved record	arc box with no page run; no page arc read at this note
+litolff-fullsize	3	0	8	7	Viola bar 90	seen arc beat 0.5 -> bar 93 beat 1.5	none	seen arc bar 90 beat 0.5 -> bar 93 beat 1.5	C11 slur not joined / bound otherwise	A4 curve drawn (blue) that he does not have	True	0	cannot tell from the saved record	the slur's ends are not named
+litolff-fullsize	3	1	1	4	Oboe bar 102	extra slur beat 0 -> bar 103 beat 0	none	slur bar 102 beat 0 -> bar 103 beat 0	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 Ab5
+litolff-fullsize	3	1	1	4	Oboe bar 102	extra slur beat 0 -> bar 103 beat 0 #2	none	slur bar 102 beat 0 -> bar 103 beat 0	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 Ab5
+litolff-fullsize	9	1	1	10	Oboe bar 298	extra slur beat 0 -> bar 299 beat 0	none	slur bar 298 beat 0 -> bar 299 beat 0	C07a extra note written	(hangs)	False	0	hangs on another loss	hangs on extra beat 0 Eb5
+litolff-fullsize	3	1	2	5	Clarinet bar 103	seen arc beat 0 -> bar 103 beat 1	none	seen arc bar 103 beat 0 -> bar 103 beat 1	C11 slur not joined / bound otherwise	A4 curve drawn (blue) that he does not have	True	0	cannot tell from the saved record	the slur's ends are not named
+litolff-fullsize	3	1	3	4	Bassoon bar 102	extra slur beat 0 -> bar 103 beat 0	none	slur bar 102 beat 0 -> bar 103 beat 0	C05 head not written: its ink taken by another mark	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 Ab4
+litolff-fullsize	9	1	3	9	Bassoon bar 297	extra slur beat 0 -> bar 298 beat 0	none	slur bar 297 beat 0 -> bar 298 beat 0	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 C4
+litolff-fullsize	9	1	3	10	Bassoon bar 298	extra slur beat 0 -> bar 299 beat 0	none	slur bar 298 beat 0 -> bar 299 beat 0	C01 head placed a step or more off	(hangs)	False	0	hangs on another loss	hangs on pitch beat 0 C4
+litolff-fullsize	3	1	7	1	Violin bar 99	slur beat 0 -> bar 99 beat 0.5	slur bar 99 beat 0 -> bar 99 beat 0.5		C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	ADJUDICATE: arc binding left open	page arc read at this note, not bound
+litolff-fullsize	3	1	7	5	Violin bar 103	seen arc beat 0 -> bar 103 beat 1	none	seen arc bar 103 beat 0 -> bar 103 beat 1	C11 slur not joined / bound otherwise	A4 curve drawn (blue) that he does not have	True	0	cannot tell from the saved record	the slur's ends are not named
+litolff-fullsize	3	1	8	3	Violin bar 101	slur beat 0.5 -> bar 102 beat 1.5	slur bar 101 beat 0.5 -> bar 102 beat 1.5		C11 slur not joined / bound otherwise	A3 curve never traced	True	0	GATHER: never boxed	no arc run or box from this note
+litolff-fullsize	9	0	8	5	Violin bar 279	seen arc beat 1.5 -> bar 281 beat 0	none	seen arc bar 279 beat 1.5 -> bar 281 beat 0	C11 slur not joined / bound otherwise	A4 curve drawn (blue) that he does not have	True	0	cannot tell from the saved record	the slur's ends are not named
+litolff-fullsize	3	0	9	5	Cello bar 88	slur beat 0 -> bar 89 beat 1	slur bar 88 beat 0 -> bar 89 beat 1	seen arc bar 88 beat 0 -> bar 89 beat 1	C11 slur not joined / bound otherwise	A1 curve seen, not bound to its two notes	True	0	cannot tell from the saved record	the slur's ends are not named
