@@ -1,5 +1,7 @@
 # Lane 2.751, finishing round (2026-12-31): checkpoint before a computer restart
 
+**Superseded the same day: the replay and the unset check are done; see the end of `FINDINGS.md`. The list below is history.**
+
 Branch `lane-2.751-sign-at-its-notes-height` (main merged in). STAGED path. Switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF.
 
 ## Done

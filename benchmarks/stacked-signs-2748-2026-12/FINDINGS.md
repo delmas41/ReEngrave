@@ -146,3 +146,56 @@ On Brahms p25 `adjudicate_notehead_is_not_a_notehead` (`claimed_by:accidental`, 
 - All cut-offs come from these two editions.
 - A page this rule has never been tuned near, from a third publisher, was not tried.
 - A tie or arc settled before the second-turn choice is not settled again.
+
+---
+
+# LANE 2.751, finishing round (2026-12-31): tie carry, a save bug, unset check
+
+STAGED path. Switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, still built OFF. Case book: no -- nothing new is read from the page.
+
+**Cause.** A tie carried a sign to the next note but not the doubt about it: EXPORT `_record_tie_spans` copied the blue across only for the 2.614
+half-note guess. **Lesson.** A value that moves in EXPORT must take its flag with it; the reader that guessed cannot see where the value goes next.
+
+## Built
+
+- Behind the switch, `export._carry_the_sign_guess`: a note that takes its sign across a written tie from a guessed note is blue too, pitch
+  unchanged (read in code: it only adds the flag). It also covers sign guesses the switch did not make (2.669, 2.711 in INFER), switch ON only.
+- No switch (bug on main), commit `fb17a0308`: Brahms p25 could not save its record (a Subject stored where its text belongs).
+
+## Unset
+
+Byte-identical MusicXML and LilyPond, lane against `origin/main`, decided again from the same saved gather: Litolff p10-11, Brahms p18-19 and
+Brahms p24-25. On p24-25 main cannot save the record at all; the check turned that one Subject into text before writing. This also covers
+`fb17a0308` alone. The listed registry, flag and sign tests: 232 passed, 4 skipped, unset (and 232 ON before the restart). `staged.check` 255
+open on and unset (measured before the restart).
+
+## The open case (not built) -- for Sean
+
+Where the tied note already has the same pitch, nothing is carried, so it stays plain even though the first note's sign is a guess.
+Example, Brahms p19, first flute staff: the dotted-quarter chord A-flat and C with a natural before it, tied over the barline. The first A is blue
+("A-flat, or is that natural its own?"); the A it is tied to is black. Looking at the print, the natural belongs to the C (our look, not Sean's).
+Question for him: should a note tied to a blue note be blue too, even when the doubt changes nothing written there?
+Also not carried with the switch unset (main): a sign guess from INFER or a narrowed sign, across a tie (read in code; Litolff p4 shows a chain
+of three tied E notes plain on main and blue ON).
+
+## Replay of the answered pages, switch on against off (2026-12-31)
+
+Saved gathers only, no page read of the night kind; the post-pass reader and later stages ran again (`proof: false`). The ON files were made on the
+merged tree; the OFF files are the lane's own of 12-30, not made again. Brahms p19 is the file made before the restart.
+
+Pages 1, 4-5, 8, 14, 19, 25 (Brahms) and 1-3, 5, 7-9 (Litolff full-size). `bar_truth`, moved items only:
+
+- Brahms: pitch wrong to right 12, natural wrong to right 3, ties unwritten to right 1, extra wrong to right 1 and right to wrong 1.
+- Litolff: pitch wrong to right 12, slashes unwritten to right 1.
+- **Right to wrong: 0 but the known Brahms p14 Viola 276** (the note was already half a beat early; it is now a blue F sharp, as printed).
+- Judged tiles: the same OFF and ON in every group.
+
+Against the lane's 12-30 ON files, after leaving out evidence row ids: Litolff 1-3 and Brahms 1 identical. New blue from the tie carry: Litolff
+p4 3 notes, p7 1; Brahms p3 1, p13 1, p14 1. No pitch changed. Brahms p24 (unanswered) differs only because this round re-ran p25 alone there.
+
+## Not checked in this round
+
+- Unanswered pages were not replayed again (Litolff 4, 6 as whole groups, 10-11 after the fact of the earlier run; Brahms 3, 7, 13, 18, 24).
+- The OFF files were not remade on the merged tree (unset identity shown on three saved gathers instead).
+- No page read, no whole fast tier, no `staged.check` after the restart.
+- The queue scripts of this round are in `library/_manager-reads-1231/l2751/` (machine-local).
