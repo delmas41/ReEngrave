@@ -1226,6 +1226,14 @@ def inputs_from_log(log: Any, p: int) -> Dict[str, Any]:
             by_ink.add(d.get("replaces") or r.id)
         areas.append(dict(kind=kind, box=b, text=d.get("text"), how=how, id=r.id, ink=own))
     areas = [a for a in areas if a["how"] == "ink" or a["id"] not in by_ink]
+    # ROADMAP 2.756 rule 3 (GATHER files `letter_pieces` only with OMR_WORD_LEAVES_THE_MARK_UNDER_ITS_FEET on): a word known by its shape claims nothing, but the ink of its
+    # letters is still a word's ink to this reader
+    for r in log.refusals(Q.DIRECTION_WORD, _page(p), scope=_below()):
+        d = r.detail or {}
+        own = d.get("letter_pieces")
+        if d.get("word_there") and own:
+            own = [[float(t) for t in b] for b in own]
+            areas.append(dict(kind="word", box=_around(own), text=d.get("word_there"), how="ink", id=r.id, ink=own))
     arcs = []
     for r in _page_rows(log, p, Q.PAGE_ARC):
         d = r.detail or {}
