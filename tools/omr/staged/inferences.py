@@ -3355,6 +3355,7 @@ DOT_MAX_OF_PAGE_DOT = 1.5       # against the page's own middle dot
 DOT_ASPECT = (0.62, 1.6)
 DOT_MIN_FILL = 0.55
 DOT_REACH_HEAD_WIDTHS = 1.0
+STEM_TOUCH_PX = 3               # a stem's ink meets a head's ink: the gap a binarised join may leave (OURS)
 
 
 def _xyxy_of(e: Sequence[Any]) -> Tuple[float, float, float, float]:
@@ -3459,12 +3460,44 @@ def _dot_read_from_the_page(log: Log, v: Verdict) -> bool:
                for r in log.rows(Q.AUG_DOT, v.subject.at(Kind.SYSTEM), scope=Scope.SELF_AND_DESCENDANTS))
 
 
+def _flag_on_another_staffs_stem(log: Log, cell: Subject, flag: Subject, mine: Set[int]) -> bool:
+    """A flag box with no ink of its own in it: is what it names, by ink, the flag of a stem that belongs to ANOTHER staff's head (or to one of
+    this bar's READ notes)? A flag joins the stem whose ink it meets, and a stem the head whose ink it touches (rule 4.10): the upright stroke
+    under the box, then every notehead of the system whose ink that stroke touches. True only where such a head is found and none of them is an
+    unread head of this staff. False -- the bar is NOT dotted -- where the box's strokes were not gathered, no upright stroke stands under it, or
+    no head's ink touches it: "cannot tell" is never "not a mark" (rule 2.8)."""
+    box = _last_detail(log, Q.GLYPH_BOX, flag).get("bbox_page_px")
+    ink = _last_detail(log, Q.GLYPH_STROKES, flag).get("page_ink")
+    if not box or not ink:
+        return False
+    stems = [e for e in ink if len(e) >= 7 and e[2] and e[6] - e[4] > 3 * (e[5] - e[3])
+             and e[3] <= box[2] and e[5] >= box[0] and e[4] <= box[3] and e[6] >= box[1]]
+    found = False
+    for r in log.rows(Q.GLYPH_BOX, cell.at(Kind.SYSTEM), scope=Scope.SELF_AND_DESCENDANTS):
+        head = r.subject
+        if head.glyph is None or not str(r.value[0]).startswith("notehead"):
+            continue
+        seen = _head_ink(log, head)
+        ours_ink = seen[0] if seen else _ink_of_mark(log, head)
+        if ours_ink is None:
+            continue
+        hx0, hy0, hx1, hy1 = ours_ink
+        if not any(hx0 - STEM_TOUCH_PX <= e[5] and e[3] <= hx1 + STEM_TOUCH_PX and hy0 - STEM_TOUCH_PX <= e[6] and e[4] <= hy1 + STEM_TOUCH_PX
+                   for e in stems):
+            continue
+        if head.staff == cell.staff and head.cell == cell.cell and head.glyph not in mine:
+            return False        # a head of this bar that nobody read hangs on that stem: the bar may be short by it
+        found = True
+    return found
+
+
 def _a_mark_still_unexplained(log: Log, cell: Subject, beats: Sequence[_Beat]) -> Optional[str]:
     """Does a note, rest or flag boxed in this bar stand where no READ note or rest stands? Then the bar may be short by that mark, not by a
     dot (the class of the box, or None). Found on the first replay: two Brahms p19 Violin bars (quarter, eighth, dotted quarter) whose eighth
     was boxed as rests and a bare flag, so the quarter alone looked one dot short. WHERE a mark stands is read from its own ink (the box only
     finds it); a mark whose ink is not seen counts as unexplained. A flag a read note's length was read from is explained. Exempt: a box a
-    barline claims, and ink DECIDED to be another staff's. NEVER seen here: an eighth the detector drew no box on at all."""
+    barline claims, ink DECIDED to be another staff's, and a flag box with no ink of its own whose stem hangs on another staff's head
+    (`_flag_on_another_staffs_stem`). NEVER seen here: an eighth the detector drew no box on at all."""
     members = [m for b in beats for m in b.members]
     mine = {m.subject.glyph for m in members}
     read_from = {u for m in members for u in (m.used or ())}
@@ -3485,8 +3518,8 @@ def _a_mark_still_unexplained(log: Log, cell: Subject, beats: Sequence[_Beat]) -
         if cls.startswith("flag") and any(o.id in read_from for o in log.rows(Q.FLAG, sub)):
             continue
         ink = _ink_of_mark(log, sub)
-        if ink is None and cls.startswith("flag"):
-            continue            # a flag box holding no ink of its own is a piece of another mark's (a stem under it), not a mark
+        if ink is None and cls.startswith("flag") and _flag_on_another_staffs_stem(log, cell, sub, mine):
+            continue            # the box's ink is the end of a stem that hangs on another staff's head (or a read note's): not a mark of this bar
         if ink is not None and any(ink[0] < c1 and c0 < ink[2] for c0, c1 in columns):
             continue
         refused = log.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)

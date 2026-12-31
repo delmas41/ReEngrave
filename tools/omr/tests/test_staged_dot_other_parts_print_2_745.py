@@ -216,12 +216,14 @@ class TestTheDotIsReadFromItsInk(unittest.TestCase):
         self.assertEqual(clarinet, "not_to_the_right_of_its_head")
 
     def _moved(self, dx, dy):
+        witness_dots = self.witness_dots
+
         def move(rows):
             for r in rows:
-                if r["quantity"] == Q.GLYPH_STROKES and r["subject"] in self.witness_dots:
+                if r["quantity"] == Q.GLYPH_STROKES and r["subject"] in witness_dots:
                     for e in r["detail"]["page_ink"]:
                         e[3] += dx; e[5] += dx; e[4] += dy; e[6] += dy
-                if r["quantity"] == Q.GLYPH_BOX and r["subject"] in self.witness_dots:
+                if r["quantity"] == Q.GLYPH_BOX and r["subject"] in witness_dots:
                     b = r["detail"]["bbox_page_px"]
                     b[0] += dx; b[2] += dx; b[1] += dy; b[3] += dy
         return I.dot_other_parts_print(_log(obs=move), CLARINET)[0]
@@ -234,7 +236,7 @@ class TestTheDotIsReadFromItsInk(unittest.TestCase):
     def test_never_where_the_witness_ink_is_not_beside_its_head_even_though_the_box_reading_holds(self):
         self.assertIsNone(self._moved(0, 0))
         self.assertEqual(self._moved(-40, 0), "no_other_part_prints_the_dot")     # over the head, as a staccato stands
-        self.assertEqual(self._moved(0, 14), "no_other_part_prints_the_dot")      # down onto the line below
+        self.assertEqual(self._moved(0, 55), "no_other_part_prints_the_dot")      # two spaces down, in no head's dot space
         self.assertEqual(self._moved(120, 0), "no_other_part_prints_the_dot")     # far past the head
 
     def test_never_from_a_dot_whose_ink_runs_on_into_another_mark(self):
@@ -246,6 +248,36 @@ class TestTheDotIsReadFromItsInk(unittest.TestCase):
                     for e in r["detail"]["page_ink"]:
                         e[5] += 200
         self.assertEqual(I.dot_other_parts_print(_log(obs=joined), CLARINET)[0], "no_other_part_prints_the_dot")
+
+
+FLAG = "glyph/19/0/2/1/15"       # a flag box under the Clarinet bar: the end of the stem rising from the staff below, its own ink running out of the box
+STEM_HEADS = ("glyph/19/0/3/1/0", "glyph/19/0/3/1/6")   # the two heads of the staff below that hang on that stem
+
+
+class TestAFlagBoxWithNoInkOfItsOwn(unittest.TestCase):
+    """ROADMAP 2.745 (rule 2.8): such a box is passed over only where its stem's ink is seen and hangs on another staff's head."""
+
+    def _why(self, edit):
+        def change(rows):
+            for r in rows:
+                edit(r)
+        return I.dot_other_parts_print(_log(obs=change), CLARINET)[0]
+
+    def test_the_real_stem_to_the_staff_below_is_passed_over(self):
+        self.assertIsNone(self._why(lambda r: None))
+
+    def test_no_strokes_gathered_under_the_box_is_cannot_tell(self):
+        def edit(r):
+            if r["quantity"] == Q.GLYPH_STROKES and r["subject"] == FLAG:
+                r["detail"]["page_ink"] = []
+        self.assertEqual(self._why(edit), "a_mark_in_the_bar_is_still_unexplained")
+
+    def test_no_head_on_the_stem_is_cannot_tell(self):
+        def edit(r):
+            if r["subject"] in STEM_HEADS and r["quantity"] in (Q.GLYPH_BOX, Q.HEAD_INK, Q.GLYPH_STROKES):
+                for k in ("trimmed", "bbox_page_px", "page_ink"):
+                    r["detail"].pop(k, None)
+        self.assertEqual(self._why(edit), "a_mark_in_the_bar_is_still_unexplained")
 
 
 class TestTheSwitch(unittest.TestCase):
