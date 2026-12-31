@@ -14377,3 +14377,43 @@ If (3) fails on Brahms, the chord cause is a Litolff cause and the next candidat
 ### Not checked
 No crop, no print: every "ink situation" is read off the record's own reason words and his bars. The seven other truth pages (and Brahms p8, now partly answered). Invented marks as a separate count. Hanging rows under a claimed first loss are not removed unless the lane's arm itself makes them right.
 Whether Probe DF's three small rules are in the tree today was not checked against the code. `docindex dead` / `mark` were read for slurs, curves, chords and heads only.
+
+## LANE 2.726 / 2.728 / 2.734: THE PAGE READ (2026-12-30; STAGED, all five stages, exported; unset against all eight switches ON)
+
+**The cause and the process lesson.** The replays covered only the pages their dry run was built on, and counted only curves. A page outside
+them (Litolff p5) holds one right note turned wrong, and every guessed curve also paints its whole NOTE blue, which no replay count showed.
+**A rule's replay must include a page its rules were not built on, and count the colour of notes, not only of curves.**
+
+**How read.** Tree 6b4f069bc (main a81227e6e + the lane, before landing run 23): one full read per page group (with the page before), then the
+saved record decided twice. Unset replay byte-identical to the full read on all eight groups, and to main a81227e6e on two (Brahms p0-1,
+Litolff p4-5). Scored with `bt.py compare --no-record` on 13 answered pages (Brahms 1 4 5 14 19 25; Litolff 1 2 3 5 7 8 9).
+
+**1. What changed, per page** (right now, was not: wrong, unwritten or seen blue):
+- Brahms p1: slurs 8, ties 2. p4: slurs 1. p5: none. p14: slurs 5. p19: none. p25: slurs 5, ties 1.
+- Litolff p1: slurs 1. p2: slurs 5, ties 2, pitches 1. p3: slurs 7, ties 4, pitches 1. p7: ties 1, pitches 1. p8: slurs 1. p9: slurs 3.
+- Litolff p5: ties 1, pitches 1; and **one right->wrong**.
+- The twelve pages the replays covered: 36 slurs, 10 ties, 3 pitches (replay: 34, 10, 3).
+
+**2. No new question for Sean arose.**
+
+**3. Judged right->wrong: ONE.** Litolff p5 Flute bar 169, top note: Sean Eb6; unset Eb6, ON F#6 (blue). Right->gone 0. Every other page 0.
+**Rule: `OMR_ARC_BOUND_FIRST_THEN_NAMED` (2.734)**: alone it writes the F#6; the other seven together keep Eb6. The top note of bar 168 is
+already misread F#6; the rule ties the two and renames the correctly read second note from the first. The ink judge was silent at that place
+(no plain line or space), so "same place" came from the boxes (rule 4.9). The tie itself is written PLAIN; the note is blue only from an
+unrelated guess of its length. **This switch should not be turned on as it stands.**
+
+**Plain right curves turned blue: 14** (replay said 12): Brahms slurs p14 Violin 273, 277, Viola 276, p19 Horn 360; ties p14 Horn 277, p1
+Horn 8. Litolff slurs p2 Bassoons 67, 71, 73; ties p3 Oboe 84, Bassoon 90, Horn 83, 86; p9 Oboe 275.
+
+**Right notes plain now drawn blue: 51** (Brahms p1 14, p4 2, p5 1, p14 9, p19 2, p25 0; Litolff p1 2, p2 6, p3 9, p5 0, p7 1, p8 1, p9 4).
+The exporter paints a note blue when it carries a guessed curve; its pitch and value do not change. Brahms p1's 14:
+- 2.726 rule two (the pair), 6: Flute bar 11 Ab5 (two written notes), Gb5; bar 12 F5; Bassoon bar 11 F3, Gb3.
+- 2.728 rule C (never only one end), 6: Horn bar 8 C5 (two); Violin bar 16 C4, bar 17 C4; Viola bar 11 Ab3, bar 12 Ab3.
+- 2.728 rule B (pieces), 2: Oboe bar 8 G5, Ab5.
+
+**Four notes change pitch and are written PLAIN, all from `OMR_ARC_BOUND_FIRST_THEN_NAMED` alone** (replayed on those two records), all on
+context pages with no truth, so unchecked: Litolff page index 0, two notes Bb3 to C4; Brahms page index 18, two notes B3 to Bb3.
+
+**Not checked.** Brahms p8 was read unset only. No single-switch replay of the blue counts. The fast tier was not run. Registry and flag
+tests with all eight ON: 1,152 passed, 1 failed (`test_the_replay_and_the_bench_are_instruments_not_readers`), which fails the same way on
+main a81227e6e. `staged.check` 255 open, unset and ON. Nothing was read on a tree holding landing run 23.
