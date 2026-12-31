@@ -9013,9 +9013,9 @@
      3431.0
     ]
    },
-   "events": "Bb2/8 C3+C4/8*3",
+   "events": "C3/8 C3+C4/8*3",
    "marks": "f@0",
-   "note": "Sean said correct: the program's reading Bb2 then C3+C4 three times stands; answers the plate question.",
+   "note": "the first eighth is C3, the same as the lower note of the three chords after it (Sean 2026-12-30); the B-flat recorded from the program's reading was a step off; single head, octave as printed (the print)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -9029,9 +9029,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
-    "sheets": "batch-06 7f2dac528",
+    "sheets": "batch-06 7f2dac528; then the manager session question tile out/print/step-off-1230/6_viola_168_question.png (full-size p5; DECISIONS 2026-12-30; ROADMAP 2.749)",
     "n": 216,
-    "said": "216 is correct."
+    "said": "216 is correct. [Later, 2026-12-30, shown the bar with the first note boxed and asked \"Is the note in the red box the same note as the three after it?\":] \"Yes, the same note\""
    }
   },
   {
