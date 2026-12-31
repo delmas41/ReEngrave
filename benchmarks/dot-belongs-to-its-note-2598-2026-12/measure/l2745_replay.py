@@ -26,6 +26,10 @@ s=R.dumps_for_file(js); del js
 def fresh(): return R.expand_result(json.loads(s))
 xml,rep=E.to_musicxml(fresh())
 pathlib.Path(out+'.musicxml').write_text(xml)
+from tools.omr.staged import lane_report as LR
+with LR.traced_export():      # stamps every note with its glyph key, so bar_truth can find his bars
+    traced,_=E.to_musicxml(fresh())
+pathlib.Path(out+'.traced.musicxml').write_text(traced)
 r=LY.to_lilypond(fresh())
 pathlib.Path(out+'.ly').write_text(r[0] if isinstance(r,tuple) else r)
 print('done',out,round(time.time()-t0),'s',flush=True)
