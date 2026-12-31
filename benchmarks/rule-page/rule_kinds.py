@@ -296,6 +296,9 @@ RULES = [
     R(ACCS, "accidental_owner", "no_candidate,ambiguous_height,ownership_undecided,no_unit,no_evidence,refused_not_an_accidental", "D:honesty", "no single note to alter", "no head to the right at that height, or two equally near (372 / 677 no_candidate)", RULE8, "kept"),
     R(ACCS, "keysig_marker_is_not_a_marker", "human_not_a_symbol,human_other_staff", "A", "a human's box verdict", "-", HUMAN, "kept"),
     R(ACCS, "keysig_marker_is_not_a_marker", "keysig_marker", "ok", "kept as a key marker", "-", "-", "-"),
+    R(ACCS, "sign_at_notes_height", "sign_level_with_this_note,signs_level_with_it_not_told_apart", "ok", "the sign level with a chord's note is read (always narrowed)", "each sign before a chord belongs to the note level with it (ours, not confirmed by Sean)", "ROADMAP 2.751", "built OFF 12-30"),
+    R(ACCS, "sign_at_notes_height", "its_sign_is_read_from_its_own_ink,shares_no_stem_with_another_note", "A", "a sign read from the note's own ink stands; two notes on two stems are no chord", "-", "ROADMAP 2.751", "built OFF 12-30"),
+    R(ACCS, "sign_at_notes_height", "no_sign_level_with_this_note,not_a_note,its_boxed_sign_is_shared_with_no_other_note,a_page_census", "D:honesty", "nothing to say about this note", "-", "ROADMAP 2.751", "built OFF 12-30"),
 
     # ================================================================================== KEY, CLEF, METER
     R(KEYS, "clef", "scored", "ok", "clef read", "-", "-", "-"),
@@ -443,6 +446,7 @@ EVALUATE_RULES = {
     "pair_word_and_dynamic": (TEXT, "A", "a direction word and a dynamic in one cell form one marking", "Sean 2026-10-09 (dynamics)", "kept"),
     "narrow_by_another_staffs_sign": (ACCS, "A", "a note with no sign of its own that other players print a sign on at the same sounding note is left open between the two spellings", "ROADMAP 2.669 rule 2; Sean 2026-12-26 (doubling rule, blue only)", "landed 12-27 (OMR_OTHER_STAFF_SIGN, default ON)"),
     "narrow_sign_two_readings": (ACCS, "A", "one printed sign whose strokes and whole shape name two different signs is left open between them", "ROADMAP 2.690 rule 1", "landed 12-27 (OMR_SIGN_TWO_READINGS, default ON)"),
+    "narrow_sign_at_notes_height": (ACCS, "A", "the sign standing level with one note of a chord is that note's; its spelling is left open between that sign and what it had", "ROADMAP 2.751", "built OFF 12-30 (OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT)"),
     "narrow_flat_bowl_too_tall": (ACCS, "A", "a flat read on one upright with a bowl far taller than a flat's is left open between a flat and the detector's other sign", "ROADMAP 2.690 rule 2", "landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON)"),
     "narrow_sharp_uprights_too_short": (ACCS, "A", "a sharp read on two level uprights no taller than a natural's is left open between a sharp and the detector's other sign", "ROADMAP 2.690 rule 3", "landed 12-27 (OMR_SHARP_UPRIGHTS_TOO_SHORT, default ON)"),
 }
@@ -465,6 +469,7 @@ INFER_RULES = {
     "choose_signed_spelling": (ACCS, "D:infer", "a sign read before its note, not surely enough to write plain, gives the spelling shown first (blue)", "ROADMAP 2.669 rule 1; Sean 2026-12-26 (\"With the signs\")", "landed 12-27 (OMR_SIGNED_SPELLING_FIRST, default ON)"),
     "choose_other_staff_sign": (ACCS, "D:infer", "the other players' printed sign on the note they sound with this one gives its spelling (blue)", "ROADMAP 2.669 rule 2; Sean 2026-12-26 (doubling rule, blue only)", "landed 12-27 (OMR_OTHER_STAFF_SIGN, default ON)"),
     "choose_sign_two_readings": (ACCS, "D:infer", "the sign two other readings share, of a sign its readers name two ways (blue)", "ROADMAP 2.690 rule 1", "landed 12-27 (OMR_SIGN_TWO_READINGS, default ON)"),
+    "choose_sign_at_notes_height": (ACCS, "D:infer", "the sign standing level with the chord's note, of the two spellings left open (blue)", "ROADMAP 2.751", "built OFF 12-30 (OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT)"),
     "choose_flat_bowl_too_tall": (ACCS, "D:infer", "the detector's sign for a flat whose bowl is taller than a flat's (blue)", "ROADMAP 2.690 rule 2", "landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON)"),
     "write_fewest_flags_seen": (BEAMS, "D:infer", "a stem whose flag is seen and cannot be counted takes the fewest flags its ink shows, never the length without a flag (blue)", "ROADMAP 2.714; Sean 2026-10-09 (a hook seen helps the later deduction), 2026-12-28 (count only the ink)", "OFF (OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK)"),
     "gap_dynamic_to_the_part_coming_in": (TEXT, "D:infer", "a dynamic between two staves left open between them goes to the top voice of the bar below (blue, both owners carried)", "ROADMAP 2.694; Sean 2026-12-26 (\"it belongs to the top voice of the measure below\")", "ON since landing run 13 (OMR_ONE_DYNAMIC_READ_WHOLE)"),
