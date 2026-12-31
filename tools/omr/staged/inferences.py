@@ -3346,32 +3346,148 @@ def _read_rhythm(log: Log, cell: Subject) -> Tuple[Optional[str], List[_Beat]]:
     return None, beats
 
 
+#: ROADMAP 2.745 r2 (rules 4.9 / 4.10). The witness's dot and its place are read from INK. The bounds, in the head's own local staff spaces (`sp`):
+#: a dot's size relative to the page's own dots and its roundness are the staccato reader's measured bounds (`note_mark_ink.piece_kind`); the reach
+#: is OURS and generous (real dots Sean has judged stand 0.07-0.42 head widths off, `dot-belongs-to-its-note-2598`; page facts: distance only raises
+#: doubt, and a doubtful dot is not a witness).
+DOT_MIN_SPACES = 0.24           # smaller is a speck
+DOT_MAX_OF_PAGE_DOT = 1.5       # against the page's own middle dot
+DOT_ASPECT = (0.62, 1.6)
+DOT_MIN_FILL = 0.55
+DOT_REACH_HEAD_WIDTHS = 1.0
+
+
+def _xyxy_of(e: Sequence[Any]) -> Tuple[float, float, float, float]:
+    return float(e[0]), float(e[1]), float(e[2]), float(e[3])
+
+
+def _last_detail(log: Log, quantity: str, sub: Subject) -> Dict[str, Any]:
+    rows = log.rows(quantity, sub)
+    return dict(rows[-1].detail or {}) if rows else {}
+
+
+def _ink_of_mark(log: Log, sub: Subject) -> Optional[Tuple[float, float, float, float]]:
+    """The extent of the ink that is mostly this box's: the page strokes (staff lines out) standing mostly inside it, joined. None: none seen."""
+    from .ink_owner import LETTER_MOSTLY, stroke_share_in_box
+    box = _last_detail(log, Q.GLYPH_BOX, sub).get("bbox_page_px")
+    ink = _last_detail(log, Q.GLYPH_STROKES, sub).get("page_ink")
+    if not box or not ink:
+        return None
+    own = [e for e in ink if len(e) >= 7 and not e[2] and stroke_share_in_box(e, box) >= LETTER_MOSTLY]
+    if not own:
+        return None
+    return (min(float(e[3]) for e in own), min(float(e[4]) for e in own), max(float(e[5]) for e in own), max(float(e[6]) for e in own))
+
+
+def _head_ink(log: Log, sub: Subject) -> Optional[Tuple[Tuple[float, float, float, float], float, int]]:
+    """`(head ink extent, local staff space, head's step)` of a notehead, all from its own ink: the extent the head-place reader found (else the
+    oval's trimmed ink), the space from the oval's ink (its width in px over its width in spaces), the line or space it stands on (even = line)."""
+    oval = _last_detail(log, Q.HEAD_INK, sub)
+    trimmed, size = oval.get("trimmed"), oval.get("extent_sp")
+    if not trimmed or not size or not size[0]:
+        return None
+    sp = (float(trimmed[2]) - float(trimmed[0])) / float(size[0])
+    rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, sub)
+    if not rows or sp <= 0 or not isinstance(rows[-1].value, (int, float)):
+        return None
+    ext = (rows[-1].detail or {}).get("ink_centre_extent") or trimmed
+    return _xyxy_of(ext), sp, int(round(float(rows[-1].value)))
+
+
+def _dot_alone(log: Log, sub: Subject) -> Optional[Tuple[float, float, float, float]]:
+    """The dot's own ink extent where it is one separate piece (`staccato_ink.dot_on_its_own`); None where it runs on into other ink or is unseen."""
+    from . import staccato_ink as _SI
+    box = _last_detail(log, Q.GLYPH_BOX, sub).get("bbox_page_px")
+    state, det = _SI.dot_on_its_own(_last_detail(log, Q.GLYPH_STROKES, sub).get("page_ink"), box)
+    return tuple(det["ink"]) if state == "alone" else None
+
+
+def _page_dot_px(log: Log, page: Subject) -> Optional[float]:
+    """The size THIS page prints its dots (px): the middle of its separate round dot pieces. None under five."""
+    sizes = []
+    for r in log.rows(Q.AUG_DOT, page, scope=Scope.SELF_AND_DESCENDANTS):
+        ink = _dot_alone(log, r.subject)
+        if ink is not None:
+            w, h = ink[2] - ink[0], ink[3] - ink[1]
+            if h > 0 and DOT_ASPECT[0] <= w / h <= DOT_ASPECT[1]:
+                sizes.append((w + h) / 2.0)
+    return float(sorted(sizes)[len(sizes) // 2]) if len(sizes) >= 5 else None
+
+
+def dot_ink_beside_its_head(log: Log, dot: Subject, head: Subject) -> Optional[str]:
+    """Why the boxed dot `dot` is NOT, by ink, `head`'s augmentation dot (None: it is). THE RULE, as a musician says it: a small round mark standing
+    clear, just RIGHT of its head, in a SPACE (the head's own, or for a line note the one above or below). Never a dot above or below a head
+    (a staccato), never ink running into another mark, never a speck. The boxes only say where to look."""
+    seen = _head_ink(log, head)
+    if seen is None:
+        return "head_ink_not_read"
+    (hx0, hy0, hx1, hy1), sp, step = seen
+    ink = _dot_alone(log, dot)
+    if ink is None:
+        return "dot_ink_not_a_separate_piece"
+    dx0, dy0, dx1, dy1 = ink
+    w, h = dx1 - dx0, dy1 - dy0
+    page_dot = _page_dot_px(log, Subject(Kind.PAGE, head.page))
+    shape = log.rows(Q.MARK_SHAPE, dot)
+    fill = (shape[-1].detail or {}).get("fill") if shape else None
+    if page_dot is None or fill is None or h <= 0:
+        return "dot_size_or_fill_not_read"
+    if min(w, h) < DOT_MIN_SPACES * sp:
+        return "a_speck"
+    if max(w, h) > DOT_MAX_OF_PAGE_DOT * page_dot or not DOT_ASPECT[0] <= w / h <= DOT_ASPECT[1] or float(fill) < DOT_MIN_FILL:
+        return "not_a_round_dot"
+    if dx0 <= hx1:
+        return "not_to_the_right_of_its_head"
+    if dx0 - hx1 > DOT_REACH_HEAD_WIDTHS * (hx1 - hx0):
+        return "too_far_from_its_head"
+    off = ((dy0 + dy1) - (hy0 + hy1)) / 2.0 / (sp / 2.0)    # half-spaces from the head's own centre
+    if not (abs(off) <= 0.75 if step % 2 else 0.5 <= abs(off) <= 1.5):       # a line stands 1 half-space off a space head
+        return "not_in_the_heads_dot_space"
+    return None
+
+
 def _dot_read_from_the_page(log: Log, v: Verdict) -> bool:
     """A dot this part PRINTS: a length ADJUDICATE decided, dotted, with a dot mark of its own beside the note (`dots_attached`, never one
-    lent by a chord mate, the bar or another part), and not itself written as a guess."""
+    lent by a chord mate, the bar or another part), not itself written as a guess -- AND the dot the reading used is, by its own ink, a round
+    mark in this head's dot space (`dot_ink_beside_its_head`)."""
     d = v.detail or {}
-    return (v.decider == "adjudicate_duration" and int(v.value.get("dots") or 0) == 1 and int(d.get("dots_attached") or 0) >= 1
-            and not _is_guessed_length(log, v))
+    if not (v.decider == "adjudicate_duration" and int(v.value.get("dots") or 0) == 1 and int(d.get("dots_attached") or 0) >= 1
+            and not _is_guessed_length(log, v)):
+        return False
+    used = set(v.used or ())
+    return any(r.id in used and dot_ink_beside_its_head(log, r.subject, v.subject) is None
+               for r in log.rows(Q.AUG_DOT, v.subject.at(Kind.SYSTEM), scope=Scope.SELF_AND_DESCENDANTS))
 
 
 def _a_mark_still_unexplained(log: Log, cell: Subject, beats: Sequence[_Beat]) -> Optional[str]:
     """Does a note, rest or flag boxed in this bar stand where no READ note or rest stands? Then the bar may be short by that mark, not by a
     dot (the class of the box, or None). Found on the first replay: two Brahms p19 Violin bars (quarter, eighth, dotted quarter) whose eighth
-    was boxed as rests and a bare flag, so the quarter alone looked one dot short. Exempt: a box a barline claims, and ink DECIDED to be
-    another staff's. WHERE a box stands is all that is read off it. NEVER seen here: an eighth the detector drew no box on at all."""
-    mine = {m.subject.glyph for b in beats for m in b.members}
-    boxes = []
-    for r in log.rows(Q.GLYPH_BOX, cell, scope=Scope.SELF_AND_DESCENDANTS):
-        v = r.value
-        if r.subject.glyph is None or not isinstance(v, (list, tuple)) or len(v) < 5:
-            continue
-        boxes.append((r.subject, str(v[0]), float(v[1]), float(v[1]) + float(v[3])))
-    columns = [(x0, x1) for sub, _cls, x0, x1 in boxes if sub.glyph in mine]
+    was boxed as rests and a bare flag, so the quarter alone looked one dot short. WHERE a mark stands is read from its own ink (the box only
+    finds it); a mark whose ink is not seen counts as unexplained. A flag a read note's length was read from is explained. Exempt: a box a
+    barline claims, and ink DECIDED to be another staff's. NEVER seen here: an eighth the detector drew no box on at all."""
+    members = [m for b in beats for m in b.members]
+    mine = {m.subject.glyph for m in members}
+    read_from = {u for m in members for u in (m.used or ())}
+    columns = []
+    for m in members:
+        seen = _head_ink(log, m.subject)
+        ink = seen[0] if seen else _ink_of_mark(log, m.subject)
+        if ink is not None:
+            columns.append((ink[0], ink[2]))
     from .adjudicate import is_relocated_copy
-    for sub, cls, x0, x1 in boxes:
+    for r in log.rows(Q.GLYPH_BOX, cell, scope=Scope.SELF_AND_DESCENDANTS):
+        v, sub = r.value, r.subject
+        if sub.glyph is None or not isinstance(v, (list, tuple)) or len(v) < 5:
+            continue
+        cls = str(v[0])
         if sub.glyph in mine or not cls.startswith(("notehead", "rest", "flag")):
             continue
-        if any(x0 < c1 and c0 < x1 for c0, c1 in columns):
+        if cls.startswith("flag") and any(o.id in read_from for o in log.rows(Q.FLAG, sub)):
+            continue
+        ink = _ink_of_mark(log, sub)
+        if ink is None and cls.startswith("flag"):
+            continue            # a flag box holding no ink of its own is a piece of another mark's (a stem under it), not a mark
+        if ink is not None and any(ink[0] < c1 and c0 < ink[2] for c0, c1 in columns):
             continue
         refused = log.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
         if refused is not None and refused.outcome is Outcome.DECIDED and refused.value is True and refused.reason == "claimed_by:barline":
@@ -3457,6 +3573,7 @@ def dot_other_parts_print(log: Log, cell: Subject) -> Tuple[Optional[str], Optio
     inference=Inference.DOT_THE_OTHER_PARTS_PRINT,
     target=Q.DURATION,
     reads=(Q.METER, Q.EVENT, Q.VOICES, Q.DURATION, Q.GLYPH_BOX, Q.GLYPH_OWNER, Q.HEAD_STEM, Q.TUPLET_MARKER, Q.TUPLET_RATIO,
+           Q.AUG_DOT, Q.GLYPH_STROKES, Q.HEAD_INK, Q.NOTEHEAD_STAFF_POSITION, Q.MARK_SHAPE, Q.FLAG,
            Q.TUPLET_MARKER_IS_NOT_A_MARKER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST),
     scope=Kind.CELL,
     sideways=True,
@@ -3466,7 +3583,8 @@ def dot_other_parts_print(log: Log, cell: Subject) -> Tuple[Optional[str], Optio
         "It adds ONE augmentation dot to a note ADJUDICATE read plain (every head of its chord), and nothing else: only where this "
         "staff's bar is wholly read, one voice, no tuplet, under a meter that reaches the PRINTED signature, and short by exactly "
         "half that note's length; and only where another staff of the same system, its bar wholly read, has the same rests and notes "
-        "of the same lengths in the same order but for that one note, dotted there by a dot mark of its own. Two parts putting the "
+        "of the same lengths in the same order but for that one note, dotted there by a dot mark of its own whose INK is a separate "
+        "round piece clear of and right of that head, in the head's dot space (never a staccato above or below). Two parts putting the "
         "dot on different notes refuse it. It never shortens, never writes a note or a tuplet, and reads no value it has written "
         "(a witness is an ADJUDICATE reading)."),
     why_witnesses_are_independent=(
