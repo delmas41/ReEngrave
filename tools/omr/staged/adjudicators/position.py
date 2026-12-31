@@ -39,12 +39,15 @@ OWN_INK_FIRST_LEDGER = "off_staff_by_the_notes_own_ink"
     # ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, ON since landing run 11, 2026-12-27): the walk along a far chord's stem, and -- for the column's other boxes --
     # whether each is a head at all and the place the readers give it (read only with the switch on)
     wants=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK, Q.FAR_CHORD_STEM_WALK, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
-           Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK),
+           Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK,
+           # ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF): the notes of this staff printed like it, and whose note each box is
+           # (both read only with the switch on)
+           Q.SAME_PRINT, Q.GLYPH_OWNER),
     # ROADMAP 2.635 (A): a head the box put in the first space whose own ink puts it on ledger 1 is in the domain by its fact row (filed
     # only ON, and only for that answer); unset, no such row exists and the domain is exactly today's
     subjects_from=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK),
     reasons=("ledger_position", "off_staff_by_the_notes_own_ink", ABSTAIN.LEDGER_NOT_READ, ABSTAIN.NO_PAGE_SHAPE,
-             ABSTAIN.NO_STAFF_GEOMETRY, ABSTAIN.NO_MASK, "far_chord_stem_walk_contests"),
+             ABSTAIN.NO_STAFF_GEOMETRY, ABSTAIN.NO_MASK, "far_chord_stem_walk_contests", "same_print_contests"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK),
 )
@@ -61,13 +64,22 @@ def adjudicate_notehead_position(ev: Evidence) -> Ruling:
     witness beside the ledger count (`far_chord_stem_walk.rule`: two written heads on one stem beyond the staff, the walk putting them a
     third apart and agreeing with the readers on the other head only). Where it contests this head the verdict is NARROWED -- the walk's
     place first, the readers' place beside it -- and EVALUATE / INFER write it GUESSED (blue). The two witnesses come off one raster and
-    count once ([4.7]); where they agree, or the walk is silent, the ruling below stands untouched (rule 8)."""
+    count once ([4.7]); where they agree, or the walk is silent, the ruling below stands untouched (rule 8).
+
+    ROADMAP 2.752, only with `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` on, heard LAST and only where the walk did not contest: the notes of the same
+    staff printed exactly like this one (`Q.SAME_PRINT`; `same_print.rule` holds the rule and its nevers). Where their own ledger lines say
+    another place the verdict is NARROWED -- theirs first, this head's second -- and INFER writes it GUESSED (blue)."""
     base = _base_ruling(ev)
     from .. import far_chord_stem_walk as _FW
     if _FW.enabled():
         walked = _walk_contests(ev, base)
         if walked is not None:
             return walked
+    from .. import same_print as _SP
+    if _SP.enabled():
+        alike = _same_print_contests(ev, base)
+        if alike is not None:
+            return alike
     return base
 
 
@@ -180,6 +192,81 @@ def _walk_contests(ev: Evidence, base: Ruling) -> Optional[Ruling]:
         walk_place=int(got["walk"]), readers_place=int(got["readers"]), agreed_head_place=int(got["partner_place"]),
         touching=bool(got["touching"]), ledger_ruling=base.reason, stem_how=(d.get("stem") or {}).get("how"),
         candidate_sources=list(_FW.SOURCES))
+
+
+def _ledger_place(ev: Evidence, sub: Any) -> Optional[int]:
+    """ROADMAP 2.752: the place a head's OWN ledger lines gave it (2.635 A's own-ink reading at the staff's edge, else the count), from GATHER
+    rows; None where neither read it or the stem walk contests it. Never its box's place."""
+    from ...annotate.ledger_grid import off_staff_by_own_ink_enabled
+    from .. import far_chord_stem_walk as _FW
+    place = None
+    if off_staff_by_own_ink_enabled():
+        own = ev.rows(Q.OFF_STAFF_BY_OWN_INK, subject=sub)
+        if own and own[-1].value in ("ledger_1", "first_space"):
+            place = (own[-1].detail or {}).get("position")
+    if place is None:
+        led = ev.rows(Q.FAR_HEAD_LEDGER_POSITION, subject=sub)
+        place = int(round(float(led[-1].value))) if led else None
+    if place is None:
+        return None
+    rows = ev.rows(Q.FAR_CHORD_STEM_WALK, subject=sub) if _FW.enabled() else ()
+    d = dict(rows[-1].detail or {}) if rows else {}
+    if d.get("heads") and not d.get("why"):
+        from ..record import Subject
+        me = sub.to_key()
+        readers = {str(k): _readers_place(ev, Subject.from_key(str(k))) for k in d.get("unit") or [me]
+                   if not _refused_head(ev, Subject.from_key(str(k)))}
+        if me in readers and _FW.rule(me, d, dict(readers, **{me: int(place)})) is not None:
+            return None
+    return int(place)
+
+
+def _refused_head(ev: Evidence, sub: Any) -> bool:
+    from ..record import Outcome
+    v = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=sub)
+    return v is not None and v.outcome == Outcome.DECIDED and v.value is True
+
+
+def _same_print_contests(ev: Evidence, base: Ruling) -> Optional[Ruling]:
+    """ROADMAP 2.752: the NARROWED ruling where the notes of this staff printed exactly like this head stand at another place (`same_print.rule`),
+    else None (the base ruling stands). A box refused as a head, or decided to be another staff's note, neither votes nor is moved."""
+    from ..record import Candidate, Outcome, Subject
+    from .. import same_print as _SP
+    rows = ev.rows(Q.SAME_PRINT)
+    if not rows or not (base.value is not None or base.reason == ABSTAIN.LEDGER_NOT_READ):
+        return None
+    row = rows[-1]
+    me = row.subject.to_key()
+    used = [row.id]
+
+    def row_of(k: str) -> Optional[Dict[str, Any]]:
+        got = rows if k == me else ev.rows(Q.SAME_PRINT, subject=Subject.from_key(k))
+        return dict(got[-1].detail or {}) if got else None
+
+    def written(k: str) -> bool:
+        sub = Subject.from_key(k)
+        if _refused_head(ev, sub):
+            return False
+        o = ev.verdict(Q.GLYPH_OWNER, subject=sub)
+        p = k.split("/")
+        return o is None or o.outcome != Outcome.DECIDED or o.value is None or str(o.value) == "staff/" + "/".join(p[1:4])
+
+    own_counted = base.value is not None
+    own = int(base.value) if own_counted else _readers_place(ev, row.subject)
+    got = _SP.rule(me, row_of, written, lambda k: _ledger_place(ev, Subject.from_key(k)), own, own_counted)
+    if got is None:
+        return None
+    for k in got["voters"]:
+        for q in (Q.OFF_STAFF_BY_OWN_INK, Q.FAR_HEAD_LEDGER_POSITION):
+            r = ev.rows(q, subject=Subject.from_key(k))
+            if r:
+                used.append(r[-1].id)
+                break
+    return Ruling.narrow(
+        (Candidate(int(got["place"]), 2.0), Candidate(int(got["own"]), 1.0)),
+        "same_print_contests", used=tuple(used) + tuple(base.used or ()),
+        same_print_place=int(got["place"]), readers_place=int(got["own"]), own_lines_counted=own_counted, printed_like=list(got["voters"]),
+        least_alike=got["least_alike"], ledger_ruling=base.reason, candidate_sources=list(_SP.SOURCES))
 
 
 #: ROADMAP 2.614 reasons

@@ -189,7 +189,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             name = _pitch_from_position(pos, str(kind))
             if name is None:
                 continue
-            fw = _far_chord_walk_pitch(log, row, far, str(kind), (crow.id,))
+            fw = _far_chord_walk_pitch(log, row, far, str(kind), (crow.id,)) or _same_print_pitch(log, row, far, str(kind), (crow.id,))
             if fw is not None:
                 out.append(fw)
                 continue
@@ -246,7 +246,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                             box_position=pos, ink_position=(int(round(float(ink))) if ink is not None else None),
                             ink_centre_why=(row.detail or {}).get("ink_centre_why")))))
             continue
-        fw = _far_chord_walk_pitch(log, row, far, str(clef.value), (clef.id,))
+        fw = _far_chord_walk_pitch(log, row, far, str(clef.value), (clef.id,)) or _same_print_pitch(log, row, far, str(clef.value), (clef.id,))
         if fw is not None:
             out.append(fw)
             continue
@@ -294,6 +294,27 @@ def _far_chord_walk_pitch(log: Log, row: Any, far: Any, clef_kind: str, clef_bas
     return log.record(Verdict(
         id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.NARROWED, value=None,
         decider="restate_pitch", reason=_FW.NARROWED_PITCH_REASON, considered=basis, basis=basis, candidates=cands, detail=det))
+
+
+def _same_print_pitch(log: Log, row: Any, far: Any, clef_kind: str, clef_basis: Tuple[str, ...]) -> Optional[Verdict]:
+    """ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; the NARROWED place is filed only with it on). A far head the notes printed
+    like it put at another place (`adjudicate_notehead_position`, reason `same_print_contests`): its pitch is NARROWED between theirs and its
+    own, and INFER (`same_print_same_place`) chooses. It never FOLLOWS, so nothing is decided here. None for every other head."""
+    from ..pitch_resolver import _pitch_from_position as _pfp
+    from . import same_print as _SP
+    if far is None or far.outcome is not Outcome.NARROWED or far.reason != _SP.CONTESTS_REASON:
+        return None
+    d = far.detail or {}
+    like, own = _pfp(int(d["same_print_place"]), clef_kind), _pfp(int(d["readers_place"]), clef_kind)
+    if like is None or own is None or like == own:
+        return None
+    basis = (far.id,) + tuple(clef_basis)
+    return log.record(Verdict(
+        id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.NARROWED, value=None,
+        decider="restate_pitch", reason=_SP.NARROWED_PITCH_REASON, considered=basis, basis=basis, candidates=(Candidate(like, 2.0), Candidate(own, 1.0)),
+        detail=dict(candidate_sources=list(_SP.SOURCES), same_print_place=int(d["same_print_place"]), readers_place=int(d["readers_place"]),
+                    own_lines_counted=bool(d.get("own_lines_counted")), printed_like=list(d.get("printed_like") or ()),
+                    least_alike=d.get("least_alike"), ledger_ruling=d.get("ledger_ruling"))))
 
 
 def _half_note_undecided_verdict(log: Log, row: Any, pos: int, pos_basis: str, clef_kind: str, basis: Tuple[str, ...],

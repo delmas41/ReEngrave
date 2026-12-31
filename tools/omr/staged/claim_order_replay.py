@@ -461,7 +461,7 @@ def verdict_lines(v: Dict[str, Any]) -> List[str]:
 # page-wide rows is not re-run; the far-head size pool and the page sizes are pre-pass and kept).
 
 #: the readers `gather()` calls AFTER the page-wide pass, inside its page loop, in order (pinned to `gather()`'s source by `gather_shape`)
-POST_PASS: Tuple[str, ...] = ("gather_dynamic_letters_ink", "gather_half_note_heads_along_stem", "gather_signs_before_notes", "gather_far_chord_stem_walk",
+POST_PASS: Tuple[str, ...] = ("gather_dynamic_letters_ink", "gather_half_note_heads_along_stem", "gather_signs_before_notes", "gather_far_chord_stem_walk", "gather_same_print",
                              "gather_note_stems", "gather_letter_mold_page", "gather_family_positions")
 #: calls among a post-pass reader's ARGUMENTS that are no reader (ROADMAP 2.710, landing run 16: the page's grey raster handed to the mold look;
 #: ROADMAP 2.722, landing run 23: `append` keeps the page's sure-word look for the word fills after the last page)
@@ -471,6 +471,7 @@ POST_PASS_ARGUMENTS: Tuple[str, ...] = ("_lm_gray", "append")
 POST_PASS_MODULES: Dict[str, str] = {"gather_dynamic_letters_ink": "tools.omr.staged.dynamic_letters_ink",
                                      "gather_signs_before_notes": "tools.omr.staged.sign_before_note_ink",
                                      "gather_far_chord_stem_walk": "tools.omr.staged.far_chord_stem_walk",   # ROADMAP 2.685 (landing run 11)
+                                     "gather_same_print": "tools.omr.staged.same_print",                     # ROADMAP 2.752 (built OFF)
                                      "gather_note_stems": "tools.omr.staged.note_stems"}                     # ROADMAP 2.687 (built OFF)
 #: the rebuilt inputs' calls, in `gather()`'s order (pinned by `gather_shape`: each must stand in `gather()`'s page loop before the pass, in this order)
 REBUILD_CALLS: Tuple[str, ...] = ("gather_geometry", "attach", "gather_barline_columns", "gather_page_strokes", "gather_bracket_claim", "gather_stroke_map",
@@ -1482,6 +1483,7 @@ def _run_page(app: _Appender, rows: Sequence[Tuple[dict, str]], reg: Dict[str, A
     from . import sign_before_note_ink as SBN
     from . import note_stems as NST
     from . import far_chord_stem_walk as FCW
+    from . import same_print as SMP
     log = app.log
     pws = inp["pws"]
     if inp["bracket_filed"]:
@@ -1545,6 +1547,12 @@ def _run_page(app: _Appender, rows: Sequence[Tuple[dict, str]], reg: Dict[str, A
                 elif s == "gather_far_chord_stem_walk":
                     if FCW.enabled():                                 # ROADMAP 2.685: the call gather() makes, with the same staff rows
                         FCW.gather_far_chord_stem_walk(
+                            log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "rgb", None),
+                            {inp["local"][st.staff_index]: [float(v) for v in st.line_ys] for st in pws.staves if st.staff_index in inp["local"]},
+                            progress=progress)
+                elif s == "gather_same_print":
+                    if SMP.enabled():                                 # ROADMAP 2.752: the call gather() makes, with the same staff rows
+                        SMP.gather_same_print(
                             log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "rgb", None),
                             {inp["local"][st.staff_index]: [float(v) for v in st.line_ys] for st in pws.staves if st.staff_index in inp["local"]},
                             progress=progress)

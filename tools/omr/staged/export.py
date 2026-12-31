@@ -1203,6 +1203,23 @@ def far_chord_walk_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]
     return {"stage": stage, "rule": rule, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
 
 
+#: ROADMAP 2.752: the INFER decider of a note printed exactly like its neighbours on the staff
+SAME_PRINT_INFER_DECIDER = "infer:same_print_same_place"
+
+
+def same_print_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; Sean 2026-12-30 "That is what blue is for - a good guess"): a far note given
+    the line or space of the notes printed exactly like it is GUESSED (blue), their pitch first and its own beside it. None for any other."""
+    from . import same_print as _SP
+    v = rec.verdict(Q.PITCH, sub)
+    if v is None or v.get("outcome") != "decided" or v.get("decider") != SAME_PRINT_INFER_DECIDER:
+        return None
+    cs = v.get("candidates") or (rec.verdict_by_id(v["supersedes"]) or {}).get("candidates") if v.get("supersedes") else v.get("candidates")
+    src = list(_SP.SOURCES)
+    cands = [{"value": c.get("value"), "support": c.get("support"), "source": src[i] if i < len(src) else None} for i, c in enumerate(cs or ())]
+    return {"stage": "INFER", "rule": _SP.GUESS_REASON, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
+
+
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"
 
 
@@ -1237,7 +1254,7 @@ def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
     for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of,
-                   far_chord_walk_guess_of, arc_follows_guess_of, other_staff_sign_guess_of, signed_spelling_guess_of, sign_two_readings_guess_of,
+                   far_chord_walk_guess_of, same_print_guess_of, arc_follows_guess_of, other_staff_sign_guess_of, signed_spelling_guess_of, sign_two_readings_guess_of,
                    sign_by_its_ink_guess_of,
                    sign_before_note_guess_of):
         g = reader(rec, sub)
@@ -1257,7 +1274,7 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
          or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub)
-         or far_chord_walk_guess_of(rec, sub) or arc_follows_guess_of(rec, sub) or other_staff_sign_guess_of(rec, sub) or signed_spelling_guess_of(rec, sub)
+         or far_chord_walk_guess_of(rec, sub) or same_print_guess_of(rec, sub) or arc_follows_guess_of(rec, sub) or other_staff_sign_guess_of(rec, sub) or signed_spelling_guess_of(rec, sub)
          or sign_two_readings_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub) or sign_before_note_guess_of(rec, sub))
     return {"guess": g} if g else {}
 

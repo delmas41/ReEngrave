@@ -366,6 +366,12 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "of the head each box lies on, an interpretation of the crossings, not a ruler reading. Scoreless for the ruler's reason (the "
         "detector's confidence is on the glyph's box row). Consumed by `adjudicate_notehead_position`.",
         None),
+    "SAME_PRINT": (
+        DERIVED_FIT,
+        "ROADMAP 2.752 (switch OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS, built OFF): the notes of the same staff printed like this head beyond the staff, "
+        "each with how alike the two are (the share of both prints' ink that lies on the other's) -- the likeness is on the row, per note; one "
+        "score over them would be a second opinion of the same numbers. Consumed by `adjudicate_notehead_position`.",
+        None),
     "OFF_STAFF_BY_OWN_INK": (
         DERIVED_FIT,
         "ROADMAP 2.635 (A) (flag OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK, landed ON 2026-12-24): at a head the box puts in the first space or on the first "
@@ -1149,6 +1155,8 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     # ROADMAP 2.685. The page's ORIGINAL raster (`pws.page.rgb`, staff lines left in), Otsu-thresholded once per page (`first_ledger_ink.binarise`):
     # the crossings on a far chord's bare stem and the heads beside it.
     "FAR_CHORD_STEM_WALK": ("staged/far_chord_stem_walk.py", "binarise"),
+    # ROADMAP 2.752. The page's ORIGINAL raster (`pws.page.rgb`, staff lines left in), the same Otsu reading: the paper about two notes compared.
+    "SAME_PRINT": ("staged/far_chord_stem_walk.py", "binarise"),
     # ROADMAP 2.644. The page's ORIGINAL raster (`pws.page.rgb`), grey below 128 is ink; staff lines lifted at their measured thickness.
     "DYNAMIC_LETTERS_INK": ("staged/dynamic_letters_ink.py", "file_page"),
     "DYNAMIC_PAGE_READ": ("staged/dynamic_page_read.py", "file_page"),

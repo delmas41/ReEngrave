@@ -21014,6 +21014,13 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _far_chord_stem_walk.gather_far_chord_stem_walk(
                 log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "rgb", None),
                 {local[st.staff_index]: [float(v) for v in st.line_ys] for st in pws.staves if st.staff_index in local}, progress=progress)
+        # ROADMAP 2.752 (switch OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS, built OFF): the notes of one staff beyond its lines that are printed alike. AFTER the
+        # page-wide pass (the heads are read and claimed); files `Q.SAME_PRINT` only, decides nothing.
+        from . import same_print as _same_print
+        if _same_print.enabled():
+            _same_print.gather_same_print(
+                log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "rgb", None),
+                {local[st.staff_index]: [float(v) for v in st.line_ys] for st in pws.staves if st.staff_index in local}, progress=progress)
         # ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, default ON: files nothing unset): every stem of the page read ONCE from its ink -- the heads
         # its ink touches and how, its free end and what hangs there, the boxes drawn on its own ink -- and its ink claimed (owner `stem`). AFTER the
         # page-wide pass (the heads are read and claimed, [3.4]; the barlines are claimed: a stroke on a barline's own column is the barline's).

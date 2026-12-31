@@ -277,6 +277,17 @@ def _far_chord_stem_walk_enabled() -> bool:
 
 
 FAR_CHORD_STEM_WALK_SWITCH = Switch("OMR_FAR_CHORD_STEM_WALK", _far_chord_stem_walk_enabled)
+
+
+def _same_print_enabled() -> bool:
+    """ROADMAP 2.752: `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (built OFF), read where it is defined, `same_print.enabled`."""
+    from . import same_print as _SP
+    return _SP.enabled()
+
+
+SAME_PRINT_SWITCH = Switch("OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS", _same_print_enabled)
+
+
 def _signed_spelling_enabled() -> bool:
     """ROADMAP 2.669 rule 1: `OMR_SIGNED_SPELLING_FIRST` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `signed_spelling.enabled`."""
     from . import signed_spelling as _SS
@@ -441,6 +452,10 @@ class Inference(str, Enum):
     #: the stem putting them a third apart and agreeing with the readers on the other head: the contested head's pitch NARROWED between the
     #: walk's place and the readers', collapsed to the walk's. Written GUESSED (blue), both pitches carried.
     FAR_CHORD_THIRD_BY_STEM_WALK = "far_chord_third_by_stem_walk"
+    #: ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; Sean 2026-12-30 "That is what blue is for - a good guess. Do it"). A note
+    #: beyond the staff printed exactly like its neighbours on the same staff, NARROWED between their line or space and its own, collapsed to
+    #: theirs. Written GUESSED (blue), both pitches carried.
+    SAME_PRINT_SAME_PLACE = "same_print_same_place"
 
     #: ROADMAP 2.669 rule 1 (Sean 2026-12-26 "With the signs"). An alteration EVALUATE left NARROWED between the key's spelling and a sign read
     #: by its own ink before the note (and the later notes of its bar that follow it), collapsed to the sign's -- one of the two it kept.

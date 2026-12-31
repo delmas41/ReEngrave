@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, FLAGS_FROM_INK_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SAME_PRINT_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, FLAGS_FROM_INK_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -2922,6 +2922,53 @@ def far_chord_third_by_stem_walk(log: Log, staff: Subject) -> List[Proposal]:
                             detail={"walk_place": d.get("walk_place"), "readers_place": d.get("readers_place"),
                                     "agreed_head_place": d.get("agreed_head_place"), "touching": False,
                                     "candidate_sources": list(_FW.SOURCES)}))
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 11b -- a note printed exactly like its neighbours on the staff takes their place (ROADMAP 2.752)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.SAME_PRINT_SAME_PLACE,
+    switch=SAME_PRINT_SWITCH,
+    target=Q.PITCH,
+    reads=(Q.PITCH, Q.NOTEHEAD_POSITION, Q.SAME_PRINT),
+    scope=Kind.STAFF,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED pitch -- one `restate_pitch` filed because the notes of the same staff printed exactly like this one stand at "
+        "another line or space by their own ledger lines -- to the pitch at their place, which is the first of that verdict's OWN two "
+        "candidates (the other is the pitch at this head's own place), and nothing else. The likeness, the vote and its nevers are "
+        "`same_print.rule`'s, asked at ADJUDICATE; this rule never looks at another staff, never overturns a DECIDED pitch, never adds a "
+        "note, never reads `support`."),
+    why_witnesses_are_independent=(
+        "They are not independent sources, and it does not count them as such: every copy of the print is on one scan. Each is OTHER ink than "
+        "this head's, read by its own ledger count, so a fault of this head's ink or box is not shared; a fault of the plate itself, or of "
+        "the counter on every copy alike, would be. That is why the verdict is labelled (blue in the file) and carries this head's own "
+        "pitch beside it."),
+)
+def same_print_same_place(log: Log, staff: Subject) -> List[Proposal]:
+    """The like prints' pitch for a far head they contest, as a labelled guess.
+
+    ROADMAP 2.752 (Sean 2026-12-30). Which stage, and why: that the same print stands for the same note is the likeliest reading, not a forced
+    one -- an engraver can print two notes a step apart nearly alike -- so the choice is INFER's, bounded to EVALUATE's own two candidates."""
+    from . import same_print as _SP
+    out: List[Proposal] = []
+    for v in log.verdicts(Q.PITCH, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is not Outcome.NARROWED or v.reason != _SP.NARROWED_PITCH_REASON:
+            continue
+        cur = log.verdict(Q.PITCH, v.subject)
+        if cur is None or cur.id != v.id:
+            continue
+        cands = list(v.candidates or ())
+        if len(cands) != 2:
+            continue
+        d = dict(v.detail or {})
+        out.append(Proposal(subject=v.subject, value=cands[0].value, reason=_SP.GUESS_REASON, basis=tuple(v.basis or ()), witnesses=(),
+                            detail={k: d.get(k) for k in ("same_print_place", "readers_place", "own_lines_counted", "printed_like",
+                                                          "least_alike", "candidate_sources")}))
     return out
 
 
