@@ -146,11 +146,11 @@ if on('barline_ink_enabled'):
     for look in state.pages:
         ink = look.unpack('ink')
         binary = np.where(ink, 0, 255).astype(np.uint8)
-        on = G._lm_held(log, look.page, ink, binary, look.staves, look.cells)
+        held_on = G._lm_held(log, look.page, ink, binary, look.staves, look.cells)
         os.environ[ENVS[0]] = '0'
-        off = G._lm_held(log, look.page, ink, binary, look.staves, look.cells)
+        held_off = G._lm_held(log, look.page, ink, binary, look.staves, look.cells)
         os.environ[ENVS[0]] = '1'
-        add = on & ~off
+        add = held_on & ~held_off
         print('rule 1 page', look.page, 'barline ink now held', int(add.sum()), flush=True)
         look.held_bits = LM.pack(look.unpack('held') | add)
 src = looks_all if BOOK else mine
