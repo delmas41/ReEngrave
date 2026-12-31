@@ -304,6 +304,15 @@ def _sign_two_readings_enabled() -> bool:
 SIGN_TWO_READINGS_SWITCH = Switch("OMR_SIGN_TWO_READINGS", _sign_two_readings_enabled)
 
 
+def _sign_at_notes_height_enabled() -> bool:
+    """ROADMAP 2.751: `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT` (built OFF), read where it is defined, `sign_at_notes_height.enabled`."""
+    from . import sign_at_notes_height as _SNH
+    return _SNH.enabled()
+
+
+SIGN_AT_NOTES_HEIGHT_SWITCH = Switch("OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT", _sign_at_notes_height_enabled)
+
+
 def _flat_bowl_too_tall_enabled() -> bool:
     """ROADMAP 2.690 rule 2: `OMR_FLAT_BOWL_TOO_TALL` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `sign_two_readings.tall_bowl_enabled`."""
     from . import sign_two_readings as _ST
@@ -451,6 +460,9 @@ class Inference(str, Enum):
     #: whole shape on the page and the detector's class both name, collapsed to the latter -- one of the two it kept. Written GUESSED (blue),
     #: both spellings carried, the chosen first.
     CHOOSE_SIGN_TWO_READINGS = "choose_sign_two_readings"
+    #: ROADMAP 2.751. An alteration EVALUATE left NARROWED between the spelling a chord's note had and the sign standing level with it,
+    #: collapsed to the sign's -- one of the two it kept. Written GUESSED (blue), both spellings carried, the sign's first.
+    CHOOSE_SIGN_AT_NOTES_HEIGHT = "choose_sign_at_notes_height"
     #: ROADMAP 2.690 rule 2. An alteration EVALUATE left NARROWED between the flat a boxed sign's strokes named on a bowl taller than a
     #: flat's and the other sign the detector names, collapsed to the latter. Written GUESSED (blue), both spellings carried.
     CHOOSE_FLAT_BOWL_TOO_TALL = "choose_flat_bowl_too_tall"

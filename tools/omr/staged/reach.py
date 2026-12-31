@@ -389,6 +389,9 @@ STAGE_OF_FILE = {
     # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
     # (after the page-wide pass); its `tie` is a pure function ADJUDICATE's `adjudicate_sign_before_note` calls.
     "sign_before_note_ink.py": "GATHER",
+    # ROADMAP 2.751 (switch OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, built OFF): called by `gather_signs_before_notes`, files `Q.SIGN_AT_NOTES_HEIGHT_INK`; its
+    # `read_notes` is a pure function ADJUDICATE's `adjudicate_sign_at_notes_height` calls.
+    "sign_at_notes_height.py": "GATHER",
     # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON): files `Q.NOTE_MARK` and its `Q.CLAIMED_AREA` rows, the last step of the page-wide pass.
     "note_mark_ink.py": "GATHER",
     # ROADMAP 2.687 (switch OMR_NOTE_STEMS_BY_INK, default ON): files `Q.NOTE_STEM` / `Q.NOTE_STEM_AT` and the stems' `owner: stem` page-ink claims from its

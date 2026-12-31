@@ -1038,6 +1038,9 @@ ORDER: Tuple[str, ...] = (
     # (`Q.ACCIDENTAL_OWNER`) and the sign seen and not tied (`Q.SIGN_BY_ITS_INK`) -- because it is ADD-ONLY: silent where either already gave
     # the note a sign. Files nothing unset (its subjects, `Q.SIGN_BEFORE_NOTE_INK`, are filed only with the switch on).
     Q.SIGN_BEFORE_NOTE,
+    # ROADMAP 2.751 (switch OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, built OFF: skipped, nothing filed), AFTER EVERY OTHER SIGN READER: it speaks only where none of
+    # them read a sign from this note's own ink, and it needs the final place of each note of the chord.
+    Q.SIGN_AT_NOTES_HEIGHT,
     Q.ARC_KIND,
     # ⚠️ ROADMAP 3.2b, AFTER ALL THREE IT READS: `Q.ARC_KIND` (only a tie is
     # paired), `Q.ARC_OWNER` (the staff whose heads are searched) and
@@ -1428,6 +1431,11 @@ def run(log: Log, *, order: Sequence[str] = ORDER,
             # ROADMAP 2.653: OFF files nothing at all, so the record is what it was
             from . import sign_before_note_ink as _sbn
             if not _sbn.enabled():
+                continue
+        if quantity == Q.SIGN_AT_NOTES_HEIGHT:
+            # ROADMAP 2.751: OFF files nothing at all, so the record is what it was
+            from . import sign_at_notes_height as _snh
+            if not _snh.enabled():
                 continue
         if quantity == Q.NOTE_MARK_BINDING:
             # ROADMAP 2.719: OFF files nothing at all, so the record is what it was
