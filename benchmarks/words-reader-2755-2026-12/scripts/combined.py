@@ -3,7 +3,8 @@ ARM control: the same rows taken out and filed again by the pipeline's own funct
   1 the letter copier holds the whole barline's and the staff lines' ink (claim_readout's);
   2 the words of the earlier pages and `a 2` are known while the page is read (page_words.words_there with its `before`, no three-letter filter), and the fills use every gathered page's copies;
   3 a word's claim gives back a mark that begins under its letters' feet; the note marks are read again from the changed claims (and are told the words known by shape).
-  4 the bar's own dynamic rule (adjudicators/text.adjudicate_dynamic, its `word_boxes`) hears those known words too, not only the direction-word rows.
+  4 the bar's own dynamic rule (adjudicators/text.adjudicate_dynamic, its `word_boxes`) hears those known words too, not only the direction-word rows; and a letter GATHER gave to a KNOWN word stays the word's
+     (never the page reader's own guess that letters are a `tr` or a line of type: that took a real `ff`, Brahms p5 Violin 84).
   5 a dynamic that starts inside a known word and reaches out of it gives the word its own letters back and is what is left (the u of `piu` and an f were read as one `mf`).
 Only quantities filed by the functions named are replaced: earlier claims made from the replaced dynamic reads stay as they were."""
 import sys,os,re,json,pickle,glob,gzip,pathlib,time,numpy as np,cv2
@@ -37,7 +38,7 @@ for k in('observations','abstentions'):
     for r in rec[k]:
         if out(r): cnt[r['quantity']]=cnt.get(r['quantity'],0)+1
     rec[k]=[r for r in rec[k] if not out(r)]
-known={p:[] for p in JUDGED}
+known={p:[] for p in JUDGED}; held_back={}
 if RULES:
     twl=PW.the_words_letters
     def give_back(reads,letters,texts):
@@ -54,7 +55,7 @@ if RULES:
                     if rest:
                         print('rule 5',t['text'],[round(v) for v in b],sp,'->',sp[1:],left,rest,flush=True)
                         out.append(dict(letters=left,bbox=[b[0],b[1],k[2],b[3]],place_bbox=[b[0],b[1],k[2],b[3]],kind='word',level='refused',why='a_letter_of_a_word_the_word_reader_read')) if left else None
-                        nb=[max(k[2],min(box[q][0] for q in rest)),b[1],b[2],b[3]]; r=dict(r,spelling=sp[1:],letters=rest,bbox=nb,place_bbox=nb,level='guessed',candidates=[sp[1:],sp]); break
+                        nb=[max(k[2],min(box[q][0] for q in rest)),b[1],b[2],b[3]]; r=dict(r,spelling=sp[1:],letters=rest,bbox=nb,place_bbox=nb); break
             out.append(r)
         return twl(out,letters,texts)
     PW.the_words_letters=give_back
@@ -63,7 +64,8 @@ if RULES:
         lk=[l for l in looks_all if l.page==p][0]; before=[l for l in looks_all if l.page<p]
         cs=PW.copies(before+[lk]); pats=PW.patterns(cs); forms=PW.printed_forms(cs)
         if pats: PW.guessed_words(lk,pats,forms); known[p]=[w for w in lk.alone]
-        rec['abstentions']=[r for r in rec['abstentions'] if not(pg(r)==str(p) and r['quantity']=='direction_word' and r['reason']=='no_reading' and any(PW.overlap(r['detail']['bbox_page_px'],w.box)>.4 for w in known[p]))]
+        old=[r['detail']['bbox_page_px'] for r in rec['abstentions'] if pg(r)==str(p) and r['quantity']=='direction_word' and (r.get('detail') or {}).get('word_there')]
+        held_back[p]=known[p]; known[p]=[w for w in known[p] if not any(PW.overlap(b,w.box)>.4 for b in old)]      # what the page knew by itself stays as it knew it (`sempre piu` known whole); words are only added
     # rule 3
     freed={}
     for l in open(P+'dot2.under.txt'):
@@ -75,6 +77,12 @@ if RULES:
         if r['quantity']=='claimed_area' and d.get('source')=='direction_word' and isinstance(o,dict) and pg(r) in freed:
             keep=[i for i in o.get('page_strokes') or () if not any((lambda b:q[0]-2<=(b[0]+b[2])/2<=q[2]+2 and q[1]-2<=(b[1]+b[3])/2<=q[3]+2)(ps[(pg(r),i)]) for q in freed[pg(r)] if (pg(r),i) in ps)]
             if len(keep)<len(o['page_strokes']): print('given back',d.get('text'),set(o['page_strokes'])-set(keep)); o['page_strokes']=keep
+if RULES:      # a claim the page made for a dynamic that read a known word's letters is not made any more
+    def stale(r):
+        d=r.get('detail') or {}; v=r.get('value')
+        return r['quantity']=='claimed_area' and d.get('source')=='dynamic_letters' and pg(r) in JP and isinstance(v,list) and len(v)==4 and any(PW.overlap(v,w.box)>.3 for w in held_back.get(int(pg(r)),[]))
+    gone=[r for r in rec['observations'] if stale(r)]; print('dynamic claims on known words not made',len(gone),[r['detail'].get('text') for r in gone]); ids={r['id'] for r in gone}
+    rec['observations']=[r for r in rec['observations'] if r['id'] not in ids and not ids&set(r.get('basis') or ())]
 log,_=RR.rebuild_gather(rec); del rec
 staves={}
 for r in [r for lk in mine for r in log.rows(Q.CELL_BOX,R.page(lk.page),scope=R.Scope.SELF_AND_DESCENDANTS)]:
@@ -107,7 +115,7 @@ for p in JUDGED:
     DM.file_page(log,p,DPR.gray_of(pws))
     if RULES:
         orig=NM.inputs_from_log
-        def told(lg,q,_o=orig,_i=[(w,letters_ink(lk,w)) for w in known[p]]):
+        def told(lg,q,_o=orig,_i=[(w,letters_ink(lk,w)) for w in held_back.get(p,[])]):
             i=_o(lg,q); i['areas']+=[dict(kind='word',box=[min(b[0] for b in t),min(b[1] for b in t),max(b[2] for b in t),max(b[3] for b in t)],text=w.text,how='ink',id='known%d'%j,ink=t) for j,(w,t) in enumerate(_i) if t]; return i
         NM.inputs_from_log=told
     NM.gather_note_marks(log,p,getattr(pws.page,'rgb',None),progress=True)
@@ -123,7 +131,7 @@ if RULES:
 if not RULES:
     for lk in mine: lk.alone=[]; PW.words_there(lk)            # as wired today: the page alone; leaves lk.alone
 else:
-    for lk in mine: lk.alone=known.get(lk.page,[])
+    for lk in mine: lk.alone=held_back.get(lk.page,[])
 src=looks_all if RULES else mine; pool=PW.copies(src); PW.copies=lambda _l:pool
 st=PW.State(pages=mine)
 print('page word fills',G.gather_page_word_fills(log,st,state),'letter mold fills',G.gather_letter_mold_fills(log,state),'taken out',cnt,flush=True)
@@ -133,7 +141,7 @@ if RULES:
     heard={}
     for p in JUDGED:
         lk=[l for l in looks_all if l.page==p][0]
-        for w in known[p]:
+        for w in held_back.get(p,[]):
             own=PW.owner_of(w,lk.staves)
             if own is not None: heard.setdefault((p,lk.keys[own[0]][0]),[]).append(NS(value=w.text,detail=dict(bbox_page_px=[float(v) for v in w.box])))
     EV=AJ.Evidence; orows=EV.rows; used=[0]
@@ -142,7 +150,14 @@ if RULES:
         if q==Q.DIRECTION_WORD and s is not None and 'word_letter_on' in f.f_code.co_varnames: more=heard.get((s.page,s.system),[]); used[0]+=len(more); return list(r)+more
         return r
     EV.rows=rows
-RR.run_stages(log); print('rule 4 word boxes handed on',used[0] if RULES else None); res={'record':log.to_json(),'summary':log.summary()}; del log
+    from tools.omr.staged.adjudicators import text as TX
+    given={k for p in JUDGED for r in log.rows(Q.DYNAMIC_PAGE_READ,R.page(p),scope=R.Scope.SELF_AND_DESCENDANTS) if (r.detail or {}).get('kind')=='word' and r.detail.get('why')=='a_letter_of_a_word_the_word_reader_read' for k in r.detail.get('letters') or ()}
+    oink=TX._ink_is_the_words; kept_out=set()
+    def ink_is(ev,row,group,boxes):                       # a letter GATHER gave to a word stays the word's, when one unread box sends its bar back to the letter boxes
+        if row.subject.to_key() in given: kept_out.add(row.subject.to_key()); return True
+        return oink(ev,row,group,boxes)
+    TX._ink_is_the_words=ink_is
+RR.run_stages(log); print('rule 4 word boxes handed on',used[0] if RULES else None,'letters kept the word\'s',len(kept_out) if RULES else None); res={'record':log.to_json(),'summary':log.summary()}; del log
 with L.traced_export(): xml,rep=E.to_musicxml(res)
 pathlib.Path(P+'combined.%s.%s.musicxml'%(n,arm)).write_text(xml)
 json.dump({k:[r for r in res['record'][k] if r['quantity'] in('letter_mold_fill','dynamic_page_read','note_mark','dynamic','direction','direction_word')] for k in('observations','abstentions','verdicts')},gzip.open(P+'combined.%s.%s.json.gz'%(n,arm),'wt'),default=str)
