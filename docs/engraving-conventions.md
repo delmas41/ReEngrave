@@ -504,7 +504,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 
 - **Says:** ledger lines are drawn somewhat heavier than the staff's own lines.
 - **Predicts (mechanically):** **in a staff-line-erased image, ledger rungs should SURVIVE an erasure tuned to the staff lines**, because they are heavier. A reader that erases at the staff-line weight and loses its ledger rungs has over-erased.
-- **Numbers:** Bravura `legerLineThickness` **0.16** vs `staffLineThickness` **0.13** — about **23% heavier**.
+- **Numbers:** Bravura `legerLineThickness` **0.16** vs `staffLineThickness` **0.13** — about **23% heavier**. **Corrected 2026-12-30** (wording, from a book check): 23% is that one font's default; engraving practice makes a ledger about TWICE as thick as a staff line. SCOPE: current practice; neither figure is measured on our plates.
 - **Literature:** SMuFL *engravingDefaults*; Bravura `engravingDefaults`. "Variable in magnitude, consistent in direction. **23% is not a large margin and may not survive a low-resolution bitonal scan.**"
 - **Measured here:** not measured here. ⚠️ The repo's adjacent measurement runs the other way: `remove_staff_lines` clears only a median **55%** of a Litolff cell's line ink, and staff residue "does not come out as residue-shaped rows — **2 of 1,244 and 16 of 6,055** — because the surviving line ink is CONNECTED to everything else and lives inside the blobs".
 - **Status:** LITERATURE ONLY (untested here)
@@ -794,7 +794,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 - **Status:** LITERATURE ONLY (untested here)
 - **Rigid or publisher-dependent:** rigid.
 - **Would be falsified by:** engraved chordal seconds drawn with both heads on one side.
-- **Known exceptions:** clusters of three or more adjacent notes, where "middle notes appear on the opposite side".
+- **Known exceptions:** none in current practice. **Corrected 2026-12-30** (wording, from a book check; agrees with Sean's 2026-12-22 words that two notes a second apart are always on opposite sides of the stem): in three or more neighbouring notes the heads alternate sides strictly. SCOPE: general engraving; a print laid out another way has not been seen on our plates.
 - **Code:** no consumer found.
 
 ### A second is always on opposite sides of the stem — never the same side, at any distance
@@ -807,8 +807,8 @@ the repo file's rule is that **the tree outranks the ledger**:
 - **Measured here:** built and print-checked against `benchmarks/omr-notehead-precision-2026-09/out/print/dyads/` (A06 dy 0.53, A09 0.32, A10 0.745, A11 0.49 — manager-checked doubled heads, refused by this rule; A07 dy 0.985, a real third, and A14/A16/A17/A18, real adjacent non-overlapping notes, stand). One-page A/B on Litolff p3, GATHER+ADJUDICATE only (`--through adjudicate`) — see `benchmarks/omr-notehead-precision-2026-09/FINDINGS.md` for the refusal count and Sean's crop judgement.
 - **Status:** MEASURED HERE (print-checked on the diagnosis crops; the p3 A/B is the reach measurement)
 - **Rigid or publisher-dependent:** rigid as engraving; the READING abstains (never refuses) where no `Q.STEM` row meets the glyph, since a merging plate can lose the stem before it loses the head.
-- **Would be falsified by:** a printed real interval (second or closer) drawn with both heads on one side of the stem — `[L19]`'s own known exception (clusters of three or more) is the nearest candidate and is not excluded by construction.
-- **Known exceptions:** a cluster of three or more adjacent notes, where a middle note may sit on either side (`[L19]`'s own exception); a note this rule cannot attach to any stem at all (abstains, does not refuse).
+- **Would be falsified by:** a printed real interval (second or closer) drawn with both heads on one side of the stem.
+- **Known exceptions:** a note this rule cannot attach to any stem at all (abstains, does not refuse). **Corrected 2026-12-30** (wording, from a book check): clusters of three or more are NOT an exception -- their heads alternate strictly.
 - **Code:** `tools/omr/staged/adjudicators/notehead_precision.py` `_notehead_same_side_second_refusal` (reason `same_side_second`).
 
 ### A beam is angled by the OUTER interval, and is horizontal in three named cases
@@ -903,6 +903,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 `[C20]`
 
 - **Says:** the engraver never leaves a sounding part's bar empty — **silence is written.**
+- **Corrected 2026-12-30** (wording, from a book check; not a ruling of Sean's): one exception: the spare staff of a divided or solo part may be left blank, with no rest, in bars it does not use. SCOPE: current engraving practice, divisi and solo staves only; not seen on our plates. A blank bar there is still never written as silence unmarked.
 - **Predicts (mechanically):** ink coverage in a cell separates "this instrument rests here" from "the detector found nothing here" — **two facts that currently produce the identical `<rest measure="yes"/>`.**
 - **Numbers:** **no measurement of the discriminator.** The gap is quantified: "**66 bars hold no gathered ink at all; 178 come out with no event**", so on **112 bars the page gave us ink and no event came out**.
 - **Literature:** not covered — it is the premise beneath *One whole rest fills any bar* `[L27]` rather than a stated rule.
@@ -936,7 +937,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 - **Literature:** Gould p.284 (*placing rests*, percussion chapter): "Centre each rest around the middle space or on the middle line"; "When there are multiple lines, place a rest that is part of a beat on a horizontal level with adjacent notes."
 - **Measured here:** not measured here. ⚠️ The x half is the one this project could use now: `[C64]` measured that a column through a system is one instant (1.62× / 2.29× against a null) and the INFER stage consumes it — **a rest aligning with adjacent notes is an onset the column layer currently cannot see**, because `Q.EVENT` groups noteheads.
 - **Status:** LITERATURE ONLY (untested here)
-- **Rigid or publisher-dependent:** Gould states it for percussion staves; the same default holds generally. **Multi-voice writing displaces rests deliberately.**
+- **Rigid or publisher-dependent:** Gould states it for percussion staves; that the same default holds generally is OURS, not the source's (corrected 2026-12-30). **Multi-voice writing displaces rests deliberately.**
 - **Would be falsified by:** rests whose height varies with the surrounding pitch in single-voice writing.
 - **Known exceptions:** multi-voice displacement (LilyPond's `voiced-position . 4`) — the same exception that breaks the whole/half slot discriminator.
 - **Code:** no consumer found.
@@ -1089,6 +1090,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 `[C81 + L39]`
 
 - **Says:** in this repertoire the natural-horn, natural-trumpet, timpani and tuned-percussion staves carry no key signature at all — the accidentals are written in.
+- **Corrected 2026-12-30** (wording, from a book check; not a ruling of Sean's): tuned percussion (glockenspiel, xylophone, vibraphone and the like) MAY carry a key signature; the claim holds for horns, trumpets and timpani. SCOPE: current practice. The code's set names timpani, horns and the trumpet kind only.
 - **Predicts (mechanically):** ⚠️ **a ZERO read on one of those staves is EXPLAINED, not a failure.** Such a staff must be excluded as a witness to the page's key, and its own zero must not be treated as a disagreement. **A reader that votes a system's key signature onto every staff will write a wrong signature onto exactly these staves; a reader that flags them as failures will mis-rank its own work.** Which staves these are is knowable from the margin label or the score order **before any ink is read**.
 - **Numbers:** none, from either source.
 - **Literature:** MOLA, *Parts*: "Traditionally, horns, tuned percussion, and timpani use any required accidentals rather than a key signature." ⚠️ **"Traditional rather than absolute" — MOLA's own word is "traditionally"**, and modern editions increasingly do print signatures for horns. "Expect it to hold on 19th-century plates and to weaken after."
@@ -1251,6 +1253,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 `[C36 + L51]`
 
 - **Says:** a slur is drawn **between** its notes, so the arc is narrower than the run it binds.
+- **Corrected 2026-12-30** (wording, from a book check; not a ruling of Sean's): "inside both outer head centres" is what was measured on engraved fixtures, not a limit of the convention: an end may also stand on a head's centre, or at a stem. SCOPE: general engraving. Never refuse an end for reaching a centre or a stem.
 - **Predicts (mechanically):** **the arc box must be PADDED before asking which noteheads it covers, or the outer note at each end is dropped.**
 - **Numbers:** ⚠️⚠️ **the literature could not supply the number and this repo measured it.** Literature: `UNSOURCED — believed true, not verified`; "**Gould's *Behind Bars* almost certainly states it in the slurs chapter, which the sample pages do not include.**" Measured here: a notehead is UNDER the arc at **0.00–0.19 notehead widths vs 0.32** — constant **`_SLUR_ARC_PAD_NOTEHEADS = 0.25`**, identical output at 0.25 or 0.5.
 - **Literature:** it follows from the endpoint-offset rules Dorico and LilyPond both parameterise (`note-head-gap` **0.2**, `stem-gap` **0.35** staff spaces), but **no source consulted states the horizontal inset directly.**
@@ -1344,6 +1347,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 `[C42]`
 
 - **Says:** vertical stacking of two arcs names their kinds.
+- **Corrected 2026-12-30** (wording, from a book check; not a ruling of Sean's): SUPERSEDED as a statement of the rule by Sean, 2026-12-25 (`docs/page-facts.md`): the tie is the arc CLOSEST TO THE NOTES and the slur is outside it, above or below. "The lower is the tie" holds only where both arcs stand above their notes. SCOPE: general. The figures below are the history of the old form.
 - **Predicts (mechanically):** a **pairwise** discriminator for the only population it addresses — stacked pairs whose two readings DISAGREE.
 - **Numbers:** S6's precondition (a y-disjoint sibling arc overlapping in x) is met by **442 of 779 arcs (56.7%)**, of which **181 pairs** have two readings that DISAGREE. S6 **holds at 0.740** on the tight band and "survives every relaxation while gaining only 8% population — **robustness, not a bigger result**". ⚠️ **The absolute-position form is already REFUTED at 0.517, so its power is PAIRWISE.**
 - **Literature:** not covered.
@@ -1502,7 +1506,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 `[L54]`
 
 - **Says:** for piano and harp, a dynamic that governs **both hands** is placed in the gap between the staves.
-- **Predicts (mechanically):** ⚠️ **in the inter-staff gap of a braced pair, a dynamic belongs to BOTH staves, not to the nearer one. A nearest-staff attribution rule is STRUCTURALLY WRONG there** and will assign a shared mark to one hand.
+- **Predicts (mechanically):** ⚠️ **in the inter-staff gap of a braced pair, a dynamic CENTRED between the two staves belongs to both hands.** Corrected 2026-12-30 (wording, from a book check): not every dynamic in the gap does -- one hand's own dynamic may also stand there, close to its staff, or outside the pair. SCOPE: piano and harp; Sean's rulings on gap dynamics are about instrumental staves and he has not been asked about a braced pair.
 - **Numbers:** none.
 - **Literature:** Dorico via Steinberg help: "For grand staff instruments, such as piano or harp, dynamics are usually placed between the two staves, but can be placed both above and below when each staff requires separate dynamics." Strong convention.
 - **Measured here:** not measured here. ⚠️ **It is a named structural exception to a shipped rule.** `[C46 + L53]`'s re-attribution moves a letter to the staff whose band it stands in — measured **73% own band / 24% staff above, distance exactly 1, no exceptions** over 18 pages of 9 publishers — but that corpus is orchestral. **On a keyboard page this convention says the correct answer is BOTH**, which the rule has no way to express. The repo's brace handling is separately unreliable: *A BRACE means ONE PLAYER* `[C65]` records that all three incumbent sites decide brace-vs-bracket by `len(staves) == 2`.
@@ -1534,6 +1538,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 `[C51 + L58 + L61]`
 
 - **Says:** the mark sits at the head end of the note, away from the stem, and its **x is the head's x**.
+- **Corrected 2026-12-30** (wording, from a book check; not a ruling of Sean's): one mark is not centred on the head: a LONE staccato dot or wedge at the stem end of a note may be centred on the stem (on the head is also usual). With a second mark the dot goes back to the head. SCOPE: current engraving practice. A join by x must accept the stem's x for a lone dot or wedge.
 - **Predicts (mechanically):** ⚠️⚠️ **THE X OFFSET BETWEEN A MARK AND ITS NOTE IS ZERO, which makes x a strong, TIGHT join key, while y is the LOOSE one. A join built on x with a y side-test is better conditioned than a Euclidean nearest-neighbour.** The SIDE is determined by the stem direction, so "a nearest-notehead attachment that ignores the side will take marks from the wrong note **about half the time**"; and **a mark with no notehead on the correct side must be left UNATTACHED** rather than given to the nearest thing available.
 - **Numbers:** ✅ **the literature's "x offset is zero" and the repo's swept window are the same claim.** Measured here, swept over eight works and scored against truth by index, the window is a **flat plateau from 0.50 to 2.50** — 197 placed, precision **0.980**, placement rate **0.904** — "with a cliff below it" at 0.30 (106 placed, placement 0.486). The shipped `_ARTIC_MAX_DX_NOTEHEAD_WIDTHS = 0.75` "sits in the middle of the plateau rather than on either edge". Bravura `articStaccatoAbove` **0.336 × 0.336** staff spaces.
 - **Literature:** Dorico, *Positions of articulations*: "Articulations are placed on the notehead side by default"; "Articulations on the notehead side are always centered horizontally on the notehead". IU, *Articulations*: "Place on note head side, outside staff (except staccato)."
@@ -1547,7 +1552,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 ### A FERMATA hangs over whatever sounds beneath it — which is often a whole-bar rest, not a note
 `[C52 + L62]`
 
-- **Says:** unlike an articulation, a fermata does not attach to a notehead; it is drawn **above** the staff by default, inverted below only for a lower voice or a shared staff.
+- **Says:** a fermata is centred on what it stands over -- a notehead, a rest or a barline (corrected 2026-12-30, wording, from a book check: the older "it does not attach to a notehead" was wrong; what differs from an articulation is that the class's side does not pick the carrier, and a rest serves as well as a note). Never over blank space. It is drawn **above** the staff by default, inverted below only for a lower voice or a shared staff.
 - **Predicts (mechanically):** ⚠️ **the articulation attach rule (nearest notehead on the class's side) STRUCTURALLY CANNOT REACH MORE THAN HALF of this population**, so fermatas need their own router and their own distribution. ⚠️ And the literature adds a contest the repo has not modelled: **a fermata is expected in the band ABOVE its staff, which on a conductor's page is the same band the staff above's DYNAMICS occupy — so fermata and dynamic detections in one gap are competing for the same ink and need arbitration, not independent attribution.**
 - **Numbers:** Bravura `fermataAbove` **2.408 × 1.328** staff spaces — "wide and low, an easily separated shape", bbox SW `[0.012, −0.012]`, i.e. entirely above the baseline.
 - **Literature:** ⚠️ `UNSOURCED — believed true, not verified` **for the "above by default" claim; no source consulted states it.** "**The GEOMETRY is sourced**" (Bravura `glyphBBoxes`; SMuFL's above/below registration rule), and SMuFL's provision of paired `fermataAbove` / `fermataBelow` glyphs implies the two-sided convention.
@@ -1604,6 +1609,7 @@ the repo file's rule is that **the tree outranks the ledger**:
 `[C87]`
 
 - **Says:** unlike an articulation, whose side its class name states, an ornament's side is **fixed by convention — above**.
+- **Corrected 2026-12-30** (wording, from a book check; not a ruling of Sean's): a trill's `tr` is not centred on its note in current practice: its left edge stands flush with the left edge of the head. Said of `tr` only, not of turns or mordents. SCOPE: current engraving practice; not counted on our plates. The join by nearest head in x is wide enough for either.
 - **Predicts (mechanically):** it is "an articulation's geometry with the side fixed by convention rather than stated by the class name" — so the same nearest-notehead-in-x rule applies, with `above` **hard-coded rather than parsed**.
 - **Numbers:** ⚠️ **the convention carries no sweep and no plateau, and the code says so**: `_ORNAMENT_MAX_DX_NOTEHEAD_WIDTHS = 1.0` is **"declared UNMEASURED"**, "against the articulations' swept-plateau `0.75`" — "unlike the articulation constant it copies, **no corpus exists to sweep it on**".
 - **Literature:** not covered for these classes. ⚠️ The adjacent literature rule is *An articulation above SITS on its position; one below HANGS from it* `[L59]`, which says the glyph name carries its side and determines which edge of the box is the meaningful y.
