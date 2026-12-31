@@ -196,3 +196,24 @@ def test_the_sign_printed_before_the_moved_note_still_governs_it():
         p = rec(2, g, Q.PITCH, "A3", decider)
         evaluate.run_over(log, [p])
         assert [v.value for v in log.verdicts(Q.ACCIDENTAL, g)] == want, decider
+
+
+def test_a_guess_on_one_box_of_a_head_never_makes_its_other_box_plain():
+    """Litolff p1 Flutes 46 and Brahms p18: one head, two boxes that disagreed (blue); this rule moved the box we do not write and the note went plain."""
+    from tools.omr.staged import export as E
+
+    class Rec:
+        def __init__(self, decider):
+            self.v = {"b": dict(outcome="decided", decider=decider, value="E6", candidates=[dict(value="E6", support=2.0), dict(value="F6", support=1.0)])}
+
+        def verdict(self, _q, sub):
+            return self.v.get(sub)
+
+    def written(decider, other="E6"):
+        dets = [dict(category="notehead", pitch=p) for p in ("E6", other)]
+        E._same_print_twin_stays_blue(Rec(decider), [("g", c, s, None, 0, d, None) for c, s, d in zip((.5, .3), "ab", dets)], {"g": (.5, "a")})
+        return dets[0]
+
+    assert "F6" in json.dumps({k: v for k, v in written("infer:same_print_same_place").items() if k != "pitch"})
+    assert written("restate_pitch") == dict(category="notehead", pitch="E6")             # a reading may agree
+    assert written("infer:same_print_same_place", other="F6") == dict(category="notehead", pitch="E6")   # a disagreement is the fold rule's to mark

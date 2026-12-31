@@ -3826,6 +3826,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
         if accidental_follows_written_twin_enabled():
             _written_twin_takes_accidental(rec, queued, best)   # ROADMAP 2.390 r2: the accidental of a fold stands on the box that is written
         _settle_folded_pitches(rec, queued, best)           # ROADMAP 2.290 r4: ONE position per folded head, never the more confident box's
+        _same_print_twin_stays_blue(rec, queued, best)      # ROADMAP 2.752: a guess on one box of a head never makes the other box plain
         for gid, conf, sub, run, ci, det, s in queued:
             if gid is not None and best[gid][1] != sub:
                 _drop("mark_group_duplicate", _again(sub))
@@ -5736,6 +5737,25 @@ def _settle_folded_pitches(rec: "Record", queued: List[Any], best: Dict[str, Tup
         if win is not None:
             cands = [{"value": q[5]["pitch"], "support": q[1], "source": q[2]} for q in heads]
             _add_guess(win[5], {"stage": "EXPORT", "rule": FOLD_PITCH_RULE, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": win[5]["pitch"]}}, "fold_pitch")
+
+
+def _same_print_twin_stays_blue(rec: "Record", queued: List[Any], best: Dict[str, Tuple[float, str]]) -> None:
+    """ROADMAP 2.752 (inert unless `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` moved a box). One head boxed twice, whose boxes named two pitches, is written blue
+    (`FOLD_PITCH_RULE`). Where the two agree only because the box NOT written was given its place by the notes printed like it, that agreement is our
+    guess and not a second reading: the written note stays blue, with that guess's two pitches (Litolff p1 Flutes 46, Brahms p18). Moves no pitch."""
+    members: Dict[str, List[Any]] = {}
+    for q in queued:
+        if q[0] is not None and q[5].get("category") == "notehead" and q[5].get("pitch"):
+            members.setdefault(q[0], []).append(q)
+    for gid, qs in members.items():
+        win = next((q for q in qs if q[2] == best[gid][1]), None)
+        if len(qs) < 2 or win is None or same_print_guess_of(rec, win[2]) is not None:
+            continue
+        for q in qs:
+            g = same_print_guess_of(rec, q[2]) if q is not win and q[5]["pitch"] == win[5]["pitch"] else None
+            if g is not None:
+                _add_guess(win[5], g, "same_print_twin")
+                break
 
 
 def _record_tie_pairs(rec: Record) -> Optional[Dict[str, Any]]:
