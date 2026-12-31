@@ -6218,7 +6218,7 @@ def _draw_unsettled_curves(curves: Sequence[tuple], measures: Sequence[Dict[str,
         counters["arc_kind_unread_marked"] = counters.get("arc_kind_unread_marked", 0) + 1
         if _FILED is not None:
             _file("tie_pair/%s|%s" % orig, _ME.SPOT, ARC_PLACE_NOT_READ_WORD, "_draw_unsettled_curves", to=first.get("glyph"))
-        if not _slur_in_one_voice(voice_of, first, last):
+        if (voice_of.get(id(first), 0) or 1) != (voice_of.get(id(last), 0) or 1):          # 0 (bar not split) is written `<voice>1`, as for ties
             counters["unsettled_curve_two_voices_words_only"] = counters.get("unsettled_curve_two_voices_words_only", 0) + 1
             continue
         busy = {n for n, s0, s1 in slur_spans if not (s1[0] < sm or tm < s0[0])}

@@ -87,3 +87,27 @@ def test_a_box_of_the_same_mark_reading_another_place_is_listed_so_export_never_
     out = [{"status": "written", "kind": "tie", "start": "e", "stop": "e_box"}]
     N.name_ties_by_ink(out, {"e": 1, "e_box": 1}.get, {"e": 1, "e_box": 1}.get, lambda k: [("c_box", 3)] if k == "e_box" else [])
     assert out[0]["one_place_by_ink"] == 1 and out[0]["boxes_at_another_place"] == ["c_box"]
+
+
+@pytest.mark.parametrize("voices,drawn", [((0, 1), True), ((1, 0), True), ((1, 2), False)])
+def test_a_bar_not_split_into_voices_is_voice_one_so_the_curve_is_drawn(voices, drawn):
+    """Litolff p4 Clarinet D4 -> C4: a bar never split reads voice 0 and is written `<voice>1`; two real voices keep the red words alone."""
+    a, b = {"glyph": "a"}, {"glyph": "b"}
+    counters = collections.Counter()
+    SX._draw_unsettled_curves([(0, 1, a, b, ("a", "b"))], [{"detections": [a]}, {"detections": [b]}], {id(a): voices[0], id(b): voices[1]}, [], counters)
+    assert bool(a.get("slur_states")) is drawn and SX.ARC_PLACE_NOT_READ_WORD in a["unread_arc_words"]
+
+
+def test_litolff_p5_horn_bars_168_169_the_two_inks_read_two_places_so_the_curve_is_red(monkeypatch):
+    """One of the three gains the repair withdraws: the ink reads two places, so no name is copied and Sean's red curve stands."""
+    monkeypatch.setenv(N.ENV, "1")
+    c = copy.deepcopy(json.load(gzip.open(FIX / "arc_ties_red_horn_168_2_744.json.gz", "rt"))["export"])
+    rec = SX.Record({"record": {"observations": c["observations"], "verdicts": c["verdicts"], "abstentions": []}})
+    ties = {"pairs": {tuple(k): v for k, v in c["pairs"]}, "contradictions": [], "linked": [], "consumed": set(), "reasons": {}, "refused": collections.Counter()}
+    measures = [{"detections": m["dets"]} for m in c["measures"]]
+    SX._record_tie_spans(measures, ties, {}, collections.Counter(), rec=rec, counters=collections.Counter())
+    (sm, tm, first, last, orig), = [u for u in ties["unsettled"] if u[4] == ("glyph/5/1/4/10/12", "glyph/5/1/4/11/4")]
+    assert (first["pitch"], last["pitch"]) == ("C4", "B3")
+    counters = collections.Counter()
+    SX._draw_unsettled_curves([(sm, tm, first, last, orig)], measures, {}, [], counters)
+    assert counters["unsettled_curve_drawn_red"] == 1 and first["unread_slur_numbers"] and last["unread_slur_stop_numbers"] and not first.get("tied_to_next")

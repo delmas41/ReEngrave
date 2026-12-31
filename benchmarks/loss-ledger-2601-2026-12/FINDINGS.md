@@ -14255,3 +14255,29 @@ heads' ink reads a place (ledger "count does not fit"), not by trusting the box.
 `test_arc_named_after_2_734.py`, whose older copy-mechanism cases now state the ink field the real reads lack. The 86 arc/tie/slur test files: 1170 passed unset and ON (final code). The
 registry/flag/reach/claim/wiring set, switch ON: 1126 passed, 6 skipped, 1 failed (docs/data-flow.md stale; regenerated, its file and the index tests 36 passed).
 `staged.check`: 255 open, unset and ON (ON again on the final code). The registry set ran before the last guard. No page read, no fast tier (the shared landing's).
+
+## LANE 2.744 round 2 (2026-12-30): AN UNSETTLED TIE CURVE IS DRAWN IN RED, NEVER DROPPED (STAGED EXPORT; same switch, still OFF)
+
+**Cause of round 1's loss.** Where the ink shows no one place and the two notes are written at two pitches, the file could hold no tie, and nothing drew the curve. **Lesson.** A
+refusal to rename is not a refusal to draw: the curve and the name are two answers (Sean, 2026-12-30: "Why does it have to drop? ... In red").
+
+**Built.** `export.py:_draw_unsettled_curves`: the curve between the two notes it is bound to, with 2.595's unread marking (slur shape, dashed, `#D00000`), red words
+`tie or slur: same place not read from the ink` at the first note, filed at the spot and counted `arc_kind_unread_marked`. Neither note renamed, no tie written. Where the two notes
+are in two voices or every slur number is busy: the red words alone. A bar never split into voices counts as voice 1 (as for ties). Where both notes are already written at one
+pitch: the tie stays, blue (round 1). MusicXML hangs a slur off the chord's first note, so in a chord the curve stands on the chord, not on the tied head.
+
+**The three lost gains now show a red curve** (MusicXML and the LilyPond source): Litolff Flutes 49-50 (two), Horn 103-104, p4-5 Horn bars 168-169 (file bars 56-57). The repaired case
+itself (Flute 168-169) is red too, his E flat 6 standing. LilyPond renders them dashed red (checked on the bar cut out and on a wide page). **The whole-score PDF of Litolff p4-5 does
+not show the last bars at all**: the last system runs off the right edge of the page (score layout, not this lane).
+
+**Scoring.** `bar_truth` reads a dashed red slur as MARKED (`_drawn_unread_arc`), never a slur right or wrong: no scorer change needed for that. One cost: on Litolff p1-3 (Flutes
+49-51, his "tied") unset draws 2.621's blue seen-not-joined curves, which score "seen"; the red curve takes their place and his tie now scores "not tied" (seen -> wrong 1, seen ->
+right 2 for the two extra-slur items that go). To credit it the scorer would need: a dashed red curve between two notes he says are tied counts as "seen".
+
+**Replay** (switch off against on, 14 answered pages): right -> wrong 0 on every page. Judged moves: Litolff p1-3 Clarinet 94 two ties come right, plus the Flutes items above; Brahms p25
+Clarinet 490 slur comes right; no other moves. New red curves (with the new words): Litolff p1-3 4 (Bassoon bar 11, Flutes 49, 50, Horn 103), p4-5 3 (Flute, Clarinet bar 1, Horn), p7-9 0; Brahms p13-14 1
+(Clarinet, on p13, unjudged), p1, p4-5, p8, p19, p25 0. Unset byte-identical to main on Litolff p4-5.
+
+Round 1's first build (curves turned to plain slurs, 5 judged marks broken) is not what this is: no note is renamed or carried, and the one-pitch ties stay ties.
+
+**Tests.** Real records: Flutes 49 and Horn 103 cuts (`test_arc_named_after_2_734.py`), Flute 168-169 (`test_arc_ties_named_by_ink_2744.py`). p4-5 Horn 168-169 (`arc_ties_red_horn_168_2_744.json.gz`). Arc/tie/slur set 1170 passed unset and ON before the voice fix, 1173 ON after it; flag/registry set ON 1354 passed, 11 skipped (1281 passed, 11 skipped on the final code, a smaller file list); `staged.check` 255 ON on the final code; arc set 1174 passed unset on the final code.
