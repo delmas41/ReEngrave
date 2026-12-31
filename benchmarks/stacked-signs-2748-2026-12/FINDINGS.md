@@ -72,3 +72,77 @@ Switches built OFF: no all-ON read exists yet (`allon` still waits for its other
 - No pipeline run: the exported file was not checked. A seen, unread sign must still end blue or red; not built.
 - Brahms p8 was not read: no saved read of it was found among the lane reads.
 - 15 of 15 on unanswered pages is our look, not Sean's.
+
+---
+
+# LANE 2.751 (2026-12-30): the sign level with each note of a chord, built OFF
+
+STAGED path. Branch `lane-2.751-sign-at-its-notes-height`, switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`.
+Case book: yes -- the replay below is the check on the bars the rule fires on; the case book proper was not run.
+
+## Cause and process lesson
+
+**Cause.** The signs of a chord touch, or stand in one box. Our readers asked "what is this blob?" and got one answer for two signs. The strokes are clean, but only at the right note's height, and an upright is lost when the staff lines are rubbed out.
+
+**Lesson.** A dry run on the probe's own notes and hand-named signs is not the build. With our own learned shapes and our own stems the same rule read three signs the probe could not, lost one it could, and first invented signs on the two *unanswered* Litolff and Brahms pages (the letters "ff", a key flat, a broken natural). Every one of those became a never. The unanswered pages found what the answered ones could not.
+
+## What was built
+
+GATHER `sign_at_notes_height.measure_page`, called inside `gather_signs_before_notes`: one row per note of a chord, saying which sign's uprights fit at its height. ADJUDICATE `adjudicate_sign_at_notes_height` reads the notes of one stem together. EVALUATE `narrow_sign_at_notes_height` leaves the spelling open between that sign and what the note had, for that note and the later notes of the same letter and octave in the bar. INFER `choose_sign_at_notes_height` chooses the sign. EXPORT writes it blue.
+
+It is a decision of its own beside `adjudicate_sign_before_note`, not inside it, so that unset nothing moves and the arc readers of that decision are untouched.
+
+It speaks over a boxed sign only where that box is shared with another note, or where two boxes were tied to one note. It never speaks where a sign was read from its own ink for that note.
+
+**Ink or box.** Place: ink (the uprights' own columns). Kind: ink (how far each upright runs up and down from the note's height, lines in). Owner: ink (the note's line or space at its own x; the chord from the stem its ink touches). The chord's boxes only say where the search ends on the right; boxes of rests and dynamics only bar their columns.
+
+**Cut-offs.** All were tuned on our two plates, so none decides; every one only narrows and the note ends blue: fit no worse than 6, next kind at least 2 worse, a flat with more than .4 ink at its upper right is no flat, broken uprights joined under .42 space, search 3.2 spaces left. Shapes are learned from the page's own named signs; under three examples or a wide spread, a starting shape stands. A kind is named only if the page's shapes or the starting shapes name it and the other set names no different one.
+
+**Prior work.** Probes BF, BU, DG, DN (above); 2.653 (`gather_signs_before_notes`, extended here), 2.669 (another staff's sign, left to run after this rule), 2.720 (a note and a sign that share ink: tested, nothing built), 2.737.
+
+## Of the probe's 18
+
+- **Read, 14:** Brahms Viola 263, Viola 276, Oboe 274, Oboe 365, Oboe 366 (both notes), Bassoon 362, Violin 363; Litolff Clarinet 149, 155, 302, Bassoon 170, Violin 168, 170.
+- **Not read, 4:** Brahms Violin 362 (a sign seen, flat or natural not told apart: blue, as before), Bassoon 276; Litolff Bassoon 221, Clarinet 296.
+- That is **11 of the probe's 12**, plus three it was silent on. Clarinet 296, its twelfth, is not reached: our own place for that note is one step off, so its sign does not stand at the height we look.
+- **Bassoon 276, Bassoon 221 and Clarinet 296 are still written plain and wrong.** Nothing fits at Bassoon 221; at Clarinet 296 the only near fit is a natural, which is what is written; at Bassoon 276 a sharp fits badly (7.9). Moving the "seen" line from 6 to 9 would turn Bassoon 276 and two other lost Litolff notes (Clarinet and Oboe 283) blue, and 10 right notes with them. Not done: a choice for the manager.
+
+Three more lost notes are read: Litolff Viola 54, Bassoons 81; Brahms Bassoon 84.
+## Replay from saved gathers, all five stages, switch on against off
+
+No page read. Only the reader after the page-wide pass and the later stages ran again. The replay tool refuses these records without `--force` because they were read on an older commit, so it stamps them `proof: false`; on Litolff 1-3 every re-run row was compared with the saved ones and only ids and timings differ.
+
+**Litolff, answered pages 1, 2, 3, 5, 7, 8, 9.** Now right, all blue: Viola 54 (G flat), Bassoons 81 (E flat), Clarinet 149 (C sharp), Clarinet 155 (G sharp, and two later ones in the bar), Bassoon 170 (A), Violin 168 (F sharp, and two later ones), Violin 170 (A), Clarinet 302 (C sharp). Pitches wrong to right 12, right to wrong 0, invented 0. One tremolo slash is also written now (p1-3).
+
+**Brahms, answered pages 1, 4, 5, 8, 14, 19, 25.** Now right, all blue: Violin 9 (B natural), Bassoon 84 (A, and a later one), Viola 263 (D natural), Oboe 274 (D flat), Viola 276 (F sharp), Bassoon 362 (C flat), Violin 363 (D flat), Oboe 365 (E), Oboe 366 (A and E), Bassoon 472 (F sharp, and a later one). Pitches wrong to right 12, invented 0. One tie is also written now (p4-5).
+
+**The bar-truth command prints FAIL on Brahms p14: right to wrong 1.** Viola 276's lower note was already written half a beat early, as a plain F. It is now a blue F sharp at the same wrong beat. The command names an extra note by its pitch, so "extra F" went and "extra F sharp" came. The sign is right on the print; the beat was wrong before. No other page fails.
+
+Judged tiles: the same tallies on and off on every page. Right plain notes turned blue: 0. Places where a seen sign now ends blue or red that was plain before, beyond the notes named above: 0. Red bars: unchanged.
+
+## Pages Sean has not answered (our look, not his)
+
+Litolff 10 and 11, Brahms 7 and 24; the probe used none of them.
+- **One disagreement with today's file: Litolff p10, second system, Bassoon, bar 14 of the system, lower note.** Today plain B flat; a natural is printed. Ours: right.
+- It was first *missed*. The staff's key was not read; INFER filled it, and the key's flat was written plain in the second EVALUATE pass, after our rule's one turn. The rule is now asked again there (test with the same shape). No answered page showed this.
+- **Open: the note tied to it in the next bar (`glyph/10/1/3/14/4`) follows to B natural but is written PLAIN.** EXPORT's `_record_tie_spans` carries the blue across a tie only for the 2.614 half-note guess, not for this one (by reading the code, nor for 2.669's or 2.690's). It is tie code, outside this lane's fence, so not touched. The only case on the 16 pages. It should be closed before the switch goes on.
+- All other readings agree with today's file and, by our look, with the print. Brahms 7: nothing to say.
+- Earlier dry run on the probe's own unanswered pages (Litolff 4, 6; Brahms 3, 13, 18), reader only, not the written file: 5 new readings on Brahms 13 and 18, all right by our look; none on the others.
+- Three places there where a natural is printed, our reader says natural, and an older strokes reading says flat. We hold our tongue, because a sign read from its own ink is not overruled: `glyph/3/1/3/0/34`, `glyph/18/1/3/6/31`, `glyph/13/1/1/5/13`. A choice for a later round.
+
+## Checks
+
+Tests from the real page pixels: 25 (the 17 signs read, 4 silent, Oboe 268, a natural not a sharp, a rest not a flat, the "ff" letters, a broken natural, a key flat). Registry, flag and sign tests: 1,861 passed on and unset. `staged.check` 255 open, as on main. After the second-turn fix the ON files of Litolff 1, 2, 3, 5, 7, 8, 9 and Brahms 4, 5, 14, 19 were made again and are unchanged; Brahms 1, 7, 8, 24, 25 were made once, with it in. Unset, Litolff 1-3 and Brahms 19 give byte-identical MusicXML and LilyPond against main.
+
+Two tests were changed on purpose: the list of rules INFER asks a second time now has two names, and the EVALUATE order names the new rule. `gather_coverage` now follows a reader's own reader.
+
+## Seen on the way, not ours
+
+On Brahms p25 `adjudicate_notehead_is_not_a_notehead` (`claimed_by:accidental`, `glyph/25/0/3/4/26`) puts a Subject, not its text, into its detail; writing that record as plain JSON fails, switch on or off. The replay script turned it into text.
+
+## Not verified
+
+- No page read and no whole fast tier (as briefed); the landing's proof is still to come.
+- All cut-offs come from these two editions.
+- A page this rule has never been tuned near, from a third publisher, was not tried.
+- A tie or arc settled before the second-turn choice is not settled again.
