@@ -206,3 +206,42 @@ label is the note's own count, or the box's middle where that count refused.
 - `staged.check` is 256 open against 255 on the base, unset and ON: the one more is this new fact being filed only behind an off switch.
 - Unset: MusicXML and LilyPond byte for byte the same as main 8b5650f72 on Litolff p4-5 and Brahms p7-8. After the second leak was closed, only the two
   record sets it touches (Litolff p0-3, Brahms p18-19) were read again; the other arms are from the commit before.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
