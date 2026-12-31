@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 181 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 26 gaps; 481 flag predicates; 34 record calls this map cannot resolve.
+Today: 181 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 26 gaps; 486 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -368,7 +368,7 @@ A printed word in the music: legato, Allegro con brio.
 - **hands on** (facts): `direction`, `direction_band_position` (NOT-IN-USE), `direction_word`, `dynamic_page_read`, `letter_mold_fill`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_direction` -> `direction`
-- **read by GATHER** (4): `dynamic_letters_ink.py:file_page`, `dynamic_mark.py:file_page`, `dynamic_page_read.py:file_page`, `gather.py:gather_letter_mold_page`
+- **read by GATHER** (5): `dynamic_letters_ink.py:file_page`, `dynamic_mark.py:file_page`, `dynamic_page_read.py:file_page`, `gather.py:gather_letter_mold_page`, `note_mark_ink.py:inputs_from_log`
 - **read by ADJUDICATE** (14): `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/text.py:_a_word_holds_it`, `adjudicators/text.py:_catalog_near_miss_words`, `adjudicators/text.py:_ink_echo_words`, `adjudicators/text.py:_letter_mold_bar_reading`, `adjudicators/text.py:_letter_mold_players` +6 more
 - **read by EVALUATE** (3): `consequences.py:_marking_words`, `consequences.py:_missed_rest_witness`, `rule pair_word_and_dynamic`
 - **read by INFER** (1): `infer rule gap_dynamic_to_the_part_coming_in`
@@ -864,7 +864,7 @@ Which edition and movement this is; scanned or engraved.
 - `claimed_area` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule collapse_slot_index_to_family_block`, `inferences.py:_clef_read_on`
 - `claimed_area` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_clef_changes_by_bar`, `export.py:_clef_mid_bars`, `export.py:_draw_seen_not_joined`, `export.py:_traced_slurs_at_beats`
 - `claimed_area` read by tools: `chord_tie_pair.py:_PageInk.__init__`, `ink_owner.py:ask`, `ink_owner.py:head_read_sets_aside`, `page_ledger.py:GatherLedger.absorb`
-- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/ownership.py:_name_ties_by_both_heads_ink`, `adjudicators/rhythm.py:_staccato_claims`, `adjudicators/rhythm.py:_staccato_note_strokes`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `export.py:_system_end_note_ink`, `gather.py:gather_key_object`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`
+- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/ownership.py:_name_ties_by_both_heads_ink`, `adjudicators/rhythm.py:_staccato_claims`, `adjudicators/rhythm.py:_staccato_note_strokes`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `export.py:_system_end_note_ink`, `gather.py:_lm_held`, `gather.py:gather_key_object`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`
 - `claimed_area` belongs to: `--mark clef`, `--mark key`, `--mark meter`, `--mark header`, `--mark notehead`, `--mark stem`, `--mark accidental`, `--mark arc`, `--mark hairpin`, `--mark word`, `--mark articulation`, `--mark tremolo`, `--mark barline`, `--mark bracket`, `--mark ink`
 
 ### `clef` (Q.CLEF) -- LIVE
@@ -923,12 +923,12 @@ Which edition and movement this is; scanned or engraved.
 - `direction_word` filed by: GATHER `gather.py:gather_direction_words._file`
 - `direction_word` abstained by (not a producer): `gather.py:_direction_cells_abstain`, `gather.py:gather_direction_words`
 - `direction_word` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_direction`, `adjudicate_dynamic`, `adjudicate_movement_start`, `adjudicate_unread_mark`, `adjudicate_wedge_anchor`
-- `direction_word` read by GATHER: `dynamic_letters_ink.py:file_page`, `dynamic_mark.py:file_page`, `dynamic_page_read.py:file_page`, `gather.py:gather_letter_mold_page`, `gather.py:gather_page_claims`, `gather.py:gather_text_word_echo_claims`
+- `direction_word` read by GATHER: `dynamic_letters_ink.py:file_page`, `dynamic_mark.py:file_page`, `dynamic_page_read.py:file_page`, `gather.py:gather_letter_mold_page`, `gather.py:gather_page_claims`, `gather.py:gather_text_word_echo_claims`, `note_mark_ink.py:inputs_from_log`
 - `direction_word` read by ADJUDICATE: `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/text.py:_a_word_holds_it`, `adjudicators/text.py:_catalog_near_miss_words`, `adjudicators/text.py:_ink_echo_words`, `adjudicators/text.py:_letter_mold_players`, `adjudicators/text.py:_letter_mold_words`, `adjudicators/text.py:_part_words_by_the_line`, `adjudicators/text.py:adjudicate_direction`, `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:unread_text_lines`, `adjudicators/unread_mark.py:_text_and_dynamic_boxes`
 - `direction_word` read by EVALUATE: `consequences.py:_marking_words`, `consequences.py:_missed_rest_witness`
 - `direction_word` read by EXPORT: `export.py:_other_mark_boxes`
 - `direction_word` read by tools: `seen_not_written.py:_unwritten_marks`
-- `direction_word` read only OFF by default: `adjudicators/text.py:_copy_refused_by_ink`, `adjudicators/text.py:_near_miss_words`
+- `direction_word` read only OFF by default: `adjudicators/text.py:_copy_refused_by_ink`, `adjudicators/text.py:_near_miss_words`, `adjudicators/text.py:adjudicate_dynamic`
 - `direction_word` belongs to: `--mark word`
 
 ### `document_identity` (Q.DOCUMENT_IDENTITY) -- LIVE
@@ -1069,6 +1069,7 @@ Which edition and movement this is; scanned or engraved.
 - `dynamic_page_read` read by GATHER: `gather.py:gather_letter_mold_page`
 - `dynamic_page_read` read by ADJUDICATE: `adjudicators/text.py:_letter_mold_bar_reading`, `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:adjudicate_dynamic_gap_owner`
 - `dynamic_page_read` read by INFER: `infer rule gap_dynamic_to_the_part_coming_in`
+- `dynamic_page_read` read only OFF by default: `adjudicators/text.py:adjudicate_dynamic`
 - `dynamic_page_read` belongs to: `--mark dynamic`, `--mark word`
 
 ### `empty_bar_rest_search` (Q.EMPTY_BAR_REST_SEARCH) -- LIVE
@@ -1901,7 +1902,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_stroke` read by GATHER: `gather.py:_lm_held`, `note_mark_ink.py:inputs_from_log`
 - `page_stroke` read by ADJUDICATE: `adjudicators/family_precision.py:_rest_flag_page_strokes`, `adjudicators/ownership.py:_open_end_notes`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/rest_search.py:_page_blocks`, `adjudicators/rhythm.py:_missed_dot_page`, `adjudicators/rhythm.py:_page_ink`, `adjudicators/tremolo_binding.py:adjudicate_tremolo_binding`
 - `page_stroke` read by EXPORT: `export.py:_draw_seen_not_joined`, `export.py:_traced_slurs_at_beats`
-- `page_stroke` read only OFF by default: `export.py:_system_end_note_ink`
+- `page_stroke` read only OFF by default: `export.py:_system_end_note_ink`, `gather.py:_lm_held`
 - `page_stroke` belongs to: `--mark ink`
 
 ### `part_key` (Q.PART_KEY) -- LIVE
