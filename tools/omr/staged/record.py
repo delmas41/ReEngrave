@@ -471,6 +471,11 @@ class Q(_Vocab):
     #: the walk is silent (detail `why` / `box_why`). Filed by `far_chord_stem_walk.gather_far_chord_stem_walk`; read only by
     #: `adjudicate_notehead_position`. Decides nothing.
     FAR_CHORD_STEM_WALK = "far_chord_stem_walk"
+    #: ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; filed only with it ON): on each notehead box beyond its staff, the other
+    #: notes of the same staff whose print is like it (`same_print.read_page`). value: how many; detail: `like` {box: how alike, 0 to 1}, the
+    #: heads of its own column on that side (`unit`), the box that stands for its mark (`stands_for`), the staff's edge line read at the note
+    #: (`edge_y`). Filed by `same_print.gather_same_print`; read only by `adjudicate_notehead_position`. Decides nothing.
+    SAME_PRINT = "same_print"
     #: ROADMAP 2.719 (switch `OMR_NOTE_MARKS_BY_INK`, default ON; filed only with it ON), on the PAGE: every staccato, wedge, accent and trill read from its own ink.
     #: value: the kind, or `census`; detail: `standing` (READ | GUESSED, doubtful, with `candidates` | REFUSED, with `reason`: what the ink is instead | CENSUS),
     #: `mark` (its number on the page, surest first), its ink outline and measures, the page strokes it holds, the detector boxes on it, `near` (the notes it could
@@ -2820,6 +2825,7 @@ CLAIMS: "dict[str, str]" = {
     #: ROADMAP 2.685: the lines a stem crosses to each head and whether a line leaves the head at its middle or its edge -- the crossings
     #: found and the on-a-line call are interpretations of the ink, as the ledger count's are.
     "FAR_CHORD_STEM_WALK": CLAIM.INTERPRETATION,
+    "SAME_PRINT": CLAIM.INTERPRETATION,                  # ROADMAP 2.752: "printed alike" is a reading of the ink against a cut-off
     #: ROADMAP 2.719: what kind of mark a small piece of ink is -- an interpretation of its shape and what stands round it.
     "NOTE_MARK": CLAIM.INTERPRETATION,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
@@ -3388,6 +3394,9 @@ class READERS(_Vocab):
     #: `pws.page.rgb`) read another way (crossings on the bare stem counted from the staff's edge line, not rungs at the head): not an
     #: independent witness of a head's place, and ADJUDICATE counts the two once ([4.7])
     FAR_CHORD_STEM_WALK = "far_chord_stem_walk"
+    #: ROADMAP 2.752: one note's print laid over another's on the same staff (`same_print`) -- the same page raster as `LEDGER_FARHEAD` (Otsu on
+    #: `pws.page.rgb`), but OTHER notes' ink: not an independent source ([4.7]), and it only ever narrows a place
+    SAME_PRINT = "same_print"
     #: ROADMAP 2.644: a dynamic's letters read from its own ink (`dynamic_letters_ink`): the page's ORIGINAL raster, staff lines lifted at
     #: their measured thickness, sizes from the page's own clear letters -- the detector's letter boxes only say where to look
     DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
