@@ -92,7 +92,7 @@ The sharps or flats after the clef, in their fixed order.
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_key_change` -> `key_change`; `adjudicate_key_signature` -> `key_signature`; `adjudicate_keysig_marker_is_not_a_marker` -> `keysig_marker_is_not_a_marker`; `adjudicate_part_key` -> `part_key`; `adjudicate_system_key` -> `system_key`
 - **read by ADJUDICATE** (11): `adjudicators/clef.py:_unknown_fit_candidates`, `adjudicators/clef.py:adjudicate_clef`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_keysig_marker_glyph_refused`, `adjudicators/header.py:_marker_ink`, `adjudicators/header.py:_part_checked`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:_system_checked` +3 more
-- **read by EVALUATE** (5): `consequences.py:_cause_for_key`, `consequences.py:_key_changes_of`, `consequences.py:_system_concert_key`, `consequences.py:carry_part_transposition.base`, `rule respell_accidental`
+- **read by EVALUATE** (6): `consequences.py:_cause_for_key`, `consequences.py:_key_changes_of`, `consequences.py:_sign_at_notes_height_also_reads`, `consequences.py:_system_concert_key`, `consequences.py:carry_part_transposition.base`, `rule respell_accidental`
 - **read by INFER** (4): `infer rule fill_part_key`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:part_key_census`
 - **read by EXPORT** (4): `export.py:_key_changes_by_bar`, `export.py:_place_notes`, `export.py:build`, `export.py:key_filled`
 - **written** (declared): `<key>` (and, with OMR_KEY_CHANGE_MIDLINE, again at a bar where a key printed inside the line changes it; red `key?` after one it could not read); the sounding `<alter>` of every note follows it.
@@ -1388,7 +1388,7 @@ Which edition and movement this is; scanned or engraved.
 - `key_signature` decided by: ADJUDICATE `adjudicators/header.py:adjudicate_key_signature`
 - `key_signature` collapsed by: INFER `fill_part_key`
 - `key_signature` declared in `wants` (not a read): `adjudicate_page_arc_binding`
-- `key_signature` read by EVALUATE: `consequences.py:_cause_for_key`, `consequences.py:_system_concert_key`, `consequences.py:carry_part_transposition.base`, `rule respell_accidental`
+- `key_signature` read by EVALUATE: `consequences.py:_cause_for_key`, `consequences.py:_sign_at_notes_height_also_reads`, `consequences.py:_system_concert_key`, `consequences.py:carry_part_transposition.base`, `rule respell_accidental`
 - `key_signature` read by INFER: `infer rule fill_part_key`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:part_key_census`
 - `key_signature` read by EXPORT: `export.py:_place_notes`, `export.py:build`, `export.py:key_filled`
 - `key_signature` read only OFF by default: `adjudicators/ownership.py:_arc_neighbour_reads`

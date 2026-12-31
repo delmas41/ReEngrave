@@ -3065,6 +3065,7 @@ def choose_sign_two_readings(log: Log, staff: Subject) -> List[Proposal]:
     reads=(Q.ACCIDENTAL, Q.SIGN_AT_NOTES_HEIGHT),
     scope=Kind.STAFF,
     sideways=False,
+    after_bounded_evaluate=True,        # its narrowing is also filed by the bounded second EVALUATE, over a key or letter INFER filled (as 2.711)
     bound=(
         "It collapses a NARROWED alteration -- one `narrow_sign_at_notes_height` filed because a sign stands level with this note of a chord and the "
         "note was spelled otherwise -- to that sign, one of the verdict's two OWN candidates (the other is the spelling it had), and nothing "

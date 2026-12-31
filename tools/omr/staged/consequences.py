@@ -2998,10 +2998,19 @@ def narrow_sign_two_readings(log: Log, subject: Subject, set_aside: Verdict) -> 
                                  reason_follows=_ST.REASON_FOLLOWS, basis_first=(set_aside.id,), words=_ST.RULE_WORDS)
 
 
+def _sign_at_notes_height_also_reads(log: Log, subject: Subject, level: Verdict) -> List[str]:
+    """What `narrow_sign_at_notes_height` reads besides its cause: the staff's clef and the letters INFER wrote (as its sibling), and the staff's KEY --
+    a key INFER filled spells the note only in the bounded second pass (Litolff p10, Bassoon, a natural plainly printed before a B)."""
+    staff = subject.at(Kind.STAFF)
+    key = log.verdict(Q.KEY_SIGNATURE, staff) if staff is not None else None
+    return _sign_before_note_also_reads(log, subject, level) + ([key.id] if key is not None else [])
+
+
 @rule(consequence=Consequence.NARROW_SIGN_AT_NOTES_HEIGHT,
       cause=Q.SIGN_AT_NOTES_HEIGHT, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
       fires_unsettled=True,     # its cause never decides ([4.7]); switched off no such verdict exists
-      reads_beyond_cause=_sign_before_note_also_reads,
+      unsettled_in_bounded_pass=True,       # a key, clef or letter INFER filled spells the note only in the second pass: the sign level with it is asked again
+      reads_beyond_cause=_sign_at_notes_height_also_reads,
       bound="Files a NARROWING only, between the spelling a chord's note has and the sign standing level with it, on that note and on the later notes of "
             "the SAME CELL at the same letter and octave up to the next sign of the bar there. Never decides, never moves, adds or re-pitches "
             "a note, never where the note already has that spelling, never leaves the cell.")
@@ -3012,6 +3021,7 @@ def narrow_sign_at_notes_height(log: Log, subject: Subject, level: Verdict) -> L
     and octave follow, up to the next sign of their own (a boxed one, one read from ink, or another level with its note). The bar's order is
     each note's box x (order only, as `apply_printed_accidental`)."""
     from . import sign_at_notes_height as _SNH
+    from .infer import is_inferred as _is_inferred
     det = level.detail or {}
     if level.outcome is not Outcome.NARROWED or level.reason != "sign_level_with_this_note" or len(det.get("alterations") or ()) != 1:
         return []
@@ -3042,6 +3052,8 @@ def narrow_sign_at_notes_height(log: Log, subject: Subject, level: Verdict) -> L
         if k != key and (k in signed or not x_of[key] < x < stop):
             continue
         prior = log.verdict(Q.ACCIDENTAL, p.subject)
+        if prior is not None and _is_inferred(prior):
+            continue                                # INFER has chosen this note's spelling (the bounded second pass): never reopened
         if prior is not None and prior.outcome is Outcome.DECIDED:
             now = str(prior.value or "natural")
         elif prior is not None and prior.candidates:

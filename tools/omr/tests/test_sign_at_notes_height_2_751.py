@@ -221,7 +221,8 @@ def _log(name, tie=None, family=None, before=False, spelled="natural", later=())
         _v(log, Subject.from_key(k), Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, True)
     if before:
         _v(log, Subject.from_key(c["mark"]), Q.SIGN_BEFORE_NOTE, "#")
-    _v(log, Subject.from_key(c["mark"]), Q.ACCIDENTAL, spelled)
+    if spelled is not None:
+        _v(log, Subject.from_key(c["mark"]), Q.ACCIDENTAL, spelled)
     return log, c
 
 
@@ -271,6 +272,29 @@ class TestTheStages(unittest.TestCase):
         log, c = _log(self.NAME, spelled="natural")
         v, sub = _run(log, c)
         self.assertEqual(C.narrow_sign_at_notes_height(log, sub, v), [])
+
+    def test_a_key_infer_filled_never_writes_its_flat_plain_over_the_sign(self):
+        """Litolff p10, Bassoon (the same thing on Violin 170's pixels): the staff's key was not read, INFER filled it, and only the bounded second
+        EVALUATE spelled the note with the key's flat -- after this rule's one turn. The rule is asked again there, and INFER chooses."""
+        from tools.omr.staged import evaluate as EV, infer as IN
+        log, c = _log("Litolff Violin 170", spelled=None)
+        with mock.patch.dict(os.environ, {S.ENV: "1"}):
+            A.run(log, order=(Q.SIGN_AT_NOTES_HEIGHT,))
+            EV.run(log)
+            sub = Subject.from_key(c["mark"])
+            self.assertIsNone(log.verdict(Q.ACCIDENTAL, sub))                    # no key yet: the letter is natural as it stands
+            key = log.record(Verdict(id=log._next_id("vrd"), subject=sub.at(Kind.STAFF), quantity=Q.KEY_SIGNATURE, outcome=Outcome.DECIDED, value=-3,
+                                     decider="infer:fill_part_key", reason="test", considered=(), basis=(), detail={"inferred": True}))
+            n = len(log.all_verdicts())
+            EV.run_over(log, [key])
+            filed = log.all_verdicts()[n:]
+            self.assertEqual([(v.decider, v.outcome) for v in filed if v.subject == sub and v.quantity == Q.ACCIDENTAL],
+                             [("respell_accidental", Outcome.DECIDED), ("narrow_sign_at_notes_height", Outcome.NARROWED)])
+            IN.choose_after_bounded_evaluate(log, filed, None)
+            got = log.verdict(Q.ACCIDENTAL, sub)
+            self.assertEqual((got.value, got.decider), ("natural", "infer:choose_sign_at_notes_height"))
+            EV.run_over(log, [key])                                             # and what INFER chose is not opened again
+            self.assertEqual(log.verdict(Q.ACCIDENTAL, sub).id, got.id)
 
     def test_over_a_shared_box_only(self):
         c = CASES[self.NAME]

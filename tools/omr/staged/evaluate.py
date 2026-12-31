@@ -164,6 +164,10 @@ class Rule:
     #: nothing that rests on the unsettled value. `restate_pitch` alone: a clef change READ inside the line pitches the notes after it
     #: whatever the header clef; the notes before the change stay unread. Where such a rule writes nothing, the skip is reported as before.
     fires_unsettled: bool = False
+    #: ROADMAP 2.751. True for a `fires_unsettled` rule that must also be asked in the bounded second pass (`run_over`), and there only where
+    #: a verdict it declares it reads (`reads_beyond_cause`) is one INFER wrote. `narrow_sign_at_notes_height` alone: a key INFER filled gives
+    #: a note its flat only in that pass, over a sign already read level with it. No other rule changes: False keeps the skip as it was.
+    unsettled_in_bounded_pass: bool = False
 
 
 #: The assumed downhill order. A rule may only write an `effect` that sits
@@ -259,7 +263,8 @@ def rule(*, consequence: Consequence, cause: str, effect: str, scope: Kind,
          bound: str, stub: bool = False, single_pass: bool = False,
          reads_beyond_cause: Optional[
              Callable[[Log, Subject, Verdict], Sequence[str]]] = None,
-         fires_unsettled: bool = False):
+         fires_unsettled: bool = False,
+         unsettled_in_bounded_pass: bool = False):
     """Register a consequence rule.
 
     ⚠️ `bound` is REQUIRED and is prose, deliberately. Every propagation in
@@ -275,7 +280,7 @@ def rule(*, consequence: Consequence, cause: str, effect: str, scope: Kind,
 
     def wrap(fn: Callable[[Log, Subject, Verdict], List[Verdict]]) -> Callable:
         RULES.append(Rule(consequence, cause, effect, scope, fn, bound, stub,
-                          single_pass, reads_beyond_cause, fires_unsettled))
+                          single_pass, reads_beyond_cause, fires_unsettled, unsettled_in_bounded_pass))
         return fn
 
     return wrap
@@ -416,7 +421,9 @@ def _pass(log: Log, report: Report, *, progress: bool,
                 unsettled = "cause_abstained"
             elif cause.outcome is Outcome.NARROWED:
                 unsettled = "cause_narrowed"
-            if unsettled is not None and r.fires_unsettled and only_downstream_of is None:
+            again = r.unsettled_in_bounded_pass and only_downstream_of is not None and r.reads_beyond_cause is not None and unsettled is not None \
+                and bool({i for i in r.reads_beyond_cause(log, subject, cause) if i} & only_downstream_of)
+            if unsettled is not None and r.fires_unsettled and (only_downstream_of is None or again):
                 # ROADMAP 2.324 downstream: the rule writes only what follows from other READ facts (`Rule.fires_unsettled`); the
                 # unsettled value itself is never used. Nothing written -> the skip is reported exactly as below.
                 produced = r.fn(log, subject, cause)
