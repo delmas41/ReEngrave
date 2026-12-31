@@ -68,7 +68,13 @@ Each has one ink situation both ways, the rule with its never, and the dry run. 
 
 ## All five together, through all five stages and export
 
-@@TOGETHER@@
+`scripts/combined.py` replays last night's ON records with the five rules, the pipeline's own functions doing the filing, and writes the file; `bar_truth` scores it on all 14 answered pages.
+
+- **Against the switch as built: 42 of the 43 losses are gone.** Right to wrong 0, right to gone 0. 33 wrong marks become right and 15 missing ones are written, all on Brahms. Litolff's seven pages do not change either way.
+- **Still lost: 1**, Litolff Clarinets 18 (cause 7).
+- **One new wrong mark:** Brahms p19 Contrabassoon 364 is written `più ff`, blue, where Sean has `più f`. It was unread before, with the switch on and off. An unread mark sends the bar to its letter boxes, which count one f twice. Not solved.
+- **Control:** the same replay without the rules matches last night's file on every answered item but two (`cresc.` Clarinet 481, `sempre più` Flute 217). The replay drops phrases the reader was holding open, in both arms; those two are the replay's, not the rules'.
+- The wording of rules 3 and 4 was corrected after these same pages broke. So 0 is a result on the pages the rules were shaped on, not a forecast.
 
 ## What the switch gains (all 24 switches on against off, 14 answered pages)
 
