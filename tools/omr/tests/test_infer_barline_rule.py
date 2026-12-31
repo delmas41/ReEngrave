@@ -434,7 +434,9 @@ class TestNeitherRuleReadsTheMeter(unittest.TestCase):
     #: only such rule, and `self_check.py` looks only at the rules that RAN, so
     #: a run with the flag off keeps this invariant and a run with it on is
     #: refused a bar-fill score instead of being given one.
-    METER_READERS = ("collapse_bare_stem_by_bar", "collapse_narrowed_by_bar")
+    #: ROADMAP 2.745 (default OFF): `dot_the_other_parts_print` reads it too -- the bar must be short by exactly the dot -- so bar-fill is
+    #: not a score for it either; its score is the print.
+    METER_READERS = ("collapse_bare_stem_by_bar", "collapse_narrowed_by_bar", "dot_the_other_parts_print")
 
     def test_no_registered_rule_declares_the_meter(self):
         for r in infer.RULES:

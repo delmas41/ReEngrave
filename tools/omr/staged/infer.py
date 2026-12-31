@@ -42,6 +42,10 @@ more than one everybody has read.
     verdict: a decision is a READING, and replacing a reading with a guess is
     the thing that makes a cleanup count unable to tell a reading fault from
     an inference fault.
+    ONE DECLARED EXCEPTION (ROADMAP 2.745, default OFF; `Rule.dots_a_plain_reading`):
+    a note read plain may be given the ONE augmentation dot the other parts print
+    where its bar lacks exactly it (Sean 2026-12-30), written GUESSED, the plain
+    reading kept as the other candidate. Nothing else about a DECIDED verdict.
 
 4.  **It may not invent a value.** Where the prior is NARROWED the proposed
     value must be one of the candidates the reader itself admitted --
@@ -106,7 +110,7 @@ from enum import Enum
 from typing import (Any, Callable, Dict, List, Mapping, Optional, Sequence,
                     Tuple)
 
-from .record import Kind, Log, Outcome, Q, Subject, Verdict
+from .record import Candidate, Kind, Log, Outcome, Q, Subject, Verdict
 
 # ─────────────────────────────────────────────────────────────────────────────
 # The flag
@@ -360,6 +364,18 @@ def _flags_from_ink_enabled() -> bool:
 FLAGS_FROM_INK_SWITCH = Switch("OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK", _flags_from_ink_enabled)
 
 
+#: ROADMAP 2.745 (Sean 2026-12-30: "Write it blue", "Yes, as a rule"). Default OFF, so an ALLOW-LIST: a typo must leave it OFF.
+OTHERS_PRINT_DOT_ENV = "OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE"
+
+
+def others_print_dot_enabled() -> bool:
+    """Read the 2.745 flag. Only an explicit on-word is ON."""
+    return os.environ.get(OTHERS_PRINT_DOT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+OTHERS_PRINT_DOT_SWITCH = Switch(OTHERS_PRINT_DOT_ENV, others_print_dot_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -482,6 +498,10 @@ class Inference(str, Enum):
     #: ROADMAP 2.714. A length ADJUDICATE left NARROWED because a flag is seen on the stem and its strokes could not be counted, given the
     #: fewest flags the ink shows. Written GUESSED (blue), the other counts carried; never the value without a flag.
     WRITE_FEWEST_FLAGS_SEEN = "write_fewest_flags_seen"
+    #: ROADMAP 2.745 (switch `OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE`, default OFF). A bar one dot short, where another part of the system
+    #: with the same note lengths on the same beats PRINTS that dot: the note takes it, GUESSED (blue), both lengths carried. The ONE rule whose
+    #: prior is a DECIDED verdict -- a note ADJUDICATE read plain (see `Rule.dots_a_plain_reading`).
+    DOT_THE_OTHER_PARTS_PRINT = "dot_the_other_parts_print"
 
 
 #: The only prior states an inference may speak into.
@@ -581,6 +601,11 @@ class Rule:
     #: `choose_after_bounded_evaluate` asks the rule again, over those
     #: narrowings and nothing else. False for every rule that says nothing.
     after_bounded_evaluate: bool = False
+    #: ⚠️⚠️ ROADMAP 2.745, THE ONE EXCEPTION TO "A DECIDED VERDICT IS NEVER TOUCHED", AND IT IS THIS NARROW: the rule may add ONE
+    #: augmentation dot to a DECIDED length that `adjudicate_duration` read PLAIN with no candidates -- the same note, half as long again --
+    #: and nothing else (`_is_the_plain_reading_dotted`). The dot is not on this note's ink, so there is no narrowing to choose within:
+    #: ADJUDICATE read what is there correctly, and Sean ruled the other parts' printed dot is written here anyway, in blue.
+    dots_a_plain_reading: bool = False
 
 
 RULES: List[Rule] = []
@@ -589,7 +614,8 @@ RULES: List[Rule] = []
 def rule(*, inference: Inference, target: str, reads: Sequence[str],
          scope: Kind, bound: str, sideways: bool,
          why_witnesses_are_independent: str, stub: bool = False,
-         switch: Switch = INFER_SWITCH, after_bounded_evaluate: bool = False):
+         switch: Switch = INFER_SWITCH, after_bounded_evaluate: bool = False,
+         dots_a_plain_reading: bool = False):
     """Register an inference rule."""
     if target not in Q.all():
         raise ValueError(f"{target!r} is not a known quantity")
@@ -600,7 +626,7 @@ def rule(*, inference: Inference, target: str, reads: Sequence[str],
     def wrap(fn):
         RULES.append(Rule(inference, target, tuple(reads), scope, fn, bound,
                           sideways, why_witnesses_are_independent, True, stub,
-                          switch, after_bounded_evaluate))
+                          switch, after_bounded_evaluate, dots_a_plain_reading))
         return fn
 
     return wrap
@@ -800,6 +826,17 @@ def _same_value(a: Any, b: Any) -> bool:
     return a == b
 
 
+def _is_the_plain_reading_dotted(prior: Verdict, value: Any) -> bool:
+    """Is `value` exactly `prior`'s DECIDED plain reading with one dot added, and nothing else changed? (ROADMAP 2.745.)"""
+    was = prior.value
+    if prior.outcome is not Outcome.DECIDED or prior.decider != "adjudicate_duration" or prior.candidates:
+        return False
+    if not isinstance(was, Mapping) or not isinstance(value, Mapping) or int(was.get("dots") or 0) != 0 or was.get("is_rest"):
+        return False
+    want = {**was, "dots": 1, "beats": float(was["beats"]) * 1.5, "written": float(was["written"]) * 1.5}
+    return _same_value(dict(value), want)
+
+
 def _admit(log: Log, r: Rule, p: Proposal, report: Report) -> Optional[Verdict]:
     """Every guard in the module docstring, in one place.
 
@@ -812,7 +849,8 @@ def _admit(log: Log, r: Rule, p: Proposal, report: Report) -> Optional[Verdict]:
     if prior is None:
         report.skipped.append((r.inference.value, key, "no_prior_verdict"))
         return None
-    if prior.outcome not in INFERABLE:
+    adds_dot = r.dots_a_plain_reading and _is_the_plain_reading_dotted(prior, p.value)
+    if prior.outcome not in INFERABLE and not adds_dot:
         # Rule 3. Reported by NAME so a reader can see that the stage declined
         # to overturn a reading, rather than that it found nothing.
         report.skipped.append(
@@ -857,7 +895,7 @@ def _admit(log: Log, r: Rule, p: Proposal, report: Report) -> Optional[Verdict]:
         # ⚠️ The candidates the reader kept travel FORWARD onto the inferred
         # verdict, so the narrowing is legible from the answer itself and not
         # only by walking back to a superseded row.
-        candidates=prior.candidates,
+        candidates=((Candidate(prior.value, 0.0), Candidate(p.value, 0.0)) if adds_dot else prior.candidates),
         supersedes=prior.id,
         detail=detail,
     )

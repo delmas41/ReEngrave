@@ -117,3 +117,52 @@ no longer exists); 63 minutes. `data/on-read-2026-12-18/{report.txt,unjudged.txt
 - Not seen: Litolff p3 and Brahms p1 (truth pages outside the sample); a fresh gather (the rule is ADJUDICATE only).
 
 **Verdict (OURS):** meets the general criteria (DECISIONS 2026-12-14); sent to a small landing agent to switch ON.
+
+## Lane 2.745 (2026-12-30; STAGED INFER): a bar one dot short takes the dot the other parts print, written blue -- built OFF
+
+**Cause.** The judged note (Brahms p19 Clarinet 352) is a correct reading: the scan has no dot, so ADJUDICATE DECIDES a plain quarter. Nothing is narrowed, so no existing INFER rule may speak, and the harness refuses every change to a DECIDED verdict. **Process lesson.** "A DECIDED note is never moved by the bar" and "write it blue" meet on the one case they were said about; the rule was built with ONE declared, narrow exception (`Rule.dots_a_plain_reading`: a plain `adjudicate_duration` length gains one dot, nothing else). Sean said yes on 2026-12-30: the dot may be given to a note read for certain as plain (rule 4.3 and the page fact now say so). Second lesson: the first replay got 2 of 3 bars wrong; a bar short by the size of one dot is also a bar missing an eighth.
+
+**Switch** `OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE` (default OFF). Code `inferences.dot_other_parts_print`, `infer._is_the_plain_reading_dotted`.
+
+**The rule** (ours where marked): a bar wholly read, one voice, no tuplet, printed meter, short by exactly half of one plain note; another staff of the system, its bar wholly read, has the same rests and notes of the same lengths in the same order (OURS: "the same rhythm") but for that note, dotted there by a dot mark of its own. Never: no other part prints it; short by anything else; a guessed length in the bar or on the witness; a note, rest or flag boxed in this bar standing where no read note or rest stands.
+
+**Ink or box (round 1; replaced by round 2 below).** The other part's dot: a detector box judged by `dot_role` (`dots_attached`), not an ink crop. Lengths and rests: ADJUDICATE's duration verdicts (head ink, beam/flag ink, rest class). Same beat: the order and lengths of events, no x alignment. The unexplained-mark refusal: box class and box x only.
+
+**The first replay's two wrong bars** (Brahms p19 Violin, both systems, bar index 5; print quarter, eighth, dotted quarter; the eighth boxed as refused rests or a bare flag): the quarter looked one dot short of parts playing two dotted quarters. Fixed by the unexplained-mark refusal; both are tests, and without the refusal both fire. NOT closed: an eighth the detector drew no box on at all would still pass. An ink check (a stem or flag with no read note) is not built; on the first of these bars the page stem reader filed no stem for the eighth.
+
+**Replay, rule alone, on saved gathers** (re-decided on this branch; not page reads). Fires:
+- Brahms p19 Clarinet bar 352, Bb5: dotted quarter. Right (his ruling).
+- Brahms p5 Horn bar 91, Bb4: dotted quarter. Right (his recorded bar has 1.5; today we write 1.0; the dot IS printed and unread).
+- Brahms p7 system 0 staff 9 first bar (PDF page index 7, not one of his pages): dotted half. The print has the dot (our look).
+- Brahms p1, p4, p14, p25 and Litolff full size p1, p2, p3, p5, p7, p8, p9: no firing.
+Judged right -> wrong 0; invented 0.
+
+**Gathers used** (newest that decides a meter): Brahms p0/1 and p0/14/19 lane 2.737 (12-30, p19 with and without `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`); Brahms p4 p5 p8 p25 and Litolff p5 p7 p8 p9 the 12-26 night case-book gathers (older than the GATHER readers landed since); Litolff p1-3 lane 2.726 (12-30). Not checked: most of Brahms p8 (on the 12-26 gather 44 of its cells have no decided meter; only 9 non-empty cells were testable); no page read.
+
+Tests: `tools/omr/tests/test_staged_dot_other_parts_print_2_745.py` (14).
+
+Controls (re-decided Brahms p0/14/19 with `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK=1`). Switch unset: MusicXML and LilyPond byte-identical to origin/main. Switch ON: only the Clarinet bar changes -- the Bb5 is written dotted, blue; the bar adds up, so its red mark, the second voice and the two guessed-onset flags go, and the C#5 eighth returns as a chord with the A5. `staged.check` open=255, unset and ON.
+
+## Lane 2.745 round 2 (2026-12-31): the dot and the unexplained mark read from ink
+
+**Cause.** Round 1 answered from boxes: the other part's dot was a box `dot_role` attached, and "is a mark still unexplained" compared box columns (rule 4.9 not met). **Process lesson.** Two: a box name is not a mark (the one known case needs a "flag8thUp" box passed over that is really the tip of the flag on the stem rising from the staff below); and a test helper that rebuilt the log inside a per-row loop ran for 40 minutes and was never run before the checkpoint.
+
+**The flag box with no ink of its own** (round 1's checkpoint skipped every such box, judged by nobody). Real cases in the bars that reach the check, over the re-decided gathers: ONE, the Clarinet 352 bar's own (Brahms p19, box 1622,1219 to 1647,1247): the box holds only the top tip of the flag of the Bassoon's stem below (crop looked at). Skipping every such box could turn "cannot tell" into an answer (no strokes gathered, or a real flag whose ink runs on into its stem), so it now refuses unless the ink says whose it is: an upright stroke under the box whose ink touches a notehead of another staff (or a read note of this bar), and no unread head of this bar (`inferences._flag_on_another_staffs_stem`, `STEM_TOUCH_PX` = 3, OURS). No strokes, no stem or no head: the bar is not dotted. Tests both ways on the real stem.
+
+**Ink or box, value by value.**
+- The witness's dot and where it stands: INK (`dot_ink_beside_its_head`: a separate round piece, sized against the page's dots, right of the head's ink, in its dot space). Which dot is tried: BOX (the one ADJUDICATE's box window attached; an unboxed dot is never seen).
+- The head's place (line or space): INK (`NOTEHEAD_STAFF_POSITION`, `HEAD_INK`).
+- Unexplained mark: where it stands is INK; which boxes are asked about, and what class they are, BOX.
+- Note and rest lengths, the events and their order ("same beat"): VERDICTS from earlier stages (event grouping and the simultaneous-heads refusal use box places). A rest's length is the detector's class -- it needs an ink reader of rest kinds.
+- The dot written on the target note: from the bar and the witnesses, not from the target's ink (there is none). Blue.
+
+**Loss ledger (not built).** A HALF note can never be a witness: a hollow head has no `HEAD_INK` row (seen on the round-1 firing at Brahms p7 system 0, the dotted half, which now refuses: "no other part prints the dot" -- its only witness's heads are halves). Rest length from the class. Only box-attached dots are tried. An eighth with no box at all would still pass the unexplained-mark check.
+
+**Replay, rule alone, on saved gathers** (re-decided on this branch; NOT page reads). Scripts: `measure/l2745_run.sh` (census), `l2745_flagskip.py`, `l2745_export.sh`. Fires: Brahms p19 Clarinet 352 (witnesses staves 0, 1, 3, 10, 11); Brahms p5 Horn 91 (witnesses 11, 12). Nowhere else: Brahms p1, p4, p7, p8, p14, p19 other bars, p25; Litolff full size p1, p2, p3, p5, p7, p8, p9. No meter on the p3/p5 Brahms gather, the p3-4 Litolff gather and the p7-9 Litolff gather of 2.722, so those three say nothing (lit1226 covers the Litolff pages with a meter).
+
+**Exported files** (from the saved gathers, `l2745_export.sh`; MusicXML and LilyPond). Switch unset == origin/main byte for byte (Brahms p19 gather and the 12-26 Brahms gather); "0" == unset (p19 gather). Switch ON, one bar per plate page:
+- Brahms p19 Clarinet 352: Bb5 quarter -> dotted quarter, blue; the bar adds up, so its red mark and the three guessed-onset blue flags go.
+- Brahms p5 Horn 91: Bb4 quarter -> dotted quarter, blue; the red mark goes, and the C4 eighth that stood alone as a second voice is written as a chord note with the C5.
+Nothing else in either file moves. `bar_truth compare --plate brahms --page 5` and `--page 19` (traced exports): value wrong->right 1 on each, right->wrong 0, unwritten->wrong 0. Litolff: no file changes (no firing).
+
+**Checks.** `staged.check` open=255 unset and ON. Registry, flag and `test_infer*` tests with the switch ON: 221 passed; the 2.745 tests: 21 passed. `docs/data-flow.md` not regenerated (landing).
