@@ -2996,6 +2996,15 @@ def _file_far_head_reading(log: Log, job: Dict[str, Any], page_ctx: Any) -> bool
     g = R.glyph(job["page"], job["system"], job["staff"], job["cell"],
                 job["glyph"])
     res = page_ctx.read(g.to_key(), job["box"], job["cls"], job["global_lines"])
+    # ROADMAP 2.754 (rule 4.2): where the head's own ink was not used and the count started from the box, the row says why; and where a
+    # black-boxed head was measured as a half note by its white (`OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE`, OFF by default),
+    # the row says what was measured. Row detail only: nothing here reads it and the exported file does not change.
+    _ink = ((res.get("detail") or {}).get("note_first") or {}).get("ink")
+    _fb: Dict[str, Any] = {}
+    if _ink is not None and not _ink.get("ok"):
+        _fb["ink_fell_back_to_box"] = str(_ink.get("why"))
+    if res.get("white_inside") is not None:
+        _fb["half_note_by_white_inside"] = res["white_inside"]
     if res["pos"] is None:
         word = (ABSTAIN.NO_PAGE_SHAPE if res["reason"] == "no_page_shape"
                 else ABSTAIN.LEDGER_NOT_READ)
@@ -3003,7 +3012,7 @@ def _file_far_head_reading(log: Log, job: Dict[str, Any], page_ctx: Any) -> bool
         # is something else; it abstains (never a position, never a deletion) and the reason is on the row
         log.abstain(g, Q.FAR_HEAD_LEDGER_POSITION, reader=READERS.LEDGER_FARHEAD,
                     frame=frame, reason=word, ledger_reason=res["reason"],
-                    geometry_position=job["geometry_position"])
+                    geometry_position=job["geometry_position"], **_fb)
         _file_owner_ledger_readings(log, job, page_ctx, res)
         return False
     # ROADMAP 2.616 r3 (OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS, default ON since 2026-12-22): the page's own half-note head height the read was judged against, only where it was
@@ -3012,7 +3021,7 @@ def _file_far_head_reading(log: Log, job: Dict[str, Any], page_ctx: Any) -> bool
                 reader=READERS.LEDGER_FARHEAD, frame=frame,
                 ledger_reason=res["reason"], box_source=res["box_source"],
                 shape_source=res.get("shape_source"),
-                geometry_position=job["geometry_position"], **_hh)
+                geometry_position=job["geometry_position"], **_hh, **_fb)
     _file_owner_ledger_readings(log, job, page_ctx, res)
     return True
 

@@ -295,6 +295,15 @@ def not_a_note_reason(box, cls, spacing, *, cell_box=None, cross=None, barline_x
     return dict(reason=reason, words=words, drawn=drawn, also=[r for r, _ in fired[1:]])
 
 
+#: ROADMAP 2.754: a head with white inside is measured as a half note whatever the box calls it (`FarHeadPage._half_note_by_white_inside`).
+WHITE_INSIDE_HALF_ENV = "OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE"
+
+
+def white_inside_is_half_enabled() -> bool:
+    """`OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE`, built OFF (allow-list)."""
+    return os.environ.get(WHITE_INSIDE_HALF_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def head_kind(cls: Optional[str]) -> Optional[str]:
     """`filled` / `hollow` from the detector class name; `None` for neither."""
     cls = cls or ""
@@ -820,13 +829,48 @@ class FarHeadPage:
         """`_read_once_at`; for a half or whole note's head on a page whose own hollow-head height is known (ROADMAP 2.616 r3), read with that
         height as the one-head bound and the trim's cap together (`head_extent.page_head_height`). A black head is never touched."""
         h = self.hollow_height_sp
-        if h is not None and head_kind(cls) == "hollow":
+        white = None
+        if h is not None and head_kind(cls) == "filled" and white_inside_is_half_enabled():
+            white = self._half_note_by_white_inside(box, global_lines, h)
+        if h is not None and (head_kind(cls) == "hollow" or white is not None):
             from ..staged import head_extent as _he
             with _he.page_head_height(h):
                 r = self._read_once_at(subject, box, cls, global_lines, not_ledger, gap_max)
             r["page_head_height_sp"] = round(float(h), 3)
+            if white is not None:
+                r["white_inside"] = white
             return r
         return self._read_once_at(subject, box, cls, global_lines, not_ledger, gap_max)
+
+    def _half_note_by_white_inside(self, box: Sequence[float], global_lines: Sequence[float], h: float) -> Optional[Dict[str, Any]]:
+        """ROADMAP 2.754 (flag `OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE`, default OFF; Sean 2026-12-31). THE RULE (a
+        musician's words): a head with white inside is a half note, so it is measured as a half note whatever the box calls it. Asked
+        only of a head the box calls black whose own ink (INK: `head_ink_box`, grown from the box) is refused as too tall for one BLACK
+        head, is one head by this page's half-note height, and shows white inside (INK: `head_interior_white`'s white-run share of the
+        middle rows, at 2.148's hollow cut). NEVER: ink too tall even for a half note (it may hold two heads); ink refused for another
+        reason; a head already one head by the black bound; a page with no half-note height. Returns the measure, or None (today)."""
+        if self.shape is None or len(global_lines) < 2:
+            return None
+        from ..staged import head_extent as _he
+        from ..staged.gather import head_interior_white
+        from ..staged.head_ink import SLIT_HOLLOW_MIN
+        box = tuple(float(v) for v in box)
+        lines = frame_lines_for_head(self.gray, global_lines, box)
+        spacing = (max(lines) - min(lines)) / 4.0
+        if spacing <= 0:
+            return None
+        if lg.head_ink_box(self.gray, box, spacing).get("why") != "too_tall":
+            return None
+        with _he.page_head_height(h):
+            ink = lg.head_ink_box(self.gray, box, spacing)
+        if not ink["ok"]:
+            return None
+        x0, y0, x1, y1 = ink["box"]
+        got = head_interior_white(lg._page_binary(self.gray), (x0, y0, x1 - x0, y1 - y0))
+        if not got or got["rows_share"] < SLIT_HOLLOW_MIN:
+            return None
+        return dict(rows_share=got["rows_share"], hole_share=got["hole_share"], ink_box=[round(float(v), 1) for v in ink["box"]],
+                    ink_height_sp=ink["height_sp"])
 
     def _read_once_at(self, subject: str, box: Sequence[float], cls: Optional[str],
                       global_lines: Sequence[float], not_ledger: Optional[Any] = None,
