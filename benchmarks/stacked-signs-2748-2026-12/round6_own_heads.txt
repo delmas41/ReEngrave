@@ -1,0 +1,76 @@
+('bra', '18', 'printed', 'reads', '') 7
+('bra', '18', 'printed', 'silent', '') 3
+('bra', 'lost', 'none', 'samespell', 'OTHER PLACE') 3
+('bra', 'lost', 'none', 'silent', '') 28
+('bra', 'lost', 'none', 'silent', 'OTHER PLACE') 6
+('bra', 'lost', 'printed', 'reads', '') 10
+('bra', 'lost', 'printed', 'reads', 'OTHER PLACE') 3
+('bra', 'lost', 'printed', 'silent', '') 1
+('bra', 'lost', 'printed', 'silent', 'OTHER PLACE') 6
+('bra', 'no truth note tied', 'read') 6
+('bra', 'no truth note tied', 'silent') 21
+('bra', 'right', 'none', 'samespell', '') 60
+('bra', 'right', 'none', 'silent', '') 1913
+('bra', 'right', 'printed', 'reads', '') 672
+('bra', 'right', 'printed', 'silent', '') 118
+('lit', '18', 'printed', 'reads', '') 5
+('lit', '18', 'printed', 'silent', '') 3
+('lit', 'lost', 'none', 'INVENTS', '') 1
+('lit', 'lost', 'none', 'samespell', '') 1
+('lit', 'lost', 'none', 'samespell', 'OTHER PLACE') 1
+('lit', 'lost', 'none', 'silent', '') 118
+('lit', 'lost', 'none', 'silent', 'OTHER PLACE') 25
+('lit', 'lost', 'printed', 'reads', '') 13
+('lit', 'lost', 'printed', 'reads', 'OTHER PLACE') 1
+('lit', 'lost', 'printed', 'silent', '') 4
+('lit', 'lost', 'printed', 'silent', 'OTHER PLACE') 2
+('lit', 'no truth note tied', 'read') 8
+('lit', 'no truth note tied', 'silent') 112
+('lit', 'right', 'none', 'INVENTS', '') 1
+('lit', 'right', 'none', 'samespell', '') 13
+('lit', 'right', 'none', 'silent', '') 3114
+('lit', 'right', 'none', 'silent', 'OTHER PLACE') 15
+('lit', 'right', 'printed', 'reads', '') 340
+('lit', 'right', 'printed', 'silent', '') 62
+('lit', 'right', 'printed', 'silent', 'OTHER PLACE') 1
+lit 2 Viola 54 0.0 Gb3 wrote G3 printed flat read flat reads  lost acconly
+lit 5 Violin 170 0.0 A4 wrote Ab4 printed natural read natural reads 18 lost acconly
+lit 5 Clarinet 155 0.0 G#4 wrote G4 printed sharp read sharp reads 18 lost acconly
+lit 5 Bassoon 161 0.5 F#3 wrote None printed sharp read sharp reads  lost 
+lit 5 Bassoon 161 1.0 A3 wrote None printed natural read natural reads  lost 
+lit 5 Bassoon 159 1.0 A3 wrote None printed natural read natural reads  lost 
+lit 5 Clarinet 149 0.0 C#5 wrote C5 printed sharp read sharp reads 18 lost acconly
+lit 5 Violin 168 0.5 F#5 wrote F5 printed sharp read sharp reads 18 lost acconly
+lit 5 Bassoon 163 0.5 A3 wrote None printed natural read natural reads  lost 
+lit 7 Violin 224 0.0 A3 wrote B3 printed natural read natural reads  lost 
+lit 8 Oboe 268 6.0 F5 wrote F5 printed None read sharp INVENTS  right 
+lit 8 Cello 260 0.0 B2 wrote None printed natural read natural reads  lost 
+lit 8 Cello 248 0.5 G2 wrote None printed None read flat INVENTS  lost 
+lit 8 Contrabass 260 0.0 B2 wrote None printed natural read natural reads  lost 
+lit 8 Cello 258 0.0 B2 wrote None printed natural read natural reads  lost 
+lit 8 Contrabass 258 0.0 B2 wrote None printed natural read natural reads  lost 
+lit 8 Viola 258 0.0 B3 wrote None printed natural read natural reads  lost 
+lit 8 Viola 260 0.0 B3 wrote None printed natural read natural reads  lost 
+lit 9 Clarinet 283 0.0 F#4 wrote Fb4 printed sharp read sharp reads  lost acconly
+lit 9 Oboe 283 0.0 E5 wrote Eb5 printed natural read natural reads  lost acconly
+lit 9 Clarinet 296 0.0 G#4 wrote G4 printed sharp read sharp reads 18 lost acconly
+bra 5 Bassoon 84 0.0 A4 wrote Ab4 printed natural read natural reads  lost acconly
+bra 5 Viola 79 1.5 Fb4 wrote None printed flat read flat reads  lost 
+bra 14 Viola 263 0.0 D4 wrote D#4 printed natural read natural reads 18 lost acconly
+bra 14 Viola 276 1.5 F#4 wrote None printed sharp read sharp reads 18 lost 
+bra 14 Violin 277 0.0 C6 wrote B5 printed natural read natural reads  lost 
+bra 14 Viola 273 1.5 B4 wrote None printed natural read natural reads  lost 
+bra 14 Oboe 274 0.0 Db5 wrote D5 printed flat read flat reads 18 lost acconly
+bra 19 Horn 357 2.5 Eb5 wrote None printed flat read flat reads  lost 
+bra 19 Flute 356 1.5 B5 wrote C6 printed natural read natural reads  lost 
+bra 19 Oboe 365 0.0 E5 wrote Eb5 printed natural read natural reads 18 lost acconly
+bra 19 Viola 367 1.0 D#4 wrote F#4 printed sharp read sharp reads  lost 
+bra 19 Violin 366 1.5 E5 wrote None printed natural read natural reads  lost 
+bra 19 Oboe 358 1.5 Db6 wrote None printed flat read flat reads  lost 
+bra 19 Violin 363 0.0 Db5 wrote D#5 printed flat read flat reads 18 lost acconly
+bra 19 Contrabassoon 351 2.75 A2 wrote None printed natural read natural reads  lost 
+bra 19 Violin 365 1.5 E5 wrote None printed natural read natural reads  lost 
+bra 19 Contrabassoon 364 1.5 D4 wrote Db4 printed natural read natural reads  lost acconly
+bra 19 Oboe 366 0.0 E5 wrote Eb5 printed natural read natural reads 18 lost acconly
+bra 19 Oboe 366 0.0 A5 wrote Ab5 printed natural read natural reads 18 lost acconly
+bra 19 Viola 355 1.5 D4 wrote None printed natural read natural reads  lost 
