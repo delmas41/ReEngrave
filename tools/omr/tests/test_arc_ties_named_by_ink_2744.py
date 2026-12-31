@@ -48,7 +48,9 @@ def test_the_e_flat_keeps_its_name(monkeypatch):
     assert heads[F168]["pitch"] == "F#6" and heads[E_WRITTEN]["pitch"] == "Eb6"
     spans = SX._record_tie_spans(measures, ties, {}, dropped, rec=rec, counters=collections.Counter())
     assert heads[E_WRITTEN]["pitch"] == "Eb6" and "pitch_before_tie_carry" not in heads[E_WRITTEN]
-    assert not {(s[2]["glyph"], s[3]["glyph"]) for s in spans} and dropped["tie_pitch_contradiction"] == 1
+    assert not {(s[2]["glyph"], s[3]["glyph"]) for s in spans} and not dropped["tie_pitch_contradiction"]
+    (_sm, _tm, first, last, orig), = ties["unsettled"]          # Sean 2026-12-30: drawn red, never dropped
+    assert orig == (F168, E169) and first["pitch"] == "F#6" and last["pitch"] == "Eb6"
 
 
 # ───────────────────────────── the rule itself (pure) ─────────────────────────────

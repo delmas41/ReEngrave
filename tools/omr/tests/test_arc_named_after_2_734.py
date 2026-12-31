@@ -130,7 +130,18 @@ def test_never_a_tie_the_page_arc_pass_did_not_name(monkeypatch):
     assert _export(monkeypatch, "horn_103_p3")[0][G103]["pitch"] == "A3"
 
 
-@pytest.mark.parametrize("name,head,own", [("flutes_49_p2", F49, "G6"), ("horn_103_p3", G103, "A3")])
-def test_never_a_name_copied_where_the_run_does_not_say_one_place_by_ink(monkeypatch, name, head, own):
-    """ROADMAP 2.744. On the real reads Flute 49 (ledger count not fitting) and Horn 103 (the same) read NO place from their own ink: these two gains of 2.734 are withdrawn."""
-    assert _export(monkeypatch, name, shown=False)[0][head]["pitch"] == own
+@pytest.mark.parametrize("name,start,head,own", [("flutes_49_p2", F48, F49, "G6"), ("horn_103_p3", G102, G103, "A3")])
+def test_where_the_run_does_not_say_one_place_by_ink_no_name_is_copied_and_the_curve_is_red(monkeypatch, name, start, head, own):
+    """ROADMAP 2.744. On the real reads Flute 49 (ledger count not fitting) and Horn 103 (the same) read NO place from their own ink: these two gains of 2.734 are withdrawn,
+    and Sean 2026-12-30: the curve is drawn red, never dropped."""
+    heads, spans, dropped, ties = _export(monkeypatch, name, shown=False)
+    assert heads[head]["pitch"] == own and (start, head) not in spans and not dropped["tie_pitch_contradiction"]
+    curves = [c for c in ties["unsettled"] if c[4] == (start, head)]
+    assert len(curves) == 1
+    counters, taken = collections.Counter(), []
+    SX._draw_unsettled_curves(curves, [{"detections": list(heads.values())}], {}, taken, counters)
+    first, last = curves[0][2], curves[0][3]
+    number = taken[0][0]
+    assert (number, "start") in first["slur_states"] and number in first["unread_slur_numbers"] and number in last["unread_slur_stop_numbers"]
+    assert SX.ARC_PLACE_NOT_READ_WORD in first["unread_arc_words"] and counters["unsettled_curve_drawn_red"] == 1
+    assert not first.get("tied_to_next") and not last.get("tied_from_prev")
