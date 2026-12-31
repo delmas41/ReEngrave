@@ -80,5 +80,16 @@ class TestAHeadOnAnAccidentalsInk(unittest.TestCase):
         self.assertIsNone(ATI.ink_twins([], a))
 
 
+class TestTheRefusalCanBeSavedToAFile(unittest.TestCase):
+    """ROADMAP 2.751: Brahms p25 `glyph/25/0/3/4/26` (rows of the real gather) -- the refusal named the note beside it with the record's
+    own address object, so saving that record as JSON failed. It names it in words."""
+
+    def test_brahms_p25_the_note_beside_is_its_key(self):
+        v = _ruling("glyph/25/0/3/4/26", True)
+        self.assertEqual((v.value, v.reason), (True, "claimed_by:accidental"))
+        self.assertIsInstance(v.detail["accidental_twin"]["note_beside"], str)
+        json.dumps(v.to_json())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -124,7 +124,7 @@ def refusal(ev: Evidence, box_row, spacing_canonical: float, detail: Dict[str, A
     beside = _note_beside(ev, cell, r.value, twins, spacing_canonical)
     if beside is None:
         return None
-    detail["accidental_twin"] = {"box": r.id, "note_beside": beside, "class": r.value[0], "ink_all": round(t["all"], 3), "ink_most": round(t["most"], 3),
+    detail["accidental_twin"] = {"box": r.id, "note_beside": beside.to_key(), "class": r.value[0], "ink_all": round(t["all"], 3), "ink_most": round(t["most"], 3),
                                  "head_ink": (ab[-1].detail or {}).get("not_one_head")}
     return _margins.attach(
         Ruling(value=True, reason=REASON, used=(box_row.id, r.id, ab[-1].id), detail=detail),
