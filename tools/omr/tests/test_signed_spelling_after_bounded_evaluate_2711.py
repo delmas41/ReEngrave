@@ -138,6 +138,7 @@ def test_nothing_filed_returns_the_report_untouched():
 
 
 def test_only_the_signed_spelling_rule_is_asked_again():
-    """The step is bounded to the rules that declare it; today one (2.669 rule 1). A new declaration is a decision, made here on purpose."""
+    """The step is bounded to the rules that declare it; two (2.669 rule 1; 2.751, the sign level with a chord's note, whose
+    narrowing the bounded pass files over a key INFER filled -- Litolff p10, Bassoon). A new declaration is a decision, made here on purpose."""
     infer._ensure_rules()
-    assert [r.inference.value for r in infer.RULES if r.after_bounded_evaluate] == ["choose_signed_spelling"]
+    assert [r.inference.value for r in infer.RULES if r.after_bounded_evaluate] == ["choose_signed_spelling", "choose_sign_at_notes_height"]

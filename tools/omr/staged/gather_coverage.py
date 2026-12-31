@@ -88,13 +88,15 @@ def gathered(source: Optional[str] = None) -> Dict[str, Dict[str, Any]]:
         gsrc = (_HERE / "gather.py").read_text()
         trees = [ast.parse(gsrc)]
         seen: Set[str] = set()
-        for node in ast.walk(trees[0]):
-            if isinstance(node, ast.ImportFrom) and node.level == 1 and not node.module:
-                for a in node.names:
-                    f = _HERE / (a.name + ".py")
-                    if a.name not in seen and a.name != "gather" and f.exists():
-                        seen.add(a.name)
-                        trees.append(ast.parse(f.read_text()))
+        # ROADMAP 2.751: and the readers THOSE import (`sign_before_note_ink` calls `sign_at_notes_height`, which files its own rows).
+        for tree in trees:                                  # grows as it goes: every module reached is read once
+            for node in ast.walk(tree):
+                if isinstance(node, ast.ImportFrom) and node.level == 1 and not node.module:
+                    for a in node.names:
+                        f = _HERE / (a.name + ".py")
+                        if a.name not in seen and a.name != "gather" and f.exists():
+                            seen.add(a.name)
+                            trees.append(ast.parse(f.read_text()))
 
     out: Dict[str, Dict[str, Any]] = {}
 

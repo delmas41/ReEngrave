@@ -3023,6 +3023,82 @@ def narrow_sign_two_readings(log: Log, subject: Subject, set_aside: Verdict) -> 
                                  reason_follows=_ST.REASON_FOLLOWS, basis_first=(set_aside.id,), words=_ST.RULE_WORDS)
 
 
+def _sign_at_notes_height_also_reads(log: Log, subject: Subject, level: Verdict) -> List[str]:
+    """What `narrow_sign_at_notes_height` reads besides its cause: the staff's clef and the letters INFER wrote (as its sibling), and the staff's KEY --
+    a key INFER filled spells the note only in the bounded second pass (Litolff p10, Bassoon, a natural plainly printed before a B)."""
+    staff = subject.at(Kind.STAFF)
+    key = log.verdict(Q.KEY_SIGNATURE, staff) if staff is not None else None
+    return _sign_before_note_also_reads(log, subject, level) + ([key.id] if key is not None else [])
+
+
+@rule(consequence=Consequence.NARROW_SIGN_AT_NOTES_HEIGHT,
+      cause=Q.SIGN_AT_NOTES_HEIGHT, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      fires_unsettled=True,     # its cause never decides ([4.7]); switched off no such verdict exists
+      unsettled_in_bounded_pass=True,       # a key, clef or letter INFER filled spells the note only in the second pass: the sign level with it is asked again
+      reads_beyond_cause=_sign_at_notes_height_also_reads,
+      bound="Files a NARROWING only, between the spelling a chord's note has and the sign standing level with it, on that note and on the later notes of "
+            "the SAME CELL at the same letter and octave up to the next sign of the bar there. Never decides, never moves, adds or re-pitches "
+            "a note, never where the note already has that spelling, never leaves the cell.")
+def narrow_sign_at_notes_height(log: Log, subject: Subject, level: Verdict) -> List[Verdict]:
+    """ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF: its cause is never filed). One sign was read level with this note of a chord
+    (NARROWED `sign_level_with_this_note`), and the note is spelled otherwise: two spellings fit, so EVALUATE goes silent between them and
+    INFER chooses (`inferences.choose_sign_at_notes_height`, labelled). A sign lasts to the end of the bar, so the later notes at that letter
+    and octave follow, up to the next sign of their own (a boxed one, one read from ink, or another level with its note). The bar's order is
+    each note's box x (order only, as `apply_printed_accidental`)."""
+    from . import sign_at_notes_height as _SNH
+    from .infer import is_inferred as _is_inferred
+    det = level.detail or {}
+    if level.outcome is not Outcome.NARROWED or level.reason != "sign_level_with_this_note" or len(det.get("alterations") or ()) != 1:
+        return []
+    want, cell, staff = str(det["alterations"][0]), subject.at(Kind.CELL), subject.at(Kind.STAFF)
+    pitch = log.verdict(Q.PITCH, subject)
+    target = _letter_octave(pitch.value) if pitch is not None and pitch.outcome is Outcome.DECIDED else None
+    if target is None or cell is None or staff is None:
+        return []
+    x_of = {r.subject.to_key(): float(r.value[1]) for r in log.rows(Q.GLYPH_BOX, cell, scope=Scope.SELF_AND_DESCENDANTS)
+            if isinstance(r.value, (list, tuple)) and len(r.value) >= 5}
+    key = subject.to_key()
+    if key not in x_of:
+        return []
+    signed = {str(o.value) for o in _standing(log, cell, Q.ACCIDENTAL_OWNER) if o.outcome is Outcome.DECIDED and isinstance(o.value, str)}
+    signed |= {o.subject.to_key() for o in _standing(log, cell, Q.SIGN_BEFORE_NOTE) if o.outcome is Outcome.DECIDED}
+    signed |= {o.subject.to_key() for o in _standing(log, cell, Q.SIGN_AT_NOTES_HEIGHT) if o.outcome is Outcome.NARROWED and o.reason == level.reason}
+    notes = []
+    for p in _standing(log, cell, Q.PITCH):
+        k = p.subject.to_key()
+        moved = log.verdict(Q.GLYPH_OWNER, p.subject)
+        if p.outcome is not Outcome.DECIDED or _letter_octave(p.value) != target or k not in x_of \
+                or (moved is not None and isinstance(moved.value, str) and moved.value != staff.to_key()):
+            continue
+        notes.append((x_of[k], k, p))
+    stop = min([x for x, k, _p in notes if k != key and k in signed and x > x_of[key]] or [float("inf")])
+    out: List[Verdict] = []
+    for x, k, p in sorted(notes, key=lambda n: n[:2]):
+        if k != key and (k in signed or not x_of[key] < x < stop):
+            continue
+        prior = log.verdict(Q.ACCIDENTAL, p.subject)
+        if prior is not None and _is_inferred(prior):
+            continue                                # INFER has chosen this note's spelling (the bounded second pass): never reopened
+        if prior is not None and prior.outcome is Outcome.DECIDED:
+            now = str(prior.value or "natural")
+        elif prior is not None and prior.candidates:
+            now = str((prior.detail or {}).get("signed_alteration") or (prior.detail or {}).get("others_alteration") or prior.candidates[0].value or "natural")
+        else:
+            now = "natural"
+        if now in ("", "n"):
+            now = "natural"
+        if now == want:
+            continue                                # it is spelled so already: nothing is open
+        basis = tuple(dict.fromkeys((level.id, p.id) + ((prior.id,) if prior is not None else ())))
+        out.append(log.record(Verdict(
+            id=log._next_id("vrd"), subject=p.subject, quantity=Q.ACCIDENTAL, outcome=Outcome.NARROWED, value=None, decider=_SNH.DECIDER,
+            reason=_SNH.REASON_OPEN if k == key else _SNH.REASON_FOLLOWS, considered=basis, basis=basis,
+            candidates=(Candidate(want, 1.0), Candidate(now, 1.0)), supersedes=prior.id if prior is not None else None,
+            detail={"others_alteration": want, "strokes_alteration": now, "accidental_glyph": None, "sign_before": key, "printed": k == key,
+                    "read_from": "ink", "rule": _SNH.RULE_WORDS})))
+    return out
+
+
 def _reopen_notes_of_sign(log: Log, cell: Subject, key: str, owner: Verdict, got: Dict[str, Any], *, decider: str, reason_open: str,
                           reason_follows: str, basis_first: Tuple[str, ...], words: str) -> List[Verdict]:
     """ROADMAP 2.690 (rules 1 and 2, both built OFF): the notes of `cell` whose STANDING spelling is the boxed sign `owner` ties to the note

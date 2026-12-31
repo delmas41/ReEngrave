@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SAME_PRINT_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, FLAGS_FROM_INK_SWITCH, OTHERS_PRINT_DOT_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SAME_PRINT_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, SIGN_AT_NOTES_HEIGHT_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, FLAGS_FROM_INK_SWITCH, OTHERS_PRINT_DOT_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -3103,6 +3103,30 @@ def choose_sign_two_readings(log: Log, staff: Subject) -> List[Proposal]:
     and its nevers)."""
     from . import sign_two_readings as _ST
     return _choose_reopened_sign(log, staff, _ST.DECIDER, _ST.REASONS, _ST.INFER_REASON)
+
+
+@rule(
+    inference=Inference.CHOOSE_SIGN_AT_NOTES_HEIGHT,
+    switch=SIGN_AT_NOTES_HEIGHT_SWITCH,
+    target=Q.ACCIDENTAL,
+    reads=(Q.ACCIDENTAL, Q.SIGN_AT_NOTES_HEIGHT),
+    scope=Kind.STAFF,
+    sideways=False,
+    after_bounded_evaluate=True,        # its narrowing is also filed by the bounded second EVALUATE, over a key or letter INFER filled (as 2.711)
+    bound=(
+        "It collapses a NARROWED alteration -- one `narrow_sign_at_notes_height` filed because a sign stands level with this note of a chord and the "
+        "note was spelled otherwise -- to that sign, one of the verdict's two OWN candidates (the other is the spelling it had), and nothing "
+        "else. It never overturns a DECIDED alteration, never moves a head, never changes a letter, and never acts on a narrowing of any "
+        "other decider."),
+    why_witnesses_are_independent=(
+        "It counts no independent witnesses and says so: one ink, read once at the note's own height ([4.7]); its cut-offs were tuned on two "
+        "publishers' plates, so the choice is labelled a guess (blue in the file) and the spelling the note had is carried beside it."),
+)
+def choose_sign_at_notes_height(log: Log, staff: Subject) -> List[Proposal]:
+    """ROADMAP 2.751: the sign level with a chord's note, for a note EVALUATE left open between it and the spelling it had. The BEST answer, not a forced
+    one -- INFER's, labelled (blue), bounded to EVALUATE's two candidates (`sign_at_notes_height` for the rule and its nevers)."""
+    from . import sign_at_notes_height as _SNH
+    return _choose_reopened_sign(log, staff, _SNH.DECIDER, _SNH.REASONS, _SNH.INFER_REASON)
 
 
 def _choose_reopened_sign(log: Log, staff: Subject, decider: str, reasons: Sequence[str], infer_reason: str) -> List[Proposal]:

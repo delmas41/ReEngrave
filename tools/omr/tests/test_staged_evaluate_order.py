@@ -53,6 +53,8 @@ class TestTheExecutionOrderIsDeclared(unittest.TestCase):
             # ROADMAP 2.690 rule 1 (OMR_SIGN_TWO_READINGS, built OFF): a boxed sign two readings name differently reopens its notes only after
             # every boxed sign with its carry and every sign read from the ink are applied
             "narrow_sign_two_readings",
+            # ROADMAP 2.751 (OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, built OFF): the sign level with a chord's note opens the spelling every sign before it left standing
+            "narrow_sign_at_notes_height",
             # ROADMAP 2.669 rule 2 (OMR_OTHER_STAFF_SIGN, built OFF): another staff's sign narrows a note only after every sign of its own is applied
             "narrow_by_another_staffs_sign",
             # ROADMAP 2.344 r2: an arc waiting for what its two notes sound is settled once every note's pitch and alteration are filed

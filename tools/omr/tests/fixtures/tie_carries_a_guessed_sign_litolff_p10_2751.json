@@ -1,0 +1,145 @@
+{
+ "start": "glyph/10/1/3/13/6",
+ "stop": "glyph/10/1/3/14/4",
+ "sm": 31,
+ "tm": 32,
+ "first": {
+  "category": "notehead",
+  "class": "noteheadHalfInSpace",
+  "bbox": [
+   134,
+   593,
+   143,
+   171
+  ],
+  "pitch": "B2",
+  "duration_beats": 2.0,
+  "duration_type": "half",
+  "dots": 0,
+  "beam_levels": 0,
+  "key_alteration": null,
+  "printed_accidental": "natural",
+  "tuplet": null,
+  "glyph": "glyph/10/1/3/13/6",
+  "guess": {
+   "stage": "INFER",
+   "rule": "choose_sign_at_notes_height",
+   "quantity": "accidental",
+   "candidates": [
+    {
+     "value": "B2",
+     "support": 1.0,
+     "from": "the sign level with the note",
+     "sign": "glyph/10/1/3/13/6"
+    },
+    {
+     "value": "Bb2",
+     "support": 1.0,
+     "from": "the spelling without it"
+    }
+   ],
+   "chosen": {
+    "value": "B2"
+   }
+  },
+  "stem_direction": "down",
+  "stem_id": "obs:021074",
+  "stem_direction_read": "down",
+  "stems_touched": [
+   "obs:021074"
+  ],
+  "bbox_page": [
+   4056.87,
+   4262.865,
+   43.61499999999978,
+   52.155000000000655
+  ],
+  "arc_runs_written": {
+   "start": 1
+  }
+ },
+ "last": {
+  "category": "notehead",
+  "class": "noteheadHalfOnLine",
+  "bbox": [
+   155,
+   622,
+   158,
+   91
+  ],
+  "pitch": "Bb2",
+  "duration_beats": 2.0,
+  "duration_type": "half",
+  "dots": 0,
+  "beam_levels": 0,
+  "key_alteration": "b",
+  "printed_accidental": null,
+  "tuplet": null,
+  "glyph": "glyph/10/1/3/14/4",
+  "stem_direction": "down",
+  "stem_id": "obs:021079",
+  "stem_direction_read": "down",
+  "stems_touched": [
+   "obs:021079"
+  ],
+  "bbox_page": [
+   4354.275,
+   4271.71,
+   48.19000000000051,
+   27.75500000000011
+  ],
+  "arc_runs_written": {
+   "stop": 1
+  }
+ },
+ "arcs": [
+  "glyph/10/1/3/13/1",
+  "glyph/10/1/3/14/5"
+ ],
+ "mg": [
+  {
+   "id": "obs:015958",
+   "subject": "glyph/10/1/3/13/6",
+   "quantity": "mark_group",
+   "value": "mg/10/1/267",
+   "reader": "geometry",
+   "frame": "cell:13",
+   "score": null,
+   "detail": {
+    "family": "notehead",
+    "size": 1,
+    "rep": "glyph/10/1/3/13/6",
+    "identity": "page_head",
+    "head_how": "alone",
+    "head_ink_px": 307,
+    "ink_centre": [
+     4081.5,
+     4287.5
+    ]
+   },
+   "basis": []
+  },
+  {
+   "id": "obs:016004",
+   "subject": "glyph/10/1/3/14/4",
+   "quantity": "mark_group",
+   "value": "mg/10/1/291",
+   "reader": "geometry",
+   "frame": "cell:14",
+   "score": null,
+   "detail": {
+    "family": "notehead",
+    "size": 1,
+    "rep": "glyph/10/1/3/14/4",
+    "identity": "page_head",
+    "head_how": "alone",
+    "head_ink_px": 169,
+    "ink_centre": [
+     4382.9,
+     4290.2
+    ]
+   },
+   "basis": []
+  }
+ ]
+}

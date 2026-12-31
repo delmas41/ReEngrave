@@ -340,6 +340,12 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "ruler reading; the fit's own measures (how much of the shape is there, how much ink is beside it, against the page's own bars) are on "
         "the row, and a single score over them would be a second opinion of the same numbers. Consumed by `adjudicate_sign_before_note`.",
         None),
+    "SIGN_AT_NOTES_HEIGHT_INK": (
+        DERIVED_FIT,
+        "ROADMAP 2.751 (switch OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, built OFF): how far each sign's uprights are, at one chord note's own height, from "
+        "the shapes this page prints -- an interpretation of ink; each fit's own distance is on the row, and one score over them would be a "
+        "second opinion of the same numbers. Consumed by `adjudicate_sign_at_notes_height`.",
+        None),
     "NOTE_MARK": (
         DERIVED_FIT,
         "ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON): which small mark a piece of the page's raw ink is -- staccato, wedge, accent, trill, or what it "

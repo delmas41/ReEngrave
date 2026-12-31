@@ -337,13 +337,19 @@ def gather_signs_before_notes(log: Any, pws: Any, cells: Sequence[Any], page_map
         return 0
     ink = binary == 0
     earlier = EarlierClaims(ink, page_map, rows)
-    found, census = read_signs_on_page(ink, staff_line_ink(ink, cells), sp, boxes, earlier)
+    from . import sign_at_notes_height as SNH
+    keep: Optional[Dict[str, Any]] = {} if SNH.enabled() else None
+    staff = staff_line_ink(ink, cells)
+    found, census = read_signs_on_page(ink, staff, sp, boxes, earlier, keep=keep)
     n = 0
     for sub, row in sorted(found.items()):
         value = [row["kind"], row["tier"]] if row["kind"] else []
         log.observe(Subject.from_key(sub), Q.SIGN_BEFORE_NOTE_INK, value, reader=READERS.INK_SHAPE_LAYER, frame=FRAME_PAGE, **row)
         n += 1
     log.observe(R.page(p), Q.SIGN_BEFORE_NOTE_INK, "census", reader=READERS.INK_SHAPE_LAYER, frame=FRAME_PAGE, **census)
+    if keep is not None:
+        # ROADMAP 2.751 (switch OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, built OFF): the same page, asked again at each chord note's own height; files its own rows only
+        n += SNH.gather_signs_at_notes_height(log, pws, cells, ink, staff, keep)
     if progress:
         print(f"  gather signs before notes p{p}: {n} rows; " + ", ".join(f"{k} {v}" for k, v in census["answers"].items()), flush=True)
     return n

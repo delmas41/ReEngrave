@@ -31,5 +31,6 @@ from . import tremolo_binding   # noqa: F401  ROADMAP 2.458
 from . import note_mark_binding   # noqa: F401  ROADMAP 2.719
 from . import sign_by_its_ink   # noqa: F401  ROADMAP 2.638
 from . import sign_before_note_ink   # noqa: F401  ROADMAP 2.653
+from . import sign_at_notes_height   # noqa: F401  ROADMAP 2.751
 from . import part_transposition   # noqa: F401  ROADMAP 2.671
 from . import held_chord_ties   # noqa: F401  ROADMAP 2.672

@@ -431,6 +431,13 @@ class Q(_Vocab):
     #: already has on this ink (`signs_on_this_ink`), and every refusal's words. Filed by `sign_before_note_ink.gather_signs_before_notes` (GATHER, after the page-wide pass);
     #: read only by `adjudicators.sign_before_note_ink`. Decides nothing.
     SIGN_BEFORE_NOTE_INK = "sign_before_note_ink"
+    #: ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF: nothing filed): WHERE A SIGN'S UPRIGHTS FIT AT ONE CHORD NOTE'S OWN HEIGHT, on the
+    #: page's raw ink with the staff lines in. Subject: a note of a column of two or more heads; one census row on the page (value "census": the
+    #: page's own sign shapes). value: how many of the note's three places (its line or space, one step up, one down) hold a fit; detail: `fits`
+    #: {place: {`page` | `print` shapes: {kind: [[how far off, left upright px, right upright px], ...]}}}, the five lines' `top` and `space` at the
+    #: note's x, the notes just `before` it and those of its `column`. Filed by `sign_at_notes_height.gather_signs_at_notes_height`; read only by
+    #: `adjudicators.sign_at_notes_height`. Decides nothing.
+    SIGN_AT_NOTES_HEIGHT_INK = "sign_at_notes_height_ink"
     #: ROADMAP 2.687 move 1 (switch `OMR_NOTE_STEMS_BY_INK`, default ON; filed only with it ON): ONE ROW PER STEM of the page, on the page's
     #: subject, read from the page's ink by `note_ink` (`note_stems.file_page`): value = the stem's number on the page; detail: where its ink
     #: stands (`stem_box`, `x`, `thick`, how its pieces were joined `through`), the heads its ink touches and how (`heads`: key, side, `by` =
@@ -1169,6 +1176,11 @@ class Q(_Vocab):
     #: or tied this ink to another note: EXPORT writes that note GUESSED (blue) with its candidates (`export.sign_before_note_guess_of`) and
     #: does not move its pitch. Filed by `adjudicators.sign_before_note_ink.adjudicate_sign_before_note`.
     SIGN_BEFORE_NOTE = "sign_before_note"
+    #: ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF: nothing filed): the sign level with one note of a chord, the stem's notes read
+    #: together, one sign to one note. Subject: the note. NARROWED (the note with that sign, the note as it stands) or an abstention with why --
+    #: never DECIDED (the cut-offs were tuned on two plates, [4.7]). EVALUATE opens the note's spelling (`consequences.narrow_sign_at_notes_height`).
+    #: Filed by `adjudicators.sign_at_notes_height.adjudicate_sign_at_notes_height`.
+    SIGN_AT_NOTES_HEIGHT = "sign_at_notes_height"
 
     #: ⚠️ RETIRED READER, KEPT DECLARED (ROADMAP 2.332: no code files or reads it; a record gathered with the old flag on still reloads).
     #: ROADMAP 2.260e M6a (flag `OMR_PAGE_HEADS`, default OFF; `page_heads.file_page_heads`): ONE ROW PER HEAD of the PAGE, notehead boxes of every cell folded to one
@@ -2628,6 +2640,7 @@ CLAIMS: "dict[str, str]" = {
     "HELD_CHORD_TIE": CLAIM.INTERPRETATION,
     "SIGN_BY_ITS_INK": CLAIM.INTERPRETATION,
     "SIGN_BEFORE_NOTE": CLAIM.INTERPRETATION,
+    "SIGN_AT_NOTES_HEIGHT": CLAIM.INTERPRETATION,        # ROADMAP 2.751
     #: ROADMAP 2.306: which page stroke a head's stem is (engraving side) -- a reading of geometry; the value is decided later.
     "PAGE_STEM": CLAIM.MEASUREMENT,
     "PAGE_HEAD": CLAIM.MEASUREMENT,
@@ -2816,6 +2829,7 @@ CLAIMS: "dict[str, str]" = {
     "SIGN_OWN_INK": CLAIM.INTERPRETATION,
     #: ROADMAP 2.653: which sign the ink before a note is -- an interpretation of the ink (a shape fit), not a ruler reading.
     "SIGN_BEFORE_NOTE_INK": CLAIM.INTERPRETATION,
+    "SIGN_AT_NOTES_HEIGHT_INK": CLAIM.INTERPRETATION,    # ROADMAP 2.751: which sign's uprights fit is a reading of the ink, not a ruler's
     #: ROADMAP 2.687: a stem is an upright of the page's ink and the heads it touches are told by ink running on from its edge -- but which
     #: uprights are stems, what counts as a touch, and what hangs at the free end are readings of that ink, as the ink layer's kinds are.
     "NOTE_STEM": CLAIM.INTERPRETATION,
