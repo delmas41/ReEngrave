@@ -1,7 +1,7 @@
 import os,pickle
 os.environ['OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE']='1'
 from tools.omr.staged import page_words as PW, gather as G, cell_map as CM, record as R
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 PDF='/Users/seanjohnson/Desktop/ReEngrave/library/editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf'
 looks={l.page:l for l in pickle.load(open(P+'bra78.looks.pkl','rb'))}
 PW.read_page=lambda gray,binary,staves,page,scope=None,**k: looks[page]

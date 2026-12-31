@@ -1,6 +1,6 @@
 # OFF | ON : word / dynamic / note mark / fill rows whose ink box meets a page rectangle. NAME PAGE x0 y0 x1 y1
 import pickle,sys
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 n,pg=sys.argv[1],sys.argv[2]; X0,Y0,X1,Y1=map(float,sys.argv[3:7])
 Q=('direction_word','letter_mold_fill','dynamic_page_read','note_mark','dynamic_letter','dynamic_in_a_gap')
 for arm in('.off',''):

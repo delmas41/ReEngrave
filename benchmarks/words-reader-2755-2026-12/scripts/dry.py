@@ -3,14 +3,14 @@ import sys,os,pickle,numpy as np
 for k in [k for k in os.environ if k.startswith('OMR_')]: del os.environ[k]
 os.environ['OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE']='1'
 from tools.omr.staged import letter_molds as LM
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 K=('staff_line','barline','bracket','clef','key','meter','word','dynamic','arc','hairpin','tremolo','accidental','rest','notehead','stem','beam','flag','ledger_line','dot','mark','other')
 B={k:1<<i for i,k in enumerate(K)}
 for n in sys.argv[1:]:
     st=pickle.load(open(P+n+'.molds.pkl','rb')); molds=LM.build_molds(st.copies); shapes=LM.build_shapes(st.copies)
     rec=pickle.load(open(P+n+'.slim.pkl','rb'))
     for look in st.pages:
-        try: c=np.load(P+'canvas.%s.p%d.npz'%(n,look.page))
+        try: c=np.load(P+'canvas.%s.p%d.npz'%(n.split('.')[0],look.page))
         except FileNotFoundError: continue
         c={k:c[k] for k in c.files}
         ink=look.unpack('ink'); held=look.unpack('held'); read=look.unpack('read')

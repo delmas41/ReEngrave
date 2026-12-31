@@ -1,7 +1,7 @@
 """Why a misspelled word was not saved: the reader's own patterns for this read; NAME. For each unread text row on the record: near words, copies here, best fit"""
 import sys,pickle,collections,glob
 from tools.omr.staged import page_words as PW
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 allp=len(sys.argv)>2 and sys.argv[2]=='book'
 n=sys.argv[1]; looks=pickle.load(open(P+n+'.looks.pkl','rb'))
 src=looks

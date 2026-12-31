@@ -1,5 +1,5 @@
 import pickle,json
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 for arm in('.off',''):
     k=pickle.load(open(P+'bra2425'+arm+'.slim.pkl','rb')); print('=====','OFF' if arm else 'ON')
     ps={r['detail'].get('ordinal'):r for r in k['observations'] if r['quantity']=='page_stroke' and r['subject'].split('/')[1]=='25'}

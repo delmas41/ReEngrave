@@ -1,7 +1,7 @@
 # what claim_readout ink says of the ink in each filed "1." box, and what the barline rects say
 import numpy as np,pickle,sys
 from collections import Counter
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 K=('staff_line','barline','bracket','clef','key','meter','word','dynamic','arc','hairpin','tremolo','accidental','rest','notehead','stem','beam','flag','ledger_line','dot','mark','other')
 n=sys.argv[1]
 k=pickle.load(open(P+n+'.slim.pkl','rb')); C={}

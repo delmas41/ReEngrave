@@ -1,6 +1,6 @@
 # all word / dynamic / articulation / note-mark rows in one bar (and neighbours): NAME page system staff cell
 import pickle,sys,json
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 n=sys.argv[1]; key=[int(x) for x in sys.argv[2].split('/')]
 k=pickle.load(open(P+n+'.slim.pkl','rb'))
 pre='/'.join(map(str,key))

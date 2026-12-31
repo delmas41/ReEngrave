@@ -1,6 +1,6 @@
 import sys,pickle,pathlib,numpy as np
 from tools.omr.staged import claim_readout as C
-P=pathlib.Path('/private/tmp/claude-501/s/856574397030/scratchpad/probeEL')
+P=pathlib.Path('/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL')
 n,pages,root=sys.argv[1],[int(x) for x in sys.argv[2].split(',')],pathlib.Path(sys.argv[3])
 src=[d for d in P.glob('claim-readout-slices-%s*'%n)][0]
 r=C.run_ink(str(src),pages,keep_canvas=True,cm_root=root)

@@ -1,6 +1,6 @@
 import pickle
 from tools.omr.staged import page_words as PW
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 a=pickle.load(open(P+'bra78.looks.pkl','rb'))
 for before in ([a[0]],[]):
     a=pickle.load(open(P+'bra78.looks.pkl','rb')); before=[a[0]] if before else []

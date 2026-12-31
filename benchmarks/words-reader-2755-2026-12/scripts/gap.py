@@ -1,6 +1,6 @@
 import sys,pickle,numpy as np
 from tools.omr.staged import letter_molds as LM
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 K=('staff_line','barline','bracket','clef','key','meter','word','dynamic','arc','hairpin','tremolo','accidental','rest','notehead','stem','beam','flag','ledger_line','dot','mark','other')
 n=sys.argv[1]; st=pickle.load(open(P+n+'.molds.pkl','rb')); out=pickle.load(open(P+n+'.fills.pkl','rb'))
 for look in st.pages:

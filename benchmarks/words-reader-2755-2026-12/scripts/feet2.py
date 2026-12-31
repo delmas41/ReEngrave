@@ -1,6 +1,6 @@
 """Rule D dry run: a separate spot that begins at or under the feet of a word's letters is not the word's. On every READ direction_word claim of the answered pages, both arms."""
 import pickle,sys,numpy as np
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 PG={'bra01':[1],'bra35':[4,5],'bra78':[8],'bra1314':[14],'bra1819':[19],'bra2425':[25],'lit03':[1,2,3],'lit45':[5],'lit69':[7,8,9]}
 tot={}
 for n,pgs in PG.items():

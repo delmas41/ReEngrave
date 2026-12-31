@@ -1,6 +1,6 @@
 import pickle
 from tools.omr.staged import page_words as PW
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 f=lambda ws:sorted((x.text,round(x.box[0]),round(x.box[1])) for x in ws)
 for n,i in(('bra35',1),('bra35',2),('bra1314',1),('bra2425',1),('bra1819',1),('bra01',1)):
     rec=pickle.load(open(P+n+'.slim.pkl','rb')); 

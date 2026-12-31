@@ -1,5 +1,5 @@
 import sys,pickle,numpy as np,cv2
-P='/private/tmp/claude-501/s/856574397030/scratchpad/probeEL/'
+P='/Users/seanjohnson/Desktop/ReEngrave/library/_manager-reads-1231/probeEL/'
 def tile(n,p,box,m=110,scale=1.6,c={}):
     if (n,p) not in c: c[(n,p)]=np.load(P+'canvas.%s.p%d.npz'%(n,p))['ink']
     ink=c[(n,p)]; x0,y0,x1,y1=[int(v) for v in box]
