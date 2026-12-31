@@ -91,6 +91,108 @@ def enabled() -> bool:
     return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+# ── ROADMAP 2.756: five rules for the words reader (Probe EL), each its own switch, all default OFF (allow-lists) ──
+
+ENV_BARLINE = "OMR_COPIED_WORD_NEVER_ON_A_BARLINE"
+ENV_EARLIER = "OMR_WORDS_KNOWN_FROM_EARLIER_PAGES"
+ENV_FEET = "OMR_WORD_LEAVES_THE_MARK_UNDER_ITS_FEET"
+ENV_NO_DYNAMIC = "OMR_KNOWN_WORD_LETTER_IS_NO_DYNAMIC"
+ENV_GIVES_BACK = "OMR_DYNAMIC_GIVES_A_WORD_ITS_LETTERS_BACK"
+
+
+def barline_ink_enabled() -> bool:
+    """`OMR_COPIED_WORD_NEVER_ON_A_BARLINE`, default OFF: the letter copier holds the whole barline's ink, not only a staff's height of it."""
+    return os.environ.get(ENV_BARLINE, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def earlier_pages_enabled() -> bool:
+    """`OMR_WORDS_KNOWN_FROM_EARLIER_PAGES`, default OFF: a word printed clearly three times is known on every later page, and `a 2` counts as a word."""
+    return os.environ.get(ENV_EARLIER, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def feet_enabled() -> bool:
+    """`OMR_WORD_LEAVES_THE_MARK_UNDER_ITS_FEET`, default OFF: a word claims its letters' ink, never a separate mark that begins under their feet."""
+    return os.environ.get(ENV_FEET, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def no_dynamic_enabled() -> bool:
+    """`OMR_KNOWN_WORD_LETTER_IS_NO_DYNAMIC`, default OFF: a letter of a known word is never spelled as a dynamic."""
+    return os.environ.get(ENV_NO_DYNAMIC, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def gives_back_enabled() -> bool:
+    """`OMR_DYNAMIC_GIVES_A_WORD_ITS_LETTERS_BACK`, default OFF: a dynamic that starts inside a known word gives the word its letters back."""
+    return os.environ.get(ENV_GIVES_BACK, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def counts_as_a_word(w: "Word") -> bool:
+    """A word known by its shape is told to the other readers when it has three letters or more; with rule 2 ON, also `a 2` (else its 2 is read as a p)."""
+    return len(w.words[0]) >= 3 or (w.words[0] == "a2" and earlier_pages_enabled())
+
+
+# ── rule 3: what stands under a word's feet ──
+
+def under_the_feet(pieces: Sequence[Sequence[float]]) -> List[int]:
+    """Of the separate pieces of ink `[x0, y0, x1, y1]` a word stands on, those that are no part of it: begun at or under the feet of its letters (the pieces
+    at least half as tall as the tallest), and either round (a dot: the longer side at most half again the shorter) or standing clear of every letter that
+    goes below the line (a descender) by at least its own size. NEVER a letter's own foot or tail, or a full stop (it stands ON the line). Pure."""
+    if not pieces:
+        return []
+    high = max(p[3] - p[1] for p in pieces)
+    letters = [p for p in pieces if 2 * (p[3] - p[1]) >= high]
+    feet = float(np.median([p[3] for p in letters]))
+    most = float(np.median([p[1] for p in letters]))
+    deep = [p for p in letters if 4 * (p[3] - feet) > feet - most]
+    out = []
+    for i, p in enumerate(pieces):
+        a, b = sorted((p[2] - p[0], p[3] - p[1]))
+        gaps = [max(p[0] - q[2], q[0] - p[2], p[1] - q[3], q[1] - p[3], 0) for q in deep]
+        if p not in letters and p[1] >= feet and (2 * b <= 3 * a or all(g >= b for g in gaps)):
+            out.append(i)
+    return out
+
+
+def letter_pieces(lk: "PageLook", box: Sequence[float]) -> List[List[float]]:
+    """The connected pieces of ink (page px boxes) of a word standing at `box` on the word reader's picture (staff lines out), never one under its
+    letters' feet; a piece far taller than a letter is another mark and is not the word's."""
+    import cv2
+    im, s = lk.ink(), lk.scale
+    b = [v * s for v in box]
+    _n, _lab, st, cen = cv2.connectedComponentsWithStats((im > _DARK).astype(np.uint8), 8)
+    q = [[int(t[0]), int(t[1]), int(t[0] + t[2]), int(t[1] + t[3])] for t, c in zip(st[1:], cen[1:])
+         if b[0] - 1 <= c[0] <= b[2] + 1 and b[1] - 1 <= c[1] <= b[3] + 1 and t[3] < 2.4 * NORM and t[4] > 3]
+    gone = set(under_the_feet(q))
+    return [[v / s for v in p] for i, p in enumerate(q) if i not in gone]
+
+
+def strokes_under_the_feet(lk: "PageLook", strokes: Dict[int, Sequence[float]]) -> List[int]:
+    """Of the page strokes a word's claim named (`{ordinal: page box}`), those whose piece of ink on the word reader's picture begins under the letters'
+    feet. A stroke is cut by the staff lines; the whole connected piece it stands on is judged. A piece far taller than a letter is another mark run into
+    the word: its part held by the word's own strokes is judged, and only if that is still no taller than a letter."""
+    import cv2
+    if not strokes:
+        return []
+    im, s = lk.ink(), lk.scale
+    _n, lab, st, _c = cv2.connectedComponentsWithStats((im > _DARK).astype(np.uint8), 8)
+    comp: Dict[int, List[int]] = {}
+    for i, box in strokes.items():
+        x0, y0, x1, y1 = (v * s for v in box)
+        w = lab[max(0, int(y0)):int(np.ceil(y1)) + 1, max(0, int(x0)):int(np.ceil(x1)) + 1]
+        v = w[w > 0]
+        if v.size:
+            comp.setdefault(int(np.bincount(v).argmax()), []).append(i)
+    ids, pieces = [], []
+    for c, mine in comp.items():
+        p = [int(st[c][0]), int(st[c][1]), int(st[c][0] + st[c][2]), int(st[c][1] + st[c][3])]
+        if p[3] - p[1] >= 2.4 * NORM:
+            p = [int(min(strokes[i][0] for i in mine) * s), int(min(strokes[i][1] for i in mine) * s),
+                 int(max(strokes[i][2] for i in mine) * s), int(max(strokes[i][3] for i in mine) * s)]
+        if p[3] - p[1] < 2.4 * NORM:
+            ids.append(mine)
+            pieces.append(p)
+    return sorted(i for k in under_the_feet(pieces) for i in ids[k])
+
+
 # ── words and spelling ──────────────────────────────────────────────────────
 
 def fold(text: str) -> str:
@@ -890,6 +992,17 @@ def guessed_words(lk: PageLook, pats: Sequence[Tuple[str, np.ndarray, int]], pri
 def words_there(lk: PageLook, before: Sequence[PageLook] = (), scope: Any = None) -> List[Word]:
     """The words this page shows by the shape of the sure words of the pages read so far, one by one: known as TEXT before the dynamics are read, so the p of a
     misspelled `più` is no dynamic. They are written, blue, only after the last page (`gather.gather_page_word_fills`), by every page's patterns."""
+    if before and earlier_pages_enabled():
+        # rule 2: the earlier pages only ADD words: what the page knows by itself stays as it knew it (`sempre più` known whole)
+        own = words_there(lk, (), scope)
+        mine = list(lk.alone)
+        more = [w for w in _words_there(lk, before, scope) if not any(overlap(w.box, o.box) > 0.4 for o in own)]
+        lk.alone = [*mine, *[w for w in more if not any(overlap(w.box, o.box) > 0.4 for o in mine)]]
+        return [*own, *more]
+    return _words_there(lk, before, scope)
+
+
+def _words_there(lk: PageLook, before: Sequence[PageLook] = (), scope: Any = None) -> List[Word]:
     for k in [*before, lk]:
         if k.own_copies is None:
             k.own_copies = copies([k])
@@ -903,7 +1016,7 @@ def words_there(lk: PageLook, before: Sequence[PageLook] = (), scope: Any = None
         if hs:
             w.box, w.shared = [float(v) for v in max(hs, key=lambda h: h["v"])["b"]], False
     guessed_words(lk, pats, printed_forms(cs), scope)
-    return [w for w in lk.alone if len(w.words[0]) >= 3]
+    return [w for w in lk.alone if counts_as_a_word(w)]
 
 
 def stands_by_a_misspelling(w: Word, lk: PageLook, sure: Sequence[Word], scope: Any = None) -> bool:
@@ -1100,12 +1213,46 @@ def word_found_again(echoes: Sequence[Tuple[str, Optional[List[Dict[str, Any]]]]
     return w, b, bar
 
 
+def _give_back(reads: Sequence[Dict[str, Any]], letters: Sequence[Dict[str, Any]], texts: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Rule 5 (`OMR_DYNAMIC_GIVES_A_WORD_ITS_LETTERS_BACK`): a dynamic spelled with two letters or more that STARTS inside a known word and reaches out of it
+    (the `ù` of `più` and the `f` read as one `mf`) gives the word the letter that stands inside it and is what is left. NEVER a dynamic standing wholly
+    outside the word (`p cresc.`). The letter boxes go by their own centre against the word's right edge (boxes only say where each letter is)."""
+    at = {x["key"]: x["bbox"] for x in letters}
+    out: List[Dict[str, Any]] = []
+    for r in reads:
+        sp = r.get("spelling") or ""
+        if r["kind"] == "dynamic" and len(sp) > 1 and r.get("bbox"):
+            b = r["bbox"]
+            for t in texts:
+                if not t.get("text"):
+                    continue
+                k = t["bbox"]
+                high = min(b[3], k[3]) - max(b[1], k[1])
+                if high < 0.5 * min(b[3] - b[1], k[3] - k[1]) or not (k[0] < b[0] < k[2] - 0.2 * (b[2] - b[0]) and b[2] > k[2]):
+                    continue
+                left = [q for q in r["letters"] if q in at and (at[q][0] + at[q][2]) / 2 < k[2]]
+                rest = [q for q in r["letters"] if q not in left]
+                if not rest:
+                    continue
+                if left:
+                    out.append(dict(letters=left, bbox=[b[0], b[1], k[2], b[3]], place_bbox=[b[0], b[1], k[2], b[3]], kind="word", level="refused",
+                                    why="a_letter_of_a_word_the_word_reader_read", candidates=[]))
+                xs = [at[q][0] for q in rest if q in at]
+                new = [max(k[2], min(xs)) if xs else k[2], b[1], b[2], b[3]]
+                r = dict(r, spelling=sp[1:], letters=rest, bbox=new, place_bbox=new)
+                break
+        out.append(r)
+    return out
+
+
 def the_words_letters(reads: Sequence[Dict[str, Any]], letters: Sequence[Dict[str, Any]], texts: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """A letter standing inside a word we know stands there (read, or by its shape) is the word's (the p of `poco`, of `più`): a mark the dynamic reader made
     of it, or refused without saying what it is, becomes the word's, and a letter box it made nothing of is filed as the word's. So one such letter no
     longer sends its whole bar back to the letter boxes. NEVER a mark that reaches out of the word (the f after `più`). `reads` in the shape of
     `dynamic_mark.reads_of_marks`. Pure."""
     known = [t["bbox"] for t in texts if t.get("text")]
+    if gives_back_enabled():
+        reads = _give_back(reads, letters, texts)
 
     def inside(b: Sequence[float]) -> bool:
         area = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))

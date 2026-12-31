@@ -801,6 +801,17 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
                                    scope=Scope.SELF_AND_DESCENDANTS,
                                    subject=system)
                   if (w.detail or {}).get("bbox_page_px")]
+    # ROADMAP 2.756 rule 4 (switch OMR_KNOWN_WORD_LETTER_IS_NO_DYNAMIC): the bar's dynamic rule also hears the words known by their shape (`word_there`: no direction-word row
+    # is written for them until after the last page), and a letter the page read gave to a known word stays the word's -- never the reader's own guess that letters are a `tr`
+    from .. import page_words as _page_words
+    given_to_a_word: set = set()
+    if _page_words.no_dynamic_enabled():
+        word_boxes += [(tuple(float(v) for v in (w.detail or {})["bbox_page_px"]), str(w.detail["word_there"]))
+                       for w in ev.refusals(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system)
+                       if (w.detail or {}).get("word_there") and (w.detail or {}).get("bbox_page_px")]
+        given_to_a_word = {k for r in ev.rows(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system)
+                           if (r.detail or {}).get("kind") == "word" and (r.detail or {}).get("why") == "a_letter_of_a_word_the_word_reader_read"
+                           for k in (r.detail or {}).get("letters") or ()}
     grand_staff_shared = 0
     placed_below_n = 0
     from .. import claims as _claims
@@ -909,6 +920,9 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
             if row.id in letter_in_unread_line(row, unread_lines)["withhold_ids"]:
                 inside_unread_line += 1
                 continue
+        if given_to_a_word and any(r.subject.to_key() in given_to_a_word for r in (ink_groups.get(row.id) or [row])):
+            letters_of_the_word += 1
+            continue
         if word_letter_on and _ink_is_the_words(ev, row, ink_groups.get(row.id) or [row], word_boxes):
             # ROADMAP 2.331 fix A (flag OMR_WORD_LETTER_NOT_DYNAMIC): the letter's INK (every twin box of it at once, as GATHER asks it) is a letter of a read
             # word -- inside it, or its own first/last letter read as that letter -- never a dynamic. A dynamic next to a word (`p cresc.`, `piu p`) is not touched.

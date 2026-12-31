@@ -16839,6 +16839,31 @@ def _lm_held(log: Log, p: int, ink: Any, binary: Any, staves: Dict[Tuple[int, in
             x1, y1 = min(W, int(math.ceil(bb[2]))), min(H, int(math.ceil(bb[3])))
             if x1 > x0 and y1 > y0:
                 held[y0:y1, x0:x1] |= ink[y0:y1, x0:x1]
+    from . import page_words as _page_words
+    if _page_words.barline_ink_enabled():
+        # ROADMAP 2.756 rule 1 (switch OMR_COPIED_WORD_NEVER_ON_A_BARLINE): a barline is one stroke from the top staff to the bottom one; its claim row is a
+        # staff's height of it, so the ink BETWEEN the staves read as free and a "1." was laid on it. Held: the ink of each carved barline rule
+        # (`Q.PAGE_STROKE` value `barline`: its own fitted line, cut again by `page_strokes.carve_columns`) that runs through a barline claim's column
+        from .page_strokes import carve_columns
+        claims = [[float(t) for t in r.value] for r in log.rows(Q.CLAIMED_AREA, psub, scope=R.Scope.SELF_AND_DESCENDANTS)
+                  if (r.detail or {}).get("owner") == "barline" and (r.detail or {}).get("standing", "READ") == "READ"
+                  and isinstance(r.value, (list, tuple)) and len(r.value) == 4]
+        columns = []
+        for r in log.rows(Q.PAGE_STROKE, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+            d = r.detail or {}
+            box = d.get("stroke_box")
+            if r.value != "barline" or not box or d.get("slope") is None:
+                continue
+            x_at = lambda y, d=d: float(d["slope"]) * y + float(d["intercept"])
+            if any(c[0] - 2 <= x_at((max(c[1], box[1]) + min(c[3], box[1] + box[3])) / 2.0) <= c[2] + 2
+                   and min(c[3], box[1] + box[3]) > max(c[1], box[1]) for c in claims):
+                columns.append(dict(system=d.get("system", 0), slope=d["slope"], intercept=d["intercept"], y0=box[1], y1=box[1] + box[3] - 1))
+        if columns:
+            took: List[Dict[str, Any]] = []
+            sp = float(np.median([c[2] - c[0] for c in claims])) / (2 * BARLINE_AREA_HALF_SP)
+            carve_columns(np.where(ink, 0, 255).astype(np.uint8), columns, sp, took)
+            for t in took:
+                held[t["ys"], t["xs"]] = True
     spans: Dict[Tuple[int, int], Tuple[int, int]] = {}
     for (sy, st, _c), cb in cells.items():
         a, b = spans.get((sy, st), (10 ** 9, -1))
@@ -17014,7 +17039,7 @@ def gather_page_word_fills(log: Log, state: Any, molds: Any, *, progress: bool =
         if not look.staves:
             continue
         p, sp = look.page, look.staves[0].sp
-        seen_before = [w for w in look.alone if len(w.words[0]) >= 3]
+        seen_before = [w for w in look.alone if PW.counts_as_a_word(w)]
         words, refused = PW.guessed_words(look, pats, printed)
         # a place said to hold a word while its page was read (`word_there`) is written: never known as text and then dropped
         words += [w for w in seen_before if not any(PW.overlap(w.box, b) > 0.4 for b in [*(g.box for g in words), *(s.box for s in look.sure)])]
@@ -18687,6 +18712,16 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
         notes = [(n, b) for b, n in _page_boxes(sys_idx, lambda n: n.startswith(_WI.SPARES))]
         got = _WI.name_letters(page_map, area, _sp(sys_idx), notes=notes, held_rects=held_rects, held_strokes=word_held, clip_right=clip, head_by_ink=_WI.head_by_ink_enabled())
         got = _WI5.with_metronome_note(got, page_map, metronome_note, area, _sp(sys_idx), held_strokes=word_held, held_rects=held_rects)      # stage 5c: the metronome's note symbol is the tempo mark's ink
+        from . import page_words as _page_words
+        look = getattr(pws, "page_words_look", None)
+        if source == "direction_word" and look is not None and got["named"] and _page_words.feet_enabled():
+            # ROADMAP 2.756 rule 3 (switch OMR_WORD_LEAVES_THE_MARK_UNDER_ITS_FEET): a separate mark that begins under the letters' feet (a staccato under
+            # `pizz.`) is not the word's: its strokes are given back to whoever reads them next
+            bx = _WI._boxes(page_map)
+            under = set(_page_words.strokes_under_the_feet(look, {int(i): [float(v) for v in bx[i]] for i in got["named"] if i < len(bx)}))
+            if under:
+                got = dict(got, named=[i for i in got["named"] if i not in under], grown=[i for i in got["grown"] if i not in under],
+                           refused=dict(got["refused"], under_the_words_feet=sorted(under)))
         for i in got["named"]:
             word_held.setdefault(i, source)
         kept: Dict[str, Any] = {}
@@ -20017,6 +20052,10 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         **({"page_readings": list(info["page_readings"].get(ci, ()))} if _off_the_page else {}),
                         # ... and the word its shape shows there (or None): text, so its letters are no dynamic (`dynamic_mark.file_page`)
                         **({"word_there": info["word_there"].get(ci)} if _off_the_page else {}),
+                        # ROADMAP 2.756 rule 3 (switch OMR_WORD_LEAVES_THE_MARK_UNDER_ITS_FEET): the letters' own pieces of ink of a word known by its shape, so the
+                        # note-mark reader reads none of them as a staccato (never the word's box: it took a right staccato under `pizz.`, Brahms p25)
+                        **({"letter_pieces": _page_words.letter_pieces(_pw_look, shared["bbox_page_px"])}
+                           if _off_the_page and info["word_there"].get(ci) and _page_words.feet_enabled() else {}),
                         **shared)
             continue
         if _off_the_page:
@@ -20889,6 +20928,10 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # with the running ledger of held ink filled after each step (nothing reads it). OFF = the call lines in the `else`, exactly as before; the test pins the two to the same
         # sequence. A reader added to the pass is one entry in `page_pass.CALLS` and one claimant in `CLAIM_ORDER` (2.380's `gather_key_change` goes there, and its call line below).
         from . import page_pass as _page_pass
+        if _page_words_mod.earlier_pages_enabled():
+            # ROADMAP 2.756 rule 2 (switch OMR_WORDS_KNOWN_FROM_EARLIER_PAGES): the earlier pages' sure words reach the words reader on the page-wide
+            # pass too (they were handed over only on the branch the default path skips)
+            pws.page_words_before = _page_words_state.pages
         if _page_pass.ledger_enabled():
             _page_pass.run_page_pass(_page_pass.Ctx(log=log, pws=pws, cells=cells, local=local, detections=detections, stroke_cells=stroke_cells, dossier=dossier, sources=sources,
                                                     roster=roster, work_id=work_id, pdf_path=pdf_path, surya_fallback=surya_fallback, ocr_fallback=ocr_fallback,
