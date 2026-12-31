@@ -6050,6 +6050,8 @@ ARC_FROM_UNREAD_NOTE_WORD = "arc from unread note"
 ARC_TO_UNREAD_NOTE_WORD = "arc to unread note"
 #: both notes written, the arc between them read but its kind not (`page_arc_bind` `kind_unread`): nothing is written for it, so its first note says so
 ARC_KIND_UNREAD_WORD = "arc: tie or slur unread"
+#: ROADMAP 2.744 r2: the red words at the first note of a curve drawn red because the two notes it joins are written at two pitches and "one line or space" was not read from both heads' ink
+ARC_PLACE_NOT_READ_WORD = "tie or slur: same place not read from the ink"
 _ARC_WORDS = {("tie", "from"): TIE_FROM_UNREAD_NOTE_WORD, ("tie", "to"): TIE_TO_UNREAD_NOTE_WORD,
               ("slur", "from"): SLUR_FROM_UNREAD_NOTE_WORD, ("slur", "to"): SLUR_TO_UNREAD_NOTE_WORD,
               ("arc", "from"): ARC_FROM_UNREAD_NOTE_WORD, ("arc", "to"): ARC_TO_UNREAD_NOTE_WORD}
@@ -6203,6 +6205,37 @@ def _a_clef_stands_at_either(rec: Record, start: str, stop: str) -> bool:
     return any(int(a[4]) <= bar <= int(b[4]) for bar in set(_clef_changes_by_bar(rec, staff)) | set(_clef_mid_bars(rec, staff)))
 
 
+def _draw_unsettled_curves(curves: Sequence[tuple], measures: Sequence[Dict[str, Any]], voice_of: Dict[int, int], slur_spans: List[Tuple[int, Any, Any]],
+                           counters: Dict[str, int]) -> None:
+    """ROADMAP 2.744 r2 (STAGED EXPORT, under `OMR_ARC_BOUND_FIRST_THEN_NAMED`). THE RULE, as a musician would say it: a curve seen between two notes that cannot be settled as
+    a tie or a slur stands on the page in red, with a slur's shape, and says so. Never a tie, never a renamed note, never dropped: where the two notes cannot carry a slur (two
+    voices, one chord, every slur number busy) the red words stand at the note alone. The dashed red slur is 2.595's unread curve, so the scorer counts it as not read."""
+    chord = {id(d): i for i, m in enumerate(measures) for d in m["detections"] or ()}
+    for sm, tm, first, last, orig in curves:
+        for det in (first,):
+            if ARC_PLACE_NOT_READ_WORD not in (det.get("unread_arc_words") or ()):
+                det.setdefault("unread_arc_words", []).append(ARC_PLACE_NOT_READ_WORD)
+        counters["arc_kind_unread_marked"] = counters.get("arc_kind_unread_marked", 0) + 1
+        if _FILED is not None:
+            _file("tie_pair/%s|%s" % orig, _ME.SPOT, ARC_PLACE_NOT_READ_WORD, "_draw_unsettled_curves", to=first.get("glyph"))
+        if (voice_of.get(id(first), 0) or 1) != (voice_of.get(id(last), 0) or 1):          # 0 (bar not split) is written `<voice>1`, as for ties
+            counters["unsettled_curve_two_voices_words_only"] = counters.get("unsettled_curve_two_voices_words_only", 0) + 1
+            continue
+        busy = {n for n, s0, s1 in slur_spans if not (s1[0] < sm or tm < s0[0])}
+        busy |= {int(st[0]) for d in (first, last) for st in (d.get("slur_states") or ())}
+        number = next((n for n in range(1, _legacy._MAX_SLUR_NUMBER + 1) if n not in busy), None)
+        if number is None:
+            counters["unsettled_curve_past_the_slur_number_ceiling"] = counters.get("unsettled_curve_past_the_slur_number_ceiling", 0) + 1
+            continue
+        slur_spans.append((number, (sm, _head_x_centre(first) or 0.0), (tm, _head_x_centre(last) or 0.0)))
+        first.setdefault("slur_states", []).append((number, "start"))
+        last.setdefault("slur_states", []).append((number, "stop"))
+        first.setdefault("unread_slur_numbers", []).append(number)
+        last.setdefault("unread_slur_stop_numbers", []).append(number)
+        counters["slur_spans_marked"] = counters.get("slur_spans_marked", 0) + 1
+        counters["unsettled_curve_drawn_red"] = counters.get("unsettled_curve_drawn_red", 0) + 1
+
+
 def _record_tie_spans(measures: Sequence[Dict[str, Any]],
                       ties: Dict[str, Any], voice_of: Dict[int, int],
                       dropped: Dict[str, int], rec: Optional[Record] = None,
@@ -6275,6 +6308,9 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             dropped["tie_pair_names_one_note"] += 1
             continue
         p0, p1 = first.get("pitch"), last.get("pitch")
+        # ROADMAP 2.744 r2: the page pass bound this curve to these two notes as a tie but their ink does not show one line or space (or the written box of the mark reads another)
+        run = named_first.get(orig) if named_first is not None else None
+        unshown = run is not None and (run.get("one_place_by_ink") is None or bool({start, stop} & set(run.get("boxes_at_another_place") or ())))
         if (p0 != p1 and rec is not None and tie_carry_enabled() and (sm != tm or within_bar) and p0 and p1
                 and _legacy._pitch_step(p0) == _legacy._pitch_step(p1)
                 and str(p0)[-1:] == str(p1)[-1:] and not _fold_has_printed_accidental(rec, stop)):
@@ -6305,10 +6341,12 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
                             if counters is not None:
                                 counters["tie_carried_a_guessed_alteration"] = counters.get("tie_carried_a_guessed_alteration", 0) + 1
             p1 = p0
-        elif p0 != p1 and p0 and p1 and named_first is not None and orig in named_first and not _a_clef_stands_at_either(rec, start, stop) \
+        elif p0 != p1 and p0 and p1 and run is not None and not unshown \
+                and not _a_clef_stands_at_either(rec, start, stop) \
                 and (named_first[orig].get("accidental") == "restated" or not (_fold_has_printed_accidental(rec, stop) or _arc_named_after.a_sign_stands(rec, stop))):
             # ROADMAP 2.734 (`OMR_ARC_BOUND_FIRST_THEN_NAMED`, default OFF; Sean 2026-12-29): the page arc pass bound this curve to two neighbouring notes on one line or space with no
             # changing sign -- it is a tie whatever the two pitch NAMES say, and the second note has the first one's pitch. Undone below, as the carry above, where no link is written.
+            # 2.744: "one line or space" is what BOTH heads' INK read (`one_place_by_ink`), never a box's word.
             carried = [d for d in (last, twins.get(stop)) if d is not None and d.get("pitch") == p1]
             for d in carried:
                 d["pitch_before_tie_carry"] = p1
@@ -6320,6 +6358,11 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
         else:
             carried = []
         n_spans_before = len(spans)
+        if p0 != p1 and p0 and p1 and unshown:
+            # ROADMAP 2.744 r2 (Sean 2026-12-30; page-facts: a curve we see and cannot settle "is drawn in RED between the notes it reaches -- never dropped"): no tie is written and
+            # neither note is renamed; the curve is drawn as a slur, dashed in the unread red, once every part's slurs are numbered (`_draw_unsettled_curves`)
+            ties.setdefault("unsettled", []).append((sm, tm, first, last, orig))
+            continue
         if p0 != p1:
             same_step = (_legacy._pitch_step(p0) == _legacy._pitch_step(p1))
             reason = ("tie_spelling_differs" if same_step
@@ -7945,6 +7988,9 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                 part_slurs.append((number, first, last, _a))
                 seen_slur_spans.setdefault(part_i, []).append((number, _a, _b))
                 counters["slur_spans_marked"] += 1
+        if record_ties is not None and record_ties.get("unsettled"):
+            # ROADMAP 2.744 r2: after every slur of the part is numbered (the tie pass may run before or after the slur pass)
+            _draw_unsettled_curves(record_ties.pop("unsettled"), measures, voice_of, seen_slur_spans.setdefault(part_i, []), counters)
         if part_tie_spans and tied_bar_keeps_its_voice_enabled():
             _tied_bars_keep_their_voice(_written_voices_by_bar(rec, part), part_tie_spans, counters)          # ROADMAP 2.544 r2, rule 1
         if part_slurs and part_ties and _page_arc_bind.unread_kind_drawn_enabled():

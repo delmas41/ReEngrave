@@ -14215,3 +14215,69 @@ decided transposition; once the horn has one, another staff's printed flat reach
 **Measured again** (same slice, final code): the ON file is identical to round 1's (1 note, 51 red marks, the horn-C part's
 `<transpose>`); `staged.check` 255 unset, ON and on origin/main; the lane's test set 232 passed, 17 failed unset and ON, all in
 `test_accidental_spelling_2669_cases.py`.
+
+## LANE 2.744 (2026-12-30): THE TIE ORDER CALLS TWO HEADS ONE PLACE ONLY ON THE INK OF BOTH (STAGED; ADJUDICATE page arc pass and EXPORT; same switch `OMR_ARC_BOUND_FIRST_THEN_NAMED`, still OFF)
+
+**Cause** (checked on the record). Litolff p5 Flute bars 168-169, top note: the first head reads no line or space from its own ink (ledger not read); the binder then took "same place" from
+the boxes (F6 against E6), and 2.734's EXPORT wire copied the first note's name onto the second. His E flat 6 was written F sharp 6, the tie drawn plain.
+**Lesson.** 2.734 turned a tie from a mark into a source of pitch and left the binder's box fallback in front of it. A wire that lets one reading rewrite another must ask what that
+reading was read from.
+
+**Built.** After the binder, each written tie is read again from both heads' ink (`adjudicators/ownership.py:_name_ties_by_both_heads_ink`, using 2.637's `_plain_ink_place` and
+`tie_or_slur_by_ink.place_of_group`). Shown by both: the tie stands and may name the second note. Not shown: the curve stays bound, written blue ("tie or slur"), and EXPORT copies no
+pitch. No curve changes kind. Where the two notes are already written at one name the tie is still drawn, blue (a slur would contradict "two notes of one pitch can only be a tie");
+where the names differ no tie is written and no slur is invented.
+**INK:** the place of each head (ledger verdict, half-note place along the stem, first ink look). **BOX:** which two heads the curve stands at, and (for the name already written)
+`_written_place`, which mirrors EVALUATE and may be the box's where no ink reads. Not changed: the accidental carry 2.252/2.611 (default ON) still copies an alteration on box-based
+ties; ties named at EVALUATE are not gated.
+
+A first build that turned unshown ties into slurs broke 5 judged marks on Litolff p5 (it changed the kinds of other landed rules' ties) and was dropped.
+
+**Second hole found by the replay** (also in 2.734 as landed): Brahms p13 Clarinet, an E5 and the C5 under it are grouped as ONE mark; the curve's own box reads E5 as the first note
+does, the file writes the C5 box, and it was renamed E flat. The run now lists boxes of its mark that read another place (`boxes_at_another_place`) and EXPORT renames nothing written
+from one; the note reads as unset. p13 is not a judged page. The wrong mark group itself (the second note of that chord is not written) is upstream and not touched.
+
+**Replay** (saved gathers, later stages only; `bt.py compare`, unset against ON): **right -> wrong 0, unwritten -> wrong 0** on every page scored.
+- Litolff p5: no judged mark moves; 4 more notes blue. 2.734 as landed: right -> wrong 1 (the case), wrong -> right 2.
+- Litolff p1-3: 2 wrong -> right (Clarinet 94 ties, B flat 4 and C5).
+- Litolff p7-9, Brahms p1, p4, p5, p14: no judged mark moves.
+- Brahms p25: 1 seen -> right (Clarinet 490 slur).
+- Page-run ties shown by ink / left open and blue: Litolff p4-5 126/12, p1-3 208/19, p7-9 186/7; Brahms p1 146/0, p4-5 255/3, p14 87/4, p25 241/1.
+- Unset is byte-identical to main on Litolff p4-5 and p1-3 (the other reads' unset files were not compared with a main run). Brahms p8 and Litolff p7-9 use older
+  gathers; Brahms p8 is the 12-26 slice.
+- Outside his judged bars Litolff p1-3 also takes ink renames (Bassoon bar 14 C4 -> B flat 3, Viola bar 5 E flat 3 -> D3, file bar numbers): NOT checked against the print.
+
+**What the repair costs of the order's gains** (heads whose ink reads no place): Litolff Flutes 49-50 F6 (2 ties, 1 pitch), Horn 103 G3 (1 tie, 1 pitch), and on p5 Horn bars 168-169
+C4 (1 tie, 1 pitch: the two inks read two places). Of 2.734's "5 ties, 2 pitches, 1 slur": kept 2 ties and the slur; lost 3 ties and 2 pitches. They come back only when those
+heads' ink reads a place (ledger "count does not fit"), not by trusting the box.
+
+**Tests.** `test_arc_ties_named_by_ink_2744.py` (the real Flute 168-169 case; the case test fails on main's code, F#6 for Eb6) and two cases added to
+`test_arc_named_after_2_734.py`, whose older copy-mechanism cases now state the ink field the real reads lack. The 86 arc/tie/slur test files: 1170 passed unset and ON (final code). The
+registry/flag/reach/claim/wiring set, switch ON: 1126 passed, 6 skipped, 1 failed (docs/data-flow.md stale; regenerated, its file and the index tests 36 passed).
+`staged.check`: 255 open, unset and ON (ON again on the final code). The registry set ran before the last guard. No page read, no fast tier (the shared landing's).
+
+## LANE 2.744 round 2 (2026-12-30): AN UNSETTLED TIE CURVE IS DRAWN IN RED, NEVER DROPPED (STAGED EXPORT; same switch, still OFF)
+
+**Cause of round 1's loss.** Where the ink shows no one place and the two notes are written at two pitches, the file could hold no tie, and nothing drew the curve. **Lesson.** A
+refusal to rename is not a refusal to draw: the curve and the name are two answers (Sean, 2026-12-30: "Why does it have to drop? ... In red").
+
+**Built.** `export.py:_draw_unsettled_curves`: the curve between the two notes it is bound to, with 2.595's unread marking (slur shape, dashed, `#D00000`), red words
+`tie or slur: same place not read from the ink` at the first note, filed at the spot and counted `arc_kind_unread_marked`. Neither note renamed, no tie written. Where the two notes
+are in two voices or every slur number is busy: the red words alone. A bar never split into voices counts as voice 1 (as for ties). Where both notes are already written at one
+pitch: the tie stays, blue (round 1). MusicXML hangs a slur off the chord's first note, so in a chord the curve stands on the chord, not on the tied head.
+
+**The three lost gains now show a red curve** (MusicXML and the LilyPond source): Litolff Flutes 49-50 (two), Horn 103-104, p4-5 Horn bars 168-169 (file bars 56-57). The repaired case
+itself (Flute 168-169) is red too, his E flat 6 standing. LilyPond renders them dashed red (checked on the bar cut out and on a wide page). **The whole-score PDF of Litolff p4-5 does
+not show the last bars at all**: the last system runs off the right edge of the page (score layout, not this lane).
+
+**Scoring.** `bar_truth` reads a dashed red slur as MARKED (`_drawn_unread_arc`), never a slur right or wrong: no scorer change needed for that. One cost: on Litolff p1-3 (Flutes
+49-51, his "tied") unset draws 2.621's blue seen-not-joined curves, which score "seen"; the red curve takes their place and his tie now scores "not tied" (seen -> wrong 1, seen ->
+right 2 for the two extra-slur items that go). To credit it the scorer would need: a dashed red curve between two notes he says are tied counts as "seen".
+
+**Replay** (switch off against on, 14 answered pages): right -> wrong 0 on every page. Judged moves: Litolff p1-3 Clarinet 94 two ties come right, plus the Flutes items above; Brahms p25
+Clarinet 490 slur comes right; no other moves. New red curves (with the new words): Litolff p1-3 4 (Bassoon bar 11, Flutes 49, 50, Horn 103), p4-5 3 (Flute, Clarinet bar 1, Horn), p7-9 0; Brahms p13-14 1
+(Clarinet, on p13, unjudged), p1, p4-5, p8, p19, p25 0. Unset byte-identical to main on Litolff p4-5.
+
+Round 1's first build (curves turned to plain slurs, 5 judged marks broken) is not what this is: no note is renamed or carried, and the one-pitch ties stay ties.
+
+**Tests.** Real records: Flutes 49 and Horn 103 cuts (`test_arc_named_after_2_734.py`), Flute 168-169 (`test_arc_ties_named_by_ink_2744.py`). p4-5 Horn 168-169 (`arc_ties_red_horn_168_2_744.json.gz`). Arc/tie/slur set 1170 passed unset and ON before the voice fix, 1173 ON after it; flag/registry set ON 1354 passed, 11 skipped (1281 passed, 11 skipped on the final code, a smaller file list); `staged.check` 255 ON on the final code; arc set 1174 passed unset on the final code.
