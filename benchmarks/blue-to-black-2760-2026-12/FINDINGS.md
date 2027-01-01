@@ -120,3 +120,22 @@ Blue dynamics read whole: Brahms 7 right 5 wrong, Litolff 16 right 1 wrong. Word
 - The 12-31 reads of Brahms p8, 25 and Litolff p7-9, and today's main with nineteen more switches ON.
 - Any page outside the 14, any third publisher; `judged score` tiles were not replayed. No pipeline code was run.
 - Crops: my look at six print crops and a sheet of twelve (half notes, chord stems, stem ends), not every case.
+
+## 2.761: the arc rule built (`OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`, OFF). STAGED. 2027-01-01
+
+Cause: not a limit of MusicXML or LilyPond. A guessed tie or slur was carried on the NOTE's guess record, `mark_guessed_note_xml` (and `lilypond._lily_event_status`) colour a note for ANY guess, and 2.593 r8 later gave the curve its own colour without taking the note's away. A wiring shortcut. Lesson: when a colour moves to a new element, check who still paints the old one.
+
+Rule: a note is blue only for a doubt about the note; a doubted tie or slur colours the curve. NEVER: a note with a doubt of its own; a pitch that came to it over the doubted tie; a curve that would then be coloured nowhere. A chord's slur is drawn blue on the chord's first note. The record keeps its candidates as `reengrave:curve-guessed`.
+
+Measured: saved records of the 14 answered pages re-decided on this branch (Brahms p8, 25 from the 12-30 gather), export OFF against ON. Notes blue to black: Brahms 50 (43 right, 2 wrong, 5 not judged), Litolff 69 (69 right). `bar_truth compare`: right to wrong 0, right to gone 0 on all 14 pages. No curve lost a colour; 5 slurs on chords' first notes gained blue. The only other differences in the files are the note colour and the record's label. Unset: MusicXML and LilyPond byte-identical to origin/main on `lit45` and `bra01`.
+
+Wrong, both under `arc_goes_to_the_staff_whose_notes_it_reaches`, neither with any doubt of its own filed (so the warning is now lost):
+- Brahms p5, Horn bar 47 (his 84), C4 (tie): a note he does not have on that beat.
+- Brahms p14, Violin bar 39 (his 277), B5 for B flat 5 (slur): the flat not read.
+The probe's third (Brahms p8 Bassoon bar 25) stays blue.
+
+Stays blue although only a curve is named (12 notes): 7 where the named curve is not written on the note (Brahms p8 Bassoon 25, 26; Litolff Clarinet 46, Trumpet 95 twice, Horn 56, Horn 106); 5 where the note's pitch came over the doubted tie (Brahms p25 Flute 28; Litolff Oboe 90, Clarinet 57, Oboe 106, p7 bar 62). The first group is a fault of its own: a doubt about a curve that the file does not draw.
+
+Not done: our blue reason words beside the curve are unchanged. LilyPond colours one slur and one tie per event (as before). Sibelius was not opened: the file carries `color` on `<tied>` / `<slur>`; what Sibelius keeps on import is not checked.
+
+Files: `library/_manager-reads-1231/l2761/` (`replay.py`, `score.py`, `out/`).
