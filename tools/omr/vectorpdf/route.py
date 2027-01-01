@@ -100,6 +100,11 @@ def run(pdf, pages, *, musicxml=None, lilypond=None, pdf_out=None, out=None, say
     return 0
 
 
+def _trills_to_their_end(ly: str) -> str:
+    """LilyPond ends a trill line where its last note starts; an empty chord after that note ends it there."""
+    return re.sub(r"\\stop(Trill|Text)Span", r"<>\g<0>", ly)
+
+
 def _engrave(ly: Path, text: bytes, target, say):
     convert = shutil.which("musicxml2ly")
     if not convert:
@@ -113,7 +118,7 @@ def _engrave(ly: Path, text: bytes, target, say):
     if done.returncode or not ly.is_file():
         say(f"NO LILYPOND FILE: musicxml2ly exited {done.returncode}")
         return
-    made = ly.read_text(encoding="utf-8")
+    made = _trills_to_their_end(ly.read_text(encoding="utf-8"))
     longest = max(map(len, re.findall(r"<part-name>([^<]*)</part-name>", text.decode("utf-8"))), default=0)
     # LilyPond's own first-line indent cuts a long instrument name off at the edge of the page
     made = made.replace("\\score {", f"\\layout {{ indent = {10 + 2 * longest}\\mm }}\n\\score {{", 1)

@@ -44,6 +44,16 @@ in Gory 39 (Andante, violin I, 104), 22 in Babcock. Now a stem rises from the ri
 
 The bar sum saw neither: "read" says the values fill the bar, not that the pitches are right.
 
+**Against the Dover (a scan; the agent's look).** Sean 2026-12-31: *"follow the Dover where they differ"*. All 165 staff-bars
+where the two editions differ in notes, octave, length or silence were looked at in the Dover: Gory agrees with it in 143; 22
+were changed in the delivered score, not in the reader. 48 staff-bars drawn at random from those not in dispute all
+matched. The rest, and slurs, dynamics and dots, were not compared.
+
+**Three more faults of ours, found on the finished page.** (a) A curve between two pitches on one line of the staff (C to C
+flat, F sharp to F) was written as a tie: seven in Gory 39. It is a slur; the C flat is now checked after all accidentals
+are known. (b) A trill line that runs over a line end was cut in two and the second half never ended, so a dashed line ran
+on for pages: three trills. (c) LilyPond stops a trill line where its last note starts; it now runs to that note's end.
+
 **Routing.** Over the 1,158 PDFs in `library/editions`: 1,065 scans, silent, old way; 73 computer-made in a font we do
 not know, old way, said so; 3 others refused with a reason; 17 taken. About 0.01 s for a scan, 0.3 s for a made PDF.
 

@@ -128,6 +128,8 @@ def read(path, page_numbers=None, progress=None):
     for m in movements:
         _hold_ties(m)
         _drums(m)
+        _curves_between_two_pitches(m)
+        _trills_over_a_line_end(m)
         m.tempo = next((d[2] for b in m.bars[:1] for s in b.staves if s for d in s.directions if d[1] == "tempo"), "")
     for k, left in list(carry.get("slurs", {}).items()):
         notes += [(0, 0, "a slur that never ends")] * len(left)
@@ -161,6 +163,38 @@ def _hold_ties(m):
                         h.alter = held[key]
                     if h.tie_start:
                         held[key] = h.alter
+
+
+def _notes(m):
+    """Each part's notes in the order they sound."""
+    for k in range(len(m.parts)):
+        yield [e for b in m.bars if b.staves[k]
+               for e in sorted(b.staves[k].events, key=lambda e: (e.onset or 0, e.x)) if e.heads]
+
+
+def _curves_between_two_pitches(m):
+    """A tie holds one pitch: a curve from C to C flat, or from F sharp to F, is a slur."""
+    for events in _notes(m):
+        held = {}
+        for e in events:
+            for h in e.heads:
+                key = (h.letter, h.octave)
+                a, g = held.pop(key, (None, None)) if h.tie_stop else (None, None)
+                if g is not None and g.alter != h.alter:
+                    g.tie_start = h.tie_stop = False
+                    if not any(s.stop is e for s in a.slurs):
+                        a.slurs.append(marks.Slur(a, e, a.stem != "up"))
+                if h.tie_start:
+                    held[key] = (e, h)
+
+
+def _trills_over_a_line_end(m):
+    """A wavy line that starts a new line of music with no "tr" goes on from the line above."""
+    for events in _notes(m):
+        for a, b in zip(events, events[1:]):
+            if "wave_stop" in a.marks and "wave_start" in b.marks and "trill" not in b.marks:
+                a.marks.remove("wave_stop")
+                b.marks.remove("wave_start")
 
 
 def _drums(m):

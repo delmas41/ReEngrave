@@ -260,5 +260,46 @@ class Routing(unittest.TestCase):
         self.assertEqual(self._command("--through", "gather"), (False, False, True))
 
 
+
+class AcrossBars(unittest.TestCase):
+    def _movement(self, *events):
+        from types import SimpleNamespace as NS
+        return NS(parts=[0], bars=[NS(staves=[NS(events=[e])]) for e in events])
+
+    def _note(self, letter, alter, *marked, **ties):
+        head = music.Head(None, 0, letter, 4, alter, **ties)
+        return music.Event(0.0, [head], F(2), stem="down", onset=F(0), marks=list(marked))
+
+    def test_a_curve_to_another_pitch_is_a_slur(self):
+        a, b = self._note("F", 1, tie_start=True), self._note("F", 0, tie_stop=True)
+        score._curves_between_two_pitches(self._movement(a, b))
+        self.assertFalse(a.heads[0].tie_start or b.heads[0].tie_stop)
+        self.assertEqual([s.stop for s in a.slurs], [b])
+
+    def test_a_curve_to_the_same_pitch_stays_a_tie(self):
+        a, b = self._note("F", 1, tie_start=True), self._note("F", 1, tie_stop=True)
+        score._curves_between_two_pitches(self._movement(a, b))
+        self.assertTrue(a.heads[0].tie_start and b.heads[0].tie_stop)
+        self.assertEqual(a.slurs, [])
+
+    def test_a_trill_line_goes_on_over_a_line_end(self):
+        a = self._note("B", -1, "trill", "wave_start", "wave_stop")
+        b = self._note("B", -1, "wave_start", "wave_stop")
+        score._trills_over_a_line_end(self._movement(a, b))
+        self.assertEqual((a.marks, b.marks), (["trill", "wave_start"], ["wave_stop"]))
+
+    def test_the_engraved_line_runs_to_the_end_of_its_last_note(self):
+        for kind in ("Trill", "Text"):
+            self.assertEqual(route._trills_to_their_end(f"es2 ~ \\stop{kind}Span | es4"),
+                             f"es2 ~ <>\\stop{kind}Span | es4")
+
+    def test_a_new_trill_is_a_new_line(self):
+        a = self._note("B", -1, "trill", "wave_start", "wave_stop")
+        b = self._note("B", -1, "trill", "wave_start", "wave_stop")
+        score._trills_over_a_line_end(self._movement(a, b))
+        self.assertIn("wave_stop", a.marks)
+        self.assertIn("wave_start", b.marks)
+
+
 if __name__ == "__main__":
     unittest.main()
