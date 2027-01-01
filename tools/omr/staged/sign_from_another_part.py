@@ -4,15 +4,17 @@ first one could be turned on for music before 1900"). STAGED. Both switches OFF 
 RULE A (`OMR_SIGN_FROM_ANOTHER_PART`). PATH: EVALUATE `consequences.confirm_sign_by_another_part` files `Q.SIGN_PRINTED_BY_ANOTHER_PART`
 on a note; EXPORT drops the "which sign" doubt from it (`export._doubts_another_part_answers`).
 THE RULE, as a musician says it: where we see an accidental on a note and cannot name it, and another instrument prints that sign clearly
-on the same sounding note at the same beat, it is that sign, and the note is written black. SCOPE: music before 1900 only.
+on the same sounding note at the same beat, it is that sign, and the note is written black. Where the only such partner stands an octave
+(or octaves) away, the sign is named the same way but our note stays BLUE (Sean 2027-01-01: "Pre 1900 yes in blue"). Where we had left
+the sign open between candidates, INFER `choose_sign_another_part_prints` takes the partner's. SCOPE: music before 1900 only.
 NEVERS: never from the same bar at another beat; never where no sign is on our note (a later note of the bar follows only its own sign);
 never from a partner whose sign or note is guessed, narrowed or unread; never across a transposition that is not known; never where two
 notes of that letter at that beat disagree; never a sign other than the one we write or (left open) hold as a candidate; never from the
 same ink (the partner's head and sign are other ink on another staff). It never moves, adds or re-pitches a note.
 The page fact that owns the value: page-facts §1 "An accidental we see but cannot name is taken as the one another instrument prints
 clearly on the same sounding note at the same beat".
-THE YEAR: taken as the bass-clef horn rule takes it (`part_transposition.old_notation_by`): the composer's period on file in a dossier
-(classical or romantic), else the year of engraving before 1900, else the rule does not fire.
+THE YEAR: the year of engraving the catalog gives the plate, where it gives one (Sean 2026-12-29, "year of engraving"); else, as a
+stand-in filed on the record row in those words, the composer's era on file in a dossier (classical or romantic); else it does not fire.
 INK AND BOX (rule [4.9]): the partner's sign and ours -- each reader's own (a decided `Q.ACCIDENTAL_OWNER` / `Q.SIGN_BEFORE_NOTE`);
 letter and octave -- the decided pitch; THE BEAT -- the heads' BOX centres (`other_staff_sign._one_above_the_other`); transposition --
 `Q.PART_TRANSPOSITION` (read text), and for a staff with no name of its own the one its part's named staves carry, only where that part
@@ -33,10 +35,14 @@ ENV = "OMR_SIGN_FROM_ANOTHER_PART"
 LEG_ENV = "OMR_SIGN_LEG_IS_NOT_THE_CHORDS_STEM"
 DECIDER = "confirm_sign_by_another_part"
 REASON_OWN = "another_part_prints_this_sign_on_this_sounding_note_at_this_beat"
+REASON_OCTAVE = "named_by_another_part_an_octave_away"
 REASON_CARRIED = "follows_a_sign_another_part_confirms"
+ERA_STAND_IN = "year from the composer's era, not the print"
+INFER_RULE = "choose_sign_another_part_prints"
 #: the guess rules that mean "a sign is on this note and we are unsure which"
 DOUBT_RULES = ("accidental_family", "one_ink_merged", "choose_signed_spelling", "choose_sign_two_readings",
-               "choose_flat_bowl_too_tall", "choose_sharp_uprights_too_short")
+               "choose_flat_bowl_too_tall", "choose_sharp_uprights_too_short",
+               INFER_RULE)
 #: a leg and a set-aside upright are the same ink where their measured lengths agree to this (staff spaces; ours, [4.7])
 LEG_LENGTH_SP = 0.4
 LEG_KINDS = ("sharp", "natural")
@@ -57,7 +63,8 @@ def leg_enabled() -> bool:
 
 
 def old_music(log: Any) -> Optional[Tuple[str, str]]:
-    """(why this score is before 1900 as the horn rule takes it, the identity row's id), or None: not known to be."""
+    """(why this score is before 1900, the identity row's id), or None: not known to be. The catalog's engraving year decides where there is
+    one; with none, the composer's era stands in and says so."""
     from . import part_transposition as PT
     from . import record as R
     from .record import Q
@@ -65,8 +72,11 @@ def old_music(log: Any) -> Optional[Tuple[str, str]]:
     if not ident:
         return None
     d = ident[-1].detail or {}
-    by = PT.old_notation_by(d.get("composer"), d.get("publisher"), d.get("publisher_year"))
-    return (by, ident[-1].id) if by is not None else None
+    year = PT.engraving_year(d.get("publisher"), d.get("publisher_year"))
+    if year is not None:
+        return ("engraved_%d" % year, ident[-1].id) if year < 1900 else None
+    period = PT.composer_period(d.get("composer"))
+    return ("%s (%s)" % (ERA_STAND_IN, period), ident[-1].id) if period in PT.OLD_PERIODS else None
 
 
 def _transpositions(log: Any, system: Any) -> Dict[int, Tuple[Dict[str, Any], str]]:
@@ -203,8 +213,9 @@ def system_plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
                     continue                                   # never against what we decided: it stays blue
             elif value not in [c.value for c in (acc.candidates or ())]:
                 continue
-            plan[n["key"]] = dict(alteration=value, reason=REASON_OWN, source=n["key"], sign=mine,
-                                  partners=[m["key"] for m in wit], same_octave=any(m["octave"] == n["octave"] for m in wit),
+            same = [m["key"] for m in wit if m["octave"] == n["octave"]]
+            plan[n["key"]] = dict(alteration=value, reason=REASON_OWN if same else REASON_OCTAVE, source=n["key"], sign=mine,
+                                  partners=[m["key"] for m in wit], partners_same_pitch=same,
                                   old_music=old[0],
                                   basis=[col.id, old[1], n["pitch"], acc.id, n["tr_id"]]
                                         + [x for m in wit for x in (m["pitch"], m["acc"].id, m["own"][2], m["tr_id"])])
@@ -216,7 +227,7 @@ def system_plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
             det = acc.detail or {}
             if det.get("printed"):
                 continue
-            src = [p for p in members if p["key"] in plan and plan[p["key"]]["reason"] == REASON_OWN and p["staff"] == n["staff"]
+            src = [p for p in members if p["key"] in plan and plan[p["key"]]["reason"] != REASON_CARRIED and p["staff"] == n["staff"]
                    and ((plan[p["key"]]["sign"] and det.get("accidental_glyph") == plan[p["key"]]["sign"])
                         or p["key"] in (det.get("sign_read_before"), det.get("sign_before"), det.get("sign_note")))]
             if src:

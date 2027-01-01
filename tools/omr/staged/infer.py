@@ -310,6 +310,15 @@ def _other_staff_sign_enabled() -> bool:
 OTHER_STAFF_SIGN_SWITCH = Switch("OMR_OTHER_STAFF_SIGN", _other_staff_sign_enabled)
 
 
+def _sign_from_another_part_enabled() -> bool:
+    """ROADMAP 2.762: `OMR_SIGN_FROM_ANOTHER_PART` (built OFF), read where it is defined, `sign_from_another_part.enabled`."""
+    from . import sign_from_another_part as _SA
+    return _SA.enabled()
+
+
+SIGN_FROM_ANOTHER_PART_SWITCH = Switch("OMR_SIGN_FROM_ANOTHER_PART", _sign_from_another_part_enabled)
+
+
 def _sign_two_readings_enabled() -> bool:
     """ROADMAP 2.690 rule 1: `OMR_SIGN_TWO_READINGS` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `sign_two_readings.enabled`."""
     from . import sign_two_readings as _ST
@@ -487,6 +496,10 @@ class Inference(str, Enum):
     #: Written GUESSED (blue), both spellings carried, the signed one first.
     CHOOSE_SIGNED_SPELLING = "choose_signed_spelling"
     CHOOSE_OTHER_STAFF_SIGN = "choose_other_staff_sign"
+    #: ROADMAP 2.762 (switch `OMR_SIGN_FROM_ANOTHER_PART`, built OFF; Sean 2027-01-01). An alteration left NARROWED on a note whose sign another
+    #: instrument prints on the same sounding letter at the same beat, collapsed to that sign -- one of the candidates it kept. Written GUESSED;
+    #: EXPORT writes it black only where a partner at the very same pitch is itself black.
+    CHOOSE_SIGN_ANOTHER_PART_PRINTS = "choose_sign_another_part_prints"
     #: ROADMAP 2.690 rule 1. An alteration EVALUATE left NARROWED between the sign a boxed sign's strokes named and the one other sign its
     #: whole shape on the page and the detector's class both name, collapsed to the latter -- one of the two it kept. Written GUESSED (blue),
     #: both spellings carried, the chosen first.

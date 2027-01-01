@@ -2887,7 +2887,7 @@ def confirm_sign_by_another_part(log: Log, subject: Subject, columns: Verdict) -
         out.append(log.record(Verdict(
             id=log._next_id("vrd"), subject=note, quantity=Q.SIGN_PRINTED_BY_ANOTHER_PART, outcome=Outcome.DECIDED,
             value=got["alteration"], decider=_SA.DECIDER, reason=got["reason"], considered=basis, basis=basis,
-            detail={k: got[k] for k in ("source", "partners", "same_octave", "old_music")})))
+            detail={k: got[k] for k in ("source", "partners", "partners_same_pitch", "old_music")})))
     return out
 
 

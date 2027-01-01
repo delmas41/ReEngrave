@@ -13,6 +13,7 @@ from unittest import mock
 
 from tools.omr.staged import export as X
 from tools.omr.staged import sign_from_another_part as S
+from tools.omr.staged import record as R
 from tools.omr.staged.record import Outcome, Q, Subject
 
 DATA = json.loads(gzip.open(pathlib.Path(__file__).parent / "data_sign_from_another_part_2762.json.gz", "rt").read())["cases"]
@@ -94,12 +95,16 @@ class TestAnotherPartPrintsTheSign(unittest.TestCase):
         self.assertEqual(got["alteration"], "natural")
         self.assertTrue(any(p.startswith("glyph/2/0/7/4/") for p in got["partners"]), got)
         self.assertEqual(got["old_music"], "engraved_1870")
+        self.assertEqual(got["reason"], S.REASON_OCTAVE)       # Violin I stands an octave above: named, stays blue
+        self.assertEqual(got["partners_same_pitch"], [])
 
     def test_brahms_oboe_takes_the_flute_natural(self):
         got = plan("bra_p4_oboe", 4, 1)[BRA]
         self.assertEqual(got["alteration"], "natural")
         self.assertTrue(any(p.startswith("glyph/4/1/0/5/") for p in got["partners"]), got)
-        self.assertEqual(got["old_music"], "composer_is_romantic")
+        self.assertEqual(got["old_music"], S.ERA_STAND_IN + " (romantic)")
+        self.assertEqual(got["reason"], S.REASON_OWN)          # the flute stands at the same pitch
+        self.assertTrue(any(p.startswith("glyph/4/1/0/5/") for p in got["partners_same_pitch"]), got)
 
     def test_the_same_bar_another_beat_does_not_count(self):
         partners = plan("bra_p4_oboe", 4, 1)[BRA]["partners"]
@@ -139,11 +144,68 @@ class TestAnotherPartPrintsTheSign(unittest.TestCase):
         self.assertEqual(plan("lit_p2_violins", 2, 0, edit=lambda g: identity(g, composer="Nobody", publisher="X, 1926", publisher_year="1926")), {})
         self.assertIn(LIT, plan("lit_p2_violins", 2, 0, edit=lambda g: identity(g, composer="Nobody")))     # engraved 1870
 
+    def test_the_year_of_engraving_outranks_the_composers_era(self):
+        self.assertEqual(plan("bra_p4_oboe", 4, 1, edit=lambda g: identity(g, publisher="X, 1926", publisher_year="1926")), {})
+        self.assertIn(BRA, plan("bra_p4_oboe", 4, 1, edit=lambda g: identity(g, publisher="X, 1877", publisher_year="1877")))
+
     def test_must_stay_blue_brahms_cello_we_wrote_a_flat(self):
         self.assertNotIn("glyph/1/0/12/1/5", plan("bra_p1_cello", 1, 0))
 
     def test_must_stay_blue_litolff_rest_read_as_a_sharp(self):
         self.assertNotIn("glyph/1/0/7/8/3", plan("lit_p1_rest_as_sharp", 1, 0))
+
+
+class TestInferNamesTheSign(unittest.TestCase):
+    """The real Litolff p2 Violin II note and the real Brahms p4 oboe note, their sign taken as left open (the one fact changed)."""
+
+    def _choose(self, case, page, system, key, cands):
+        from tools.omr.staged import inferences as INF
+        got = plan(case, page, system)[key]
+        log = FakeLog(copy.deepcopy(DATA[case]))
+        v = log.v[(Q.ACCIDENTAL, key)]
+        v.outcome, v.value, v.candidates, v.basis = Outcome.NARROWED, None, tuple(types.SimpleNamespace(value=c) for c in cands), ()
+        sub = Subject.from_key(key)
+        log.v[(Q.SIGN_PRINTED_BY_ANOTHER_PART, key)] = types.SimpleNamespace(
+            id="vrd:x", subject=sub, value=got["alteration"], outcome=Outcome.DECIDED,
+            detail={k: got[k] for k in ("partners", "partners_same_pitch")})
+        return [p for p in INF.choose_sign_another_part_prints(log, sub.at(R.Kind.STAFF)) if p.subject == sub]
+
+    def test_an_octave_partner_names_it(self):
+        p, = self._choose("lit_p2_violins", 2, 0, LIT, ("b", "natural"))
+        self.assertEqual((p.value, p.reason, p.detail["other_alterations"]), ("natural", "named_by_another_part_an_octave_away", ["b"]))
+
+    def test_a_same_pitch_partner_names_it(self):
+        p, = self._choose("bra_p4_oboe", 4, 1, BRA, ("b", "natural"))
+        self.assertEqual((p.value, p.reason), ("natural", "named_by_another_part_at_the_same_pitch"))
+
+    def test_never_a_sign_that_was_not_a_candidate(self):
+        self.assertEqual(self._choose("bra_p4_oboe", 4, 1, BRA, ("b", "#")), [])
+
+
+class TestTheRealLogTakesTheChoice(unittest.TestCase):
+    """The confirmation was reached through the open verdict the choice replaces: the real Log refuses a choice resting on it."""
+
+    def test_infer_supersedes_the_open_sign(self):
+        from tools.omr.staged import infer as IN, inferences as INF
+        from tools.omr.staged.record import Candidate, Log, Verdict
+        log = Log()
+        sub = Subject.from_key(LIT)
+
+        def file(q, outcome, value, decider, basis=(), candidates=(), detail=None):
+            return log.record(Verdict(id=log._next_id("vrd"), subject=sub, quantity=q, outcome=outcome, value=value, decider=decider,
+                                      reason="test", considered=tuple(basis), basis=tuple(basis), candidates=tuple(candidates),
+                                      detail=detail or {}))
+        acc = file(Q.ACCIDENTAL, Outcome.NARROWED, None, "respell_accidental",
+                   candidates=(Candidate(value="b", support=1.0), Candidate(value="natural", support=1.0)))
+        file(Q.SIGN_PRINTED_BY_ANOTHER_PART, Outcome.DECIDED, "natural", S.DECIDER, basis=(acc.id,),
+             detail={"partners": ["glyph/2/0/7/4/3"], "partners_same_pitch": []})
+        log.freeze()
+        rule, = [r for r in IN.RULES if r.inference.value == S.INFER_RULE]
+        report = IN.Report()
+        prop, = INF.choose_sign_another_part_prints(log, sub.at(R.Kind.STAFF))
+        self.assertIsNotNone(IN._admit(log, rule, prop, report))
+        got = log.verdict(Q.ACCIDENTAL, sub)
+        self.assertEqual((got.value, got.decider), ("natural", "infer:" + S.INFER_RULE))
 
 
 class _Rec:
@@ -157,8 +219,8 @@ class _Rec:
         return self.acc.get(sub)
 
 
-def _fields(partner_guesses, written="natural"):
-    confirm = {"us": {"outcome": "decided", "value": "natural", "detail": {"partners": ["them"]}}}
+def _fields(partner_guesses, written="natural", same=("them",)):
+    confirm = {"us": {"outcome": "decided", "value": "natural", "detail": {"partners": ["them"], "partners_same_pitch": list(same)}}}
     mine = [{"rule": "accidental_family", "quantity": Q.ACCIDENTAL, "candidates": []}]
     with mock.patch.object(X, "_all_guesses_of", lambda rec, sub: list(mine) if sub == "us" else list(partner_guesses)):
         return X._guess_fields(_Rec(confirm, {"us": written}), "us")
@@ -174,6 +236,9 @@ class TestExportDropsTheDoubt(unittest.TestCase):
     def test_a_guessed_partner_leaves_ours_blue(self):
         for q in (Q.ACCIDENTAL, Q.PITCH):
             self.assertEqual(_fields([{"rule": "accidental_family", "quantity": q}])["guess"]["rule"], "accidental_family")
+
+    def test_a_partner_only_an_octave_away_leaves_ours_blue(self):
+        self.assertEqual(_fields([], same=())["guess"]["rule"], "accidental_family")
 
     def test_never_where_we_write_another_sign(self):
         self.assertEqual(_fields([], written="b")["guess"]["rule"], "accidental_family")
