@@ -1184,7 +1184,7 @@ class Q(_Vocab):
     #: never DECIDED (the cut-offs were tuned on two plates, [4.7]). EVALUATE opens the note's spelling (`consequences.narrow_sign_at_notes_height`).
     #: Filed by `adjudicators.sign_at_notes_height.adjudicate_sign_at_notes_height`.
     SIGN_AT_NOTES_HEIGHT = "sign_at_notes_height"
-    #: ROADMAP 2.762 (switch `OMR_SIGN_FROM_ANOTHER_PART`, built OFF: nothing filed): another instrument prints clearly, at the same beat and on
+    #: ROADMAP 2.762 (switch `OMR_SIGN_FROM_ANOTHER_PART`, default ON 2027-01-01): another instrument prints clearly, at the same beat and on
     #: the same sounding note, the sign standing on this note. Subject: the note. DECIDED (value: the written sign `#`, `b` or `natural`;
     #: detail: the partners). Filed by `consequences.confirm_sign_by_another_part`; read only by EXPORT, which drops a "which sign is it" doubt
     #: where the note's written sign is that value and a named partner is itself written black. Moves no pitch.

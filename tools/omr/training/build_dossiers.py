@@ -56,6 +56,22 @@ COMPOSER_PERIODS = {
 }
 
 
+#: ROADMAP 2.762 (Sean 2027-01-01 "Go by composed year"): the year a work's music was COMPOSED (completed), keyed on the dossier name less
+#: its movement; `work` is the score library's id for it. A work not listed carries NO year (never guessed).
+COMPOSED_YEARS = {
+    "beethoven-sym5": {"year": 1808, "work": "beethoven--symphony-5",
+                       "source": "general reference: completed and first performed 1808; not read off a page (ROADMAP 2.762)"},
+    "brahms-sym1": {"year": 1876, "work": "brahms--symphony-1",
+                    "source": "general reference: completed and first performed 1876, first published 1877 (page 1 of imslp317803 prints "
+                              "1877); not read off the page (ROADMAP 2.762)"},
+}
+
+
+def _composed_of(work_id):
+    c = COMPOSED_YEARS.get(work_id.rsplit("-mvt", 1)[0])
+    return {"composed_year": dict(c)} if c else {}
+
+
 def _period_of(composer):
     p = COMPOSER_PERIODS.get(composer)
     return {"composer_period": dict(p)} if p else {}
@@ -202,6 +218,7 @@ def dossier_from_score(path: Path, work_id: str) -> dict[str, Any]:
         "title": str(score.metadata.title) if score.metadata else None,
         "composer": str(score.metadata.composer) if score.metadata else None,
         **_period_of(str(score.metadata.composer) if score.metadata else None),
+        **_composed_of(work_id),
         "total_measures": total_measures,
         "starting_meter": starting_meter,
         "meter_changes": meter_changes,

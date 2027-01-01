@@ -7,3 +7,5 @@ Left: nothing; FINDINGS.md and six crops written, report sent.
 # Lane 2.762 (sign from another part; leg beside the stem)
 2027-01-01: built OFF, measured on the 14 answered pages, crops in out/print/sign-from-another-part-0101/. Not landed.
 Open: may a partner an octave away count (FINDINGS, Octave).
+2.762 r2 (lane-2.762-r2-octave-partner-is-blue): octave partner names and stays blue; measured on the 14 pages, right->wrong 0. Not landed.
+Open: engraving year of imslp317803.

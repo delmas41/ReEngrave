@@ -786,6 +786,23 @@ def sign_at_notes_height_guess_of(rec: "Record", sub: str) -> Optional[Dict[str,
     return {"stage": "ADJUDICATE", "rule": s.get("reason"), "quantity": Q.SIGN_AT_NOTES_HEIGHT, "candidates": cands, "chosen": {"value": written}}
 
 
+def another_part_sign_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.762 (switch `OMR_SIGN_FROM_ANOTHER_PART`; nothing is filed switched off): a note INFER wrote with the sign another instrument
+    prints, out of the ones it was left open between. GUESSED, both carried; `_doubts_another_part_answers` drops it for a same-pitch partner."""
+    v = rec.verdict(Q.ACCIDENTAL, sub)
+    if v is None or v.get("outcome") != "decided" or v.get("decider") != "infer:choose_sign_another_part_prints":
+        return None
+    pitch = rec.value(Q.PITCH, sub)
+    if not isinstance(pitch, str):
+        return None
+    det = v.get("detail") or {}
+    written = _sounding_pitch(pitch, str(v.get("value")))
+    cands = [{"value": written, "support": 1.0, "from": "another instrument's sign", "notes": list(det.get("partners") or ())}]
+    for a in det.get("other_alterations") or ():
+        cands.append({"value": _sounding_pitch(pitch, str(a)), "support": 1.0, "from": "this note's own reading"})
+    return {"stage": "INFER", "rule": v["decider"][len("infer:"):], "quantity": Q.ACCIDENTAL, "candidates": cands, "chosen": {"value": written}}
+
+
 def other_staff_sign_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.669 rule 2 (switch `OMR_OTHER_STAFF_SIGN`, ON since landing run 11, 2026-12-27; nothing is filed switched off): a note INFER wrote with the sign another
     staff plainly prints on the same sounding note (same beat; same bar where the note's own ink left its sign open), where this staff's page
@@ -1304,7 +1321,7 @@ def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
     for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of,
-                   far_chord_walk_guess_of, same_print_guess_of, arc_follows_guess_of, other_staff_sign_guess_of, signed_spelling_guess_of, sign_two_readings_guess_of, sign_at_notes_height_guess_of,
+                   far_chord_walk_guess_of, same_print_guess_of, arc_follows_guess_of, another_part_sign_guess_of, other_staff_sign_guess_of, signed_spelling_guess_of, sign_two_readings_guess_of, sign_at_notes_height_guess_of,
                    sign_by_its_ink_guess_of,
                    sign_before_note_guess_of):
         g = reader(rec, sub)
@@ -1315,8 +1332,8 @@ def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
 
 def _doubts_another_part_answers(rec: "Record", sub: str) -> Tuple[str, ...]:
     """ROADMAP 2.762 rule A (`OMR_SIGN_FROM_ANOTHER_PART`; no verdict is filed switched off): the "which sign" guess rules answered on this note
-    -- another instrument prints the sign this note is written with, on the same sounding note at the same beat, and that partner's note is
-    itself written black (a tie's or slur's own doubt aside: it colours the curve). () where nothing is answered. Moves no pitch."""
+    -- another instrument prints the sign this note is written with, at the very same pitch and beat, and that partner's note is
+    itself written black (a partner only an octave away answers nothing: the note stays blue) (a tie's or slur's own doubt aside: it colours the curve). () where nothing is answered. Moves no pitch."""
     v = rec.verdict(Q.SIGN_PRINTED_BY_ANOTHER_PART, sub)
     if v is None or v.get("outcome") != "decided":
         return ()
@@ -1324,7 +1341,7 @@ def _doubts_another_part_answers(rec: "Record", sub: str) -> Tuple[str, ...]:
     if alt != v.get("value"):
         return ()
     from . import sign_from_another_part as _SA
-    for p in (v.get("detail") or {}).get("partners") or ():
+    for p in (v.get("detail") or {}).get("partners_same_pitch") or ():
         if not any(g.get("quantity") != Q.ARC_KIND for g in _all_guesses_of(rec, str(p))):
             return _SA.DOUBT_RULES
     return ()
@@ -1342,7 +1359,7 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
          or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub)
-         or far_chord_walk_guess_of(rec, sub) or same_print_guess_of(rec, sub) or arc_follows_guess_of(rec, sub) or other_staff_sign_guess_of(rec, sub) or signed_spelling_guess_of(rec, sub)
+         or far_chord_walk_guess_of(rec, sub) or same_print_guess_of(rec, sub) or arc_follows_guess_of(rec, sub) or another_part_sign_guess_of(rec, sub) or other_staff_sign_guess_of(rec, sub) or signed_spelling_guess_of(rec, sub)
          or sign_two_readings_guess_of(rec, sub) or sign_at_notes_height_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub) or sign_before_note_guess_of(rec, sub))
     if g and g.get("rule") in answered and g.get("quantity") in _SIGN_DOUBT_QUANTITIES:
         g = next((x for x in _all_guesses_of(rec, sub) if not (x.get("rule") in answered and x.get("quantity") in _SIGN_DOUBT_QUANTITIES)), None)
@@ -2783,7 +2800,7 @@ def _join_narrowed_heads_to_their_stem(runs: Dict[str, Any]) -> int:
                 if not ns or d.get("stem_id") or ns["stem"] not in decided:
                     continue
                 d["stem_id"] = ns["stem"]
-                if ns.get("leg_is_the_signs"):                 # ROADMAP 2.762 rule B (`OMR_SIGN_LEG_IS_NOT_THE_CHORDS_STEM`, built OFF): black
+                if ns.get("leg_is_the_signs"):                 # ROADMAP 2.762 rule B (`OMR_SIGN_LEG_IS_NOT_THE_CHORDS_STEM`, default ON 2027-01-01): black
                     n += 1
                     continue
                 _add_guess(d, {"stage": "EXPORT", "rule": NARROWED_STEM_RULE, "quantity": Q.HEAD_STEM,
@@ -2794,7 +2811,7 @@ def _join_narrowed_heads_to_their_stem(runs: Dict[str, Any]) -> int:
 
 
 def _leg_is_the_signs(rec: Record, sub: str, detail: Dict[str, Any]) -> bool:
-    """ROADMAP 2.762 rule B (switch `OMR_SIGN_LEG_IS_NOT_THE_CHORDS_STEM`, built OFF: False). The record's side of
+    """ROADMAP 2.762 rule B (switch `OMR_SIGN_LEG_IS_NOT_THE_CHORDS_STEM`, default ON 2027-01-01). The record's side of
     `sign_from_another_part.leg_belongs_to_the_sign`: the head's joins, the sign's tie and its own strokes' reading, the tied note's stem."""
     from . import sign_from_another_part as _SA
     if not _SA.leg_enabled():

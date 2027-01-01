@@ -8,6 +8,11 @@
   },
   "title": "Symphony No.5",
   "composer": "Beethoven, Ludwig van",
+  "composed_year": {
+    "year": 1808,
+    "work": "beethoven--symphony-5",
+    "source": "general reference: completed and first performed 1808; not read off a page (ROADMAP 2.762)"
+  },
   "total_measures": 502,
   "starting_meter": {
     "beats": 2,

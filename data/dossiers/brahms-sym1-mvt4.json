@@ -12,6 +12,11 @@
     "period": "romantic",
     "source": "Sean 2026-12-29, asked whether 'the classical period' takes in Brahms: 'Classical and romantic'"
   },
+  "composed_year": {
+    "year": 1876,
+    "work": "brahms--symphony-1",
+    "source": "general reference: completed and first performed 1876, first published 1877 (page 1 of imslp317803 prints 1877); not read off the page (ROADMAP 2.762)"
+  },
   "total_measures": 458,
   "starting_meter": {
     "beats": 4,

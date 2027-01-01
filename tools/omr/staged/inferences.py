@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SAME_PRINT_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, SIGN_AT_NOTES_HEIGHT_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, FLAGS_FROM_INK_SWITCH, OTHERS_PRINT_DOT_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (HEAD_STEM_FROM_THE_NOTE_STEM_SWITCH, UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SAME_PRINT_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_FROM_ANOTHER_PART_SWITCH, SIGN_TWO_READINGS_SWITCH, SIGN_AT_NOTES_HEIGHT_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, FLAGS_FROM_INK_SWITCH, OTHERS_PRINT_DOT_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -2969,6 +2969,51 @@ def same_print_same_place(log: Log, staff: Subject) -> List[Proposal]:
         out.append(Proposal(subject=v.subject, value=cands[0].value, reason=_SP.GUESS_REASON, basis=tuple(v.basis or ()), witnesses=(),
                             detail={k: d.get(k) for k in ("same_print_place", "readers_place", "own_lines_counted", "printed_like",
                                                           "least_alike", "candidate_sources")}))
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 11b -- the sign another instrument prints, among the ones a note was left open between (ROADMAP 2.762)
+# ─────────────────────────────────────────────────────────────────────────────
+# Registered BEFORE the other accidental rules: where a partner names the sign, it is asked first and they find the note no longer open.
+
+
+@rule(
+    inference=Inference.CHOOSE_SIGN_ANOTHER_PART_PRINTS,
+    switch=SIGN_FROM_ANOTHER_PART_SWITCH,
+    target=Q.ACCIDENTAL,
+    reads=(Q.ACCIDENTAL, Q.SIGN_PRINTED_BY_ANOTHER_PART),
+    scope=Kind.STAFF,
+    sideways=True,
+    bound=(
+        "It collapses a NARROWED alteration of a note `confirm_sign_by_another_part` filed -- a sign stands on the note, and another instrument "
+        "prints one plainly on the same sounding letter at the same beat, music before 1900 -- to the partner's sign, which must be one of the "
+        "narrowing's own candidates, and nothing else. Never over a DECIDED alteration, never a note with no sign, never a move or a letter."),
+    why_witnesses_are_independent=(
+        "The witness is another staff's own sign: other ink, another player. It is read by the same readers from the same scan, so it is not "
+        "a second source; the choice is labelled a guess, with the other candidates beside it."),
+)
+def choose_sign_another_part_prints(log: Log, staff: Subject) -> List[Proposal]:
+    """ROADMAP 2.762 rule A. Sean 2027-01-01: the same pitch names our sign (EXPORT writes it black), an octave away names it too but it stays
+    blue ("Pre 1900 yes in blue")."""
+    out: List[Proposal] = []
+    for w in log.verdicts(Q.SIGN_PRINTED_BY_ANOTHER_PART, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        v = log.verdict(Q.ACCIDENTAL, w.subject)
+        if w.outcome is not Outcome.DECIDED or v is None or v.outcome is not Outcome.NARROWED:
+            continue
+        cands = [str(c.value) for c in (v.candidates or ())]
+        if str(w.value) not in cands:
+            continue
+        same = list((w.detail or {}).get("partners_same_pitch") or ())
+        out.append(Proposal(subject=w.subject, value=w.value,
+                            reason="named_by_another_part_at_the_same_pitch" if same else "named_by_another_part_an_octave_away",
+                            # the open verdict's own basis only: the confirmation was reached THROUGH that verdict, so resting on it would be a loop
+                            basis=tuple(v.basis or ()), witnesses=(),
+                            detail={**{k: (v.detail or {}).get(k) for k in ("accidental_glyph", "sign_before")},
+                                    # EXPORT prints the sign itself only for a row that says it is printed on this note
+                                    "printed": bool((v.detail or {}).get("printed")),
+                                    "other_alterations": [c for c in cands if c != str(w.value)], "open_reason": v.reason, "confirmation": w.id,
+                                    "partners": list((w.detail or {}).get("partners") or ()), "partners_same_pitch": same}))
     return out
 
 

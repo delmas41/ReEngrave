@@ -56,7 +56,7 @@ class Consequence(str, Enum):
     #: sign's does.
     APPLY_SIGN_READ_BEFORE_ITS_NOTE = "apply_sign_read_before_its_note"
     NARROW_BY_ANOTHER_STAFFS_SIGN = "narrow_by_another_staffs_sign"   # ROADMAP 2.669 rule 2 (OMR_OTHER_STAFF_SIGN, ON since landing run 11, 2026-12-27)
-    CONFIRM_SIGN_BY_ANOTHER_PART = "confirm_sign_by_another_part"     # ROADMAP 2.762 (OMR_SIGN_FROM_ANOTHER_PART, built OFF)
+    CONFIRM_SIGN_BY_ANOTHER_PART = "confirm_sign_by_another_part"     # ROADMAP 2.762 (OMR_SIGN_FROM_ANOTHER_PART, default ON 2027-01-01)
     NARROW_SIGN_TWO_READINGS = "narrow_sign_two_readings"             # ROADMAP 2.690 rule 1 (OMR_SIGN_TWO_READINGS, ON since landing run 11, 2026-12-27)
     NARROW_SIGN_AT_NOTES_HEIGHT = "narrow_sign_at_notes_height"       # ROADMAP 2.751 (OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, default ON 2027-01-01)
     NARROW_FLAT_BOWL_TOO_TALL = "narrow_flat_bowl_too_tall"           # ROADMAP 2.690 rule 2 (OMR_FLAT_BOWL_TOO_TALL, ON since landing run 11, 2026-12-27)

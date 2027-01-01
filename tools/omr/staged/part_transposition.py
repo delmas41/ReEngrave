@@ -118,6 +118,26 @@ def composer_period(composer: Optional[str], directory: str = DOSSIER_DIR) -> Op
     return found.pop() if len(found) == 1 else None
 
 
+@functools.lru_cache(maxsize=None)
+def composed_year(work_id: Optional[str], directory: str = DOSSIER_DIR) -> Optional[int]:
+    """The year a dossier files as when this library work (`composed_year.work`) was COMPOSED, or None: none carries one, or two disagree.
+    Never inferred from a composer, a period, a plate or an engraving year (ROADMAP 2.762)."""
+    if not work_id:
+        return None
+    found = set()
+    for path in sorted(glob.glob(os.path.join(directory, "*.json"))):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                d = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        c = d.get("composed_year")
+        if isinstance(c, dict) and c.get("work") == work_id:
+            found.add(c.get("year"))
+    year = found.pop() if len(found) == 1 else None
+    return year if isinstance(year, int) else None
+
+
 def engraving_year(publisher: Optional[str], year: Any) -> Optional[int]:
     """The year the catalog gives this plate, or None. The catalog keeps the first four figures that look like a year, so a PLATE NUMBER
     can stand there ("... plate Part. B. 1688"): believed only where it is printed before the word "plate". (As lane 2.724.)"""
