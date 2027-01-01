@@ -8659,8 +8659,10 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"
             _file_refused_binding(ev, entry, b, why, dt, sp, home)
     from .. import arc_with_its_neighbours as _AWN
+    from .. import chord_tie_pair as _CTP
+    held = _CTP.HeldInk(ev, page, out, items)          # ROADMAP 2.759 (`OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD`, default OFF): every later curve rule runs through it
     if _AWN.whose_notes_enabled():
-        _arcs_to_the_staff_of_their_notes(ev, page, out, items, peers, twin_ctx if twin_on else None, used, len(no_ink))          # ROADMAP 2.726 rule one (default ON 2026-12-31 (Sean))
+        held.run(_arcs_to_the_staff_of_their_notes, ev, page, out, items, peers, twin_ctx if twin_on else None, used, len(no_ink))          # ROADMAP 2.726 rule one (default ON 2026-12-31 (Sean))
     if twin_on:
         _chord_note_own_ties(ev, twin_ctx, used)
         if _AOE.enabled():
@@ -8669,26 +8671,25 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             _stacked_tie_and_slur(twin_ctx)          # ROADMAP 2.595 way 2 (b): after every arc is bound, the chord's own ties included
     from .. import tie_or_slur_by_ink as _TSI
     if _TSI.enabled():
-        _ties_and_slurs_judged_by_ink(ev, page, out, items)          # ROADMAP 2.637 (built OFF): the LAST step -- every written run judged by its ink
-    from .. import chord_tie_pair as _CTP
+        held.run(_ties_and_slurs_judged_by_ink, ev, page, out, items)          # ROADMAP 2.637 (built OFF): the LAST step -- every written run judged by its ink
     if _CTP.enabled():
-        _CTP.read_chords(ev, page, out, items)          # ROADMAP 2.697 (built OFF), after every other rule: a chord's two ties read as a pair
+        held.run(_CTP.read_chords, ev, page, out, items)          # ROADMAP 2.697 (built OFF), after every other rule: a chord's two ties read as a pair
     if _AWN.pair_enabled():
-        _AWN.write_pairs(ev, page, out, items)          # ROADMAP 2.726 rule two (default ON 2026-12-31 (Sean))
+        held.run(_AWN.write_pairs, ev, page, out, items)          # ROADMAP 2.726 rule two (default ON 2026-12-31 (Sean))
     if _AWN.changed_sign_enabled():
-        _AWN.name_changed_signs(ev, page, out, items, _arc_neighbour_reads(ev, page))          # ROADMAP 2.726 rule three (default ON 2026-12-31 (Sean)): the kind is settled at EVALUATE
+        held.run(_AWN.name_changed_signs, ev, page, out, items, _arc_neighbour_reads(ev, page))          # ROADMAP 2.726 rule three (default ON 2026-12-31 (Sean)): the kind is settled at EVALUATE
     from .. import arc_whole_curve as _AWC          # ROADMAP 2.728, four rules (C, D default ON 2026-12-31 (Sean); A, the tip, and B, pieces, still OFF), in this order: whole curves, then their ends, then what stands inside them
     if _AWC.pieces_enabled():
-        _AWC.join_pieces(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule B
+        held.run(_AWC.join_pieces, ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule B
     if _AWC.tip_enabled():
-        _AWC.ends_by_tips(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule A
+        held.run(_AWC.ends_by_tips, ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule A
     if _AWC.one_end_enabled():
-        _AWC.never_only_one_end(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule C
+        held.run(_AWC.never_only_one_end, ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule C
     if _AWC.outer_enabled():
-        _AWC.same_outer_note(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule D
+        held.run(_AWC.same_outer_note, ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule D
     if _ANA.enabled():
         _ANA.leave_blue_where_a_sign_is_not_read(out)          # ROADMAP 2.734 (built OFF): after every rule that could name it
-        _name_ties_by_both_heads_ink(ev, page, out)          # ROADMAP 2.744: one line or space only where both heads' ink says so
+        held.run(_name_ties_by_both_heads_ink, ev, page, out)          # ROADMAP 2.744: one line or space only where both heads' ink says so
     if _AWN.whose_notes_enabled():
         _AWN.finish(out)          # ROADMAP 2.726: what these rules wrote is GUESSED (blue)
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)

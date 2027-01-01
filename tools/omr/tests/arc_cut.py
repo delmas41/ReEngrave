@@ -30,7 +30,8 @@ def bind(log, page, env):
     from tools.omr.staged import arc_whole_curve as W
     from tools.omr.staged import arc_named_after as A2
     from tools.omr.staged import arc_with_its_neighbours as N
-    names = (N.ENV_WHOSE_NOTES, N.ENV_PAIR, N.ENV_CHANGED_SIGN, W.ENV_PIECES, W.ENV_TIP, W.ENV_ONE_END, W.ENV_OUTER, A2.ENV)
+    from tools.omr.staged import chord_tie_pair as CTP
+    names = (N.ENV_WHOSE_NOTES, N.ENV_PAIR, N.ENV_CHANGED_SIGN, W.ENV_PIECES, W.ENV_TIP, W.ENV_ONE_END, W.ENV_OUTER, A2.ENV, CTP.ENV_HELD)
     was = {k: os.environ.pop(k, None) for k in names}
     os.environ.update(dict({k: "0" for k in names}, **env))
     try:
