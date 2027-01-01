@@ -64,8 +64,12 @@ python3 -m tools.omr.staged.does_it_work --off OMR_Y         # what an ON switch
 python3 -m tools.omr.staged.does_it_work                     # a code change with no switch, against the kept read's own files
 ```
 
-`--pages brahms:19,litolff:1,5` (or `brahms` / `litolff`) for a quick look, `--jobs N`, `--json`. It shares the machine: 2 processes by default (up to 5 GB
-each), 1 where the load is above the core count, and it will not start above a 1-minute load of 20 (`--any-load` overrides). It re-decides the saved reads of the 14
+`--pages brahms:19,litolff:1,5` (or `brahms` / `litolff`) for a quick look, `--jobs N`, `--json`. It shares the machine: 2 processes by default (3 to 9 GB
+each), 1 where the load is above the core count, and it will not start above a 1-minute load of 20 (`--any-load` overrides).
+
+**How long (2027-01-01, one process, machine busy):** one arm of all 14 pages 53 minutes (a slice 140 to 640 s, almost all of it
+the decide itself; loading and scoring are seconds). Arms already decided for this tree are kept, so the base arm is paid once and
+each further switch costs one arm; `--pages` with the bars you care about takes 3 to 20 minutes. It re-decides the saved reads of the 14
 answered pages on the working tree (ADJUDICATE to MusicXML, no second pipeline), each slice holding exactly what its page read loaded,
 and scores them against his bars (`bar_truth`).
 

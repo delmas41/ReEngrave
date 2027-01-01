@@ -25,7 +25,7 @@ drawn (black, or blue with its kind open) and is now missing or wrong (the score
 
 Exit 0 CLEAN; 1 NOT CLEAN; 2 cannot say (a named switch needs a real read, or a slice failed, or the machine was too busy to start).
 
-IT SHARES THE MACHINE (2027-01-01: load 160, swap full, Sean in Pro Tools): 2 processes by default, each up to 5 GB; it refuses to start (and waits
+IT SHARES THE MACHINE (2027-01-01: load 160, swap full, Sean in Pro Tools): 2 processes by default, each up to 9 GB; it refuses to start (and waits
 between slices) while the 1-minute load is above `LOAD_LIMIT` (`--any-load` overrides) and drops to 1 process where the load is above the core count.
 """
 from __future__ import annotations
