@@ -1620,6 +1620,7 @@ MARKS: Tuple[Mark, ...] = (
           "dynamic_letters_ink.py:file_page": "box+ink",
           "dynamic_page_read.py:file_page": "box+ink",       # ROADMAP 2.644 (OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): the letters read from the dynamic's own ink
           "dynamic_mark.py:file_page": "ink",                # ROADMAP 2.694 (OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): the mark from its own ink; the boxes only say where to look
+          "dynamic_mark.py:file_letter_ink": "ink",          # ROADMAP 2.757 (OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK, default OFF): one letter or two, by the score's own letter models
           G + "gather_letter_mold_fills": "ink"},       # ROADMAP 2.710 (OMR_LETTER_MOLDS_FILL, ON since landing run 16): an unread dynamic read whole by this score's own mold
          ("adjudicate_dynamic", "adjudicate_dynamic_anchor", "adjudicate_dynamic_is_not_a_dynamic", "adjudicate_dynamic_gap_owner"), ("dynamic",), (),
          "`<dynamics>` in its bar."),

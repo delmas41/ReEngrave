@@ -319,6 +319,9 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "reason (the detector's confidence is on each letter's row); the strokes' reach and the why of a silence are in its detail. "
         "Consumed by `adjudicate_dynamic`.",
         None),
+    "DYNAMIC_LETTER_INK": (DERIVED_FIT, "ROADMAP 2.757 (switch OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK, default OFF): which printed letter a dynamic's "
+                           "letter box stands on -- the mark's own ink compared with the score's own clean copies of f, ff, sf, p, pp. Consumed by "
+                           "`adjudicate_dynamic` and `adjudicate_dynamic_anchor`.", None),
     "DYNAMIC_IN_A_GAP": (
         DERIVED_FIT,
         "ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): a dynamic read once, whole, from its own ink (`dynamic_mark`), "

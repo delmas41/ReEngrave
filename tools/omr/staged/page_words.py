@@ -1216,8 +1216,15 @@ def word_found_again(echoes: Sequence[Tuple[str, Optional[List[Dict[str, Any]]]]
 def _give_back(reads: Sequence[Dict[str, Any]], letters: Sequence[Dict[str, Any]], texts: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """Rule 5 (`OMR_DYNAMIC_GIVES_A_WORD_ITS_LETTERS_BACK`): a dynamic spelled with two letters or more that STARTS inside a known word and reaches out of it
     (the `ù` of `più` and the `f` read as one `mf`) gives the word the letter that stands inside it and is what is left. NEVER a dynamic standing wholly
-    outside the word (`p cresc.`). The letter boxes go by their own centre against the word's right edge (boxes only say where each letter is)."""
+    outside the word (`p cresc.`). The letter boxes go by their own centre against the word's right edge (boxes only say where each letter is).
+
+    ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF; `letters[*]["ink"]` = the box of the printed piece the letter box
+    stands on): the division is by INK -- a piece standing mostly inside the word is the word's, with every box on it; a piece standing mostly
+    outside is the dynamic's. NEVER divided where the two share one piece, or a letter's ink could not be told: the dynamic then stands as read."""
+    from . import dynamic_mark as _dmk
+    by_ink = _dmk.letter_ink_enabled()
     at = {x["key"]: x["bbox"] for x in letters}
+    ink_at = {x["key"]: x.get("ink") for x in letters}
     out: List[Dict[str, Any]] = []
     for r in reads:
         sp = r.get("spelling") or ""
@@ -1230,14 +1237,20 @@ def _give_back(reads: Sequence[Dict[str, Any]], letters: Sequence[Dict[str, Any]
                 high = min(b[3], k[3]) - max(b[1], k[1])
                 if high < 0.5 * min(b[3] - b[1], k[3] - k[1]) or not (k[0] < b[0] < k[2] - 0.2 * (b[2] - b[0]) and b[2] > k[2]):
                     continue
-                left = [q for q in r["letters"] if q in at and (at[q][0] + at[q][2]) / 2 < k[2]]
+                if by_ink:
+                    if any(not ink_at.get(q) for q in r["letters"]):
+                        continue
+                    inside_word = {q: (min(ink_at[q][2], k[2]) - ink_at[q][0]) >= 0.5 * (ink_at[q][2] - ink_at[q][0]) for q in r["letters"]}
+                    left = [q for q in r["letters"] if inside_word[q]]
+                else:
+                    left = [q for q in r["letters"] if q in at and (at[q][0] + at[q][2]) / 2 < k[2]]
                 rest = [q for q in r["letters"] if q not in left]
-                if not rest:
+                if not rest or (by_ink and not left):
                     continue
                 if left:
                     out.append(dict(letters=left, bbox=[b[0], b[1], k[2], b[3]], place_bbox=[b[0], b[1], k[2], b[3]], kind="word", level="refused",
                                     why="a_letter_of_a_word_the_word_reader_read", candidates=[]))
-                xs = [at[q][0] for q in rest if q in at]
+                xs = [(ink_at[q] if by_ink else at[q])[0] for q in rest if q in at]
                 new = [max(k[2], min(xs)) if xs else k[2], b[1], b[2], b[3]]
                 r = dict(r, spelling=sp[1:], letters=rest, bbox=new, place_bbox=new)
                 break
