@@ -311,7 +311,7 @@ OTHER_STAFF_SIGN_SWITCH = Switch("OMR_OTHER_STAFF_SIGN", _other_staff_sign_enabl
 
 
 def _sign_from_another_part_enabled() -> bool:
-    """ROADMAP 2.762: `OMR_SIGN_FROM_ANOTHER_PART` (built OFF), read where it is defined, `sign_from_another_part.enabled`."""
+    """ROADMAP 2.762: `OMR_SIGN_FROM_ANOTHER_PART` (default ON 2027-01-01), read where it is defined, `sign_from_another_part.enabled`."""
     from . import sign_from_another_part as _SA
     return _SA.enabled()
 
@@ -496,7 +496,7 @@ class Inference(str, Enum):
     #: Written GUESSED (blue), both spellings carried, the signed one first.
     CHOOSE_SIGNED_SPELLING = "choose_signed_spelling"
     CHOOSE_OTHER_STAFF_SIGN = "choose_other_staff_sign"
-    #: ROADMAP 2.762 (switch `OMR_SIGN_FROM_ANOTHER_PART`, built OFF; Sean 2027-01-01). An alteration left NARROWED on a note whose sign another
+    #: ROADMAP 2.762 (switch `OMR_SIGN_FROM_ANOTHER_PART`, default ON 2027-01-01; Sean 2027-01-01). An alteration left NARROWED on a note whose sign another
     #: instrument prints on the same sounding letter at the same beat, collapsed to that sign -- one of the candidates it kept. Written GUESSED;
     #: EXPORT writes it black only where a partner at the very same pitch is itself black.
     CHOOSE_SIGN_ANOTHER_PART_PRINTS = "choose_sign_another_part_prints"
