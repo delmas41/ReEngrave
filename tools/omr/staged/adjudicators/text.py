@@ -244,27 +244,42 @@ def same_ink_letters(a_box: Sequence[float], a_letter: Optional[str],
     return ix * iy >= SAME_INK_SHARE_OF_LARGER * max(area_a, area_b)
 
 
-def _same_ink_groups(rows: Sequence[Any]) -> Dict[str, List[Any]]:
+def _ink_of_letters(ev: Evidence, rows: Sequence[Any], system: Subject) -> Dict[str, Tuple[Any, ...]]:
+    """ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF): letter row id -> the printed letter it stands on (GATHER
+    `Q.DYNAMIC_LETTER_INK`: the mark's ink and which of its one, two or three letters, told by the score's own letter models). Two rows with the same value are ONE printed letter, however many
+    boxes sit on it. A row the ink could not tell has no entry and is judged by the box rules as before. `{}` with the switch off
+    (GATHER then files no such row)."""
+    by_key = {p.subject.to_key(): (tuple(p.value), float((p.detail or {}).get("slot_x_page_px") or 0.0))
+              for p in ev.rows(Q.DYNAMIC_LETTER_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=system)}
+    return {r.id: by_key[r.subject.to_key()] for r in rows if r.subject.to_key() in by_key}
+
+
+def _same_ink_groups(rows: Sequence[Any], ink_of: Optional[Dict[str, Tuple[Any, ...]]] = None) -> Dict[str, List[Any]]:
     """row id -> every row (itself included) on the same printed ink, across
     cells and staves of the system.
 
     ⚠️ A GROUP IS A CLIQUE, NOT A CHAIN. Every member is the same ink as every
     other. Chained (A~B, B~C -> {A, B, C}) it merged the `s` and the `f` of a
     printed `sf` through their twins on the staff beneath (the `s` boxed big
-    on one staff, small on the other): 11 Litolff `sf` came out `f`."""
+    on one staff, small on the other): 11 Litolff `sf` came out `f`.
+
+    ROADMAP 2.757: `ink_of` (`_ink_of_letters`, empty with the switch off) adds the ink's own answer -- two rows on one letter of one mark are
+    one letter, whatever their boxes' widths say. It only ever joins; a row with no entry is judged by its box as before."""
+    ink_of = ink_of or {}
     items = []
     for r in rows:
         box = (r.detail or {}).get("bbox_page_px")
         if box and len(box) == 4:
             b = tuple(float(v) for v in box)
             sp = (r.detail or {}).get("staff_spacing_px")
-            if (b[3] - b[1]) < LETTER_MIN_HEIGHT_SPACES * float(sp or 0.0):
+            if (b[3] - b[1]) < LETTER_MIN_HEIGHT_SPACES * float(sp or 0.0) and r.id not in ink_of:
                 continue                    # a sliver is nobody's twin
             items.append((r, b, _letter_of(r), float(sp) if sp else None))
     groups: List[List[Tuple[Any, Tuple[float, ...], Optional[str], Optional[float]]]] = []
     for it in items:
         for g in groups:
-            if all(same_ink_letters(it[1], it[2], m[1], m[2], it[3] or m[3]) for m in g):
+            if all((it[0].id in ink_of and ink_of[it[0].id] == ink_of.get(m[0].id))
+                   or same_ink_letters(it[1], it[2], m[1], m[2], it[3] or m[3]) for m in g):
                 g.append(it)
                 break
         else:
@@ -607,7 +622,7 @@ def _canonical_grand_staff_owner(ev: Evidence, owned_by: str) -> str:
     composed_from=(Q.DYNAMIC_LETTER, Q.GLYPH_OWNER, Q.DYNAMIC_BAND_POSITION,
                    Q.DYNAMIC_IS_NOT_A_DYNAMIC, Q.GROUP_SYMBOL, Q.STAFF_GROUP,
                    Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS, Q.DYNAMIC_LETTERS_INK,
-                   Q.DYNAMIC_PAGE_READ),
+                   Q.DYNAMIC_PAGE_READ, Q.DYNAMIC_LETTER_INK),
     scope=Kind.CELL,
     # ⚠️ ROADMAP 2.68 adds `Q.DIRECTION_WORD` and `Q.DYNAMIC_LETTER_NEIGHBOURS`:
     # a letter AMONG letters that make a KNOWN word is that word's letter
@@ -615,7 +630,7 @@ def _canonical_grand_staff_owner(ev: Evidence, owned_by: str) -> str:
     wants=(Q.DYNAMIC_LETTER, Q.GLYPH_OWNER, Q.DYNAMIC_BAND_POSITION,
            Q.DYNAMIC_IS_NOT_A_DYNAMIC, Q.GROUP_SYMBOL, Q.STAFF_GROUP,
            Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS, Q.DYNAMIC_LETTERS_INK,
-                   Q.DYNAMIC_PAGE_READ),
+                   Q.DYNAMIC_PAGE_READ, Q.DYNAMIC_LETTER_INK),
     # ⚠️ The subjects are the cells `Q.DYNAMIC_LETTER` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()` and an abstention is a row. That is what makes this
@@ -784,7 +799,10 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
     # ROADMAP 2.303 PART 1 (flag OMR_UNREAD_WORD_SIBLING): the text lines the lexicon refused, where the detector boxed letters
     unread_lines = unread_text_lines(ev, system) if unread_word_sibling_enabled() else []
     # ROADMAP 2.68 (twins): one printed letter boxed twice is ONE letter.
-    ink_groups = _same_ink_groups(rows)
+    ink_of = _ink_of_letters(ev, rows, system)
+    ink_groups = _same_ink_groups(rows, ink_of)
+    #: ROADMAP 2.757: the boxes not counted as letters of their own because their ink is a letter already counted (filed, never dropped)
+    on_counted_ink: List[str] = []
     seen_ink: set = set()
     alts_of: Dict[str, Tuple[str, ...]] = {}
     #: ROADMAP 2.107: for an UNREAD slot the second look filed (twins of every
@@ -963,6 +981,8 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
             key = frozenset(r.id for r in group)
             if key in seen_ink:
                 same_ink_collapsed += 1
+                if row.id in ink_of:
+                    on_counted_ink.append(row.subject.to_key())
                 continue
             seen_ink.add(key)
             ident, how, possible = _identity_of_ink(group)
@@ -1111,6 +1131,9 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
     if letters_of_the_word:
         # ROADMAP 2.331 fix A: letters whose ink is a read word's own letter (every twin asked at once)
         detail["letters_of_the_word_ink"] = letters_of_the_word
+    if on_counted_ink:
+        # ROADMAP 2.757: boxes standing on a printed letter already counted (the same letter of the same mark)
+        detail["boxes_on_a_letter_already_counted"] = on_counted_ink
     if ink_guessed:
         # ROADMAP 2.644: words whose spelling the dynamic's own ink gave (each carries `ink_guess`; written blue)
         detail["words_spelled_from_their_ink"] = ink_guessed
@@ -1366,6 +1389,18 @@ def _join_letter_halves(marks: List[Dict[str, Any]], two_letters: bool = False) 
     for m in ordered:
         prev = out[-1] if out else None
         sp = (prev or {}).get("_sp") or m.get("_sp")
+        # ROADMAP 2.757: two bars' marks standing on the SAME printed letters are one mark, whatever their boxes' widths say (one f a barline cuts:
+        # the left box and the right box are one piece of ink, one stem). NEVER where either has a letter of its own.
+        same_letters = bool(prev is not None and prev["detected_in_cell"] != m["detected_in_cell"] and prev.get("_ink") and prev.get("_ink") == m.get("_ink")
+                            and prev["text"] and prev["text"] == m["text"] and len(m["text"]) == len(m["_ink"]))
+        if same_letters:
+            prev["_cut"] = prev["x1"]
+            prev["x0"], prev["x1"] = min(prev["x0"], m["x0"]), max(prev["x1"], m["x1"])
+            prev["letters"] = list(prev["letters"]) + list(m["letters"])
+            prev["also_detected_in_cell"] = m["detected_in_cell"]
+            prev["_sources"] = list(prev.get("_sources") or ()) + list(m.get("_sources") or ())
+            joined += 1
+            continue
         if (prev is not None and sp and prev["detected_in_cell"] != m["detected_in_cell"]
                 and prev["text"] and prev["text"] == m["text"] and len(m["text"]) == 1
                 and m["x0"] - prev["x1"] <= HALVES_TOUCH_SPACES * sp
@@ -1403,10 +1438,10 @@ def _join_letter_halves(marks: List[Dict[str, Any]], two_letters: bool = False) 
 @decision(
     quantity=Q.DYNAMIC_ANCHOR,
     checkable=Checkable.UNCHECKABLE,
-    composed_from=(Q.DYNAMIC, Q.DYNAMIC_LETTER, Q.GLYPH_BOX, Q.GLYPH_OWNER,
+    composed_from=(Q.DYNAMIC, Q.DYNAMIC_LETTER, Q.GLYPH_BOX, Q.GLYPH_OWNER, Q.DYNAMIC_LETTER_INK,
                    Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST),
     scope=Kind.STAFF,
-    wants=(Q.DYNAMIC, Q.DYNAMIC_LETTER, Q.GLYPH_BOX, Q.GLYPH_OWNER,
+    wants=(Q.DYNAMIC, Q.DYNAMIC_LETTER, Q.GLYPH_BOX, Q.GLYPH_OWNER, Q.DYNAMIC_LETTER_INK,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST),
     subjects_from=Q.DYNAMIC_LETTER,
     reasons=("anchored", "some_marks_unanchored", "no_marks"),
@@ -1456,6 +1491,7 @@ def adjudicate_dynamic_anchor(ev: Evidence) -> Ruling:
             cell_ids.add(int(a.subject.cell))
 
     marks: List[Dict[str, Any]] = []
+    ink_of = _ink_of_letters(ev, list(letter_rows.values()), system)
     for c in sorted(cell_ids):
         sub = Subject(Kind.CELL, page=staff.page, system=staff.system,
                       staff=staff.staff, cell=c)
@@ -1480,6 +1516,8 @@ def adjudicate_dynamic_anchor(ev: Evidence) -> Ruling:
                           "x0": min(b[0] for b in boxes), "x1": max(b[2] for b in boxes),
                           "detected_in_cell": c, "letters": list(w.get("letters") or ()),
                           "_sp": spacings[0] if spacings else None,
+                          # ROADMAP 2.757: the printed letters this mark stands on, only where the ink told for EVERY one of its boxes
+                          "_ink": ({ink_of[lid] for lid in w["letters"]} if ink_of and all(lid in ink_of for lid in w.get("letters") or ()) else None),
                           "_sources": [{"cell": c, "text": w.get("text"), "x_page": w.get("x_page")}]})
     if not marks:
         return Ruling(value=[], reason="no_marks", detail={"marks": 0})
@@ -1520,7 +1558,7 @@ def adjudicate_dynamic_anchor(ev: Evidence) -> Ruling:
             nxt = next((c for c in sorted(columns, key=lambda c: (c.x0 + c.x1, c.keys)) if (c.x0 + c.x1) / 2.0 >= m["_cut"]), None)
             choice = (AnchorChoice(nxt, "next_onset", None) if nxt is not None
                       else AnchorChoice(None, None, "no_following_note_in_system"))
-        entry = {k: v for k, v in m.items() if k not in ("_sp", "_sources", "_cut")}
+        entry = {k: v for k, v in m.items() if k not in ("_sp", "_sources", "_cut", "_ink")}
         if at_its_note:
             # the cells the letters were read in and the words each cell spelled: what the exporter takes back out of those bars
             entry["sources"] = list(m["_sources"])

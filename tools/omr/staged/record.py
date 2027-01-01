@@ -528,6 +528,9 @@ class Q(_Vocab):
     #: staff BELOW at the mark's ink centre (`dynamic_mark.file_page`, GATHER, the page-wide pass) -- value the spelling; detail the page-read
     #: row it is (`page_read_row`), the bar above it belongs to by where it is printed (`owner`), its ink box. Decides nothing; it is the
     #: domain of `adjudicate_dynamic_gap_owner`.
+    #: ROADMAP 2.757: per f or p letter box, the ink box of the printed mark it stands on and (`slot_x_page_px`) which of that mark's letters it is,
+    #: told by comparing the mark's ink with the score's own f, ff, sf, p, pp (switch OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK, default OFF)
+    DYNAMIC_LETTER_INK = "dynamic_letter_ink"
     DYNAMIC_IN_A_GAP = "dynamic_in_a_gap"
     #: ROADMAP 2.694: which gap dynamics over this bar are its TOP VOICE's (Sean 2026-12-26 "it belongs to the top voice of the measure
     #: below"; 2026-12-27 "all of the other factors do apply") -- value the list of their page-read row ids. DECIDED `[]` where every one
@@ -2857,6 +2860,7 @@ CLAIMS: "dict[str, str]" = {
     #: ROADMAP 2.710: which dynamic or word an unread mark's own ink shows, by this score's own molds -- an interpretation of the ink (a shape fit).
     "LETTER_MOLD_FILL": CLAIM.INTERPRETATION,
     #: ROADMAP 2.694: a read dynamic standing in the gap between two staves, filed on the bar below -- where the mark's own ink stands.
+    "DYNAMIC_LETTER_INK": CLAIM.INTERPRETATION,
     "DYNAMIC_IN_A_GAP": CLAIM.INTERPRETATION,
     #: ROADMAP 2.58b: a RELATION between boxes already drawn (their page
     #: overlap) -- a measurement of the boxes, not a reading of new ink.

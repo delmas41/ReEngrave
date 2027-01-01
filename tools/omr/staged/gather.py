@@ -17149,6 +17149,20 @@ def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) ->
     return filed
 
 
+def gather_letter_ink(log: Log, state: Any, *, progress: bool = False) -> int:
+    """ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF), AFTER the page loop: how many letters each dynamic's ink
+    holds, by comparing it with this score's own f, ff, sf ... p, pp from the letter copier's clean copies (`dynamic_mark.file_letter_ink`). Needs
+    the copier's looks (`OMR_LETTER_MOLDS_FILL`, ON): without them nothing is filed. PATH: STAGED GATHER, rows + the pages' looks."""
+    from . import dynamic_mark as DM
+    if not DM.letter_ink_enabled() or state is None or not state.pages:
+        return 0
+    models, copies = DM.letter_models(state.copies)
+    told = 0
+    for look in state.pages:
+        told += DM.file_letter_ink(log, look.page, look.unpack("ink"), look.staves, models, copies)
+    return told
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The claimed-area register: clefs and the header column -- ROADMAP 2.181 (plan 2026-10-20 §7 step 2)
 # ─────────────────────────────────────────────────────────────────────────────
@@ -21097,6 +21111,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
     # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER the page loop -- the molds from every page's clean copies, fitted where the readers wrote nothing.
     gather_page_word_fills(log, _page_words_state, _letter_molds, progress=progress)      # ROADMAP 2.722 (default OFF): BEFORE the mold fills, so a word is filled once
     gather_letter_mold_fills(log, _letter_molds, progress=progress)
+    gather_letter_ink(log, _letter_molds, progress=progress)     # ROADMAP 2.757 (default OFF): one printed letter counted once, by the score's own letter models
     gather_letter_mold_players(log, _letter_molds, progress=progress)     # its own switch OMR_LETTER_MOLDS_TWO_PLAYERS (ON since landing run 16): "a 2"
     if _deferred_owners:
         from . import page_owner as _page_owner

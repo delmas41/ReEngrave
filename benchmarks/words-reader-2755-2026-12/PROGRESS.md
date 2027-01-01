@@ -10,3 +10,7 @@ the false "1."s left on Brahms p0 stand on a time signature's 9, not on a double
 
 To repeat the last replay, from the worktree with `PYTHONPATH=$PWD`, in `scripts/`: `python3 combined.py NAME control` and `python3 combined.py NAME rules`
 (bra01 bra35 bra78 bra1314 bra1819 bra2425 lit03 lit45 lit69), then `cmp.sh NAME PAGE` and `tally.py` in the kept folder `library/_manager-reads-1231/probeEL/`.
+
+# ROADMAP 2.757 (letters by ink), progress
+
+- 2026-12-31: built behind `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK` (OFF); replays and scores done; results in FINDINGS.md. Work files in `library/_manager-reads-1231/l2757/`; crops in `out/print/letters-1231/`.

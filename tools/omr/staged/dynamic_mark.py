@@ -1336,6 +1336,232 @@ def gap_owner(spelling: Optional[str], voices_below_differ: bool, below_top_come
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.757: one piece of printed ink is one letter (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF)
+# ─────────────────────────────────────────────────────────────────────────────
+
+LETTER_INK_SWITCH = "OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK"
+#: the spellings each letter's ink is compared against (Sean 2026-12-31: "compared to a model of what a single F or a double F looks like, or a
+#: triple F"); a model is the mean of the score's own clean printed copies (`letter_molds.clean_copies`), never a drawing
+#: sf, fz and fp are models too: an f that stands joined to its s is compared with the score's own "sf", not with "ff"
+FAMILIES = {"f": ("f", "ff", "fff", "sf", "fz", "fp"), "p": ("p", "pp", "ppp", "fp")}
+#: THE CUTS (ours, set on two plates, may only leave a mark unanswered): the winner's leftover (ink the model does not explain plus model the ink
+#: does not fill, over both) is at most MODEL_CEIL, and the next model's leftover is larger by at least MODEL_MARGIN
+MODEL_CEIL, MODEL_MARGIN = 0.22, 0.10
+#: ... and where the winner holds TWO letters or more: at most this share of the MARK's ink left unexplained ON THE LETTERS' LINE (a third f
+#: beside an ff model is a third of the mark, and there may be no fff copy to beat it; NOT tested on a printed fff: our plates hold none)
+UNEXPLAINED_MAX = 0.22
+#: two pieces of the letters' ink are looked at together (one mark) when they are level and stand closer than this (staff spaces)
+MODEL_JOIN_SPACES = 0.5
+
+
+def letter_ink_enabled() -> bool:
+    """`OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK` (ROADMAP 2.757), default OFF: each letter of a dynamic is counted from its own ink."""
+    import os
+    return os.environ.get(LETTER_INK_SWITCH, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _leftover(q: np.ndarray, model: np.ndarray) -> Tuple[float, float]:
+    """The misfit of a mark against a model, BOTH ways: (ink of the mark the model does not explain + ink of the model the mark does not fill) /
+    (both inks), one pixel of tolerance, at the best place and size. 0 = the same shape. A score that only counted covered ink would favour the
+    bigger model. Both in the copier's frame at its size (`letter_molds.NORM`). Returns (that, the share of the MARK's ink unexplained on the model's own line). Pure."""
+    import cv2
+    from . import letter_molds as LM
+    K = np.ones((3, 3), np.uint8)
+    qb = (q > 0.5).astype(np.uint8)
+    n_q = int(qb.sum())
+    moved = [np.roll(qb, (dy, dx), (0, 1)) for dy in range(-6, 7) for dx in range(-8, 9)]
+    grown: Dict[int, np.ndarray] = {}
+    best, own = 1.0, 1.0
+    for sc in LM.SCALES:
+        mm = LM._frame(cv2.resize(model.astype(np.float32), None, fx=sc, fy=sc, interpolation=cv2.INTER_LINEAR), *LM.DYN_FRAME)
+        if mm is None:
+            continue
+        mb = (mm > 0.5).astype(np.uint8)
+        outside = 1 - cv2.dilate(mb, K)
+        total = float(n_q + mb.sum()) or 1.0
+        rows_of_model = mb.any(axis=1)[:, None]
+        unexplained = [int((m & outside).sum()) for m in moved]
+        for i in np.argsort(unexplained):
+            if unexplained[i] / total >= best:
+                break
+            if i not in grown:
+                grown[i] = cv2.dilate(moved[i], K)
+            v = (unexplained[i] + int((mb & (1 - grown[i])).sum())) / total
+            if v < best:
+                # a further letter stands BESIDE the others, on their line: ink over or under the letters (a note, a slur) is not one
+                best, own = v, int((moved[i] & outside & rows_of_model).sum()) / float(n_q or 1)
+    return best, own
+
+
+def letter_groups(ink: np.ndarray, letters: Sequence[Dict[str, Any]], staves: Dict[Tuple[int, int], Sequence[float]], family: str,
+                  sizes: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    """The printed marks the `family` letter boxes (f or p) point at, each once: the pieces of cleaned ink (staff lines, stems and barlines lifted, so a
+    letter a barline cuts is whole) the boxes point at, level pieces closer than MODEL_JOIN_SPACES taken together, cut to where the boxes look.
+    Each: {"keys", "box" (page ink bbox), "space", "shape" (the ink in the copier's frame, or None where it does not fit one)}. The boxes only say where
+    to look; which ink is the mark is read from the ink. Pure."""
+    from . import letter_molds as LM
+    sizes = sizes if sizes is not None else page_sizes(ink, letters, staves)
+    sp, th, hf, hp = sizes.get("space_px"), sizes.get("line_thickness_px"), sizes.get("f"), sizes.get("p")
+    wanted = [L for L in letters if L.get("letter") == family and not L.get("unread")]
+    if sp is None or not hf or not hp or not wanted:
+        return []
+    lines = sorted(y for ys in staves.values() for y in ys)
+    out: List[Dict[str, Any]] = []
+    for rect in zones([L["bbox"] for L in letters], sp, ink.shape):
+        B, taken, notes = clean_zone(ink, rect, [y for y in lines if rect[1] - 3 * sp <= y <= rect[3] + 3 * sp], th, sp)
+        lab, bodies = _bodies(B, taken, notes, rect, sp, hf, hp)
+        _point(bodies, lab, rect, wanted, [])
+        freed = _cut_at_the_neck(bodies, lab, taken, notes, rect, sp, hf, hp)
+        if freed:
+            _point(freed, lab, rect, wanted, [])
+            bodies = bodies + freed
+        pcs = sorted((c for c in bodies if c["by"]), key=lambda c: c["x0"])
+        groups: List[List[Dict[str, Any]]] = []
+        for c in pcs:
+            for g in groups:
+                if any(c["x0"] - o["x1"] < MODEL_JOIN_SPACES * sp and o["x0"] - c["x1"] < MODEL_JOIN_SPACES * sp and _level(c, o) for o in g):
+                    g.append(c)
+                    break
+            else:
+                groups.append([c])
+        for g in groups:
+            by = {L["key"]: L for c in g for L in c["by"]}
+            # where to look: all the boxes cover, a wide one too (the third f of an fff is often only in it); other ink there only makes the match poorer
+            looks = [L["bbox"] for L in by.values()]
+            wx0, wy0 = int(min(b[0] for b in looks) - 0.2 * sp), int(min(b[1] for b in looks) - 0.2 * sp)
+            wx1, wy1 = int(max(b[2] for b in looks) + 0.2 * sp) + 1, int(max(b[3] for b in looks) + 0.2 * sp) + 1
+            mask = np.zeros(lab.shape, bool)
+            for c in g:
+                mask |= lab == c["k"]
+            cut = np.zeros_like(mask)
+            cut[max(0, wy0 - rect[1]):max(0, wy1 - rect[1]), max(0, wx0 - rect[0]):max(0, wx1 - rect[0])] = True
+            mask &= cut
+            ys, xs = np.nonzero(mask)
+            if not len(xs):
+                continue
+            m = mask[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            shape = LM._frame(LM._normalize(m, sp), *LM.DYN_FRAME)
+            out.append({"keys": sorted(by), "boxes": {k: list(L["bbox"]) for k, L in by.items()}, "space": sp, "shape": shape,
+                        "box": [int(rect[0] + xs.min()), int(rect[1] + ys.min()), int(rect[0] + xs.max() + 1), int(rect[1] + ys.max() + 1)]})
+    return out
+
+
+def letter_count(shape: Optional[np.ndarray], family: str, models: Dict[str, np.ndarray], copies: Dict[str, int]) -> Dict[str, Any]:
+    """How many f's (or p's) one mark holds, by the model it plainly matches: {"n": 1|2|3|None, "why", "leftover": {spelling: x}}. NEVER an answer
+    where the best and the best model of ANOTHER count are close, the best is poor, there is nothing to compare it with, or the winner has under three clean copies. Pure."""
+    from . import letter_molds as LM
+    out: Dict[str, Any] = {"n": None, "why": "", "leftover": {}}
+    have = [w for w in FAMILIES[family] if w in models]
+    if shape is None:
+        out["why"] = "its_ink_does_not_fit_a_letter_frame"
+        return out
+    if len(have) < 2:
+        out["why"] = "no_two_models_to_tell_apart"
+        return out
+    got = {w: _leftover(shape, models[w]) for w in have}
+    out["leftover"] = {w: round(got[w][0], 3) for w in have}
+    ranked = sorted(have, key=lambda w: got[w][0])
+    best = ranked[0]
+    rivals = [got[w][0] for w in ranked if w.count(family) != best.count(family)]
+    if got[best][0] > MODEL_CEIL or (best.count(family) > 1 and got[best][1] > UNEXPLAINED_MAX):
+        out["why"] = "matches_no_model_well"
+    elif not rivals:
+        out["why"] = "no_two_models_to_tell_apart"
+    elif rivals[0] - got[best][0] < MODEL_MARGIN:
+        out["why"] = "two_models_fit_it_about_alike"
+    elif copies.get(best, 0) < LM.MIN_COPIES:
+        out["why"] = "the_model_it_matches_has_under_three_clean_copies"
+    else:
+        out["n"] = best.count(family)
+    return out
+
+
+def letter_models(copies: Dict[str, List[Tuple[np.ndarray, Any]]]) -> Tuple[Dict[str, np.ndarray], Dict[str, int]]:
+    """The score's own models of f, ff, fff, p, pp, ppp from the copier's clean copies (`LetterMoldState.copies`, keys `dyn:*`): (mean shape, number
+    of copies) by spelling. A model seen fewer than three times may only stop an answer. Pure."""
+    from . import letter_molds as LM
+    mine = {w: copies["dyn:" + w] for fam in FAMILIES.values() for w in fam if copies.get("dyn:" + w)}
+    return LM._mean_shapes(mine, 1), {w: len(v) for w, v in mine.items()}
+
+
+def letters_ink(ink: np.ndarray, letters: Sequence[Dict[str, Any]], staves: Dict[Tuple[int, int], Sequence[float]], models: Dict[str, np.ndarray],
+                copies: Dict[str, int], sizes: Optional[Dict[str, Any]] = None) -> Dict[str, Dict[str, Any]]:
+    """For each f or p letter box (the box only says where to look): which printed letter it stands on. Each mark the boxes point at is compared with
+    the score's models (`letter_count`); the answer is n letters, and each box takes the one of the n places along the mark's ink nearest it.
+    {key: {"piece": the mark's ink box, "slot": x of its letter's place, "why"}}; two boxes with the same piece and slot are ONE printed letter. No
+    entry with a slot where the models cannot tell (`why`). A box round the whole mark takes a place no one-letter box of its bar holds,
+    so one box round an ff and one on its second f stay two. Pure."""
+    out: Dict[str, Dict[str, Any]] = {}
+    for fam in FAMILIES:
+        for g in letter_groups(ink, letters, staves, fam, sizes):
+            got = letter_count(g["shape"], fam, models, copies)
+            x0, x1, n = g["box"][0], g["box"][2], got["n"]
+            w = (x1 - x0) / n if n else 0.0
+            slots = [x0 + (i + 0.5) * w for i in range(n)] if n else []
+            # a box standing over half of two letters' places or more is round the mark, not one letter: it takes a place no other box holds
+            over = {k: sum(1 for t in slots if min(g["boxes"][k][2], t + w / 2) - max(g["boxes"][k][0], t - w / 2) >= 0.5 * w) for k in g["keys"]}
+            taken: Dict[str, set] = {}          # per bar: each bar's boxes are a reading of the mark of their own, counted by that bar
+            for k in sorted(g["keys"], key=lambda k: over[k] > 1):
+                bar = k.rsplit("/", 1)[0]
+                bx = g["boxes"][k]
+                slot = None
+                if slots:
+                    free = [t for t in slots if t not in taken.get(bar, ())] if over[k] > 1 else []
+                    slot = min(free or slots, key=lambda t: abs(t - (bx[0] + bx[2]) / 2))
+                    taken.setdefault(bar, set()).add(slot)
+                out[k] = {"piece": g["box"], "slot": slot, "why": got["why"], "leftover": got["leftover"], "n": n}
+    return out
+
+
+def letter_piece_boxes(ink: np.ndarray, letters: Sequence[Dict[str, Any]], staves: Dict[Tuple[int, int], Sequence[float]]) -> Dict[str, List[float]]:
+    """The printed piece each letter box points at (key -> the piece's ink box): the piece holding most of the box's ink (staff lines, stems and
+    barlines lifted). A box on no piece has no entry. The box only says where to look. Pure."""
+    sizes = page_sizes(ink, letters, staves)
+    sp, th, hf, hp = sizes.get("space_px"), sizes.get("line_thickness_px"), sizes.get("f"), sizes.get("p")
+    if sp is None or not hf or not hp:
+        return {}
+    lines = sorted(y for ys in staves.values() for y in ys)
+    best: Dict[str, Tuple[int, List[float]]] = {}
+    for rect in zones([L["bbox"] for L in letters], sp, ink.shape):
+        B, taken, notes = clean_zone(ink, rect, [y for y in lines if rect[1] - 3 * sp <= y <= rect[3] + 3 * sp], th, sp)
+        lab, bodies = _bodies(B, taken, notes, rect, sp, hf, hp)
+        for L in letters:
+            x0, y0, x1, y1 = [int(round(v)) for v in L["bbox"]]
+            sub = lab[max(0, y0 - rect[1]):max(0, y1 - rect[1]), max(0, x0 - rect[0]):max(0, x1 - rect[0])]
+            for c in bodies:
+                n = int((sub == c["k"]).sum())
+                if n and n > best.get(L["key"], (0, []))[0]:
+                    ys, xs = np.nonzero(lab == c["k"])
+                    best[L["key"]] = (n, [float(rect[0] + xs.min()), float(rect[1] + ys.min()), float(rect[0] + xs.max() + 1), float(rect[1] + ys.max() + 1)])
+    return {k: v[1] for k, v in best.items()}
+
+
+def file_letter_ink(log: Any, page: int, ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], models: Dict[str, np.ndarray],
+                    copies: Dict[str, int]) -> int:
+    """ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF), STAGED GATHER after the page loop: one `Q.DYNAMIC_LETTER_INK`
+    row per f or p letter box of the page -- the ink box of the printed mark it stands on and which of that mark's one, two or three letters it is
+    (`letters_ink`) -- or an abstention with its `why` where the score's models cannot tell. Decides nothing. Returns the number told."""
+    from . import record as R
+    from .record import ABSTAIN, Q, READERS
+    psub = R.page(int(page))
+    rows = {r.subject.to_key(): r for r in log.rows(Q.DYNAMIC_LETTER, psub, scope=R.Scope.SELF_AND_DESCENDANTS)
+            if (r.detail or {}).get("bbox_page_px") and (r.detail or {}).get("staff_spacing_px")}
+    letters = [{"key": k, "letter": str(r.detail.get("letter") or ""), "bbox": [float(v) for v in r.detail["bbox_page_px"]],
+                "score": float(r.score or 0.0), "sp": float(r.detail["staff_spacing_px"]), "unread": r.detail.get("how") == "unread"}
+               for k, r in rows.items()]
+    told = 0
+    for key, v in letters_ink(ink, letters, staves, models, copies).items():
+        sub = rows[key].subject
+        if v["slot"] is None:
+            log.abstain(sub, Q.DYNAMIC_LETTER_INK, reader=READERS.DYNAMIC_MARK, frame="page", reason=ABSTAIN.NO_READING, why=v["why"])
+            continue
+        log.observe(sub, Q.DYNAMIC_LETTER_INK, [float(t) for t in v["piece"]], reader=READERS.DYNAMIC_MARK, frame="page",
+                    slot_x_page_px=round(float(v["slot"]), 1))
+        told += 1
+    return told
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # GATHER: one row per printed mark (round 3; called from `gather.gather_page_claims` with the switch on)
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -1481,6 +1707,10 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> List[Dict[str,
         if isinstance(r.value, (list, tuple)) and len(r.value) == 4:
             cell_boxes[(r.subject.system, r.subject.staff, r.subject.cell)] = [float(v) for v in r.value]
     res = page_marks(gray < DLI.INK_BELOW, letters, texts, staves)
+    if letter_ink_enabled():                              # ROADMAP 2.757: which printed piece each letter box stands on, for the word reader's rule 5
+        pieces = letter_piece_boxes(gray < DLI.INK_BELOW, letters, staves)
+        for x in letters:
+            x["ink"] = pieces.get(x["key"])
     sys_of_key = {x["key"]: R.Subject.from_key(x["key"]).system for x in letters}
     reads = reads_of_marks(res.get("marks") or (), cell_boxes)
     from . import page_words as _page_words
