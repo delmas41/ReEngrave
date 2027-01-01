@@ -1,10 +1,11 @@
 """Slurs, ties, dynamics and words: what each belongs to."""
 from __future__ import annotations
 
-from .music import DYNAMICS
+from .music import DYNAMICS, HEAD
 
 TIES = ("clcl", "clc", "ccl")  # a tie is drawn as a closed shape with flat ends; a slur comes to points
-NEXT_STAFF = 0.65  # a dynamic this far down the gap is printed over the staff below (nothing measured at .6-.7)
+NEXT_STAFF = 0.65  # a dynamic this far down the gap is printed over the staff below
+BETWEEN = (0.5, 0.8)  # in the middle of the gap, a staff with no note there does not own it
 
 
 class Slur:
@@ -156,6 +157,19 @@ def staff_of(system, y, far):
     return k
 
 
+def _dynamic_staff(reader, grp):
+    """The staff above, unless it hangs over the one below; never a staff with no note there when the other has one."""
+    system, y = reader.system, grp[0].cy
+    lower, upper = (staff_of(system, y, far) for far in BETWEEN)
+    if lower != upper:
+        x = (grp[0].left + grp[-1].right) / 2
+        beside = {reader.head_staff(h)[0] for h in reader.glyphs
+                  if h.name in HEAD and abs((h.left + h.right) / 2 - x) < 2.5 * system.staves[0].sp}
+        if (lower in beside) != (upper in beside):
+            return lower if lower in beside else upper
+    return staff_of(system, y, NEXT_STAFF)
+
+
 def _place(reader, bars, k, x):
     """The bar and the moment under a mark: the nearest note or rest of its staff, else of any staff."""
     sp = reader.system.staves[0].sp
@@ -187,7 +201,7 @@ def read_directions(reader, bars, header):
             groups.append([g])
     for grp in groups:
         reader.used.update(map(id, grp))
-        k = staff_of(system, grp[0].cy, NEXT_STAFF)
+        k = _dynamic_staff(reader, grp)
         i, t = _place(reader, bars, k, (grp[0].left + grp[-1].right) / 2)
         below = grp[0].cy > system.staves[k].ys[2]
         bars[i].staves[k].directions.append((t, "dynamic", "".join(DYNAMICS[g.name] for g in grp), below))

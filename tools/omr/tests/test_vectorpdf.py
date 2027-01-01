@@ -147,6 +147,22 @@ class Rules(unittest.TestCase):
         self.assertEqual(marks.staff_of(system, 8, marks.NEXT_STAFF), 0)
         self.assertEqual(marks.staff_of(system, 12.5, marks.NEXT_STAFF), 1)
 
+    def test_a_dynamic_in_the_gap_is_not_given_to_a_staff_with_no_note_there(self):
+        # Mozart 40, Gory, printed page 33: a p 0.61 down the gap, a whole note under it, nothing above it.
+        above, below = [268.41, 272.66, 276.92, 281.17, 285.42], [332.56, 336.82, 341.07, 345.32, 349.58]
+        system = page.System([page.Staff(above, 0, 500), page.Staff(below, 0, 500)], [], 0)
+
+        def mark(name, x, cy):
+            return mock.Mock(**{"left": x - 2, "right": x + 2, "cy": cy}, staff=None)
+        p, head = mark("p", 365.5, 314.07), mark("head", 367, 324.08)
+        head.name = "head_whole"
+        reader = mock.Mock(system=system, glyphs=[head], head_staff=lambda h: (h.staff, 0))
+        for owner, expected in ((1, 1), (0, 0)):
+            head.staff = owner
+            self.assertEqual(marks._dynamic_staff(reader, [p]), expected)
+        reader.glyphs = []
+        self.assertEqual(marks._dynamic_staff(reader, [p]), 0)
+
 
 class Routing(unittest.TestCase):
     def _made(self, draw):

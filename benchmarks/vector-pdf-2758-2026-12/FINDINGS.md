@@ -8,8 +8,11 @@ a whole rest, a 16th rest or a tremolo slash depending on the file); `page` find
 to the stems they touch, counts beams and flags, reads pitch, places voices; `marks` binds curves, dynamics, words;
 `score` parts movements; `musicxml` writes; `route` decides. The bar sum and the other staves only check or place.
 
-CONVENTION ASSUMED: a dynamic up to 0.65 of the way down a gap belongs to the staff above, past it to the one below.
-WHAT WOULD FALSIFY IT: dynamics at 0.6-0.7 (3 of about 2,300 in three scores). NOT CONFIRMED by Sean.
+CONVENTION ASSUMED: a dynamic up to 0.65 of the way down a gap belongs to the staff above, past it to the one below; near
+the middle (0.5-0.8) never to a staff with no note there when the other has one. WHAT WOULD FALSIFY IT: a dynamic past 0.65
+printed for the staff above. NOT CONFIRMED by Sean. The second half was added after looking at the marks between 0.60 and
+0.76 in Mozart 39 (both editions) and 40: it moves 2 of 2,789 in four scores, both Mozart 40 (pages 33, 51), both to the only
+staff with a note. Tried and dropped: "the nearer note owns it", which moved 36, of which 34 sat under their own staff.
 
 ## Measured 2026-12-31 (staff-bars)
 
