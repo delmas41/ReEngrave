@@ -108,3 +108,61 @@ def test_CONTROL_p3_with_the_rule_disarmed_the_arc_is_a_plain_slur_from_the_f5s_
     _w, by = _p3_runs(monkeypatch, disarm=True)
     a = by[30]
     assert (_end(a, "left"), _end(a, "right"), a["status"], a.get("kind")) == ("glyph/3/0/1/0/11", "glyph/3/0/1/1/3", "written", "slur")
+
+
+# ── ROADMAP 2.759: rule A of 2.728 (the end under the tip) never names held ink ────────────────────────────────────────────────────────────
+
+def _rule_a_runs(monkeypatch, disarm: bool = False):
+    from tools.omr.staged import arc_whole_curve as AWC
+    monkeypatch.setenv(AWC.ENV_TIP, "1")
+    if disarm:
+        monkeypatch.setattr(AWC, "held_ink", lambda *a, **k: [])
+    return _runs(monkeypatch)
+
+
+def test_2759_rule_a_never_ends_a_curve_on_the_held_head_of_oboes_bar_293(monkeypatch):
+    from tools.omr.staged import arc_whole_curve as AWC
+    _w, _a, b, _tie, end = _rule_a_runs(monkeypatch)
+    # kept as the binder left it (refused: EXPORT writes it red), neither on the held head nor moved to its stem mate
+    assert b["status"] == "abstained" and end(b, "left") == "glyph/10/1/1/4/4" and end(b, "right") == "unread_ink_at_end"
+    assert b.get("start") is None and b.get("stop") is None and b["tip_over_note"]["refused"] == AWC.HELD_INK
+
+
+def test_2759_CONTROL_without_the_never_rule_a_writes_a_slur_onto_the_held_head(monkeypatch):
+    _w, _a, b, _tie, _end = _rule_a_runs(monkeypatch, disarm=True)
+    assert (b["status"], b.get("kind"), b.get("start"), b.get("stop")) == ("written", "slur", "glyph/10/1/1/4/4", FOUND)
+
+
+def test_2759_held_ink_speaks_for_each_of_its_two_reasons():
+    from tools.omr.staged.arc_whole_curve import held_ink
+    cols = [{"heads": [{"keys": ("g/1",)}]}, {"heads": [{"keys": ("g/mate",)}, {"keys": ("g/held",)}]}]
+    held = {"g/held": {}}
+    unread = {"right": {"unbound": "unread_ink_at_end"}}
+    assert held_ink(unread, cols, (0, 1), (0, 1), {}) == ["right"]          # the binder stopped at unread ink, held head or not
+    assert held_ink({}, cols, (0, None), (0, 1), held) == ["right"]          # the end moved into the column of a held head
+    assert held_ink({}, cols, (0, 1), (0, 1), held) == []                    # an end the binder already wrote there is not moved
+    assert held_ink({}, cols, (0, None), (0, 1), {}) == []
+
+
+def test_2759_a_rule_a_curve_the_file_cannot_hold_stays_red_on_both_notes(monkeypatch):
+    """Brahms p19 Horn (run `obs:157055`, the saved 12-31 read): rule A names G's two notes in two voices, the file refuses the slur, and the red words the refused curve had went
+    with it. The keys are that run's; the part is a stand-in (the whole-record proof is the replay in the lane's FINDINGS)."""
+    from tools.omr.staged import export as E
+    from tools.omr.staged import arc_whole_curve as AWC
+    a, b = "glyph/19/0/6/4/0", "glyph/19/0/6/5/1"
+    dets = [{"glyph": g, "category": "notehead"} for g in (a, b)]
+    monkeypatch.setattr(E, "_flatten_part", lambda part: ([{"detections": dets}], None))
+    bound = {"page_arc/obs:157055": {"start": a, "stop": b, "pieces": 1}}
+    plan = {"written": [{"row": "obs:157055", "rule": AWC.RULE_TIP}]}
+
+    def run(written, rows):
+        halves, unwritten = [], set()
+        E._mark_tip_curves_not_written([object()], rows, bound, written, halves, unwritten)
+        return halves, unwritten
+
+    halves, unwritten = run(set(), plan)
+    assert [h["det"]["glyph"] for h in halves] == [a, b] and unwritten == {("slur", "page_arc/obs:157055")}
+    E._mark_half_written_arcs(halves, unwritten, None, {})
+    assert all(d["unread_arc_words"] == [E.ARC_KIND_UNREAD_WORD] for d in dets)
+    assert run({"page_arc/obs:157055"}, plan) == ([], set())          # the never: a slur the file wrote is not marked
+    assert run(set(), {"written": [{"row": "obs:157055", "rule": "page_binding_different_pitch"}]}) == ([], set())          # nor another rule's curve: rule A off changes nothing

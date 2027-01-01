@@ -1,6 +1,6 @@
 """ROADMAP 2.726: cut the REAL staves of a judged case out of a decided log, for `tools/omr/tests/test_arc_with_its_neighbours_2_726.py`.
 
-    build_fixture.py LOGDIR OUT.json.gz [2.728 | 2.734 | 2.744]
+    build_fixture.py LOGDIR OUT.json.gz [2.728 | 2.734 | 2.744 | 2.759]
 
 LOGDIR holds `NAME.pkl.gz`: the log of a saved read as it stood when `adjudicate_page_arc_binding` was asked (GATHER rows plus every verdict decided before it).
 Each cut keeps, of the quantities that decision `wants`, the rows of the named staves and the page's strokes, claims and arc runs round them; it is refused unless the
@@ -64,12 +64,20 @@ CASES_2744 = {
 }
 
 
+#: ROADMAP 2.759 (LOGDIR's `lit69.pkl.gz`: the log of the 12-31 unset read of the full-size Litolff p7-9 after all stages). Checked with every slur rule at its
+#: default (rules of 2.726 and 2.728 C, D on), the switch unset and on -- not with every other rule off, as the cases above are.
+CASES_2759 = {
+    "flute_288_p9": ("lit69", 9, ["1/0"], [36], "OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD", "Litolff p9 Flute bar 288 (full size)", "his C6+Eb6 tied; the C is a head held back from the arcs"),
+}
+DEFAULT_ON = (N.ENV_WHOSE_NOTES, N.ENV_PAIR, N.ENV_CHANGED_SIGN, C.ENV_ONE_END, C.ENV_OUTER)
+
+
 def near(b, area, m):
     return b[0] < area[2] + m and b[2] > area[0] - m and b[1] < area[3] + m and b[3] > area[1] - m
 
 
-def cut(log, page, staves, ordinals):
-    want = set(A.REGISTRY[Q.PAGE_ARC_BINDING].wants)
+def cut(log, page, staves, ordinals, also=()):
+    want = set(A.REGISTRY[Q.PAGE_ARC_BINDING].wants) | {w for q in also for w in A.REGISTRY[q].wants}
     keys = ["staff/%d/%s" % (page, s) for s in staves]
     glyph = tuple("%d/%s/" % (page, s) for s in staves)
     mine = lambda k: k in keys or k == "document" or k.split("/", 1)[-1].startswith(glyph) or k in {"system/" + x.split("/", 1)[1].rsplit("/", 1)[0] for x in keys}          # noqa: E731
@@ -100,25 +108,26 @@ def cut(log, page, staves, ordinals):
 
 
 def seen(e):
-    return {k: v for k, v in e.items() if k in ("status", "kind", "why", "home", "start", "stop", "rule", N.STAFF_KEY, N.PAIR_KEY, N.SIGN_KEY, C.PIECES_KEY, C.TIP_KEY, C.ONE_END_KEY, C.OUTER_KEY, "kind_evidence",
+    return {k: v for k, v in e.items() if k in ("status", "kind", "why", "home", "start", "stop", "rule", N.STAFF_KEY, N.PAIR_KEY, N.SIGN_KEY, C.PIECES_KEY, C.TIP_KEY, C.ONE_END_KEY, C.OUTER_KEY, "held_ink", "kind_unread", "kind_evidence",
                                                "places_by_ink", "one_place_by_ink")}
 
 
 def main(src, dst, lane="2.726"):
     out, name0, log = {}, None, None
-    for name, (read, page, staves, ords, env, where, truth) in sorted({"2.728": CASES_2728, "2.734": CASES_2734, "2.744": CASES_2744}.get(lane, CASES).items(), key=lambda t: t[1][0]):
+    base = {e: "1" for e in DEFAULT_ON} if lane == "2.759" else {}
+    for name, (read, page, staves, ords, env, where, truth) in sorted({"2.728": CASES_2728, "2.734": CASES_2734, "2.744": CASES_2744, "2.759": CASES_2759}.get(lane, CASES).items(), key=lambda t: t[1][0]):
         if read != name0:
             gc.disable()
             log, name0 = pickle.load(gzip.open(os.path.join(src, read + ".pkl.gz"))), read
             gc.enable()
-        full = bind(log, page, {env: "1"})
+        full = bind(log, page, dict(base, **{env: "1"}))
         if staves is None:
             e = next(e for e in full if (e.get(N.STAFF_KEY) or {}).get("refused") == "only_one_end_at_the_other_staffs_notes")
             ords = [e["ordinal"]]
             staves = [x.split("/", 2)[2] for x in (e["home"], e[N.STAFF_KEY]["candidates"][0]["staff"])]
-        rows = json.loads(json.dumps(cut(log, page, staves, ords), default=lambda o: list(o) if isinstance(o, (set, tuple, frozenset)) else o.item()))
-        off_full = bind(log, page, {})
-        for envs, whole in (({}, off_full), ({env: "1"}, full)):
+        rows = json.loads(json.dumps(cut(log, page, staves, ords, also=(Q.HEAD_STEM,) if lane == "2.759" else ()), default=lambda o: list(o) if isinstance(o, (set, tuple, frozenset)) else o.item()))
+        off_full = bind(log, page, base)
+        for envs, whole in ((base, off_full), (dict(base, **{env: "1"}), full)):
             small = {e["ordinal"]: seen(e) for e in bind(load_cut(rows), page, envs)}
             for o in ords:
                 a = json.dumps([seen(e) for e in whole if e["ordinal"] == o], default=str, sort_keys=True)

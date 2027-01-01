@@ -116,6 +116,8 @@ def test_tip_unread_is_never_different(monkeypatch):
     """Litolff p1 Flutes bars 46-47: his ties; the first chord's places are unread. The first build wrote a slur over his tie here (the whole pipeline showed it, the dry run did not)."""
     e = _runs("tip_unread_pitch_p1")[9]
     assert e["status"] == "abstained" and e[W.TIP_KEY]["refused"] == W.UNREAD_PITCH
+    # ROADMAP 2.759: this curve's left end also stands at unread ink, a second never; held aside here so the control shows the first alone
+    monkeypatch.setattr(W, "held_ink", lambda *a, **k: [])
     monkeypatch.setattr(W, "one_pitch", lambda a, b: bool(({h["place"] for h in a} & {h["place"] for h in b}) - {None}))
     assert _runs("tip_unread_pitch_p1")[9]["kind"] == "slur"
 

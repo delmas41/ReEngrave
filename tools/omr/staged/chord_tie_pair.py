@@ -116,6 +116,77 @@ def enabled() -> bool:
     return one_enabled() or two_enabled()
 
 
+# ───────────────────────────── ink held back as unread (ROADMAP 2.759) ─────────────────────────────
+
+#: ROADMAP 2.759 (default OFF). Some heads are held back from the arc binder as unread ink (`ownership._found_heads_withheld_from_arcs`); the list of heads below
+#: (`_PageInk`), which every later curve rule reads, never asked. THE RULE: a curve ends only on a note that is written -- no curve rule writes a curve (or a partner
+#: tie) onto held ink, and none moves it to the note beside it: the curve is left as it stood before that rule (the binder's red where refused). The held head STAYS
+#: in the list, so a column never shrinks to its other note; what the list knows (`_PageInk.held_keys`) is asked of what each rule wrote (`HeldInk.run`), in one place.
+ENV_HELD = "OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD"
+
+HELD_KEY = "held_ink"
+HELD_WORD = "a_curve_is_never_written_on_ink_held_unread"
+
+
+def held_enabled() -> bool:
+    """`OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD` (ROADMAP 2.759), default OFF (allow-list)."""
+    return os.environ.get(ENV_HELD, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _named(e: Dict[str, Any]) -> List[str]:
+    """The notes an entry of the binding puts a curve on: its own ends, the ends it hands EVALUATE, the note a system-edge piece leaves, a partner tie's two heads."""
+    ke, mark = e.get("kind_evidence") or {}, e.get(PARTNER_KEY) or {}
+    out = [e.get("start"), e.get("stop"), e.get("edge_head"), ke.get("start"), ke.get("stop")]
+    if mark and not mark.get("fails"):
+        out += list(mark.get("start_keys") or ()) + list(mark.get("stop_keys") or ())
+    return [str(k) for k in out if k]
+
+
+def keep_off_held_ink(out: List[Dict[str, Any]], before: Sequence[Dict[str, Any]], held: Sequence[str],
+                      mates: Optional[Dict[str, Sequence[str]]] = None) -> List[int]:
+    """PURE. After one curve rule: every entry it newly put on a held note goes back to how it stood (`before`, the same entries in the same order), carrying
+    `held_ink = {refused, candidates}`. A note the entry already named is not this rule's doing and is left. NEVER the neighbour: where what it goes back to
+    is WRITTEN on the note that shares the held head's stem (`mates`, held key -> keys), the binder gave the held note's curve to the note beside it -- it is not
+    written; red (`kind_unread`, the shape the binder's own held kinds have). Returns the indexes put back."""
+    held, done = set(held), []
+    for i, (e, was) in enumerate(zip(out, before)):
+        new = sorted(held & (set(_named(e)) - set(_named(was))))
+        if not new:
+            continue
+        mark = e.get(PARTNER_KEY)
+        e.clear()
+        e.update(was)
+        e[HELD_KEY] = {"refused": HELD_WORD, "candidates": new, "margin": None}
+        beside = {m for h in new for m in (mates or {}).get(h, ())}
+        if e.get("status") == "written" and beside & {str(e.get("start")), str(e.get("stop"))}:
+            e.update(status="abstained", why=HELD_WORD, kind_unread=True)
+            for k in ("kind", "rule", "relation", "closest"):
+                e.pop(k, None)
+        if mark and not mark.get("fails") and not was.get(PARTNER_KEY):
+            e[PARTNER_KEY] = dict({k: v for k, v in mark.items() if k != "written_on"}, fails=[HELD_WORD])          # the partner tie is not filed either
+        done.append(i)
+    return done
+
+
+class HeldInk:
+    """One page's binding, guarded: `run(rule)` calls a curve rule and puts back whatever it wrote on held ink. With the switch off it only calls the rule."""
+
+    def __init__(self, ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any]):
+        self.ev, self.page, self.out, self.items, self._held, self._mates = ev, page, out, items, None, {}
+
+    def run(self, rule: Any, *args: Any) -> None:
+        if not held_enabled():
+            rule(*args)
+            return
+        before = [dict(e) for e in self.out]
+        rule(*args)
+        if any(a != b for a, b in zip(self.out, before)):
+            if self._held is None:
+                ink = _PageInk(self.ev, self.page, self.out, self.items)
+                self._held, self._mates = ink.held_keys(), ink.held_mates()
+            keep_off_held_ink(self.out, before, self._held, self._mates)
+
+
 # ───────────────────────────── the chord an end of a curve reaches (ink) ─────────────────────────────
 
 def _dist_box(x: float, y: float, b: Sequence[float]) -> float:
@@ -459,6 +530,26 @@ class _PageInk:
         if _ANA.enabled() and Q.SIGN_BEFORE_NOTE in ev._spec.wants:          # ROADMAP 2.734: the second sign reader is heard here too, read or only seen
             self.signed |= {v.subject.to_key() for v in ev.verdicts(Q.SIGN_BEFORE_NOTE, scope=Scope.SELF_AND_DESCENDANTS, subject=page) if v.outcome in (Outcome.DECIDED, Outcome.NARROWED)}
         self.staff_memo: Dict[str, Dict[str, Any]] = {}
+
+    def held_keys(self) -> set:
+        """ROADMAP 2.759: every box of a printed head held back as unread ink -- the withheld boxes and the other boxes of the same head (its claim's members)."""
+        if not self.notes:
+            return set()
+        held = set(self.OW._found_heads_withheld_from_arcs(self.ev, self.page.page))
+        return held | {k for h in held for k in self.claim_of.get(h, ())}
+
+    def held_mates(self) -> Dict[str, set]:
+        """ROADMAP 2.759: each held box -> every box of the note that shares its stem (the withheld list's own `mate`)."""
+        if not self.notes:
+            return {}
+        out: Dict[str, set] = {}
+        for h, v in self.OW._found_heads_withheld_from_arcs(self.ev, self.page.page).items():
+            m = v.get("mate") or v.get("stem_mate_step_unread")
+            if m:
+                mates = {str(m)} | set(self.claim_of.get(str(m), ()))
+                for k in (h,) + tuple(self.claim_of.get(h, ())):
+                    out.setdefault(k, set()).update(mates)
+        return out
 
     def staff_of(self, home: str) -> Dict[str, Any]:
         from . import record as R

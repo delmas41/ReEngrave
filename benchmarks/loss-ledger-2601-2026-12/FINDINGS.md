@@ -15293,3 +15293,49 @@ The words rules were read on two-to-four-page slices, so "a word known from earl
 
 **Turned on 2027-01-01** (standing rule): 2.745, 2.754. **Left off:** 2.752 (the tie above: his to rule on), 2.744, 2.751, 2.756 and the
 words reader. The combination on main (the nineteen of 12-31 with these two) has had no page read.
+## LANE 2.759: RULE A OF 2.728 NEVER ENDS A CURVE ON HELD INK (STAGED; branch `lane-2.759-arc-end-never-on-a-withheld-head`; rule A still OFF)
+
+**The cause.** The page arc pass asks two different lists "which heads may a curve end on". The binder leaves out heads held back from the arcs (`ownership._found_heads_withheld_from_arcs`, ADJUDICATE) and stops at unread ink.
+The later rules build their own list (`chord_tie_pair._PageInk`), which never asks. Rule A saw the held head as the bottom note of the column its tip stood over, and overrode the binder's `unread_ink_at_end`.
+**The process lesson.** A guard applied by hand at each head list is missing from the next list somebody writes. Ask which list a new rule reads.
+
+**The rule** (ours): a curve ends only on a note that is written. NEVER an end the binder stopped at unread ink; NEVER an end moved into the column of a held head; not moved to the note beside it. The curve stays as the binder left it (refused: red).
+A second defect found by the replay: a curve rule A named that the file cannot hold (Brahms p19 Horn, the two notes in two voices) lost the red words it had. EXPORT now says `arc: tie or slur unread` on both notes (rule-A curves only).
+
+**The 2603r7 control's `OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE=0` is the same cause**: with the guard disarmed, rule D reads the same unfiltered list and writes the tie onto the held head `3/0/1/0/12`.
+**NOT fixed, because it changes behaviour with rule A off:** rules C, D and 2.697 (all ON) read that list too. On today's main rule D writes a tie onto a held head on full-size p9 (Flute bar 288, `9/1/0/0/14`); his bar prints the chord tied and the scorer lists nothing wrong there. (Taken up in round 2, below.)
+
+**The failing case's fixtures are from the POCKET scan** (imslp984073: staff space 16 px at 600 dpi, `carried_from` in his bar truth names the same box), not the full-size imslp575951. On the full-size print bars 292-294 Oboes are F5+G5 seconds with two ties each (crop `out/print/arc-ends-1231/`);
+his bars say `F5+G5/2~`. So the held head is a real note, every curve there is a tie, and "slur onto it" was wrong. On the full-size read no rule-A curve there changes.
+
+**Replay** (saved gathers, no page read: 12-31 unset records, 12-30 all-on records for Brahms p8 and p25; rule A on against off, all else main's defaults; `library/_manager-reads-1231/l2759/`). Answered pages: **judged right->wrong 0, right->gone 0, red lost 0.**
+Litolff: 7 slurs come right (p1 1, p3 4, p8 1, p9 1) and 1 invented slur goes (p2). Brahms: no slur comes right; 1 invented blue curve goes (p1). The never refuses 5 curves, all Brahms, all at unread page ink (p1 1, p4/5 slice 1, p8 1, p19 2); without it no right slur more is written.
+Tests with rule A at 1 and at 0: 86 arc, slur, tie and curve files 1,166 passed; flag, registry, reach, inventory, claim, flow-map, docindex 1,051 passed, 8 skipped. `staged.check` 254 both ways.
+Not done: no page read, no gather, whole fast tier not run, changed curves on unanswered pages not looked at on the print.
+
+### LANE 2.759 round 2: the guard at the shared list (2027-01-01, `OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD`, built OFF)
+
+Cause: one list of heads (`chord_tie_pair._PageInk`) serves the later curve rules and never asked which heads are held back. It now knows
+(`held_keys`, `held_mates`), and `ownership.adjudicate_page_arc_binding` runs every later curve rule through one guard (`chord_tie_pair.HeldInk`).
+A curve or partner tie a rule newly puts on a held head goes back to how it stood before that rule. The held head stays in the list, so no column
+shrinks and nothing moves to the note beside it. Where what it would go back to is already written on the held head's stem mate (the binder did
+that before any rule), it is not written: red. Lesson: a hold applied by hand in one reader does not reach a second list of the same things.
+
+Replay (saved records, rule A ON in both arms, switch on against unset). Of the 14 answered pages only Litolff p9 has a run naming a held head
+(the other slices hold none, or no run names it: checked in each slice's runs, so they cannot change). Unset is byte-identical to the branch tip
+on lit69 (Litolff) and bra78 (Brahms). Switch on, Litolff p7-9: judged right->wrong 0, right->gone 0, unwritten->wrong 0; no scored item moves.
+
+Flute bar 288 (his `C6+Eb6/2~`). The Eb6 is the held head (the note on its stem has no read place). Before: both ties written; the Eb6 tie
+came from rule D on the curve, blue. After: both ties still written -- the Eb6 tie now comes from the held-chord rule (2.694, the other note of a
+held chord on one stem), blue; the curve itself is written red dashed ("tie or slur unread") from the C6 side to bar 289. So one red curve is
+added beside a tie that is kept. Not the guard's: the held-chord rule writes a tie onto this head from the stem and the other tie, not from a curve.
+Without the neighbour step the guard restored the binder's own slur, C6 to Eb6, written plain -- wrong; that is why it is red.
+What would remove the red curve: releasing the held head to the curve reader where the curve's own ink names it (not built).
+
+Costs and limits: the binder's own writes are not re-examined (only curves a later rule tried to put on a held head). On the old pocket-size
+fixture `p3` (kept, unchanged) the switch takes the 2.697 tie on the held G5 (`test_p3_oboes_bar_49_..._2697` fails with the switch on, passes
+unset). The rule-A control `test_2759_CONTROL_without_the_never_...` also fails with the switch on, because this guard catches the same slur.
+Full-size guard test: `tools/omr/tests/test_arc_held_ink_2759.py` (fixture cut by `build_fixture.py ... 2.759`).
+Tests, switch on and unset: 87 arc/slur/tie test files 1,170 passed each; flag/registry/reach/claim/flow_map/docindex set 1,051 passed, 8 skipped
+(the switch-on run first failed the stale `data-flow.md` page, rebuilt, that file re-run on: 16 passed); `staged.check` 254 open each. Run apart,
+`test_withheld_head_stays_unread_ink_2603r7.py` with the new file: unset 13 passed, switch on the two expected failures above. Whole fast tier not run.

@@ -299,6 +299,11 @@ order: pieces into whole curves, the end under the tip, two slurs never share
 only one end, the same outer note is a tie. Its declared inputs gain
 `note_mark` (GATHER's staccato ink), read only with the tip switch on.
 
+2027-01-01, ROADMAP 2.759 (built OFF, `OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD`):
+no decision added or moved. `page_arc_binding` runs each later curve rule
+through one guard that puts back a run the rule wrote onto a head held back as
+unread ink.
+
 2026-12-29, ROADMAP 2.734 (built OFF, one switch, `arc_named_after`): no
 decision added or moved. `page_arc_binding` declares two more inputs, both
 decided before it: `sign_before_note` (the second sign reader) and
