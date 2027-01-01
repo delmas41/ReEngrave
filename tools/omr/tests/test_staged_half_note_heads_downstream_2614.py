@@ -261,8 +261,9 @@ def test_c_a_tie_carries_the_guess_with_the_alteration_along_the_chain(on):
     assert counters.get("tie_carried_a_guessed_alteration") == 2
 
 
-def test_c_the_control_fails_with_the_switch_off(off):
+def test_c_the_control_fails_with_the_switch_off(off, monkeypatch):
     """switch off (main today, 2.252's carry): the alteration is carried and the guess is not -- bar 51 is written B#2 PLAIN (his B2)"""
+    monkeypatch.setenv("OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT", "0")   # ON by default since 2027-01-01; it carries the guess on its own
     d50, d51, _ = _carry()
     assert d51["pitch"] == "B#2" and not d51.get("guess")
     assert "tie_carries_a_guessed_alteration" not in _rules(d50)

@@ -1,5 +1,5 @@
-"""ROADMAP 2.751 -- the sign level with one note of a chord is that note's sign (STAGED ADJUDICATE; switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built
-OFF: nothing is filed). The rule, its nevers and its numbers are `sign_at_notes_height`'s docstring; this module reads the record's rows
+"""ROADMAP 2.751 -- the sign level with one note of a chord is that note's sign (STAGED ADJUDICATE; switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, default ON
+2027-01-01; nothing is filed switched off). The rule, its nevers and its numbers are `sign_at_notes_height`'s docstring; this module reads the record's rows
 into the pure `sign_at_notes_height.read_notes` and files one verdict per chord note.
 
 WHY HERE: where uprights fit is measured at GATHER (the only stage that holds the ink); the note's final line or space (`Q.NOTEHEAD_POSITION`,

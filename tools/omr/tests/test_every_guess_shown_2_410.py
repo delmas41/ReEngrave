@@ -28,6 +28,7 @@ def _g(rule, quantity="duration"):
 def _patch(monkeypatch, answers):
     for n in _NAMES:
         monkeypatch.setattr(export, n, lambda rec, sub, _n=n: answers.get(_n))
+    monkeypatch.setattr(export, "_doubts_another_part_answers", lambda rec, sub: ())   # 2.762 reads the record; these are stubs, rec is None
 
 
 def test_unset_is_on_and_zero_is_off(monkeypatch):

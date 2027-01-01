@@ -67,7 +67,7 @@ class TestTheGuessCrossesTheTie(unittest.TestCase):
         self.assertEqual(heads[START]["guess"], FIX["first"]["guess"])            # the first note is not touched
 
     def test_off_the_carry_is_as_before(self):
-        for sw in ("", "0", "false", "no", "off"):
+        for sw in ("0", "false", "no", "off"):
             heads, spans, counters = _run(sw)
             self.assertEqual((heads[STOP]["pitch"], len(spans)), ("B2", 1), sw)   # the carry itself is 2.252's
             self.assertNotIn("guess", heads[STOP], sw)
