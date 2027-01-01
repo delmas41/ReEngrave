@@ -332,9 +332,11 @@ class TestTheDocumentationClaim(unittest.TestCase):
         # ROADMAP 2.669 rule 2 and 2.690 rules 1-3 (landed ON 2026-12-27, landing run 11) add four NARROWING writers: each leaves the note
         # open between two spellings of what it SOUNDS (INFER chooses, blue); 2.669's sets `printed` False and 2.690's carry the boxed sign's own
         # verdict's `printed`, so the routing above still holds.
+        # ROADMAP 2.751 (built OFF) adds one more NARROWING writer, the sign level with a chord note; INFER chooses, blue.
         self.assertEqual(writers,
                          ["apply_printed_accidental", "apply_sign_read_before_its_note", "narrow_by_another_staffs_sign",
-                          "narrow_flat_bowl_too_tall", "narrow_sharp_uprights_too_short", "narrow_sign_two_readings", "respell_accidental"])
+                          "narrow_flat_bowl_too_tall", "narrow_sharp_uprights_too_short", "narrow_sign_at_notes_height", "narrow_sign_two_readings",
+                          "respell_accidental"])
 
 
 if __name__ == "__main__":
