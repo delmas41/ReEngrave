@@ -154,7 +154,12 @@ class TestAnotherPartPrintsTheSign(unittest.TestCase):
 
     def test_never_from_a_partner_whose_own_sign_is_guessed(self):
         """Litolff p5 Oboe bar 170: the only partner is the bassoon's A, whose flat is itself a blue guess (he reads A natural there)."""
-        self.assertNotIn("glyph/5/1/1/12/2", plan("lit_p5_partner_guessed", 5, 1))
+        def as_evaluate_sees_it(log):        # the saved record holds INFER's later choice; at EVALUATE the oboe's sign is still open
+            v = log.v[(Q.ACCIDENTAL, "glyph/5/1/1/12/2")]
+            v.outcome, v.value, v.candidates = Outcome.NARROWED, None, tuple(types.SimpleNamespace(value=c) for c in ("b", "natural"))
+        self.assertNotIn("glyph/5/1/1/12/2", plan("lit_p5_partner_guessed", 5, 1, edit=as_evaluate_sees_it))
+        with mock.patch.object(S, "sign_is_guessed", lambda *_a: False):                 # the check that keeps it out can fail
+            self.assertIn("glyph/5/1/1/12/2", plan("lit_p5_partner_guessed", 5, 1, edit=as_evaluate_sees_it))
 
     def test_must_stay_blue_brahms_cello_we_wrote_a_flat(self):
         self.assertNotIn("glyph/1/0/12/1/5", plan("bra_p1_cello", 1, 0))
