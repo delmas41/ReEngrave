@@ -2865,6 +2865,32 @@ def narrow_by_another_staffs_sign(log: Log, subject: Subject, columns: Verdict) 
     return out
 
 
+@rule(consequence=Consequence.CONFIRM_SIGN_BY_ANOTHER_PART,
+      cause=Q.ONSET_COLUMN, effect=Q.SIGN_PRINTED_BY_ANOTHER_PART, scope=Kind.SYSTEM,
+      bound="Files, on a note with a sign on it, that another staff plainly prints that sign on the same sounding note at the same beat, before "
+            "1900 only. Never moves, adds, re-spells or re-pitches a note, never a note with no sign on it or carried to it, never where two "
+            "notes of that letter at the beat disagree, never a staff whose part's transposition is not known.")
+def confirm_sign_by_another_part(log: Log, subject: Subject, columns: Verdict) -> List[Verdict]:
+    """ROADMAP 2.762 rule A (switch `OMR_SIGN_FROM_ANOTHER_PART`, built OFF: returns [] switched off). Sean 2027-01-01, on Probe EM's first idea:
+    "the first one could be turned on for music before 1900". It FOLLOWS (a ruled convention and a partner's decided sign), so EVALUATE; its
+    cause is the system's onset columns and it runs after every sign's rule, so every staff's sign, carry and pitch is on the record. The
+    plan, its nevers and the ink/box of every value: `sign_from_another_part`. EXPORT checks that the partner is itself written black."""
+    from . import sign_from_another_part as _SA
+    if not _SA.enabled():
+        return []
+    out: List[Verdict] = []
+    for key, got in sorted(_SA.system_plan(log, subject).items()):
+        note = Subject.from_key(key)
+        if log.verdict(Q.SIGN_PRINTED_BY_ANOTHER_PART, note) is not None:
+            continue                                    # a bounded second pass files no second copy
+        basis = tuple(dict.fromkeys(x for x in got["basis"] if x))
+        out.append(log.record(Verdict(
+            id=log._next_id("vrd"), subject=note, quantity=Q.SIGN_PRINTED_BY_ANOTHER_PART, outcome=Outcome.DECIDED,
+            value=got["alteration"], decider=_SA.DECIDER, reason=got["reason"], considered=basis, basis=basis,
+            detail={k: got[k] for k in ("source", "partners", "same_octave", "old_music")})))
+    return out
+
+
 def _sign_before_note_also_reads(log: Log, subject: Subject, sign: Verdict) -> List[str]:
     """What `apply_sign_read_before_its_note` reads besides its cause: the note's staff's clef, and the heads of its bar whose letter INFER
     wrote (`_apply_printed_also_reads`, for its reason)."""

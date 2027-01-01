@@ -57,6 +57,8 @@ class TestTheExecutionOrderIsDeclared(unittest.TestCase):
             "narrow_sign_at_notes_height",
             # ROADMAP 2.669 rule 2 (OMR_OTHER_STAFF_SIGN, built OFF): another staff's sign narrows a note only after every sign of its own is applied
             "narrow_by_another_staffs_sign",
+            # ROADMAP 2.762 (OMR_SIGN_FROM_ANOTHER_PART, built OFF): the sign another part prints is judged once every note's own sign is applied
+            "confirm_sign_by_another_part",
             # ROADMAP 2.344 r2: an arc waiting for what its two notes sound is settled once every note's pitch and alteration are filed
             "settle_page_arc_by_sounding", "settle_arc_by_sounding",
             # ROADMAP 2.78: a stem's value reaches its heads' durations BEFORE

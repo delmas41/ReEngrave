@@ -1184,6 +1184,11 @@ class Q(_Vocab):
     #: never DECIDED (the cut-offs were tuned on two plates, [4.7]). EVALUATE opens the note's spelling (`consequences.narrow_sign_at_notes_height`).
     #: Filed by `adjudicators.sign_at_notes_height.adjudicate_sign_at_notes_height`.
     SIGN_AT_NOTES_HEIGHT = "sign_at_notes_height"
+    #: ROADMAP 2.762 (switch `OMR_SIGN_FROM_ANOTHER_PART`, built OFF: nothing filed): another instrument prints clearly, at the same beat and on
+    #: the same sounding note, the sign standing on this note. Subject: the note. DECIDED (value: the written sign `#`, `b` or `natural`;
+    #: detail: the partners). Filed by `consequences.confirm_sign_by_another_part`; read only by EXPORT, which drops a "which sign is it" doubt
+    #: where the note's written sign is that value and a named partner is itself written black. Moves no pitch.
+    SIGN_PRINTED_BY_ANOTHER_PART = "sign_printed_by_another_part"
 
     #: ⚠️ RETIRED READER, KEPT DECLARED (ROADMAP 2.332: no code files or reads it; a record gathered with the old flag on still reloads).
     #: ROADMAP 2.260e M6a (flag `OMR_PAGE_HEADS`, default OFF; `page_heads.file_page_heads`): ONE ROW PER HEAD of the PAGE, notehead boxes of every cell folded to one
@@ -2644,6 +2649,7 @@ CLAIMS: "dict[str, str]" = {
     "SIGN_BY_ITS_INK": CLAIM.INTERPRETATION,
     "SIGN_BEFORE_NOTE": CLAIM.INTERPRETATION,
     "SIGN_AT_NOTES_HEIGHT": CLAIM.INTERPRETATION,        # ROADMAP 2.751
+    "SIGN_PRINTED_BY_ANOTHER_PART": CLAIM.INTERPRETATION,  # ROADMAP 2.762
     #: ROADMAP 2.306: which page stroke a head's stem is (engraving side) -- a reading of geometry; the value is decided later.
     "PAGE_STEM": CLAIM.MEASUREMENT,
     "PAGE_HEAD": CLAIM.MEASUREMENT,
