@@ -117,6 +117,28 @@ def test_one_f_a_barline_cuts_is_one_mark():
     assert [m["text"] for m in (ctl[0] if isinstance(ctl, tuple) else ctl)] == ["ff"]
 
 
+def test_a_word_and_a_dynamic_are_divided_by_their_ink(monkeypatch):
+    """Brahms p19: the reader's "mf" is the u of "piu" and an f. The word's right edge is still the word reader's box; which side each letter is on
+    is its own printed piece."""
+    from tools.omr.staged import page_words as PW
+    c, ink, staves, _m, _n = _case("bra_piu_mf")
+    monkeypatch.setattr(DM, "page_sizes", lambda *a: c["sizes"])
+    pieces = DM.letter_piece_boxes(ink, c["letters"], staves)
+    ox, oy = c["offset"]
+    letters = [dict(key=L["key"], bbox=[L["bbox"][0] + ox, L["bbox"][1] + oy, L["bbox"][2] + ox, L["bbox"][3] + oy],
+                    ink=[pieces[L["key"]][0] + ox, pieces[L["key"]][1] + oy, pieces[L["key"]][2] + ox, pieces[L["key"]][3] + oy]) for L in c["letters"]]
+    mark = dict(kind="dynamic", spelling="mf", level="read", bbox=[2062.0, 4485.0, 2168.0, 4557.0],
+                letters=["glyph/19/1/1/2/1", "glyph/19/1/1/2/13", "glyph/19/1/2/2/0"])
+    piu = [dict(bbox=[1982.0, 4488.0, 2102.0, 4551.0], text="pi\u00f9")]
+    monkeypatch.setenv(PW.ENV_GIVES_BACK, "1")
+    monkeypatch.setenv(DM.LETTER_INK_SWITCH, "1")
+    got = PW.the_words_letters([dict(mark)], letters, piu)
+    assert [(r["spelling"], r["letters"]) for r in got if r["kind"] == "dynamic"] == [("f", ["glyph/19/1/1/2/1", "glyph/19/1/2/2/0"])]
+    assert [r["letters"] for r in got if r["kind"] == "word"] == [["glyph/19/1/1/2/13"]]
+    got = PW.the_words_letters([dict(mark)], [{k: v for k, v in L.items() if k != "ink"} for L in letters], piu)
+    assert [r.get("spelling") for r in got if r["kind"] == "dynamic"] == ["mf"]                  # the control: no ink told, nothing is divided
+
+
 @pytest.mark.parametrize("raw,on", [("", False), ("0", False), ("off", False), ("maybe", False), ("1", True), ("true", True), ("on", True)])
 def test_the_switch_is_off_unless_turned_on(monkeypatch, raw, on):
     monkeypatch.setenv(DM.LETTER_INK_SWITCH, raw)

@@ -223,6 +223,7 @@ PIU = [dict(bbox=[1982.0, 4488.0, 2102.0, 4551.0], text="più")]
 
 def test_the_m_that_was_the_u_of_piu_goes_back_to_the_word(monkeypatch):
     monkeypatch.setenv(PW.ENV_GIVES_BACK, "1")
+    monkeypatch.delenv("OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK", raising=False)   # 2.756's box division; the ink's is test_letters_by_ink_2757
     got = PW.the_words_letters([dict(MF)], LETTERS, PIU)
     dyn = [r for r in got if r["kind"] == "dynamic"]
     assert [(r["spelling"], r["letters"]) for r in dyn] == [("f", ["glyph/19/1/1/2/1", "glyph/19/1/2/2/0"])]
