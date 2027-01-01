@@ -74,6 +74,11 @@ import os
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 ENV = "OMR_CHORD_TWO_TIES_READ_AS_A_PAIR"
+#: ROADMAP 2.763's switch (default ON 2027-01-01): rule ONE asks again where a hairline hid a chord's stem, and then only with the curve's ink seen
+SLIVER_ENV = "OMR_CHORD_TIE_WHERE_A_HAIRLINE_HID_THE_STEM_AND_THE_CURVE_IS_IN_THE_INK"
+#: how far beyond its two heads a tie's ink is looked for, and how much nearer the heads its two tips stand than its middle (staff spaces)
+CURVE_DEPTH_SPACES = 4.0
+CURVE_BOW_SPACES = 0.25
 
 #: the rule names an entry carries, and the words EXPORT writes with the blue tie
 RULE_ONE = "chord_one_tied_note_ties_its_partner"
@@ -185,6 +190,91 @@ class HeldInk:
                 ink = _PageInk(self.ev, self.page, self.out, self.items)
                 self._held, self._mates = ink.held_keys(), ink.held_mates()
             keep_off_held_ink(self.out, before, self._held, self._mates)
+
+
+# ───────────────────────────── ROADMAP 2.763: a hairline inside a chord is no stem, and the partner's curve is in the ink ─────────────────────
+
+def sliver_enabled() -> bool:
+    """`OMR_CHORD_TIE_WHERE_A_HAIRLINE_HID_THE_STEM_AND_THE_CURVE_IS_IN_THE_INK` (ROADMAP 2.763), ON by default since 2027-01-01; 0, false, no or off turn it OFF."""
+    return os.environ.get(SLIVER_ENV, "").strip().lower() not in _OFF
+
+
+def stemmed_notes(notes: Dict[str, Any], sp: float) -> Dict[str, str]:
+    """PURE. `{glyph key: note id}` read again from the page's note ink (`arc_open_end.notes_of_page`), keeping only stems that STAND OUT: a
+    stem is a line that goes past the heads it touches by at least one staff space, above the highest or below the lowest. A hairline lying inside
+    the heads of a chord (the side of a hollow head, a crumb of a ledger line) is no second stem, and must not make a one-stem chord look like
+    two. Heads' extents are their own ink's (the strokes they own); a stem on a head with no ink of its own is kept (nothing to say)."""
+    strokes, owner = notes.get("strokes") or {}, notes.get("owner") or {}
+    extent: Dict[int, List[float]] = {}
+    for o, who in owner.items():
+        b = strokes[o]["box"] if o in strokes and strokes[o].get("kind") != "vertical" else None
+        if b is None:
+            continue
+        for i in who:
+            e = extent.setdefault(int(i), [b[1], b[3]])
+            e[0], e[1] = min(e[0], b[1]), max(e[1], b[3])
+    note_of_head: Dict[int, str] = {}
+    for sid, hl in (notes.get("stem_heads") or {}).items():
+        pieces = [strokes[o]["box"] for o, s_ in (notes.get("stem_of") or {}).items() if s_ == sid and o in strokes]
+        ys = [extent[i] for i in hl if i in extent]
+        if not hl or not pieces:
+            continue
+        if ys and max(min(y[0] for y in ys) - min(b[1] for b in pieces), max(b[3] for b in pieces) - max(y[1] for y in ys)) < sp:
+            continue          # a hairline inside the heads
+        nid = "stem:%d" % sid
+        for i in hl:
+            if note_of_head.setdefault(i, nid) != nid:
+                note_of_head[i] = "head:%d" % i          # a head on two stems stays its own note, as before
+    out: Dict[str, str] = {}
+    for i, h in enumerate(notes.get("heads") or ()):
+        for k in (h.get("members") or ()):
+            out[str(k)] = note_of_head.get(i, "head:%d" % i)
+    return out
+
+
+def curve_in_ink(first: Dict[str, Any], second: Dict[str, Any], below: bool, strokes: Dict[int, Dict[str, Any]], taken: Sequence[int],
+                 sp: float) -> Optional[Dict[str, Any]]:
+    """PURE. Is the curve of the partner tie there in the page's ink, whether or not any reader traced it as a curve? `first` / `second`: the two
+    partner heads (printed heads with ink extents). On the far side of them (under for the lower note, over for the upper), pieces of ink that are
+    no head's and no stem's: a climbing tip (a curve or blob piece, never a flat stroke: a ledger stub is flat) beside the first head and another
+    beside the second, each nearer the heads than the middle of the line between them, and the pieces inking at least half of the way
+    (`arcs_system.MIN_COVER`, the arc follower's own share). `None` where any of it is missing -- then no tie is written."""
+    from .arcs_system import MIN_COVER
+    x_lo, x_hi = first["cx"], second["cx"]
+    sgn = 1.0 if below else -1.0
+    head_y = max(first["cy"] * sgn, second["cy"] * sgn)
+    taken = set(taken)
+    pieces = []
+    for o, s in strokes.items():
+        if o in taken or s.get("kind") not in ("horizontal", "curve", "blob"):
+            continue
+        b = s["box"]
+        cx, depth = (b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0 * sgn - head_y
+        if first["x0"] <= cx <= second["x1"] and 0.5 * sp <= depth <= CURVE_DEPTH_SPACES * sp:
+            pieces.append((b, depth, s.get("kind"), o))
+    pieces.sort(key=lambda p: p[0][0])
+    tips = [p for p in pieces if p[2] != "horizontal"]
+    left = [p for p in tips if p[0][0] <= first["x1"] + sp]
+    right = [p for p in tips if p[0][2] >= second["x0"] - sp]
+    if not left or not right:
+        return None
+    a, z = min(left, key=lambda p: p[0][0]), max(right, key=lambda p: p[0][2])
+    mid_x0, mid_x1 = x_lo + 0.25 * (x_hi - x_lo), x_hi - 0.25 * (x_hi - x_lo)
+    chain = [p for p in pieces if a[0][0] <= p[0][0] and p[0][2] <= z[0][2]]
+    middle = [p for p in chain if mid_x0 <= (p[0][0] + p[0][2]) / 2.0 <= mid_x1]
+    if not middle:
+        return None
+    deep = max(p[1] for p in middle)
+    if deep - a[1] < CURVE_BOW_SPACES * sp or deep - z[1] < CURVE_BOW_SPACES * sp:
+        return None          # a straight line (a beam, a hairpin's side, a staff-line crumb) is no curve
+    covered, edge = 0.0, x_lo
+    for b, _d, _k, _o in chain:
+        covered += max(0.0, min(b[2], x_hi) - max(b[0], edge))
+        edge = max(edge, min(b[2], x_hi))
+    if covered / max(x_hi - x_lo, 1.0) < MIN_COVER:
+        return None
+    return {"side": "below" if below else "above", "strokes": [int(p[3]) for p in chain], "cover": round(covered / max(x_hi - x_lo, 1.0), 2),
+            "bow_spaces": round(min(deep - a[1], deep - z[1]) / sp, 2)}
 
 
 # ───────────────────────────── the chord an end of a curve reaches (ink) ─────────────────────────────
@@ -763,6 +853,32 @@ def _read_pairs(I: _PageInk, curves: List[Dict[str, Any]]) -> None:
                 t["status"], t["kind"], t["start"], t["stop"] = PB.WRITTEN, "tie", e["start"], e["stop"]
 
 
+def _ask_past_hairlines(I: _PageInk, e: Dict[str, Any], home: str, own: Sequence[int], S: Dict[str, Any], was: Dict[str, Any],
+                        curves: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """ROADMAP 2.763 (STAGED ADJUDICATE; `sliver_enabled`). Rule ONE found no stem at a chord: ask again with hairlines inside the heads set
+    aside (`stemmed_notes`) -- and where that reads the two chords, take it ONLY if the other note's curve is there in the ink
+    (`curve_in_ink`). Else the first answer stands, unchanged. It can only add a partner, never take one away."""
+    sp = max((c["sp"] for c in curves if c["home"] == home), default=0.0)
+    if sp <= 0:
+        return was
+    note_of, I.note_of = I.note_of, stemmed_notes(I.notes, sp)
+    try:
+        heads = I.heads(home, own)
+    finally:
+        I.note_of = note_of
+    res = partner_reading(str(e["start"]), str(e["stop"]), heads, S["rests"], sorted(I.signed), share=I.consts["share"])
+    if not res.get("ok"):
+        return was
+    first = next(h for h in heads if set(res["start_keys"]) <= set(h["keys"]))
+    second = next(h for h in heads if set(res["stop_keys"]) <= set(h["keys"]))
+    tied = next(h for h in heads if str(e["start"]) in h["keys"])
+    taken = {o for c in curves for o in c["own"]} | {int(o) for o in (I.notes.get("owner") or {})} | set(I.notes.get("stem_of") or {})
+    seen = curve_in_ink(first, second, first["cy"] > tied["cy"], I.strokes, taken, sp)
+    if seen is None:
+        return was
+    return dict(res, curve_in_ink=seen)
+
+
 def _read_partners(I: _PageInk, curves: List[Dict[str, Any]]) -> None:
     """RULE ONE over one page: for every PLAIN tie the binding wrote (never one only guessed, rule TWO's included), `partner_reading` over its
     staff's printed heads. Where the partner tie follows:
@@ -787,6 +903,8 @@ def _read_partners(I: _PageInk, curves: List[Dict[str, Any]]) -> None:
         S = I.staff_of(home)
         res = partner_reading(str(e["start"]), str(e["stop"]), I.heads(home, own_of.get(id(e), ())), S["rests"], sorted(I.signed),
                               share=I.consts["share"])
+        if sliver_enabled() and any(str(f).endswith("stem_not_read_by_ink") for f in res.get("fails") or ()):
+            res = _ask_past_hairlines(I, e, home, own_of.get(id(e), ()), S, res, curves)          # ROADMAP 2.763
         fails = list(res.get("fails") or ())
         mark: Dict[str, Any] = {k: v for k, v in res.items() if k not in ("ok", "fails")}
         convert = None

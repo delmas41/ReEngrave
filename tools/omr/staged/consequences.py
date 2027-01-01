@@ -297,7 +297,7 @@ def _far_chord_walk_pitch(log: Log, row: Any, far: Any, clef_kind: str, clef_bas
 
 
 def _same_print_pitch(log: Log, row: Any, far: Any, clef_kind: str, clef_basis: Tuple[str, ...]) -> Optional[Verdict]:
-    """ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; the NARROWED place is filed only with it on). A far head the notes printed
+    """ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, default ON 2027-01-01; the NARROWED place is filed only with it on). A far head the notes printed
     like it put at another place (`adjudicate_notehead_position`, reason `same_print_contests`): its pitch is NARROWED between theirs and its
     own, and INFER (`same_print_same_place`) chooses. It never FOLLOWS, so nothing is decided here. None for every other head."""
     from ..pitch_resolver import _pitch_from_position as _pfp
@@ -2288,7 +2288,7 @@ SAME_PRINT_INFER_DECIDER_NAME = "infer:same_print_same_place"          # ROADMAP
 def _carry_pitched(log: Log, subject: Subject) -> List[str]:
     """ROADMAP 2.374 r3 (flag `OMR_UNREAD_CARRY_ACCIDENTAL`, default ON since 2026-12-01): the ids of the pitches INFER wrote after an unread clef under `subject`,
     declared so `evaluate.run_over` brings the two accidental rules back over them. Empty with the flag off (nothing is declared, nothing re-fires).
-    ROADMAP 2.752: and the pitches INFER chose for a note printed like its neighbours (`OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; no such verdict
+    ROADMAP 2.752: and the pitches INFER chose for a note printed like its neighbours (`OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, default ON 2027-01-01; no such verdict
     without it). Its pitch was open when the sign rules first ran, so the sign printed before the note was applied to nothing (Litolff p7 Violin II 224:
     a natural A written A flat; Brahms p13: a printed flat lost)."""
     from . import clef_pagewide as _CP

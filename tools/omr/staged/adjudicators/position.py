@@ -40,7 +40,7 @@ OWN_INK_FIRST_LEDGER = "off_staff_by_the_notes_own_ink"
     # whether each is a head at all and the place the readers give it (read only with the switch on)
     wants=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK, Q.FAR_CHORD_STEM_WALK, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
            Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK,
-           # ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF): the notes of this staff printed like it, and whose note each box is
+           # ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, default ON 2027-01-01): the notes of this staff printed like it, and whose note each box is
            # (both read only with the switch on)
            Q.SAME_PRINT, Q.GLYPH_OWNER),
     # ROADMAP 2.635 (A): a head the box put in the first space whose own ink puts it on ledger 1 is in the domain by its fact row (filed

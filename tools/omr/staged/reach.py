@@ -400,7 +400,7 @@ STAGE_OF_FILE = {
     # ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, ON since landing run 11, 2026-12-27): files `Q.FAR_CHORD_STEM_WALK` from its hook line in `gather.gather()` (after the
     # page-wide pass); its `rule` is a pure function ADJUDICATE's `adjudicate_notehead_position` calls.
     "far_chord_stem_walk.py": "GATHER",
-    # ROADMAP 2.752 (switch OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS, built OFF): files `Q.SAME_PRINT` from its hook line in `gather.gather()` (after the
+    # ROADMAP 2.752 (switch OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS, default ON 2027-01-01): files `Q.SAME_PRINT` from its hook line in `gather.gather()` (after the
     # page-wide pass); its `rule` is a pure function ADJUDICATE's `adjudicate_notehead_position` calls.
     "same_print.py": "GATHER",
     # ROADMAP 2.669 rules 1 and 2 (switches OMR_SIGNED_SPELLING_FIRST, OMR_OTHER_STAFF_SIGN, ON since landing run 11, 2026-12-27): read the record for EVALUATE

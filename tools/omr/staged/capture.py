@@ -377,7 +377,7 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         None),
     "SAME_PRINT": (
         DERIVED_FIT,
-        "ROADMAP 2.752 (switch OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS, built OFF): the notes of the same staff printed like this head beyond the staff, "
+        "ROADMAP 2.752 (switch OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS, default ON 2027-01-01): the notes of the same staff printed like this head beyond the staff, "
         "each with how alike the two are (the share of both prints' ink that lies on the other's) -- the likeness is on the row, per note; one "
         "score over them would be a second opinion of the same numbers. Consumed by `adjudicate_notehead_position`.",
         None),

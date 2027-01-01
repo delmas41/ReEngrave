@@ -1,5 +1,5 @@
 """ROADMAP 2.752 -- A NOTE BEYOND THE STAFF PRINTED EXACTLY LIKE ITS NEIGHBOURS TAKES THEIR LINE OR SPACE, IN BLUE (switch
-`OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; Sean 2026-12-30, on Litolff Violin II bar 224: *"That is what blue is for - a good guess.
+`OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, default ON 2027-01-01; Sean 2026-12-30, on Litolff Violin II bar 224: *"That is what blue is for - a good guess.
 Do it"*). STAGED.
 
 THE RULE, as a musician would say it: the same print on the same staff is the same line or space. Where the ledger lines of a note beyond the
@@ -44,8 +44,9 @@ ENV = "OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS"
 
 
 def enabled() -> bool:
-    """`OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, default OFF (built 2026-12-30): only 1, true, yes or on turn it ON; off, no row is filed and nothing reads it."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, ON by default since 2027-01-01 (Sean: "Fix the tie first"; his standing rule of 2026-12-31); 0, false, no or off
+    turn it OFF, and then no row is filed and nothing reads it."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 # ---------------------------------------------------------------- the numbers beside the rule
@@ -200,7 +201,7 @@ def read_page(ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], h
 
 
 def gather_same_print(log: Any, page: int, rgb: Any, staves: Dict[Tuple[int, int], Sequence[float]], *, progress: bool = False) -> Dict[str, int]:
-    """ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; the caller gates). STAGED GATHER, decides nothing: `Q.SAME_PRINT` on
+    """ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, default ON 2027-01-01; the caller gates). STAGED GATHER, decides nothing: `Q.SAME_PRINT` on
     each notehead box beyond its staff -- value: how many other boxes of the staff are printed like it (`LIKE_MIN`); an abstention where the
     staff's line could not be read there. Read only by `adjudicators.position.adjudicate_notehead_position`."""
     from . import record as R

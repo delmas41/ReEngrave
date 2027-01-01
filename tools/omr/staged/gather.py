@@ -21080,7 +21080,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _far_chord_stem_walk.gather_far_chord_stem_walk(
                 log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "rgb", None),
                 {local[st.staff_index]: [float(v) for v in st.line_ys] for st in pws.staves if st.staff_index in local}, progress=progress)
-        # ROADMAP 2.752 (switch OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS, built OFF): the notes of one staff beyond its lines that are printed alike. AFTER the
+        # ROADMAP 2.752 (switch OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS, default ON 2027-01-01): the notes of one staff beyond its lines that are printed alike. AFTER the
         # page-wide pass (the heads are read and claimed); files `Q.SAME_PRINT` only, decides nothing.
         from . import same_print as _same_print
         if _same_print.enabled():

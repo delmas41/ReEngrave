@@ -478,7 +478,7 @@ class Q(_Vocab):
     #: the walk is silent (detail `why` / `box_why`). Filed by `far_chord_stem_walk.gather_far_chord_stem_walk`; read only by
     #: `adjudicate_notehead_position`. Decides nothing.
     FAR_CHORD_STEM_WALK = "far_chord_stem_walk"
-    #: ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; filed only with it ON): on each notehead box beyond its staff, the other
+    #: ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, default ON 2027-01-01; filed only with it ON): on each notehead box beyond its staff, the other
     #: notes of the same staff whose print is like it (`same_print.read_page`). value: how many; detail: `like` {box: how alike, 0 to 1}, the
     #: heads of its own column on that side (`unit`), the box that stands for its mark (`stands_for`), the staff's edge line read at the note
     #: (`edge_y`). Filed by `same_print.gather_same_print`; read only by `adjudicate_notehead_position`. Decides nothing.

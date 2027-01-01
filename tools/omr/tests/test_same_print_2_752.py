@@ -1,4 +1,4 @@
-"""ROADMAP 2.752, switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (built OFF; allow-list). STAGED GATHER + ADJUDICATE + EVALUATE + INFER + EXPORT.
+"""ROADMAP 2.752, switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (default ON 2027-01-01). STAGED GATHER + ADJUDICATE + EVALUATE + INFER + EXPORT.
 
 A note beyond the staff printed exactly like its neighbours on the same staff takes their line or space, in blue (Sean 2026-12-30, on Litolff
 Violin II 224: "That is what blue is for - a good guess. Do it").
@@ -147,12 +147,12 @@ def gathered(name, on=True):
 
 
 def decide(log, g, on):
-    with mock.patch.dict(os.environ, {SP.ENV: "1" if on else ""}):
+    with mock.patch.dict(os.environ, {SP.ENV: "1" if on else "0"}):
         return adjudicate.adjudicate_one(log, adjudicate.REGISTRY[Q.NOTEHEAD_POSITION], g)
 
 
-def test_the_switch_is_an_allow_list_and_off_by_default():
-    for v, want in ((None, False), ("", False), ("0", False), ("off", False), ("maybe", False), ("1", True), ("on", True), ("YES", True)):
+def test_the_switch_is_on_unset_and_off_only_by_an_off_word():
+    for v, want in ((None, True), ("", True), ("1", True), ("on", True), ("0", False), ("false", False), ("no", False), ("OFF", False)):
         with mock.patch.dict(os.environ, {} if v is None else {SP.ENV: v}):
             if v is None:
                 os.environ.pop(SP.ENV, None)
@@ -173,7 +173,7 @@ def test_narrowed_never_decided_and_the_guess_carries_both_pitches():
         assert [(p.subject, p.value) for p in got] == [(g, pv.candidates[0].value)]
 
 
-def test_unset_the_ruling_is_todays_even_with_the_rows_there():
+def test_switched_off_the_ruling_is_the_old_one_even_with_the_rows_there():
     for name in READ:
         log, g, m = gathered(name)
         v, me = decide(log, g, on=False), m["heads"][m["me"]]

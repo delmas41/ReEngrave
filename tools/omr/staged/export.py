@@ -1118,9 +1118,19 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
         for subs in groups.values():
             gs_ = [g_ for s_ in subs for g_ in idx.get(s_, ())]
             if gs_:
+                # ROADMAP 2.763 (under its switch): two boxes of one head may each carry a held-chord tie (one stops at one box, the next starts at
+                # the other); whichever box the file writes carries both -- without this, the second left the first tie drawn black
+                from . import chord_tie_pair as _ctp
                 for s_ in subs:
                     if s_ not in idx:
                         idx[s_] = list(gs_)
+                    elif _ctp.sliver_enabled():
+                        has = {(g_.get("rule"), g_.get("role"), g_.get("run")) for g_ in idx[s_]}
+                        for g_ in gs_:
+                            k_ = (g_.get("rule"), g_.get("role"), g_.get("run"))
+                            if g_.get("rule") == _hct.RULE and k_ not in has:
+                                idx[s_] = idx[s_] + [g_]
+                                has.add(k_)
     _ARC_GUESS_INDEX.clear()
     _ARC_GUESS_INDEX[id(rec)] = (rec, idx)
     return idx
@@ -1248,7 +1258,7 @@ SAME_PRINT_INFER_DECIDER = "infer:same_print_same_place"
 
 
 def same_print_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; Sean 2026-12-30 "That is what blue is for - a good guess"): a far note given
+    """ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, default ON 2027-01-01; Sean 2026-12-30 "That is what blue is for - a good guess"): a far note given
     the line or space of the notes printed exactly like it is GUESSED (blue), their pitch first and its own beside it. None for any other."""
     from . import same_print as _SP
     v = rec.verdict(Q.PITCH, sub)

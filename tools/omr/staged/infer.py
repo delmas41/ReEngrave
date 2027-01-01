@@ -284,7 +284,7 @@ FAR_CHORD_STEM_WALK_SWITCH = Switch("OMR_FAR_CHORD_STEM_WALK", _far_chord_stem_w
 
 
 def _same_print_enabled() -> bool:
-    """ROADMAP 2.752: `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (built OFF), read where it is defined, `same_print.enabled`."""
+    """ROADMAP 2.752: `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (default ON 2027-01-01), read where it is defined, `same_print.enabled`."""
     from . import same_print as _SP
     return _SP.enabled()
 
@@ -477,7 +477,7 @@ class Inference(str, Enum):
     #: the stem putting them a third apart and agreeing with the readers on the other head: the contested head's pitch NARROWED between the
     #: walk's place and the readers', collapsed to the walk's. Written GUESSED (blue), both pitches carried.
     FAR_CHORD_THIRD_BY_STEM_WALK = "far_chord_third_by_stem_walk"
-    #: ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, built OFF; Sean 2026-12-30 "That is what blue is for - a good guess. Do it"). A note
+    #: ROADMAP 2.752 (switch `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS`, default ON 2027-01-01; Sean 2026-12-30 "That is what blue is for - a good guess. Do it"). A note
     #: beyond the staff printed exactly like its neighbours on the same staff, NARROWED between their line or space and its own, collapsed to
     #: theirs. Written GUESSED (blue), both pitches carried.
     SAME_PRINT_SAME_PLACE = "same_print_same_place"
