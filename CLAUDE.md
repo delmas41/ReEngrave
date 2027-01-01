@@ -94,8 +94,7 @@ Two readers: **STAGED** (`tools/omr/staged/`) is the product path; **LEGACY**
 (`tools/omr/transcribe.py`, `export.py`, `contextual.py`) is FROZEN — bug
 fixes only, no new mechanisms or flags, and its flags may not be read from
 `staged/` (`docs/staged-internals.md` §1 lists what they share). `[3.1]`
-A computer-made PDF whose music font we know goes, by the same command, to
-`tools/omr/vectorpdf/`, which reads the PDF's own shapes. `[3.5]`
+A computer-made PDF in a known music font goes to `tools/omr/vectorpdf/`. `[3.5]`
 
 | stage | question | acts when |
 |---|---|---|
@@ -313,7 +312,7 @@ tested `--through adjudicate` against a copy of production. `[7.1]`
 | read | when you need |
 |---|---|
 | `docs/find-an-answer.md` | the front door: each kind of question, and the one place or command that answers it |
-| `python3 -m tools.docindex` | the index, read fresh from the documents on every call: `sean WORDS`, `mark KEY`, `lane N`, `probe XX`, `losses`, `waiting`, `switch OMR_X`, `dead WORDS`, `toc PATH` |
+| `python3 -m tools.docindex` | the index: `sean WORDS`, `mark KEY`, `lane N`, `probe XX`, `losses`, `waiting`, `switch OMR_X`, `dead WORDS`, `toc PATH` |
 | `docs/rules.md` | the history of every rule in this file: Sean's words, dates, the cases |
 | `docs/running.md` | setup, worktree symlinks, every CLI, the small/full re-gathers, the web app, deployment |
 | `docs/staged-internals.md` | the record model, scopes, adjudicators, EVALUATE/INFER/EXPORT, the derived checks and their blind spots |
@@ -335,7 +334,7 @@ tested `--through adjudicate` against a copy of production. `[7.1]`
 tools/omr/staged/      product pipeline     tools/omr/            shared readers + frozen legacy
 tools/omr/tests/       tests (fast tier)    tools/omr/training/   datasets, training, head surgery
 tools/omr/annotate/    labeling UI          tools/library/        score library + IMSLP provenance
-tools/docindex/        the documentation index (reads the documents; keeps no copy)
+tools/docindex/        the documentation index
 data/dossiers/         97 per-work facts    data/hand-truth/      Sean's labeled pages
 benchmarks/            FINDINGS per lane    out/print/            crops and blind tiles for Sean
 library/, omr-weights/ gitignored, machine-local       backend/, frontend/   the web app
