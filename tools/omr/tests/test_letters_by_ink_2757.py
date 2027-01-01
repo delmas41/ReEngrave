@@ -66,6 +66,17 @@ def test_ink_above_the_letters_is_not_counted_as_a_third_letter():
     assert len(_letters({k: v for k, v in got.items() if v["slot"] is not None})) == 2
 
 
+@pytest.mark.parametrize("name", ["lit_ff_box_round_both_a", "lit_ff_box_round_both_b"])
+def test_a_box_round_an_ff_and_a_box_on_its_second_f_stay_two(name):
+    """Litolff p1 and p3: printed ff whose first f has no box of its own -- only a box round both. The first build of this rule read them f."""
+    _c, got = _told(name)
+    bars = {}
+    for k, v in got.items():
+        bars.setdefault(k.rsplit("/", 1)[0], []).append(v["slot"])
+    assert any(len(s) > 1 for s in bars.values())
+    assert all(len(set(s)) == 2 for s in bars.values() if len(s) > 1)       # counted bar by bar: each bar's boxes still say two
+
+
 @pytest.mark.parametrize("name", ["lit_ff", "bra_ff"])
 def test_a_mark_with_one_letter_more_than_any_model_is_not_answered(name):
     """The real-ink control for "never a count the ink does not hold": with no model of two letters, a printed ff is answered by nothing."""

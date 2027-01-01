@@ -183,8 +183,6 @@ SMALL_OPEN_FILL, BLOB_MAX_SPACES, BLOB_REACH_SPACES = 0.7, 0.8, 0.3
 SMALL_UPRIGHT_SHARE = 0.75
 #: an m cut in two by a line is told from a cut s by its legs: this many separate runs of ink across one row
 M_LEGS = 3
-#: ROADMAP 2.757: a letter box wider than this many staff spaces can hold two letters (the same width `adjudicators.text` allows one letter)
-WIDE_BOX_SPACES = 2.9
 #: a p standing free of other ink with its bowl at its head is a p, though a box named it f
 INK_P_WITH_ITS_BOWL_OVER_A_BOX = True
 #: a piece against the letters (within this many staff spaces) that touches ink taken out was cut from them by it
@@ -1491,23 +1489,26 @@ def letters_ink(ink: np.ndarray, letters: Sequence[Dict[str, Any]], staves: Dict
     """For each f or p letter box (the box only says where to look): which printed letter it stands on. Each mark the boxes point at is compared with
     the score's models (`letter_count`); the answer is n letters, and each box takes the one of the n places along the mark's ink nearest it.
     {key: {"piece": the mark's ink box, "slot": x of its letter's place, "why"}}; two boxes with the same piece and slot are ONE printed letter. No
-    entry with a slot where the models cannot tell (`why`). A box wider than one letter takes a place no narrower box holds, so the count is never
-    lowered below what the ink holds. Pure."""
+    entry with a slot where the models cannot tell (`why`). A box round the whole mark takes a place no one-letter box of its bar holds,
+    so one box round an ff and one on its second f stay two. Pure."""
     out: Dict[str, Dict[str, Any]] = {}
     for fam in FAMILIES:
         for g in letter_groups(ink, letters, staves, fam, sizes):
             got = letter_count(g["shape"], fam, models, copies)
-            x0, x1, sp, n = g["box"][0], g["box"][2], g["space"], got["n"]
-            slots = [x0 + (i + 0.5) * (x1 - x0) / n for i in range(n)] if n else []
-            taken: set = set()
-            order = sorted(g["keys"], key=lambda k: g["boxes"][k][2] - g["boxes"][k][0] > WIDE_BOX_SPACES * sp)
-            for k in order:
-                b = g["boxes"][k]
+            x0, x1, n = g["box"][0], g["box"][2], got["n"]
+            w = (x1 - x0) / n if n else 0.0
+            slots = [x0 + (i + 0.5) * w for i in range(n)] if n else []
+            # a box standing over half of two letters' places or more is round the mark, not one letter: it takes a place no other box holds
+            over = {k: sum(1 for t in slots if min(g["boxes"][k][2], t + w / 2) - max(g["boxes"][k][0], t - w / 2) >= 0.5 * w) for k in g["keys"]}
+            taken: Dict[str, set] = {}          # per bar: each bar's boxes are a reading of the mark of their own, counted by that bar
+            for k in sorted(g["keys"], key=lambda k: over[k] > 1):
+                bar = k.rsplit("/", 1)[0]
+                bx = g["boxes"][k]
                 slot = None
                 if slots:
-                    free = [t for t in slots if t not in taken] if b[2] - b[0] > WIDE_BOX_SPACES * sp else []
-                    slot = min(free or slots, key=lambda t: abs(t - (b[0] + b[2]) / 2))
-                    taken.add(slot)
+                    free = [t for t in slots if t not in taken.get(bar, ())] if over[k] > 1 else []
+                    slot = min(free or slots, key=lambda t: abs(t - (bx[0] + bx[2]) / 2))
+                    taken.setdefault(bar, set()).add(slot)
                 out[k] = {"piece": g["box"], "slot": slot, "why": got["why"], "leftover": got["leftover"], "n": n}
     return out
 
