@@ -15271,3 +15271,6 @@ Costs and limits: the binder's own writes are not re-examined (only curves a lat
 fixture `p3` (kept, unchanged) the switch takes the 2.697 tie on the held G5 (`test_p3_oboes_bar_49_..._2697` fails with the switch on, passes
 unset). The rule-A control `test_2759_CONTROL_without_the_never_...` also fails with the switch on, because this guard catches the same slur.
 Full-size guard test: `tools/omr/tests/test_arc_held_ink_2759.py` (fixture cut by `build_fixture.py ... 2.759`).
+Tests, switch on and unset: 87 arc/slur/tie test files 1,170 passed each; flag/registry/reach/claim/flow_map/docindex set 1,051 passed, 8 skipped
+(the switch-on run first failed the stale `data-flow.md` page, rebuilt, that file re-run on: 16 passed); `staged.check` 254 open each. Run apart,
+`test_withheld_head_stays_unread_ink_2603r7.py` with the new file: unset 13 passed, switch on the two expected failures above. Whole fast tier not run.
