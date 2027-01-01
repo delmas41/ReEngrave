@@ -15293,3 +15293,37 @@ The words rules were read on two-to-four-page slices, so "a word known from earl
 
 **Turned on 2027-01-01** (standing rule): 2.745, 2.754. **Left off:** 2.752 (the tie above: his to rule on), 2.744, 2.751, 2.756 and the
 words reader. The combination on main (the nineteen of 12-31 with these two) has had no page read.
+
+## 2.763: THE TIE THE SAME-PRINT RULE LOST -- LITOLFF P1 FLUTES 45-46 (2027-01-01, branch `lane-2.763-tie-kept-when-a-pitch-is-corrected`)
+
+STAGED. Replay of the 12-31 landing's saved records only (no page read, no gather). Work files `library/_manager-reads-0101/l2763/`.
+
+**Cause.** The print has TWO curves between bars 45 and 46 (my look, crop `out/print/flute-tie-0101/flutes-45-46.png`), and the lower one (the C's) was never read
+by anything: no detector box in that cell, no `Q.PAGE_ARC` run; its ink is only in the page strokes (a flat middle piece and two climbing tips). The C "tie" seen in
+the unset file was the UPPER curve: the binder refused it (one upper head of bar 46 boxed twice, two lines read: `step_conflict`) and 2.621's blue open curve was
+hung on the chord's first note, the C. With 2.752 the head reads right, the upper curve is the E flats' plain tie, and nothing leaves the C. 2.752 took away no
+reading of the C's curve -- there never was one. The landed rule that ties the other note of a held chord (2.697 rule ONE) should then have supplied the C tie and
+abstained `second_chord_stem_not_read_by_ink`: two hairline vertical slivers inside the heads of bar 46 counted as second stems beside the real one
+(`arc_open_end.notes_of_page`: a head on two stems is its own note).
+
+**Process lesson.** "The curve moved from the C to the E flat" was read off the two written files. The record rows show the C's curve never existed in either: ask
+which RUN drew the element before saying a reading was lost.
+
+**Built** (`OMR_CHORD_TIE_WHERE_A_HAIRLINE_HID_THE_STEM_AND_THE_CURVE_IS_IN_THE_INK`, default OFF): where rule ONE finds no stem, a vertical line that does not
+stand out past the heads by a staff space is set aside and the rule asked again; the partner tie is taken only if its own curve is in the ink on the far side of
+the two heads (a climbing tip beside each, the middle farther from the heads than the tips, half the way inked). Written blue. Never: no ink, no tie; a flat line
+is no curve; a first answer that found its stems is not asked again; no tie is ever removed. Ink: stems, heads' extents, the curve pieces. Box: which boxes are
+one head and where a head's strokes are looked for (as before); a rest between the chords (as before). Also under the switch: two boxes of one head each carrying
+a held-chord tie now both reach the written box (else the tie from bar 44 turned black).
+
+**Measured** (14 answered pages, nine slices, off = the unset gather, on = the same plus the ON read's `same_print` rows with 2.752 and 2.763):
+- judged right to wrong 0, right to gone 0; ties, slurs and marks drawn in off and gone or wrong in on: none.
+- on, against off: Brahms pitch wrong to right 6, tie unwritten to right 3, wrong to right 1. Litolff pitch wrong to right 6, tie unwritten to right 3, wrong to
+  right 2, drawn-open to right 3, slur drawn-open to right 4.
+- 2.752 alone, against off: the same, less one drawn-open tie, plus the lost one (Flutes bar 45, drawn-open to wrong) -- the 12-31 loss reproduced.
+- 2.763 added to 2.752: one blue tie, Flutes C 45 to 46, and its words; nothing else in any file. 2.763 alone: all nine files byte-identical to off.
+- Unset against the commit the branch was cut from: byte-identical on `lit03` and `bra01`.
+
+**Not checked.** No page read or gather; the other four plates of pages 13, 0, 4 that 2.752 moves without a judged answer; main has since turned 2.734/2.744 and
+2.751 ON and added 2.759's held-ink guard, none of it in this measurement (merging main conflicts in `chord_tie_pair.py` and `docs/flags-2026-09.md`, both
+adjacent insertions). The lower curve is still read by no curve reader (GATHER): where no chord rule applies it stays silent.
