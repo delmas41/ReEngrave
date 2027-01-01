@@ -24,6 +24,18 @@ Held OFF from his list: `OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER` -- ON, it
 Still OFF: the words switch, bound-first-then-named, arc-in-pieces, the lone-note second look, and the 12-31 lanes' switches.
 No page read was run on this tree; this set of switches has not been read together.
 
+## 2026-12-31 -- 2.758 landed: ties between two players; a test that loaded every INFER rule twice
+
+Reader: two players on one head each keep their own tie; a curve that starts on this line is not the end of one from the line
+above. PDFs: a tie from one player's line into the other's is drawn. Test only: `test_infer_bypass` dropped the loaded rules
+module, so a later import registered every rule again and failed four 2.745 tests, depending on file order; it now puts it back.
+
+## 2026-12-31 -- 2.758: computer-made PDFs are read from their own shapes, routed by the staged command
+
+New reader `tools/omr/vectorpdf/` and `tests/test_vectorpdf.py`; `tools.omr.staged` asks `vectorpdf/route.py` first and hands over
+a PDF in a music font we know; scans are unchanged; `--as-picture` forces the picture reader. Mozart 39 (Gory) reads whole:
+7,718 staff-bars, none red or blue. Limits and outside evidence: `benchmarks/vector-pdf-2758-2026-12/FINDINGS.md`.
+
 ## 2026-12-31 -- Shared landing: six lanes landed with their switches OFF (2.744, 2.745, 2.751, 2.752, 2.754, 2.756) and the day's probe write-ups
 
 STAGED. No default flipped; ten new switches, all OFF: `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (2.752),

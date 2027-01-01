@@ -358,6 +358,11 @@ def main(argv=None) -> int:
                          "--pdf when set to anything but 'infer', since "
                          "EXPORT needs what EVALUATE (and, if it ran, "
                          "INFER) derive.")
+    ap.add_argument("--as-picture", action="store_true",
+                    help="read a computer-made PDF from a picture of its "
+                         "pages like a scan. Without this such a PDF is read "
+                         "from its own music characters and lines "
+                         "(tools/omr/vectorpdf, ROADMAP 2.758).")
     args = ap.parse_args(argv)
     if args.detector_cache:
         os.environ["OMR_DETECTOR_CACHE"] = str(args.detector_cache)
@@ -380,6 +385,22 @@ def main(argv=None) -> int:
     # `--movements` typo must never be read as "no movements given".
     movement_spans = (movements_mod.parse_movement_spec(args.movements)
                       if args.movements else None)
+
+    # ROADMAP 2.758: a computer-made PDF holds its notes as characters, so it
+    # is read from them, not from a picture. Only a plain full read goes this
+    # way: every option that asks for part of the picture reader keeps it.
+    if not args.as_picture and args.through == "infer" and not args.against:
+        from ..vectorpdf import route as shapes
+        can, why = shapes.can_read(args.pdf, pages)
+        if can:
+            print(f"READER: from the PDF's own shapes ({why}); "
+                  f"--as-picture reads it like a scan instead")
+            return shapes.run(args.pdf, pages, musicxml=args.musicxml,
+                              lilypond=args.lilypond, pdf_out=args.pdf_out,
+                              out=args.out)
+        if why:
+            print(f"READER: from a picture of the page -- a computer-made "
+                  f"PDF, but {why}")
 
     # ⚠️ `weight_routing.resolve_staged_weights` never triggers on bare
     # omission (see --weights' own help text): `args.weights` is either a

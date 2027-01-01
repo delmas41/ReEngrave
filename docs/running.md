@@ -66,6 +66,13 @@ Options: `--pages`, `--weights`, `--dpi`, `--conf`, `--imgsz`, `--out`,
 `--work-id`, `--sheet`, `--no-roster`, `--movements`, `--progress`,
 `--through <stage>`.
 
+- ROADMAP 2.758: a computer-made PDF in a music font we know is read from its
+  own characters and lines (`tools/omr/vectorpdf`), no weights needed, a whole
+  symphony in under a minute; the first line printed says which reader ran and
+  why. Movements are parted by themselves (`out-mvt1.musicxml`, ...), `--out`
+  is a report, not a staged record, and the `.ly` comes from `musicxml2ly`.
+  `--as-picture` reads it like a scan. By hand:
+  `python3 -m tools.omr.vectorpdf score.pdf --out-dir DIR [--pdf]`.
 - ROADMAP 4.2: `--movements "1:0-11,2:12.1-20"` names movement boundaries by
   PDF page (or `page.system`); a meter/key carry never crosses one, and
   `--musicxml`/`--lilypond`/`--pdf` then write one file per movement
