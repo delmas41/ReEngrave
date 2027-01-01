@@ -540,6 +540,12 @@ def drawn_kind(kind: str) -> bool:
     return kind in ("tie", "slash") or kind.startswith("slur") or kind.startswith("mark:")
 
 
+def item_moved(row: dict) -> bool:
+    """The scorer's rows hold the answers that were wrong BOTH times too (`wrong->wrong`): moved only where what is written differs."""
+    before, _, after = row["move"].partition("->")
+    return before != after or row.get("off") != row.get("on")
+
+
 def judge_rows(rows: Sequence[dict]) -> Dict[str, List[dict]]:
     """`bar_truth.compare_items` rows -> {gained, broken, drawn_gone, now_blue}. `drawn_gone` (inside `broken`): a mark HE printed that
     the base file drew and the changed file does not, or draws wrong."""
@@ -733,7 +739,7 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
                 failed.append("%s page %d: not held by both files, not checked" % (plate, page))
                 continue
             p["pages"].append(page)
-            moved += len(res["rows"])
+            moved += sum(1 for r in res["rows"] if item_moved(r))
             for k, v in judge_rows(res["rows"]).items():
                 p[k].extend(v)
             for i, c in enumerate((ca, cb)):

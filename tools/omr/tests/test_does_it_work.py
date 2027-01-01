@@ -102,3 +102,8 @@ def test_it_does_not_start_on_a_busy_machine(capsys):
     with pytest.raises(SystemExit) as e:
         D.check_load(False, load=160.0)
     assert e.value.code == 2 and "not started" in capsys.readouterr().err
+
+
+def test_an_answer_wrong_both_times_is_not_counted_as_moved():
+    same = dict(_row("wrong->wrong"), off="B3", on="B3")
+    assert not D.item_moved(same) and D.item_moved(dict(same, on="D4")) and D.item_moved(_row("right->wrong"))
