@@ -992,8 +992,8 @@ def guessed_words(lk: PageLook, pats: Sequence[Tuple[str, np.ndarray, int]], pri
 def words_there(lk: PageLook, before: Sequence[PageLook] = (), scope: Any = None) -> List[Word]:
     """The words this page shows by the shape of the sure words of the pages read so far, one by one: known as TEXT before the dynamics are read, so the p of a
     misspelled `più` is no dynamic. They are written, blue, only after the last page (`gather.gather_page_word_fills`), by every page's patterns."""
-    if before and earlier_pages_enabled():
-        # rule 2: the earlier pages only ADD words: what the page knows by itself stays as it knew it (`sempre più` known whole)
+    if before and (earlier_pages_enabled() or any(k.png == b"" for k in before)):
+        # rule 2 (and the whole score's own words, `word_store`: a stored page holds copies and no picture): the other pages only ADD words: what the page knows by itself stays as it knew it (`sempre più` known whole)
         own = words_there(lk, (), scope)
         mine = list(lk.alone)
         more = [w for w in _words_there(lk, before, scope) if not any(overlap(w.box, o.box) > 0.4 for o in own)]

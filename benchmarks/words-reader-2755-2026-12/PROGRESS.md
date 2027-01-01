@@ -1,12 +1,8 @@
-# ROADMAP 2.756 (build of Probe EL's five rules), progress
+# ROADMAP 2.756 round 2: the words are learned before the read (2027-01-01), progress
 
-- 2026-12-31 14:00: the five rules built behind five switches, all OFF; tests `tools/omr/tests/test_words_rules_2756.py` (15, real pixels and rows).
-- Running: `scripts/replay2756.py NAME RULES [book]` on the probe's saved records, outputs in `library/_manager-reads-1231/l2756/` (runner `run.sh` there).
-- 2026-12-31 16:40: queue cut by the manager; combined against none and the unset proof done; results in FINDINGS.md. Lane finished. Scores: scratch only, re-run with `bar_truth compare` on `library/_manager-reads-1231/l2756/*.book.musicxml`.
-# Probe EL (ROADMAP 2.755): finished 2026-12-31
+Branch `lane-2.756-r2-words-learned-before-the-read`. Work files: `library/_manager-reads-0101/l2756r2/` (machine-local).
 
-The result is in `FINDINGS.md`. It replaces the 09:50 checkpoint kept here before (in git, f8eaeabbe), which had two things wrong:
-the false "1."s left on Brahms p0 stand on a time signature's 9, not on a double barline; and the p of `p espr.` is lost in the bar's dynamic rule, not in the letter copier.
+- 09:35 cause verified on the probe's page looks of the 12-31 slices.
+- 09:42 `tools/omr/staged/word_store.py` and the wiring written; both stores building (`build.sh`, under the heavy-job lock).
 
-To repeat the last replay, from the worktree with `PYTHONPATH=$PWD`, in `scripts/`: `python3 combined.py NAME control` and `python3 combined.py NAME rules`
-(bra01 bra35 bra78 bra1314 bra1819 bra2425 lit03 lit45 lit69), then `cmp.sh NAME PAGE` and `tally.py` in the kept folder `library/_manager-reads-1231/probeEL/`.
+Earlier progress (2.756 build, 2026-12-31) is in git.

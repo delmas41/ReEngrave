@@ -1680,7 +1680,8 @@ MARKS: Tuple[Mark, ...] = (
           "positions.py:gather_step_positions": "box"},
          ("adjudicate_unread_mark",), (), (), "an unread box is counted, never written as a mark."),
     Mark("document", "The printing", "Which edition and movement this is; scanned or engraved.",
-         {G + "gather_document_identity": "catalog", G + "gather_input_domain": "ink", G + "gather_movements": "record"},
+         {G + "gather_document_identity": "catalog", G + "gather_input_domain": "ink", G + "gather_movements": "record",
+          G + "gather_word_store": "record"},                  # ROADMAP 2.756 r2 (OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE, default OFF): whether the score's words were known
          ("adjudicate_movement_start",), (), (), ""),
 )
 MARK_BY_KEY = {m.key: m for m in MARKS}
