@@ -1,4 +1,4 @@
-"""ROADMAP 2.734 -- a curve is bound to its two notes first and named afterwards (switch `OMR_ARC_BOUND_FIRST_THEN_NAMED`, built OFF). STAGED: the page arc pass and EXPORT.
+"""ROADMAP 2.734 -- a curve is bound to its two notes first and named afterwards (switch `OMR_ARC_BOUND_FIRST_THEN_NAMED`, default ON 2027-01-01). STAGED: the page arc pass and EXPORT.
 
 THE RULE (Sean, 2026-12-29: "I just mean an accidental that would make it different than what the first note was"): two neighbouring notes on one line or space, no changing sign before
 the second: a tie, and the second note has the first one's pitch. Else a slur. A sign seen and not read leaves the curve open.
@@ -30,13 +30,13 @@ def _runs(name, on=True, change=None):
     for r in rows:
         if change is not None and r[0] == "v":
             change(r)
-    return {e["ordinal"]: e for e in bind(load_cut(rows), c["page"], {N.ENV: "1"} if on else {}) if e["ordinal"] in c["runs"]}
+    return {e["ordinal"]: e for e in bind(load_cut(rows), c["page"], {N.ENV: "1" if on else "0"}) if e["ordinal"] in c["runs"]}
 
 
-def test_the_switch_is_off_unset_and_an_allow_list(monkeypatch):
+def test_unset_is_on_and_zero_gives_the_old_behaviour(monkeypatch):
     monkeypatch.delenv(N.ENV, raising=False)
-    assert not N.enabled()
-    for v in ("", "0", "no", "maybe"):
+    assert N.enabled()
+    for v in ("0", "false", "no", "off"):
         monkeypatch.setenv(N.ENV, v)
         assert not N.enabled(), v
     monkeypatch.setenv(N.ENV, "1")

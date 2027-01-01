@@ -389,7 +389,7 @@ STAGE_OF_FILE = {
     # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
     # (after the page-wide pass); its `tie` is a pure function ADJUDICATE's `adjudicate_sign_before_note` calls.
     "sign_before_note_ink.py": "GATHER",
-    # ROADMAP 2.751 (switch OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, built OFF): called by `gather_signs_before_notes`, files `Q.SIGN_AT_NOTES_HEIGHT_INK`; its
+    # ROADMAP 2.751 (switch OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, default ON 2027-01-01): called by `gather_signs_before_notes`, files `Q.SIGN_AT_NOTES_HEIGHT_INK`; its
     # `read_notes` is a pure function ADJUDICATE's `adjudicate_sign_at_notes_height` calls.
     "sign_at_notes_height.py": "GATHER",
     # ROADMAP 2.719 (switch OMR_NOTE_MARKS_BY_INK, default ON): files `Q.NOTE_MARK` and its `Q.CLAIMED_AREA` rows, the last step of the page-wide pass.
@@ -586,7 +586,7 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.728: four slur rules, the last steps of the page arc pass, and their switches (`OMR_ARC_IN_PIECES_IS_ONE_CURVE`, `OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`,
     # `OMR_ARC_NEVER_SHARES_ONLY_ONE_END`, `OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE`, default ON 2026-12-31 (Sean) except the pieces and tip rules, OFF): marks runs of `Q.PAGE_ARC_BINDING`; files no row of its own.
     "arc_whole_curve.py",
-    # ROADMAP 2.734: the switch (`OMR_ARC_BOUND_FIRST_THEN_NAMED`, built OFF) and pure helpers of the arc pass's tie-or-slur step and `export._record_tie_spans`; files no row of its own.
+    # ROADMAP 2.734: the switch (`OMR_ARC_BOUND_FIRST_THEN_NAMED`, default ON 2027-01-01) and pure helpers of the arc pass's tie-or-slur step and `export._record_tie_spans`; files no row of its own.
     "arc_named_after.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",

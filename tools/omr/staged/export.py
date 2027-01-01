@@ -84,7 +84,7 @@ from .record import Q, meter_at
 from . import staccato_ink as _staccato_ink        # ROADMAP 2.629 rule C (one printed dot written once)
 from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what this module files of every mark, bar and decision of its own (no byte of the file depends on it)
 from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default ON): a dynamic or word is written at the note it is printed with
-from . import arc_named_after as _arc_named_after   # ROADMAP 2.734 (switch OMR_ARC_BOUND_FIRST_THEN_NAMED, default OFF)
+from . import arc_named_after as _arc_named_after   # ROADMAP 2.734 (switch OMR_ARC_BOUND_FIRST_THEN_NAMED, default ON 2027-01-01)
 from . import small_rules as _small_rules           # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON)
 from . import page_words as _page_words             # ROADMAP 2.722 (switch, default OFF): the words are read off the untouched page
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
@@ -751,7 +751,7 @@ SIGN_AT_NOTES_HEIGHT_INFER_DECIDER = "infer:choose_sign_at_notes_height"
 
 
 def sign_at_notes_height_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF; nothing is filed switched off): a chord's note INFER wrote with the sign standing
+    """ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, default ON 2027-01-01; nothing is filed switched off): a chord's note INFER wrote with the sign standing
     level with it, GUESSED (blue) with the sign's spelling first (the one written) and the spelling it had second; and a note signs were SEEN
     level with and not told apart, whose spelling is not moved and which is blue with each sign it could be ([4.2]: seen is never dropped).
     ⚠️ RAISES on a narrowed alteration of this rule left standing: EXPORT never argmaxes a narrowing."""
@@ -6435,7 +6435,7 @@ _SIGN_GUESS_QUANTITIES = (Q.ACCIDENTAL, Q.SIGN_AT_NOTES_HEIGHT, Q.SIGN_BY_ITS_IN
 
 def _carry_the_sign_guess(rec: "Record", start: str, first: Dict[str, Any], carried: Sequence[Dict[str, Any]],
                           counters: Optional[Dict[str, int]]) -> None:
-    """ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF; CLAUDE.md [4.1]): a note that takes its sign across a written
+    """ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, default ON 2027-01-01; CLAUDE.md [4.1]): a note that takes its sign across a written
     tie from a note whose sign is a GUESS is a guess too -- blue, carrying the first note's candidates and its own reading. `first` carries the
     guess on itself (in a chain of ties too, the pairs being run first link first). NEVER a note that took no sign across the tie (`carried`),
     never a changed pitch, never a note whose first note's sign was read."""
@@ -6561,7 +6561,7 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
         elif p0 != p1 and p0 and p1 and run is not None and not unshown \
                 and not _a_clef_stands_at_either(rec, start, stop) \
                 and (named_first[orig].get("accidental") == "restated" or not (_fold_has_printed_accidental(rec, stop) or _arc_named_after.a_sign_stands(rec, stop))):
-            # ROADMAP 2.734 (`OMR_ARC_BOUND_FIRST_THEN_NAMED`, default OFF; Sean 2026-12-29): the page arc pass bound this curve to two neighbouring notes on one line or space with no
+            # ROADMAP 2.734 (`OMR_ARC_BOUND_FIRST_THEN_NAMED`, default ON 2027-01-01; Sean 2026-12-29): the page arc pass bound this curve to two neighbouring notes on one line or space with no
             # changing sign -- it is a tie whatever the two pitch NAMES say, and the second note has the first one's pitch. Undone below, as the carry above, where no link is written.
             # 2.744: "one line or space" is what BOTH heads' INK read (`one_place_by_ink`), never a box's word.
             carried = [d for d in (last, twins.get(stop)) if d is not None and d.get("pitch") == p1]

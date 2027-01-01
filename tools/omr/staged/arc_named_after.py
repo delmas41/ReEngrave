@@ -38,8 +38,8 @@ RULE_PLACE_NOT_READ = "one_place_not_read_from_both_heads_ink"
 
 
 def enabled() -> bool:
-    """`OMR_ARC_BOUND_FIRST_THEN_NAMED` (ROADMAP 2.734), default OFF (allow-list)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_BOUND_FIRST_THEN_NAMED` (ROADMAP 2.734, 2.744), ON by default since 2027-01-01 (Sean's standing rule of 2026-12-31); 0/false/no/off turns it off."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def second_reading(verdicts: Iterable[Any], head: str) -> Tuple[str, Optional[str]]:

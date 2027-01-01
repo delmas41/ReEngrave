@@ -431,7 +431,7 @@ class Q(_Vocab):
     #: already has on this ink (`signs_on_this_ink`), and every refusal's words. Filed by `sign_before_note_ink.gather_signs_before_notes` (GATHER, after the page-wide pass);
     #: read only by `adjudicators.sign_before_note_ink`. Decides nothing.
     SIGN_BEFORE_NOTE_INK = "sign_before_note_ink"
-    #: ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF: nothing filed): WHERE A SIGN'S UPRIGHTS FIT AT ONE CHORD NOTE'S OWN HEIGHT, on the
+    #: ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, nothing filed when off): WHERE A SIGN'S UPRIGHTS FIT AT ONE CHORD NOTE'S OWN HEIGHT, on the
     #: page's raw ink with the staff lines in. Subject: a note of a column of two or more heads; one census row on the page (value "census": the
     #: page's own sign shapes). value: how many of the note's three places (its line or space, one step up, one down) hold a fit; detail: `fits`
     #: {place: {`page` | `print` shapes: {kind: [[how far off, left upright px, right upright px], ...]}}}, the five lines' `top` and `space` at the
@@ -1179,7 +1179,7 @@ class Q(_Vocab):
     #: or tied this ink to another note: EXPORT writes that note GUESSED (blue) with its candidates (`export.sign_before_note_guess_of`) and
     #: does not move its pitch. Filed by `adjudicators.sign_before_note_ink.adjudicate_sign_before_note`.
     SIGN_BEFORE_NOTE = "sign_before_note"
-    #: ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF: nothing filed): the sign level with one note of a chord, the stem's notes read
+    #: ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, nothing filed when off): the sign level with one note of a chord, the stem's notes read
     #: together, one sign to one note. Subject: the note. NARROWED (the note with that sign, the note as it stands) or an abstention with why --
     #: never DECIDED (the cut-offs were tuned on two plates, [4.7]). EVALUATE opens the note's spelling (`consequences.narrow_sign_at_notes_height`).
     #: Filed by `adjudicators.sign_at_notes_height.adjudicate_sign_at_notes_height`.

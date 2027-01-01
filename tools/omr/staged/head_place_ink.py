@@ -130,7 +130,7 @@ INK_READERS = (
     "export._head_place_refusals",                 # landing: which heads carry an ink place at all (`place_refusals_quantity_of`)
     "export._stands_on_that_staffs_lines_by_its_ink",  # 2.636 (built OFF): a head the page owner gave another staff by its box's middle is
                                                    # that staff's only where its ink was placed on that staff's lines
-    "ownership._written_place",                    # ROADMAP 2.744 (under `OMR_ARC_BOUND_FIRST_THEN_NAMED`, built OFF): the place a tied note will be written at
+    "ownership._written_place",                    # ROADMAP 2.744 (under `OMR_ARC_BOUND_FIRST_THEN_NAMED`, default ON 2027-01-01): the place a tied note will be written at
     "ownership._plain_ink_place",                  # 2.637 (built OFF): the tie or slur judged by its ink -- the place its head's ink reads plainly
     "sign_by_its_ink._head_step",                  # ROADMAP 2.638 (LANDED ON 2026-12-24): the line or space a note is written at, for the sign its own ink stands level with
     "held_chord_ties._Page",                       # ROADMAP 2.672 (LANDED ON 2026-12-26, `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`): reads only WHETHER a head carries an ink place row

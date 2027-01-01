@@ -1,5 +1,5 @@
 """ROADMAP 2.751 -- THE SIGN BEFORE EACH NOTE OF A CHORD, READ AT THAT NOTE'S OWN HEIGHT WITH THE STAFF LINES LEFT IN
-(switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF: switched off nothing is filed and the written file is what it was).
+(switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, default ON 2027-01-01: switched off nothing is filed and the written file is what it was).
 
 CONVENTION ASSUMED: each sharp, flat or natural printed before a chord belongs to the note of the chord level with it.
 WHAT WOULD FALSIFY IT: a stack of signs on our plates where a sign stands at the height of no note of its chord.
@@ -66,8 +66,8 @@ BARRED_CLASSES = ("rest8th", "rest16th", "rest32nd", "rest64th", "restQuarter")
 
 
 def enabled() -> bool:
-    """`OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT` (ROADMAP 2.751), built OFF: on only at 1/true/yes/on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT` (ROADMAP 2.751), ON by default since 2027-01-01 (Sean's standing rule of 2026-12-31); 0/false/no/off turns it off."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _reach(m: np.ndarray, sp: float) -> np.ndarray:

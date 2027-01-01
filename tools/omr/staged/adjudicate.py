@@ -1038,7 +1038,7 @@ ORDER: Tuple[str, ...] = (
     # (`Q.ACCIDENTAL_OWNER`) and the sign seen and not tied (`Q.SIGN_BY_ITS_INK`) -- because it is ADD-ONLY: silent where either already gave
     # the note a sign. Files nothing unset (its subjects, `Q.SIGN_BEFORE_NOTE_INK`, are filed only with the switch on).
     Q.SIGN_BEFORE_NOTE,
-    # ROADMAP 2.751 (switch OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, built OFF: skipped, nothing filed), AFTER EVERY OTHER SIGN READER: it speaks only where none of
+    # ROADMAP 2.751 (switch OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, skipped when off, nothing filed), AFTER EVERY OTHER SIGN READER: it speaks only where none of
     # them read a sign from this note's own ink, and it needs the final place of each note of the chord.
     Q.SIGN_AT_NOTES_HEIGHT,
     Q.ARC_KIND,

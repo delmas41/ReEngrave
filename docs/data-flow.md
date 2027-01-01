@@ -284,7 +284,7 @@ A sharp, flat or natural in front of a head.
 - **read by GATHER** (1): `not_a_note_first.py:box_shapes`
 - **read by ADJUDICATE** (10): `adjudicators/held_chord_ties.py:adjudicate_held_chord_tie`, `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_arc_neighbour_reads`, `adjudicators/ownership.py:_column_signs`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/ownership.py:_sign_goes_with_its_note`, `adjudicators/position.py:adjudicate_half_note_head_place`, `adjudicators/sign_before_note_ink.py:_signs_of_the_staves` +2 more
 - **read by EVALUATE** (16): `consequences.py:_key_mark_stands_where_a_key_can`, `consequences.py:_narrow_boxed_sign_by_its_size`, `consequences.py:_signed_spelling_plan`, `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `consequences.py:narrow_sign_at_notes_height`, `consequences.py:narrow_sign_two_readings` +8 more
-- **read by INFER** (4): `infer rule choose_flat_bowl_too_tall`, `infer rule choose_sharp_uprights_too_short`, `infer rule choose_sign_two_readings`, `infer rule choose_signed_spelling`
+- **read by INFER** (5): `infer rule choose_flat_bowl_too_tall`, `infer rule choose_sharp_uprights_too_short`, `infer rule choose_sign_at_notes_height`, `infer rule choose_sign_two_readings`, `infer rule choose_signed_spelling`
 - **read by EXPORT** (7): `export.py:_accidental_census`, `export.py:_file_signs`, `export.py:_has_printed_accidental`, `export.py:_leg_is_the_signs.sign_of`, `export.py:sign_at_notes_height_guess_of`, `export.py:sign_before_note_guess_of`, `export.py:sign_by_its_ink_guess_of`
 - **read by tools** (2): `arc_named_after.py:a_sign_stands`, `chord_tie_pair.py:_PageInk.__init__`
 - **written** (declared): `<accidental>` and the sounding `<alter>`, READ or GUESSED.
@@ -305,7 +305,7 @@ A curve over notes: the nearer of stacked arcs is the tie.
 - **read by ADJUDICATE** (12): `adjudicators/family_precision.py:_arc_ink_refusal`, `adjudicators/family_precision.py:_traced_tie`, `adjudicators/held_chord_ties.py:_ties_the_file_writes`, `adjudicators/notehead_precision.py:_arc_tail_refusal`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_flank_search`, `adjudicators/ownership.py:_joins_not_at_a_barline`, `adjudicators/ownership.py:_page_binding` +4 more
 - **read by EVALUATE** (3): `consequences.py:settle_arc_by_sounding`, `rule settle_arc_by_sounding`, `rule settle_page_arc_by_sounding`
 - **read by EXPORT** (11): `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_count_arcs_kind_from_box`, `export.py:_draw_seen_not_joined`, `export.py:_found_head_stem_mates`, `export.py:_held_chord_tie_pairs`, `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs` +3 more
-- **read by tools** (1): `head_place_ink.py:arc_claimed`
+- **read by tools** (2): `arc_named_after.py:ties_of_the_page`, `head_place_ink.py:arc_claimed`
 - **written** (declared): `<slur>` / `<tied>` on the two written heads.
 - **flags on its readers' paths** (as the code resolves them today): `box_kind.enabled()=ON`, `page_pass.early_enabled()=ON`, `page_pass.ledger_enabled()=ON`
 - **old readers beside it** (declared; running derived): `arcs_system.py:gather_system_arcs` still runs, files only it: `system_arc`; `gather.py:gather_arc_claim` still runs; `adjudicate_arc_owner` still runs, files only it: `arc_owner`; `adjudicate_arc_kind` still runs, files only it: `arc_kind`; `adjudicate_tie_pair` still runs, files only it: `tie_pair`
@@ -635,9 +635,9 @@ Which edition and movement this is; scanned or engraved.
 ### `accidental` (Q.ACCIDENTAL) -- LIVE
 
 - `accidental` revised by: EVALUATE `respell_accidental`, EVALUATE `apply_printed_accidental`, EVALUATE `narrow_by_another_staffs_sign`, EVALUATE `apply_sign_read_before_its_note`, EVALUATE `narrow_sign_two_readings`, EVALUATE `narrow_sign_at_notes_height`, EVALUATE `narrow_flat_bowl_too_tall`, EVALUATE `narrow_sharp_uprights_too_short`
-- `accidental` collapsed by: INFER `choose_signed_spelling`, INFER `choose_other_staff_sign`, INFER `choose_sign_two_readings`, INFER `choose_flat_bowl_too_tall`, INFER `choose_sharp_uprights_too_short`
+- `accidental` collapsed by: INFER `choose_signed_spelling`, INFER `choose_other_staff_sign`, INFER `choose_sign_two_readings`, INFER `choose_sign_at_notes_height`, INFER `choose_flat_bowl_too_tall`, INFER `choose_sharp_uprights_too_short`
 - `accidental` read by EVALUATE: `consequences.py:_reopen_notes_of_sign`, `consequences.py:_settle_pair_by_sounding`, `consequences.py:_sounding_of`, `consequences.py:_supersede`, `consequences.py:_written_already`, `consequences.py:apply_sign_read_before_its_note.write`, `consequences.py:narrow_by_another_staffs_sign`, `consequences.py:narrow_sign_at_notes_height`, `consequences.py:respell_accidental`, `other_staff_sign.py:_plan`
-- `accidental` read by INFER: `infer rule choose_flat_bowl_too_tall`, `infer rule choose_other_staff_sign`, `infer rule choose_sharp_uprights_too_short`, `infer rule choose_sign_two_readings`, `infer rule choose_signed_spelling`, `inferences.py:_choose_reopened_sign`, `inferences.py:choose_other_staff_sign`, `inferences.py:choose_signed_spelling`
+- `accidental` read by INFER: `infer rule choose_flat_bowl_too_tall`, `infer rule choose_other_staff_sign`, `infer rule choose_sharp_uprights_too_short`, `infer rule choose_sign_at_notes_height`, `infer rule choose_sign_two_readings`, `infer rule choose_signed_spelling`, `inferences.py:_choose_reopened_sign`, `inferences.py:choose_other_staff_sign`, `inferences.py:choose_signed_spelling`
 - `accidental` read by EXPORT: `export.py:_accidental_census`, `export.py:_doubts_another_part_answers`, `export.py:_place_notes`, `export.py:guess_of`, `export.py:one_ink_guess_of`, `export.py:other_staff_sign_guess_of`, `export.py:sign_at_notes_height_guess_of`, `export.py:sign_before_note_guess_of`, `export.py:sign_by_its_ink_guess_of`, `export.py:sign_two_readings_guess_of`, `export.py:signed_spelling_guess_of`
 - `accidental` read only OFF by default: `sign_from_another_part.py:system_plan`
 
@@ -1837,7 +1837,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_arc_binding` read by ADJUDICATE: `adjudicators/held_chord_ties.py:adjudicate_held_chord_tie`
 - `page_arc_binding` read by EVALUATE: `rule settle_page_arc_by_sounding`
 - `page_arc_binding` read by EXPORT: `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_count_arcs_kind_from_box`, `export.py:_found_head_stem_mates`
-- `page_arc_binding` read only OFF by default: `arc_named_after.py:ties_of_the_page`
+- `page_arc_binding` read by tools: `arc_named_after.py:ties_of_the_page`
 - `page_arc_binding` belongs to: `--mark arc`
 
 ### `page_beam` (Q.PAGE_BEAM) -- ONLY-BEHIND-AN-OFF-FLAG
@@ -2046,6 +2046,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `sign_at_notes_height` decided by: ADJUDICATE `adjudicators/sign_at_notes_height.py:adjudicate_sign_at_notes_height`
 - `sign_at_notes_height` read by EVALUATE: `consequences.py:narrow_sign_at_notes_height`, `rule narrow_sign_at_notes_height`
+- `sign_at_notes_height` read by INFER: `infer rule choose_sign_at_notes_height`
 - `sign_at_notes_height` read by EXPORT: `export.py:sign_at_notes_height_guess_of`
 - `sign_at_notes_height` belongs to: `--mark accidental`
 
@@ -2064,8 +2065,8 @@ Which edition and movement this is; scanned or engraved.
 - `sign_before_note` read by EVALUATE: `consequences.py:_signed_spelling_plan`, `consequences.py:apply_sign_read_before_its_note`, `consequences.py:narrow_sign_at_notes_height`, `other_staff_sign.py:_plan`, `rule apply_sign_read_before_its_note`, `rule narrow_sign_two_readings`, `signed_spelling.py:open_signs_on_staff`
 - `sign_before_note` read by INFER: `infer rule choose_sign_two_readings`, `infer rule choose_signed_spelling`
 - `sign_before_note` read by EXPORT: `export.py:sign_before_note_guess_of`
-- `sign_before_note` read by tools: `arc_named_after.py:a_sign_stands`
-- `sign_before_note` read only OFF by default: `chord_tie_pair.py:_PageInk.__init__`, `sign_from_another_part.py:system_plan`
+- `sign_before_note` read by tools: `arc_named_after.py:a_sign_stands`, `chord_tie_pair.py:_PageInk.__init__`
+- `sign_before_note` read only OFF by default: `sign_from_another_part.py:system_plan`
 - `sign_before_note` belongs to: `--mark accidental`
 
 ### `sign_before_note_ink` (Q.SIGN_BEFORE_NOTE_INK) -- LIVE

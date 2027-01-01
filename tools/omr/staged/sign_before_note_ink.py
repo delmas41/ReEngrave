@@ -348,7 +348,7 @@ def gather_signs_before_notes(log: Any, pws: Any, cells: Sequence[Any], page_map
         n += 1
     log.observe(R.page(p), Q.SIGN_BEFORE_NOTE_INK, "census", reader=READERS.INK_SHAPE_LAYER, frame=FRAME_PAGE, **census)
     if keep is not None:
-        # ROADMAP 2.751 (switch OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, built OFF): the same page, asked again at each chord note's own height; files its own rows only
+        # ROADMAP 2.751 (switch OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, default ON 2027-01-01): the same page, asked again at each chord note's own height; files its own rows only
         n += SNH.gather_signs_at_notes_height(log, pws, cells, ink, staff, keep)
     if progress:
         print(f"  gather signs before notes p{p}: {n} rows; " + ", ".join(f"{k} {v}" for k, v in census["answers"].items()), flush=True)

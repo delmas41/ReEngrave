@@ -320,7 +320,7 @@ SIGN_TWO_READINGS_SWITCH = Switch("OMR_SIGN_TWO_READINGS", _sign_two_readings_en
 
 
 def _sign_at_notes_height_enabled() -> bool:
-    """ROADMAP 2.751: `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT` (built OFF), read where it is defined, `sign_at_notes_height.enabled`."""
+    """ROADMAP 2.751: `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT` (default ON 2027-01-01), read where it is defined, `sign_at_notes_height.enabled`."""
     from . import sign_at_notes_height as _SNH
     return _SNH.enabled()
 

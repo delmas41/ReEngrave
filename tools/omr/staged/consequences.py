@@ -3066,7 +3066,7 @@ def _sign_at_notes_height_also_reads(log: Log, subject: Subject, level: Verdict)
             "the SAME CELL at the same letter and octave up to the next sign of the bar there. Never decides, never moves, adds or re-pitches "
             "a note, never where the note already has that spelling, never leaves the cell.")
 def narrow_sign_at_notes_height(log: Log, subject: Subject, level: Verdict) -> List[Verdict]:
-    """ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF: its cause is never filed). One sign was read level with this note of a chord
+    """ROADMAP 2.751 (switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, when off its cause is never filed). One sign was read level with this note of a chord
     (NARROWED `sign_level_with_this_note`), and the note is spelled otherwise: two spellings fit, so EVALUATE goes silent between them and
     INFER chooses (`inferences.choose_sign_at_notes_height`, labelled). A sign lasts to the end of the bar, so the later notes at that letter
     and octave follow, up to the next sign of their own (a boxed one, one read from ink, or another level with its note). The bar's order is

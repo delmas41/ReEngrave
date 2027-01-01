@@ -1,4 +1,4 @@
-"""ROADMAP 2.744 -- the tie order (2.734, switch `OMR_ARC_BOUND_FIRST_THEN_NAMED`, built OFF) calls two heads one place only where BOTH heads' ink says so. STAGED.
+"""ROADMAP 2.744 -- the tie order (2.734, switch `OMR_ARC_BOUND_FIRST_THEN_NAMED`, default ON 2027-01-01) calls two heads one place only where BOTH heads' ink says so. STAGED.
 
 Sean 2026-12-30: "Build the tie order repair". The case: Litolff p5 Flute bars 168-169, top note. Bar 168's head is misread F6 and its ink reads no line or space; the tie order took
 "same place" from the boxes and renamed the correctly read E flat (his E flat 6) to F sharp, plain. NEVER a name copied across a curve on a box's word.

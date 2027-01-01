@@ -1,5 +1,5 @@
 """ROADMAP 2.751 -- a note that takes its sign across a tie from a GUESSED note is guessed too (STAGED EXPORT, `export._record_tie_spans`,
-switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF). CLAUDE.md [4.1]: nothing uncertain is written unmarked.
+switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, default ON 2027-01-01). CLAUDE.md [4.1]: nothing uncertain is written unmarked.
 
 The case is REAL (rule 7): Litolff (imslp575951) full-size, page index 10, Bassoon. A natural is printed before a half note B
 (`glyph/10/1/3/13/6`); INFER chose it, so it is written blue. It is tied over the barline to `glyph/10/1/3/14/4`, read B flat from the key,

@@ -1,5 +1,5 @@
 """ROADMAP 2.751 -- the sign before each note of a chord, read at that note's own height with the staff lines left in
-(switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, built OFF): GATHER `sign_at_notes_height.measure_page`, ADJUDICATE
+(switch `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT`, default ON 2027-01-01): GATHER `sign_at_notes_height.measure_page`, ADJUDICATE
 `adjudicate_sign_at_notes_height` over `read_notes`, EVALUATE `narrow_sign_at_notes_height`, INFER `choose_sign_at_notes_height`, EXPORT
 `sign_at_notes_height_guess_of`.
 
@@ -67,8 +67,8 @@ def kind(name, **kw):
 
 
 class TestSwitch(unittest.TestCase):
-    def test_off_unless_named(self):
-        for val, want in ((None, False), ("", False), ("0", False), ("no", False), ("yess", False), ("1", True), ("on", True)):
+    def test_unset_is_on_and_zero_gives_the_old_behaviour(self):
+        for val, want in ((None, True), ("0", False), ("false", False), ("no", False), ("off", False), ("1", True), ("on", True)):
             e = {k: v for k, v in os.environ.items() if k != S.ENV}
             if val is not None:
                 e[S.ENV] = val
