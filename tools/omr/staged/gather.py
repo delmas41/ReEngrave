@@ -3334,6 +3334,7 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
         for job in jobs:
             census["observed" if _file_far_head_reading(log, job, ctx)
                    else "abstained"] += 1
+        ctx.drop_answers()                # ROADMAP 2.768: kept searches live for one page
     # A pool that just reached the minimum frees every page held for want of it.
     if pooled is not None and state.held:
         still = []
@@ -3344,6 +3345,7 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
                 continue
             for job in hjobs:
                 _file_far_head_reading(log, job, hctx)
+            hctx.drop_answers()
         state.held = still
     if own_state:
         finish_far_head_ledger_positions(log, state)
@@ -3360,6 +3362,7 @@ def finish_far_head_ledger_positions(log: Log, state: FarHeadState) -> None:
             hctx.adopt(pooled, f"document pool n={len(state.pool)}")
         for job in hjobs:
             _file_far_head_reading(log, job, hctx)
+        hctx.drop_answers()
     state.held = []
 
 
