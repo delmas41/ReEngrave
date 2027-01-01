@@ -15227,3 +15227,23 @@ Nine cases, on two publishers, is few.
 **Not checked:** the 134 heads and 70 notes above one by one; curves never joined at both ends; pages beyond the twelve.
 The replays used the records decided on the 12-29 recount's tree, from the binder on. The last ones ran on this branch's tree, whose other landings also moved rests and beats; only
 ties, slurs and the names above were compared, and in the pages where the second reader changed nothing the code path is the plain one.
+
+## LANE 2.759: RULE A OF 2.728 NEVER ENDS A CURVE ON HELD INK (STAGED; branch `lane-2.759-arc-end-never-on-a-withheld-head`; rule A still OFF)
+
+**The cause.** The page arc pass asks two different lists "which heads may a curve end on". The binder leaves out heads held back from the arcs (`ownership._found_heads_withheld_from_arcs`, ADJUDICATE) and stops at unread ink.
+The later rules build their own list (`chord_tie_pair._PageInk`), which never asks. Rule A saw the held head as the bottom note of the column its tip stood over, and overrode the binder's `unread_ink_at_end`.
+**The process lesson.** A guard applied by hand at each head list is missing from the next list somebody writes. Ask which list a new rule reads.
+
+**The rule** (ours): a curve ends only on a note that is written. NEVER an end the binder stopped at unread ink; NEVER an end moved into the column of a held head; not moved to the note beside it. The curve stays as the binder left it (refused: red).
+A second defect found by the replay: a curve rule A named that the file cannot hold (Brahms p19 Horn, the two notes in two voices) lost the red words it had. EXPORT now says `arc: tie or slur unread` on both notes (rule-A curves only).
+
+**The 2603r7 control's `OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE=0` is the same cause**: with the guard disarmed, rule D reads the same unfiltered list and writes the tie onto the held head `3/0/1/0/12`.
+**NOT fixed, because it changes behaviour with rule A off:** rules C, D and 2.697 (all ON) read that list too. On today's main rule D writes a tie onto a held head on full-size p9 (Flute bar 288, `9/1/0/0/14`); his bar prints the chord tied and the scorer lists nothing wrong there.
+
+**The failing case's fixtures are from the POCKET scan** (imslp984073: staff space 16 px at 600 dpi, `carried_from` in his bar truth names the same box), not the full-size imslp575951. On the full-size print bars 292-294 Oboes are F5+G5 seconds with two ties each (crop `out/print/arc-ends-1231/`);
+his bars say `F5+G5/2~`. So the held head is a real note, every curve there is a tie, and "slur onto it" was wrong. On the full-size read no rule-A curve there changes.
+
+**Replay** (saved gathers, no page read: 12-31 unset records, 12-30 all-on records for Brahms p8 and p25; rule A on against off, all else main's defaults; `library/_manager-reads-1231/l2759/`). Answered pages: **judged right->wrong 0, right->gone 0, red lost 0.**
+Litolff: 7 slurs come right (p1 1, p3 4, p8 1, p9 1) and 1 invented slur goes (p2). Brahms: no slur comes right; 1 invented blue curve goes (p1). The never refuses 5 curves, all Brahms, all at unread page ink (p1 1, p4/5 slice 1, p8 1, p19 2); without it no right slur more is written.
+Tests with rule A at 1 and at 0: 86 arc, slur, tie and curve files 1,166 passed; flag, registry, reach, inventory, claim, flow-map, docindex 1,051 passed, 8 skipped. `staged.check` 254 both ways.
+Not done: no page read, no gather, whole fast tier not run, changed curves on unanswered pages not looked at on the print.
