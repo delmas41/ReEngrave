@@ -10,6 +10,13 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2027-01-01 -- Two more switches ON after the shared page read; the read filed
+
+STAGED. Default ON, turned off by 0/false/no/off: `OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE` (2.745, inferred nothing on the read),
+`OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE` (2.754). Left off: 2.752 (a tie Sean saw at Litolff Flutes 45 goes; a replay traces
+it to 2.752, not the tie order), 2.744, 2.751, the words reader and 2.756. Per plate and every loss: loss-ledger FINDINGS, "ONE PAGE READ
+FOR THE 12-31 SHARED LANDING".
+
 ## 2026-12-31 -- Nineteen switches turned ON (Sean: "go ahead and turn the ones on that we had yesterday")
 
 STAGED. Default ON, each still turned off by 0/false/no/off: `OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE`,

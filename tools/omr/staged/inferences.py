@@ -3604,7 +3604,7 @@ def _a_mark_still_unexplained(log: Log, cell: Subject, beats: Sequence[_Beat]) -
 
 
 def dot_other_parts_print(log: Log, cell: Subject) -> Tuple[Optional[str], Optional[Dict[str, Any]]]:
-    """ROADMAP 2.745 (`OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE`, default OFF). `(None, plan)` where this staff's bar takes the dot,
+    """ROADMAP 2.745 (`OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE`, default ON 2027-01-01). `(None, plan)` where this staff's bar takes the dot,
     else `(why, None)`. THE RULE, as a musician says it: where a bar is short by exactly one dot, and another part of the system prints that
     dot on a note at the same beat, with the same note lengths on the same beats in that bar, the note takes the dot, written blue ("the same
     rhythm" is our wording). NEVER: where no other part prints the dot; where the bar is short by anything else; written plain; a tuplet

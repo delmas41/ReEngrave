@@ -300,8 +300,8 @@ WHITE_INSIDE_HALF_ENV = "OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE"
 
 
 def white_inside_is_half_enabled() -> bool:
-    """`OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE`, built OFF (allow-list)."""
-    return os.environ.get(WHITE_INSIDE_HALF_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE`, ON by default since 2027-01-01 (Sean's standing rule of 2026-12-31); 0/false/no/off turns it off."""
+    return os.environ.get(WHITE_INSIDE_HALF_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def head_kind(cls: Optional[str]) -> Optional[str]:
@@ -843,7 +843,7 @@ class FarHeadPage:
         return self._read_once_at(subject, box, cls, global_lines, not_ledger, gap_max)
 
     def _half_note_by_white_inside(self, box: Sequence[float], global_lines: Sequence[float], h: float) -> Optional[Dict[str, Any]]:
-        """ROADMAP 2.754 (flag `OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE`, default OFF; Sean 2026-12-31). THE RULE (a
+        """ROADMAP 2.754 (flag `OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE`, default ON 2027-01-01; Sean 2026-12-31). THE RULE (a
         musician's words): a head with white inside is a half note, so it is measured as a half note whatever the box calls it. Asked
         only of a head the box calls black whose own ink (INK: `head_ink_box`, grown from the box) is refused as too tall for one BLACK
         head, is one head by this page's half-note height, and shows white inside (INK: `head_interior_white`'s white-run share of the

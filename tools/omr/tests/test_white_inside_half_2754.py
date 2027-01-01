@@ -23,7 +23,7 @@ def _read(name, monkeypatch, on):
     if on:
         monkeypatch.setenv(FH.WHITE_INSIDE_HALF_ENV, "1")
     else:
-        monkeypatch.delenv(FH.WHITE_INSIDE_HALF_ENV, raising=False)
+        monkeypatch.setenv(FH.WHITE_INSIDE_HALF_ENV, "0")
     boxes = [(s, k, tuple(b)) for s, k, b in c["boxes"]]
     heads = [dict(subject=s, box=b, cls=k, pos=0, score=0.0, global_lines=c["global_lines"]) for s, k, b in boxes if k.startswith("notehead")]
     ctx = FH.FarHeadPage(CROPS[name], heads, boxes, {c["staff"]: c["staff_lines"]})
@@ -32,8 +32,10 @@ def _read(name, monkeypatch, on):
     return ctx.read(c["subject"], tuple(c["box"]), c["cls"], c["global_lines"])
 
 
-def test_the_switch_is_off_by_default(monkeypatch):
+def test_the_switch_is_on_unset_and_zero_turns_it_off(monkeypatch):
     monkeypatch.delenv(FH.WHITE_INSIDE_HALF_ENV, raising=False)
+    assert FH.white_inside_is_half_enabled()
+    monkeypatch.setenv(FH.WHITE_INSIDE_HALF_ENV, "0")
     assert not FH.white_inside_is_half_enabled()
 
 

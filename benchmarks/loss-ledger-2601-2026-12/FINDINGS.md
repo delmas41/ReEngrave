@@ -15227,3 +15227,69 @@ Nine cases, on two publishers, is few.
 **Not checked:** the 134 heads and 70 notes above one by one; curves never joined at both ends; pages beyond the twelve.
 The replays used the records decided on the 12-29 recount's tree, from the binder on. The last ones ran on this branch's tree, whose other landings also moved rests and beats; only
 ties, slurs and the names above were compared, and in the pages where the second reader changed nothing the code path is the plain one.
+
+## ONE PAGE READ FOR THE 12-31 SHARED LANDING (2.744, 2.745, 2.751, 2.752, 2.754, 2.756)
+
+STAGED, all five stages, exported. Filed 2027-01-01 from the read's own files (`library/_manager-reads-1231/landing/`, score script
+`zsh run.sh score`) and the ON record rows. Tree `8aa37a330` (before the nineteen switches of 12-31 went on, so the read did not hold them).
+Nine slices, each read twice (unset, on), scored on 14 of Sean's answered pages (Brahms 1, 4, 5, 8, 14, 19, 25; Litolff 1, 2, 3, 5, 7, 8, 9).
+
+The eleven switches ON: `OMR_ARC_BOUND_FIRST_THEN_NAMED` (with 2.744's repair), `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (2.752),
+`OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE` (2.745), `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT` (2.751),
+`OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE` (2.754), `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE` and the five 2.756 rules.
+
+### What moved in his answered bars (from the score files; all eleven together)
+
+Brahms (seven pages):
+- notes: wrong -> right 21, not written -> right 2; extra notes wrong -> right 5, right -> wrong 1
+- values: wrong -> right 2, not written -> right 2
+- ties: not written -> right 4, wrong -> right 1. slurs: not written -> right 1. hairpins: not written -> right 2
+- dynamics: wrong -> right 13, not written -> right 7, right -> wrong 5, right -> gone 3
+- words: wrong -> right 19, not written -> right 15, right -> gone 5
+- staccato: right -> wrong 1
+
+Litolff (seven pages):
+- notes: wrong -> right 19, right -> wrong 1
+- ties: wrong -> right 5, not written -> right 3, drawn blue -> right 2, drawn blue -> gone 1. slurs: drawn blue -> right 4
+- dynamics: wrong -> right 4. words: not written -> right 6, wrong -> right 2. tremolo slash: not written -> right 1
+
+Red and blue by page, unset -> on (marks in the exported file, `counts.py`): red Brahms p1 58->48, p14 78->77, Litolff p3 38->34,
+p5 11->14, p7 198->196, p8 48->46; others unchanged. Blue Brahms p14 75->99, p5 93->104, p8 76->85, p4 89->84, Litolff p2 105->116,
+p3 160->175, p5 92->110, p9 162->182.
+
+### Every loss, with its switch (ON record rows)
+
+Right -> wrong 8, right -> gone 8, not written -> wrong 0, and one tie he saw that is no longer drawn.
+
+- Brahms p1 bar 16, Cello, Contrabass, Bassoon `cresc.` gone (3): the words reader (`page_words` refuses; the old reader read it). Words family.
+- Brahms p19 bar 364, Flute, Oboe, Viola `più f` gone (3); Cello, Contrabass, Bassoon an extra `p` (3) and Contrabass, Bassoon `più f`
+  written `f` (2); Oboe an extra staccato (1): `più` is not read, so its letters become dynamic letters and the dot of its i a staccato
+  (unset refuses that dot as `dot_of_an_i`). Words family.
+- Brahms p19 bar 352, Flute and Horn `a 2` gone (2): words family.
+- Litolff p1 Clarinets bar 18, C sharp written C flat, blue (1): the box claimed by a word at unset (`ink_owner` word 0.71) is a printed
+  flat when no word is read there. Words family.
+- Brahms p14 Viola bar 276, an extra F sharp, blue (1): 2.751 (`choose_sign_at_notes_height`). The same head was already an extra F natural
+  unset; the scorer pairs by pitch, so the one note reads as one wrong -> right and one right -> wrong.
+- Litolff p1 Flutes bar 45, the tie he saw from the C is no longer drawn (scored drawn-blue -> wrong): **2.752, not the tie order**.
+  The shared-landing account named the tie-order switch. Replayed on the saved ON record (`turnon0101/replay.py`): all eleven less the tie
+  order still loses it; all eleven less 2.752 keeps it; the three of 2.752, 2.745, 2.754 alone on the unset gather loses it. Cause: 2.752
+  rightly moves bar 46's upper note from F to E flat, the arc pass then reads the curve over bars 45-46 as the E flats' tie, and the
+  blue curve that had stood on the C goes with it. The same move gains the E flat's tie.
+
+### The switches not traced to a loss in the right -> wrong or gone counts
+
+- **2.745**: no judged loss. **It inferred nothing on any of the nine slices**, its one known case (Brahms p19 Clarinet 352) included:
+  turning it on is clean and unproven on a page.
+- **2.754**: no judged loss. Two notes wrong -> right, his two known cases: Litolff p5 Horn bar 169 (C), p7 Violin II bar 224 (A). One
+  other head changed blue -> plain in a bar with no judged answer (Litolff p4 bar 22).
+- **2.752**: no right -> wrong and no right -> gone by the scorer's count. Right: Brahms p14 two heads (bars 36 and 39), Litolff p2 bar 50,
+  p3 bar 104, p7 bar 58, p9 bar 128 (two heads), p1 bar 46's tie. Gone: the p1 bar 45 tie above. Not judged (bars with no judged answer):
+  Brahms p7, p13 (one head each), Litolff p0 (one), p4 (one).
+
+### What this read did not try
+
+The words rules were read on two-to-four-page slices, so "a word known from earlier pages" never saw the pages where `più`, `cresc.` and
+`a 2` are printed clearly. A longer read has not been tried.
+
+**Turned on 2027-01-01** (standing rule): 2.745, 2.754. **Left off:** 2.752 (the tie above: his to rule on), 2.744, 2.751, 2.756 and the
+words reader. The combination on main (the nineteen of 12-31 with these two) has had no page read.

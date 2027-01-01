@@ -42,7 +42,7 @@ more than one everybody has read.
     verdict: a decision is a READING, and replacing a reading with a guess is
     the thing that makes a cleanup count unable to tell a reading fault from
     an inference fault.
-    ONE DECLARED EXCEPTION (ROADMAP 2.745, default OFF; `Rule.dots_a_plain_reading`):
+    ONE DECLARED EXCEPTION (ROADMAP 2.745, default ON 2027-01-01; `Rule.dots_a_plain_reading`):
     a note read plain may be given the ONE augmentation dot the other parts print
     where its bar lacks exactly it (Sean 2026-12-30), written GUESSED, the plain
     reading kept as the other candidate. Nothing else about a DECIDED verdict.
@@ -373,13 +373,13 @@ def _flags_from_ink_enabled() -> bool:
 FLAGS_FROM_INK_SWITCH = Switch("OMR_FLAGS_COUNTED_FROM_THEIR_OWN_INK", _flags_from_ink_enabled)
 
 
-#: ROADMAP 2.745 (Sean 2026-12-30: "Write it blue", "Yes, as a rule"). Default OFF, so an ALLOW-LIST: a typo must leave it OFF.
+#: ROADMAP 2.745 (Sean 2026-12-30: "Write it blue", "Yes, as a rule"). ON by default since 2027-01-01 (Sean's standing rule of 2026-12-31).
 OTHERS_PRINT_DOT_ENV = "OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE"
 
 
 def others_print_dot_enabled() -> bool:
-    """Read the 2.745 flag. Only an explicit on-word is ON."""
-    return os.environ.get(OTHERS_PRINT_DOT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """Read the 2.745 flag. ON unless set to 0, false, no or off."""
+    return os.environ.get(OTHERS_PRINT_DOT_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 OTHERS_PRINT_DOT_SWITCH = Switch(OTHERS_PRINT_DOT_ENV, others_print_dot_enabled)
@@ -510,7 +510,7 @@ class Inference(str, Enum):
     #: ROADMAP 2.714. A length ADJUDICATE left NARROWED because a flag is seen on the stem and its strokes could not be counted, given the
     #: fewest flags the ink shows. Written GUESSED (blue), the other counts carried; never the value without a flag.
     WRITE_FEWEST_FLAGS_SEEN = "write_fewest_flags_seen"
-    #: ROADMAP 2.745 (switch `OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE`, default OFF). A bar one dot short, where another part of the system
+    #: ROADMAP 2.745 (switch `OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE`, default ON 2027-01-01). A bar one dot short, where another part of the system
     #: with the same note lengths on the same beats PRINTS that dot: the note takes it, GUESSED (blue), both lengths carried. The ONE rule whose
     #: prior is a DECIDED verdict -- a note ADJUDICATE read plain (see `Rule.dots_a_plain_reading`).
     DOT_THE_OTHER_PARTS_PRINT = "dot_the_other_parts_print"

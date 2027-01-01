@@ -281,12 +281,12 @@ class TestAFlagBoxWithNoInkOfItsOwn(unittest.TestCase):
 
 
 class TestTheSwitch(unittest.TestCase):
-    def test_off_unset_and_on_only_by_an_on_word(self):
+    def test_on_unset_and_off_only_by_an_off_word(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(ENV, None)
-            self.assertFalse(infer.others_print_dot_enabled())
-            self.assertNotIn(_rule(), infer.enabled_rules())
-        for word, on in (("1", True), ("true", True), ("on", True), ("yes", True), ("0", False), ("", False), ("2", False)):
+            self.assertTrue(infer.others_print_dot_enabled())
+            self.assertIn(_rule(), infer.enabled_rules())
+        for word, on in (("1", True), ("true", True), ("on", True), ("yes", True), ("0", False), ("false", False), ("no", False), ("off", False), ("", True)):
             with mock.patch.dict(os.environ, {ENV: word}):
                 self.assertEqual(infer.others_print_dot_enabled(), on, word)
                 self.assertEqual(_rule() in infer.enabled_rules(), on, word)
