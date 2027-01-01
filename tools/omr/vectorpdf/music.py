@@ -16,7 +16,7 @@ REST = {"rest_whole": F(4), "rest_half": F(2), "rest_quarter": F(1), "rest_8": F
         "rest_32": F(1, 8)}
 HEAD = {"head_black": F(1), "head_half": F(2), "head_whole": F(4)}
 ACC = {"flat": -1, "natural": 0, "sharp": 1, "double_sharp": 2}
-DYNAMICS = {"dyn_f": "f", "dyn_p": "p", "dyn_sf": "sf", "dyn_fp": "fp", "dyn_ff": "ff", "dyn_mfp": "mfp",
+DYNAMICS = {"dyn_f": "f", "dyn_p": "p", "dyn_sf": "sf", "dyn_fp": "fp", "dyn_ff": "ff", "dyn_mf": "mf",
             "dyn_pp": "pp", "dyn_s": "s"}
 
 

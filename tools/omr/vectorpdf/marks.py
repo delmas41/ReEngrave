@@ -157,6 +157,18 @@ def staff_of(system, y, far):
     return k
 
 
+def _dynamic_marks(letters, sp):
+    """The letters that stand side by side are one mark: m f p. Two marks far apart at one height stay two."""
+    groups = []
+    for g in sorted(letters, key=lambda g: g.left):
+        near = [grp for grp in groups if abs(grp[-1].y - g.y) < 0.3 * sp and g.left - grp[-1].right < 0.5 * sp]
+        if near:
+            near[-1].append(g)
+        else:
+            groups.append([g])
+    return groups
+
+
 def _dynamic_staff(reader, grp):
     """The staff above, unless it hangs over the one below; never a staff with no note there when the other has one."""
     system, y = reader.system, grp[0].cy
@@ -192,13 +204,7 @@ def _place(reader, bars, k, x):
 def read_directions(reader, bars, header):
     system, page = reader.system, reader.page
     sp = system.staves[0].sp
-    dyn = sorted((g for g in reader.glyphs if g.name in DYNAMICS), key=lambda g: (round(g.y), g.x))
-    groups = []
-    for g in dyn:
-        if groups and abs(groups[-1][-1].y - g.y) < 0.3 * sp and g.left - groups[-1][-1].right < 0.5 * sp:
-            groups[-1].append(g)
-        else:
-            groups.append([g])
+    groups = _dynamic_marks([g for g in reader.glyphs if g.name in DYNAMICS], sp)
     for grp in groups:
         reader.used.update(map(id, grp))
         k = _dynamic_staff(reader, grp)

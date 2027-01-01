@@ -261,6 +261,19 @@ class Routing(unittest.TestCase):
 
 
 
+class DynamicMarks(unittest.TestCase):
+    def _marks(self, *letters):
+        from types import SimpleNamespace as NS
+        got = marks._dynamic_marks([NS(name=n, left=a, right=b, y=y) for n, a, b, y in letters], 5.0)
+        return ["".join(music.DYNAMICS[g.name] for g in grp) for grp in got]
+
+    def test_mf_and_the_p_tucked_under_it_are_mfp(self):  # minuet, bar 9, as the source draws it
+        self.assertEqual(self._marks(("dyn_mf", 117.6, 132.3, 562.9), ("dyn_p", 127.9, 136.5, 562.9)), ["mfp"])
+
+    def test_a_p_and_an_ff_at_two_ends_of_a_line_are_two_marks(self):
+        self.assertEqual(self._marks(("dyn_p", 391.2, 399.8, 566.2), ("dyn_ff", 72.8, 86.3, 567.2)), ["ff", "p"])
+
+
 class AcrossBars(unittest.TestCase):
     def _movement(self, *events):
         from types import SimpleNamespace as NS

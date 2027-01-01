@@ -54,6 +54,10 @@ flat, F sharp to F) was written as a tie: seven in Gory 39. It is a slur; the C 
 are known. (b) A trill line that runs over a line end was cut in two and the second half never ended, so a dashed line ran
 on for pages: three trills. (c) LilyPond stops a trill line where its last note starts; it now runs to that note's end.
 
+**One more, found while laying the score out like the Dover.** Dynamics close together were run into one mark ("mfpp", "pff",
+"fsf"): 16 in the minuet, and one place each in movements I and IV. Letters are one mark only when side by side on one line; and one
+glyph was misnamed (it is *mf*, not *mfp*). No note changed.
+
 **Routing.** Over the 1,158 PDFs in `library/editions`: 1,065 scans, silent, old way; 73 computer-made in a font we do
 not know, old way, said so; 3 others refused with a reason; 17 taken. About 0.01 s for a scan, 0.3 s for a made PDF.
 
