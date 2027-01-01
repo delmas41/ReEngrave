@@ -193,3 +193,32 @@ No gather or page read. Brahms p25 was replayed from the 12-30 all-switches reco
 `judged score` not run (the rule changes no value in the record). The whole fast tier not run. No answered pages exist outside
 these 14 (the pocket pages are not used). Litolff string staves with no name in a slice have no known transposition, so A does
 not fire on them there; how many notes that or a disagreeing partner blocked was not counted.
+
+## Lane 2.762 round 2 -- an octave partner names the sign and stays blue (Sean 2027-01-01, "Pre 1900 yes in blue"). STAGED, same switch, OFF
+
+Cause: round 1 let a partner in any octave write the note black; he allows black only for the same sounding pitch.
+Process lesson: the partner's own sign must be read, not guessed -- the first replay turned a right A natural into A-flat
+(Litolff p5 bar 170) from a partner whose flat was itself a blue guess.
+
+Rule: same sounding pitch and beat -> black; only octaves -> the sign is named (INFER takes it where it was left open,
+candidates kept) and the note stays blue; partners that disagree, or a guessed partner -> nothing.
+
+Measure (14 answered pages, saved records re-decided, no page read, ON against unset), right / wrong / not judged:
+- Black (same pitch): Brahms 48 / 1 / 1 (p1 4, p4 8, p5 3, p8 0+1 not judged, p14 3+1 wrong, p19 22, p25 8);
+  Litolff 9 / 0 / 0 (p1 1, p2 3, p3 5).
+- Named, still blue (octave): Brahms 40 / 0 / 1 (p1 6, p4 10, p5 3, p8 0+1, p14 8, p19 11, p25 2);
+  Litolff 13 / 0 / 0 (p2 8, p5 3, p9 2).
+- Judged right->wrong 0. The one wrong black is Brahms p14 Viola bar 273 (as in round 1: the sign is right by his bar, the
+  scored error is the rest before it, which we do not write); it was blue before.
+- Written file: no pitch and no <accidental> differs on any of these pages. The octave case changes only the record, plus
+  one Litolff note whose blue guess now gives the partner as its reason (right).
+- Unset export is byte-identical to origin/main (6f360c063) on Litolff p5 slice and Brahms p1 slice.
+
+Year: no engraving or publication year for imslp317803 is on file (library sidecar, catalog, dossier). Brahms fires only on
+the composer's era, filed on each row as "year from the composer's era, not the print (romantic)". Page 1 prints the work's
+first publication (1877), not this edition's engraving. DECISIONS 2026-12-29 says the engraving year counts; if this
+complete edition was engraved after 1900 the rule must not fire on it. The year needs asking.
+
+Checks: 278 passed (this lane's tests, flag, flow-map, infer, capture, reach, ink-rules, evaluate-order);
+`staged.check` switches ON 255, and origin/main also counts 255.
+Not checked: no gather or page read; whole fast tier; `judged score`; pages outside these 14.
