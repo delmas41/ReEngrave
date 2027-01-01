@@ -7842,7 +7842,7 @@ def _arc_neighbour_reads(ev: Evidence, page: Any) -> Dict[str, Any]:
 
 def _arcs_to_the_staff_of_their_notes(ev: Evidence, page: Any, out: List[Dict[str, Any]], items: Sequence[Tuple[Any, Dict[str, Any]]],
                                       peers: Sequence[Dict[str, Any]], ctx: Optional[Dict[int, Dict[str, Any]]], used: List[str], skip: int) -> None:
-    """ROADMAP 2.726 rule ONE (`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`, OFF; the rule, its nevers and ink-or-box are `arc_with_its_neighbours`'): after every run is
+    """ROADMAP 2.726 rule ONE (`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`, default ON 2026-12-31 (Sean); the rule, its nevers and ink-or-box are `arc_with_its_neighbours`'): after every run is
     bound on its own staff, a run the binder REFUSED there whose two ink tips both stand at the notes of ONE neighbouring staff is bound on that staff, by the same binder.
     The later steps of the pass (the chord's own ties, the open ends, the ink's last word) then see it there. `skip`: the entries of `out` before the first of `items`."""
     from .. import arc_with_its_neighbours as AWN
@@ -8660,7 +8660,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             _file_refused_binding(ev, entry, b, why, dt, sp, home)
     from .. import arc_with_its_neighbours as _AWN
     if _AWN.whose_notes_enabled():
-        _arcs_to_the_staff_of_their_notes(ev, page, out, items, peers, twin_ctx if twin_on else None, used, len(no_ink))          # ROADMAP 2.726 rule one (built OFF)
+        _arcs_to_the_staff_of_their_notes(ev, page, out, items, peers, twin_ctx if twin_on else None, used, len(no_ink))          # ROADMAP 2.726 rule one (default ON 2026-12-31 (Sean))
     if twin_on:
         _chord_note_own_ties(ev, twin_ctx, used)
         if _AOE.enabled():
@@ -8674,10 +8674,10 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
     if _CTP.enabled():
         _CTP.read_chords(ev, page, out, items)          # ROADMAP 2.697 (built OFF), after every other rule: a chord's two ties read as a pair
     if _AWN.pair_enabled():
-        _AWN.write_pairs(ev, page, out, items)          # ROADMAP 2.726 rule two (built OFF)
+        _AWN.write_pairs(ev, page, out, items)          # ROADMAP 2.726 rule two (default ON 2026-12-31 (Sean))
     if _AWN.changed_sign_enabled():
-        _AWN.name_changed_signs(ev, page, out, items, _arc_neighbour_reads(ev, page))          # ROADMAP 2.726 rule three (built OFF): the kind is settled at EVALUATE
-    from .. import arc_whole_curve as _AWC          # ROADMAP 2.728, four rules (all built OFF), in this order: whole curves, then their ends, then what stands inside them
+        _AWN.name_changed_signs(ev, page, out, items, _arc_neighbour_reads(ev, page))          # ROADMAP 2.726 rule three (default ON 2026-12-31 (Sean)): the kind is settled at EVALUATE
+    from .. import arc_whole_curve as _AWC          # ROADMAP 2.728, four rules (C, D default ON 2026-12-31 (Sean); A, the tip, and B, pieces, still OFF), in this order: whole curves, then their ends, then what stands inside them
     if _AWC.pieces_enabled():
         _AWC.join_pieces(ev, page, out, items, _arc_neighbour_reads(ev, page))          # rule B
     if _AWC.tip_enabled():

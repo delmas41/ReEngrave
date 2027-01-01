@@ -27,8 +27,10 @@ def old_on(monkeypatch):
     monkeypatch.setenv(PT.OLD_ENV, "1")
 
 
-def test_the_switch_is_off_unless_asked(monkeypatch):
+def test_the_switch_is_on_unset_and_zero_turns_it_off(monkeypatch):
     monkeypatch.delenv(PT.OLD_ENV, raising=False)
+    assert PT.old_notation_enabled()
+    monkeypatch.setenv(PT.OLD_ENV, "0")
     assert not PT.old_notation_enabled()
     monkeypatch.setenv(PT.OLD_ENV, "yes")
     assert PT.old_notation_enabled()
@@ -99,7 +101,7 @@ def test_the_real_horns_in_c_change_reading_with_the_clef(old_on):
 
 
 def test_switch_off_holds_the_real_staves(monkeypatch):
-    monkeypatch.delenv(PT.OLD_ENV, raising=False)
+    monkeypatch.setenv(PT.OLD_ENV, "0")
     log = _log()
     for st in _fx()["staves"]:
         v = _carry(log, st["staff"])
@@ -161,7 +163,7 @@ def _range_log():
 
 
 def test_switch_off_the_three_notes_veto_as_before(monkeypatch):
-    monkeypatch.delenv(PT.OLD_ENV, raising=False)
+    monkeypatch.setenv(PT.OLD_ENV, "0")
     v = _carry(_range_log(), "staff/6/1/4")
     assert v.value is None and v.reason == "no_octave_fits_the_range"
     assert len(v.detail["range_test"]["readings"]["octave_lower"]["out_of_range"]) == 3
@@ -193,7 +195,7 @@ def _bass_f(detail):
 
 
 def test_switch_off_a_bass_clef_horn_is_held_whatever_the_year(monkeypatch):
-    monkeypatch.delenv(PT.OLD_ENV, raising=False)
+    monkeypatch.setenv(PT.OLD_ENV, "0")
     v = _bass_f(LITOLFF_1870)
     assert v.value is None and v.reason == "interval_held_horn_in_bass_clef_old_or_new_notation_not_decided"
 

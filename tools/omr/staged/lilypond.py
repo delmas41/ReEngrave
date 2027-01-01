@@ -900,7 +900,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
             bars[_run_first_bar + meter_unread_cell].meter_unread = True
             counters["meters_not_read"] += 1
         if len(bars) - _run_first_bar == run.n_measures:
-            for _j, _b in enumerate(bars[_run_first_bar:]):          # ROADMAP 2.544 r2 (0 on every bar with the switch unset)
+            for _j, _b in enumerate(bars[_run_first_bar:]):          # ROADMAP 2.544 r2 (0 on every bar with the switch off)
                 _b.written_voice = getattr(run.cells.get(_j), "written_voice", 0)
         if run.held_neighbours and len(bars) > _run_first_bar:
             bars[_run_first_bar].held_neighbours = tuple(run.held_neighbours)       # ROADMAP 2.738 (c) (none with it OFF)
@@ -1175,7 +1175,7 @@ def _meter_unread_prefix(bar: _Bar, counters: Dict[str, int]) -> str:
 
 
 def _bars_in_one_context(bars: Sequence[_Bar], wedges: Dict[int, str]) -> None:
-    """ROADMAP 2.544 r2 (nothing where no bar was moved: `OMR_TIED_BAR_KEEPS_ITS_VOICE` unset). LilyPond draws a slur, a hairpin or a tie only inside one
+    """ROADMAP 2.544 r2 (nothing where no bar was moved: `OMR_TIED_BAR_KEEPS_ITS_VOICE` off). LilyPond draws a slur, a hairpin or a tie only inside one
     voice context. A bar the tied-bar rule put in the lower voice's context takes with it each ONE-VOICE bar beside it that a slur, a hairpin or a tie
     joins to it, so an arc that was drawn before is still drawn. The page looks the same (`\\oneVoice`); the MusicXML is not touched. Never a bar in two
     voices, never across one."""
@@ -1585,7 +1585,7 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         SX._pair_arcs(rec, parts, counters))
     wedges_dropped = collections.Counter(SX._place_wedges(rec, parts, counters))
     SX._file_seen_not_written(rec, parts, fermatas_dropped, artics_dropped, ornaments_dropped, wedges_dropped)     # ROADMAP 2.640 (=0: files nothing)
-    SX._file_solid_heads(rec, parts)       # ROADMAP 2.736 (default OFF: files nothing)
+    SX._file_solid_heads(rec, parts)       # ROADMAP 2.736 (default ON 2026-12-31 (Sean); at 0: files nothing)
 
     offsets, numbering = SX._document_bar_offsets(parts, SX._number_line_held_runs(rec))     # held staves: 2.527 + 2.551 (empty when turned off)
     spans = None if offsets is None else SX._spans_from_numbering(numbering)

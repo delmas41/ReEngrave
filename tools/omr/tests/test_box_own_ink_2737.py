@@ -73,14 +73,15 @@ def step(name, monkeypatch, on):
                                    bar_span=c["span"], header_right=c["hr"], own_ink=cell_ink(name, c, monkeypatch, on))
 
 
-def test_the_switch_is_off_unless_asked(monkeypatch):
+def test_the_switch_is_on_unset_and_zero_turns_it_off(monkeypatch):
     monkeypatch.delenv(BOI.OWN_INK_ENV, raising=False)
-    assert not BOI.own_ink_enabled()
-    for v in ("", "0", "false", "no", "off", "2"):
+    assert BOI.own_ink_enabled()
+    for v in ("0", "false", "no", "off"):
         monkeypatch.setenv(BOI.OWN_INK_ENV, v)
         assert not BOI.own_ink_enabled()
-    monkeypatch.setenv(BOI.OWN_INK_ENV, "1")
-    assert BOI.own_ink_enabled()
+    for v in ("", "1", "2"):
+        monkeypatch.setenv(BOI.OWN_INK_ENV, v)
+        assert BOI.own_ink_enabled()
 
 
 def test_violin_356_a_rests_box_does_not_own_the_stem(monkeypatch):
@@ -372,3 +373,11 @@ def test_never_a_half_notes_open_head():
     for dx in (-6, 0, 6):
         for dy in (-6, 0, 6):
             assert not BOI.solid_head_on_its_stem(b, [x0 + dx, y0 + dy, x1 + dx, y1 + dy], f["sp"], floor=0.5)["head"]
+
+
+@pytest.mark.parametrize("env,asked", [(BOI.HAIR_BREAK_ENV, BOI.hair_break_enabled), (BOI.SOLID_IS_FILLED_ENV, BOI.solid_is_filled_enabled)])
+def test_the_stem_join_switches_are_on_unset_and_zero_turns_them_off(monkeypatch, env, asked):
+    monkeypatch.delenv(env, raising=False)
+    assert asked()
+    monkeypatch.setenv(env, "0")
+    assert not asked()

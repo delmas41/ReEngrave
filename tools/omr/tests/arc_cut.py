@@ -25,13 +25,14 @@ def load_cut(rows):
 
 
 def bind(log, page, env):
-    """`adjudicate_page_arc_binding` on this log with only these lane switches set: its `detail["runs"]`."""
+    """`adjudicate_page_arc_binding` on this log with only these lane switches on (every other one set to 0, since most are ON unset):
+    its `detail["runs"]`."""
     from tools.omr.staged import arc_whole_curve as W
     from tools.omr.staged import arc_named_after as A2
     from tools.omr.staged import arc_with_its_neighbours as N
     names = (N.ENV_WHOSE_NOTES, N.ENV_PAIR, N.ENV_CHANGED_SIGN, W.ENV_PIECES, W.ENV_TIP, W.ENV_ONE_END, W.ENV_OUTER, A2.ENV)
     was = {k: os.environ.pop(k, None) for k in names}
-    os.environ.update(env)
+    os.environ.update(dict({k: "0" for k in names}, **env))
     try:
         spec = A.REGISTRY[Q.PAGE_ARC_BINDING]
         return spec.fn(A.Evidence(log, R.Subject(R.Kind.PAGE, page), spec)).detail["runs"]

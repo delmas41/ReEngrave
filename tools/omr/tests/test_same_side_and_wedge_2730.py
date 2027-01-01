@@ -92,11 +92,11 @@ class TestSameSide:
         folded, blue, _f = SS.read_heads(rows)
         assert not folded and blue == {"a": "b", "b": "a"}
 
-    def test_off_unless_switched_on(self, monkeypatch):
+    def test_on_unset_and_zero_turns_it_off(self, monkeypatch):
         monkeypatch.delenv(SS.ENV, raising=False)
-        assert not SS.enabled()
-        monkeypatch.setenv(SS.ENV, "1")
         assert SS.enabled()
+        monkeypatch.setenv(SS.ENV, "0")
+        assert not SS.enabled()
 
 
 def _wedge_read(name):
@@ -128,8 +128,8 @@ class TestWedge:
         no_tail, _at = _wedge_read("rest_boxed_at_its_knob")
         assert not no_tail                                    # the box is under a space tall; its ink is not
 
-    def test_off_unless_switched_on(self, monkeypatch):
+    def test_on_unset_and_zero_turns_it_off(self, monkeypatch):
         monkeypatch.delenv(WR.ENV, raising=False)
-        assert not WR.enabled()
-        monkeypatch.setenv(WR.ENV, "1")
         assert WR.enabled()
+        monkeypatch.setenv(WR.ENV, "0")
+        assert not WR.enabled()

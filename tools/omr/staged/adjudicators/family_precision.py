@@ -2200,7 +2200,7 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
            Q.CELL_STAFF_SPACE, Q.STEM, Q.STEM_SLASH, Q.STEM_HEAD_CONTACT,
            Q.LETTER_LOOK_COVER, Q.REST_INK_CONTACT, Q.CLAIMED_AREA, Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER,
            Q.GLYPH_STROKES,
-           Q.MARK_GROUP,       # ROADMAP 2.730 rule 2 (OMR_STACCATO_WEDGE_IS_NEVER_A_REST, OFF): a head's own ink centre
+           Q.MARK_GROUP,       # ROADMAP 2.730 rule 2 (OMR_STACCATO_WEDGE_IS_NEVER_A_REST, default ON 2026-12-31 (Sean)): a head's own ink centre
            Q.NOTE_STEM_AT,     # ROADMAP 2.687 move 4: GATHER's mark "this box's ink is a note's stem"
            Q.PAGE_STROKE),     # ROADMAP 2.373: the one gate, asked by ink; ROADMAP 2.567: `Q.PAGE_STROKE`, the page strokes `rest_flag.measure` joins by ink (OMR_REST_NEVER_ON_A_FLAG)
     subjects_from=Q.REST,
@@ -2231,7 +2231,7 @@ def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> O
                                      "rest_owner_refused", "rest_holds_a_stem",
                                      "rest_is_an_accidentals_ink",
                                      BOX_IS_A_NOTE_STEM,     # ROADMAP 2.687 move 4 (OMR_BOX_ON_A_STEM_IS_THE_STEMS, default ON)
-                                     "rest_is_a_staccato_wedge"),     # ROADMAP 2.730 rule 2 (OMR_STACCATO_WEDGE_IS_NEVER_A_REST, OFF)
+                                     "rest_is_a_staccato_wedge"),     # ROADMAP 2.730 rule 2 (OMR_STACCATO_WEDGE_IS_NEVER_A_REST, default ON 2026-12-31 (Sean))
     mode=Mode.ADDITIVE,
 )
 def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
@@ -2698,7 +2698,7 @@ def adjudicate_arc_is_not_an_arc(ev: Evidence) -> Ruling:
 
 
 def _letter_is_a_note(ev: Evidence, detail: Dict[str, Any]) -> Optional[Ruling]:
-    """ROADMAP 2.737 rule 1, the letter's side (switch `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`, default OFF: None, nothing read): a head and a letter cannot both
+    """ROADMAP 2.737 rule 1, the letter's side (switch `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`, default ON 2026-12-31 (Sean); at 0: None, nothing read): a head and a letter cannot both
     own one ink. Brahms p1 Horn bar 8: an f was boxed over a head, its stem and its flag; the head is a note, so the f is not a letter. Asked only of a
     black head of the letter's own cell already DECIDED a head whose ink touches a stem; `box_own_ink.letter_ink_is_a_notes` holds the rule, by ink."""
     from .. import box_own_ink as _BOI
@@ -2761,7 +2761,7 @@ def adjudicate_dynamic_is_not_a_dynamic(ev: Evidence) -> Ruling:
     gate = _ink_owner_gate_more(ev, "dynamic", detail)         # ROADMAP 2.383 (OMR_INK_GATE_MORE_DECIDERS): the one gate, by ink
     if gate is not None:
         return gate
-    note = _letter_is_a_note(ev, detail)                       # ROADMAP 2.737 rule 1 (OMR_BOX_KEEPS_ONLY_ITS_OWN_INK, default OFF)
+    note = _letter_is_a_note(ev, detail)                       # ROADMAP 2.737 rule 1 (OMR_BOX_KEEPS_ONLY_ITS_OWN_INK, default ON 2026-12-31 (Sean))
     if note is not None:
         return note
     return Ruling(value=False, reason="dynamic", used=used, detail=detail)

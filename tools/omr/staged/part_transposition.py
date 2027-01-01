@@ -46,7 +46,7 @@ CONVENTION FROM REFERENCES / WHAT WOULD FALSIFY IT / NOT CONFIRMED BY SEAN (the 
   NOT CONFIRMED BY SEAN: any row; that the old bass-clef horn notation is the one on our plates; that Brahms's unmarked "in C" horns
   are basso.
 
-RULED BY SEAN 2026-12-29, HORNS IN THE OLD NOTATION (ROADMAP 2.740; switch `OMR_OLD_HORN_NOTATION`, default OFF; `apply_old_notation`).
+RULED BY SEAN 2026-12-29, HORNS IN THE OLD NOTATION (ROADMAP 2.740; switch `OMR_OLD_HORN_NOTATION`, default ON 2026-12-31 (Sean); `apply_old_notation`).
 Composers of the classical and romantic periods (the dossier's `composer_period`), else a plate engraved before 1900: a horn in C in treble
 clef sounds an octave lower and in bass clef as written; the horn in F in bass clef is written a fourth below its sound. OURS: another crook
 keeps the same octave between its two clefs. It is the ONLY bass-clef horn rule (lane 2.724 (b)'s unswitched copy is removed): with the
@@ -72,7 +72,7 @@ def enabled() -> bool:
     return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
-# ── ROADMAP 2.740: horns in the old notation (switch `OMR_OLD_HORN_NOTATION`, default OFF) ─────────────────────────────────────
+# ── ROADMAP 2.740: horns in the old notation (switch `OMR_OLD_HORN_NOTATION`, default ON 2026-12-31 (Sean)) ─────────────────────────────────────
 #: THE RULE, as Sean said it (2026-12-29; DECISIONS, page-facts "A horn in bass clef"): "Treble clef sounds an octave lower in this era -
 #: bass clef for C horns sound as written"; for the horn in F, bass clef before 1900 is written a fourth below where it sounds;
 #: "Use traditional (old) horn engraving rules with all composers from the classical period" -- "Classical and romantic"; for the rest the
@@ -96,8 +96,8 @@ _FILLABLE = frozenset({"no_octave_fits_the_range", "both_octaves_fit_no_default"
 
 
 def old_notation_enabled() -> bool:
-    """`OMR_OLD_HORN_NOTATION`, default OFF (allow-list: 1, true, yes, on)."""
-    return os.environ.get(OLD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_OLD_HORN_NOTATION`, default ON 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(OLD_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 @functools.lru_cache(maxsize=None)

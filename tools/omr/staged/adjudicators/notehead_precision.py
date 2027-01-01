@@ -648,7 +648,7 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None, kept: Option
 
 
 def _solid_head_on_its_stem_kept(ev: Evidence, box_row, got: Dict[str, Any]) -> bool:
-    """ROADMAP 2.737 rule 1 at ADJUDICATE (switch `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`, default OFF: False). A dynamic's or a rest's hold on a head's ink is made from its BOX
+    """ROADMAP 2.737 rule 1 at ADJUDICATE (switch `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`, default ON 2026-12-31 (Sean); at 0: False). A dynamic's or a rest's hold on a head's ink is made from its BOX
     (`ink_owner.dynamic_ink_claims`, `rest_ink_claims`): Brahms p1 Horn bar 8, the C4 of his bar truth, boxed whole as an f, lost its head AND its stem to that box, so
     2.383's guard "the head has a stem of its own" never fired. THE RULE: a solid notehead touching a stem that runs on past it is a note; the letter keeps its
     letter. NEVER without a stem, never an ink-traced claim (a tremolo, an accidental's page ink). From ink: the stem's touch and how far it runs past

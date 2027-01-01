@@ -1,4 +1,4 @@
-"""ROADMAP 2.737 (switches below, all default OFF) -- A BOX KEEPS ONLY THE INK OF ITS OWN MARK. STAGED GATHER; decides nothing.
+"""ROADMAP 2.737 (switches below default ON 2026-12-31 (Sean), except the lone-note second look, OFF) -- A BOX KEEPS ONLY THE INK OF ITS OWN MARK. STAGED GATHER; decides nothing.
 
 Sean 2026-12-29: *"what if we don't allow a box to overwrite or claim an ink reading"*; standing: head first, stem second; boxes identify, the ink is
 read; a stem joins the head whose ink it touches.
@@ -51,8 +51,8 @@ NO_NOTE_INSIDE = ("clef", "timeSig", "brace", "bracket")
 
 
 def own_ink_enabled() -> bool:
-    """`OMR_BOX_KEEPS_ONLY_ITS_OWN_INK` (ROADMAP 2.737 rule 1), default OFF: only 1/true/yes/on turns it on."""
-    return os.environ.get(OWN_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_BOX_KEEPS_ONLY_ITS_OWN_INK` (ROADMAP 2.737 rule 1), default ON 2026-12-31 (Sean): 0/false/no/off turns it off."""
+    return os.environ.get(OWN_INK_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 #: ROADMAP 2.737 rule 2
@@ -70,13 +70,13 @@ SOLID_IS_FILLED_ENV = "OMR_SOLID_HEAD_ON_ITS_STEM_IS_FILLED"
 
 
 def hair_break_enabled() -> bool:
-    """`OMR_STEM_BROKEN_BY_A_HAIR_IS_ONE_STEM` (ROADMAP 2.737 rule 3a; the chord look's stem join), default OFF: only 1/true/yes/on turns it on."""
-    return os.environ.get(HAIR_BREAK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_STEM_BROKEN_BY_A_HAIR_IS_ONE_STEM` (ROADMAP 2.737 rule 3a; the chord look's stem join), default ON 2026-12-31 (Sean): 0/false/no/off turns it off."""
+    return os.environ.get(HAIR_BREAK_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def solid_is_filled_enabled() -> bool:
-    """`OMR_SOLID_HEAD_ON_ITS_STEM_IS_FILLED` (ROADMAP 2.737 rule 3c), default OFF: only 1/true/yes/on turns it on."""
-    return os.environ.get(SOLID_IS_FILLED_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SOLID_HEAD_ON_ITS_STEM_IS_FILLED` (ROADMAP 2.737 rule 3c), default ON 2026-12-31 (Sean): 0/false/no/off turns it off."""
+    return os.environ.get(SOLID_IS_FILLED_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 #: the page's own head height: the middle one of its clean black heads (boxed at half confidence or better, solid on a stem by ink); a head is at least this

@@ -40,20 +40,20 @@ def head(name):
 
 def read(name, on):
     ink, box, lines, m = head(name)
-    with mock.patch.dict(os.environ, {ENV: "1" if on else ""}):
+    with mock.patch.dict(os.environ, {ENV: "1" if on else "0"}):
         return LG.first_ledger_or_first_space(ink, box, lines, m["pos"], m["kind"], m["sizes"])
 
 
 class TestTheSwitch(unittest.TestCase):
-    def test_it_is_an_allow_list_and_unset_is_off(self):
-        for v, on in (("1", True), ("true", True), ("on", True), ("", False), ("0", False), ("off", False), ("banana", False)):
+    def test_it_is_on_unset_and_zero_turns_it_off(self):
+        for v, on in (("1", True), ("true", True), ("on", True), ("", True), ("banana", True), ("0", False), ("off", False), ("no", False)):
             with mock.patch.dict(os.environ, {ENV: v}):
                 self.assertIs(FL.line_through_the_head_enabled(), on, v)
         with mock.patch.dict(os.environ):
             os.environ.pop(ENV, None)
-            self.assertIs(FL.line_through_the_head_enabled(), False)
+            self.assertIs(FL.line_through_the_head_enabled(), True)
 
-    def test_unset_every_one_of_these_heads_is_silent_as_today(self):
+    def test_switched_off_every_one_of_these_heads_is_silent(self):
         for n in NAMES:
             self.assertIsNone(read(n, on=False)["answer"], n)
 
@@ -130,7 +130,7 @@ class TestTheStages(unittest.TestCase):
     """the real GATHER filer and the real ADJUDICATE decision, on the real cut (the 2.635 harness)"""
 
     def _run(self, name, on):
-        with mock.patch.object(T635, "head", head), mock.patch.dict(os.environ, {ENV: "1" if on else ""}):
+        with mock.patch.object(T635, "head", head), mock.patch.dict(os.environ, {ENV: "1" if on else "0"}):
             log, g, _c = T635.gather_one(name, on=True)
             return T635.fact(log, g), T635.decide(log, g, on=True)
 
@@ -140,7 +140,7 @@ class TestTheStages(unittest.TestCase):
             self.assertEqual(fact, ([("ledger_1", 10)], []), n)
             self.assertEqual((v.outcome, v.value, v.reason), (Outcome.DECIDED, 10, "off_staff_by_the_notes_own_ink"), n)
 
-    def test_unset_a_lost_head_has_no_fact_and_no_place_ruling_as_today(self):
+    def test_switched_off_a_lost_head_has_no_fact_and_no_place_ruling(self):
         for n in LOST:
             self.assertEqual(self._run(n, on=False), (([], []), None), n)
 

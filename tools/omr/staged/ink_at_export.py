@@ -50,23 +50,23 @@ _ON = ("1", "true", "yes", "on")
 
 
 def solid_heads_enabled() -> bool:
-    """`OMR_SOLID_HEAD_WRITTEN_OR_MARKED` -- default OFF (allow-list)."""
-    return os.environ.get(SOLID_ENV, "0").strip().lower() in _ON
+    """`OMR_SOLID_HEAD_WRITTEN_OR_MARKED` -- default ON 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(SOLID_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def own_part_enabled() -> bool:
-    """`OMR_RED_WORD_IN_ITS_OWN_PART` -- default OFF (allow-list). Acts only with `OMR_REFUSED_HEAD_LEAVES_A_MARK` (default ON): it uses its two guards."""
-    return os.environ.get(OWN_PART_ENV, "0").strip().lower() in _ON
+    """`OMR_RED_WORD_IN_ITS_OWN_PART` -- default ON 2026-12-31 (Sean); 0/false/no/off turns it off. Acts only with `OMR_REFUSED_HEAD_LEAVES_A_MARK` (default ON): it uses its two guards."""
+    return os.environ.get(OWN_PART_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def held_staff_shown_enabled() -> bool:
-    """`OMR_HELD_STAFF_ALWAYS_SHOWN` -- default OFF (allow-list)."""
-    return os.environ.get(HELD_ENV, "0").strip().lower() in _ON
+    """`OMR_HELD_STAFF_ALWAYS_SHOWN` -- default ON 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(HELD_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def silent_exits_enabled() -> bool:
-    """`OMR_SILENT_EXITS_COUNTED` -- default OFF (allow-list)."""
-    return os.environ.get(EXITS_ENV, "0").strip().lower() in _ON
+    """`OMR_SILENT_EXITS_COUNTED` -- default ON 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(EXITS_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 # ── 2.736: the page's solid heads on stems ──────────────────────────────────────────────────────────────────────────────────────────────────

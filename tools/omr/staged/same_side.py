@@ -1,5 +1,5 @@
 """ROADMAP 2.730 rule 1 -- TWO NOTES A STEP APART ON THE SAME SIDE OF ONE STEM ARE NEVER BOTH WRITTEN (switch
-`OMR_SAME_SIDE_STEP_NEVER_BOTH`, default OFF). STAGED, applied at EXPORT, where it is known which notes are about to be written.
+`OMR_SAME_SIDE_STEP_NEVER_BOTH`, default ON 2026-12-31 (Sean)). STAGED, applied at EXPORT, where it is known which notes are about to be written.
 
 THE RULE (Sean 2026-12-22 *"Never 2 notes on the same side that close to each other"*, 2026-09-30 a second always stands on opposite sides of
 the stem; the join to our two-or-three-head cases is ours):
@@ -29,8 +29,8 @@ _LETTERS = "CDEFGAB"
 
 
 def enabled() -> bool:
-    """`OMR_SAME_SIDE_STEP_NEVER_BOTH`, OFF by default (allow-list: 1, true, yes, on)."""
-    return os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SAME_SIDE_STEP_NEVER_BOTH`, ON by default since 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def diatonic(pitch: Any) -> Optional[int]:

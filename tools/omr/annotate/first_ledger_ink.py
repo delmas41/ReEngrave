@@ -49,13 +49,13 @@ MAX_DEPTH = 3      # the count carried up the stem: at most this many heads in
 LEDGER_1 = "ledger_1"
 FIRST_SPACE = "first_space"
 
-#: ROADMAP 2.727 (built OFF, allow-list): the switch of `line_through_our_head`
+#: ROADMAP 2.727 (default ON 2026-12-31 (Sean)): the switch of `line_through_our_head`
 LINE_THROUGH_HEAD_ENV = "OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE"
 
 
 def line_through_the_head_enabled() -> bool:
-    """ROADMAP 2.727: built OFF; an allow-list (1/true/yes/on), everything else is today's reader."""
-    return os.environ.get(LINE_THROUGH_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.727: default ON 2026-12-31 (Sean); 0/false/no/off keeps the old reader."""
+    return os.environ.get(LINE_THROUGH_HEAD_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def line_through_our_head(wit: Sequence[Tuple[str, int, int, str]], ours: int) -> Optional[List[Tuple[str, int, int, str]]]:

@@ -70,6 +70,7 @@ class TestTheReading(unittest.TestCase):
             r = read(name)
             self.assertEqual((r["answer"], r["position"]), (FL.FIRST_SPACE, -1), name)
 
+    @mock.patch.dict(os.environ, {"OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE": "0"})   # 2.727 (ON since 2026-12-31) reads Viola 293 and Horn 78: its own tests
     def test_where_the_ink_cannot_say_the_reader_is_silent(self):
         for name in ("viola_293_silent", "horn_78_brahms"):
             r = read(name)
@@ -227,6 +228,7 @@ class TestGatherFilesTheFact(unittest.TestCase):
         self.assertEqual(fact(log, g), ([("first_space", -1)], []))
         self.assertEqual(census["far"], 1)                          # its far reading is filed as before
 
+    @mock.patch.dict(os.environ, {"OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE": "0"})   # 2.727 (ON since 2026-12-31) reads Viola 293 and Horn 78: its own tests
     def test_a_silent_head_in_the_first_space_files_nothing_on_the_head_and_is_counted(self):
         for name in ("viola_293_silent", "horn_78_brahms"):
             log, g, _c = gather_one(name, on=True)
@@ -259,6 +261,7 @@ class TestThePlace(unittest.TestCase):
         v = decide(log, g, on=True)
         self.assertEqual((v.outcome, v.value), (Outcome.DECIDED, 10))
 
+    @mock.patch.dict(os.environ, {"OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE": "0"})   # 2.727 (ON since 2026-12-31) reads Viola 293 and Horn 78: its own tests
     def test_a_silent_head_keeps_todays_answer_exactly(self):
         """Viola 293 and Brahms Horn 78 (one of the 20 the pipeline's own reader would have moved): ON gives the very verdict unset
         gives -- here none at all, as today."""

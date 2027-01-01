@@ -1,4 +1,4 @@
-"""ROADMAP 2.730 rule 2 -- A STACCATO WEDGE IS NEVER A REST (switch `OMR_STACCATO_WEDGE_IS_NEVER_A_REST`, default OFF). STAGED ADJUDICATE
+"""ROADMAP 2.730 rule 2 -- A STACCATO WEDGE IS NEVER A REST (switch `OMR_STACCATO_WEDGE_IS_NEVER_A_REST`, default ON 2026-12-31 (Sean)). STAGED ADJUDICATE
 (`family_precision.adjudicate_rest_is_not_a_rest`) and EXPORT (`export._place_wedge_staccatos`).
 
 THE RULE is owned by the page fact "A rest is never as small as a staccato wedge" (`docs/page-facts.md`; Sean 2026-12-29, shown Brahms p5
@@ -27,8 +27,8 @@ GAP_MIN_SP, GAP_MAX_SP = -0.75, 2.0
 
 
 def enabled() -> bool:
-    """`OMR_STACCATO_WEDGE_IS_NEVER_A_REST`, OFF by default (allow-list: 1, true, yes, on)."""
-    return os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_STACCATO_WEDGE_IS_NEVER_A_REST`, ON by default since 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def ink_box(page_ink: Sequence[Sequence[Any]]) -> Optional[Tuple[float, float, float, float]]:

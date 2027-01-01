@@ -48,14 +48,14 @@ def _copies(placed):
 
 
 class TestTheSwitch(unittest.TestCase):
-    def test_off_unless_asked_for(self):
-        for v, want in (("", False), ("0", False), ("off", False), ("no", False), ("2", False), ("1", True), ("true", True), (" ON ", True), ("yes", True)):
+    def test_on_unset_and_zero_turns_it_off(self):
+        for v, want in (("", True), ("0", False), ("off", False), ("no", False), ("2", True), ("1", True), ("true", True), (" ON ", True), ("yes", True)):
             with mock.patch.dict(os.environ, {FLAG: v}):
                 self.assertEqual(E.second_player_over_a_guessed_length_enabled(), want, repr(v))
 
-    def test_unset_every_case_is_left_as_it_was(self):
+    def test_switched_off_every_case_is_left_as_it_was(self):
         for name in CASES:
-            placed, ctr, _ = _place(name, switch=None, blue_copies=True)
+            placed, ctr, _ = _place(name, switch="0", blue_copies=True)
             self.assertIsNone(placed, name)
             self.assertEqual(dict(ctr), {REFUSED: 1}, name)
 

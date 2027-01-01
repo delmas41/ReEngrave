@@ -87,7 +87,7 @@ from . import arc_named_after as _arc_named_after   # ROADMAP 2.734 (switch OMR_
 from . import small_rules as _small_rules           # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON)
 from . import page_words as _page_words             # ROADMAP 2.722 (switch, default OFF): the words are read off the untouched page
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
-from . import ink_at_export as _ink_end             # ROADMAP 2.736 / 2.738 (four switches, default OFF): the last stage may not drop ink without saying so
+from . import ink_at_export as _ink_end             # ROADMAP 2.736 / 2.738 (four switches, default ON 2026-12-31 (Sean)): the last stage may not drop ink without saying so
 
 
 #: `OMR_HOLD_OUT_UNIDENTIFIED` and `OMR_METER_SEGMENTS` — PROMOTED at roadmap
@@ -1851,7 +1851,7 @@ class StaffRun:
     n_measures_decided: bool = False
     name: Optional[str] = None
     cells: Dict[int, Cell] = field(default_factory=dict)
-    #: ROADMAP 2.738 (c) (`OMR_HELD_STAFF_ALWAYS_SHOWN`, default OFF: empty): the red words over this run's first bar for a staff printed next to it
+    #: ROADMAP 2.738 (c) (`OMR_HELD_STAFF_ALWAYS_SHOWN`, default ON 2026-12-31 (Sean); at 0: empty): the red words over this run's first bar for a staff printed next to it
     #: that the join held out and no part carries red bars for (`_held_out_marked`)
     held_neighbours: List[str] = field(default_factory=list)
     #: ROADMAP 2.251 step 2 (flag `OMR_CLEF_CARRY`): bar index -> the clef READ inside this staff that is in force from that bar on
@@ -2297,7 +2297,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         run.key_filled = key_filled(rec, key)
         if part_transposition_enabled():
             run.transposition, run.transposition_mark = part_transposition_of(rec, key)    # ROADMAP 2.671 (unset: never read)
-            _old_block, _old_by_clef = part_transposition_by_clef(rec, key)          # ROADMAP 2.740 (no verdict carries it with its switch unset)
+            _old_block, _old_by_clef = part_transposition_by_clef(rec, key)          # ROADMAP 2.740 (no verdict carries it with its switch off)
             if _old_block is not None:
                 run.transposition, run.transposition_by_clef = _old_block, _old_by_clef
         run.meter = rec.value(Q.METER, f"system/{run.page}/{run.system}")
@@ -5195,17 +5195,17 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
     return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
 
 
-#: ROADMAP 2.544 r2, rule 2 (default OFF; "1"/"true"/"yes"/"on" turns it on)
+#: ROADMAP 2.544 r2, rule 2 (default ON 2026-12-31 (Sean); "0"/"false"/"no"/"off" turns it off)
 TIE_UNDER_ANOTHER_CURVE_ENV = "OMR_TIE_UNDER_ANOTHER_CURVE_STAYS"
 
 
 def tie_under_another_curve_stays_enabled() -> bool:
-    """ROADMAP 2.544 r2 (`OMR_TIE_UNDER_ANOTHER_CURVE_STAYS`, default OFF; STAGED EXPORT, read in `_arc_reading`). THE RULE, as a musician would say it: a
+    """ROADMAP 2.544 r2 (`OMR_TIE_UNDER_ANOTHER_CURVE_STAYS`, default ON 2026-12-31 (Sean); STAGED EXPORT, read in `_arc_reading`). THE RULE, as a musician would say it: a
     tie read at both its notes stays when another curve -- the slur over it, a neighbour's tie crossing it -- is written; it gives way only to a written
     curve that joins those same two notes (page-facts: ties and slurs stand together; of stacked arcs the nearer is the tie). NEVER where the written
     curve joins the same two notes (one curve, written once); NEVER a pair the old nearest-heads reading made (retired by Sean's 2.305 r9 ruling): only a
     pair a reader bound at BOTH ends (`paired_by_page_binding`)."""
-    return os.environ.get(TIE_UNDER_ANOTHER_CURVE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(TIE_UNDER_ANOTHER_CURVE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _a_written_curve_joins(plan: Dict[str, Any], key: Tuple[str, str]) -> bool:
@@ -5898,18 +5898,18 @@ def tie_follows_its_head_enabled() -> bool:
     return os.environ.get(TIE_FOLLOWS_HEAD_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
-#: ROADMAP 2.544 r2, rule 1 (default OFF; "1"/"true"/"yes"/"on" turns it on)
+#: ROADMAP 2.544 r2, rule 1 (default ON 2026-12-31 (Sean); "0"/"false"/"no"/"off" turns it off)
 TIED_BAR_VOICE_ENV = "OMR_TIED_BAR_KEEPS_ITS_VOICE"
 
 
 def tied_bar_keeps_its_voice_enabled() -> bool:
-    """ROADMAP 2.544 r2 (`OMR_TIED_BAR_KEEPS_ITS_VOICE`, default OFF; STAGED EXPORT). THE RULE, as a musician would say it (ours, not yet put to Sean): a
+    """ROADMAP 2.544 r2 (`OMR_TIED_BAR_KEEPS_ITS_VOICE`, default ON 2026-12-31 (Sean); STAGED EXPORT). THE RULE, as a musician would say it (ours, not yet put to Sean): a
     note held over a barline stays with the same player, so a bar written in ONE voice is written in the voice of the note it is tied to in the bar
     beside it. Only the voice of the whole bar changes: no note, rest, value, beat, pitch or stem. NEVER a tied note whose stem was READ up put into the
     lower voice; NEVER where the tied note stands on one beat with another note whose stem was read the OTHER way (two players there: Brahms p1 Bassoon 15,
     his answer "the first eighth is two voices" -- moving the bar would carry the first player's notes into the second's voice); NEVER where the bar's ties lead into both voices; NEVER a bar already written in two voices; NEVER by a tie the file does not write (so
     never between two places on the staff). It rides `OMR_TIE_FOLLOWS_ITS_HEAD`: with that off such a tie is not in the file and nothing moves."""
-    return os.environ.get(TIED_BAR_VOICE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(TIED_BAR_VOICE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _stands_with_another_stem(cell: Optional["Cell"], head: Dict[str, Any]) -> bool:
@@ -12886,8 +12886,8 @@ SECOND_PLAYER_OVER_A_GUESSED_LENGTH_RULE = "second_player_over_a_guessed_length"
 
 
 def second_player_over_a_guessed_length_enabled() -> bool:
-    """ROADMAP 2.724 (a), `OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH`, default OFF (only 1/true/yes/on enables)."""
-    return os.environ.get(SECOND_PLAYER_OVER_A_GUESSED_LENGTH_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.724 (a), `OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH`, default ON 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(SECOND_PLAYER_OVER_A_GUESSED_LENGTH_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _length_guesses(e: Dict[str, Any]) -> List[Dict[str, Any]]:
@@ -14341,7 +14341,7 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
         cell_i, spot = s["cell"] or 0, None
         own_part = _ink_end.own_part_enabled()              # needs 2.684's switch: its two guards below
         if refused_head_leaves_a_mark_enabled() and (reason == "relocation_inside_owner_view" or own_part):
-            # ROADMAP 2.738 (b) (`OMR_RED_WORD_IN_ITS_OWN_PART`, default OFF): whatever the reason, not only that one
+            # ROADMAP 2.738 (b) (`OMR_RED_WORD_IN_ITS_OWN_PART`, default ON 2026-12-31 (Sean)): whatever the reason, not only that one
             owner = _owner_run_of(rec, runs, sub, run)     # ROADMAP 2.684 (b): the mark goes to the part that owns the head ...
             if owner is not run and owner is not None:
                 if refused_ctx is None:
@@ -14396,7 +14396,7 @@ def _file_seen_not_written(rec: Record, parts: Sequence[Sequence[StaffRun]], fer
 
 
 def _file_solid_heads(rec: Record, parts: Sequence[Sequence[StaffRun]]) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.736 (`OMR_SOLID_HEAD_WRITTEN_OR_MARKED`, default OFF: None, files nothing): after every note and red word is placed, each solid
+    """ROADMAP 2.736 (`OMR_SOLID_HEAD_WRITTEN_OR_MARKED`, default ON 2026-12-31 (Sean); at 0: None, files nothing): after every note and red word is placed, each solid
     head on a stem the page shows and the file does not answer for gets the red word on its own staff's bar (`ink_at_export.file_solid_heads`)."""
     if not _ink_end.solid_heads_enabled():
         return None
@@ -15862,7 +15862,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # pass can see. Unlike the arcs it needs no merge -- see `_place_wedges`.
     wedges_dropped = collections.Counter(_place_wedges(rec, parts, counters))
     snw_report = _file_seen_not_written(rec, parts, fermatas_dropped, artics_dropped, ornaments_dropped, wedges_dropped)     # ROADMAP 2.640 (=0: None)
-    solid_report = _file_solid_heads(rec, parts)       # ROADMAP 2.736 (default OFF: None)
+    solid_report = _file_solid_heads(rec, parts)       # ROADMAP 2.736 (default ON 2026-12-31 (Sean); at 0: None)
 
     # ⚠️ BEFORE any measure is rendered and AFTER the join, because the number
     # line is a fact about the DOCUMENT's systems while what gets written on it

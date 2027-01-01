@@ -103,6 +103,8 @@ def test_p3_oboes_bar_49_with_the_landed_defaults_2697_reads_the_g5s_arc_as_the_
 
 
 def test_CONTROL_p3_with_the_rule_disarmed_the_arc_is_a_plain_slur_from_the_f5s_duplicate_box(monkeypatch):
+    # held with 2.728 rule D OFF: since 2026-12-31 it is ON and would name this same wrong arc a tie, not a slur
+    monkeypatch.setenv("OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE", "0")
     _w, by = _p3_runs(monkeypatch, disarm=True)
     a = by[30]
     assert (_end(a, "left"), _end(a, "right"), a["status"], a.get("kind")) == ("glyph/3/0/1/0/11", "glyph/3/0/1/1/3", "written", "slur")

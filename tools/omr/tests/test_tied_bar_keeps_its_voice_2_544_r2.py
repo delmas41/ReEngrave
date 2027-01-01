@@ -26,7 +26,7 @@ FIX = pathlib.Path(__file__).parent / "fixtures" / "tied_bar_voice_brahms_p5_flu
 @pytest.fixture
 def voice_rule(monkeypatch):
     def set_(on):
-        monkeypatch.setenv(SX.TIED_BAR_VOICE_ENV, "1") if on else monkeypatch.delenv(SX.TIED_BAR_VOICE_ENV, raising=False)
+        monkeypatch.setenv(SX.TIED_BAR_VOICE_ENV, "1" if on else "0")
     return set_
 
 
@@ -110,11 +110,11 @@ def test_the_stem_stands_before_a_notehead_and_a_beam():
     assert SX._with_read_stem(xml % "", None) == xml % ""
 
 
-def test_the_switches_are_off_unless_named(monkeypatch):
+def test_the_switches_are_on_unset_and_zero_turns_them_off(monkeypatch):
     for env, on in ((SX.TIED_BAR_VOICE_ENV, SX.tied_bar_keeps_its_voice_enabled), (SX.TIE_UNDER_ANOTHER_CURVE_ENV, SX.tie_under_another_curve_stays_enabled)):
         monkeypatch.delenv(env, raising=False)
-        assert on() is False
-        for word, want in (("", False), ("0", False), ("off", False), ("1", True), ("true", True), ("yes", True), ("on", True)):
+        assert on() is True
+        for word, want in (("", True), ("0", False), ("off", False), ("1", True), ("true", True), ("yes", True), ("on", True)):
             monkeypatch.setenv(env, word)
             assert on() is want
 

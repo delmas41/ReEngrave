@@ -26,19 +26,19 @@ def _runs(name, on=True, **more):
 
 
 @pytest.mark.parametrize("env,asked", zip(SWITCHES, (N.whose_notes_enabled, N.pair_enabled, N.changed_sign_enabled)))
-def test_each_switch_is_off_unset_and_an_allow_list(monkeypatch, env, asked):
+def test_each_switch_is_on_unset_and_zero_turns_it_off(monkeypatch, env, asked):
     for k in SWITCHES:
         monkeypatch.delenv(k, raising=False)
-    assert not asked()
-    for v in ("", "0", "no", "off", "maybe"):
+    assert asked()
+    for v in ("0", "false", "no", "off", " OFF "):
         monkeypatch.setenv(env, v)
         assert not asked(), v
-    for v in ("1", "true", " ON "):
+    for v in ("", "1", "true", " ON "):
         monkeypatch.setenv(env, v)
-        assert [f() for f in (N.whose_notes_enabled, N.pair_enabled, N.changed_sign_enabled)] == [k == env for k in SWITCHES]
+        assert asked(), v
 
 
-def test_unset_files_nothing_of_these_rules():
+def test_switched_off_files_nothing_of_these_rules():
     for name in CASES:
         for e in _runs(name, on=False).values():
             assert not {N.STAFF_KEY, N.PAIR_KEY, N.SIGN_KEY} & set(e), name

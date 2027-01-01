@@ -1,5 +1,5 @@
 """ROADMAP 2.728 -- A SLUR IS ONE WHOLE CURVE AND ENDS WHERE ITS INK ENDS. PATH: STAGED only (ADJUDICATE, the last steps of the page arc pass
-`ownership.adjudicate_page_arc_binding`). LEGACY is not touched. Four rules, one switch each, all default OFF.
+`ownership.adjudicate_page_arc_binding`). LEGACY is not touched. Four rules, one switch each; C and D default ON 2026-12-31 (Sean); A (the tip) and B (pieces) OFF.
 
 SEAN (2026-12-29): *"Start the build on the four new slur rules"* (Probe DZ round 2, ROADMAP 2.725: "What about the other 50 slurs?").
 
@@ -52,13 +52,13 @@ def tip_enabled() -> bool:
 
 
 def one_end_enabled() -> bool:
-    """`OMR_ARC_NEVER_SHARES_ONLY_ONE_END` (ROADMAP 2.728 rule C), default OFF (allow-list)."""
-    return os.environ.get(ENV_ONE_END, "").strip().lower() in _ON
+    """`OMR_ARC_NEVER_SHARES_ONLY_ONE_END` (ROADMAP 2.728 rule C), default ON 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(ENV_ONE_END, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def outer_enabled() -> bool:
-    """`OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE` (ROADMAP 2.728 rule D), default OFF (allow-list)."""
-    return os.environ.get(ENV_OUTER, "").strip().lower() in _ON
+    """`OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE` (ROADMAP 2.728 rule D), default ON 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(ENV_OUTER, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 #: every size below is in the curve's own local staff spaces and is OURS (Probe DZ round 2), seen on two plates

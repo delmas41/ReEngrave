@@ -50,18 +50,18 @@ _ON = ("1", "true", "yes", "on")
 
 
 def whose_notes_enabled() -> bool:
-    """`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES` (ROADMAP 2.726 rule one), default OFF (allow-list)."""
-    return os.environ.get(ENV_WHOSE_NOTES, "").strip().lower() in _ON
+    """`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES` (ROADMAP 2.726 rule one), default ON 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(ENV_WHOSE_NOTES, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def pair_enabled() -> bool:
-    """`OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER` (ROADMAP 2.726 rule two), default OFF (allow-list)."""
-    return os.environ.get(ENV_PAIR, "").strip().lower() in _ON
+    """`OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER` (ROADMAP 2.726 rule two), default ON 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(ENV_PAIR, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def changed_sign_enabled() -> bool:
-    """`OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR` (ROADMAP 2.726 rule three), default OFF (allow-list)."""
-    return os.environ.get(ENV_CHANGED_SIGN, "").strip().lower() in _ON
+    """`OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR` (ROADMAP 2.726 rule three), default ON 2026-12-31 (Sean); 0/false/no/off turns it off."""
+    return os.environ.get(ENV_CHANGED_SIGN, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 #: a note "stands at" a tip when its ink is within this many spaces of the tip's ink. OURS, two plates: the moved curves reach 1.6 at most.

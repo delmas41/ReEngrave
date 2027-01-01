@@ -493,7 +493,7 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.179. Pure helpers for `gather.gather_stem_end_heads` (the flag, orphan stems, the stem-end window, the candidate pick):
     # files no row, names no quantity; the rows are `gather_stem_end_heads`'s own.
     "stem_end_heads.py",
-    # ROADMAP 2.737 rules 1 and 2 (OMR_BOX_KEEPS_ONLY_ITS_OWN_INK, OMR_LONE_NOTE_SECOND_LOOK, default OFF): pure; the second looks and `notehead_precision` ask it
+    # ROADMAP 2.737 rules 1 and 2 (rule 1 OMR_BOX_KEEPS_ONLY_ITS_OWN_INK default ON 2026-12-31 (Sean); rule 2, the lone-note second look, has its own switch): pure; the second looks and `notehead_precision` ask it
     "box_own_ink.py",
     # ROADMAP 2.268 (trial). Pure helpers for `gather.gather_dyad_head_rescue`; files no row, names no quantity.
     "dyad_head_rescue.py",
@@ -554,7 +554,7 @@ NOT_A_STAGE = frozenset({
     # and not written (`export._file_seen_not_written`, the LilyPond twin `lilypond._attach_seen_mark_words`); files no row of its own.
     "seen_not_written.py",
     # ROADMAP 2.736 / 2.738: the pure rules and four switches (`OMR_SOLID_HEAD_WRITTEN_OR_MARKED`, `OMR_RED_WORD_IN_ITS_OWN_PART`, `OMR_HELD_STAFF_ALWAYS_SHOWN`,
-    # `OMR_SILENT_EXITS_COUNTED`, all built 2026-12-29, default OFF) for "the last stage may not drop ink without saying so" (`export._file_solid_heads`,
+    # `OMR_SILENT_EXITS_COUNTED`, all built 2026-12-29, default ON 2026-12-31 (Sean)) for "the last stage may not drop ink without saying so" (`export._file_solid_heads`,
     # `_file_dropped_heads`, `_held_out_marked`, the report's `silent_exits`, the LilyPond twin); reads page rows, files no row of its own.
     "ink_at_export.py",
     # ROADMAP 2.715: the pure placement and the switch (`OMR_MARK_WRITTEN_AT_ITS_NOTE`, default ON) for a dynamic or word written at the note it is printed with
@@ -577,10 +577,10 @@ NOT_A_STAGE = frozenset({
     # a pair": it marks runs of `Q.PAGE_ARC_BINDING` (called from `ownership.adjudicate_page_arc_binding`) and its entries go in `Q.HELD_CHORD_TIE`; files no row of its own.
     "chord_tie_pair.py",
     # ROADMAP 2.726: three pure slur rules, their page steps and three switches (`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`, `OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER`,
-    # `OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR`, all built OFF): it marks runs of `Q.PAGE_ARC_BINDING` (called from `ownership.adjudicate_page_arc_binding`); files no row of its own.
+    # `OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR`, all default ON 2026-12-31 (Sean)): it marks runs of `Q.PAGE_ARC_BINDING` (called from `ownership.adjudicate_page_arc_binding`); files no row of its own.
     "arc_with_its_neighbours.py",
     # ROADMAP 2.728: four slur rules, the last steps of the page arc pass, and their switches (`OMR_ARC_IN_PIECES_IS_ONE_CURVE`, `OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`,
-    # `OMR_ARC_NEVER_SHARES_ONLY_ONE_END`, `OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE`, all built OFF): marks runs of `Q.PAGE_ARC_BINDING`; files no row of its own.
+    # `OMR_ARC_NEVER_SHARES_ONLY_ONE_END`, `OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE`, default ON 2026-12-31 (Sean) except the pieces and tip rules, OFF): marks runs of `Q.PAGE_ARC_BINDING`; files no row of its own.
     "arc_whole_curve.py",
     # ROADMAP 2.734: the switch (`OMR_ARC_BOUND_FIRST_THEN_NAMED`, built OFF) and pure helpers of the arc pass's tie-or-slur step and `export._record_tie_spans`; files no row of its own.
     "arc_named_after.py",
@@ -954,10 +954,10 @@ NOT_A_STAGE = frozenset({
     # `adjudicators/ownership._sign_height_of` reads `Q.SIGN_BEFORE_NOTE_INK` and calls it, behind OMR_SIGN_HEIGHT_FROM_INK (built OFF).
     "sign_height_ink.py",
     # ROADMAP 2.730 rule 1. PURE (written heads in; which middle head to leave out and which pair to mark out) with the switch
-    # `OMR_SAME_SIDE_STEP_NEVER_BOTH` (OFF), read by `export._apply_same_side`; files no row.
+    # `OMR_SAME_SIDE_STEP_NEVER_BOTH` (default ON 2026-12-31 (Sean)), read by `export._apply_same_side`; files no row.
     "same_side.py",
     # ROADMAP 2.730 rule 2. PURE (a mark's ink and the notes' ink in; whether it has no tail and which note it stands at out) with the switch
-    # `OMR_STACCATO_WEDGE_IS_NEVER_A_REST` (OFF), read by `adjudicators/family_precision` and `export._place_wedge_staccatos`; files no row.
+    # `OMR_STACCATO_WEDGE_IS_NEVER_A_REST` (default ON 2026-12-31 (Sean)), read by `adjudicators/family_precision` and `export._place_wedge_staccatos`; files no row.
     "wedge_not_a_rest.py",
 })
 

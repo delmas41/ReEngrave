@@ -26,7 +26,7 @@ def load(name):
 @pytest.fixture(autouse=True)
 def _clean(monkeypatch):
     for v in (IX.SOLID_ENV, IX.OWN_PART_ENV, IX.HELD_ENV, IX.EXITS_ENV):
-        monkeypatch.delenv(v, raising=False)
+        monkeypatch.setenv(v, "0")          # ON unset since 2026-12-31: each test turns on the one it reads
     IX._DISABLED.clear()
     yield
     IX._DISABLED.clear()
@@ -61,11 +61,12 @@ def _solid(name, drop=()):
     return rep, row, parts
 
 
-def test_every_switch_is_off_unless_set(monkeypatch):
+def test_every_switch_is_on_unset_and_zero_turns_it_off(monkeypatch):
     for env, on in ((IX.SOLID_ENV, IX.solid_heads_enabled), (IX.OWN_PART_ENV, IX.own_part_enabled), (IX.HELD_ENV, IX.held_staff_shown_enabled),
                     (IX.EXITS_ENV, IX.silent_exits_enabled)):
-        assert not on()
-        for v, want in (("", False), ("0", False), ("maybe", False), ("1", True), ("on", True)):
+        monkeypatch.delenv(env, raising=False)
+        assert on() is True
+        for v, want in (("", True), ("0", False), ("off", False), ("false", False), ("no", False), ("1", True), ("on", True)):
             monkeypatch.setenv(env, v)
             assert on() is want
 

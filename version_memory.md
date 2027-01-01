@@ -10,6 +10,20 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-31 -- Nineteen switches turned ON (Sean: "go ahead and turn the ones on that we had yesterday")
+
+STAGED. Default ON, each still turned off by 0/false/no/off: `OMR_LEDGER_LINE_THROUGH_THE_HEADS_MIDDLE`,
+`OMR_SECOND_PLAYER_OVER_A_GUESSED_LENGTH`, `OMR_TIED_BAR_KEEPS_ITS_VOICE`, `OMR_TIE_UNDER_ANOTHER_CURVE_STAYS`,
+`OMR_SOLID_HEAD_WRITTEN_OR_MARKED`, `OMR_RED_WORD_IN_ITS_OWN_PART`, `OMR_HELD_STAFF_ALWAYS_SHOWN`, `OMR_SILENT_EXITS_COUNTED`,
+`OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`, `OMR_STEM_BROKEN_BY_A_HAIR_IS_ONE_STEM`, `OMR_SOLID_HEAD_ON_ITS_STEM_IS_FILLED`,
+`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`, `OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER`, `OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR`,
+`OMR_ARC_NEVER_SHARES_ONLY_ONE_END`, `OMR_ARC_SAME_OUTER_NOTE_IS_A_TIE`,
+`OMR_SAME_SIDE_STEP_NEVER_BOTH`, `OMR_STACCATO_WEDGE_IS_NEVER_A_REST`, `OMR_OLD_HORN_NOTATION`.
+Held OFF from his list: `OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER` -- ON, it writes a slur onto a notehead 2.603 r7 withholds
+(Litolff p10 Oboes bar 293, a landed test on the real case; that page has no answers of his).
+Still OFF: the words switch, bound-first-then-named, arc-in-pieces, the lone-note second look, and the 12-31 lanes' switches.
+No page read was run on this tree; this set of switches has not been read together.
+
 ## 2026-12-31 -- Shared landing: six lanes landed with their switches OFF (2.744, 2.745, 2.751, 2.752, 2.754, 2.756) and the day's probe write-ups
 
 STAGED. No default flipped; ten new switches, all OFF: `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (2.752),

@@ -141,7 +141,7 @@ INK_READERS = (
                                                    # chord's box today, through `place_rows`, set against the stem walk's
     "export._head_steps",                          # ROADMAP 2.684 (b) (LANDED ON 2026-12-27, `OMR_REFUSED_HEAD_LEAVES_A_MARK`): the steps a WRITTEN head
                                                    # stands on, from its ink rows only (a refused head on one of them is that note's ink, not a lost note)
-    "same_side.ink_read_the_place",                # ROADMAP 2.730 (built OFF, `OMR_SAME_SIDE_STEP_NEVER_BOTH`): whether this head's own ink read
+    "same_side.ink_read_the_place",                # ROADMAP 2.730 (default ON 2026-12-31 (Sean), `OMR_SAME_SIDE_STEP_NEVER_BOTH`): whether this head's own ink read
                                                    # the step its pitch is written at; only such a step counts in the same-side rule
 )
 #: handed an ink row (or its abstention) by a reader above, never reading the place themselves

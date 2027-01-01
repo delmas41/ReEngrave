@@ -3293,7 +3293,7 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
     it follows (`octave_by_range`). The default (Adler) fits and so does the other: a LABELLED default (`octave_by_default`, written
     with a note at the part). The pure body: `part_transposition.decide_staff`.
 
-    ROADMAP 2.740 (`OMR_OLD_HORN_NOTATION`, default OFF): a note ADJUDICATE gave to another staff, or left without an owner, is no
+    ROADMAP 2.740 (`OMR_OLD_HORN_NOTATION`, default ON 2026-12-31 (Sean)): a note ADJUDICATE gave to another staff, or left without an owner, is no
     witness to the range test (`move_glyph` restates its pitch only after this rule), and horns of the old notation take Sean's reading
     (`part_transposition.apply_old_notation`)."""
     from . import part_transposition as PT
@@ -3359,7 +3359,7 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
                      "octave_change": iv["octave_change"], "source": detail.get("source"), "octave": outcome, "reading": chosen,
                      "note": rdetail.get("note_words") or ("octave by default" if outcome == "octave_by_default" else None)}
     if PT.old_notation_enabled() and _instrument_of_staff(log, subject, used) == "Horn":
-        # ROADMAP 2.740 (`OMR_OLD_HORN_NOTATION`, default OFF): horns of the classical and romantic periods (Sean 2026-12-29)
+        # ROADMAP 2.740 (`OMR_OLD_HORN_NOTATION`, default ON 2026-12-31 (Sean)): horns of the classical and romantic periods (Sean 2026-12-29)
         ident = log.rows(Q.DOCUMENT_IDENTITY, R.DOCUMENT)
         d = (ident[-1].detail or {}) if ident else {}
         by = PT.old_notation_by(d.get("composer"), d.get("publisher"), d.get("publisher_year"))

@@ -24,19 +24,20 @@ def _runs(name, on=True):
     return {e["ordinal"]: e for e in bind(load_cut(c["rows"]), c["page"], {c["env"]: "1"} if on else {}) if e["ordinal"] in c["runs"]}
 
 
-@pytest.mark.parametrize("env", SWITCHES)
-def test_each_switch_is_off_unset_and_an_allow_list(monkeypatch, env):
+@pytest.mark.parametrize("env,asked", zip(SWITCHES, ASKED))
+def test_each_switch_has_its_default_and_zero_turns_it_off(monkeypatch, env, asked):
+    """C and D are ON unset since 2026-12-31 (Sean); A (the tip) and B (pieces) stay OFF."""
     for k in SWITCHES:
         monkeypatch.delenv(k, raising=False)
-    assert not any(f() for f in ASKED)
-    for v in ("", "0", "no", "maybe"):
+    assert [f() for f in ASKED] == [k in (W.ENV_ONE_END, W.ENV_OUTER) for k in SWITCHES]
+    for v in ("0", "false", "no", "off", " OFF "):
         monkeypatch.setenv(env, v)
-        assert not any(f() for f in ASKED), v
+        assert not asked(), v
     monkeypatch.setenv(env, "1")
-    assert [f() for f in ASKED] == [k == env for k in SWITCHES]
+    assert asked()
 
 
-def test_unset_files_nothing_of_these_rules():
+def test_switched_off_files_nothing_of_these_rules():
     for name in CASES:
         for e in _runs(name, on=False).values():
             assert not {W.PIECES_KEY, W.TIP_KEY, W.ONE_END_KEY, W.OUTER_KEY} & set(e), name
