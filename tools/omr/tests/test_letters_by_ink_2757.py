@@ -59,14 +59,18 @@ def test_the_misfit_is_wide_on_both_sides(name, own, other):
     assert lo[other] - lo[own] > 3 * DM.MODEL_MARGIN
 
 
-def test_a_third_letter_with_no_model_of_its_own_is_not_answered_as_two(monkeypatch):
-    """Litolff p3: a printed fff. The score has no free copy of fff; its ink is within the ceiling of the ff model, and the third f is what ff
-    does not explain."""
-    c, got = _told("lit_fff")
+def test_ink_above_the_letters_is_not_counted_as_a_third_letter():
+    """Litolff p3: a printed ff under a half note, with one box reaching up round the note (today's per-bar reading of it is fff). The note's ink
+    stands over the letters, not beside them."""
+    _c, got = _told("lit_ff_under_a_wide_box")
+    assert len(_letters({k: v for k, v in got.items() if v["slot"] is not None})) == 2
+
+
+@pytest.mark.parametrize("name", ["lit_ff", "bra_ff"])
+def test_a_mark_with_one_letter_more_than_any_model_is_not_answered(name):
+    """The real-ink control for "never a count the ink does not hold": with no model of two letters, a printed ff is answered by nothing."""
+    _c, got = _told(name, lambda m: {w: v for w, v in m.items() if w in ("f", "sf")})
     assert got and all(v["slot"] is None for v in got.values())
-    monkeypatch.setattr(DM, "UNEXPLAINED_MAX", 1.0)        # the control: without the mark's-own-side guard it would be counted as two
-    _c, loose = _told("lit_fff")
-    assert 2 in {v["n"] for v in loose.values()}
 
 
 def _rows(c, got):

@@ -622,7 +622,7 @@ def _canonical_grand_staff_owner(ev: Evidence, owned_by: str) -> str:
     composed_from=(Q.DYNAMIC_LETTER, Q.GLYPH_OWNER, Q.DYNAMIC_BAND_POSITION,
                    Q.DYNAMIC_IS_NOT_A_DYNAMIC, Q.GROUP_SYMBOL, Q.STAFF_GROUP,
                    Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS, Q.DYNAMIC_LETTERS_INK,
-                   Q.DYNAMIC_PAGE_READ),
+                   Q.DYNAMIC_PAGE_READ, Q.DYNAMIC_LETTER_INK),
     scope=Kind.CELL,
     # ⚠️ ROADMAP 2.68 adds `Q.DIRECTION_WORD` and `Q.DYNAMIC_LETTER_NEIGHBOURS`:
     # a letter AMONG letters that make a KNOWN word is that word's letter
@@ -630,7 +630,7 @@ def _canonical_grand_staff_owner(ev: Evidence, owned_by: str) -> str:
     wants=(Q.DYNAMIC_LETTER, Q.GLYPH_OWNER, Q.DYNAMIC_BAND_POSITION,
            Q.DYNAMIC_IS_NOT_A_DYNAMIC, Q.GROUP_SYMBOL, Q.STAFF_GROUP,
            Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS, Q.DYNAMIC_LETTERS_INK,
-                   Q.DYNAMIC_PAGE_READ),
+                   Q.DYNAMIC_PAGE_READ, Q.DYNAMIC_LETTER_INK),
     # ⚠️ The subjects are the cells `Q.DYNAMIC_LETTER` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()` and an abstention is a row. That is what makes this

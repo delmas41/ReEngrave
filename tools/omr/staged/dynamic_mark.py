@@ -1349,8 +1349,8 @@ FAMILIES = {"f": ("f", "ff", "fff", "sf", "fz", "fp"), "p": ("p", "pp", "ppp", "
 #: THE CUTS (ours, set on two plates, may only leave a mark unanswered): the winner's leftover (ink the model does not explain plus model the ink
 #: does not fill, over both) is at most MODEL_CEIL, and the next model's leftover is larger by at least MODEL_MARGIN
 MODEL_CEIL, MODEL_MARGIN = 0.22, 0.10
-#: ... and where the winner holds TWO letters or more: at most this share of the MARK's ink left unexplained (a third f beside an ff model is
-#: a third of the mark, and there is no fff copy to beat it). A single letter needs no such guard: a pair is never within MODEL_CEIL of it
+#: ... and where the winner holds TWO letters or more: at most this share of the MARK's ink left unexplained ON THE LETTERS' LINE (a third f
+#: beside an ff model is a third of the mark, and there may be no fff copy to beat it; NOT tested on a printed fff: our plates hold none)
 UNEXPLAINED_MAX = 0.22
 #: two pieces of the letters' ink are looked at together (one mark) when they are level and stand closer than this (staff spaces)
 MODEL_JOIN_SPACES = 0.5
@@ -1365,7 +1365,7 @@ def letter_ink_enabled() -> bool:
 def _leftover(q: np.ndarray, model: np.ndarray) -> Tuple[float, float]:
     """The misfit of a mark against a model, BOTH ways: (ink of the mark the model does not explain + ink of the model the mark does not fill) /
     (both inks), one pixel of tolerance, at the best place and size. 0 = the same shape. A score that only counted covered ink would favour the
-    bigger model. Both in the copier's frame at its size (`letter_molds.NORM`). Returns (that, the share of the MARK's ink unexplained there). Pure."""
+    bigger model. Both in the copier's frame at its size (`letter_molds.NORM`). Returns (that, the share of the MARK's ink unexplained on the model's own line). Pure."""
     import cv2
     from . import letter_molds as LM
     K = np.ones((3, 3), np.uint8)
@@ -1381,6 +1381,7 @@ def _leftover(q: np.ndarray, model: np.ndarray) -> Tuple[float, float]:
         mb = (mm > 0.5).astype(np.uint8)
         outside = 1 - cv2.dilate(mb, K)
         total = float(n_q + mb.sum()) or 1.0
+        rows_of_model = mb.any(axis=1)[:, None]
         unexplained = [int((m & outside).sum()) for m in moved]
         for i in np.argsort(unexplained):
             if unexplained[i] / total >= best:
@@ -1389,7 +1390,8 @@ def _leftover(q: np.ndarray, model: np.ndarray) -> Tuple[float, float]:
                 grown[i] = cv2.dilate(moved[i], K)
             v = (unexplained[i] + int((mb & (1 - grown[i])).sum())) / total
             if v < best:
-                best, own = v, unexplained[i] / float(n_q or 1)
+                # a further letter stands BESIDE the others, on their line: ink over or under the letters (a note, a slur) is not one
+                best, own = v, int((moved[i] & outside & rows_of_model).sum()) / float(n_q or 1)
     return best, own
 
 
