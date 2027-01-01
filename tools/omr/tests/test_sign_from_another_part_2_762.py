@@ -208,7 +208,7 @@ class TestTheRealLogTakesTheChoice(unittest.TestCase):
             return log.record(Verdict(id=log._next_id("vrd"), subject=sub, quantity=q, outcome=outcome, value=value, decider=decider,
                                       reason="test", considered=tuple(basis), basis=tuple(basis), candidates=tuple(candidates),
                                       detail=detail or {}))
-        acc = file(Q.ACCIDENTAL, Outcome.NARROWED, None, "respell_accidental",
+        acc = file(Q.ACCIDENTAL, Outcome.NARROWED, None, "respell_accidental", detail={"printed": True},
                    candidates=(Candidate(value="b", support=1.0), Candidate(value="natural", support=1.0)))
         file(Q.SIGN_PRINTED_BY_ANOTHER_PART, Outcome.DECIDED, "natural", S.DECIDER, basis=(acc.id,),
              detail={"partners": ["glyph/2/0/7/4/3"], "partners_same_pitch": []})
@@ -219,6 +219,7 @@ class TestTheRealLogTakesTheChoice(unittest.TestCase):
         self.assertIsNotNone(IN._admit(log, rule, prop, report))
         got = log.verdict(Q.ACCIDENTAL, sub)
         self.assertEqual((got.value, got.decider), ("natural", "infer:" + S.INFER_RULE))
+        self.assertTrue(got.detail["printed"])          # the natural is still drawn: it stands on this note
 
 
 class _Rec:

@@ -3009,7 +3009,10 @@ def choose_sign_another_part_prints(log: Log, staff: Subject) -> List[Proposal]:
                             reason="named_by_another_part_at_the_same_pitch" if same else "named_by_another_part_an_octave_away",
                             # the open verdict's own basis only: the confirmation was reached THROUGH that verdict, so resting on it would be a loop
                             basis=tuple(v.basis or ()), witnesses=(),
-                            detail={"other_alterations": [c for c in cands if c != str(w.value)], "open_reason": v.reason, "confirmation": w.id,
+                            detail={**{k: (v.detail or {}).get(k) for k in ("accidental_glyph", "sign_before")},
+                                    # EXPORT prints the sign itself only for a row that says it is printed on this note
+                                    "printed": bool((v.detail or {}).get("printed")),
+                                    "other_alterations": [c for c in cands if c != str(w.value)], "open_reason": v.reason, "confirmation": w.id,
                                     "partners": list((w.detail or {}).get("partners") or ()), "partners_same_pitch": same}))
     return out
 
