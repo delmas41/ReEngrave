@@ -274,6 +274,57 @@ class DynamicMarks(unittest.TestCase):
         self.assertEqual(self._marks(("dyn_p", 391.2, 399.8, 566.2), ("dyn_ff", 72.8, 86.3, 567.2)), ["ff", "p"])
 
 
+class TwoPlayersOnOneHead(unittest.TestCase):
+    """Andante, horns, bars 54-57: one written C held by both, a curve over it and a curve under it."""
+
+    def _bar(self, x):
+        from types import SimpleNamespace as NS
+        g = NS(left=x, right=x + 6, y=100.0)
+        return [music.Event(x, [music.Head(g, -6, "C", 4)], F(2), stem=s, onset=F(0)) for s in ("up", "down")]
+
+    def _curve(self, x0, x1, y):
+        from types import SimpleNamespace as NS
+        return NS(x0=x0, x1=x1, y0=y, y1=y, over=y < 100)
+
+    def test_both_curves_are_ties(self):
+        a, b, taken = self._bar(50.0), self._bar(150.0), []
+        got = [marks._tie(self._curve(57, 149, y), [a + b], 5.0, 400.0, taken, {"ties": {}}) for y in (97, 103)]
+        self.assertEqual(got, [True, True])
+        self.assertTrue(all(e.heads[0].tie_start for e in a) and all(e.heads[0].tie_stop for e in b))
+        self.assertFalse(marks._tie(self._curve(57, 149, 103), [a + b], 5.0, 400.0, taken, {"ties": {}}))  # never a third
+
+    def test_one_curve_holds_only_the_player_who_goes_on(self):  # movement I, bassoons, bars 11-12: E flat, then E flat over C
+        for y, mine in ((97, "up"), (103, "down")):
+            a, b = self._bar(50.0), self._bar(150.0)[:1]
+            self.assertTrue(marks._tie(self._curve(57, 149, y), [a + b], 5.0, 400.0, [], {"ties": {}}))
+            self.assertEqual([e.stem for e in a if e.heads[0].tie_start], [mine])
+            self.assertTrue(b[0].heads[0].tie_stop)
+
+    def test_one_curve_over_a_line_end_too(self):  # bars 10-11
+        a, b, carry = self._bar(380.0), self._bar(60.0)[:1], {"ties": {}}
+        for curve, row in ((self._curve(387, 399, 97), a), (self._curve(50, 59, 97), b)):
+            self.assertTrue(marks._tie(curve, [row], 5.0, 400.0, [], carry))
+        self.assertEqual([e.stem for e in a if e.heads[0].tie_start], ["up"])
+
+    def test_a_curve_from_a_note_of_this_line_did_not_come_from_the_line_above(self):  # K. 459, I, oboes, bar 305
+        up = self._bar(380.0)[:1]
+        first, then, carry = self._bar(60.0)[0], self._bar(150.0)[0], {"ties": {}}
+        first.heads[0].step, first.heads[0].letter = -7, "B"
+        self.assertTrue(marks._tie(self._curve(387, 399, 97), [up], 5.0, 400.0, [], carry))
+        self.assertFalse(marks._tie(self._curve(64, 149, 97), [[first, then]], 5.0, 400.0, [], carry))
+
+    def test_both_are_held_over_a_line_end(self):
+        a, b, carry = self._bar(380.0), self._bar(60.0), {"ties": {}}
+        got, taken = [], []
+        for y in (97, 103):
+            got.append(marks._tie(self._curve(387, 399, y), [a], 5.0, 400.0, taken, carry))
+        taken = []
+        for y in (97, 103):
+            got.append(marks._tie(self._curve(50, 59, y), [b], 5.0, 400.0, taken, carry))
+        self.assertEqual((got, carry["ties"][0]), ([True] * 4, []))
+        self.assertTrue(all(e.heads[0].tie_start for e in a) and all(e.heads[0].tie_stop for e in b))
+
+
 class AcrossBars(unittest.TestCase):
     def _movement(self, *events):
         from types import SimpleNamespace as NS
@@ -305,6 +356,12 @@ class AcrossBars(unittest.TestCase):
         for kind in ("Trill", "Text"):
             self.assertEqual(route._trills_to_their_end(f"es2 ~ \\stop{kind}Span | es4"),
                              f"es2 ~ <>\\stop{kind}Span | es4")
+
+    def test_a_tie_waits_only_where_a_players_line_ends(self):  # finale, second clarinet, bar 149
+        self.assertEqual(route._ties_past_the_other_player("\\stemDown bes2 ~ s2*17 |"),
+                         "\\set Staff.tieWaitForNote = ##t \\stemDown bes2 ~ \\unset Staff.tieWaitForNote s2*17 |")
+        for held in ("\\stemDown bes2 ~ | % 150\n \\stemDown bes2", "\\stemDown <g es'>4 ~ \\stemDown g4 s2"):
+            self.assertEqual(route._ties_past_the_other_player(held), held)
 
     def test_a_new_trill_is_a_new_line(self):
         a = self._note("B", -1, "trill", "wave_start", "wave_stop")

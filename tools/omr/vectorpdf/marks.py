@@ -27,7 +27,7 @@ def read_curves(reader, bars, carry):
     rows = []
     for k in range(len(system.staves)):
         rows.append([e for b in bars for e in b.staves[k].events if e.heads])
-    slurs, taken, lost = [], set(), []
+    slurs, taken, lost = [], [], []
     todo = [q for q in page.curves if reader.y0 <= (q.y0 + q.y1) / 2 < reader.y1 and not q.segments.startswith("ll")
             and q.x1 > system.staves[0].x0]
     for q in sorted(todo, key=lambda q: q.segments not in TIES):
@@ -88,12 +88,30 @@ def read_curves(reader, bars, carry):
     return slurs
 
 
+def _sharing(h, rows):
+    """A head on two stems is two players' note: it is held by two curves, one over and one under."""
+    return [(e, o) for row in rows for e in row for o in e.heads if o.g is h.g]
+
+
+def _hold(starts, stops, over):
+    """Two players to two players, or one to one: all are held. Where only one of two goes on, a curve over is
+    the upper player's and a curve under the lower's; the other player is never held."""
+    both = len(starts) == len(stops)
+    for side, name in ((starts, "tie_start"), (stops, "tie_stop")):
+        mine = sorted(side, key=lambda p: (getattr(p[1], name), (p[0].stem == "up") != over))
+        for _, o in (side if both else mine[:1]):
+            setattr(o, name, True)
+
+
 def _tie(q, rows, sp, last, taken, carry):
     best = None
+
+    def free(h, end="start"):
+        return taken.count((end, id(h.g))) < len(_sharing(h, rows))
     for k, row in enumerate(rows):
         for i, a in enumerate(row):
             for h in a.heads:
-                if id(h.g) in taken or abs(q.y0 - h.g.y) > 1.7 * sp or abs(q.x0 - _centre(a, sp)) > 2.4 * sp:
+                if not free(h) or abs(q.y0 - h.g.y) > 1.7 * sp or abs(q.x0 - _centre(a, sp)) > 2.4 * sp:
                     continue
                 for b in row:
                     if b.x <= a.x + 0.5 or abs(q.x1 - _centre(b, sp)) > 2.4 * sp:
@@ -105,40 +123,40 @@ def _tie(q, rows, sp, last, taken, carry):
                                 best = (c, h, g)
     if best:
         _, h, g = best
-        for row in rows:  # a head shared by two stems is one note
-            for e in row:
-                for o in e.heads:
-                    if o.g is h.g:
-                        o.tie_start = True
-                    if o.g is g.g:
-                        o.tie_stop = True
-        taken.add(id(h.g))
+        _hold(_sharing(h, rows), _sharing(g, rows), q.over)
+        taken.append(("start", id(h.g)))
         return True
     for k, row in enumerate(rows):
         for e in row:
             for h in e.heads:
                 if q.x1 > last - 2 * sp and abs(q.x0 - _centre(e, sp)) < 2.4 * sp and abs(q.y0 - h.g.y) < 1.7 * sp \
-                        and id(h.g) not in taken:
+                        and free(h):
                     c = abs(q.y0 - h.g.y)
                     if best is None or c < best[0]:
                         best = (c, h, k)
     if best:
         best[1].tie_start = True
-        taken.add(id(best[1].g))
-        carry["ties"].setdefault(best[2], []).append(best[1])
+        taken.append(("start", id(best[1].g)))
+        carry["ties"].setdefault(best[2], []).append((best[1], _sharing(best[1], rows)))
         return True
     for k, row in enumerate(rows):
+        if row and q.x0 > row[0].heads[0].g.left:  # it starts at a note of this line, so it is not from the line above
+            continue
         for e in row[:3]:
             for h in e.heads:
                 if abs(q.x1 - _centre(e, sp)) < 2.4 * sp and abs(q.y1 - h.g.y) < 1.7 * sp and q.x0 < h.g.left \
-                        and not h.tie_stop and any((o.letter, o.octave) == (h.letter, h.octave) for o in carry["ties"].get(k, [])):
+                        and (not h.tie_stop or taken.count(("stop", id(h.g))) and free(h, "stop")) \
+                        and any((o.letter, o.octave) == (h.letter, h.octave) for o, _ in carry["ties"].get(k, [])):
                     c = abs(q.y1 - h.g.y)
                     if best is None or c < best[0]:
                         best = (c, h, k)
     if best:
         h, k = best[1], best[2]
-        h.tie_stop = True
-        old = next(o for o in carry["ties"][k] if (o.letter, o.octave) == (h.letter, h.octave))
+        old = next(p for p in carry["ties"][k] if (p[0].letter, p[0].octave) == (h.letter, h.octave))
+        if not any(o.tie_start and o is not old[0] for _, o in old[1]):
+            old[0].tie_start = False  # the line end did not say which of the two players goes on
+        _hold(old[1], _sharing(h, rows), q.over)
+        taken.append(("stop", id(h.g)))
         carry["ties"][k].remove(old)
         return True
     return False

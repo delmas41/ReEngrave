@@ -58,6 +58,17 @@ on for pages: three trills. (c) LilyPond stops a trill line where its last note 
 "fsf"): 16 in the minuet, and one place each in movements I and IV. Letters are one mark only when side by side on one line; and one
 glyph was misnamed (it is *mf*, not *mfp*). No note changed.
 
+**Ties between two players, found by checking 17 places against the print (Dover and 1880: the same plates, one witness).**
+(a) Two players on one head have two curves; the second was written as a slur, or its tie given to the wrong player (horns I
+257-258, II 54-57; bassoon I 11). Now each curve holds its own player's note; where only one goes on, the curve above is the
+upper player's. (b) A curve that starts at a note of this line was also taken for the end of one from the line above, so a
+slur became a tie: none in Mozart 39, about 50 places in piano concertos 9, 14 and 19, of which the 9 looked at are right.
+(c) LilyPond ties only inside one voice: six ties in the file were not drawn. They now look over the whole staff. Waiting
+past the other player's notes everywhere drew false ties bars long, so it waits only where a player's line ends on a held
+note. Ties drawn against ties in the file, by time and pitch: 484 of 484, none extra.
+
+The other 15 places are as Gory prints them, and are changed in the delivered score, not in the reader.
+
 **Routing.** Over the 1,158 PDFs in `library/editions`: 1,065 scans, silent, old way; 73 computer-made in a font we do
 not know, old way, said so; 3 others refused with a reason; 17 taken. About 0.01 s for a scan, 0.3 s for a made PDF.
 
