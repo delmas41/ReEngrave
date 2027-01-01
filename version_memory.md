@@ -10,6 +10,19 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-31 -- Shared landing: six lanes landed with their switches OFF (2.744, 2.745, 2.751, 2.752, 2.754, 2.756) and the day's probe write-ups
+
+STAGED. No default flipped; ten new switches, all OFF: `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (2.752),
+`OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE` (2.745), `OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT` (2.751),
+`OMR_HEAD_WITH_WHITE_INSIDE_IS_MEASURED_AS_A_HALF_NOTE` (2.754), `OMR_COPIED_WORD_NEVER_ON_A_BARLINE`,
+`OMR_WORDS_KNOWN_FROM_EARLIER_PAGES`, `OMR_WORD_LEAVES_THE_MARK_UNDER_ITS_FEET`, `OMR_KNOWN_WORD_LETTER_IS_NO_DYNAMIC`,
+`OMR_DYNAMIC_GIVES_A_WORD_ITS_LETTERS_BACK` (2.756); 2.744 changes the tie order under `OMR_ARC_BOUND_FIRST_THEN_NAMED` (still OFF).
+Docs only: probes EE to EL, book check, ledger left-over count, 2.726 and all-switches-on reads, trace 2.734.
+Fast tier once on the merged tree: 3 failed of 17,022, all three a lane's missing registration (the sign writer in a test list, the
+new ink-place reader in `head_place_ink.INK_READERS`, the new rule in `rule_kinds.py`), fixed without changing behaviour.
+`staged.check` 254 open (main 255), unset and all new switches ON; registry and flag tests ON 1092 passed, 8 skipped.
+The one page read (14 answered pages, unset against ON) is pending.
+
 ## 2026-12-30 -- Landing run 23: six branches landed with their switches OFF (2.737, 2.726/2.728/2.734, 2.730, 2.740, 2.722 and its dot fix, two test fixes)
 
 STAGED. No default flipped. Sixteen new switches, all OFF: `OMR_BOX_KEEPS_ONLY_ITS_OWN_INK`, `OMR_LONE_NOTE_SECOND_LOOK`,
