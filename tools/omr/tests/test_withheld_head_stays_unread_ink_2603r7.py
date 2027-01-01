@@ -108,3 +108,37 @@ def test_CONTROL_p3_with_the_rule_disarmed_the_arc_is_a_plain_slur_from_the_f5s_
     _w, by = _p3_runs(monkeypatch, disarm=True)
     a = by[30]
     assert (_end(a, "left"), _end(a, "right"), a["status"], a.get("kind")) == ("glyph/3/0/1/0/11", "glyph/3/0/1/1/3", "written", "slur")
+
+
+# ── ROADMAP 2.759: rule A of 2.728 (the end under the tip) never names held ink ────────────────────────────────────────────────────────────
+
+def _rule_a_runs(monkeypatch, disarm: bool = False):
+    from tools.omr.staged import arc_whole_curve as AWC
+    monkeypatch.setenv(AWC.ENV_TIP, "1")
+    if disarm:
+        monkeypatch.setattr(AWC, "held_ink", lambda *a, **k: [])
+    return _runs(monkeypatch)
+
+
+def test_2759_rule_a_never_ends_a_curve_on_the_held_head_of_oboes_bar_293(monkeypatch):
+    from tools.omr.staged import arc_whole_curve as AWC
+    _w, _a, b, _tie, end = _rule_a_runs(monkeypatch)
+    # kept as the binder left it (refused: EXPORT writes it red), neither on the held head nor moved to its stem mate
+    assert b["status"] == "abstained" and end(b, "left") == "glyph/10/1/1/4/4" and end(b, "right") == "unread_ink_at_end"
+    assert b.get("start") is None and b.get("stop") is None and b["tip_over_note"]["refused"] == AWC.HELD_INK
+
+
+def test_2759_CONTROL_without_the_never_rule_a_writes_a_slur_onto_the_held_head(monkeypatch):
+    _w, _a, b, _tie, _end = _rule_a_runs(monkeypatch, disarm=True)
+    assert (b["status"], b.get("kind"), b.get("start"), b.get("stop")) == ("written", "slur", "glyph/10/1/1/4/4", FOUND)
+
+
+def test_2759_held_ink_speaks_for_each_of_its_two_reasons():
+    from tools.omr.staged.arc_whole_curve import held_ink
+    cols = [{"heads": [{"keys": ("g/1",)}]}, {"heads": [{"keys": ("g/mate",)}, {"keys": ("g/held",)}]}]
+    held = {"g/held": {}}
+    unread = {"right": {"unbound": "unread_ink_at_end"}}
+    assert held_ink(unread, cols, (0, 1), (0, 1), {}) == ["right"]          # the binder stopped at unread ink, held head or not
+    assert held_ink({}, cols, (0, None), (0, 1), held) == ["right"]          # the end moved into the column of a held head
+    assert held_ink({}, cols, (0, 1), (0, 1), held) == []                    # an end the binder already wrote there is not moved
+    assert held_ink({}, cols, (0, None), (0, 1), {}) == []

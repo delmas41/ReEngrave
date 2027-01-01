@@ -14,6 +14,9 @@ RULE A, THE END (`OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`): a slur ends on
   The first half is Sean's convention as it stands (the closest note where the ink ends) and is written PLAIN. Sean's answer on Litolff p3
   Violin I (2026-12-29: "On the second note") is of that half: the tip stands over the second note. The dot clause speaks only where the tip has left that note; it agrees with his
   answer one step wider, its sizes are OURS and rest on Litolff alone, and it is GUESSED (blue).
+  HELD INK (ROADMAP 2.759): a curve ends only on a note that is written. NEVER an end the binder stopped at unread ink, and NEVER an end moved into a column holding a head that is
+  held back from the arcs (`ownership._found_heads_withheld_from_arcs`): the curve is not given to that ink and not moved to the note beside it. It stays as the binder left it (a
+  refused curve is written red). THE CAUSE: this pass builds its own list of a staff's heads (`chord_tie_pair._PageInk`), which never asked which heads are held back.
 RULE C, TWO SLURS NEVER SHARE ONLY ONE END (`OMR_ARC_NEVER_SHARES_ONLY_ONE_END`): the shorter one inside is not a slur: it is a tie if its two notes are neighbours of one pitch,
   else a piece of the longer. NEVER the tie another curve already is; never where the two bend opposite ways, one for each player; never an inner curve printed whole over two different notes (Sean 2026-12-29, Brahms p1
   bar 18: Violin II *"It is"*, Viola *"Yes it is"*). NOTHING IS DROPPED: the piece is filed on the longer curve's own two notes, so EXPORT writes the two as one curve
@@ -401,9 +404,22 @@ def _a_tie_may_stand_inside(P: _Page, c: Dict[str, Any], ends: Sequence[int]) ->
     return False
 
 
+HELD_INK = "the_tip_stands_over_ink_held_unread"
+
+
+def held_ink(entry: Dict[str, Any], cols: Sequence[Dict[str, Any]], today: Sequence[Optional[int]], ends: Sequence[int], held: Any) -> List[str]:
+    """PURE. Rule A's never (ROADMAP 2.759): the sides ("left"/"right") where rule A would name ink held back as unread, or step past it to another note. A side the binder
+    stopped at unread ink; or a moved end whose column holds a head in `held` (the heads held back from the arcs)."""
+    return [side for s, side in enumerate(("left", "right"))
+            if (entry.get(side) or {}).get("unbound") == "unread_ink_at_end"
+            or (ends[s] != today[s] and any(k in held for h in cols[ends[s]]["heads"] for k in h["keys"]))]
+
+
 def ends_by_tips(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[Any], reads: Dict[str, Any]) -> None:
     """Rule A over a page's binding: every slur, and every refused curve whose two ends are then named."""
+    from .adjudicators import ownership as OW
     P = _Page(ev, page, out, items, reads)
+    held = OW._found_heads_withheld_from_arcs(ev, page.page) if P.ink.notes else {}
     for c in P.curves():
         e = c["entry"]
         if e.get("kind") == "tie" or e.get(PIECES_KEY, {}).get("with") or (e["status"] == "written" and e.get("kind") != "slur") or not c["columns"]:
@@ -419,6 +435,8 @@ def ends_by_tips(ev: Any, page: Any, out: List[Dict[str, Any]], items: Sequence[
             v = dict(v, ends=None, refused="an_end_stands_nearer_another_staffs_note")
         if v.get("ends") and _a_tie_may_stand_inside(P, c, v["ends"]):
             v = dict(v, ends=None, refused="its_end_stood_between_a_tie_and_a_slur")
+        if v.get("ends") and held_ink(e, c["columns"], today, v["ends"], held):
+            v = dict(v, ends=None, refused=HELD_INK)
         if not v.get("ends"):
             if v.get("refused"):
                 e[TIP_KEY] = {"refused": v["refused"], "candidates": v["was"], "how": v["how"], "margin": round(abs(c["bow"]) - BENT_SPACES, 3)}
