@@ -22,6 +22,7 @@ Every command below is `python3 -m tools.docindex ...`, written `docindex ...` f
 | **What does the engraving book (Gould) say about this mark?** | open the private file, find the mark in its first table | `library/reference/engraving-rules/gould-rules-for-our-work.md` -- on this machine only, never committed or copied into a public file; a prior to test, outranked by Sean's rulings. The older registry: `docs/engraving-conventions.md` |
 | **Why is this rule a rule?** | open `docs/rules.md` at the number CLAUDE.md gives in brackets | `docs/rules.md` |
 | **What is in this long file?** | `docindex toc benchmarks/loss-ledger-2601-2026-12/FINDINGS.md` | -- |
+| **Does this change work?** | `python3 -m tools.omr.staged.does_it_work --on OMR_X` (or `--off`, or no switch for a code change): his answered pages, right and broken | `docs/measuring.md`, "Does it work?" |
 | **Did Sean already judge this mark?** | `python3 -m tools.omr.staged.judged score REC --doc litolff` | `data/hand-truth/` (generated; never edited by hand) |
 
 ## Before you ask Sean

@@ -636,6 +636,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.676. The case book: Sean's answered bars, each with the saved GATHER rows of its slice, re-decided by the real stages in child
     # processes (switch unset / ON) and scored against his truth; files no row, names no quantity it writes, decides nothing, changes no exported byte.
     "case_book.py",
+    # ROADMAP 2.765. "Does it work?": Sean's answered pages re-decided from a real read's saved GATHER rows (case_book's `decide`), scored by
+    # `bar_truth`, switch on against off; swaps rows between two real reads for a few GATHER switches, decides nothing, changes no exported byte.
+    "does_it_work.py",
     # ROADMAP 2.526. Sean's judged answers scored against a written file BY PLACE (`judged score-file`), OFF -> ON: reads MusicXML, the judged index and
     # the arm's page boxes; files no row, names no quantity, decides nothing, changes no exported byte.
     "judged_file.py",

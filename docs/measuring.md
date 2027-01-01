@@ -54,6 +54,44 @@ rule 3). Everything below is the background these three rest on.
 
 **Shared OFF reading (ROADMAP 2.328, Sean 2026-11-19).** A re-gather lane need not read its OFF arm itself when the manager has saved the OFF reading of the frozen sample for the main commit the lane branched from (`docs/running.md` §2b: `lane_report --make-baseline`, then `--baseline shared --check-page PLATE:N`). It is like-with-like only because the tool refuses, and says so in the report, unless: the baseline commit is in your branch and no later main change to `tools/omr` is merged in; pages, plate, tag, cell map and `OMR_*` env are exactly the same; and your own tree, flag off, re-reads one named sample page and gets the identical exported marks (the control that can fail: it names the kinds that differ). The control line gives the baseline's commit, its date and the check page's result. A lane that merged main after the baseline was read, or whose change moves anything with the flag off, reads its own OFF arm.
 
+## Does it work? -- the one command (ROADMAP 2.765, Sean 2027-01-01)
+
+Sean: "We should be able to figure out if something is working very easily."
+
+```bash
+python3 -m tools.omr.staged.does_it_work --on OMR_X          # a built-OFF switch against today's defaults
+python3 -m tools.omr.staged.does_it_work --off OMR_Y         # what an ON switch is doing
+python3 -m tools.omr.staged.does_it_work                     # a code change with no switch, against the kept read's own files
+```
+
+`--pages brahms:19,litolff:1,5` (or `brahms` / `litolff`) for a quick look, `--jobs N`, `--json`. It shares the machine: 2 processes by default (up to 5 GB
+each), 1 where the load is above the core count, and it will not start above a 1-minute load of 20 (`--any-load` overrides). It re-decides the saved reads of the 14
+answered pages on the working tree (ADJUDICATE to MusicXML, no second pipeline), each slice holding exactly what its page read loaded,
+and scores them against his bars (`bar_truth`).
+
+**What CLEAN means:** no answer of his went right -> wrong or gone, none went unwritten -> wrong, and no tie, slur, word, dynamic or
+articulation he judged that was drawn (black, or blue with its kind open) is now missing or wrong. Every broken one is listed by page,
+instrument, bar and kind. Exit 0 CLEAN, 1 broken, 2 cannot say. It says nothing about bars he has not answered, and it does not say a
+change helps: read "came right".
+
+**When a real read is still needed:**
+- a switch that changes what is READ OFF THE PAGE (GATHER). The command finds these from the tree and says NEEDS A REAL READ; such a run
+  never ends in CLEAN. The exceptions are the few whose rows a real paired read saved (`does_it_work.OVERLAYS`): it swaps those rows and
+  says so;
+- a code change in a GATHER reader: nothing here runs a reader. The report counts the files holding GATHER code that differ from the
+  read's tree;
+- pages he has not answered, and anything a whole movement carries that the slices do not.
+
+**The kept gather** is `library/_answered-pages-gather/<tree>-<date>/` (`CURRENT` names the one in use; `manifest.json` says which tree,
+date and switches read each slice). After an overnight read of the answered pages (`<slice>.unset.rec.json`, `.musicxml`, `.done`; an
+`.on` arm beside it feeds the overlays), refresh it:
+
+```bash
+python3 -m tools.omr.staged.does_it_work --refresh library/_manager-reads-MMDD/landing
+```
+
+Slices the read did not finish are carried over from the kept gather before it. The pocket-size Litolff is never in it.
+
 ## 1. The acceptance set and the three measures (plan §4)
 
 | document | kind | count page |
