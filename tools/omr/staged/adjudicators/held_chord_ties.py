@@ -483,6 +483,8 @@ def _partner_entry(P: _Page, r: Dict[str, Any], cp: Dict[str, Any], file_pairs: 
         fails.append("partner_note_not_kept")
         return e
     e.update(start=ks[0], stop=kt[0], start_keys=ks, stop_keys=kt, places=cp.get("places"), chords=cp.get("chords"))
+    if cp.get("curve_in_ink"):
+        e["curve_in_ink"] = cp["curve_in_ink"]          # ROADMAP 2.763: the partner's curve seen in the ink, no curve reader having traced it
     if any((a, b) in file_pairs for a in sk for b in tk):
         fails.append("the_other_note_already_tied")
     elif set(sk) & file_starts or set(tk) & file_stops:
