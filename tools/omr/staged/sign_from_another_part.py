@@ -194,7 +194,7 @@ def system_plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
                    and (m["own"][1] != mine) and not _overlap(_page_box(log, m["own"][1]), _page_box(log, mine))]
             if not wit:
                 continue
-            want = n["alter_if_base"] = wit[0]["sound"] - OS.sounding(n["lo"][0], n["lo"][1], 0, n["tr"])[2]
+            want = wit[0]["sound"] - OS.sounding(n["lo"][0], n["lo"][1], 0, n["tr"])[2]
             if want not in OS.VALUE_OF:
                 continue
             value = OS.VALUE_OF[want]

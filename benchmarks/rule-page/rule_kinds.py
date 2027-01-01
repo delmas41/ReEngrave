@@ -448,6 +448,7 @@ EVALUATE_RULES = {
     "narrow_by_another_staffs_sign": (ACCS, "A", "a note with no sign of its own that other players print a sign on at the same sounding note is left open between the two spellings", "ROADMAP 2.669 rule 2; Sean 2026-12-26 (doubling rule, blue only)", "landed 12-27 (OMR_OTHER_STAFF_SIGN, default ON)"),
     "narrow_sign_two_readings": (ACCS, "A", "one printed sign whose strokes and whole shape name two different signs is left open between them", "ROADMAP 2.690 rule 1", "landed 12-27 (OMR_SIGN_TWO_READINGS, default ON)"),
     "narrow_sign_at_notes_height": (ACCS, "A", "the sign standing level with one note of a chord is that note's; its spelling is left open between that sign and what it had", "ROADMAP 2.751", "built OFF 12-30 (OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT)"),
+    "confirm_sign_by_another_part": (ACCS, "A", "a sign we see and cannot name is the one another instrument prints clearly on that sounding note at that beat (before 1900)", "ROADMAP 2.762; Sean 2027-01-01", "built OFF 01-01 (OMR_SIGN_FROM_ANOTHER_PART)"),
     "narrow_flat_bowl_too_tall": (ACCS, "A", "a flat read on one upright with a bowl far taller than a flat's is left open between a flat and the detector's other sign", "ROADMAP 2.690 rule 2", "landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON)"),
     "narrow_sharp_uprights_too_short": (ACCS, "A", "a sharp read on two level uprights no taller than a natural's is left open between a sharp and the detector's other sign", "ROADMAP 2.690 rule 3", "landed 12-27 (OMR_SHARP_UPRIGHTS_TOO_SHORT, default ON)"),
 }

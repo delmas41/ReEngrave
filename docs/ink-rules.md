@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **796 rule exits** are sorted (751 declared reasons on 73 decisions, less 73 positive exits and 73 stubs, plus 49 EVALUATE/INFER/post-pass rules and 142 guard modules): **228 CONVENTION** (A), **10 ERASURE** (B), **115 DOUBLE-COUNT** (C), **206 OTHER** (D), **237 UNSURE** (U).
+1. **798 rule exits** are sorted (751 declared reasons on 73 decisions, less 73 positive exits and 73 stubs, plus 50 EVALUATE/INFER/post-pass rules and 143 guard modules): **229 CONVENTION** (A), **10 ERASURE** (B), **115 DOUBLE-COUNT** (C), **206 OTHER** (D), **238 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **237 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **238 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -346,6 +346,7 @@ What a settled fact FORCES (EVALUATE), what is merely MOST LIKELY and written bl
 | EVALUATE | respell_accidental | A | a pitch's letter is respelled by the key in force | `consequences.respell_accidental` (key_signature -> accidental) | 3,780 / 8,130 | 2,070 / 2,286 | page-facts s2 | kept |
 | EVALUATE | apply_printed_accidental | A | a printed accidental alters its note and later same-step notes in the bar | `consequences.apply_printed_accidental` (accidental_owner -> accidental) | 727 / 4,238 | 363 / 1,389 | page-facts s3 | kept |
 | EVALUATE | narrow_by_another_staffs_sign | A | a note with no sign of its own that other players print a sign on at the same sounding note is left open between the two spellings | `consequences.narrow_by_another_staffs_sign` (onset_column -> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.669 rule 2; Sean 2026-12-26 (doubling rule, blue only) | landed 12-27 (OMR_OTHER_STAFF_SIGN, default ON) |
+| EVALUATE | confirm_sign_by_another_part | A | a sign we see and cannot name is the one another instrument prints clearly on that sounding note at that beat (before 1900) | `consequences.confirm_sign_by_another_part` (onset_column -> sign_printed_by_another_part) | 0 / 0 | 0 / 0 | ROADMAP 2.762; Sean 2027-01-01 | built OFF 01-01 (OMR_SIGN_FROM_ANOTHER_PART) |
 | EVALUATE | apply_sign_read_before_its_note | A | a sign read plain from the page's own ink before a note that had none alters that note and the later same-step notes in the bar | `consequences.apply_sign_read_before_its_note` (sign_before_note -> accidental) | 0 / 0 | 0 / 0 | Sean 2026-12-24 (2.653 r2, 'Yes build it') | kept |
 | EVALUATE | narrow_sign_two_readings | A | one printed sign whose strokes and whole shape name two different signs is left open between them | `consequences.narrow_sign_two_readings` (sign_before_note -> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.690 rule 1 | landed 12-27 (OMR_SIGN_TWO_READINGS, default ON) |
 | EVALUATE | narrow_sign_at_notes_height | A | the sign standing level with one note of a chord is that note's; its spelling is left open between that sign and what it had | `consequences.narrow_sign_at_notes_height` (sign_at_notes_height -> accidental) | 0 / 0 | 0 / 0 | ROADMAP 2.751 | built OFF 12-30 (OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT) |
@@ -494,6 +495,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `second_hollow.py` | U | a SECOND detector at GATHER for hollow heads only | ROADMAP 2.114 | open: a second reading of the same ink |
 | `second_on_one_stem.py` | A | the two heads of a second found along one stem's ink, the higher on the right, sound together: one chord at one onset, the tie follows each head, on a wind staff the lower head is the lower voice; never two heads on the same side, never the higher on the left, never heads from two stems, never beyond the staff, never a black head (ROADMAP 2.625, OFF) | Sean 2026-10-26 (stem shares seconds which put note heads on both sides of the stem) + 2026-11-13 (higher on the right: Yes, always) + 2026-12-22 (a step apart: always opposite sides) + 2026-12-14 (winds: several notes are different voices) | kept |
 | `seen_not_written.py` | U | NOT YET CLASSIFIED | - | open |
+| `sign_from_another_part.py` | U | NOT YET CLASSIFIED | - | open |
 | `sign_height_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `sign_two_readings.py` | U | NOT YET CLASSIFIED | - | open |
 | `signed_spelling.py` | U | NOT YET CLASSIFIED | - | open |
@@ -638,6 +640,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`same_print.py`**: not classified.
 - **`second_hollow.py`**: a SECOND detector at GATHER for hollow heads only.
 - **`seen_not_written.py`**: not classified.
+- **`sign_from_another_part.py`**: not classified.
 - **`sign_height_ink.py`**: not classified.
 - **`sign_two_readings.py`**: not classified.
 - **`signed_spelling.py`**: not classified.
