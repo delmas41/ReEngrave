@@ -63,7 +63,16 @@ class ArcFollowsGuessedHead(unittest.TestCase):
         g = E.arc_follows_guess_of(_Rec([FOLLOWS]), "glyph/3/0/3/3/7")
         xml = ('      <note>\n        <pitch><step>E</step><alter>-1</alter><octave>3</octave></pitch>\n        <tie type="start"/>\n'
                '        <notations>\n          <tied type="start"/>\n        </notations>\n      </note>')
-        out = E.mark_guessed_note_xml(xml, g)
+        # ROADMAP 2.761 (`OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`) keeps this note black with it ON; this case is the writer with it OFF
+        old = os.environ.get(E.CURVE_DOUBT_ENV)
+        os.environ[E.CURVE_DOUBT_ENV] = "0"
+        try:
+            out = E.mark_guessed_note_xml(xml, g)
+        finally:
+            if old is None:
+                os.environ.pop(E.CURVE_DOUBT_ENV, None)
+            else:
+                os.environ[E.CURVE_DOUBT_ENV] = old
         self.assertIn('<note color="%s">' % E.GUESS_COLOR, out)
         # r8: the ELEMENT carries the guess -- its colour and an id naming the run and side the note's guess record lists
         self.assertIn('<tied color="%s" id="%s" type="start"/>' % (E.GUESS_COLOR, E.arc_guess_element_id("obs:098957", "start")), out)

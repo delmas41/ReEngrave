@@ -948,7 +948,7 @@ def _retouch_marks_plain(ev: Dict[str, Any], dyn: str,
     wsuf = wedges.get(id(ev), "")
     marks = [k for k in (ev.get("articulations") or ())
              if k in _legacy._LILY_ARTICULATION]
-    guessed = any(h.get("guess") for h in (ev.get("noteheads") or ())
+    guessed = any(SX.note_is_drawn_blue(h) for h in (ev.get("noteheads") or ())
                   if SX._merged_articulations(h))
     own = set() if guessed else set(ev.get("_lily_guessed_marks") or ()) & set(marks)      # ROADMAP 2.719: only the doubtful mark is blue, not its note's others
     if not marks or not (guessed or own) or ev.get("kind") == "rest":
@@ -1092,6 +1092,17 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
     return text + _unread_marks_suffix(ev, counters) + blue + clef
 
 
+def _head_is_blue(head: Dict[str, Any], text: str) -> bool:
+    """`SX.note_is_drawn_blue`, and (ROADMAP 2.761) still blue where a curve this head STARTS is not written in the event's `text` (no `~`, no `(`):
+    `_lily_event_marked` colours the curve there, and a curve's doubt is never lost. An end it only stops is coloured on the note that starts it."""
+    if not head.get("guess"):
+        return False
+    if SX.note_is_drawn_blue(head):
+        return True
+    return any(role == "start" and _tweak_first(text, "~" if k == "tie" else "(") == text
+               for k, role, _run in SX.arc_guess_ends(head["guess"]))
+
+
 def _lily_event_status(ev: Dict[str, Any], wedges: Dict[int, str],
                        dyns: Optional[Dict[int, str]] = None,
                        counters: Optional[Dict[str, int]] = None,
@@ -1124,7 +1135,9 @@ def _lily_event_status(ev: Dict[str, Any], wedges: Dict[int, str],
         return text
     heads = [h for h in (ev.get("noteheads") or ())
              if _legacy._pitch_to_lily(h["pitch"]) is not None]
-    if not any(h.get("guess") for h in heads) or text.startswith("r"):
+    # ROADMAP 2.761: a head whose only doubt is its tie or slur stays black (`_head_is_blue`; with the switch OFF, any guess)
+    blue = [_head_is_blue(h, text) for h in heads]
+    if not any(blue) or text.startswith("r"):
         return text
     if len(heads) == 1:
         return _TWEAK + text
@@ -1132,7 +1145,7 @@ def _lily_event_status(ev: Dict[str, Any], wedges: Dict[int, str],
     toks = text[1:close].split(" ")
     if len(toks) != len(heads):
         return text
-    toks = [(_TWEAK + t) if h.get("guess") else t for t, h in zip(toks, heads)]
+    toks = [(_TWEAK + t) if b else t for t, b in zip(toks, blue)]
     return "<" + " ".join(toks) + text[close:]
 
 
