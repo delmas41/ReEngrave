@@ -56,6 +56,7 @@ class Consequence(str, Enum):
     #: sign's does.
     APPLY_SIGN_READ_BEFORE_ITS_NOTE = "apply_sign_read_before_its_note"
     NARROW_BY_ANOTHER_STAFFS_SIGN = "narrow_by_another_staffs_sign"   # ROADMAP 2.669 rule 2 (OMR_OTHER_STAFF_SIGN, ON since landing run 11, 2026-12-27)
+    CONFIRM_SIGN_BY_ANOTHER_PART = "confirm_sign_by_another_part"     # ROADMAP 2.762 (OMR_SIGN_FROM_ANOTHER_PART, built OFF)
     NARROW_SIGN_TWO_READINGS = "narrow_sign_two_readings"             # ROADMAP 2.690 rule 1 (OMR_SIGN_TWO_READINGS, ON since landing run 11, 2026-12-27)
     NARROW_SIGN_AT_NOTES_HEIGHT = "narrow_sign_at_notes_height"       # ROADMAP 2.751 (OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT, built OFF)
     NARROW_FLAT_BOWL_TOO_TALL = "narrow_flat_bowl_too_tall"           # ROADMAP 2.690 rule 2 (OMR_FLAT_BOWL_TOO_TALL, ON since landing run 11, 2026-12-27)
@@ -210,6 +211,7 @@ DOWNHILL: Tuple[str, ...] = (
     # boxed sign, its carry and every sign read from the ink have been applied, so a sign of the note's own always governs first.
     Q.ONSET_COLUMN,
     Q.ACCIDENTAL,
+    Q.SIGN_PRINTED_BY_ANOTHER_PART,  # ROADMAP 2.762, the effect of `confirm_sign_by_another_part` (cause: the onset columns, after every sign)
     # ⚠️ ROADMAP 2.344 r2, AFTER `Q.ACCIDENTAL` ON PURPOSE: `settle_arc_by_sounding`'s cause is an arc's kind (waiting for what its two notes sound) and what it reads is each
     # head's PITCH and ALTERATION, which the rules above file -- it must run after all of them. It writes the arc's kind and the tie's pair.
     Q.PAGE_ARC_BINDING,

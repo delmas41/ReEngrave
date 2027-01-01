@@ -407,6 +407,9 @@ STAGE_OF_FILE = {
     # (`consequences.respell_accidental` -> `_signed_spelling_plan`; `consequences.narrow_by_another_staffs_sign`), file no row themselves.
     "signed_spelling.py": "EVALUATE",
     "other_staff_sign.py": "EVALUATE",
+    # ROADMAP 2.762 (switches OMR_SIGN_FROM_ANOTHER_PART, OMR_SIGN_LEG_IS_NOT_THE_CHORDS_STEM, built OFF): the plan `consequences.confirm_sign_by_another_part`
+    # reads and the pure test `export._stem_facts_of` asks; files no row itself.
+    "sign_from_another_part.py": "EVALUATE",
     # ROADMAP 2.690 rule 1 (switch OMR_SIGN_TWO_READINGS, ON since landing run 11, 2026-12-27): the arithmetic `consequences.narrow_sign_two_readings` reads; files no row itself.
     "sign_two_readings.py": "EVALUATE",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
