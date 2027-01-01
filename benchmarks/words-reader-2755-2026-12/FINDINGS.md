@@ -309,3 +309,60 @@ No page was gathered or read, so `gather_word_store` and the gather wiring are p
 Nothing was run on the current main (2.757 and landing 0101 are not in it). The letter copier (2.710) does not use the store. No other score or publisher,
 no computer without the Mac reader. Whether any store word is a wrong word was not looked at page by page; only the answered bars say.
 Scripts: `scripts/replay_store_r2.py`, `scripts/score_store_r2.sh` (work files in `library/_manager-reads-0101/l2756r2/`).
+
+---
+
+# ROADMAP 2.767: a sharp with one upright broken is never called a flat (2027-01-01)
+
+PATH: STAGED GATHER. Switch `OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT`, OFF. Branch `lane-2.767-broken-sharp-is-never-a-flat`.
+
+## Cause, and the process lesson
+
+Cause: the printed sharp (Litolff p1, Clarinets, bar 18, the second C sharp, on the ledger line below the staff) is printed with its right upright missing
+between the two bars. `accidental_family.read_type` counts only an upright of half a space or more, so it counts one; the two bars and the remains of the
+other upright are its "bowl"; one upright with a bowl is a flat, and that answer replaces the detector's `sharp`. The detector (0.38) and the corner
+shape check on the same row both said sharp. It was wrong with the words switch off too, unseen because the word box claimed the sign.
+Process lesson: a one-upright test cannot tell "no second upright" from "a second upright in pieces"; and a reading that overrides another reader of the
+same ink needs to show the sign it names, not only fail to find the other.
+
+## The rule
+
+A flat is one upright with a closed bowl at its foot and nothing crossing it. Where two bars run out of the upright's LEFT side, and a thin piece of a
+second upright stands where a sharp's would (up at the first one's top or down at its foot), the sign is not named: blue, with `sharp` and `flat` both on
+the record, the detector's first. Never on one of the two marks alone; never a sharp from the shape; never a sharp where no sign was boxed; never a key
+signature box; changes only a "flat". Both marks are read from INK (the staff-erased cell around the strokes' upright), in staff spaces; the box only
+seeds the strokes; which sign is shown first is the detector's (BOX). It does not look for a closed bowl.
+
+## Margins (every saved accidental row of the 14 answered pages' slices, 2856 rows, 1228 flat readings, both publishers)
+
+- Both marks: 1 reading, Clarinets 18 (2 bars; upright pieces above and below).
+- Two bars out to the left and no upright piece: 3 flats (bra35 p4 0/7/2/2, bra1819 p19 0/11/0/28 key, 1/7/0/3; crops: flats crossed by line remains).
+- A piece high up and no two bars: 3 Brahms flats. A piece low only: 17 Litolff accidental flats, 27 Litolff key flats, 10 Brahms.
+  So neither mark alone can be used. Upright pieces above AND below without bars: 1 real flat (bra35 p4 0/1/2/3, a chord's other sign).
+- The upright-piece test alone (above and below) named only Clarinets 18 (plus that one) over 18 settings of its width, length and place.
+  The two bar numbers were not swept. Four sizes are measured on these two plates; the rule only narrows.
+- One case in the world of these records: this is a rule with reach 1.
+
+## Measured (saved records, replayed; no page read or gathered)
+
+- Reading change with the switch on: 1 of 2856 rows. Unset: all 2856 family readings equal origin/main's own function (`b2767_identity.py`).
+- Litolff p0-3, words switch off: the written file is identical on and off (the sign is claimed by the word box there).
+- Litolff p0-3, words switch + five 2.756 rules + r2 word store (r2 branch merged locally, never pushed; its store is named by hand because today's
+  tree hashes the reader differently): one note changes in the whole file, C flat to C sharp, blue. Clarinets 18 beat 1: before Cb4 (blue), after C#4 (blue).
+  `bar_truth` unset against words + fix, pages 1, 2, 3: right to wrong 0, right to gone 0.
+- Pages 5, 7, 8, 9 and all Brahms pages: not replayed (no reading changes there, so the switch cannot change their files).
+
+## Checks
+
+Accidental, sign, flat, flag, registry, record and stroke-map test files (`-m "not slow"`): ON 1370 passed, 1 expected failure. Unset run had two
+failures, both the missing flag-doc row; row added, those files re-run and passed. The five tests here: pass unset and on. `staged.check` 255 unset
+and on (main: 255). Tests build their switch themselves, so ON and unset run the same assertions.
+
+## Not checked
+
+- No page gathered, so the GATHER call sites are proved by the test and the row sweep, not by a read. The replay patches the saved rows with the
+  pipeline's own functions (`b2767_patch.py`).
+- Other publishers; whole movements; the page reader of unboxed signs (`page_accidental_ink`, `not_a_note_first`), which calls `read_type` directly
+  and is not covered.
+- Unanswered pages in the slices (their rows were not swept).
+- A sharp whose second upright leaves no piece at all, or whose bars are too faint: still read a flat.

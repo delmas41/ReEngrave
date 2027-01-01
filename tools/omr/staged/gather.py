@@ -9752,10 +9752,11 @@ def gather_accidental_family(cells: Sequence[Any], local: Dict[int, Tuple[int, i
                 if own_ink and lines_at is not None and str(d.smufl_name).lower().startswith("accidental"):
                     # 2.638: an absorbed box keeps no family reading of its own (the stronger box of its ink stands for it); its own ink is
                     # read here only for the sign row, never put on the box
-                    d.sign_own_ink = _sign_own_ink_reading(c, res, d, box, _family_row_on(res, d.smufl_name, box, blocked, rivals, sp), blocked, sp,
+                    d.sign_own_ink = _sign_own_ink_reading(c, res, d, box, _family_row_on(res, d.smufl_name, box, blocked, rivals, sp,
+                                                                          getattr(c, "image_no_staff", None)), blocked, sp,
                                                            lines_at)
                 continue
-            fam = _family_row_on(res, d.smufl_name, box, blocked, rivals, sp)
+            fam = _family_row_on(res, d.smufl_name, box, blocked, rivals, sp, getattr(c, "image_no_staff", None))
             # the role evidence: the nearest head to the right of the (grown) mark at about its own height
             gb = fam["box"]
             frac = _acc_family.anchor_fraction(fam["type"]) or _ANCHOR_FRACTION.get(str(d.smufl_name).lower(), 0.5)
@@ -9769,7 +9770,8 @@ def gather_accidental_family(cells: Sequence[Any], local: Dict[int, Tuple[int, i
     return n
 
 
-def _family_row_on(res: Any, smufl_name: str, box: Sequence[float], blocked: Any, rivals: Sequence[str], sp: float) -> Dict[str, Any]:
+def _family_row_on(res: Any, smufl_name: str, box: Sequence[float], blocked: Any, rivals: Sequence[str], sp: float,
+                   image: Any = None) -> Dict[str, Any]:
     """The family reading of ONE box on a cell's stroke map (the body of `gather_accidental_family`'s loop, unchanged; ROADMAP 2.638 also reads
     the pieces of a sign's ink through it)."""
     from . import stroke_map as SM
@@ -9794,8 +9796,10 @@ def _family_row_on(res: Any, smufl_name: str, box: Sequence[float], blocked: Any
         fam = _acc_family.family_row(smufl_name, box, fine, f_shares, sp, blocked=f_blocked, rivals=rivals)
         for k_ in ("members", "grown_by"):
             fam[k_] = sorted({parent[i] for i in fam[k_]})
-        return fam
-    return _acc_family.family_row(smufl_name, box, res.strokes, shares, sp, blocked=sorted(blocked), rivals=rivals)
+    else:
+        fam = _acc_family.family_row(smufl_name, box, res.strokes, shares, sp, blocked=sorted(blocked), rivals=rivals)
+    # ROADMAP 2.767 (flag OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT, OFF): a flat whose own ink shows a sharp's marks is not named
+    return _acc_family.never_a_flat_from_a_sharp(fam, res.strokes, image, box, sp)
 
 
 def _cell_lines_at(c: Any, res: Any) -> Optional[Any]:
@@ -9824,7 +9828,7 @@ def _sign_own_ink_reading(c: Any, res: Any, d: Any, box: Sequence[float], fam: O
         img = getattr(c, "image_no_staff", None)
         if img is not None:
             for seed, pb in _sign_ink.piece_boxes(np.asarray(img) == 0, box, sp):
-                pf.append((seed, _family_row_on(res, d.smufl_name, pb, blocked, (), sp)))
+                pf.append((seed, _family_row_on(res, d.smufl_name, pb, blocked, (), sp, img)))
     out = _sign_ink.gather_reading(fam, pf, lines_at)
     out["refused_by_its_class"] = bool(fam and (fam.get("features") or {}).get("class_sign_stands") is False)
     return out
