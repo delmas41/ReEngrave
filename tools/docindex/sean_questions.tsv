@@ -313,3 +313,4 @@ TO-ASK	2026-12-30	ROADMAP.md	nd invents 1. The judged case p19 Clarinet 352 has 
 NOT-A-QUESTION	2026-12-30	benchmarks/loss-ledger-2601-2026-12/FINDINGS.md	No new question for Sean arose.**			says no question arose
 NOT-A-QUESTION	2026-12-30	benchmarks/loss-ledger-2601-2026-12/FINDINGS.md	No read with one gather switch off (the words attribution rests on the record). Pages he has not answered, including the lead-in pages			lists pages not answered; no question put
 NOT-A-QUESTION	2026-12-30	benchmarks/loss-ledger-2601-2026-12/FINDINGS.md	No new question for Sean arose: the false "1." is a fault, not a missing convention.			says no question arose
+ANSWERED	2026-12-31	docs/DECISIONS.md	Should each letter be counted once from its own ink (the f counted twice)?	docs/DECISIONS.md	Checking each letter by its ink is good. Make that happen	build claimed as ROADMAP 2.757, switched off
