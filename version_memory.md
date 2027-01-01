@@ -10,6 +10,12 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-31 -- 2.758 landed: ties between two players; a test that loaded every INFER rule twice
+
+Reader: two players on one head each keep their own tie; a curve that starts on this line is not the end of one from the line
+above. PDFs: a tie from one player's line into the other's is drawn. Test only: `test_infer_bypass` dropped the loaded rules
+module, so a later import registered every rule again and failed four 2.745 tests, depending on file order; it now puts it back.
+
 ## 2026-12-31 -- 2.758: computer-made PDFs are read from their own shapes, routed by the staged command
 
 New reader `tools/omr/vectorpdf/` and `tests/test_vectorpdf.py`; `tools.omr.staged` asks `vectorpdf/route.py` first and hands over

@@ -194,6 +194,7 @@ class TestItDoesNotPerturbUpstreamByExisting(unittest.TestCase):
         import importlib
         import sys
         saved = list(infer.RULES)
+        loaded = sys.modules.get("tools.omr.staged.inferences")
         try:
             infer.RULES.clear()
             for mod in ("tools.omr.staged.inferences",):
@@ -201,6 +202,8 @@ class TestItDoesNotPerturbUpstreamByExisting(unittest.TestCase):
             importlib.reload(infer)
             self.assertEqual(infer.RULES, [])
         finally:
+            if loaded is not None:  # left out, the next import registers every rule a second time
+                sys.modules["tools.omr.staged.inferences"] = loaded
             infer.RULES.clear()
             infer.RULES.extend(saved)
 
