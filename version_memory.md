@@ -10,6 +10,14 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2027-01-01 -- Shared landing 0101: four lanes merged off, two switches ON, one page read started
+
+STAGED. Merged, switch off: 2.757 letters by ink, 2.759 arc end never on held ink, 2.761 curve blue / note black, 2.762 sign from another part
+and the leg beside the chord's stem; probe EM (2.760) filed. Default ON (standing rule, 12-31 read): `OMR_ARC_BOUND_FIRST_THEN_NAMED` (2.734/2.744),
+`OMR_SIGN_READ_AT_ITS_OWN_NOTES_HEIGHT` (2.751). Fast tier on the merged tree: 17,119 passed, 7 failed (all test or docstring slips, fixed, re-run
+89 passed). `staged.check` 255 against 254: the one more is 2.757's letter-ink reading, filed only with its switch on. Page read in
+`library/_manager-reads-0101/landing/`.
+
 ## 2027-01-01 -- Two more switches ON after the shared page read; the read filed
 
 STAGED. Default ON, turned off by 0/false/no/off: `OMR_DOT_ONE_PART_LACKS_AND_OTHERS_PRINT_IS_BLUE` (2.745, inferred nothing on the read),
