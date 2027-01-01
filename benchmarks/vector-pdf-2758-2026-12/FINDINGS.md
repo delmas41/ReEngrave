@@ -28,10 +28,21 @@ staff with a note. Tried and dropped: "the nearer note owns it", which moved 36,
 
 **Evidence from outside.** (1) Babcock prints bar numbers: all 189 in movements 1-3 equal our count; in the finale the
 only 4 that differ are the second half of split bar 104, which we label 104b. (2) Gory and Babcock were entered by
-different people: of 7,718 staff-bars compared by onset, length and sounding pitch, 7,166 (92.8%) are identical. 20 of the
-552 that differ were looked at beside both prints (the agent's look, chosen for spread, not drawn at random): in all 20
-both readings say what their page prints and the editions differ (slashes written out, octaves, a timpani part Babcock
-leaves out). The other 532 were not looked at. Slurs, dynamics and words were not compared; a few pages by eye only.
+different people: of 7,718 staff-bars compared by onset, length and sounding pitch, 7,203 (93.3%) are identical. Of the 515
+others, 269 sound the same and are written differently, 81 differ only in a doubled unison, 33 are silent in one edition.
+The remaining 132 (other notes 46, more notes 34, octave 34, lengths 18) were ALL looked at beside both prints (the agent's
+look): Gory is read as printed in every one; Babcock is wrong in one, a tie drawn like a slur (Andante bassoon 94, F sharp
+read F). The 269, 81 and 33 were not looked at. Slurs, dynamics and words were not compared.
+
+**Two wrong readings that had passed as "read", found by that look.** An earlier look at 20 bars had found none. Both are
+fixed, with tests. (a) An accidental after a barline on ONE staff was taken for a key change and held to the end of the line:
+32 staff-bars in Gory 39, 48 in Babcock, 58 in Gory 40. Both editions of 39 went wrong in some of the SAME bars, so the
+comparison alone hid those. Now a change inside a line needs every staff that has a key signature to print it; the signs of
+a key stand within 2 spaces of each other (measured 0.96-1.30; the strays 3.5 or more) and line up down the page (3,991 of
+3,991 at 0.0 spaces; the one stray 4.5). (b) In tight notes a head touched the next note's stem and was written twice: one bar
+in Gory 39 (Andante, violin I, 104), 22 in Babcock. Now a stem rises from the right side and falls from the left.
+
+The bar sum saw neither: "read" says the values fill the bar, not that the pitches are right.
 
 **Routing.** Over the 1,158 PDFs in `library/editions`: 1,065 scans, silent, old way; 73 computer-made in a font we do
 not know, old way, said so; 3 others refused with a reason; 17 taken. About 0.01 s for a scan, 0.3 s for a made PDF.

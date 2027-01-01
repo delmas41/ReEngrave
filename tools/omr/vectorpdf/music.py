@@ -107,6 +107,8 @@ def key_run(signs, staff, clef, heads, old):
     """The signs that are a key signature: the fixed order, standing clear of any note."""
     kept, kind = [], None
     for g in signs:
+        if kept and kept[-1].name == g.name and g.x - kept[-1].x > 2 * staff.sp:
+            break  # the signs of a key stand 1.0-1.3 spaces apart; the next note's own sign stood 3.5 or more away
         letter = pitch(round(staff.step(g.y)), clef)[0]
         near = [h for h in heads if abs(h.y - g.y) < 0.3 * staff.sp and 0 < h.left - g.right < 1.1 * staff.sp]
         if near:
@@ -186,7 +188,8 @@ class SystemReader:
                       and round(v[0], 1) not in bar_lines and v[0] > self.system.x0 + 0.5 * sp]
         bars = [Bar(a, b, self.page.number, self.index, []) for a, b in zip(edges, ends)]
         self.repeats(bars)
-        per_staff = [self.read_staff(k, heads[k], bars) for k in range(len(self.system.staves))]
+        keys = self.keys(heads, bars)
+        per_staff = [self.read_staff(k, heads[k], bars, keys[k]) for k in range(len(self.system.staves))]
         for i, bar in enumerate(bars):
             bar.staves = [p[i] for p in per_staff]
         self.meters(bars)
@@ -198,9 +201,8 @@ class SystemReader:
             bars = bars[1:]
         return bars
 
-    def read_staff(self, k, head_glyphs, bars):
+    def staff_clefs(self, k):
         staff = self.system.staves[k]
-        sp = staff.sp
         mine = [g for g in self.glyphs if g.name not in HEAD and self.nearest(g.y) == k]
         clefs = sorted((g for g in mine if g.name in CLEFS), key=lambda g: g.x)
         self.used.update(map(id, clefs))
@@ -208,25 +210,46 @@ class SystemReader:
         if not clef_at:
             self.notes.append((None, f"staff {k}: no clef"))
             clef_at = [(0, self.carry["clef"].get(k, ("G", 4, -2, "clef_g")))]
+        return mine, clef_at
+
+    def keys(self, heads, bars):
+        """Per staff, the key of each bar and the signs that print it: after the clef that opens the line, or
+        after a barline. A change inside a line is printed on every staff at one bar; on one staff alone the
+        signs are the next note's own."""
+        staves = self.system.staves
+        keys, signs_of = [[] for _ in staves], [set() for _ in staves]
+        clefs = [self.staff_clefs(k) for k in range(len(staves))]
+        for i, bar in enumerate(bars):
+            found = []
+            for k, staff in enumerate(staves):
+                mine, clef_at = clefs[k]
+                first = min([g.left for g in heads[k] if bar.x0 < g.x < bar.x1]
+                            + [g.left for g in mine if g.name in REST and bar.x0 < g.x < bar.x1] + [bar.x1])
+                zone = sorted((g for g in self.glyphs if g.name in ACC and abs(staff.step(g.y)) <= 6
+                               and g.size > 3.2 * staff.sp and bar.x0 - 0.1 < g.x < first), key=lambda g: g.x)
+                clef = ([c for x, c in clef_at if x <= first + 0.1][-1:] or [clef_at[0][1]])[0]
+                found.append(key_run(zone, staff, clef, heads[k], keys[k][-1] if i else 0))
+            # key signatures line up down the page; a lone sign further along is the next note's own
+            left = min((kept[0].x for kept, _ in found if kept), default=0)
+            found = [(kept, n) if kept and kept[0].x < left + 2 * staves[0].sp else ([], 0) for kept, n in found]
+            shown = [bool(kept) for kept, _ in found]
+            signed = [k for k in range(len(staves)) if i and keys[k][-1]]
+            change = i == 0 or (all(shown[k] for k in signed) if signed else 2 * sum(shown) > len(shown))
+            for k, (kept, n) in enumerate(found):
+                if change and (kept or i == 0):
+                    keys[k].append(n)
+                    signs_of[k].update(map(id, kept))
+                else:
+                    keys[k].append(keys[k][-1])
+        return [(clefs[k], keys[k], signs_of[k]) for k in range(len(staves))]
+
+    def read_staff(self, k, head_glyphs, bars, known):
+        staff = self.system.staves[k]
+        (mine, clef_at), keys, key_signs = known
 
         def clef(x):
             return [c for cx, c in clef_at if cx <= x + 0.1][-1:] or [clef_at[0][1]]
 
-        # key signatures: after the clef that opens the line, or after a barline
-        signs = sorted((g for g in self.glyphs if g.name in ACC and abs(staff.step(g.y)) < 14
-                        and g.size > 3.2 * sp), key=lambda g: g.x)
-        keys, key_signs = [], set()
-        for i, bar in enumerate(bars):
-            first = min([g.left for g in head_glyphs if bar.x0 < g.x < bar.x1]
-                        + [g.left for g in mine if g.name in REST and bar.x0 < g.x < bar.x1] + [bar.x1])
-            zone = [g for g in signs if bar.x0 - 0.1 < g.x < first and abs(staff.step(g.y)) <= 6]
-            old = keys[-1] if keys else 0
-            kept, n = key_run(zone, staff, clef(first)[0], head_glyphs, old)
-            if i == 0:
-                keys.append(n)
-            else:
-                keys.append(n if kept else old)
-            key_signs.update(map(id, kept))
         self.used |= key_signs
 
         events = self.stemmed(staff, head_glyphs) + self.rests(staff, mine)
@@ -245,14 +268,29 @@ class SystemReader:
         self.carry["clef"][k] = clef_at[-1][1]
         return out
 
-    def stemmed(self, staff, glyphs):
-        sp, events, by_stem, loose = staff.sp, [], {}, []
+    def own_stems(self, glyphs, sp):
+        """The stems each head stands on. A stem rises from a head's right side and falls from its left; where notes
+        are packed tight a head also touches the next note's stem, and the wrong side gives that away."""
+        tol, touch, free = 0.22 * sp, {}, {}
         for g in glyphs:
-            self.used.add(id(g))
-            tol = 0.22 * sp
-            touch = [] if g.name == "head_whole" else [
+            touch[id(g)] = [] if g.name == "head_whole" else [
                 s for s in self.stems if s[1] - 0.45 * sp <= g.y <= s[2] + 0.45 * sp
                 and min(abs(s[0] - g.left), abs(s[0] - g.right)) < tol]
+            for s in touch[id(g)]:
+                free.setdefault(s, []).append(g.y)
+        rises = {s: min(ys) - s[1] > s[2] - max(ys) for s, ys in free.items()}
+        for key, g in ((id(g), g) for g in glyphs):
+            right = [s for s in touch[key] if rises[s] == (abs(s[0] - g.right) < abs(s[0] - g.left))]
+            if right and len(right) < len(touch[key]):
+                touch[key] = right
+        return touch
+
+    def stemmed(self, staff, glyphs):
+        sp, events, by_stem, loose = staff.sp, [], {}, []
+        on = self.own_stems(glyphs, sp)
+        for g in glyphs:
+            self.used.add(id(g))
+            touch = on[id(g)]
             if not touch:
                 loose.append(g)
             for s in touch:

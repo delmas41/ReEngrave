@@ -92,6 +92,39 @@ class WhatItRefuses(unittest.TestCase):
         _, bars = read(lambda d: d["beams"].clear())
         self.assertNotEqual(bars[1].staves[6].status, "read")
 
+    def test_an_accidental_after_a_barline_on_one_staff_is_not_a_key_change(self):
+        # Mozart 39 Andante, bassoon bar 94: naturals standing clear of their chord were read as a new key.
+        d = json.loads(FIXTURE.read_text())
+        line = d["systems"][0]["barlines"][0]
+        size = next(g[3] for g in d["glyphs"] if g[0] == "head_black")
+        shape = glyphs.BANK["natural"][0][:4]
+
+        def add(staves):
+            def change(d):
+                for s in staves:
+                    s = page.Staff(*d["systems"][0]["staves"][s])
+                    d["glyphs"].append(["natural", line[4] + 0.3 * s.sp, s.ys[2], size, list(shape)])
+            return change
+        plain = [s.key for s in read()[1][1].staves]
+        self.assertEqual(plain[0], -3)
+        self.assertEqual([s.key for s in read(add([0]))[1][1].staves], plain)
+        signed = [k for k, key in enumerate(plain) if key and k in (0, 6, 7)]  # treble staves: B is the middle line
+        self.assertEqual([s.key for s in read(add(signed))[1][1].staves], plain)  # three staves are still not all
+
+    def test_the_first_notes_own_flat_does_not_join_the_key(self):
+        # Mozart 40, Gory, page 37, viola: a flat in the right order, 3.5 spaces after the two of the key.
+        staff = page.Staff([0, 1, 2, 3, 4], 0, 100)
+
+        def flat(x, y):
+            return mock.Mock(x=x, y=y, left=x, right=x + 0.8, **{}, size=4)
+        signs = [flat(3, 2), flat(4.02, 0.5), flat(5.04, 2.5)]  # B, E, A in the treble
+        for s in signs:
+            s.name = "flat"
+        clef = ("G", 4, -2, "clef_g")
+        self.assertEqual(music.key_run(signs, staff, clef, [], 0)[1], -3)
+        signs[2].x = 7.5
+        self.assertEqual(music.key_run(signs, staff, clef, [], 0)[1], -2)
+
     def test_a_red_bar_writes_no_notes(self):
         bar = self._bar("red")
         self.assertEqual(len(bar.findall("note")), 1)
@@ -129,6 +162,22 @@ class Rules(unittest.TestCase):
         self.assertTrue(music.solve(good, F(2)))
         self.assertEqual([e.onset for e in good], [0, 0, 1])
         self.assertFalse(music.solve([note(0, "up", 2), note(0, "down", 1)], F(2)))
+
+    def test_a_packed_note_does_not_join_the_next_notes_stem(self):
+        # Mozart 39, Gory, Andante bar 104, violin I: a tight triplet with its stems down. The right edge of each
+        # head touches the stem of the next; only the left side is its own.
+        def head(left, y):
+            g = mock.Mock(left=left, right=left + 1.2, y=y)
+            g.name = "head_black"
+            return g
+        heads = [head(0, 0), head(1.2, -0.5), head(2.4, -1)]
+        reader = mock.Mock(stems=[(0, 0, 4), (1.2, -0.5, 4), (2.4, -1, 4)])
+        on = music.SystemReader.own_stems(reader, heads, 1)
+        self.assertEqual([on[id(h)] for h in heads], [[s] for s in reader.stems])
+        # a second in one chord, its lower head pushed to the wrong side, keeps the only stem it has
+        pair, reader.stems = [head(0, 0), head(-1.2, 0.5)], [(0, 0, 4)]
+        on = music.SystemReader.own_stems(reader, pair, 1)
+        self.assertEqual([on[id(h)] for h in pair], [[reader.stems[0]]] * 2)
 
     def test_bar_numbers_count_a_split_bar_once(self):
         def bar(length):

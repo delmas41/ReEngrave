@@ -6,6 +6,7 @@ staves are found. Anything else goes to the picture reader, which reads every ki
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -112,6 +113,11 @@ def _engrave(ly: Path, text: bytes, target, say):
     if done.returncode or not ly.is_file():
         say(f"NO LILYPOND FILE: musicxml2ly exited {done.returncode}")
         return
+    made = ly.read_text(encoding="utf-8")
+    longest = max(map(len, re.findall(r"<part-name>([^<]*)</part-name>", text.decode("utf-8"))), default=0)
+    # LilyPond's own first-line indent cuts a long instrument name off at the edge of the page
+    made = made.replace("\\score {", f"\\layout {{ indent = {10 + 2 * longest}\\mm }}\n\\score {{", 1)
+    ly.write_text(made, encoding="utf-8")
     say(f"wrote {ly}")
     if target is not None:
         from tools.omr.staged.__main__ import _render_pdf
