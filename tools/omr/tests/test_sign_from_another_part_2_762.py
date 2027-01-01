@@ -24,13 +24,14 @@ class FakeLog:
     """The record rows of one real bar behind the three `Log` questions the plan asks."""
 
     def __init__(self, case):
-        self.v, self.r = {}, {}
+        self.v, self.r, self.ids = {}, {}, {}
         for d in case["verdicts"]:
             sub = Subject.from_key(d["subject"])
             v = types.SimpleNamespace(id=d["id"], subject=sub, value=d["value"], detail=d["detail"] or {}, reason=d["reason"],
-                                      decider=d["decider"], outcome=Outcome(d["outcome"]),
+                                      decider=d["decider"], outcome=Outcome(d["outcome"]), quantity=d["quantity"], basis=tuple(d.get("basis") or ()),
                                       candidates=tuple(types.SimpleNamespace(value=c["value"]) for c in d["candidates"] or ()))
             self.v[(d["quantity"], d["subject"])] = v
+            self.ids[d["id"]] = v
         for d in case["rows"]:
             row = types.SimpleNamespace(id=d["id"], subject=Subject.from_key(d["subject"]), value=d["value"], detail=d["detail"] or {})
             self.r.setdefault((d["quantity"], d["subject"]), []).append(row)
@@ -42,6 +43,9 @@ class FakeLog:
             return True
         a, b = top.split("/")[1:], key.split("/")[1:]
         return b[: len(a)] == a
+
+    def row(self, rid):
+        return self.ids.get(rid)
 
     def verdict(self, q, sub):
         return self.v.get((q, sub.to_key()))
@@ -147,6 +151,10 @@ class TestAnotherPartPrintsTheSign(unittest.TestCase):
     def test_the_year_of_engraving_outranks_the_composers_era(self):
         self.assertEqual(plan("bra_p4_oboe", 4, 1, edit=lambda g: identity(g, publisher="X, 1926", publisher_year="1926")), {})
         self.assertIn(BRA, plan("bra_p4_oboe", 4, 1, edit=lambda g: identity(g, publisher="X, 1877", publisher_year="1877")))
+
+    def test_never_from_a_partner_whose_own_sign_is_guessed(self):
+        """Litolff p5 Oboe bar 170: the only partner is the bassoon's A, whose flat is itself a blue guess (he reads A natural there)."""
+        self.assertNotIn("glyph/5/1/1/12/2", plan("lit_p5_partner_guessed", 5, 1))
 
     def test_must_stay_blue_brahms_cello_we_wrote_a_flat(self):
         self.assertNotIn("glyph/1/0/12/1/5", plan("bra_p1_cello", 1, 0))

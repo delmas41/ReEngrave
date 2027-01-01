@@ -127,6 +127,29 @@ def _overlap(a: Optional[Sequence[float]], b: Optional[Sequence[float]]) -> bool
     return bool(a and b and min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1]))
 
 
+def sign_is_guessed(log: Any, acc: Any) -> bool:
+    """Is this note's own sign one the file writes GUESSED -- the kind read under the READ bar (`accidental_family`) or out of merged ink
+    (`one_ink`)? ADJUDICATE files those DECIDED, so a decided verdict alone is not a clear sign. The same test EXPORT makes
+    (`export.one_ink_guess_of`). Sean's rule: never from a partner whose own sign is guessed."""
+    from . import accidental_family as AF
+    from . import one_ink as OI
+    from .record import Outcome, Q
+    for bid in getattr(acc, "basis", None) or ():
+        b = log.row(bid)
+        if b is None or getattr(b, "quantity", None) != Q.ACCIDENTAL_OWNER or getattr(b, "outcome", None) is not Outcome.DECIDED:
+            continue
+        fam = (b.detail or {}).get("family")
+        guess = AF.guess_of(fam) if fam else None
+        if guess is not None and not AF.reads(guess.get("margin"), (fam or {}).get("type")):
+            return True
+        if fam and fam.get("type") in AF.TYPES and AF.accidental_read_once_enabled():
+            continue
+        merged = (b.detail or {}).get("one_ink")
+        if merged and not OI.reads(merged.get("margin")):
+            return True
+    return False
+
+
 def system_plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
     """{note key: {alteration, reason, source, partners, basis, ...}} for one system; empty with the switch off or the score not old."""
     if not enabled():
@@ -199,7 +222,7 @@ def system_plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
             mine = n["own"][1] if n["own"] else None
             wit = [m for m in at_beat
                    if m["own"] is not None and m["acc"] is not None and m["acc"].outcome is Outcome.DECIDED and m["own"][0] == m["alter"]
-                   and (m["acc"].detail or {}).get("printed")
+                   and (m["acc"].detail or {}).get("printed") and not sign_is_guessed(log, m["acc"])
                    and not _overlap(_page_box(log, m["key"]), _page_box(log, n["key"]))
                    and (m["own"][1] != mine) and not _overlap(_page_box(log, m["own"][1]), _page_box(log, mine))]
             if not wit:
