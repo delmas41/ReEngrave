@@ -10,6 +10,14 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2027-01-01 -- 2.752 and 2.763 landed, both ON (Sean: "Fix the tie first")
+
+STAGED. Default ON, each turned off by 0/false/no/off: `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (2.752) and
+`OMR_CHORD_TIE_WHERE_A_HAIRLINE_HID_THE_STEM_AND_THE_CURVE_IS_IN_THE_INK` (2.763). Re-decide of the 12-31 Litolff p0-3 gather on the merged
+tree (no page read; the ON arm's `same_print` rows borrowed from the 12-31 ON read): Flutes 45 to 46 has both ties (E flat plain, C blue);
+page 1 judged right->wrong 0. `staged.check` 254; fast tier 17,132 passed, 16 skipped, 6 xfailed. Work files
+`library/_manager-reads-0101/landing-b/`.
+
 ## 2027-01-01 -- Shared landing 0101: four lanes merged off, two switches ON, one page read started
 
 STAGED. Merged, switch off: 2.757 letters by ink, 2.759 arc end never on held ink, 2.761 curve blue / note black, 2.762 sign from another part
