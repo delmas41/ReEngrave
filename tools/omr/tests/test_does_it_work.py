@@ -110,14 +110,16 @@ def test_an_answer_wrong_both_times_is_not_counted_as_moved():
 
 
 def test_a_slice_is_skipped_only_where_nothing_could_differ():
-    man = dict(overlays={"a": dict(subjects=0), "b": dict(subjects=3)})
-    plan = lambda *k: dict(apply=[[x, "on"] for x in k], missing=[])      # noqa: E731
+    man = dict(overlays={"none": dict(subjects=0), "x": dict(subjects=3), "other": dict(subjects=11)})
+    plan = lambda *k, missing=(): dict(apply=[[n, "on"] for n in k], missing=list(missing))      # noqa: E731
     read = dict(env_read=["OMR_OTHER"])
-    assert D.skip_proof(["OMR_X"], read, plan(), man) and D.skip_proof(["OMR_X"], read, plan("a"), man)
-    assert not D.skip_proof(["OMR_X"], dict(env_read=["OMR_X"]), plan(), man)      # the run asked for the switch
-    assert not D.skip_proof(["OMR_X"], read, plan("b"), man)                       # rows differ
-    assert not D.skip_proof(["OMR_X"], {}, plan(), man)                            # no record of what it asked: cannot tell
-    assert not D.skip_proof(["OMR_X"], read, dict(apply=[], missing=["OMR_X"]), man)
+    # a switch set differently since the read is swapped in BOTH arms: that is no difference between them
+    assert D.skip_proof(["OMR_X"], read, plan("other"), plan("other"), man)
+    assert D.skip_proof(["OMR_X"], read, plan("other"), plan("other", "none"), man)
+    assert not D.skip_proof(["OMR_X"], dict(env_read=["OMR_X"]), plan(), plan(), man)      # the run asked for the switch
+    assert not D.skip_proof(["OMR_X"], read, plan(), plan("x"), man)                       # rows differ between the arms
+    assert not D.skip_proof(["OMR_X"], {}, plan(), plan(), man)                            # no record of what it asked: cannot tell
+    assert not D.skip_proof(["OMR_X"], read, plan(), plan(missing=["OMR_X"]), man)
 
 
 def test_code_only_the_page_read_runs_is_told_from_shared_code():

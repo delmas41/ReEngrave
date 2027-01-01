@@ -2,11 +2,16 @@
 
     python3 -m tools.omr.staged.does_it_work [--on OMR_X ...] [--off OMR_Y ...] [--pages all|brahms|litolff|brahms:19,litolff:1,5]
                                              [--keep DIR] [--jobs 2] [--json] [--no-cache] [--any-load]
+                                             [--base REF|read] [--where-it-fires]
     python3 -m tools.omr.staged.does_it_work --refresh READ_DIR [--keep DIR]      # keep the gathers of a finished overnight read
 
 PATH: STAGED, a CHECKING TOOL ONLY. It decides nothing, changes no reader, verdict or byte of any exported file (`reach.NOT_A_STAGE`,
 `DERIVED_CHECK = True`). It writes no second pipeline: each slice is `case_book.decide` (the real `pipeline.decide` over the saved GATHER
-rows, then `export.to_musicxml` under `lane_report.traced_export`), scored by `bar_truth.compare_files`.
+rows, then `export.to_musicxml` under `lane_report.traced_export`; `decide` below, which leaves verdict bases unspelled as a page read
+does), scored by `bar_truth.compare_files`.
+
+TWO ARMS: `base` = MAIN's code and defaults (where this branch left `origin/main`, extracted and kept under `<keep>/base/`, its arms kept
+for everyone); `changed` = the working tree plus `--on` / `--off`.
 
 WHY (Sean, 2027-01-01): *"We should be able to figure out if something is working very easily."*
 
@@ -25,7 +30,7 @@ drawn (black, or blue with its kind open) and is now missing or wrong (the score
 
 Exit 0 CLEAN; 1 NOT CLEAN; 2 cannot say (a named switch needs a real read, or a slice failed, or the machine was too busy to start).
 
-IT SHARES THE MACHINE (2027-01-01: load 160, swap full, Sean in Pro Tools): 2 processes by default, each up to 9 GB; it refuses to start (and waits
+IT SHARES THE MACHINE (2027-01-01: load 160, swap full, Sean in Pro Tools): 2 processes by default, each up to 7 GB; it refuses to start (and waits
 between slices) while the 1-minute load is above `LOAD_LIMIT` (`--any-load` overrides) and drops to 1 process where the load is above the core count.
 """
 from __future__ import annotations
@@ -629,13 +634,14 @@ sys.exit(m._child(sys.argv[2]))
 """
 
 
-def skip_proof(flags: Sequence[str], base_done: dict, plan: dict, manifest: dict) -> bool:
+def skip_proof(flags: Sequence[str], base_done: dict, base_plan: dict, plan: dict, manifest: dict) -> bool:
     """Is the changed arm of one slice PROVABLY the base arm, the code being the same? Only where the base run never asked for any of
-    the flipped switches AND no row is swapped for them (an overlay that moved no mark swaps none)."""
+    the flipped switches AND both arms swap the same rows (an overlay that moved no mark swaps none)."""
     read = base_done.get("env_read")
     if read is None or set(flags) & set(read):
         return False
-    return all(not manifest["overlays"][k]["subjects"] for k, _s in plan["apply"]) and not plan["missing"]
+    swaps = lambda p: [(k, st) for k, st in p["apply"] if manifest["overlays"][k]["subjects"]]      # noqa: E731
+    return swaps(base_plan) == swaps(plan) and not set(flags) & set(plan["missing"])
 
 
 def _run_job(job: dict, work: pathlib.Path) -> dict:
@@ -870,7 +876,7 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
         rest = []
         for s in [s for s in specs if s["arm"] == "changed"]:
             b = results[s["slice"] + ".base"]
-            if b["ok"] and skip_proof(flipped, b, plans[("changed", s["slice"])], man):
+            if b["ok"] and skip_proof(flipped, b, plans[("base", s["slice"])], plans[("changed", s["slice"])], man):
                 for k in ("xml", "boxes"):
                     s[k] = spec_by[s["slice"] + ".base"][k]
                 results[s["id"]] = dict(b, cached=True)
@@ -950,7 +956,7 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
             notes.append("  --where-it-fires: %s, so nothing can be shown unaffected -- every page asked for was decided"
                          % ("no switch was flipped" if not flipped else "this tree's code differs from the base commit's"))
         elif not skipped:
-            notes.append("  --where-it-fires: every slice asks for the switch -- every page asked for was decided")
+            notes.append("  --where-it-fires: no slice can be shown unaffected by the switch -- every page asked for was decided")
         for n, why in sorted(skipped.items()):
             notes.append("  NOT DECIDED with the switch flipped: %s (%s: its file is the base file)" % (pages_of(n), why))
     missing = sorted({f for p in plans.values() for f in p["missing"]})

@@ -61,17 +61,27 @@ Sean: "We should be able to figure out if something is working very easily."
 ```bash
 python3 -m tools.omr.staged.does_it_work --on OMR_X          # a built-OFF switch against today's defaults
 python3 -m tools.omr.staged.does_it_work --off OMR_Y         # what an ON switch is doing
-python3 -m tools.omr.staged.does_it_work                     # a code change with no switch, against the kept read's own files
+python3 -m tools.omr.staged.does_it_work                     # a code change with no switch, against main
+python3 -m tools.omr.staged.does_it_work --base read         # what has changed since the kept read was made
 ```
 
-`--pages brahms:19,litolff:1,5` (or `brahms` / `litolff`) for a quick look, `--jobs N`, `--json`. It shares the machine: 2 processes by default (3 to 9 GB
-each), 1 where the load is above the core count, and it will not start above a 1-minute load of 20 (`--any-load` overrides).
+`--pages brahms:19,litolff:1,5` (or `brahms` / `litolff`) for a quick look, `--jobs N`, `--json`. It re-decides the saved reads of the 14
+answered pages (ADJUDICATE to MusicXML, no second pipeline), each slice holding exactly what its page read loaded, and scores them
+against his bars (`bar_truth`).
 
-**How long (2027-01-01, one process, machine busy):** one arm of all 14 pages 53 minutes (a slice 140 to 640 s, almost all of it
-the decide itself; loading and scoring are seconds). Arms already decided for this tree are kept, so the base arm is paid once and
-each further switch costs one arm; `--pages` with the bars you care about takes 3 to 20 minutes. It re-decides the saved reads of the 14
-answered pages on the working tree (ADJUDICATE to MusicXML, no second pipeline), each slice holding exactly what its page read loaded,
-and scores them against his bars (`bar_truth`).
+**The two arms.** `base` is MAIN's code and defaults (the commit where your branch left `origin/main`; `--base REF` to choose), kept
+under the kept gather, so the first run on a main commit pays for it once for everyone. `changed` is your working tree plus `--on` /
+`--off`. `--base read` compares with the files the kept read wrote instead (one arm; what every change since that read did).
+
+**`--where-it-fires`** skips a slice only where the changed file is PROVABLY the base file: your tree decides with the base commit's code,
+the base run never asked for the flipped switch, and no saved row differs for it. Skipped slices are listed and named on the last line.
+With code of your own (every new lane) nothing can be skipped, and the report says so.
+
+**It shares the machine:** 2 processes by default (3 to 7 GB each), 1 where the load is above the core count; it will not start above a
+1-minute load of 20 (`--any-load` overrides) and waits between slices.
+
+**How long (2027-01-01, one process, load 10 to 20):** one arm of all 14 pages 45 minutes (a slice 140 to 530 s, almost all of it the
+decide itself). `--pages` with the bars you care about takes 3 to 10 minutes.
 
 **What CLEAN means:** no answer of his went right -> wrong or gone, none went unwritten -> wrong, and no tie, slur, word, dynamic or
 articulation he judged that was drawn (black, or blue with its kind open) is now missing or wrong. Every broken one is listed by page,
