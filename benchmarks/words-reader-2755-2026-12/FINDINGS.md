@@ -166,3 +166,58 @@ Litolff Clarinets 18 (printed sharp read as a flat by the accidental reader): un
 - The words switch off against on with the rules; the probe's 43 losses were not re-counted one by one.
 - Unanswered bars, beyond the Litolff p6 look.
 - The whole fast tier (runs at the landing); `docs/data-flow.md` not regenerated.
+
+# ROADMAP 2.757: each letter checked by its own ink (2026-12-31, built OFF)
+
+Switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, STAGED only. Sean: *"Checking each letter by its ink is good. Make that happen"*, and that it should be
+plain whether a mark is one F, two or three by comparing it with a model of each.
+
+## Cause, and the process lesson
+
+CAUSE: the per-bar rules count a printed letter by its boxes. Two boxes on one f count twice where one box is wider than a letter is allowed to be (Brahms p19
+Contrabassoon), or where a barline puts them in two bars and their joined width passes 2.9 spaces (Litolff p6 Horn). The page reader read the Brahms one as a
+single f, but its bar fell back to the boxes because of a second read in the same bar.
+
+LESSON: (1) the first design counted upright stems; Sean's model comparison is simpler and answers sf too. (2) Two of my own first "facts" were wrong and were
+found only by looking at the print: a verdict of `fff` on Litolff p3 is a printed ff (there is NO printed fff on these pages), and the first build read three
+printed ff as f because a box round the whole mark was put on the same letter as the box on its second f -- the tests passed, the page replay caught it.
+
+## The rule
+
+Take the ink a dynamic's f (or p) boxes point at (staff lines, stems, barlines lifted). Compare it with this score's own copies of f, ff, fff, sf, fz, fp (p, pp,
+ppp), taken by the letter copier from marks standing free; never a drawing. The misfit counts ink the model does not explain AND model ink the mark does not
+fill. It answers only where the best is good (at most 0.22), the best model with another count is worse by 0.10 or more, the winner has three clean copies, and
+-- for an answer of two -- little ink on the letters' own line is left over. Otherwise no answer: the row is filed with why and today's reading stands. It only
+ever joins boxes; it never adds a letter.
+
+INK OR BOX: which ink is the mark -- ink, but WHERE to look is the union of the boxes (box). How many letters -- ink. Which of the two letters a box stands on --
+the BOX's centre against the ink's two places (box; not finished by rule 4.9). Which bar -- the box's own bar, as before (box). Rule 5 division -- the letter's
+printed piece (ink) against the word's right edge, which is still the word reader's box (box). The join across a barline -- ink.
+
+## What changed (2.756 five rules ON, against the same plus this switch; 9 slices, 14 answered pages plus Litolff p6; no page read)
+
+- Brahms: one bar. p19 Contrabassoon `ff` -> `f` (print: one f). Wrong -> right on his answers: 1 dynamic (written blue).
+- Litolff: three bars. p6 Horn `ff` -> `f` (print: one f, across the barline). p6 Clarinet and p3 Oboe `ff` blue -> `ff` plain (print: ff).
+- Right -> wrong on his answers: 0, in every kind, on all 14 answered pages.
+- Six of nine slices byte-identical. Unset: byte-identical to the parent on bra1819 (Brahms) and lit69 (Litolff).
+- Rule 5's two places on Brahms p19 write the same with the switch on.
+
+## The models on the answered pages (f family, marks counted once)
+
+Against the page reader's READ spelling (a second reader of the same ink, not his answers): 329 agree, 0 disagree, 26 no answer. 39 more answered where the page
+reader read nothing: all right by my own look at the shapes (an agent look, not his). No printed fff exists on these pages, so the fff side is UNTESTED; a
+printed fff has no free copy to make a model from, and would be answered only by refusing (the leftover guard).
+Margins: a real f scores 0.03-0.08 against f and 0.40-0.48 against ff; a real ff 0.06-0.09 against ff and 0.45-0.51 against f. sf against ff is the near pair:
+on Brahms a few sf fit both about alike and get no answer.
+
+## Tests and checks
+
+`tests/test_letters_by_ink_2757.py` (real ink of both publishers) with the dynamics, words, flag, registry and flow-map files: 1166 passed unset; ON, 2 failures
+were fixed (the data-flow page; a 2.756 rule-5 test now pins the switch unset). `staged.check`: 254 against the parent's 253 -- the one new entry is
+`reach_live`: a quantity read only when an OFF switch is on. It goes when the switch lands ON.
+
+## Not checked
+
+No page read or GATHER run: the replay files the letter-ink rows with the pipeline's own function over the probe's saved page looks (ink thresholded), models
+pooled from the slices. Only the slices of the 14 answered pages (and Litolff p6). No third publisher. The cuts (0.22, 0.10, 0.22) are set on these two plates:
+they may only leave a mark unanswered, but a joined count of one is a decision. Needs `OMR_LETTER_MOLDS_FILL` (ON): without it no models, nothing filed.
