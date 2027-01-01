@@ -1,0 +1,163 @@
+{
+ "brahms_violin_lower_e_flat": {
+  "bar": "58",
+  "file": "bra35",
+  "guess": {
+   "candidates": [
+    {
+     "support": 1.0,
+     "value": "tie"
+    },
+    {
+     "support": 0.0,
+     "value": "no tie"
+    }
+   ],
+   "chosen": {
+    "value": "tie"
+   },
+   "quantity": "arc_kind",
+   "role": "start",
+   "rule": "held_chord_on_one_stem_ties_both",
+   "run": "held_chord/glyph/5/1/9/8/4",
+   "stage": "ADJUDICATE",
+   "stem": {
+    "first": null,
+    "second": null
+   },
+   "witness": {
+    "by": null,
+    "how": "one_line_or_space",
+    "level_steps": 0.059,
+    "partner": "obs:240170",
+    "places": [
+     1,
+     1
+    ],
+    "run": "obs:240010"
+   },
+   "word": "tie: the other note of a held chord on one stem is tied"
+  },
+  "part": "Violin",
+  "xml": "      <note rg=\"glyph/5/1/9/8/4\" color=\"#1F6FEB\">\n        <pitch>\n          <step>E</step>\n          <alter>-1</alter>\n          <octave>5</octave>\n        </pitch>\n        <duration>12</duration>\n        <tie type=\"start\"/>\n        <voice>1</voice>\n        <type>quarter</type>\n        <dot/>\n        <notations>\n          <tied color=\"#1F6FEB\" id=\"rg-arc-guess-held_chordglyph51984-start\" type=\"start\"/>\n          <other-notation type=\"single\">reengrave:guessed {\"candidates\":[{\"support\":1.0,\"value\":\"tie\"},{\"support\":0.0,\"value\":\"no tie\"}],\"chosen\":{\"value\":\"tie\"},\"quantity\":\"arc_kind\",\"role\":\"start\",\"rule\":\"held_chord_on_one_stem_ties_both\",\"run\":\"held_chord/glyph/5/1/9/8/4\",\"stage\":\"ADJUDICATE\",\"stem\":{\"first\":null,\"second\":null},\"witness\":{\"by\":null,\"how\":\"one_line_or_space\",\"level_steps\":0.059,\"partner\":\"obs:240170\",\"places\":[1,1],\"run\":\"obs:240010\"},\"word\":\"tie: the other note of a held chord on one stem is tied\"}</other-notation>\n        </notations>\n      </note>"
+ },
+ "chord_slur_on_the_first_note": {
+  "file": "bra35",
+  "first": "      <note rg=\"glyph/4/1/3/1/10\">\n        <pitch>\n          <step>E</step>\n          <alter>-1</alter>\n          <octave>3</octave>\n        </pitch>\n        <duration>4</duration>\n        <voice>1</voice>\n        <type>eighth</type>\n        <notations>\n          <slur number=\"1\" type=\"start\"/>\n        </notations>\n      </note>",
+  "guess": {
+   "candidates": [
+    {
+     "support": 1.0,
+     "value": "slur"
+    },
+    {
+     "support": 1.0,
+     "value": "slur on staff/4/1/2"
+    }
+   ],
+   "chosen": {
+    "value": "slur"
+   },
+   "quantity": "arc_kind",
+   "role": "start",
+   "rule": "arc_goes_to_the_staff_whose_notes_it_reaches",
+   "run": "obs:152777",
+   "stage": "ADJUDICATE",
+   "why": "reach and margin are sizes seen on two plates only",
+   "word": "slur or tie: the notes of this staff stand at both its ends"
+  },
+  "xml": "      <note rg=\"glyph/4/1/3/1/2\" color=\"#1F6FEB\">\n        <chord/>\n        <pitch>\n          <step>E</step>\n          <alter>-1</alter>\n          <octave>4</octave>\n        </pitch>\n        <duration>4</duration>\n        <voice>1</voice>\n        <type>eighth</type>\n      \n        <notations>\n          <other-notation type=\"single\">reengrave:guessed {\"candidates\":[{\"support\":1.0,\"value\":\"slur\"},{\"support\":1.0,\"value\":\"slur on staff/4/1/2\"}],\"chosen\":{\"value\":\"slur\"},\"quantity\":\"arc_kind\",\"role\":\"start\",\"rule\":\"arc_goes_to_the_staff_whose_notes_it_reaches\",\"run\":\"obs:152777\",\"stage\":\"ADJUDICATE\",\"why\":\"reach and margin are sizes seen on two plates only\",\"word\":\"slur or tie: the notes of this staff stand at both its ends\"}</other-notation>\n        </notations>\n      </note>"
+ },
+ "litolff_oboe_half": {
+  "bar": "89",
+  "file": "lit03",
+  "guess": {
+   "candidates": [
+    {
+     "support": 1.0,
+     "value": "tie"
+    },
+    {
+     "support": 1.0,
+     "value": "slur"
+    }
+   ],
+   "chosen": {
+    "value": "tie"
+   },
+   "quantity": "arc_kind",
+   "role": "start",
+   "rule": "tie_or_slur_by_ink",
+   "run": "obs:167435",
+   "stage": "ADJUDICATE",
+   "why": "tie_or_slur_head_in_trouble_curve_disagrees",
+   "word": "tie or slur: its ink does not say which"
+  },
+  "part": "Oboe",
+  "xml": "      <note rg=\"glyph/3/0/1/6/8\" color=\"#1F6FEB\">\n        <pitch>\n          <step>A</step>\n          <octave>5</octave>\n        </pitch>\n        <duration>8</duration>\n        <tie type=\"stop\"/>\n        <tie type=\"start\"/>\n        <voice>1</voice>\n        <type>half</type>\n        <notations>\n          <tied type=\"stop\"/>\n          <tied color=\"#1F6FEB\" id=\"rg-arc-guess-obs167435-start\" type=\"start\"/>\n          <other-notation type=\"single\">reengrave:guessed {\"candidates\":[{\"support\":1.0,\"value\":\"tie\"},{\"support\":1.0,\"value\":\"slur\"}],\"chosen\":{\"value\":\"tie\"},\"quantity\":\"arc_kind\",\"role\":\"start\",\"rule\":\"tie_or_slur_by_ink\",\"run\":\"obs:167435\",\"stage\":\"ADJUDICATE\",\"why\":\"tie_or_slur_head_in_trouble_curve_disagrees\",\"word\":\"tie or slur: its ink does not say which\"}</other-notation>\n        </notations>\n      </note>"
+ },
+ "note_doubt_and_curve": {
+  "bar": "45",
+  "file": "lit03",
+  "guess": {
+   "also": [
+    {
+     "candidates": [
+      {
+       "support": 1.0,
+       "value": "tie"
+      },
+      {
+       "support": 0.0,
+       "value": "no tie"
+      }
+     ],
+     "chosen": {
+      "value": "tie"
+     },
+     "quantity": "arc_kind",
+     "role": "stop",
+     "rule": "held_chord_on_one_stem_ties_both",
+     "run": "held_chord/glyph/1/1/0/10/12",
+     "stage": "ADJUDICATE",
+     "stem": {
+      "first": null,
+      "second": null
+     },
+     "witness": {
+      "by": null,
+      "how": "one_line_or_space",
+      "level_steps": 1.268,
+      "partner": "obs:069780",
+      "places": [
+       -4,
+       -4
+      ],
+      "run": "obs:069736"
+     },
+     "word": "tie: the other note of a held chord on one stem is tied"
+    }
+   ],
+   "candidates": [
+    {
+     "source": "stem_walk",
+     "support": 2.0,
+     "value": "C6"
+    },
+    {
+     "source": "ledger_or_box",
+     "support": 1.0,
+     "value": "D6"
+    }
+   ],
+   "chosen": {
+    "value": "C6"
+   },
+   "quantity": "pitch",
+   "rule": "far_chord_third_by_stem_walk",
+   "stage": "EVALUATE"
+  },
+  "part": "Flute",
+  "xml": "      <note rg=\"glyph/1/1/0/11/3\" color=\"#1F6FEB\">\n        <pitch>\n          <step>C</step>\n          <octave>6</octave>\n        </pitch>\n        <duration>8</duration>\n        <tie type=\"stop\"/>\n        <voice>1</voice>\n        <type>half</type>\n        <notations>\n          <tied color=\"#1F6FEB\" id=\"rg-arc-guess-held_chordglyph1101012-stop\" type=\"stop\"/>\n          <slur number=\"2\" type=\"start\" line-type=\"dashed\" color=\"#1F6FEB\" id=\"rg-arc-seen-obs069792-start\"/>\n          <other-notation type=\"single\">reengrave:guessed {\"also\":[{\"candidates\":[{\"support\":1.0,\"value\":\"tie\"},{\"support\":0.0,\"value\":\"no tie\"}],\"chosen\":{\"value\":\"tie\"},\"quantity\":\"arc_kind\",\"role\":\"stop\",\"rule\":\"held_chord_on_one_stem_ties_both\",\"run\":\"held_chord/glyph/1/1/0/10/12\",\"stage\":\"ADJUDICATE\",\"stem\":{\"first\":null,\"second\":null},\"witness\":{\"by\":null,\"how\":\"one_line_or_space\",\"level_steps\":1.268,\"partner\":\"obs:069780\",\"places\":[-4,-4],\"run\":\"obs:069736\"},\"word\":\"tie: the other note of a held chord on one stem is tied\"}],\"candidates\":[{\"source\":\"stem_walk\",\"support\":2.0,\"value\":\"C6\"},{\"source\":\"ledger_or_box\",\"support\":1.0,\"value\":\"D6\"}],\"chosen\":{\"value\":\"C6\"},\"quantity\":\"pitch\",\"rule\":\"far_chord_third_by_stem_walk\",\"stage\":\"EVALUATE\"}</other-notation>\n        </notations>\n      </note>"
+ }
+}

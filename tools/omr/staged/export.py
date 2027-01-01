@@ -1509,8 +1509,83 @@ def note_slur_runs(ev: Optional[Dict[str, Any]], heads: Iterable[Dict[str, Any]]
     return out
 
 
-def mark_guessed_note_xml(xml: str, guess: Optional[Dict[str, Any]], slur_runs: Optional[Dict[Tuple[str, str], int]] = None) -> str:
+#: ROADMAP 2.761 (switch `OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`, built OFF). Sean 2027-01-01, asked "When only the curve is the guess, should we colour the
+#: curve blue and leave its note black?": *"Leave note black."*
+CURVE_DOUBT_ENV = "OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK"
+
+
+def curve_doubt_leaves_note_black_enabled() -> bool:
+    """`OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`, default OFF (built 2027-01-01): only 1, true, yes or on turn it ON."""
+    return os.environ.get(CURVE_DOUBT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def only_the_curve_is_guessed(guess: Optional[Dict[str, Any]], head: Optional[Dict[str, Any]] = None) -> bool:
+    """THE RULE, as a musician says it: a note is blue only for a doubt about the NOTE (its pitch, sign, length, owner); a doubt about its tie or
+    slur colours the curve and leaves the note black. True only where every guess on the note is about a tie or slur, each names a curve that can be
+    coloured (`arc_guess_ends`), and the note's pitch did not come to it over a DOUBTED tie (`pitch_before_tie_carry` and a guessed tie ending
+    here: then the curve's doubt IS a doubt about the pitch; a sign guessed on the first note is carried as its own guess). NEVER true for a note with any guess of its own, and False with the switch OFF."""
+    if not guess or not curve_doubt_leaves_note_black_enabled():
+        return False
+    if head is not None and "pitch_before_tie_carry" in head and any(e[:2] == ("tie", "stop") for e in arc_guess_ends(guess)):
+        return False
+    return all(g.get("quantity") == Q.ARC_KIND and arc_guess_ends({k: v for k, v in g.items() if k != "also"})
+               for g in [guess] + [x for x in (guess.get("also") or ()) if isinstance(x, dict)])
+
+
+def note_is_drawn_blue(head: Optional[Dict[str, Any]]) -> bool:
+    """This note (or rest) detection is drawn blue: it carries a guess that is not only about its tie or slur."""
+    g = (head or {}).get("guess")
+    return bool(g) and not only_the_curve_is_guessed(g, head)
+
+
+def every_curve_is_coloured(xml: str, ends: Sequence[Tuple[str, str, str]]) -> bool:
+    """Every tie and slur end in `ends` (`arc_guess_ends`) stands on this rendered `<note>` as a coloured `<tied>` / `<slur>` -- a curve's doubt is never
+    lost: an end with no coloured element here (a chord's slur is written on its first note; an arc not written) keeps the note blue."""
+    want: Dict[Tuple[str, str], int] = collections.Counter((k, role) for k, role, _run in ends)
+    return all(len(re.findall(r'<%s (?=[^>]*\bcolor=)[^>]*\btype="%s"' % ("tied" if k == "tie" else "slur", role), xml)) >= n
+               for (k, role), n in want.items())
+
+
+def _colour_arcs(xml: str, ends: Sequence[Tuple[str, str, str]], slur_runs: Optional[Dict[Tuple[str, str], int]]) -> str:
+    """Draw blue the `<tied>` / `<slur>` of each guessed arc end in `ends` (`arc_guess_ends`) that stands uncoloured on this rendered `<note>`."""
+    for k_, role_, run_ in ends:
+        # ROADMAP 2.593 r7/r8: the tie or slur whose kind follows a guessed head is drawn blue, and the ELEMENT itself carries the guess: its
+        # colour, and an id naming its run and side (the same run and role the `reengrave:guessed` record lists). Only that arc's own element:
+        # the first not yet marked of its kind on its side -- another tie or slur on the note keeps its own colour.
+        tag = "tied" if k_ == "tie" else "slur"
+        num_ = (slur_runs or {}).get((role_, run_)) if tag == "slur" else None
+        if num_ is not None:
+            # a slur that is a written page run: the element carrying THAT run's number (two arcs may start, or stop, on one note)
+            pat = re.compile(r'<slur (?![^>]*\bcolor=)(?=[^>]*\bnumber="%d")([^>]*\btype="%s")' % (num_, role_))
+            if not pat.search(xml):
+                pat = re.compile(r'<%s (?![^>]*\bcolor=)([^>]*\btype="%s")' % (tag, role_))
+        else:
+            pat = re.compile(r'<%s (?![^>]*\bcolor=)([^>]*\btype="%s")' % (tag, role_))
+        xml = pat.sub(lambda m_: '<%s color="%s" id="%s" %s' % (tag, GUESS_COLOR, arc_guess_element_id(run_, role_), m_.group(1)), xml, count=1)
+    return xml
+
+
+def curve_on_the_chords_first_note(first: str, member: str, guess: Dict[str, Any], slur_runs: Optional[Dict[Tuple[str, str], int]],
+                                    head: Dict[str, Any]) -> Tuple[str, str]:
+    """ROADMAP 2.761: a chord's slur is written on its FIRST note. Where a later note of the chord is blue only for that slur, the slur is drawn blue
+    there (on the first note) and the later note is black. `(first, member)` unchanged wherever a curve would still be coloured nowhere."""
+    if not only_the_curve_is_guessed(guess, head) or "reengrave:guessed " not in member:
+        return first, member
+    ends = arc_guess_ends(guess)
+    slurs = [e for e in ends if e[0] == "slur" and not re.search(r'<slur [^>]*\btype="%s"' % e[1], member)]
+    new = _colour_arcs(first, slurs, slur_runs)
+    if not slurs or not every_curve_is_coloured(new, slurs) or not every_curve_is_coloured(member, [e for e in ends if e not in slurs]):
+        return first, member
+    return new, member.replace(' color="%s"' % GUESS_COLOR, "", 1).replace("reengrave:guessed ", "reengrave:curve-guessed ", 1)
+
+
+def mark_guessed_note_xml(xml: str, guess: Optional[Dict[str, Any]], slur_runs: Optional[Dict[Tuple[str, str], int]] = None,
+                          head: Optional[Dict[str, Any]] = None) -> str:
     """Flag one rendered `<note>` as GUESSED.
+
+    ROADMAP 2.761 (`OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`, OFF): where only the tie or slur is guessed (`only_the_curve_is_guessed` for `head`) and
+    every such curve is coloured on this note, the `<note>` takes no colour and its record is named `reengrave:curve-guessed`, never
+    `reengrave:guessed`, which says the NOTE is a guess (as 2.719's `reengrave:mark-guessed`).
 
     TWO CARRIERS, EACH FOR ONE READER. `color=` on `<note>` is what a person
     sees (a standard print-style attribute: Verovio and MuseScore both draw
@@ -1531,21 +1606,11 @@ def mark_guessed_note_xml(xml: str, guess: Optional[Dict[str, Any]], slur_runs: 
     if not m:
         return xml
     ind = m.group(1)
-    xml = xml.replace("<note>", f'<note color="{GUESS_COLOR}">', 1)
-    for k_, role_, run_ in arc_guess_ends(guess):
-        # ROADMAP 2.593 r7/r8: the tie or slur whose kind follows a guessed head is drawn blue, and the ELEMENT itself carries the guess: its
-        # colour, and an id naming its run and side (the same run and role the `reengrave:guessed` record lists). Only that arc's own element:
-        # the first not yet marked of its kind on its side -- another tie or slur on the note keeps its own colour.
-        tag = "tied" if k_ == "tie" else "slur"
-        num_ = (slur_runs or {}).get((role_, run_)) if tag == "slur" else None
-        if num_ is not None:
-            # a slur that is a written page run: the element carrying THAT run's number (two arcs may start, or stop, on one note)
-            pat = re.compile(r'<slur (?![^>]*\bcolor=)(?=[^>]*\bnumber="%d")([^>]*\btype="%s")' % (num_, role_))
-            if not pat.search(xml):
-                pat = re.compile(r'<%s (?![^>]*\bcolor=)([^>]*\btype="%s")' % (tag, role_))
-        else:
-            pat = re.compile(r'<%s (?![^>]*\bcolor=)([^>]*\btype="%s")' % (tag, role_))
-        xml = pat.sub(lambda m_: '<%s color="%s" id="%s" %s' % (tag, GUESS_COLOR, arc_guess_element_id(run_, role_), m_.group(1)), xml, count=1)
+    xml = _colour_arcs(xml, arc_guess_ends(guess), slur_runs)
+    if only_the_curve_is_guessed(guess, head) and every_curve_is_coloured(xml, arc_guess_ends(guess)):
+        carrier = carrier.replace("reengrave:guessed ", "reengrave:curve-guessed ", 1)
+    else:
+        xml = xml.replace("<note>", f'<note color="{GUESS_COLOR}">', 1)
     if "</notations>" in xml:
         return xml.replace("</notations>",
                            f"  {carrier}\n{ind}  </notations>", 1)
@@ -15593,8 +15658,14 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 # altered still passes NOTHING here, and a note this glyph
                 # carried to in the bar passes nothing either.
                 accidental=head.get("printed_accidental"),
-                ), counters), head.get("guess"), (note_slur_runs(ev, heads) if n == 0 and head.get("guess") else None)))))
+                ), counters), head.get("guess"), (note_slur_runs(ev, heads) if n == 0 and head.get("guess") else None), head))))
             out[-1] = _with_read_stem(out[-1], head.get(STEM_WRITTEN))          # ROADMAP 2.544 r3 (no key on any bar the tied-bar rule did not move)
+            if n == 0:
+                first_at = len(out) - 1
+            elif head.get("guess") and curve_doubt_leaves_note_black_enabled():
+                out[first_at], out[-1] = curve_on_the_chords_first_note(out[first_at], out[-1], head["guess"], note_slur_runs(ev, heads), head)
+            if head.get("guess") and curve_doubt_leaves_note_black_enabled() and "reengrave:curve-guessed " in out[-1]:
+                counters["notes_black_only_their_curve_is_blue"] += 1       # ROADMAP 2.761: still counted among the guesses; the curve is the guess
             counters["notes"] += 1
             if head.get("unison_twin") and not doubled:
                 # ROADMAP 2.175: the second voice of a head with a stem each way; subtracted in `to_musicxml`'s balance
