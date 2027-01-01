@@ -16273,6 +16273,12 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
              for b in lst if all(k in b for k in ("page", "system", "staff", "cell"))],
             [a for a in rec.abstentions if a.get("quantity") == Q.GLYPH_BOX and a.get("reader") == "yolo_rescue_stem_head"],
             held_staves=_FILED.staves if _FILED is not None else ())
+    # ROADMAP 2.756 r2 (switch OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE): only present when the switch put a row on the record -- whether the score's own
+    # words were known before this read, or why not.
+    _ws = [(r, r in rec.observations) for r in rec.obs_of(Q.LETTER_MOLD_FILL) + [a for a in rec.abstentions if a.get("quantity") == Q.LETTER_MOLD_FILL]
+           if (r.get("detail") or {}).get("kind") == "word_store"]
+    if _ws:
+        report["word_store"] = dict(_ws[0][0]["detail"], loaded=_ws[0][1])
     # ROADMAP 2.333: only present when the flag is on, so OFF writes the report it always wrote.
     if dropped_head_marks_mode() != "off":
         report["dropped_head_marks"] = {

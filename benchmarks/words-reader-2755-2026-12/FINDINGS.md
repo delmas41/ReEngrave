@@ -246,3 +246,66 @@ were fixed (the data-flow page; a 2.756 rule-5 test now pins the switch unset). 
 No page read or GATHER run: the replay files the letter-ink rows with the pipeline's own function over the probe's saved page looks (ink thresholded), models
 pooled from the slices. Only the slices of the 14 answered pages (and Litolff p6). No third publisher. The cuts (0.22, 0.10, 0.22) are set on these two plates:
 they may only leave a mark unanswered, but a joined count of one is a decision. Needs `OMR_LETTER_MOLDS_FILL` (ON): without it no models, nothing filed.
+
+
+## 2.756 round 2 (2027-01-01): a score's words are learned before it is read
+
+STAGED. Switch `OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, built OFF (needs the words switch). Code: `staged/word_store.py`, `gather.gather_word_store`.
+Measured by replay on the saved 12-31 landing records (no gather, no page read). Tree: a6a610a39 plus this lane.
+
+### Cause (verified)
+
+The landing account was right. Rule 2 knows only the pages inside the read. Pages 0-1 of Brahms hold two clean copies of `cresc.` (three are needed);
+pages 18-19 hold `cresc` 2, `piu` 2, and four `a 2` of which no three are alike. No known word existed for bar 16, 352 or 364.
+Replaying those slices with the store (all copies free of other ink) gives the words back.
+
+**Process lesson.** A dry run must load only what a real read loads. The earlier replay was handed word shapes from 13 pages.
+Second lesson, from this round: a replay that patches a saved record must patch it the way GATHER files it. Mine first threw away a whole two-box unread line
+where a real read keeps the second box, and that showed as an extra p (Litolff p7 bar 219) that no real read would write.
+
+### The store
+
+`python3 -m tools.omr.staged.word_store build <pdf>`: the words reader on every page of the score, short processes of six pages, two at a time.
+Saved under `library/_shared-records/word-stores/<pdf hash>-dpi600/<reader version>/`. A read loads only copies whose ink stands free (2.710's test).
+No store, another score's, another reader's or a half-built one is not used, and the record says which. The pocket Litolff is refused.
+
+- Brahms imslp317803: 86 pages, 1181 copies (781 free), 950 s, 3.5 MB on disk. Built with long-lived processes, peak 14 GB each.
+- Litolff imslp575951: 87 pages, 635 copies, 769 s, 2.3 MB, peak 6 GB a process (six-page processes). Brahms was not re-measured that way.
+- The version hashes `page_words.py`, the lexicon and the Mac reader: a change to any of them means a rebuild. The two stores here were built one line
+  of `page_words.py` earlier (the gate in `words_there`, which the page pass does not use) and carried to the new version by hand.
+- Main's landing 0101 changed `page_words.py`, so after a merge both stores must be built again.
+
+### The 12-31 losses, words + five rules + store against unset
+
+- Brahms p1 bar 16 `cresc.` (Bassoon, Cello, Bass): fixed.
+- Brahms p19 bar 352 `a 2` (Flute, Horn): fixed.
+- Brahms p19 bar 364 `più f` and extra p (Cello, Bass, Bassoon): fixed. Oboe staccato that was the dot of the i: fixed.
+- Brahms p19 bar 364 Contrabassoon: half fixed. `più` is right; the one printed f is written twice (`più ff`, blue). That is lane 2.757, not tried with it.
+- Litolff p1 Clarinets bar 18 beat 1, C#4 written Cb4 (blue): not fixed (accidental reader, below).
+
+### Against unset, all fourteen answered pages (Brahms 1,4,5,8,14,19,25; Litolff 1,2,3,5,7,8,9)
+
+- Brahms: right to wrong 0, right to gone 0, wrong to right 42, unwritten to right 28, unwritten to wrong 1 (the Contrabassoon).
+- Litolff: right to wrong 1 (Clarinets 18), right to gone 0, wrong to right 9, unwritten to right 8, unwritten to wrong 1:
+  p7 Violin bar 218 `sempre più` written as `sempre` (blue). `sempre` is now known; the `più` shape did not fit, so it stays unread text.
+- The same words reader without the store: Brahms right to wrong 6 and right to gone 8; Litolff right to wrong 1.
+
+### Clarinets bar 18: why a sharp is read as a flat
+
+`accidental_family.read_type`, one-stem branch. Only one upright is long enough to count (2.31 spaces); the other is broken between the bars (a look at the crop).
+What is left is "one stem, a piece low to its right", which the reader calls a flat. The stem stands at 0.35 of the mark's width; flats in the same record
+stand near 0.10. The detector said sharp. Would fix (not tried): a flat has nothing standing above its bowl to the right of its stem; where short pieces of a
+second upright stand there, answer `unclear`, never flat.
+
+### Checks
+
+Unset byte-identical to a6a610a39 (file, coverage, word rows) on Brahms p0-1 and Litolff p4-5. Word, dynamic, letter, flag, registry and record test files:
+1044 passed, 2 skipped with all seven switches on; unset the same set had two failures (one test stub, one stale data-flow page), both fixed and re-run.
+`staged.check` 254 unset and on. Tests from real pixels: `tests/test_word_store_2756.py`.
+
+### Not checked
+
+No page was gathered or read, so `gather_word_store` and the gather wiring are proved only by tests and the replay. The replay patches the record by hand.
+Nothing was run on the current main (2.757 and landing 0101 are not in it). The letter copier (2.710) does not use the store. No other score or publisher,
+no computer without the Mac reader. Whether any store word is a wrong word was not looked at page by page; only the answered bars say.
+Scripts: `scripts/replay_store_r2.py`, `scripts/score_store_r2.sh` (work files in `library/_manager-reads-0101/l2756r2/`).

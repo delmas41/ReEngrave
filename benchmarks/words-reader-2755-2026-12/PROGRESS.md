@@ -1,4 +1,4 @@
-# ROADMAP 2.756 (build of Probe EL's five rules), progress
+# 2.756 round 2, progress
 
 - 2026-12-31 14:00: the five rules built behind five switches, all OFF; tests `tools/omr/tests/test_words_rules_2756.py` (15, real pixels and rows).
 - Running: `scripts/replay2756.py NAME RULES [book]` on the probe's saved records, outputs in `library/_manager-reads-1231/l2756/` (runner `run.sh` there).
@@ -14,3 +14,6 @@ To repeat the last replay, from the worktree with `PYTHONPATH=$PWD`, in `scripts
 # ROADMAP 2.757 (letters by ink), progress
 
 - 2026-12-31: built behind `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK` (OFF); replays and scores done; results in FINDINGS.md. Work files in `library/_manager-reads-1231/l2757/`; crops in `out/print/letters-1231/`.
+
+Done (2027-01-01): word store built and wired (switch OFF), both stores built, replays and scoring finished, FINDINGS written ("2.756 round 2").
+Left: one right-to-wrong (Litolff p1 Clarinets 18, accidental reader); rebuild the stores after merging main (page_words.py changed); a real page read.

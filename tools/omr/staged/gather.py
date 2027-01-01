@@ -17023,7 +17023,7 @@ def gather_letter_mold_players(log: Log, state: Any, *, progress: bool = False) 
     return filed
 
 
-def gather_page_word_fills(log: Log, state: Any, molds: Any, *, progress: bool = False) -> int:
+def gather_page_word_fills(log: Log, state: Any, molds: Any, *, store: Any = None, progress: bool = False) -> int:
     """ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF), AFTER the page loop: the score's own sure words, of every page of this
     gather call, are the patterns that find the rest (`page_words.guessed_words`, its nevers there). One `Q.LETTER_MOLD_FILL` row of kind `word` per word
     on its SYSTEM, read at ADJUDICATE by `adjudicators/text._letter_mold_words` as 2.710's are: GUESSED, written blue, claiming nothing. A place where the
@@ -17033,7 +17033,7 @@ def gather_page_word_fills(log: Log, state: Any, molds: Any, *, progress: bool =
     from . import page_words as PW
     if not PW.enabled() or state is None or not state.pages:
         return 0
-    cs = PW.copies(state.pages)
+    cs = store.copies(state.pages) if store is not None else PW.copies(state.pages)      # ROADMAP 2.756 r2: the whole score's copies where stored
     pats, printed = PW.patterns(cs), PW.printed_forms(cs)
     n_copies = {k: max(n for q, _m, n in pats if q == k) for k in {q for q, _m, _n in pats}}
     looks = {lk.page: lk for lk in (molds.pages if molds is not None else ())}
@@ -20190,6 +20190,22 @@ def _document_identity_enabled() -> bool:
         not in ("0", "", "false", "no", "off")
 
 
+def gather_word_store(log: Log, pdf_path: Any) -> Any:
+    """ROADMAP 2.756 round 2 (switch `OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, default OFF), ONCE before the first page: the score's clean word copies,
+    learned by a pass over the whole score (`word_store`, its rule and nevers there). Files one `Q.LETTER_MOLD_FILL` row of kind `word_store` on the
+    DOCUMENT either way (no consumer of fills takes it: they ask for a bar's own `word` or `players` rows): what was
+    loaded, or that there is none and why -- the read then knows only its own pages' words, and says so. Returns the store or None."""
+    from . import word_store as WS
+    store, note = WS.load(pdf_path)
+    if store is None:
+        log.abstain(R.DOCUMENT, Q.LETTER_MOLD_FILL, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, reason=ABSTAIN.READER_UNAVAILABLE, kind="word_store", **note)
+        print("  words: no store for this score (%s) -- only the pages of this read teach its words. Build: python3 -m tools.omr.staged.word_store build %s"
+              % (note["why"], pdf_path))
+    else:
+        log.observe(R.DOCUMENT, Q.LETTER_MOLD_FILL, note["copies"], reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, kind="word_store", **note)
+    return store
+
+
 def gather_document_identity(log: Log, pdf_path: Any) -> None:
     """WHICH PRINTING THIS IS, on the DOCUMENT.
 
@@ -20579,6 +20595,12 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
 
     from . import page_words as _page_words_mod
     _page_words_state = _page_words_mod.State()                 # ROADMAP 2.722: the pages' sure words, pooled into patterns after the last page
+    from . import word_store as _word_store_mod
+    _word_store = gather_word_store(log, pdf_path) if _word_store_mod.active() else None     # ROADMAP 2.756 r2: the whole score's words, before page 1
+
+    def _words_before(pws: Any) -> Any:
+        """What a page knows before it is read: the whole score's words where a store stands, else the words of the pages read so far."""
+        return _word_store.before(int(getattr(pws.page, "page_index", 0))) if _word_store is not None else _page_words_state.pages
 
     for pws, cells in pws_and_cells:
         # ⚠️ EXTERNAL FACTS FIRST. Not an ordering preference: anything
@@ -20945,10 +20967,10 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # with the running ledger of held ink filled after each step (nothing reads it). OFF = the call lines in the `else`, exactly as before; the test pins the two to the same
         # sequence. A reader added to the pass is one entry in `page_pass.CALLS` and one claimant in `CLAIM_ORDER` (2.380's `gather_key_change` goes there, and its call line below).
         from . import page_pass as _page_pass
-        if _page_words_mod.earlier_pages_enabled():
+        if _page_words_mod.earlier_pages_enabled() or _word_store is not None:
             # ROADMAP 2.756 rule 2 (switch OMR_WORDS_KNOWN_FROM_EARLIER_PAGES): the earlier pages' sure words reach the words reader on the page-wide
             # pass too (they were handed over only on the branch the default path skips)
-            pws.page_words_before = _page_words_state.pages
+            pws.page_words_before = _words_before(pws)
         if _page_pass.ledger_enabled():
             _page_pass.run_page_pass(_page_pass.Ctx(log=log, pws=pws, cells=cells, local=local, detections=detections, stroke_cells=stroke_cells, dossier=dossier, sources=sources,
                                                     roster=roster, work_id=work_id, pdf_path=pdf_path, surya_fallback=surya_fallback, ocr_fallback=ocr_fallback,
@@ -21002,7 +21024,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
                                  surya_fallback=surya_fallback,
                                  ocr_fallback=ocr_fallback)
-            pws.page_words_before = _page_words_state.pages        # ROADMAP 2.722: the sure words of the pages read so far (empty with the switch unset)
+            pws.page_words_before = _words_before(pws)             # ROADMAP 2.722: the sure words of the pages read so far (empty with the switch unset)
             gather_direction_words(log, pws, cells, local, detections,  # hard edge: last
                                    roster=roster, work_id=work_id)
             # ROADMAP 2.221 m1 / m1b (flags OMR_CLAIM_WORDS_FIRST / OMR_CLAIM_BRACKETS_FIRST, default ON): AFTER the word reader (reads its
@@ -21112,7 +21134,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
 
     finish_far_head_ledger_positions(log, far_head_state)
     # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER the page loop -- the molds from every page's clean copies, fitted where the readers wrote nothing.
-    gather_page_word_fills(log, _page_words_state, _letter_molds, progress=progress)      # ROADMAP 2.722 (default OFF): BEFORE the mold fills, so a word is filled once
+    gather_page_word_fills(log, _page_words_state, _letter_molds, store=_word_store, progress=progress)      # ROADMAP 2.722 (default OFF): BEFORE the mold fills, so a word is filled once
     gather_letter_mold_fills(log, _letter_molds, progress=progress)
     gather_letter_ink(log, _letter_molds, progress=progress)     # ROADMAP 2.757 (default OFF): one printed letter counted once, by the score's own letter models
     gather_letter_mold_players(log, _letter_molds, progress=progress)     # its own switch OMR_LETTER_MOLDS_TWO_PLAYERS (ON since landing run 16): "a 2"
