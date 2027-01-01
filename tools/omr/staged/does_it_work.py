@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import inspect
 import gzip
 import hashlib
 import json
@@ -162,9 +163,9 @@ def _module_graph(files: Sequence[pathlib.Path], root: pathlib.Path) -> Tuple[Di
     return edges, {rel: {k: v.lineno for k, v in names.items()} for rel, names in tops.items()}
 
 
-def _reach(edges: Dict[Node, Set[Node]]) -> Set[Node]:
+def _reach(edges: Dict[Node, Set[Node]], roots: Sequence[Node] = GATHER_ROOTS) -> Set[Node]:
     seen: Set[Node] = set()
-    todo = [n for n in GATHER_ROOTS if n in edges]
+    todo = [n for n in roots if n in edges]
     while todo:
         n = todo.pop()
         if n in seen:
@@ -234,6 +235,99 @@ def tree_key() -> str:
         h.update(f.encode())
         h.update((ROOT / f).read_bytes())
     return h.hexdigest()[:16]
+
+
+#: what a decide does not import: a change there leaves the decided file the same
+NOT_DECIDE_CODE = (":(exclude)tools/omr/tests", ":(exclude)tools/omr/staged/does_it_work.py")
+
+
+def base_commit(ref: Optional[str] = None) -> str:
+    """The main commit the base arm is decided from: where this branch left `origin/main` (or `ref`)."""
+    if ref:
+        return _git("rev-parse", ref + "^{commit}").strip()
+    try:
+        return _git("merge-base", "HEAD", "origin/main").strip()
+    except subprocess.CalledProcessError:
+        return _git("rev-parse", "HEAD").strip()
+
+
+def same_code_as(commit: str) -> bool:
+    """Does the working tree decide with exactly `commit`'s code?"""
+    spec = ("--", "tools", "data") + NOT_DECIDE_CODE
+    return not _git("diff", "--name-only", commit, *spec).strip() and not _git("ls-files", "--others", "--exclude-standard", *spec).strip()
+
+
+def commit_key(commit: str) -> str:
+    return hashlib.sha1(_git("rev-parse", commit + ":tools", commit + ":data").encode()).hexdigest()[:16]
+
+
+def commit_tree(keep: pathlib.Path, commit: str) -> pathlib.Path:
+    """`commit`'s `tools/` and `data/`, extracted once under the kept gather -- the code the base arm runs."""
+    tree = keep / "base" / commit[:12]
+    if not (tree / ".done").exists():
+        tmp = keep / "base" / ("%s.%d" % (commit[:12], os.getpid()))
+        tmp.mkdir(parents=True, exist_ok=True)
+        a = subprocess.Popen(["git", "-C", str(ROOT), "archive", commit, "tools", "data"], stdout=subprocess.PIPE)
+        subprocess.run(["tar", "x", "-C", str(tmp)], stdin=a.stdout, check=True)
+        if a.wait():
+            raise SystemExit("commit %s is not in this clone (git fetch)" % commit)
+        (tmp / ".done").touch()
+        if (tree / ".done").exists():          # another run made it meanwhile
+            shutil.rmtree(tmp)
+        else:
+            shutil.rmtree(tree, ignore_errors=True)
+            tmp.rename(tree)
+    return tree
+
+
+def commit_states(keep: pathlib.Path, commit: str) -> Dict[str, str]:
+    f = keep / "cache" / ("states-commit-%s.json" % commit[:12])
+    if f.exists():
+        return json.loads(f.read_text())
+    st = switch_states(commit_tree(keep, commit))
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(st))
+    return st
+
+
+def _top_defs(source: str) -> Dict[str, str]:
+    out: Dict[str, str] = {}
+    for n in ast.parse(source).body:
+        names = [n.name] if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) else [
+            t.id for t in (n.targets if isinstance(n, ast.Assign) else [n.target] if isinstance(n, ast.AnnAssign) else [])
+            if isinstance(t, ast.Name)]
+        for name in names:
+            out[name] = ast.dump(n)
+    return out
+
+
+def changed_nodes(commit: str) -> Set[Node]:
+    """The top-level functions, classes and names this tree changes, adds or drops against `commit`."""
+    out: Set[Node] = set()
+    new = _git("ls-files", "--others", "--exclude-standard", "--", "tools/omr").splitlines()
+    for rel in sorted(set((changed_since(commit) or []) + [x for x in new if x.endswith(".py") and "/tests/" not in x])):
+        try:
+            before = _top_defs(_git("show", "%s:%s" % (commit, rel)))
+        except (subprocess.CalledProcessError, SyntaxError):
+            before = {}
+        try:
+            after = _top_defs((ROOT / rel).read_text(encoding="utf-8"))
+        except (OSError, SyntaxError):
+            after = {}
+        out |= {(rel, k) for k in set(before) | set(after) if before.get(k) != after.get(k)}
+    return out
+
+
+#: where the deciding stages start
+DECIDE_ROOTS = (("tools/omr/staged/case_book.py", "decide"),)
+
+
+def read_only_changes(changed: Set[Node], root: pathlib.Path = ROOT) -> Tuple[List[str], List[str]]:
+    """(changed code only GATHER reaches, changed code both GATHER and the deciding stages reach), as `file:name`."""
+    from . import stale_default_text as S
+    edges, _lines = _module_graph(S._py_files(root / "tools" / "omr"), root)
+    g, d = _reach(edges), _reach(edges, DECIDE_ROOTS)
+    return (sorted("%s:%s" % n for n in changed & g - d), sorted("%s:%s" % n for n in changed & g & d))
 
 
 def states_cached(keep: pathlib.Path) -> Dict[str, str]:
@@ -470,6 +564,22 @@ def plan_arm(flags: Dict[str, str], states: Dict[str, str], gswitch: Dict[str, L
     return dict(apply=apply, missing=missing)
 
 
+def decide(rec: dict) -> Tuple[dict, str]:
+    """`case_book.decide` -- the real deciding stages and EXPORT over saved GATHER rows -- with each verdict's basis left unspelled, as a
+    page read's own writer and exporter take it (`to_json(lazy_basis=True)`). Spelling every basis was 26% of a three-page re-decide
+    (2026-01-01 profile) and nothing here reads the spelled list; the exported file is byte-identical."""
+    from . import export as E, lane_report as L
+    from .case_book import release_spelled
+    from .review import rerun as RR
+    log, _ = RR.rebuild_gather(rec)
+    RR.run_stages(log)
+    j, summ = log.to_json(lazy_basis=True), log.summary()
+    with L.traced_export():
+        xml, _report = E.to_musicxml({"record": j, "summary": summ})
+    release_spelled()
+    return j, xml
+
+
 def _child(job_path: str) -> int:
     import resource
     job = json.loads(pathlib.Path(job_path).read_text())
@@ -478,7 +588,6 @@ def _child(job_path: str) -> int:
     os.environ["OMR_SURYA_KEEP_ALIVE"] = "0"
     os.environ.update(job["env"])
     t = time.time()
-    from .case_book import decide
     from .record_io import load_record
     rec = load_record(job["record"])["record"]
     rec["verdicts"] = []
@@ -488,7 +597,7 @@ def _child(job_path: str) -> int:
             ov = json.load(fh)
         stats[ov["flag"]] = dict(apply_overlay(rec, ov, state), state=state)
     t_load = time.time() - t
-    j, xml, _report = decide(rec)
+    j, xml = decide(rec)
     del rec
     pathlib.Path(job["xml"]).write_text(xml)
     boxes = [dict(subject=o["subject"], quantity="glyph_box", value=o.get("value"), detail=o.get("detail"))
@@ -496,17 +605,47 @@ def _child(job_path: str) -> int:
     pathlib.Path(job["boxes"]).write_text(json.dumps({"observations": boxes}, default=str))
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1 << 30 if sys.platform == "darwin" else 1 << 20)
     pathlib.Path(job["done"]).write_text(json.dumps(dict(load_s=round(t_load, 1), seconds=round(time.time() - t, 1), peak_gb=round(rss, 1),
-                                                        overlays=stats)))
+                                                        overlays=stats, env_read=sorted(getattr(sys, "_diw_env_read", ())) or None)))
     return 0
+
+
+#: starts a decide child. It notes every `OMR_*` the run ASKS FOR, from before the first import of `tools`: a switch never asked for in a
+#: run cannot have changed it (`--where-it-fires`). The child's code is this file; the code it decides with is the tree it runs in.
+LAUNCHER = """import os, sys, importlib.util
+read = sys._diw_env_read = set()
+_get = os._Environ.__getitem__
+def getitem(self, key):
+    if isinstance(key, str) and key.startswith('OMR_'):
+        read.add(key)
+    return _get(self, key)
+os._Environ.__getitem__ = getitem
+sys.path.insert(0, os.getcwd())
+import tools.omr.staged
+spec = importlib.util.spec_from_file_location('tools.omr.staged.does_it_work', sys.argv[1])
+m = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = m
+spec.loader.exec_module(m)
+sys.exit(m._child(sys.argv[2]))
+"""
+
+
+def skip_proof(flags: Sequence[str], base_done: dict, plan: dict, manifest: dict) -> bool:
+    """Is the changed arm of one slice PROVABLY the base arm, the code being the same? Only where the base run never asked for any of
+    the flipped switches AND no row is swapped for them (an overlay that moved no mark swaps none)."""
+    read = base_done.get("env_read")
+    if read is None or set(flags) & set(read):
+        return False
+    return all(not manifest["overlays"][k]["subjects"] for k, _s in plan["apply"]) and not plan["missing"]
 
 
 def _run_job(job: dict, work: pathlib.Path) -> dict:
     jp = work / (job["id"] + ".job.json")
     jp.write_text(json.dumps(job))
     env = {k: v for k, v in os.environ.items() if not k.startswith("OMR_")}
-    env.update(PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=str(ROOT))
+    tree = str(job.get("tree") or ROOT)
+    env.update(PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1", PYTHONPATH=tree)
     with open(work / (job["id"] + ".log"), "w") as log:
-        rc = subprocess.run([sys.executable, "-m", "tools.omr.staged.does_it_work", "--child", str(jp)], cwd=str(ROOT), env=env,
+        rc = subprocess.run([sys.executable, "-c", LAUNCHER, str(pathlib.Path(__file__).resolve()), str(jp)], cwd=tree, env=env,
                             stdout=log, stderr=subprocess.STDOUT).returncode
     if rc or not pathlib.Path(job["done"]).exists():
         tail = (work / (job["id"] + ".log")).read_text()[-2000:]
@@ -596,7 +735,10 @@ def render(out: Dict[str, Any]) -> List[str]:
         L.append("CANNOT SAY: " + w)
     for w in out["failed"]:
         L.append("FAILED: " + w)
-    L.append(verdict(out))
+    v = verdict(out)
+    if out.get("skipped"):
+        v += " (%d of %d slices not decided with the switch flipped, listed above)" % (len(out["skipped"]), out["slices"])
+    L.append(v)
     return L
 
 
@@ -621,7 +763,8 @@ def exit_code(out: Dict[str, Any]) -> int:
 # ───────────────────────────── 5. the run ─────────────────────────────
 
 def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Optional[str] = None, jobs: int = 2, cache: bool = True,
-        any_load: bool = False, say=lambda m: print(m, file=sys.stderr, flush=True)) -> Dict[str, Any]:
+        any_load: bool = False, say=lambda m: print(m, file=sys.stderr, flush=True), base: Optional[str] = None,
+        where_it_fires: bool = False) -> Dict[str, Any]:
     t0 = time.time()
     want = parse_pages(pages)
     check_load(any_load)
@@ -637,7 +780,10 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
     unknown = [f for f in named if f not in states]
     if unknown:
         raise SystemExit("no code in this tree reads %s -- a switch nobody reads would say CLEAN about nothing" % ", ".join(unknown))
-    mode = "switches" if named else "kept"
+    mode = "kept" if base == "read" else "switches"
+    commit = None if mode == "kept" else base_commit(base)
+    same = bool(commit) and same_code_as(commit)
+    bstates = commit_states(keep, commit) if commit else {}
 
     todo = []
     not_kept = []
@@ -653,23 +799,28 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
 
     work = keep / "work" / ("%s-%d" % (time.strftime("%m%d-%H%M%S"), os.getpid()))
     work.mkdir(parents=True, exist_ok=True)
-    tk = tree_key()
-    # base = today's defaults; changed = the same plus --on / --off. With no switch named there is one arm, against the kept read's own files.
+    child = hashlib.sha1((LAUNCHER + inspect.getsource(decide) + inspect.getsource(_child)).encode()).hexdigest()[:8]
+    bk = commit_key(commit) if commit else ""
+    tk = bk if same else tree_key()
+    btree = str(commit_tree(keep, commit)) if commit and not same else None
+    # base = the main commit's code and defaults (kept: the first run pays it for everyone); changed = this tree plus --on / --off.
+    # `--base read` instead has one arm, against the kept read's own files.
     changed_env = dict({f: "0" for f in off}, **{f: "1" for f in on})
     arms = [("base", {}), ("changed", changed_env)] if mode == "switches" else [("changed", {})]
     specs: List[dict] = []
     plans: Dict[Tuple[str, str], dict] = {}
     for arm, env in arms:
         for n, _plate, _pg in todo:
-            plan = plan_arm(env, states, gswitch, man, n)
+            plan = plan_arm(env, bstates if arm == "base" else states, gswitch, man, n)
             plans[(arm, n)] = plan
             rec = keep / (n + ".rec.json")
             st = rec.stat()
-            key = hashlib.sha1(json.dumps([tk, sorted(env.items()), n, st.st_size, int(st.st_mtime), plan["apply"],
+            key = hashlib.sha1(json.dumps([bk if arm == "base" else tk, child, sorted(env.items()), n, st.st_size, int(st.st_mtime), plan["apply"],
                                            [man["overlays"][k] for k, _ in plan["apply"]]]).encode()).hexdigest()[:20]
             out = keep / "cache" / key
             out.mkdir(parents=True, exist_ok=True)
             specs.append(dict(id="%s.%s" % (n, arm), slice=n, arm=arm, env=env, record=str(rec), key=key,
+                              tree=btree if arm == "base" else None,
                               overlays=[[str(keep / "overlays" / k), s] for k, s in plan["apply"]],
                               xml=str(out / "out.musicxml"), boxes=str(out / "boxes.json"), done=str(out / "done.json")))
 
@@ -679,17 +830,8 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
         say("load %.0f on %d cores: 1 process instead of %d" % (load1, ncpu, jobs))
         jobs = 1
     results: Dict[str, dict] = {}
-    pending, by_key = [], {}
-    for s in specs:
-        if cache and pathlib.Path(s["done"]).exists():
-            results[s["id"]] = dict(ok=True, cached=True, **json.loads(pathlib.Path(s["done"]).read_text()))
-        elif s["key"] in by_key:
-            by_key[s["key"]].append(s["id"])           # the two arms are the same run (the switch is already so): decide once
-        else:
-            pathlib.Path(s["done"]).unlink(missing_ok=True)
-            by_key[s["key"]] = [s["id"]]
-            pending.append(s)
-    say("re-deciding %d slice(s), %d already done for this tree, %d processes" % (len(pending), len(results), jobs))
+    by_key: Dict[str, List[str]] = {}
+    spec_by = {s["id"]: s for s in specs}
     t1 = time.time()
 
     def one(s: dict) -> None:
@@ -702,14 +844,49 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
             results[i] = r
         say("  %-16s %s" % (s["id"], "%.0f s, %.1f GB" % (r["seconds"], r["peak_gb"]) if r["ok"] else "FAILED"))
 
-    with ThreadPoolExecutor(max_workers=max(1, jobs)) as ex:
-        list(ex.map(one, pending))
+    def decide_all(batch: List[dict]) -> None:
+        pending = []
+        for s in batch:
+            if cache and pathlib.Path(s["done"]).exists():
+                results[s["id"]] = dict(ok=True, cached=True, **json.loads(pathlib.Path(s["done"]).read_text()))
+            elif s["key"] in by_key:
+                first = by_key[s["key"]][0]
+                by_key[s["key"]].append(s["id"])           # the two arms are the same run: decide once
+                if first in results:
+                    results[s["id"]] = results[first]
+            else:
+                pathlib.Path(s["done"]).unlink(missing_ok=True)
+                by_key[s["key"]] = [s["id"]]
+                pending.append(s)
+        say("re-deciding %d %s slice run(s), %d already done, %d processes" % (len(pending), batch[0]["arm"] if batch else "",
+                                                                          len(batch) - len(pending), jobs))
+        with ThreadPoolExecutor(max_workers=max(1, jobs)) as ex:
+            list(ex.map(one, pending))
+
+    skipped: Dict[str, str] = {}
+    flipped = [f for f, v in named.items() if _on(v, states.get(f) == "ON") != (states.get(f) == "ON")]
+    if where_it_fires and mode == "switches" and same and flipped:
+        decide_all([s for s in specs if s["arm"] == "base"])
+        rest = []
+        for s in [s for s in specs if s["arm"] == "changed"]:
+            b = results[s["slice"] + ".base"]
+            if b["ok"] and skip_proof(flipped, b, plans[("changed", s["slice"])], man):
+                for k in ("xml", "boxes"):
+                    s[k] = spec_by[s["slice"] + ".base"][k]
+                results[s["id"]] = dict(b, cached=True)
+                skipped[s["slice"]] = "its base run never asked for the switch and no row differs"
+            else:
+                rest.append(s)
+        if rest:
+            decide_all(rest)
+    else:
+        decide_all([s for s in specs if s["arm"] == "base"])
+        decide_all([s for s in specs if s["arm"] == "changed"])
     t_decide = time.time() - t1
 
     t2 = time.time()
     plates: Dict[str, dict] = {}
     failed, moved, differ, nslices = [], 0, 0, 0
-    spec_by = {s["id"]: s for s in specs}
     overlay_used: Dict[str, Set[str]] = {}
     for n, plate, pg in todo:
         bid, cid = n + ".base", n + ".changed"
@@ -757,10 +934,29 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
     commits = sorted({man["slices"][n]["commit"] for n, _p, _g in todo})
     dates = sorted({man["slices"][n]["date"][:10] for n, _p, _g in todo})
     notes.append("  read on tree %s, %s" % (", ".join(c[:9] for c in commits), ", ".join(dates)))
+    if commit:
+        notes.append("  base: main's commit %s%s" % (commit[:9], "; this tree decides with the same code" if same else ""))
+        if not same:
+            only_read, both = read_only_changes(changed_nodes(commit))
+            if only_read:
+                cannot.append("this branch changes code only the page read runs (%s%s): nothing here runs it -- NEEDS A REAL READ"
+                              % (", ".join(only_read[:4]), " ..." if len(only_read) > 4 else ""))
+            if both:
+                notes.append("  this branch changes code the page read also runs (%s%s): its effect on what is READ is not seen here"
+                             % (", ".join(both[:4]), " ..." if len(both) > 4 else ""))
+    if where_it_fires:
+        pages_of = lambda n: "%s p%s" % (SHORT[SLICES[n][0]], ",".join(map(str, next(g for m, _p, g in todo if m == n))))  # noqa: E731
+        if not (mode == "switches" and same and flipped):
+            notes.append("  --where-it-fires: %s, so nothing can be shown unaffected -- every page asked for was decided"
+                         % ("no switch was flipped" if not flipped else "this tree's code differs from the base commit's"))
+        elif not skipped:
+            notes.append("  --where-it-fires: every slice asks for the switch -- every page asked for was decided")
+        for n, why in sorted(skipped.items()):
+            notes.append("  NOT DECIDED with the switch flipped: %s (%s: its file is the base file)" % (pages_of(n), why))
     missing = sorted({f for p in plans.values() for f in p["missing"]})
     for f, value in named.items():
         now = states.get(f) == "ON"
-        if states.get(f) in ("ON", "OFF") and _on(value, now) == now:
+        if (same or mode == "kept") and states.get(f) in ("ON", "OFF") and _on(value, now) == now:
             cannot.append("%s is already %s by default: this run compares it with itself (use --%s)" % (f, states[f], "off" if now else "on"))
             continue
         if f not in gswitch:
@@ -778,6 +974,9 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
     more = sorted((plate, pg) for plate, pg in truth if plate in ANSWERED and pg not in ANSWERED[plate])
     if more:
         notes.append("  he has answered page(s) this command does not hold yet: %s" % ", ".join("%s p%d" % m for m in more))
+    swapped = sorted(f for f in overlay_used if f not in named)
+    if swapped:
+        notes.append("  GATHER switches set differently today than at the read, judged with rows a real read saved: %s" % ", ".join(swapped))
     other = [f for f in missing if f not in named]
     if other:
         notes.append("  %d GATHER switch(es) are set differently today than when these pages were read; what they would add on the page "
@@ -793,18 +992,20 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
         notes.append("  %d file(s) holding GATHER code differ from the read's tree; a change of yours in what is READ OFF THE PAGE is not seen here"
                      % len(gfiles))
 
-    secs = [r["seconds"] for r in results.values() if r.get("ok") and not r.get("cached")]
+    secs = [results[i[0]]["seconds"] for i in by_key.values() if results[i[0]].get("ok")]
     peaks = [r.get("peak_gb", 0) for r in results.values() if r.get("ok")]
     out = dict(
         keep=str(keep), mode=mode,
-        base_label=("today's tree and defaults" if mode == "switches" else "the files the kept read wrote"),
-        changed_label=("the same plus " + " ".join(["--on " + f for f in on] + ["--off " + f for f in off]) if named
-                       else "today's tree and defaults (no --on/--off: a code change)"),
+        base_label=("main %s, its defaults" % commit[:9] if commit else "the files the kept read wrote"),
+        skipped=sorted(skipped),
+        changed_label=("this tree plus " + " ".join(["--on " + f for f in on] + ["--off " + f for f in off]) if named
+                       else "this tree and its defaults (no --on/--off: a code change)"),
         notes=notes, plates=plates, cannot=cannot, failed=failed, moved=moved, files_differ=differ, slices=nslices,
         seconds=time.time() - t0,
         timing="switches %.0f s; re-deciding %.0f s with %d processes, %d slice runs of %.0f s on average, %d from cache; scoring %.0f s; "
                "largest process %.1f GB" % (t_plan, t_decide, jobs, len(secs), sum(secs) / max(1, len(secs)),
                                              sum(1 for r in results.values() if r.get("cached")), time.time() - t2, max(peaks, default=0)),
+        decided=len(secs),
         overlays={k: sorted(v) for k, v in overlay_used.items()},
     )
     return out
@@ -817,6 +1018,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--pages", default="all")
     ap.add_argument("--keep", help="a kept-gather directory (default: the one library/_answered-pages-gather/CURRENT names)")
     ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--base", help="the commit the base arm is decided from (default: where this branch left origin/main); "
+                                   "`read` = the kept read's own files")
+    ap.add_argument("--where-it-fires", action="store_true", help="skip the slices the flipped switch provably cannot change")
     ap.add_argument("--any-load", action="store_true", help="start although the machine is busy")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--no-cache", action="store_true")
@@ -833,7 +1037,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     on, off = flat(a.on), flat(a.off)
     if set(on) & set(off):
         raise SystemExit("the same switch in --on and --off")
-    out = run(on, off, a.pages, a.keep, a.jobs, not a.no_cache, a.any_load)
+    out = run(on, off, a.pages, a.keep, a.jobs, not a.no_cache, a.any_load, base=a.base, where_it_fires=a.where_it_fires)
     if a.json:
         out["verdict"] = verdict(out)
         print(json.dumps(out, indent=1, default=str))

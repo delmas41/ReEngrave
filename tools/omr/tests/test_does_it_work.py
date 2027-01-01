@@ -107,3 +107,26 @@ def test_it_does_not_start_on_a_busy_machine(capsys):
 def test_an_answer_wrong_both_times_is_not_counted_as_moved():
     same = dict(_row("wrong->wrong"), off="B3", on="B3")
     assert not D.item_moved(same) and D.item_moved(dict(same, on="D4")) and D.item_moved(_row("right->wrong"))
+
+
+def test_a_slice_is_skipped_only_where_nothing_could_differ():
+    man = dict(overlays={"a": dict(subjects=0), "b": dict(subjects=3)})
+    plan = lambda *k: dict(apply=[[x, "on"] for x in k], missing=[])      # noqa: E731
+    read = dict(env_read=["OMR_OTHER"])
+    assert D.skip_proof(["OMR_X"], read, plan(), man) and D.skip_proof(["OMR_X"], read, plan("a"), man)
+    assert not D.skip_proof(["OMR_X"], dict(env_read=["OMR_X"]), plan(), man)      # the run asked for the switch
+    assert not D.skip_proof(["OMR_X"], read, plan("b"), man)                       # rows differ
+    assert not D.skip_proof(["OMR_X"], {}, plan(), man)                            # no record of what it asked: cannot tell
+    assert not D.skip_proof(["OMR_X"], read, dict(apply=[], missing=["OMR_X"]), man)
+
+
+def test_code_only_the_page_read_runs_is_told_from_shared_code():
+    only, both = D.read_only_changes({("tools/omr/staged/gather.py", "gather"), ("tools/omr/staged/bar_truth.py", "load_truth")})
+    assert only == ["tools/omr/staged/gather.py:gather"] and both == []
+
+
+def test_the_child_notes_every_switch_it_asks_for(tmp_path):
+    import subprocess, sys
+    probe = D.LAUNCHER.split("sys.path.insert")[0] + "os.environ.get('OMR_A'); 'OMR_B' in os.environ; os.getenv('OMR_C'); os.environ.get('HOME')\nprint(sorted(read))"
+    out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True).stdout
+    assert out.strip() == "['OMR_A', 'OMR_B', 'OMR_C']"
