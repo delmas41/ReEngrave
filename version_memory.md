@@ -10,6 +10,14 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2027-01-01 -- 2.762 landed, both switches ON, "before 1900" by the year composed
+
+STAGED. Default ON, each turned off by 0/false/no/off: `OMR_SIGN_FROM_ANOTHER_PART` and `OMR_SIGN_LEG_IS_NOT_THE_CHORDS_STEM`
+(Sean: "Pre 1900 yes in blue", "Go by composed year"). The year is `composed_year` in data/dossiers (Beethoven 5: 1808; Brahms 1: 1876);
+with none on file the rule abstains on the system and says so. Re-decide of saved gathers (no page read): Brahms p19 26 notes blue to black,
+p18 12; Litolff p1 2, p2 3, p3 5; judged right->wrong 0 on Brahms p19 and Litolff p1-3. `staged.check` 254; fast tier 17,139 passed,
+3 failed (one test stub slip from the new default, fixed, that file re-run 8 passed). Work files `library/_manager-reads-0101/landing-c/`.
+
 ## 2027-01-01 -- 2.752 and 2.763 landed, both ON (Sean: "Fix the tie first")
 
 STAGED. Default ON, each turned off by 0/false/no/off: `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (2.752) and
