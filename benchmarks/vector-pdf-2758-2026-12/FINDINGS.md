@@ -1,0 +1,45 @@
+# 2.758 — a computer-made PDF is read from its own shapes
+
+**Cause.** A PDF exported from Finale was being turned into a picture and read like a scan, although it holds every note
+as a music-font character and every stem, beam, ledger line, barline and staff line as an exact drawn shape.
+
+**What it does.** `tools/omr/vectorpdf`: `glyphs` names a character by its OUTLINE and ink area (never its code: `!` is
+a whole rest, a 16th rest or a tremolo slash depending on the file); `page` finds staves and lines; `music` joins heads
+to the stems they touch, counts beams and flags, reads pitch, places voices; `marks` binds curves, dynamics, words;
+`score` parts movements; `musicxml` writes; `route` decides. The bar sum and the other staves only check or place.
+
+CONVENTION ASSUMED: a dynamic up to 0.65 of the way down a gap belongs to the staff above, past it to the one below.
+WHAT WOULD FALSIFY IT: dynamics at 0.6-0.7 (3 of about 2,300 in three scores). NOT CONFIRMED by Sean.
+
+## Measured 2026-12-31 (staff-bars)
+
+| score | read | second voice's rests unprinted | blue | red |
+|---|---|---|---|---|
+| Mozart 39, Gory (IMSLP 25865) | 7634 | 84 | 0 | 0 |
+| Mozart 39, Babcock (946326) | 8438 | 66 | 18 | 0 |
+| Mozart 40, Gory (25866) | 8539 | 262 | 0 | 28 |
+| Mozart 29, Gory (25855) | 3282 | 68 | 0 | 46 |
+| Mozart 32, Gory (25858) | 2917 | 85 | 0 | 12 |
+
+"Read" means the written values fill the bar and the onsets agree with the other staves. It is OUR check, not truth.
+
+**Evidence from outside.** (1) Babcock prints bar numbers: all 189 in movements 1-3 equal our count; in the finale the
+only 4 that differ are the second half of split bar 104, which we label 104b. (2) Gory and Babcock were entered by
+different people: of 7,718 staff-bars compared by onset, length and sounding pitch, 7,166 (92.8%) are identical. 20 of the
+552 that differ were looked at beside both prints (the agent's look, chosen for spread, not drawn at random): in all 20
+both readings say what their page prints and the editions differ (slashes written out, octaves, a timpani part Babcock
+leaves out). The other 532 were not looked at. Slurs, dynamics and words were not compared; a few pages by eye only.
+
+**Routing.** Over the 1,158 PDFs in `library/editions`: 1,065 scans, silent, old way; 73 computer-made in a font we do
+not know, old way, said so; 3 others refused with a reason; 17 taken. About 0.01 s for a scan, 0.3 s for a made PDF.
+
+## Known limits
+
+- Red bars in 29, 32 and 40: two voices a second apart on one stem, two whole notes side by side.
+- Piano concertos: a cadenza line with no barlines is NOT written; the command says which pages. Cross-staff beams untested.
+- Music fonts other than Maestro and Engraver (LilyPond, Sibelius, MuseScore) go to the picture reader.
+- Hairpins and the slash of a grace note are not read. None of the hairpin kind was seen in Mozart 39.
+- Mozart 39: 3 slurs not written (PDF pages 60, 68, 79; the first is a speck in the source).
+- The web app does not call this reader; its review and export need a staged record.
+
+**Process lesson.** Ask what the file already knows before recognising anything.

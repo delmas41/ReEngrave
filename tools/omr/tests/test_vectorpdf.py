@@ -1,0 +1,199 @@
+"""Reading a computer-made PDF from its own shapes (tools/omr/vectorpdf, ROADMAP 2.758).
+
+The page fixture is real: the positions of every mark on the first music page of Mozart 39 in the Gory
+edition (CC BY 3.0). What it should say was read off the print: bars 1-3, and the same bars in the Dover.
+"""
+import json
+import tempfile
+import unittest
+from fractions import Fraction as F
+from itertools import combinations
+from pathlib import Path
+from unittest import mock
+from xml.etree import ElementTree
+
+from tools.omr.vectorpdf import glyphs, marks, music, musicxml, page, parts, route, score
+
+FIXTURE = Path(__file__).parent / "fixtures" / "vectorpdf_mozart39_p2.json"
+
+
+def real_page(change=None):
+    d = json.loads(FIXTURE.read_text())
+    if change:
+        change(d)
+    systems = [page.System([page.Staff(*s) for s in y["staves"]], [page.Barline(*b) for b in y["barlines"]], y["x0"])
+               for y in d["systems"]]
+    return page.Page(0, [glyphs.Glyph(n, x, y, z, "", 0, tuple(b)) for n, x, y, z, b in d["glyphs"]], systems,
+                     [tuple(v) for v in d["vertical"]], [tuple(v) for v in d["ledgers"]],
+                     [page.Beam(*b) for b in d["beams"]], [page.Curve(*c) for c in d["curves"]], [],
+                     [page.Word(*w) for w in d["words"]], [(k, tuple(b)) for k, b in d["other"]])
+
+
+def read(change=None):
+    p = real_page(change)
+    carry = {"clef": {}, "slurs": {}, "ties": {}}
+    reader = music.SystemReader(p, p.systems[0], 0, carry)
+    bars = reader.read()
+    for b in bars:
+        music.time_bar(b, F(4), False)
+    marks.read_curves(reader, bars, carry)
+    marks.read_directions(reader, bars, [])
+    return reader, bars
+
+
+def said(staff_bar):
+    return [("+".join(f"{h.letter}{h.octave}{'b' * -h.alter}" for h in e.heads) or "rest", str(e.dur))
+            for e in staff_bar.events]
+
+
+class RealPage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.reader, cls.bars = read()
+
+    def test_every_bar_is_read(self):
+        self.assertEqual(len(self.bars), 3)
+        self.assertEqual({s.status for b in self.bars for s in b.staves}, {"read"})
+
+    def test_notes_of_the_flute(self):
+        self.assertEqual(said(self.bars[0].staves[0]), [("E6b", "2"), ("E5b", "7/4"), ("E5b", "1/4")])
+
+    def test_the_violin_run_with_its_stacked_beams(self):
+        run = said(self.bars[1].staves[6])
+        self.assertEqual(run[:3], [("G3+E4b", "2"), ("rest", "1/2"), ("B5b", "1/8")])
+        self.assertEqual({d for _, d in run[2:]}, {"1/8"})
+        self.assertEqual(len(run), 14)
+
+    def test_labels_name_and_transpose(self):
+        names = [parts.Part(t) for t in parts.labels(self.reader.page, self.reader.system)]
+        self.assertEqual([p.name for p in names],
+                         ["Flute", "Clarinet in B♭", "Bassoon", "Horn in E♭", "Trumpet in E♭", "Timpani", "Violin I",
+                          "Violin II", "Viola", "Cello and Contrabass"])
+        self.assertEqual([p.shift for p in names[1:5]], [-2, 0, -9, 3])
+        self.assertEqual(names[5].notes, [("E", -1), ("B", -1)])
+
+    def test_dynamics_stand_under_their_note(self):
+        d = [x[:3] for x in self.bars[1].staves[1].directions]
+        self.assertEqual(d, [(F(1), "dynamic", "p")])
+
+
+class WhatItRefuses(unittest.TestCase):
+    """The same real page with one mark taken away: the bar must not pass as read."""
+
+    def test_a_missing_note_turns_its_bar_red_or_doubtful(self):
+        def drop(d):
+            i = next(i for i, g in enumerate(d["glyphs"]) if g[0] == "head_black" and g[2] < 150)
+            del d["glyphs"][i]
+        _, bars = read(drop)
+        self.assertNotEqual(bars[0].staves[0].status, "read")
+        self.assertEqual({s.status for s in bars[0].staves[1:]}, {"read"})
+
+    def test_a_missing_beam_is_noticed(self):
+        _, bars = read(lambda d: d["beams"].clear())
+        self.assertNotEqual(bars[1].staves[6].status, "read")
+
+    def test_a_red_bar_writes_no_notes(self):
+        bar = self._bar("red")
+        self.assertEqual(len(bar.findall("note")), 1)
+        self.assertIsNone(bar.find("note/pitch"))
+        self.assertEqual(bar.find("note").get("color"), musicxml.RED)
+
+    def test_a_doubtful_bar_is_blue(self):
+        self.assertEqual({n.get("color") for n in self._bar("check").findall("note")}, {musicxml.BLUE})
+
+    def _bar(self, status):
+        _, bars = read()
+        for b in bars:
+            b.signature, b.staves = ((4, 4), "common"), b.staves[:1]
+        bars[0].staves[0].status = status
+        m = score.Movement([parts.Part("Flauta")], bars, numbers=musicxml.bar_numbers(bars))
+        return ElementTree.fromstring(musicxml.write(score.Score([m], [], {}), 0)).find("part/measure")
+
+
+class Rules(unittest.TestCase):
+    def test_no_two_known_shapes_can_be_confused(self):
+        shapes = [(n, s) for n, all_ in glyphs.BANK.items() for s in all_]
+        for (a, s), (b, t) in combinations(shapes, 2):
+            if a != b:
+                near = max(abs(x - y) for x, y in zip(s[:4], t[:4])) <= 2 * glyphs.TOLERANCE
+                self.assertFalse(near and abs(s[4] - t[4]) <= 2 * glyphs.AREA_TOLERANCE, (a, b))
+            self.assertEqual(glyphs.name_of(s[:4], s[4]), a)
+
+    def test_an_unknown_shape_is_not_named(self):
+        self.assertEqual(glyphs.name_of((0, 0, 999, 999), 500), "unknown")
+
+    def test_two_voices_must_each_fill_the_bar(self):
+        def note(x, stem, base):
+            return music.Event(x, [object()], F(base), stem=stem)
+        good = [note(0, "up", 2), note(0, "down", 1), note(20, "down", 1)]
+        self.assertTrue(music.solve(good, F(2)))
+        self.assertEqual([e.onset for e in good], [0, 0, 1])
+        self.assertFalse(music.solve([note(0, "up", 2), note(0, "down", 1)], F(2)))
+
+    def test_bar_numbers_count_a_split_bar_once(self):
+        def bar(length):
+            b = music.Bar(0, 0, 0, 0, [])
+            b.length, b.meter_length = F(length), F(2)
+            return b
+        self.assertEqual(musicxml.bar_numbers([bar(F(1, 2)), bar(2), bar(F(3, 2)), bar(F(1, 2)), bar(2)]),
+                         ["0", "1", "2", "2b", "3"])
+
+    def test_a_flat_written_as_the_letter_b(self):
+        self.assertEqual([parts.Part(t).name for t in ("Trompa en Mib", "B♭ Cl.", "Trompa en Sol", "Oboe")],
+                         ["Horn in E♭", "Clarinet in B♭", "Horn in G", "Oboe"])
+
+    def test_dynamic_between_staves(self):
+        system = page.System([page.Staff([0, 1, 2, 3, 4], 0, 9), page.Staff([14, 15, 16, 17, 18], 0, 9)], [], 0)
+        self.assertEqual(marks.staff_of(system, 8, marks.NEXT_STAFF), 0)
+        self.assertEqual(marks.staff_of(system, 12.5, marks.NEXT_STAFF), 1)
+
+
+class Routing(unittest.TestCase):
+    def _made(self, draw):
+        import fitz
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        doc = fitz.open()
+        draw(doc.new_page(), fitz)
+        path = Path(tmp.name) / "made"
+        doc.save(str(path))
+        return path
+
+    def test_a_scan_goes_to_the_picture_reader_without_a_word(self):
+        def scan(p, fitz):
+            pix = fitz.Pixmap(fitz.csGRAY, fitz.IRect(0, 0, 60, 80))
+            pix.clear_with(200)
+            p.insert_image(p.rect, pixmap=pix)
+        self.assertEqual(route.can_read(self._made(scan), [0]), (False, ""))
+
+    def test_an_unknown_music_font_goes_to_the_picture_reader_and_says_why(self):
+        def lines(p, fitz):
+            for i in range(80):
+                p.draw_line((50, 50 + 5 * i), (500, 50 + 5 * i))
+        ok, why = route.can_read(self._made(lines), [0])
+        self.assertFalse(ok)
+        self.assertIn("music font", why)
+
+    def _command(self, *extra, can=(True, "x")):
+        from tools.omr.staged import __main__ as cli
+        from tools.omr.staged import pipeline
+        with mock.patch.object(route, "can_read", return_value=can) as asked, \
+                mock.patch.object(route, "run", return_value=0) as shapes, \
+                mock.patch.object(pipeline, "run_staged", side_effect=InterruptedError) as picture:
+            try:
+                cli.main(["a score", "--no-roster", *extra])
+            except InterruptedError:
+                pass
+        return asked.called, shapes.called, picture.called
+
+    def test_the_normal_command_sends_it_to_this_reader(self):
+        self.assertEqual(self._command(), (True, True, False))
+
+    def test_everything_else_still_goes_to_the_picture_reader(self):
+        self.assertEqual(self._command(can=(False, "")), (True, False, True))
+        self.assertEqual(self._command("--as-picture"), (False, False, True))
+        self.assertEqual(self._command("--through", "gather"), (False, False, True))
+
+
+if __name__ == "__main__":
+    unittest.main()

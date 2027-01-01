@@ -10,6 +10,12 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-31 -- 2.758: computer-made PDFs are read from their own shapes, routed by the staged command
+
+New reader `tools/omr/vectorpdf/` and `tests/test_vectorpdf.py`; `tools.omr.staged` asks `vectorpdf/route.py` first and hands over
+a PDF in a music font we know; scans are unchanged; `--as-picture` forces the picture reader. Mozart 39 (Gory) reads whole:
+7,718 staff-bars, none red or blue. Limits and outside evidence: `benchmarks/vector-pdf-2758-2026-12/FINDINGS.md`.
+
 ## 2026-12-31 -- Shared landing: six lanes landed with their switches OFF (2.744, 2.745, 2.751, 2.752, 2.754, 2.756) and the day's probe write-ups
 
 STAGED. No default flipped; ten new switches, all OFF: `OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS` (2.752),

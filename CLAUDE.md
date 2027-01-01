@@ -94,6 +94,8 @@ Two readers: **STAGED** (`tools/omr/staged/`) is the product path; **LEGACY**
 (`tools/omr/transcribe.py`, `export.py`, `contextual.py`) is FROZEN — bug
 fixes only, no new mechanisms or flags, and its flags may not be read from
 `staged/` (`docs/staged-internals.md` §1 lists what they share). `[3.1]`
+A computer-made PDF whose music font we know goes, by the same command, to
+`tools/omr/vectorpdf/`, which reads the PDF's own shapes. `[3.5]`
 
 | stage | question | acts when |
 |---|---|---|

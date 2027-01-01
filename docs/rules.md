@@ -143,6 +143,15 @@ and claim first; a later reader may mark claimed ink but never take it.
 Binding a page-wide mark to its notes (start and stop) is a later page-wide
 step, after the heads are read (ROADMAP 2.223).
 
+### 3.5 A computer-made PDF is read from its own shapes
+
+Sean, 2026-12-31, while the reader was being built: *"That should be something that is a part of the
+pipeline. So that if we have scores that come in that way, it automatically gets sent to this reader."*
+A PDF exported from a notation program holds each note as a character and each stem, beam and line as a drawn
+shape, so there is no picture to recognise. `tools.omr.staged` asks `vectorpdf/route.py` first; a scan, or a
+music font we have not met, goes to the picture reader as before (`--as-picture` forces that). The marking
+rules of section 4 hold: a bar that cannot be made out is red and empty, a doubtful one blue (ROADMAP 2.758).
+
 ## 4. What the output may say (Sean, 2026-10-12/13)
 
 
