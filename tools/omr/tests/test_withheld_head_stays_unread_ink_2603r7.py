@@ -142,3 +142,27 @@ def test_2759_held_ink_speaks_for_each_of_its_two_reasons():
     assert held_ink({}, cols, (0, None), (0, 1), held) == ["right"]          # the end moved into the column of a held head
     assert held_ink({}, cols, (0, 1), (0, 1), held) == []                    # an end the binder already wrote there is not moved
     assert held_ink({}, cols, (0, None), (0, 1), {}) == []
+
+
+def test_2759_a_rule_a_curve_the_file_cannot_hold_stays_red_on_both_notes(monkeypatch):
+    """Brahms p19 Horn (run `obs:157055`, the saved 12-31 read): rule A names G's two notes in two voices, the file refuses the slur, and the red words the refused curve had went
+    with it. The keys are that run's; the part is a stand-in (the whole-record proof is the replay in the lane's FINDINGS)."""
+    from tools.omr.staged import export as E
+    from tools.omr.staged import arc_whole_curve as AWC
+    a, b = "glyph/19/0/6/4/0", "glyph/19/0/6/5/1"
+    dets = [{"glyph": g, "category": "notehead"} for g in (a, b)]
+    monkeypatch.setattr(E, "_flatten_part", lambda part: ([{"detections": dets}], None))
+    bound = {"page_arc/obs:157055": {"start": a, "stop": b, "pieces": 1}}
+    plan = {"written": [{"row": "obs:157055", "rule": AWC.RULE_TIP}]}
+
+    def run(written, rows):
+        halves, unwritten = [], set()
+        E._mark_tip_curves_not_written([object()], rows, bound, written, halves, unwritten)
+        return halves, unwritten
+
+    halves, unwritten = run(set(), plan)
+    assert [h["det"]["glyph"] for h in halves] == [a, b] and unwritten == {("slur", "page_arc/obs:157055")}
+    E._mark_half_written_arcs(halves, unwritten, None, {})
+    assert all(d["unread_arc_words"] == [E.ARC_KIND_UNREAD_WORD] for d in dets)
+    assert run({"page_arc/obs:157055"}, plan) == ([], set())          # the never: a slur the file wrote is not marked
+    assert run(set(), {"written": [{"row": "obs:157055", "rule": "page_binding_different_pitch"}]}) == ([], set())          # nor another rule's curve: rule A off changes nothing

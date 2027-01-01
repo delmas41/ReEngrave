@@ -66,6 +66,7 @@ from . import red_bar_reasons as _RBR
 from . import adjudicate as A
 from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
+from . import arc_whole_curve as _arc_whole_curve
 from . import head_place_ink as _hpi_words
 from . import arc_seen_not_joined as _arc_seen     # ROADMAP 2.621 (ON): an arc we see is drawn blue where we cannot join it
 from . import traced_slur_at_beats as _tsb       # ROADMAP 2.709 (ON): a traced slur the binder left unwritten or open is written at its beats
@@ -7633,6 +7634,29 @@ def _drop_open_words_of_written_runs(parts: Sequence[Sequence[StaffRun]], open_r
                     counters[count_as] = counters.get(count_as, 0) + 1
 
 
+def _mark_tip_curves_not_written(parts: Sequence[Sequence[StaffRun]], plan: Dict[str, Any], bound: Dict[str, Any], written: set,
+                                 halves: List[Dict[str, Any]], unwritten: set) -> None:
+    """ROADMAP 2.759: a curve rule A of 2.728 named (`OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`) that the file cannot hold -- both its notes are written but no slur
+    joins them (Brahms p19 Horn: the two notes stand in two voices) -- is not lost: both notes say `arc: tie or slur unread` in red, as they did before the rule named
+    it. Without this the red mark the refused curve had went with the refusal. Nothing where no run carries the rule (the rule off)."""
+    rows = {"page_arc/%s" % r_["row"]: r_ for r_ in plan["written"] if r_.get("rule") == _arc_whole_curve.RULE_TIP}
+    lost = [c for c in rows if c in bound and c not in written]
+    if not lost:
+        return
+    heads: Dict[str, Dict[str, Any]] = {}
+    for part in parts:
+        for m in _flatten_part(part)[0]:
+            for d in m["detections"] or ():
+                if d.get("glyph") and d.get("category") == "notehead" and not d.get("unison_twin"):
+                    heads.setdefault(str(d["glyph"]), d)
+    for curve in lost:
+        ends = (str(bound[curve]["start"]), str(bound[curve]["stop"]))
+        if not all(g in heads for g in ends):
+            continue          # one note in the file: `_mark_half_written_arcs` already says so on it
+        unwritten.add(("slur", curve))
+        halves.extend({"key": ("slur", curve), "kind": "arc", "which": "both", "det": heads[g], "missing": None} for g in ends)
+
+
 def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_plan: Dict[str, Any],
                           slur_spans: Dict[int, List[Tuple[int, Any, Any]]], voice_maps: Dict[int, Dict[int, int]],
                           open_runs: Sequence[Dict[str, Any]], dropped: Dict[str, int], counters: Dict[str, int],
@@ -8152,6 +8176,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         _unwritten |= {("tie", k) for k in record_ties["pairs"] if k not in record_ties["consumed"]}
     _unwritten |= {("run", r_["row"]) for r_ in unread_runs if not (beat_rows and str(r_["row"]) in beat_rows)}
     _unwritten |= step_held
+    if pa_plan is not None:
+        _mark_tip_curves_not_written(parts, pa_plan, bound_slurs, bound_written, _halves, _unwritten)          # ROADMAP 2.759
     _mark_half_written_arcs(_halves, _unwritten, rec, counters)
     if _FILED is not None:
         _file_arcs(pa_plan, dict(bound_slurs, **{c: v for c, v in beat_slurs.items() if c not in bound_slurs}) if beat_slurs else bound_slurs,
