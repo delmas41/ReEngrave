@@ -5,7 +5,7 @@ clusters already found instead of against every other row; a `Subject` keeps its
 """
 from __future__ import annotations
 
-import inspect
+import dataclasses
 import random
 from unittest import mock
 
@@ -124,27 +124,52 @@ def test_a_planted_pair_rule_is_caught():
         assert disagreements() != []
 
 
-def _planted_source(old, new):
-    text = inspect.getsource(A.Evidence.correlated_groups)
-    assert old in text
-    ns = dict(vars(A))
-    exec("if 1:\n" + text.replace(old, new), ns)
-    return ns["correlated_groups"]
+def test_a_planted_bucket_key_missing_one_input_is_caught():
+    """The crop left out of the (reader, crop, quantity) key: two crops' readings become one signal."""
+    real = Log.row
+
+    def planted(self, row_id):
+        row = real(self, row_id)
+        return dataclasses.replace(row, frame="any") if isinstance(row, R.Observation) else row
+
+    wrong = []
+    for seed in range(600):
+        log, seen = random_log(seed)
+        want = [sorted(g) for g in brute(log, seen)]
+        with mock.patch.object(Log, "row", planted):
+            if [sorted(g) for g in grouped(log, seen)] != want:
+                wrong.append(seed)
+    assert wrong
 
 
-@pytest.mark.parametrize("old,new", [
-    # a bucket key that leaves out one of its three inputs (the crop)
-    ("(r.reader, r.frame, r.quantity)", "(r.reader, r.quantity)"),
-    # a row that belongs to two clusters is joined to the first only
-    ("                union(cluster[0].id, a.id)\n                if joined is None:\n                    joined = cluster\n"
-     "                else:\n                    joined.extend(cluster)\n",
-     "                if joined is None:\n                    union(cluster[0].id, a.id)\n                    joined = cluster\n"
-     "                else:\n                    apart.append(cluster)\n"),
-    # the derived readings are never held against anything
-    ("        for obs, key in derived_obs:\n", "        for obs, key in ():\n"),
-])
-def test_a_planted_grouping_error_is_caught(old, new):
-    with mock.patch.object(A.Evidence, "correlated_groups", _planted_source(old, new)):
+def test_a_planted_first_match_only_is_caught():
+    """A row that belongs to two clusters is joined to the first only."""
+    real, matched = A._one_signal, set()
+
+    def planted(log, a, b):        # `b` is the row being placed
+        if (id(log), b.id) in matched or not real(log, a, b):
+            return False
+        matched.add((id(log), b.id))
+        return True
+
+    logs = []                       # kept alive, so that id(log) is not used twice
+    wrong = []
+    for seed in range(600):
+        log, seen = random_log(seed)
+        logs.append(log)
+        with mock.patch.object(A, "_one_signal", planted):
+            if [sorted(g) for g in grouped(log, seen)] != [sorted(g) for g in brute(log, seen)]:
+                wrong.append(seed)
+    assert wrong
+
+
+def test_a_planted_skipping_of_derived_readings_is_caught():
+    real = A._one_signal
+
+    def planted(log, a, b):
+        return not isinstance(b, R.Observation) and real(log, a, b)
+
+    with mock.patch.object(A, "_one_signal", planted):
         assert disagreements() != []
 
 
