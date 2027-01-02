@@ -290,7 +290,15 @@ class Evidence:
         self._check(quantity)
         sub = subject if subject is not None else self.subject
         found = self.log.rows(quantity, sub, scope=scope)
-        kept = tuple(r for r in found if self._admit(r))
+        # ROADMAP 2.770, SPEED ONLY: `_admit` answers True for an Observation unless its tier or reader is held out or
+        # it is a page-stem view, so where none of those can apply the call is not made.
+        if self._spec.excludes_tiers:
+            kept = tuple([r for r in found if self._admit(r)])
+        elif quantity != Q.STEM:          # only a STEM view can be a page-stem row
+            kept = found
+        else:
+            kept = tuple([r for r in found
+                          if (type(r) is Observation and r.reader != "cv_page_stems") or self._admit(r)])
         self._note(quantity, kept, sub, scope)
         return kept
 
@@ -383,9 +391,8 @@ class Evidence:
 
     def _note(self, quantity: str, kept: Sequence[Any], sub: Subject,
               scope: Scope) -> None:
-        for r in kept:
-            self._seen.append(r.id)
         if kept:
+            self._seen.extend([r.id for r in kept])
             return
         state = self.log.state(quantity, sub, scope=scope)
         if state is State.DECLINED:
@@ -498,12 +505,41 @@ class Evidence:
         was caught before landing and the counter-example is recorded in
         `benchmarks/omr-decide-stage-cost-2026-09/FINDINGS.md` §4.
         """
-        rows = [self.log.row(i) for i in self._seen]
-        rows = list({r.id: r for r in rows if r is not None}.values())
+        log = self.log
+        # ROADMAP 2.770, SPEED ONLY. Every Observation sharing a (reader,
+        # frame, quantity) key is one signal BY DEFINITION (`_one_signal`'s
+        # first branch), so a bucket is ONE node of the graph from the start,
+        # and so is each interpretation (its id). Nodes are made in the order
+        # their first row was seen, which is the order the groups come out in.
+        # Each id is looked up once.
+        nodes: Dict[Any, List[str]] = {}
+        others: List[Any] = []
+        derived_obs: List[Tuple[Any, Tuple[str, str, str]]] = []
+        row = log.row
+        for i in dict.fromkeys(self._seen):
+            r = row(i)
+            if r is None:
+                continue
+            if isinstance(r, Observation):
+                key = (r.reader, r.frame, r.quantity)
+                bucket = nodes.get(key)
+                if bucket is None:
+                    nodes[key] = [i]
+                else:
+                    bucket.append(i)
+                if r.basis:
+                    derived_obs.append((r, key))
+            else:
+                nodes[i] = [i]
+                others.append(r)
 
-        parent: Dict[str, str] = {r.id: r.id for r in rows}
+        # one interpretation and no derived reading: there is no pair to test
+        if not others or (len(others) == 1 and not derived_obs):
+            return tuple(frozenset(ids) for ids in nodes.values() if len(ids) > 1)
 
-        def find(x: str) -> str:
+        parent: Dict[Any, Any] = {k: k for k in nodes}
+
+        def find(x: Any) -> Any:
             root = x
             while parent[root] != root:
                 root = parent[root]
@@ -511,29 +547,10 @@ class Evidence:
                 parent[x], x = root, parent[x]
             return root
 
-        def union(x: str, y: str) -> None:
+        def union(x: Any, y: Any) -> None:
             rx, ry = find(x), find(y)
             if rx != ry:
                 parent[ry] = rx
-
-        obs_buckets: Dict[Tuple[str, str, str], List[Observation]] = {}
-        others: List[Any] = []
-        for r in rows:
-            if isinstance(r, Observation):
-                obs_buckets.setdefault((r.reader, r.frame, r.quantity), []).append(r)
-            else:
-                others.append(r)
-
-        # Every Observation sharing a (reader, frame, quantity) key is one
-        # signal BY DEFINITION (`_one_signal`'s first branch) -- union the
-        # whole bucket against its first member, which is O(n) total rather
-        # than O(n^2).
-        for bucket in obs_buckets.values():
-            if len(bucket) < 2:
-                continue
-            first = bucket[0].id
-            for r in bucket[1:]:
-                union(first, r.id)
 
         # `others` (Verdicts/Abstentions) need the general, closure-based
         # test -- against each other, and against observations.
@@ -561,23 +578,48 @@ class Evidence:
         # every row off a single `sources["dossier"]` row, which makes a
         # representative accidentally right on today's tree and is not a
         # property the bucket key guarantees.
-        derived_obs = [r for bucket in obs_buckets.values()
-                       for r in bucket if r.basis]
-        # SPEED ONLY: a pair already in one component cannot change the
-        # components, so its (expensive) test is skipped; the returned
-        # components are identical.
-        for i, a in enumerate(others):
-            for b in others[i + 1:]:
-                if find(a.id) != find(b.id) and _one_signal(self.log, a, b):
-                    union(a.id, b.id)
-            for obs in derived_obs:
-                if find(a.id) != find(obs.id) and _one_signal(self.log, a, obs):
-                    union(a.id, obs.id)
+        # ROADMAP 2.770, SPEED ONLY: only the components matter, not which
+        # pairs were tried. Each of `others` is held against the CLUSTERS of
+        # those already placed, and a cluster it has matched once is not asked
+        # again (it was a walk over every pair, two `find`s each). A row that
+        # rests on nothing (`closure` is itself) is skipped: the only id it
+        # could share is its own, which `_one_signal` discards.
+        clusters: List[List[Any]] = []
+        for a in others:
+            ca = log.closure(a.id)
+            if len(ca) == 1 and a.id in ca:
+                continue
+            joined: Optional[List[Any]] = None
+            apart: List[List[Any]] = []
+            for cluster in clusters:
+                for b in cluster:
+                    if _one_signal(log, b, a):
+                        break
+                else:
+                    apart.append(cluster)
+                    continue
+                union(cluster[0].id, a.id)
+                if joined is None:
+                    joined = cluster
+                else:
+                    joined.extend(cluster)
+            if joined is None:
+                apart.append([a])
+            else:
+                joined.append(a)
+                apart.append(joined)
+            clusters = apart
+        for obs, key in derived_obs:
+            for cluster in clusters:
+                for a in cluster:
+                    if _one_signal(log, a, obs):
+                        union(a.id, key)
+                        break
 
-        components: Dict[str, List[str]] = {}
-        for r in rows:
-            components.setdefault(find(r.id), []).append(r.id)
-        return tuple(frozenset(ids) for ids in components.values() if len(ids) > 1)
+        groups: Dict[Any, List[str]] = {}
+        for key, ids in nodes.items():
+            groups.setdefault(find(key), []).extend(ids)
+        return tuple(frozenset(ids) for ids in groups.values() if len(ids) > 1)
 
 
 def _one_signal(log: Log, a: Any, b: Any) -> bool:
@@ -589,9 +631,18 @@ def _one_signal(log: Log, a: Any, b: Any) -> bool:
     # neither row. With `OMR_OWNER_FROM_STAVES` the closures are thousands of
     # rows and nearly all shared, and building the whole intersection set was
     # 75 s of a 190 s ADJUDICATE on three Brahms pages.
+    # ROADMAP 2.770, SPEED ONLY: what two rows rest on DIRECTLY is inside both closures, so a direct row in common is
+    # already the answer (a row never rests on itself, so it is neither of the two) -- and so is "one rests on the
+    # other, and that other rests on something". Only a pair these cannot answer has its two ancestries spelled out.
+    da, db = log.direct(a), log.direct(b)
+    if da and db and (a.id in db or b.id in da or not da.isdisjoint(db)):
+        return True
     ca, cb = log.closure(a.id), log.closure(b.id)
     if len(ca) > len(cb):
         ca, cb = cb, ca
+    # ROADMAP 2.770, SPEED ONLY: no shared id at all is answered in C.
+    if ca.isdisjoint(cb):
+        return False
     ia, ib = a.id, b.id
     for s in ca:
         if s != ia and s != ib and s in cb:
@@ -1322,9 +1373,9 @@ def subjects_for(log: Log, spec: DecisionSpec) -> Tuple[Subject, ...]:
     # naming the family that puts it in this decision's domain.
     classes = tuple(c.lower() for c in spec.subjects_classed)
     out = {}
-    for row in log.all_rows():
-        if getattr(row, "quantity", None) not in wanted:
-            continue
+    # ROADMAP 2.770, SPEED ONLY: the rows of the wanted quantities are taken from the log's per-quantity index, not by
+    # walking every row of the document once per decision. The answer is sorted below, so the order found in is not kept.
+    for row in log.rows_of(wanted):
         if classes:
             v = getattr(row, "value", None)
             # ⚠️ AN ABSTENTION HAS NO VALUE AND THEREFORE NO CLASS, so it

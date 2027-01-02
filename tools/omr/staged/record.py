@@ -115,12 +115,16 @@ class Subject:
         return Subject(parent_kind, **kw)
 
     def ancestors(self) -> tuple["Subject", ...]:
-        out: list[Subject] = []
-        node = self.parent()
-        while node is not None:
-            out.append(node)
-            node = node.parent()
-        return tuple(out)
+        # ROADMAP 2.770, SPEED ONLY: a frozen address has one line of ancestors; kept on the instance, like its key.
+        kept = self.__dict__.get("_ancestors")
+        if kept is None:
+            out: list[Subject] = []
+            node = self.parent()
+            while node is not None:
+                out.append(node)
+                node = node.parent()
+            kept = self.__dict__["_ancestors"] = tuple(out)
+        return kept
 
     def contains(self, other: "Subject") -> bool:
         """True if `other` is this subject or lies underneath it."""
@@ -142,10 +146,15 @@ class Subject:
     # ── serialisation ───────────────────────────────────────────────────────
 
     def to_key(self) -> str:
-        parts = [self.kind.value] + [
-            str(getattr(self, n)) for n in _KIND_FIELDS[:_KIND_DEPTH[self.kind]]
-        ]
-        return "/".join(parts)
+        # ROADMAP 2.770, SPEED ONLY: a frozen address spells one key; it is kept on the instance (not a field, so
+        # equality, order, hash and repr do not see it).
+        key = self.__dict__.get("_key")
+        if key is None:
+            parts = [self.kind.value] + [
+                str(getattr(self, n)) for n in _KIND_FIELDS[:_KIND_DEPTH[self.kind]]
+            ]
+            key = self.__dict__["_key"] = "/".join(parts)
+        return key
 
     @staticmethod
     def from_key(key: str) -> "Subject":
@@ -295,7 +304,13 @@ class _Vocab:
 
     @classmethod
     def check(cls, value: str, what: str) -> str:
-        if value not in cls.all():
+        # ROADMAP 2.770, SPEED ONLY: the vocabulary was rebuilt from the class body for every row filed. It is kept
+        # per class, and rebuilt before anything is refused.
+        known = cls.__dict__.get("_known")
+        if known is None or value not in known:
+            known = cls.all()
+            setattr(cls, "_known", known)
+        if value not in known:
             raise ValueError(
                 f"{value!r} is not a known {what}. "
                 f"Add it to {cls.__name__} deliberately -- an open vocabulary "
@@ -4048,6 +4063,9 @@ RECORD_FORMAT = 2
 #: out first. Speed only.
 CLOSURE_MEMO_MAX_IDS = 60_000_000
 
+#: ROADMAP 2.770: the direct-rows memo (`Log.direct`) holds at most this many ids in all, then starts again. Speed only.
+DIRECT_MEMO_MAX_IDS = 5_000_000
+
 
 class AlreadyAdjudicated(RuntimeError):
     """A second verdict on one (subject, quantity) without `revises=`.
@@ -4102,10 +4120,10 @@ class Log:
     """
 
     __slots__ = ("_obs", "_abs", "_vrd", "_by_subject", "_n", "_frozen",
-                 "_quantity_version", "_desc_index_cache", "_desc_result_cache",
+                 "_quantity_version", "_desc_index_cache", "_desc_result_cache", "_rows_cache",
                  "_desc_index_builds", "_desc_result_builds", "_desc_result_hits",
                  "_closure_cache", "_qic_cache", "_subjects_cache", "_desc_prefix_cache",
-                 "_subject_keys", "_closure_memo_ids")
+                 "_subject_keys", "_closure_memo_ids", "_direct_cache", "_direct_memo_ids")
 
     def __init__(self) -> None:
         self._obs: dict[str, Observation] = {}
@@ -4141,6 +4159,10 @@ class Log:
         self._quantity_version: dict[str, int] = {}
         self._desc_index_cache: dict[str, tuple[int, dict[str, tuple["Subject", list[str]]]]] = {}
         self._desc_result_cache: dict[tuple[str, str], tuple[int, tuple[str, ...]]] = {}
+        #: ROADMAP 2.770: `rows` of a wider scope, by (quantity, subject key, scope), with the quantity's count at build.
+        self._rows_cache: dict[tuple, tuple] = {}
+        self._direct_cache: dict[str, frozenset] = {}     # ROADMAP 2.770: `direct`, by row id (a row never changes)
+        self._direct_memo_ids = 0
         # exposed for tests / the roadmap-1.2 profile, never read by a
         # decision: how many times the expensive paths actually ran.
         self._desc_index_builds: dict[str, int] = {}
@@ -4402,18 +4424,45 @@ class Log:
 
     def rows(self, quantity: str, subject: Subject, *,
              scope: Scope = Scope.EXACT) -> tuple[Observation, ...]:
-        return tuple(self._obs[i] for i in self._ids(quantity, subject, scope)
-                     if i in self._obs)
+        store = self._obs
+        if scope is Scope.EXACT:      # ROADMAP 2.770, SPEED ONLY: the common query, without a generator over another
+            ids = self._by_subject.get((quantity, subject.to_key()))
+            if ids is None:
+                return ()
+            return tuple([store[i] for i in ids if i in store])
+        # ROADMAP 2.770, SPEED ONLY: a wider query is kept until the next row of this quantity is filed (`_index` bumps
+        # the count); a decision on every head of a cell asks for the whole cell's rows each time.
+        version = self._quantity_version.get(quantity, 0)
+        key = (quantity, subject.to_key(), scope)
+        kept = self._rows_cache.get(key)
+        if kept is None or kept[0] != version:
+            kept = self._rows_cache[key] = (
+                version, tuple([store[i] for i in self._ids(quantity, subject, scope) if i in store]))
+        else:
+            self._desc_result_hits += 1      # a repeated query answered without walking the subjects again
+        return kept[1]
 
     def refusals(self, quantity: str, subject: Subject, *,
                  scope: Scope = Scope.EXACT) -> tuple[Abstention, ...]:
-        return tuple(self._abs[i] for i in self._ids(quantity, subject, scope)
-                     if i in self._abs)
+        store = self._abs
+        if scope is Scope.EXACT:      # ROADMAP 2.770, SPEED ONLY: the common query, without a generator over another
+            ids = self._by_subject.get((quantity, subject.to_key()))
+            if ids is None:
+                return ()
+        else:
+            ids = self._ids(quantity, subject, scope)
+        return tuple([store[i] for i in ids if i in store])
 
     def verdicts(self, quantity: str, subject: Subject, *,
                  scope: Scope = Scope.EXACT) -> tuple[Verdict, ...]:
-        return tuple(self._vrd[i] for i in self._ids(quantity, subject, scope)
-                     if i in self._vrd)
+        store = self._vrd
+        if scope is Scope.EXACT:      # ROADMAP 2.770, SPEED ONLY: the common query, without a generator over another
+            ids = self._by_subject.get((quantity, subject.to_key()))
+            if ids is None:
+                return ()
+        else:
+            ids = self._ids(quantity, subject, scope)
+        return tuple([store[i] for i in ids if i in store])
 
     def verdict(self, quantity: str, subject: Subject) -> Verdict | None:
         """The CURRENT verdict: the last one not superseded by a later one.
@@ -4449,6 +4498,14 @@ class Log:
         must go through `verdict()`.
         """
         return tuple(self._vrd.values())
+
+    def rows_of(self, quantities: Sequence[str]) -> Iterator[Row]:
+        """Every row (reading, refusal or verdict) of the named quantities, grouped by quantity and subject -- NOT in
+        the order filed (ROADMAP 2.770: `all_rows` filtered by quantity, without the walk over every other row)."""
+        for q in dict.fromkeys(quantities):
+            for _sub, ids in self._descendants_index(q).values():
+                for i in ids:
+                    yield self.row(i)
 
     def all_rows(self) -> tuple[Row, ...]:
         return tuple(self._obs.values()) + tuple(self._abs.values()) + \
@@ -4531,6 +4588,18 @@ class Log:
             self._closure_memo_ids -= len(old_set)
         return result
 
+    def direct(self, row: Row) -> frozenset:
+        """ROADMAP 2.770, SPEED ONLY: `_edges(row)` as a set, made once per row."""
+        kept = self._direct_cache.get(row.id)
+        if kept is None:
+            kept = frozenset(self._edges(row))
+            if self._direct_memo_ids > DIRECT_MEMO_MAX_IDS:
+                self._direct_cache.clear()
+                self._direct_memo_ids = 0
+            self._direct_cache[row.id] = kept
+            self._direct_memo_ids += len(kept)
+        return kept
+
     def closure_of_many(self, row_ids: Sequence[str]) -> set:
         """ROADMAP 2.249: the union of `closure(r)` for every `r` in `row_ids`, as a new set -- one walk that takes each
         memoised closure it meets whole, rather than one memo lookup and one set union per id (a `LazyBasis` is spelled
@@ -4582,6 +4651,9 @@ class Log:
         self._closure_memo_ids = 0
         if quantities:
             self._qic_cache.clear()
+            self._direct_cache.clear()      # ROADMAP 2.770: both are pure functions of the log, rebuilt on the next ask
+            self._direct_memo_ids = 0
+            self._rows_cache.clear()
         return n
 
     def quantities_in_closure(self, row_id: str) -> frozenset[str]:

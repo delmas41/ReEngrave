@@ -27,6 +27,7 @@ from . import adjudicate, evaluate, gather, groups
 # rules (each gated by its own flag) end up firing.
 from . import infer
 from . import run_meter
+from .run_meter import fewer_collections
 from .record import Kind, Log, Outcome, Q, Subject, Verdict
 
 
@@ -171,6 +172,7 @@ def _stage_allowed(through: str, stage: str) -> bool:
     return STAGES.index(stage) <= STAGES.index(through)
 
 
+@fewer_collections()
 def decide(log, *, progress: bool = False, after_adjudicate=None,
            through: str = "infer") -> dict:
     """THE ONE DECIDING SEQUENCE: ADJUDICATE → GROUPS → EVALUATE → INFER →

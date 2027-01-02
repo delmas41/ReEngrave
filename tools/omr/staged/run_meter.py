@@ -13,6 +13,7 @@ flushed) and was killed with no record and no way to tell "more work" from "same
 from __future__ import annotations
 
 import contextlib
+import gc
 import resource
 import sys
 import time
@@ -135,3 +136,18 @@ def finish() -> Dict[str, Any]:
 
 def last() -> Optional[Dict[str, Any]]:
     return _LAST
+
+
+@contextlib.contextmanager
+def fewer_collections():
+    """ROADMAP 2.770, SPEED ONLY: look for garbage cycles less often while deciding. The record is millions of live
+    objects, and Python re-walked all of them again and again (9 of 69 s on Litolff p4-5, 7 of them in 21 full passes).
+    A collection frees only what nothing can reach, so how often it runs cannot change an answer. The thresholds found
+    are put back; a collector that was switched off stays off."""
+    was = gc.get_threshold()
+    if was[0]:
+        gc.set_threshold(max(was[0], 50_000), max(was[1], 20), max(was[2], 100))
+    try:
+        yield
+    finally:
+        gc.set_threshold(*was)
