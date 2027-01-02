@@ -1337,7 +1337,7 @@ def gap_owner(spelling: Optional[str], voices_below_differ: bool, below_top_come
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.757: one piece of printed ink is one letter (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF)
+# ROADMAP 2.757: one piece of printed ink is one letter (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default ON 2027-01-02)
 # ─────────────────────────────────────────────────────────────────────────────
 
 LETTER_INK_SWITCH = "OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK"
@@ -1356,10 +1356,10 @@ MODEL_JOIN_SPACES = 0.5
 
 
 def letter_ink_enabled() -> bool:
-    """`OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK` (ROADMAP 2.757), default OFF: each letter of a dynamic is counted from its own ink. NEVER where the
+    """`OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK` (ROADMAP 2.757), ON by default since 2027-01-02 (Sean's standing rule of 2026-12-31; 0, false, no or off turn it OFF): each letter of a dynamic is counted from its own ink. NEVER where the
     count would change a bar's answer while a letter of that bar runs into writing nobody read (round 2, `adjudicators.text`). Also (r2, `one_letter_boxed_twice`, no score model needed): two boxes over the same ink, that ink no wider than one letter, are ONE letter."""
     import os
-    return os.environ.get(LETTER_INK_SWITCH, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(LETTER_INK_SWITCH, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _leftover(q: np.ndarray, model: np.ndarray) -> Tuple[float, float]:
@@ -1621,7 +1621,7 @@ def one_letter_boxed_twice(ink: np.ndarray, letters: Sequence[Dict[str, Any]], s
 
 def file_letter_ink(log: Any, page: int, ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], models: Dict[str, np.ndarray],
                     copies: Dict[str, int]) -> int:
-    """ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF), STAGED GATHER after the page loop: one `Q.DYNAMIC_LETTER_INK`
+    """ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default ON 2027-01-02), STAGED GATHER after the page loop: one `Q.DYNAMIC_LETTER_INK`
     row per f or p letter box of the page -- the ink box of the printed mark it stands on and which of that mark's one, two or three letters it is
     (`letters_ink`) -- or an abstention with its `why` where the score's models cannot tell. Decides nothing. Returns the number told."""
     from . import record as R

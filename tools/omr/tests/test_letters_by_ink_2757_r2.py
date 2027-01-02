@@ -23,7 +23,7 @@ def _bar(name, monkeypatch, on, word=None):
     if on:
         monkeypatch.setenv(DM.LETTER_INK_SWITCH, "1")
     else:
-        monkeypatch.delenv(DM.LETTER_INK_SWITCH, raising=False)
+        monkeypatch.setenv(DM.LETTER_INK_SWITCH, "0")
     case, log = FX[name], Log()
     for r in case["rows"]:
         if r["quantity"] == Q.DYNAMIC_LETTER_INK and not on:

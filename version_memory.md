@@ -10,6 +10,12 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2027-01-02 -- Landing 0102b: a dynamic's letters counted by their ink (2.757, ON)
+
+STAGED. `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK` default ON (0/false/no/off turns it off). One real read of Brahms p18-19, page 19 against the
+kept read: broken 0; one dynamic changes, Contrabassoon 364 `più ff` -> `più f` (Sean's answer). Open: second violin 364 `più` not read on the page;
+17 same-ink pairs inside a wider mark still counted by boxes. Work files `library/_manager-reads-0102/landing-a/l2757/`.
+
 ## 2027-01-02 -- Landing 0102a: deciding faster (2.770), the bar's rest with no meter (2.773, ON), Probe EO (2.772)
 
 STAGED. 2.770 is speed only (no switch): on the merged tree Litolff p0-3, Brahms p18-19 and p3-5 re-decide byte-identical to main (file and

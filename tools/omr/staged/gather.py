@@ -17157,7 +17157,7 @@ def gather_letter_mold_fills(log: Log, state: Any, *, progress: bool = False) ->
 
 
 def gather_letter_ink(log: Log, state: Any, *, progress: bool = False) -> int:
-    """ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF), AFTER the page loop: how many letters each dynamic's ink
+    """ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default ON 2027-01-02), AFTER the page loop: how many letters each dynamic's ink
     holds, by comparing it with this score's own f, ff, sf ... p, pp from the letter copier's clean copies (`dynamic_mark.file_letter_ink`). Needs
     the copier's looks (`OMR_LETTER_MOLDS_FILL`, ON): without them nothing is filed. PATH: STAGED GATHER, rows + the pages' looks."""
     from . import dynamic_mark as DM

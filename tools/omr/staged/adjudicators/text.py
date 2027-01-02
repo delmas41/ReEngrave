@@ -245,7 +245,7 @@ def same_ink_letters(a_box: Sequence[float], a_letter: Optional[str],
 
 
 def _ink_of_letters(ev: Evidence, rows: Sequence[Any], system: Subject) -> Dict[str, Tuple[Any, ...]]:
-    """ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF): letter row id -> the printed letter it stands on (GATHER
+    """ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default ON 2027-01-02): letter row id -> the printed letter it stands on (GATHER
     `Q.DYNAMIC_LETTER_INK`: the mark's ink and which of its one, two or three letters, told by the score's own letter models). Two rows with the same value are ONE printed letter, however many
     boxes sit on it. A row the ink could not tell has no entry and is judged by the box rules as before. `{}` with the switch off
     (GATHER then files no such row)."""

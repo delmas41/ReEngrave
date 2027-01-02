@@ -1218,7 +1218,7 @@ def _give_back(reads: Sequence[Dict[str, Any]], letters: Sequence[Dict[str, Any]
     (the `ù` of `più` and the `f` read as one `mf`) gives the word the letter that stands inside it and is what is left. NEVER a dynamic standing wholly
     outside the word (`p cresc.`). The letter boxes go by their own centre against the word's right edge (boxes only say where each letter is).
 
-    ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF; `letters[*]["ink"]` = the box of the printed piece the letter box
+    ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default ON 2027-01-02; `letters[*]["ink"]` = the box of the printed piece the letter box
     stands on): the division is by INK -- a piece standing mostly inside the word is the word's, with every box on it; a piece standing mostly
     outside is the dynamic's. NEVER divided where the two share one piece, or a letter's ink could not be told: the dynamic then stands as read."""
     from . import dynamic_mark as _dmk

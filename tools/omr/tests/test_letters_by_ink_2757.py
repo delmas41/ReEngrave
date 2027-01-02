@@ -1,4 +1,4 @@
-"""ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF): one printed letter is counted once, and whether a mark holds one
+"""ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default ON 2027-01-02): one printed letter is counted once, and whether a mark holds one
 f or two is told by comparing its ink with the score's own f, ff, sf, p, pp (Sean 2026-12-31). Every case is the real ink of a printed mark and the
 real letter boxes on it (`fixtures/letters_2757.npz`: cleaned page ink of both publishers, the models as means of the copier's clean copies)."""
 import json
@@ -150,9 +150,9 @@ def test_a_word_and_a_dynamic_are_divided_by_their_ink(monkeypatch):
     assert [r.get("spelling") for r in got if r["kind"] == "dynamic"] == ["mf"]                  # the control: no ink told, nothing is divided
 
 
-@pytest.mark.parametrize("raw,on", [("", False), ("0", False), ("off", False), ("maybe", False), ("1", True), ("true", True), ("on", True)])
-def test_the_switch_is_off_unless_turned_on(monkeypatch, raw, on):
+@pytest.mark.parametrize("raw,on", [("", True), ("0", False), ("off", False), ("false", False), ("no", False), ("1", True), ("true", True), ("on", True)])
+def test_the_switch_is_on_unless_an_off_word(monkeypatch, raw, on):
     monkeypatch.setenv(DM.LETTER_INK_SWITCH, raw)
     assert DM.letter_ink_enabled() is on
     monkeypatch.delenv(DM.LETTER_INK_SWITCH)
-    assert DM.letter_ink_enabled() is False
+    assert DM.letter_ink_enabled() is True

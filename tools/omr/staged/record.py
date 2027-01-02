@@ -544,7 +544,7 @@ class Q(_Vocab):
     #: row it is (`page_read_row`), the bar above it belongs to by where it is printed (`owner`), its ink box. Decides nothing; it is the
     #: domain of `adjudicate_dynamic_gap_owner`.
     #: ROADMAP 2.757: per f or p letter box, the ink box of the printed mark it stands on and (`slot_x_page_px`) which of that mark's letters it is,
-    #: told by comparing the mark's ink with the score's own f, ff, sf, p, pp (switch OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK, default OFF)
+    #: told by comparing the mark's ink with the score's own f, ff, sf, p, pp (switch OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK, default ON 2027-01-02)
     DYNAMIC_LETTER_INK = "dynamic_letter_ink"
     DYNAMIC_IN_A_GAP = "dynamic_in_a_gap"
     #: ROADMAP 2.694: which gap dynamics over this bar are its TOP VOICE's (Sean 2026-12-26 "it belongs to the top voice of the measure
