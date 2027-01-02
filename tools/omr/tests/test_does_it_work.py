@@ -160,3 +160,11 @@ def test_a_read_that_had_the_reader_is_not_stale():
     assert D.newer_gather_switches([{f: "OFF"}], {f: ["a"]}, _kept({f: "OFF"}), ["lit03"]) == {}   # still off today
     assert D.newer_gather_switches([{f: "ON"}], {}, _kept({}), ["lit03"]) == {}                    # not a GATHER switch
     assert D.stale_lines({}, _kept({})) == [] and D.verdict(dict(_out(), stale=[])) == "CLEAN"
+
+
+def test_a_redecided_arm_has_no_provenance_and_is_not_a_page_read(tmp_path):
+    p = tmp_path / "x.on.rec.json"
+    p.write_text('{"record": {}}')
+    assert D._provenance(p, required=False) is None
+    with pytest.raises(SystemExit):
+        D._provenance(p)

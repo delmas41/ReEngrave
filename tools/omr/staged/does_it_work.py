@@ -435,13 +435,16 @@ def resolve_keep(arg: Optional[str]) -> pathlib.Path:
     return KEEP_ROOT / cur.read_text().strip()
 
 
-def _provenance(path: pathlib.Path) -> dict:
-    """The record's `provenance` block, read from the end of a large file without loading it."""
+def _provenance(path: pathlib.Path, required: bool = True) -> Optional[dict]:
+    """The record's `provenance` block, read from the end of a large file without loading it. None where it has none and it is not
+    required: such a record is a re-decide of saved rows, not a page read."""
     with open(path, "rb") as fh:
         fh.seek(max(0, path.stat().st_size - 400_000))
         tail = fh.read().decode("utf-8", "replace")
     i = tail.rfind('"provenance":')
     if i < 0:
+        if not required:
+            return None
         raise SystemExit("%s carries no provenance" % path)
     return json.JSONDecoder().raw_decode(tail[i + len('"provenance":'):].lstrip())[0]
 
@@ -533,7 +536,11 @@ def refresh(read_dir: pathlib.Path, keep_arg: Optional[str], say=print) -> pathl
         on_rec_path = read_dir / (n + ".on.rec.json")
         if not ((read_dir / (n + ".on.done")).exists() and on_rec_path.exists()):
             continue
-        on_env = _provenance(on_rec_path)["settings"]["env_overrides"]
+        on_prov = _provenance(on_rec_path, required=False)
+        if on_prov is None:
+            say("  %s.on is a re-decide, not a page read: no rows taken from it" % n)
+            continue
+        on_env = on_prov["settings"]["env_overrides"]
         flags = [f for f in OVERLAYS if _on(on_env.get(f), on_now.get(f, False)) != on_now.get(f, False)]
         if not flags:
             continue
@@ -546,7 +553,7 @@ def refresh(read_dir: pathlib.Path, keep_arg: Optional[str], say=print) -> pathl
             name = "%s.%s.json.gz" % (f, n)
             with gzip.open(keep / "overlays" / name, "wt") as fh:
                 json.dump(ov, fh)
-            man["overlays"][name] = dict(flag=f, slice=n, commit=_provenance(on_rec_path)["commit"], date=man["slices"][n]["date"],
+            man["overlays"][name] = dict(flag=f, slice=n, commit=on_prov["commit"], date=man["slices"][n]["date"],
                                          subjects=len(ov["subjects"]))
             say("  overlay %s: %d marks" % (f, len(ov["subjects"])))
         del a, b
