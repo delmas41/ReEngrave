@@ -50,8 +50,8 @@ def pieces_enabled() -> bool:
 
 
 def tip_enabled() -> bool:
-    """`OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER` (ROADMAP 2.728 rule A), default OFF (allow-list)."""
-    return os.environ.get(ENV_TIP, "").strip().lower() in _ON
+    """`OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER` (ROADMAP 2.728 rule A), ON by default since 2027-01-01 (Sean's standing rule); 0/false/no/off turns it off."""
+    return os.environ.get(ENV_TIP, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def one_end_enabled() -> bool:

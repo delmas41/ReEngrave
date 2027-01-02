@@ -15373,3 +15373,40 @@ a held-chord tie now both reach the written box (else the tie from bar 44 turned
 **Not checked.** No page read or gather; the other four plates of pages 13, 0, 4 that 2.752 moves without a judged answer; main has since turned 2.734/2.744 and
 2.751 ON and added 2.759's held-ink guard, none of it in this measurement (merging main conflicts in `chord_tie_pair.py` and `docs/flags-2026-09.md`, both
 adjacent insertions). The lower curve is still read by no curve reader (GATHER): where no chord rule applies it stays silent.
+
+## ONE PAGE READ FOR THE 01-01 SHARED LANDING (2.757, 2.728 rule A, 2.759, 2.761, 2.762)
+
+STAGED, all five stages, exported. Tree `e1120996f`; files in `library/_manager-reads-0101/landing/`. Nine slices, the 14 answered pages (Brahms
+1, 4, 5, 8, 14, 19, 25; Litolff 1, 2, 3, 5, 7, 8, 9). Each slice gathered ONCE (unset). The ON file was re-decided from that saved gather
+(`redecide.py`); 2.757 is the only one of the six switches that acts in GATHER (`gather_letter_ink`), and its rows were filed from state the
+gather kept. Control (lit45, which also had a real ON gather): the re-decided file is BYTE-IDENTICAL to the gathered one (its 2.757 rows copied
+from the gathered run, so the filing itself is not covered by the control).
+
+The six ON: `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, `OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`,
+`OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD`, `OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`, `OMR_SIGN_FROM_ANOTHER_PART`,
+`OMR_SIGN_LEG_IS_NOT_THE_CHORDS_STEM`. The read predates main's 2.752, 2.763 and 2.762 round 2 (all landed ON while it ran).
+
+### ON against unset, in his answered bars
+
+- Right: 5 slurs (Litolff; one of them an invented slur gone), 4 curves drawn blue with the kind open now right.
+- Lost: 4 dynamic items, all Brahms p19 bar 364, **2.757** (replayed with that one switch removed: 0 lost): Contrabassoon `più f` is written as
+  `p` (plain) plus `f` (plain); Violin the same (in a bar already marked). Unset writes neither letter.
+- Wrong items that lost their blue (drawn black now, 2.761 by elimination): Brahms p14 Violin bar 277 (B5, his Bb5), Viola bar 273 (notes where
+  he has a rest), Horn bar 274 (the tie missing); Brahms p5 Horn bar 84 (an extra C4); Litolff p2 Flutes bar 53 (the tie missing).
+- Three right slurs plain -> blue: Brahms p4 Bassoon bar 71, p14 Bassoon bar 273, Litolff p3 Cello bar 90.
+- Marks: red Brahms 404 -> 404, Litolff 344 -> 347 (one unread curve on Litolff p9, Flute bars 118-119 of the file, beside a tie that is kept);
+  blue Brahms 721 -> 557 (blue notes 384 -> 221), Litolff 902 -> 809 (557 -> 465).
+- 2.762 (verdicts on the answered pages): same-pitch partners 734, octave-only 509; 10 of them stood on a note with a "which sign" doubt (9
+  same, 1 octave); 5 went black, all same-pitch, none wrong in his bars. The one octave case stayed blue.
+
+### Unset tonight against unset of the 12-31 read (what main's default-ON switches moved)
+
+Brahms: pitch wrong->right 21, not written->right 8; values +9; ties +9; slurs +11; staccato +9; words +8, one wrong word now gone; dynamics +1;
+rests +2; extra notes removed 9, one added (p14 Viola bar 276, an extra F#4, blue: 2.751, known). Litolff: pitch wrong->right 17, not
+written->right 3; values +3; ties +6; slurs +5; tremolo slashes +2; extra notes removed 4.
+Lost: **Litolff p2 Flutes bars 49-51**, the blue curve on the F (his bar: tied) is now a red unread curve: `OMR_ARC_BOUND_FIRST_THEN_NAMED`
+(replayed with that one switch off: last night's curve is back). Sean: leave it on while 2.769 fixes it.
+Four wrong bar rests lost their red mark and are still scored wrong (Brahms p25 Horn 482, p4 Horn 78; Litolff p8 Timpani 247, p9 Flute 283).
+Red Brahms 420 -> 404, Litolff 345 -> 344; blue Brahms 643 -> 721, Litolff 793 -> 902.
+
+**Turned on 2027-01-01** (standing rule): 2.728 rule A, 2.759, 2.761. **Left off:** 2.757. 2.762 (both switches) was turned on by its own landing.

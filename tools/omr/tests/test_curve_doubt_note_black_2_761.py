@@ -59,7 +59,7 @@ class _Switch(unittest.TestCase):
 
 
 class SwitchOff(_Switch):
-    value = None
+    value = "0"      # ON by default since 2027-01-01; 0 gives the old marking
 
     def test_every_case_is_marked_exactly_as_the_file_had_it(self):
         for name, case in CASES.items():

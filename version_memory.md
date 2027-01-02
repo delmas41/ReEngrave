@@ -10,6 +10,13 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2027-01-01 -- Landing 0101 page read filed; three more switches ON
+
+STAGED. Default ON, turned off by 0/false/no/off: 2.728 rule A (`OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`), 2.759
+(`OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD`), 2.761 (`OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`). 2.757 stays off (4 dynamics lost, Brahms p19
+bar 364). The tie-order switch's one lost tie (Litolff p2 Flutes 49) is 2.769's. Test files naming the three defaults re-run, `staged.check` 254;
+no second fast tier.
+
 ## 2027-01-01 -- 2.762 landed, both switches ON, "before 1900" by the year composed
 
 STAGED. Default ON, each turned off by 0/false/no/off: `OMR_SIGN_FROM_ANOTHER_PART` and `OMR_SIGN_LEG_IS_NOT_THE_CHORDS_STEM`

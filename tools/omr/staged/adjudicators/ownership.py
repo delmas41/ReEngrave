@@ -8660,7 +8660,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             _file_refused_binding(ev, entry, b, why, dt, sp, home)
     from .. import arc_with_its_neighbours as _AWN
     from .. import chord_tie_pair as _CTP
-    held = _CTP.HeldInk(ev, page, out, items)          # ROADMAP 2.759 (`OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD`, default OFF): every later curve rule runs through it
+    held = _CTP.HeldInk(ev, page, out, items)          # ROADMAP 2.759 (`OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD`, default ON 2027-01-01): every later curve rule runs through it
     if _AWN.whose_notes_enabled():
         held.run(_arcs_to_the_staff_of_their_notes, ev, page, out, items, peers, twin_ctx if twin_on else None, used, len(no_ink))          # ROADMAP 2.726 rule one (default ON 2026-12-31 (Sean))
     if twin_on:
