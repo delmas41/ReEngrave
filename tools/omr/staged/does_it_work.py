@@ -763,6 +763,7 @@ def render(out: Dict[str, Any]) -> List[str]:
     L = list(out.get("stale") or [])
     L += ["does it work?  base: %s  |  changed: %s" % (out["base_label"], out["changed_label"]),
          "kept gather: %s" % out["keep"]]
+    L.extend(out.get("meter_lines") or ())          # ROADMAP 2.773: first, per scored page, whether the read HAD a meter
     L.extend(out["notes"])
     for plate, p in out["plates"].items():
         L.append("")
@@ -944,6 +945,8 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
     plates: Dict[str, dict] = {}
     failed, moved, differ, nslices = [], 0, 0, 0
     overlay_used: Dict[str, Set[str]] = {}
+    meters: List[str] = []
+    no_meter = dict(off=0, on=0)
     for n, plate, pg in todo:
         bid, cid = n + ".base", n + ".changed"
         bad = [i for i in (bid, cid) if i in spec_by and not results[i]["ok"]]
@@ -972,6 +975,9 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
                 failed.append("%s page %d: not held by both files, not checked" % (plate, page))
                 continue
             p["pages"].append(page)
+            meters.extend("%s %s" % (SHORT[plate], line) for line in BT.meter_lines(dict(meter=res["meter"])))
+            for arm in no_meter:
+                no_meter[arm] += res["no_meter_bar_rests_wrong"][arm]
             moved += sum(1 for r in res["rows"] if item_moved(r))
             for k, v in judge_rows(res["rows"]).items():
                 p[k].extend(v)
@@ -1053,6 +1059,8 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
     stale = newer_gather_switches([states] + ([bstates] if bstates else []), gswitch, man, [n for n, _p, _g in todo])
     out = dict(
         stale=stale_lines(stale, man, accept_stale), accept_stale=accept_stale,
+        meter_lines=meters + (["bar rests of his on bars with no meter, written as a plain whole rest (NOT JUDGED, not a reading fault): base %d -> changed %d"
+                               % (no_meter["off"], no_meter["on"])] if any(no_meter.values()) else []),
         keep=str(keep), mode=mode,
         base_label=("main %s, its defaults" % commit[:9] if commit else "the files the kept read wrote"),
         skipped=sorted(skipped),

@@ -110,3 +110,44 @@ do not touch A. H is 2.721's `rest_dot`. 2.600 / 2.627 (the other player's whole
 
 Litolff p5, p7, p8, p9 and Brahms p8, p14, p19, p25 read WITH a meter by today's code (no read exists); the file opened in Sibelius; why two read rests are not in the file at Brahms p4 Timpani 77 and why
 p25 Bassoon 485's last rest is missing (unread, outside the 742); the 66 right rests in bars with another error; the 74 extra notes one by one.
+
+## 2.773 -- the bar's rest written with no meter (built OFF, 2027-01-01)
+
+**Cause.** A lone whole rest is sized to its bar only where a `<time>` is in force (`export._lone_whole_rest_is_the_bar` returns None without one;
+EVALUATE `size_measure_rest` returns nothing without a decided `Q.METER`), so EXPORT wrote the rest glyph's 4.0 quarters as an ordinary whole rest.
+**Process lesson.** It was known on 12-29 and came back as a finding because the score did not say, per page, whether a meter was in force.
+
+**Rule (ours).** A whole rest standing alone in its player's line for the bar is the bar's rest, and is written as the bar's rest, whether or not the
+time signature is known. The length is the one the system's other bars name (`Q.METER` verdict detail `length`, reason
+`bars_name_a_length_without_a_form`, no dissenting bar). Where a bar dissents, the majority length is written blue with the candidates; where no
+length is named, 4 quarters blue (no such case in the saved reads). NEVER where a `<time>` is in force, never beside another event of the same line,
+never dotted, never a `<time>` written.
+
+**Switch** `OMR_BAR_REST_WRITTEN_WITH_NO_METER` (OFF). `export._bar_rest_without_a_meter`, called by `_part_xml` and `lilypond._collect_bars`.
+
+**Measured** (saved 01-01 reads, re-decided, 14 answered pages, `bar_truth compare`, switch ON against unset; no gather, no page read):
+
+- Rests right: Litolff 786/1286 = 61.1% -> 1225/1286 = 95.3%; Brahms 1591/1912 = 83.2% -> 1872/1912 = 97.9%.
+- Wrong -> right: Litolff 439 (p5 67, p7 193, p8 107, p9 72), Brahms 281 (p4 72, p5 40, p14 58, p19 41, p25 70): exactly cause A. Broken: 0.
+- Red: Brahms 548 -> 548, Litolff 1395 -> 1395. Blue: Brahms 1046 -> 1046, Litolff 1080 -> 1126: 46 rests on Litolff p6 system 0 (not a scored
+  page), where one bar of 15 reads 1 quarter.
+- Non-rest differences in the nine exported files: only the `<offset>` of red words standing in a re-sized bar.
+- Metered pages (Brahms p1, Litolff p1-p3): files identical in both arms.
+
+**Reach in a real run from page one is close to nothing** (a movement read holds the meter). What this fixes is a slice or page read without it.
+
+**LilyPond.** The rest prints as `r2.`, the same as with a known meter (not a centred `R`). A file with no meter has no `\time`, so LilyPond ran
+4/4 barlines; on Brahms p25's slice that is 339 failed bar checks OFF and 408 with the rest fix alone (barlines drawn in the wrong places). With the
+switch on the writer now also sets the bar's timing (`\set Timing.measureLength`, nothing printed, no signature written): 25 failed checks
+(hand-edited file; one page looked at). The common-time `C` LilyPond draws at the start of such a file is its own default, ON or OFF, not changed.
+
+**Part 2.** `bar_truth score` / `compare`, `lane_report`'s bar-truth block and `does_it_work` print first, per scored page, `meter: known from page N
+(x/y)` or `NO METER -- bar rests and bar sums are not judged fairly on this page`; his bar rests written as a plain whole rest on such a bar are
+counted apart from `rest wrong` in `score`. The rule for reading an answered page is in `docs/measuring.md`.
+
+**Checks (2027-01-01).** `does_it_work --pages litolff:5,brahms:25`: unset, both exported files byte for byte main's; with the switch on, 67 and 70
+bar rests came right, 0 broke, red and blue unchanged (kept read is older than today's GATHER readers, so its last line says STALE READ). Rest,
+meter, export, flag, registry and bar-truth tests: unset pass (one flags-table wording failure found and fixed); ON, one test fails by design
+(`test_staged_whole_rest_bar_2_98::test_no_meter_in_force_stays_as_it_was` pins the old output and must change when the switch is turned on).
+`staged.check`: 254 open on main, branch unset and branch ON alike. Not checked: a fresh page read, the fast tier, Litolff p1-p4 / Brahms p1-p8
+through `does_it_work`.

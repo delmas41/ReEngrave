@@ -150,6 +150,10 @@ class TheWrittenFiles(unittest.TestCase):
             ly, _rep = LY.to_lilypond(_meterless_page())
         self.assertIn("r2.", ly)
         self.assertNotIn("\\time", ly)
+        # the barlines fall where the bars end: timing only, nothing printed
+        self.assertIn("\\set Timing.measureLength = #(ly:make-moment 6/8)", ly)
+        with _on(False):
+            self.assertNotIn("measureLength", LY.to_lilypond(_meterless_page())[0])
 
     def test_off_is_the_old_plain_whole_rest(self):
         """The control that must fail where the switch is off."""
