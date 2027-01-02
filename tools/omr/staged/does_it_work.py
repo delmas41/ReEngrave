@@ -2,7 +2,7 @@
 
     python3 -m tools.omr.staged.does_it_work [--on OMR_X ...] [--off OMR_Y ...] [--pages all|brahms|litolff|brahms:19,litolff:1,5]
                                              [--keep DIR] [--jobs 2] [--json] [--no-cache] [--any-load]
-                                             [--base REF|read] [--where-it-fires]
+                                             [--base REF|read] [--where-it-fires] [--accept-stale]
     python3 -m tools.omr.staged.does_it_work --refresh READ_DIR [--keep DIR]      # keep the gathers of a finished overnight read
 
 PATH: STAGED, a CHECKING TOOL ONLY. It decides nothing, changes no reader, verdict or byte of any exported file (`reach.NOT_A_STAGE`,
@@ -24,11 +24,17 @@ GATHER SWITCHES. A switch read by a GATHER reader changes what is on the page; a
 paired read saved the rows of both states (`OVERLAYS`: a reader whose rows are its own quantity), the tool swaps those rows and says so.
 Every other GATHER switch is reported as NEEDS A REAL READ, and a run that names one never ends in CLEAN.
 
+STALE READ. A GATHER reader that was switched on by default AFTER the pages were read files rows the kept gather does not have (the
+same-print rule, 2.752: a re-decide showed a lost tie a current read does not have). The report then says so at its TOP, and ends
+`STALE READ` (exit 2) where it would have said CLEAN, unless `--accept-stale`. Rows of an older paired read swapped in do not lift it.
+Only switches are seen: a reader added with no switch shows only in the "GATHER code differs" note.
+
 BROKEN: one of his answers right -> wrong or gone, unwritten -> wrong, or a tie / slur / word / dynamic / articulation he judged that was
 drawn (black, or blue with its kind open) and is now missing or wrong (the scorer files the blue ones under `seen->wrong` /
 `seen->unwritten`, which no right->wrong count holds: the Flute tie of 12-31).
 
-Exit 0 CLEAN; 1 NOT CLEAN; 2 cannot say (a named switch needs a real read, or a slice failed, or the machine was too busy to start).
+Exit 0 CLEAN; 1 NOT CLEAN; 2 cannot say (a named switch needs a real read, the kept read is stale, a slice failed, or the machine was
+too busy to start).
 
 IT SHARES THE MACHINE (2027-01-01: load 160, swap full, Sean in Pro Tools): 2 processes by default, each up to 7 GB; it refuses to start (and waits
 between slices) while the 1-minute load is above `LOAD_LIMIT` (`--any-load` overrides) and drops to 1 process where the load is above the core count.
@@ -449,6 +455,34 @@ def _states_of_commit(commit: str) -> Dict[str, str]:
         return switch_states(pathlib.Path(d))
 
 
+def newer_gather_switches(states: Sequence[Dict[str, str]], gswitch: Dict[str, List[str]], manifest: dict,
+                          slices: Sequence[str]) -> Dict[str, List[str]]:
+    """{GATHER switch ON by default today (in any tree of `states`) and not ON when a slice was read: those slices}. What its reader
+    files is not in that slice's kept rows. A switch the read's environment set counts as the read had it."""
+    out: Dict[str, List[str]] = {}
+    for f in sorted(gswitch):
+        if not any(st.get(f) == "ON" for st in states):
+            continue
+        for n in slices:
+            e = manifest["slices"][n]
+            if not _on(e["env"].get(f), e["states"].get(f) == "ON"):
+                out.setdefault(f, []).append(n)
+    return out
+
+
+def stale_lines(stale: Dict[str, List[str]], manifest: dict, accepted: bool = False) -> List[str]:
+    if not stale:
+        return []
+    trees = sorted({manifest["slices"][n]["commit"][:9] for ns in stale.values() for n in ns})
+    L = ["STALE READ%s: %d GATHER switch(es) are ON by default today that were not when these pages were read (tree %s):" % (
+        " (accepted)" if accepted else "", len(stale), ", ".join(trees))]
+    for f, ns in stale.items():
+        old = sorted({e["commit"][:9] for e in manifest["overlays"].values() if e["flag"] == f and e["slice"] in ns})
+        L.append("  %s%s" % (f, " (its rows are borrowed from an older paired read, tree %s)" % ", ".join(old) if old else ""))
+    L.append("Results for marks those readers touch are from an older read -- refresh the kept read.")
+    return L
+
+
 def refresh(read_dir: pathlib.Path, keep_arg: Optional[str], say=print) -> pathlib.Path:
     """Keep the gathers of a finished read: `<slice>.unset.rec.json` + `.musicxml` of every slice whose unset arm is `.done` (a
     slice the read has not finished stays as the kept gather had it); where the `on` arm is done too and set a switch in `OVERLAYS`,
@@ -493,6 +527,8 @@ def refresh(read_dir: pathlib.Path, keep_arg: Optional[str], say=print) -> pathl
         man["slices"][n] = dict(commit=c, dirty=prov.get("dirty"), read_dir=str(read_dir), env=env, pages=prov["settings"]["args"]["pages"],
                                 date=time.strftime("%Y-%m-%d %H:%M", time.localtime((read_dir / (n + ".unset.rec.json")).stat().st_mtime)),
                                 gather_switches_on=sorted(k for k in gs if on_now.get(k)), states=states[c])
+        # what this slice's rows already lack, as of the day it was kept
+        man["slices"][n]["newer_at_refresh"] = sorted(newer_gather_switches([states_cached(keep)], gs, man, [n]))
         say("kept %s (tree %s)" % (n, c[:9]))
         on_rec_path = read_dir / (n + ".on.rec.json")
         if not ((read_dir / (n + ".on.done")).exists() and on_rec_path.exists()):
@@ -515,6 +551,8 @@ def refresh(read_dir: pathlib.Path, keep_arg: Optional[str], say=print) -> pathl
             say("  overlay %s: %d marks" % (f, len(ov["subjects"])))
         del a, b
     mf.write_text(json.dumps(man, indent=1))
+    for line in stale_lines(newer_gather_switches([states_cached(keep)], gather_switches()[0], man, list(man["slices"])), man):
+        say(line)
     if not keep_arg:
         (KEEP_ROOT / "CURRENT").write_text(keep.name)
     return keep
@@ -715,7 +753,8 @@ def _case_line(r: dict) -> str:
 
 
 def render(out: Dict[str, Any]) -> List[str]:
-    L = ["does it work?  base: %s  |  changed: %s" % (out["base_label"], out["changed_label"]),
+    L = list(out.get("stale") or [])
+    L += ["does it work?  base: %s  |  changed: %s" % (out["base_label"], out["changed_label"]),
          "kept gather: %s" % out["keep"]]
     L.extend(out["notes"])
     for plate, p in out["plates"].items():
@@ -756,12 +795,16 @@ def verdict(out: Dict[str, Any]) -> str:
         return "NOT CLEAN: 0 broken seen, but %d run(s) failed" % len(out["failed"])
     if out["cannot"]:
         return "NOT CLEAN: 0 broken in what could be replayed; needs a real read of the pages it touches"
+    if out.get("stale"):
+        if not out.get("accept_stale"):
+            return "STALE READ: 0 broken on the kept read, but it is older than today's GATHER readers (top of this report)"
+        return "CLEAN (stale read accepted)"
     return "CLEAN"
 
 
 def exit_code(out: Dict[str, Any]) -> int:
     v = verdict(out)
-    if v == "CLEAN":
+    if v.startswith("CLEAN"):
         return 0
     return 1 if any(p["broken"] for p in out["plates"].values()) else 2
 
@@ -770,7 +813,7 @@ def exit_code(out: Dict[str, Any]) -> int:
 
 def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Optional[str] = None, jobs: int = 2, cache: bool = True,
         any_load: bool = False, say=lambda m: print(m, file=sys.stderr, flush=True), base: Optional[str] = None,
-        where_it_fires: bool = False) -> Dict[str, Any]:
+        where_it_fires: bool = False, accept_stale: bool = False) -> Dict[str, Any]:
     t0 = time.time()
     want = parse_pages(pages)
     check_load(any_load)
@@ -1000,7 +1043,9 @@ def run(on: Sequence[str], off: Sequence[str], pages: str = "all", keep_arg: Opt
 
     secs = [results[i[0]]["seconds"] for i in by_key.values() if results[i[0]].get("ok")]
     peaks = [r.get("peak_gb", 0) for r in results.values() if r.get("ok")]
+    stale = newer_gather_switches([states] + ([bstates] if bstates else []), gswitch, man, [n for n, _p, _g in todo])
     out = dict(
+        stale=stale_lines(stale, man, accept_stale), accept_stale=accept_stale,
         keep=str(keep), mode=mode,
         base_label=("main %s, its defaults" % commit[:9] if commit else "the files the kept read wrote"),
         skipped=sorted(skipped),
@@ -1027,6 +1072,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--base", help="the commit the base arm is decided from (default: where this branch left origin/main); "
                                    "`read` = the kept read's own files")
     ap.add_argument("--where-it-fires", action="store_true", help="skip the slices the flipped switch provably cannot change")
+    ap.add_argument("--accept-stale", action="store_true",
+                    help="end CLEAN although a GATHER reader switched on since the read (the warning still prints)")
     ap.add_argument("--any-load", action="store_true", help="start although the machine is busy")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--no-cache", action="store_true")
@@ -1043,7 +1090,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     on, off = flat(a.on), flat(a.off)
     if set(on) & set(off):
         raise SystemExit("the same switch in --on and --off")
-    out = run(on, off, a.pages, a.keep, a.jobs, not a.no_cache, a.any_load, base=a.base, where_it_fires=a.where_it_fires)
+    out = run(on, off, a.pages, a.keep, a.jobs, not a.no_cache, a.any_load, base=a.base, where_it_fires=a.where_it_fires,
+              accept_stale=a.accept_stale)
     if a.json:
         out["verdict"] = verdict(out)
         print(json.dumps(out, indent=1, default=str))

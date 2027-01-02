@@ -88,6 +88,11 @@ articulation he judged that was drawn (black, or blue with its kind open) is now
 instrument, bar and kind. Exit 0 CLEAN, 1 broken, 2 cannot say. It says nothing about bars he has not answered, and it does not say a
 change helps: read "came right".
 
+**STALE READ.** A reader that files rows while the page is read and was switched on by default after the kept read is missing from the
+kept rows (ADJUDICATE switches are not affected). The report says which at its top and ends `STALE READ` (exit 2) where it would have
+said CLEAN; `--accept-stale` ends it CLEAN with the warning still printed. Refresh the kept read after the next overnight read. A reader
+added with no switch shows only in the note counting changed GATHER files.
+
 **When a real read is still needed:**
 - a switch that changes what is READ OFF THE PAGE (GATHER). The command finds these from the tree and says NEEDS A REAL READ; such a run
   never ends in CLEAN. The exceptions are the few whose rows a real paired read saved (`does_it_work.OVERLAYS`): it swaps those rows and

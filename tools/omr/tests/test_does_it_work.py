@@ -132,3 +132,31 @@ def test_the_child_notes_every_switch_it_asks_for(tmp_path):
     probe = D.LAUNCHER.split("sys.path.insert")[0] + "os.environ.get('OMR_A'); 'OMR_B' in os.environ; os.getenv('OMR_C'); os.environ.get('HOME')\nprint(sorted(read))"
     out = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, check=True).stdout
     assert out.strip() == "['OMR_A', 'OMR_B', 'OMR_C']"
+
+
+def _kept(states_at_read, env=None):
+    return dict(slices={"lit03": dict(commit="a" * 40, states=states_at_read, env=env or {})}, overlays={})
+
+
+def test_a_reader_switched_on_since_the_read_ends_stale_never_clean():
+    f = "OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS"
+    man = _kept({f: "OFF"})
+    man["overlays"] = {f + ".lit03.json.gz": dict(flag=f, slice="lit03", commit="b" * 40)}
+    stale = D.newer_gather_switches([{f: "ON"}], {f: ["a"]}, man, ["lit03"])
+    assert stale == {f: ["lit03"]}
+    lines = D.stale_lines(stale, man)
+    assert f in lines[1] and "borrowed from an older paired read" in lines[1] and "refresh the kept read" in lines[-1]
+    out = dict(_out(), stale=lines, accept_stale=False)
+    assert D.verdict(out).startswith("STALE READ") and D.exit_code(out) == 2
+    accepted = dict(out, accept_stale=True)
+    assert D.verdict(accepted) == "CLEAN (stale read accepted)" and D.exit_code(accepted) == 0
+    assert D.exit_code(dict(_out(broken=1), stale=lines)) == 1          # a broken answer outranks it
+
+
+def test_a_read_that_had_the_reader_is_not_stale():
+    f = "OMR_NOTE_PRINTED_LIKE_ITS_NEIGHBOURS"
+    for man in (_kept({f: "ON"}), _kept({f: "OFF"}, env={f: "1"})):
+        assert D.newer_gather_switches([{f: "ON"}], {f: ["a"]}, man, ["lit03"]) == {}
+    assert D.newer_gather_switches([{f: "OFF"}], {f: ["a"]}, _kept({f: "OFF"}), ["lit03"]) == {}   # still off today
+    assert D.newer_gather_switches([{f: "ON"}], {}, _kept({}), ["lit03"]) == {}                    # not a GATHER switch
+    assert D.stale_lines({}, _kept({})) == [] and D.verdict(dict(_out(), stale=[])) == "CLEAN"
