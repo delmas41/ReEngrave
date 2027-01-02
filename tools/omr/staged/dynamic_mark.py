@@ -72,6 +72,7 @@ from __future__ import annotations
 import collections
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+import cv2
 import numpy as np
 
 from . import dynamic_letters_ink as DLI
@@ -1355,7 +1356,8 @@ MODEL_JOIN_SPACES = 0.5
 
 
 def letter_ink_enabled() -> bool:
-    """`OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK` (ROADMAP 2.757), default OFF: each letter of a dynamic is counted from its own ink."""
+    """`OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK` (ROADMAP 2.757), default OFF: each letter of a dynamic is counted from its own ink. NEVER where the
+    count would change a bar's answer while a letter of that bar runs into writing nobody read (round 2, `adjudicators.text`). Also (r2, `one_letter_boxed_twice`, no score model needed): two boxes over the same ink, that ink no wider than one letter, are ONE letter."""
     import os
     return os.environ.get(LETTER_INK_SWITCH, "").strip().lower() in ("1", "true", "yes", "on")
 
@@ -1536,6 +1538,87 @@ def letter_piece_boxes(ink: np.ndarray, letters: Sequence[Dict[str, Any]], stave
     return {k: v[1] for k, v in best.items()}
 
 
+#: ROADMAP 2.757 r2 (Sean 2027-01-01, "only allows for one box per dynamic"; to "the same ink boxed twice is one letter, two separate letters stay two": "Yes your wording
+#: is better"). Two boxes hold THE SAME INK where this share of the cleaned ink under either lies under both.
+SAME_INK_SHARE_OF_BOTH = 0.9
+#: ...and that ink is ONE letter only where it is no wider than the widest single letter, in staff spaces, measured on the INK (a box may reach past it onto empty paper:
+#: Brahms p19 bar 364, a 4.0-space box on a 2.5-space f). Marks of the 14 answered pages counted by the score's own letters: one letter at most 2.65 (Breitkopf) / 3.00
+#: (Litolff) spaces wide, two at least 3.15 / 3.06. Wider than this: cannot tell from width, the boxes stay as they are (a whole ff boxed twice is left alone).
+ONE_LETTER_INK_MAX_SPACES = 2.9
+#: a speck under this area (spaces squared) does not widen the ink
+SPECK_SPACES2 = 0.15
+#: a piece of ink the boxes do not touch belongs to the SAME printed mark where its top and its bottom both stand within this of a piece that does (another letter of
+#: one dynamic stands level; the letters of a word beside it do not) and the gap between them is under `MARK_GAP_SPACES`
+MARK_LEVEL_SPACES = 0.5
+MARK_GAP_SPACES = 0.5
+#: how far past the boxes the mark is followed, in spaces (wider than an fff)
+MARK_REACH_SPACES = 7.0
+
+
+def _mark_width(clean: np.ndarray, boxed: np.ndarray, sp: float) -> float:
+    """ink: how wide the whole printed mark is that has ink in `boxed` -- that ink's pieces, and every piece standing level beside them. Pure."""
+    n, lab, stats, _c = cv2.connectedComponentsWithStats(clean.astype(np.uint8), connectivity=8)
+    big = [k for k in range(1, n) if stats[k, 4] >= SPECK_SPACES2 * sp * sp]
+    inside = np.bincount(lab[boxed], minlength=n)
+    # a piece the boxes only clip (3 px of the u of `più` under a wide box) is not what they hold: half of it boxed, or a quarter of what is boxed
+    mine = [k for k in big if inside[k] >= 0.5 * stats[k, 4] or inside[k] >= 0.25 * max(1, int(boxed.sum()))]
+    left = [k for k in big if k not in mine]
+    grew = True
+    while grew and mine:
+        grew = False
+        for k in list(left):
+            x, y, w, h = stats[k, :4]
+            for o in mine:
+                ox, oy, ow, oh = stats[o, :4]
+                if (abs(int(y) - int(oy)) <= MARK_LEVEL_SPACES * sp and abs(int(y + h) - int(oy + oh)) <= MARK_LEVEL_SPACES * sp
+                        and max(int(x - (ox + ow)), int(ox - (x + w))) < MARK_GAP_SPACES * sp):
+                    mine.append(k)
+                    left.remove(k)
+                    grew = True
+                    break
+    if not mine:
+        return float("inf")
+    return float(max(stats[k, 0] + stats[k, 2] for k in mine) - min(stats[k, 0] for k in mine))
+
+
+def one_letter_boxed_twice(ink: np.ndarray, letters: Sequence[Dict[str, Any]], staves: Dict[Tuple[int, int], Sequence[float]]) -> Dict[str, List[str]]:
+    """key -> the other letter boxes that are the SAME printed letter: both hold the same ink (staff lines, stems and barlines lifted) and the whole printed mark it belongs to (followed past the boxes) is no wider than one letter.
+    No score model is needed. NEVER two boxes whose ink differs (two letters each have ink the other lacks), never a mark wider than one letter (an ff's second f boxed twice stays two boxes: its first f may have no box). The boxes only say where to look. Pure."""
+    sizes = page_sizes(ink, letters, staves)
+    sp, th = sizes.get("space_px"), sizes.get("line_thickness_px")
+    if sp is None or th is None:
+        return {}
+    lines = sorted(y for ys in staves.values() for y in ys)
+    out: Dict[str, List[str]] = {}
+    ordered = sorted(letters, key=lambda L: L["bbox"][0])
+    for i, a in enumerate(ordered):
+        A = a["bbox"]
+        for b in ordered[i + 1:]:
+            B = b["bbox"]
+            if B[0] >= A[2]:
+                break
+            if min(A[3], B[3]) <= max(A[1], B[1]):
+                continue
+            rect = (max(0, int(min(A[0], B[0]) - MARK_REACH_SPACES * sp)), max(0, int(min(A[1], B[1]) - sp)),
+                    min(ink.shape[1], int(max(A[2], B[2]) + MARK_REACH_SPACES * sp) + 1), min(ink.shape[0], int(max(A[3], B[3]) + sp) + 1))
+            clean = np.asarray(clean_zone(ink, rect, [y for y in lines if rect[1] - 3 * sp <= y <= rect[3] + 3 * sp], th, sp)[0]) > 0
+
+            def under(q):
+                m = np.zeros_like(clean)
+                m[max(0, int(round(q[1])) - rect[1]):max(0, int(round(q[3])) - rect[1]), max(0, int(round(q[0])) - rect[0]):max(0, int(round(q[2])) - rect[0])] = True
+                return m & clean
+            u, v = under(A), under(B)
+            either = u | v
+            n_either = int(either.sum())
+            if not n_either or int((u & v).sum()) < SAME_INK_SHARE_OF_BOTH * n_either:
+                continue
+            if _mark_width(clean, either, sp) > ONE_LETTER_INK_MAX_SPACES * sp:
+                continue
+            out.setdefault(a["key"], []).append(b["key"])
+            out.setdefault(b["key"], []).append(a["key"])
+    return out
+
+
 def file_letter_ink(log: Any, page: int, ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], models: Dict[str, np.ndarray],
                     copies: Dict[str, int]) -> int:
     """ROADMAP 2.757 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, default OFF), STAGED GATHER after the page loop: one `Q.DYNAMIC_LETTER_INK`
@@ -1550,13 +1633,18 @@ def file_letter_ink(log: Any, page: int, ink: np.ndarray, staves: Dict[Tuple[int
                 "score": float(r.score or 0.0), "sp": float(r.detail["staff_spacing_px"]), "unread": r.detail.get("how") == "unread"}
                for k, r in rows.items()]
     told = 0
-    for key, v in letters_ink(ink, letters, staves, models, copies).items():
+    twice = one_letter_boxed_twice(ink, letters, staves)
+    got = letters_ink(ink, letters, staves, models, copies)
+    for key in sorted(set(got) | set(twice)):
         sub = rows[key].subject
-        if v["slot"] is None:
-            log.abstain(sub, Q.DYNAMIC_LETTER_INK, reader=READERS.DYNAMIC_MARK, frame="page", reason=ABSTAIN.NO_READING, why=v["why"])
+        v = got.get(key)
+        same = {"same_ink_as": sorted(twice[key])} if key in twice else {}
+        if v is None or v["slot"] is None:
+            log.abstain(sub, Q.DYNAMIC_LETTER_INK, reader=READERS.DYNAMIC_MARK, frame="page", reason=ABSTAIN.NO_READING,
+                        why=v["why"] if v else "no_letter_model_is_asked_of_this_letter", **same)
             continue
         log.observe(sub, Q.DYNAMIC_LETTER_INK, [float(t) for t in v["piece"]], reader=READERS.DYNAMIC_MARK, frame="page",
-                    slot_x_page_px=round(float(v["slot"]), 1))
+                    slot_x_page_px=round(float(v["slot"]), 1), **same)
         told += 1
     return told
 

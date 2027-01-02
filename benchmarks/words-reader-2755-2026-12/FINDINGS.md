@@ -247,6 +247,86 @@ No page read or GATHER run: the replay files the letter-ink rows with the pipeli
 pooled from the slices. Only the slices of the 14 answered pages (and Litolff p6). No third publisher. The cuts (0.22, 0.10, 0.22) are set on these two plates:
 they may only leave a mark unanswered, but a joined count of one is a decision. Needs `OMR_LETTER_MOLDS_FILL` (ON): without it no models, nothing filed.
 
+## 2.757 round 2 (2027-01-01): the count never makes a bar sure while a letter runs into writing nobody read
+
+STAGED. Same switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`, still OFF in the code. Measured on the 01-01 landing's saved records; no gather, no page read.
+
+### Cause, and the process lesson
+
+CAUSE: "più" was not read on the 01-01 page read (the words switches were off), so its `p` reached the dynamic reader as a letter. The one printed `f` beside it has
+two boxes, so the bar counted `p f f`, which spells nothing, and was written as a blue `dyn.`: a miscount was standing in for "cannot tell". The ink count rightly made
+the two `f` one, and the bar became a plain `p` and a plain `f`.
+
+LESSON: round 1 measured the switch only with the words rules ON, where the `p` is already the word's. A switch is replayed with its neighbours both on and off
+before it is called clean. The clean-copy count was NOT the cause (the same slices as round 1).
+
+### The losses (all Brahms p19 bar 364; `out/print/letters-by-ink-r2-0101/`)
+
+- Contrabassoon: was blue `dyn.`, became plain `p` (he has none) and `f` (he has "più f"). `contrabassoon_364.png`.
+- Violin (second violin staff): the same two. `violin_364.png`.
+- Printed, my look: "più f" on each. The ink said of the `f`: one letter (leftover f 0.12, ff 0.37, sf 0.29 / f 0.12, ff 0.39, sf 0.28). Of the `p`: nothing
+  (`no_two_models_to_tell_apart`: the slice holds 2 clean `p`, no `pp`). Clean copies in this slice: f 17, ff 1, sf 2, p 2.
+
+### The rule
+
+A bar is asked with and without the count. Where the answers differ and a letter of the bar has writing running on from it that no reader has read, the bar
+keeps the answer without the count, and the record says so (`letter_ink_count_not_used`, with the letters). NEVER written plain on the strength of the count while
+such writing stands there. A letter already given to a read word is not a letter of the bar (claim order), so with "più" read the count stands.
+
+Ink or box. Ink: how many letters, whether writing runs on beside a letter and how far (GATHER's neighbour measure). Box: what that writing is already known to be
+(another letter's box, a read word's box); which of a mark's two places a box stands on (box centre, as round 1); where to look for the ink (union of boxes, as
+round 1); which bar (as round 1). Nothing moved from box to ink this round.
+
+### How it was measured, and what a re-decide cannot show
+
+Each saved 01-01 unset gather was re-decided twice on this tree (ADJUDICATE to EXPORT), the `on` arm with `gather.gather_letter_ink` run from the gather's
+`molds.pkl` (the landing's mechanism; lit45 has none and borrowed the real ON gather's rows). It cannot show the switch's one in-loop GATHER effect: the letter
+pieces `file_page` hands the word reader's rule 5, which acts only with the words switches on.
+
+Words off, 14 answered pages: right to wrong 0, unwritten to wrong 0, no scored item moves. Seven slices write the same file. Three bars change, each blue `ff`
+to plain `ff` (print `ff`, my look): Litolff p3 Oboe and Clarinet (the scorer sees no change in his items), Litolff p6 Clarinet (a page he has not answered).
+
+Words on (2.756 r2's replay: words, five rules, whole-score store, on the 12-31 records; its branch merged locally only, not on main), `bra1819` and `lit69`,
+count off against on: Brahms p19 bar 364 Contrabassoon `più ff` to `più f` (wrong to right 1, blue); Litolff p6 Horn `ff` to `f` and Clarinet blue `ff` to `ff`
+(page not answered). Right to wrong 0, unwritten to wrong 0. The other slices were not replayed with words on.
+
+### One letter boxed twice (added after the words family went ON; Sean 01-01)
+
+CAUSE: with "più" read (main's default now), Brahms p19 bar 364 Contrabassoon wrote `più ff` for one printed f: the detector has two boxes on it, one reaching 1.5
+spaces past the f onto empty paper, and the box rule calls two boxes one letter only where the two BOXES together are no wider than 2.9 spaces.
+
+Rule: **the same ink boxed twice is one letter; two separate letters stay two.** GATHER (`dynamic_mark.one_letter_boxed_twice`, same switch, no score model
+needed): both boxes hold the same ink (nine tenths of the ink under either is under both; staff lines, stems, barlines lifted) AND the whole printed mark that ink
+belongs to, followed past the boxes to letters standing level beside it, is no wider than one letter (2.9 spaces). NEVER two boxes whose ink differs; NEVER a mark
+wider than one letter, so an ff boxed twice on its second f is left alone (the first f may have no box). ADJUDICATE connects the pair into the twin grouping.
+
+Margins: marks of the 14 answered pages counted by the score's own letters (our count, not his): one letter at most 2.65 (Breitkopf) / 3.00 (Litolff) spaces wide, two
+at least 3.15 / 3.06. The first build measured only the ink inside the boxes and would have joined boxes on the second f of printed ff's (contact sheet, our look);
+that case is now the control (`test_letters_by_ink_2757_r2.py`). A second fault of the first build: a wide box clipping 3 px of the `ù` pulled it into the mark.
+
+Reach, 14 answered pages: 294 box pairs share a letter by this rule; the box rule already counted 279 as one. The other 15 (all one printed letter, our look:
+`out/print/letters-by-ink-r2-0101/boxes_joined_that_the_box_rule_counted_twice.png`) stand in 16 bar dynamics. The join alone changes ONE written dynamic: Contrabassoon
+364 `più ff` to `più f`, wrong to right (blue both). The other 15 bar dynamics write the same with and without it (not matched one by one to his answers); right to
+wrong 0.
+
+### Full switch on the tree with words ON
+
+bra01, bra1819, lit03 from the 01-01 words-on real gathers; the other six slices from the 01-01 saved gathers (no word rows). Each re-decided with the switch unset
+and on, 14 answered pages: right to wrong 0, unwritten to wrong 0. Written dynamics that change: Brahms p19 364 Contrabassoon `più ff` to `più f` (right); Litolff p3
+Oboe and Clarinet and p6 Clarinet blue `ff` to plain `ff` (print `ff`, our look; not judged). Litolff p6 Horn `ff` to `f` appears only with the whole-score word
+store replayed (one f cut by a barline; not judged).
+
+### Checks
+
+Gate, merged tree (origin/main aa5cede61): switch unset, one record per publisher byte-identical to main (`bra01`, `lit45`); dynamic, letter, word, flag and registry test
+files 1551 passed, 2 skipped, unset and on; `staged.check` with the switch on 254 open, main 254.
+
+### Not checked
+
+No page read or gather. Words on for seven of the nine slices. No printed `fff` on these pages, and no `fff` copy: the refusal of an unmatched third letter is
+tested only by an `ff` met with no two-letter model. A printed `ff` written `fff` on Litolff p3 (Clarinet, his bar 102) is the same with the switch off and on.
+Whether the neighbour measure ever takes a slur or accent for writing on other publishers: it only keeps the earlier answer.
+
 
 ## 2.756 round 2 (2027-01-01): a score's words are learned before it is read
 

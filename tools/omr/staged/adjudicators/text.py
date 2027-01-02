@@ -6,7 +6,7 @@ import collections
 import contextvars
 import itertools
 import os
-from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
+from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple, Set
 
 from ..adjudicate import (Candidate, Checkable, Evidence, Mode, Ruling,
                           decision, is_relocated_copy)
@@ -254,7 +254,24 @@ def _ink_of_letters(ev: Evidence, rows: Sequence[Any], system: Subject) -> Dict[
     return {r.id: by_key[r.subject.to_key()] for r in rows if r.subject.to_key() in by_key}
 
 
-def _same_ink_groups(rows: Sequence[Any], ink_of: Optional[Dict[str, Tuple[Any, ...]]] = None) -> Dict[str, List[Any]]:
+def _boxed_twice(ev: Evidence, rows: Sequence[Any], system: Subject) -> Dict[str, Set[str]]:
+    """ROADMAP 2.757 r2 (same switch): letter row id -> ids of the rows GATHER found on the SAME ink as one letter (`dynamic_mark.one_letter_boxed_twice`, filed as
+    `same_ink_as` on the box's `Q.DYNAMIC_LETTER_INK` row, told or refused). Needs no score model. `{}` with the switch off."""
+    filed = (list(ev.rows(Q.DYNAMIC_LETTER_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=system))
+             + list(ev.refusals(Q.DYNAMIC_LETTER_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=system)))
+    ids = {r.subject.to_key(): r.id for r in rows}
+    out: Dict[str, Set[str]] = {}
+    for f in filed:
+        here = ids.get(f.subject.to_key())
+        for k in (f.detail or {}).get("same_ink_as") or ():
+            if here is not None and k in ids:
+                out.setdefault(here, set()).add(ids[k])
+                out.setdefault(ids[k], set()).add(here)
+    return out
+
+
+def _same_ink_groups(rows: Sequence[Any], ink_of: Optional[Dict[str, Tuple[Any, ...]]] = None,
+                     twice: Optional[Dict[str, Set[str]]] = None) -> Dict[str, List[Any]]:
     """row id -> every row (itself included) on the same printed ink, across
     cells and staves of the system.
 
@@ -266,19 +283,21 @@ def _same_ink_groups(rows: Sequence[Any], ink_of: Optional[Dict[str, Tuple[Any, 
     ROADMAP 2.757: `ink_of` (`_ink_of_letters`, empty with the switch off) adds the ink's own answer -- two rows on one letter of one mark are
     one letter, whatever their boxes' widths say. It only ever joins; a row with no entry is judged by its box as before."""
     ink_of = ink_of or {}
+    twice = twice or {}
     items = []
     for r in rows:
         box = (r.detail or {}).get("bbox_page_px")
         if box and len(box) == 4:
             b = tuple(float(v) for v in box)
             sp = (r.detail or {}).get("staff_spacing_px")
-            if (b[3] - b[1]) < LETTER_MIN_HEIGHT_SPACES * float(sp or 0.0) and r.id not in ink_of:
+            if (b[3] - b[1]) < LETTER_MIN_HEIGHT_SPACES * float(sp or 0.0) and r.id not in ink_of and r.id not in twice:
                 continue                    # a sliver is nobody's twin
             items.append((r, b, _letter_of(r), float(sp) if sp else None))
     groups: List[List[Tuple[Any, Tuple[float, ...], Optional[str], Optional[float]]]] = []
     for it in items:
         for g in groups:
             if all((it[0].id in ink_of and ink_of[it[0].id] == ink_of.get(m[0].id))
+                   or m[0].id in twice.get(it[0].id, ())
                    or same_ink_letters(it[1], it[2], m[1], m[2], it[3] or m[3]) for m in g):
                 g.append(it)
                 break
@@ -777,6 +796,10 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
     from .. import dynamic_page_read as _dpr
     from .. import dynamic_mark as _dmk
     # ROADMAP 2.694 (switch OMR_ONE_DYNAMIC_READ_WHOLE, ON since landing run 13): the rows are `dynamic_mark`'s in place of 2.665's, the same connection
+    if _LETTER_INK.get() is None and any(r.subject.cell == ev.subject.cell for r in rows
+                                         if r.id in _ink_of_letters(ev, rows, system) or r.id in _boxed_twice(ev, rows, system)):
+        return _counted_by_ink_unless_a_word_runs_on(ev, rows, system)
+
     if (_dpr.enabled() or _dmk.enabled()) and not _BOXES_ONLY.get():
         page_rows = (list(ev.rows(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system))
                      + list(ev.refusals(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system)))
@@ -799,8 +822,9 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
     # ROADMAP 2.303 PART 1 (flag OMR_UNREAD_WORD_SIBLING): the text lines the lexicon refused, where the detector boxed letters
     unread_lines = unread_text_lines(ev, system) if unread_word_sibling_enabled() else []
     # ROADMAP 2.68 (twins): one printed letter boxed twice is ONE letter.
-    ink_of = _ink_of_letters(ev, rows, system)
-    ink_groups = _same_ink_groups(rows, ink_of)
+    ink_of = {} if _LETTER_INK.get() == "off" else _ink_of_letters(ev, rows, system)
+    twice = {} if _LETTER_INK.get() == "off" else _boxed_twice(ev, rows, system)
+    ink_groups = _same_ink_groups(rows, ink_of, twice)
     #: ROADMAP 2.757: the boxes not counted as letters of their own because their ink is a letter already counted (filed, never dropped)
     on_counted_ink: List[str] = []
     seen_ink: set = set()
@@ -981,7 +1005,7 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
             key = frozenset(r.id for r in group)
             if key in seen_ink:
                 same_ink_collapsed += 1
-                if row.id in ink_of:
+                if row.id in ink_of or row.id in twice:
                     on_counted_ink.append(row.subject.to_key())
                 continue
             seen_ink.add(key)
@@ -1157,6 +1181,75 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
             reason="unspellable", used=used, **detail)
     return Ruling(value=[w["text"] for w in words if w["spelled"]],
                   reason="spelled", used=tuple(used), detail=detail)
+
+
+#: ROADMAP 2.757 r2: None outside the comparison; "off" / "on" while the bar is asked without and with the letters' ink count.
+_LETTER_INK: "contextvars.ContextVar[Optional[str]]" = contextvars.ContextVar("dynamic_letter_ink_count", default=None)
+
+
+def _letters_running_into_unread_writing(ev: Evidence, rows: Sequence[Any], system: Subject, ids: Sequence[str]) -> List[str]:
+    """ROADMAP 2.757 r2: which of these letters (row ids) has writing running on from it that nothing has read -- the `p` of a `più` no reader
+    got. Ink: WHETHER writing runs on beside the letter, and how far off (GATHER `Q.DYNAMIC_LETTER_NEIGHBOURS`). Box, only to say what that writing
+    is already known to be: another dynamic letter's box, or a word the text reader read. Neither there -> unread. Pure over the record."""
+    def boxes_of(found):
+        return [[float(v) for v in (r.detail or {})["bbox_page_px"]] for r in found if len((r.detail or {}).get("bbox_page_px") or ()) == 4]
+    words = boxes_of(ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system))
+    words += boxes_of(a for a in ev.refusals(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system) if (a.detail or {}).get("word_there"))
+    boxed = [r for r in rows if len((r.detail or {}).get("bbox_page_px") or ()) == 4]
+    letters = [(r.id, [float(v) for v in r.detail["bbox_page_px"]]) for r in boxed]
+    printed = _same_ink_groups(boxed, _ink_of_letters(ev, boxed, system), _boxed_twice(ev, boxed, system))
+
+    def unread_beside(row, group, side: str) -> bool:
+        """Does writing nothing has read stand on this side of this box? None of the other LETTERS (twins of this one are not another) nor a word there."""
+        x0, y0, x1, y1 = (float(v) for v in row.detail["bbox_page_px"])
+        sp = float(row.detail.get("staff_spacing_px") or 0.0)
+        sides = ev.rows(Q.DYNAMIC_LETTER_NEIGHBOURS, subject=row.subject)
+        if not sp or not sides or not isinstance(sides[-1].value, dict):
+            return False
+        far = sides[-1].value.get(side + "_spaces")
+        if not sides[-1].value.get(side) or far is None:
+            return False
+        spot = (x0 - (float(far) * sp + 2.0)) if side == "left" else (x1 + float(far) * sp + 2.0)
+        mid, quarter = (y0 + y1) / 2.0, (y1 - y0) / 4.0
+        known = [b for k, b in letters if k not in group] + words
+        return not any(b[0] - 2.0 <= spot <= b[2] + 2.0 and b[1] <= mid + quarter and b[3] >= mid - quarter for b in known)
+
+    out = []
+    for r in boxed:
+        if r.id not in ids:
+            continue
+        twins = printed.get(r.id) or [r]
+        group = {t.id for t in twins}
+        # one printed letter is asked once: writing stands beside IT only where every box on it says so (a box cut wide reaches past the letter)
+        if any(all(unread_beside(t, group, side) for t in twins) for side in ("left", "right")):
+            out.append(r.subject.to_key())
+    return out
+
+
+def _counted_by_ink_unless_a_word_runs_on(ev: Evidence, rows: Sequence[Any], system: Subject) -> Ruling:
+    """ROADMAP 2.757 r2 (switch `OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK`). The bar is asked twice, without and with the ink count. Where the two
+    answers are the same, or the count is about letters that stand clear, the ink's answer is taken. NEVER where they differ and a letter of the bar
+    has writing running on from it that no reader has read: that letter may be the first of a word (`più f`), a count of the f beside it does not
+    say so, and the bar keeps the earlier answer, with why."""
+    got = {}
+    for arm in ("off", "on"):
+        tok = _LETTER_INK.set(arm)
+        try:
+            got[arm] = adjudicate_dynamic(ev)
+        finally:
+            _LETTER_INK.reset(tok)
+    off, on = got["off"], got["on"]
+
+    def said(r):
+        return (r.value, r.reason, [c.value for c in (r.candidates or ())])
+    if said(off) == said(on):
+        return on
+    ids = {i for r in (off, on) for w in (r.detail or {}).get("words") or () for i in (w.get("letters") or ())}
+    unread = _letters_running_into_unread_writing(ev, rows, system, ids)
+    if not unread:
+        return on
+    off.detail["letter_ink_count_not_used"] = {"why": "a_letter_of_the_bar_runs_into_writing_nobody_read", "letters": unread}
+    return off
 
 
 #: ROADMAP 2.665 r2: set while `adjudicate_dynamic` asks its own per-bar box rules for the second witness (never the page read again).
