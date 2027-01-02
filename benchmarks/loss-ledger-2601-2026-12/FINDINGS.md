@@ -15373,3 +15373,33 @@ a held-chord tie now both reach the written box (else the tie from bar 44 turned
 **Not checked.** No page read or gather; the other four plates of pages 13, 0, 4 that 2.752 moves without a judged answer; main has since turned 2.734/2.744 and
 2.751 ON and added 2.759's held-ink guard, none of it in this measurement (merging main conflicts in `chord_tie_pair.py` and `docs/flags-2026-09.md`, both
 adjacent insertions). The lower curve is still read by no curve reader (GATHER): where no chord rule applies it stays silent.
+
+## 2.769: THE "LOST TIE" AT LITOLFF P2 FLUTES 49 -- A REPLAY OF A GATHER MADE BEFORE 2.752 (2027-01-01, branch `lane-2.769-flutes-49-tie`)
+
+STAGED. Saved records only (no gather, no page read). No pipeline code changed, no switch. Work files `library/_manager-reads-0101/l2769/`.
+
+**Cause.** Bar 50's top note was written G6 (print: F6). Its ledger count refused (`count_does_not_fit`, gaps 0.90, 0.80, 1.61 sp; bar 49's identical chord was counted) and the
+box's height was written. Two pitches and no place read from bar 50's ink, so 2.744 draws the curve red instead of a tie (as Sean ruled). The saved gather (landing 0101, tree
+e1120996) is older than 2.752 turning on and holds no `same_print` row. HEAD's own `gather_same_print` on page 2 of the same rows files bar 50's head as printed like bar 49's
+(0.975; all 132 page-2 rows equal the 12-31 ON read's). With those rows and today's defaults the re-decide writes F6 at bar 50 (blue) and the F tie 48-49-50-51 is written.
+**Lesson.** A replay of a saved gather does not run GATHER readers landed after it: before calling something lost on today's main, check the gather holds every default-ON
+reader's rows (`does_it_work` re-adjudicates saved gathers and has the same hole).
+
+**Not gone, even on the old gather:** the 12-31 "tie" was a blue dashed open curve (`arc: ends not joined`, switch off alone brings that back, not a tie); today's main drew it
+red. **Print** (my look, `out/print/flutes-49-0101/`): D6+F6 half notes on one stem in bars 49 and 50, three ledger lines; one curve over and one under between them (two ties),
+the same again from 50 to 51, two short curves coming in from the page before.
+
+**Replay, today's main against itself plus the `same_print` rows** (Litolff p0-3, page 2 scored): right->wrong 0, unwritten->wrong 0; pitch wrong->right 1 (blue), tie
+wrong->right 1 (blue), unwritten->right 1. Unjudged: the same rows also move Flutes 45-47 (2.763), Bassoon 9-10, Horn 103-104.
+
+**Underneath, not built:** the ledger count at bar 50 sits on a tolerance edge (this plate draws the third ledger line about 1.4 space from the second). 2.752 covers it in blue;
+a plain reading needs that tolerance, which is a tuned number and wants a probe on both publishers.
+
+Test added: `test_arc_named_after_2_734.py` (the real Flutes 49-50 cut: with bar 50 at F6 the tie is written; the G6 case beside it draws red). Targeted files
+(2.734, 2.744, 2.752) 52 passed; `staged.check` 254 open.
+
+**Other curves drawn in the 12-31 unset read and not in the 01-01 unset read** (nine slices; re-decide with seven curve switches off brings each back; then one rule's runs put
+back on today's record and re-exported; none counted by `bar_truth` as a right answer lost; prints not looked at). Owner `OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`
+(2.726 rule one, the moved curves): Litolff Viola 90-93 (blue open); Brahms Bassoon 16-17 and Clarinet 34-35 (blue open), Horn 39-40 (blue), Timpani 35-37 and 39-41 (two
+plain slurs), Flute 7 (a slur end). Owner not pinned: Litolff Flute 118-119 C6 (a plain slur). Blue turned red: Litolff Bassoon 11-12, Flutes F 49-51. No black curve turned red;
+red curves were added beside standing ones at Litolff Horn 103-104, p5 Clarinet 1-2 and Flute 56-57, Brahms Flute 11-12 and Clarinet 1-2.
