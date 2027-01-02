@@ -15410,3 +15410,32 @@ Four wrong bar rests lost their red mark and are still scored wrong (Brahms p25 
 Red Brahms 420 -> 404, Litolff 345 -> 344; blue Brahms 643 -> 721, Litolff 793 -> 902.
 
 **Turned on 2027-01-01** (standing rule): 2.728 rule A, 2.759, 2.761. **Left off:** 2.757. 2.762 (both switches) was turned on by its own landing.
+
+## 2027-01-02 kept read
+
+```
+KEPT READ 2027-01-02. STAGED. main aa5cede61, its own defaults, one arm, nine slices, 14 answered pages.
+Start 01 21:38, reads ended 02 00:28. All nine done first try.
+Minutes: lit45 25, bra1819 36, bra01 25, lit03 45, bra1314 29, bra35 50, lit69 54, bra78 23, bra2425 35.
+Compared with yesterday's landing UNSET files (tree e1120996f), bars paired by cell number.
+BRAHMS came right 81: words 34, dynamics 21, pitch 11, value 4, tie 4, extra ink gone 4, hairpin 2, slur 1.
+  right->wrong 0, right->gone 0, seen->wrong 0, seen->unwritten 0. Broken 1 (unwritten->wrong):
+  p19 Contrabassoon bar 364 dynamic: his piu-f, was nothing, now piu-ff, blue.
+  red 404 -> 393, blue 721 -> 617
+LITOLFF came right 37: words 10, slurs 10, ties 8, pitch 5, dynamics 4.
+  right->wrong 0, right->gone 0, seen->wrong 0, seen->unwritten 0. Broken 1 (unwritten->wrong):
+  p7 Violin bar 218 word: his sempre-piu, was nothing, now sempre, blue.
+  red 344 -> 333, blue 902 -> 832
+NEW READ, right / wrong / unread (before in brackets)
+Brahms pitch 4097/34/53 (4086/43/55); value 4105/20/53 (4101/22/55); tie 510/15/15 (506/16/18);
+  slur 294/24/22 (same); dynamic 228/18/7 (219/31/15); word 145/4/12 (121/23/27)
+  rest, meter known 226/0/3 (same); rest, no meter 1365/296/22 (same)
+Litolff pitch 3629/44/156 (3624/49/156); value 3663/7/156 (same); tie 448/18/20 (440/21/23);
+  slur 104/14/5 (97/19/5); dynamic 327/8/7 (323/12/7); word 85/2/11 (76/3/20)
+  rest, meter known 547/3/3 (same); rest, no meter 239/443/51 (same)
+Seen, drawn blue with kind open: Brahms ties 3, slurs 14 (15); Litolff ties 0 (2), slurs 6 (11).
+Meter known = slices holding the movement's first page (bra01, lit03).
+KEPT: library/_answered-pages-gather/aa5cede61-20270102 (2.5G). Older e1120996f-20270101 deleted.
+does_it_work --pages litolff:5: no STALE READ, CLEAN, file byte for byte the same.
+NOT CHECKED: unanswered bars; other does_it_work slices; right-notes-now-blue; which landing moved what; tests.
+```
