@@ -10,6 +10,14 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2027-01-02 -- Landing 0102a: deciding faster (2.770), the bar's rest with no meter (2.773, ON), Probe EO (2.772)
+
+STAGED. 2.770 is speed only (no switch): on the merged tree Litolff p0-3, Brahms p18-19 and p3-5 re-decide byte-identical to main (file and
+every row), 254/265/412 s before, 153/141/224 s after; peak 5.8-8.7 GB (before 5.4-7.8). 2.773: `OMR_BAR_REST_WRITTEN_WITH_NO_METER` default
+ON (0/false/no/off turns it off): a whole rest alone in its line is the bar's rest even where no meter is known; Litolff p5 67 and Brahms p25
+70 rests wrong->right, nothing broken; LilyPond of Litolff p4-5 compiles, 7 bar checks fail (81 off). The score says per page whether a meter
+was in force. One fast-tier run for both. Work files `library/_manager-reads-0102/landing-a/`.
+
 ## 2027-01-01 -- 2.765 landed: one command says whether a change works
 
 `python3 -m tools.omr.staged.does_it_work` (STAGED, a checking tool: no reader, default or exported byte changes) re-decides the kept saved

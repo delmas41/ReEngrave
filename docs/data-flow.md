@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 183 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 26 gaps; 495 flag predicates; 34 record calls this map cannot resolve.
+Today: 183 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 26 gaps; 496 flag predicates; 34 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -112,7 +112,7 @@ The two numbers (or C) that say how long a bar is.
 - **read by ADJUDICATE** (11): `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_meter_read_at_this_cell`, `adjudicators/rhythm.py:_adjacent_corroborated_cautionary`, `adjudicators/rhythm.py:_carry_meter`, `adjudicators/rhythm.py:_cut_sign_at_one_place`, `adjudicators/rhythm.py:_form_for_length`, `adjudicators/rhythm.py:_meter_changes`, `adjudicators/rhythm.py:_meter_in_force` +3 more
 - **read by EVALUATE** (5): `rule no_dot_on_a_note_that_fills_the_bar`, `rule reconcile_chord_duration`, `rule reconcile_duration`, `rule reinstate_rest_between_staves`, `rule size_measure_rest`
 - **read by INFER** (10): `infer rule collapse_narrowed_by_bar`, `infer rule dot_the_other_parts_print`, `inferences.py:_either_basis`, `inferences.py:_missed_dot_basis`, `inferences.py:_missed_dot_guesses`, `inferences.py:dot_other_parts_print`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline` +2 more
-- **read by EXPORT** (3): `export.py:_meter_return_marker`, `export.py:_meter_unread_marker`, `export.py:build`
+- **read by EXPORT** (4): `export.py:_meter_return_marker`, `export.py:_meter_unread_marker`, `export.py:_system_bar_length`, `export.py:build`
 - **written** (declared): `<time>`; a change holds until the printed return.
 - **flags on its readers' paths** (as the code resolves them today): `gather._meter_ocr_at_bar_enabled()=OFF`, `header_ink.enabled()=ON`, `page_pass.ledger_enabled()=ON`, `positions.positions_enabled()=OFF`
 - **open gaps** (2):
@@ -1547,7 +1547,7 @@ Which edition and movement this is; scanned or engraved.
 - `meter` read by ADJUDICATE: `adjudicators/rhythm.py:_adjacent_corroborated_cautionary`, `adjudicators/rhythm.py:_carry_meter`, `adjudicators/rhythm.py:_form_for_length`, `adjudicators/rhythm.py:_meter_in_force`
 - `meter` read by EVALUATE: `rule no_dot_on_a_note_that_fills_the_bar`, `rule reconcile_chord_duration`, `rule reconcile_duration`, `rule reinstate_rest_between_staves`, `rule size_measure_rest`
 - `meter` read by INFER: `infer rule collapse_narrowed_by_bar`, `infer rule dot_the_other_parts_print`, `inferences.py:_either_basis`, `inferences.py:_missed_dot_basis`, `inferences.py:_missed_dot_guesses`, `inferences.py:dot_other_parts_print`, `inferences.py:lone_event_decline`, `inferences.py:missed_dot_decline`, `inferences.py:solve_bare_stem_bar`, `inferences.py:two_lengths_decline`
-- `meter` read by EXPORT: `export.py:_meter_return_marker`, `export.py:_meter_unread_marker`, `export.py:build`
+- `meter` read by EXPORT: `export.py:_meter_return_marker`, `export.py:_meter_unread_marker`, `export.py:_system_bar_length`, `export.py:build`
 - `meter` belongs to: `--mark meter`
 
 ### `meter_cut_sign` (Q.METER_CUT_SIGN) -- LIVE
