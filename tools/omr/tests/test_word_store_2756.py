@@ -1,4 +1,4 @@
-"""ROADMAP 2.756 round 2 -- the reader knows a score's words before it reads any page of it (switch `OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, default OFF;
+"""ROADMAP 2.756 round 2 -- the reader knows a score's words before it reads any page of it (switch `OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, default ON 2027-01-01;
 `tools/omr/staged/word_store.py`).
 
 The controls are REAL page pixels of the 12-31 failures (`data_word_store_2756.npz`, cut by `benchmarks/words-reader-2755-2026-12/scripts/make_store_fixture.py`):
@@ -64,16 +64,16 @@ def test_a_word_printed_only_twice_is_not_known(fx):
     assert PW.patterns(_copies(z, two + meta["third_copy"]))
 
 
-def test_switch_is_off_unset_and_needs_the_words_switch(monkeypatch):
-    assert not WS.enabled() and not WS.active()
-    for v in ("", "0", "false", "no", "off", "2"):
+def test_switch_is_on_unset_and_needs_the_words_switch(monkeypatch):
+    assert WS.enabled() and WS.active()
+    for v in ("0", "false", "no", "off"):
         monkeypatch.setenv(WS.ENV, v)
-        assert not WS.enabled()
-    for v in ("1", "true", "yes", "on"):
+        assert not WS.enabled() and not WS.active()
+    for v in ("", "1", "true", "yes", "on"):
         monkeypatch.setenv(WS.ENV, v)
-        assert WS.enabled() and not WS.active()
-    monkeypatch.setenv(PW.ENV, "1")
-    assert WS.active()
+        assert WS.enabled()
+    monkeypatch.setenv(PW.ENV, "0")
+    assert WS.enabled() and not WS.active()
 
 
 def _store_of(tmp_path, pdf, copies, free=True):

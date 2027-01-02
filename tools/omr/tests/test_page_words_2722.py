@@ -1,4 +1,4 @@
-"""ROADMAP 2.722 -- the words are read off the untouched page (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF; `tools/omr/staged/page_words.py`,
+"""ROADMAP 2.722 -- the words are read off the untouched page (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default ON 2027-01-01; `tools/omr/staged/page_words.py`,
 `gather.gather_direction_words`, `gather.gather_page_word_fills`).
 
 Controls are REAL page pixels with the readers' own readings of them (`data_page_words_2722.npz`, cut by
@@ -50,18 +50,16 @@ def sempre(fx):
     return NS(look=lk, pats=PW.patterns(cs), printed=PW.printed_forms(cs))
 
 
-def test_switch_is_off_unset_and_an_allow_list(monkeypatch):
+def test_switch_is_on_unset_and_a_deny_list(monkeypatch):
     monkeypatch.delenv(PW.ENV, raising=False)
-    assert not PW.enabled()
-    for v in ("", "0", "false", "no", "off", "2"):
+    assert PW.enabled()
+    for v in ("0", "false", "no", "off", "OFF"):
         monkeypatch.setenv(PW.ENV, v)
         assert not PW.enabled()
-    for v in ("1", "true", "yes", "on", "ON"):
+    for v in ("", "1", "true", "yes", "on"):
         monkeypatch.setenv(PW.ENV, v)
         assert PW.enabled()
 
-
-# ── the rule ─────────────────────────────────────────────────────────────────
 
 def test_an_exactly_spelled_word_is_sure_and_a_phrase_is_whole(sempre):
     ws = PW.written_words(sempre.look)
@@ -225,7 +223,7 @@ def test_a_held_word_is_written_as_it_is_where_the_phrase_does_not_come_together
 
 
 def test_unset_the_fills_file_nothing(monkeypatch, sempre):
-    monkeypatch.delenv(PW.ENV, raising=False)
+    monkeypatch.setenv(PW.ENV, "0")
     log = Log()
     assert G.gather_page_word_fills(log, PW.State([sempre.look]), None) == 0 and not list(log.all_rows())
 
@@ -254,7 +252,7 @@ def test_a_guessed_dynamic_beside_its_word_is_not_written_twice(monkeypatch):
     from tools.omr.tests.test_staged_word_dynamic_marking import _run_with
     markings = [{"text": "p cresc.", "word": "cresc.", "dynamics": ["p"], "word_first": False, "absorbs_dynamics": ["p"], "reason": "beside_it"}]
     guess = json.dumps({"text": "p", "guess": {"rule": "x"}})
-    for on, want in (("1", [(10.0, "dynamics_guess"), (40.0, "words")]), ("", [(10.0, "dynamics_guess"), (40.0, "marking")])):
+    for on, want in (("1", [(10.0, "dynamics_guess"), (40.0, "words")]), ("0", [(10.0, "dynamics_guess"), (40.0, "marking")])):
         monkeypatch.setenv(PW.ENV, on)
         _SX, cell = _run_with([(10.0, "dynamics_guess", guess), (40.0, "words", "cresc.")], markings)
         assert [(x, k) for x, k, _t in cell.directions] == want
@@ -287,7 +285,7 @@ def test_sempre_after_a_marking_stands_in_that_markings_bar():
 
 def _bar_with(directions, box, monkeypatch, on=True):
     from tools.omr.staged import export as SX
-    monkeypatch.setenv(PW.ENV, "1" if on else "")
+    monkeypatch.setenv(PW.ENV, "1" if on else "0")
     cell = SX.Cell(0, 0, 0, 0)
     cell.directions = list(directions)
     rec = NS(verdict=lambda q, s: {"detail": {"guessed_words": [{"box": box}]}} if q == SX.Q.DIRECTION else {})

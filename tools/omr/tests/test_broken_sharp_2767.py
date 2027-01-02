@@ -46,20 +46,20 @@ def _read(name, on):
             blocked |= {i for i, sh in SM.strokes_in_box(res, box) if sh >= SM.COVER_SHARE_MIN}
     d = [x for x, y in zip(dets, m["dets"]) if y["gi"] == m["gi"]][0]
     box = (float(d.x_canonical), float(d.y_canonical), float(d.x_canonical + d.width_canonical), float(d.y_canonical + d.height_canonical))
-    with mock.patch.dict(os.environ, {AF.BROKEN_SHARP_ENV: "1" if on else ""}):
+    with mock.patch.dict(os.environ, {AF.BROKEN_SHARP_ENV: "1" if on else "0"}):
         return G._family_row_on(res, d.smufl_name, box, blocked, [r[0] for r in d.one_ink_rivals], sp, raster["no_staff"])
 
 
 class BrokenSharp(unittest.TestCase):
-    def test_off_by_default(self):
+    def test_on_by_default_since_2027_01_01(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(AF.BROKEN_SHARP_ENV, None)
-            self.assertFalse(AF.broken_sharp_enabled())
-        for v, on in (("1", True), ("on", True), ("0", False), ("", False)):
+            self.assertTrue(AF.broken_sharp_enabled())
+        for v, on in (("1", True), ("on", True), ("0", False), ("off", False), ("", True)):
             with mock.patch.dict(os.environ, {AF.BROKEN_SHARP_ENV: v}):
                 self.assertEqual(AF.broken_sharp_enabled(), on, v)
 
-    def test_the_case_unset_reads_a_flat_over_the_detector(self):
+    def test_the_case_switched_off_reads_a_flat_over_the_detector(self):
         fam = _read("clarinets_18", on=False)
         self.assertEqual((fam["detector_type"], fam["type"], fam["why"]), ("sharp", "flat", "one_stem_with_a_bowl"))
 

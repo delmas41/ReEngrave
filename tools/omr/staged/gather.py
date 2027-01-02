@@ -9798,7 +9798,7 @@ def _family_row_on(res: Any, smufl_name: str, box: Sequence[float], blocked: Any
             fam[k_] = sorted({parent[i] for i in fam[k_]})
     else:
         fam = _acc_family.family_row(smufl_name, box, res.strokes, shares, sp, blocked=sorted(blocked), rivals=rivals)
-    # ROADMAP 2.767 (flag OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT, OFF): a flat whose own ink shows a sharp's marks is not named
+    # ROADMAP 2.767 (flag OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT, default ON 2027-01-01): a flat whose own ink shows a sharp's marks is not named
     return _acc_family.never_a_flat_from_a_sharp(fam, res.strokes, image, box, sp)
 
 
@@ -17028,7 +17028,7 @@ def gather_letter_mold_players(log: Log, state: Any, *, progress: bool = False) 
 
 
 def gather_page_word_fills(log: Log, state: Any, molds: Any, *, store: Any = None, progress: bool = False) -> int:
-    """ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF), AFTER the page loop: the score's own sure words, of every page of this
+    """ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default ON 2027-01-01), AFTER the page loop: the score's own sure words, of every page of this
     gather call, are the patterns that find the rest (`page_words.guessed_words`, its nevers there). One `Q.LETTER_MOLD_FILL` row of kind `word` per word
     on its SYSTEM, read at ADJUDICATE by `adjudicators/text._letter_mold_words` as 2.710's are: GUESSED, written blue, claiming nothing. A place where the
     reader spells another word, or another letter stands against the fit, is abstained with its `why`. BEFORE `gather_letter_mold_fills`, whose looks
@@ -19868,7 +19868,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
     per-measure cell whose padding reaches into the neighbour; a direction
     word never does.
 
-    ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF): with it ON none of the reader above runs. The words are read off
+    ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default ON 2027-01-01): with it ON none of the reader above runs. The words are read off
     the untouched page (`page_words.for_gather`; its module doc is the rule), and only what is filed, and the four states, are this function's.
     """
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
@@ -20195,7 +20195,7 @@ def _document_identity_enabled() -> bool:
 
 
 def gather_word_store(log: Log, pdf_path: Any) -> Any:
-    """ROADMAP 2.756 round 2 (switch `OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, default OFF), ONCE before the first page: the score's clean word copies,
+    """ROADMAP 2.756 round 2 (switch `OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, default ON 2027-01-01), ONCE before the first page: the score's clean word copies,
     learned by a pass over the whole score (`word_store`, its rule and nevers there). Files one `Q.LETTER_MOLD_FILL` row of kind `word_store` on the
     DOCUMENT either way (no consumer of fills takes it: they ask for a bar's own `word` or `players` rows): what was
     loaded, or that there is none and why -- the read then knows only its own pages' words, and says so. Returns the store or None."""
@@ -21132,13 +21132,13 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER every claim reader of the page -- this page's clean copies of each read dynamic and word,
         # and its look (ink, the ink its claim rows hold, the readings' places) for the fill after the page loop. Files nothing.
         gather_letter_mold_page(log, int(getattr(pws.page, "page_index", 0)), _lm_gray(pws), _letter_molds, progress=progress)
-        if getattr(pws, "page_words_look", None) is not None:      # ROADMAP 2.722 (switch OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE, default OFF): kept for the fills after the last page
+        if getattr(pws, "page_words_look", None) is not None:      # ROADMAP 2.722 (switch OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE, default ON 2027-01-01): kept for the fills after the last page
             _page_words_state.pages.append(pws.page_words_look)
         _positions.gather_family_positions(log, pws, cells, local, detections)
 
     finish_far_head_ledger_positions(log, far_head_state)
     # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER the page loop -- the molds from every page's clean copies, fitted where the readers wrote nothing.
-    gather_page_word_fills(log, _page_words_state, _letter_molds, store=_word_store, progress=progress)      # ROADMAP 2.722 (default OFF): BEFORE the mold fills, so a word is filled once
+    gather_page_word_fills(log, _page_words_state, _letter_molds, store=_word_store, progress=progress)      # ROADMAP 2.722 (default ON 2027-01-01): BEFORE the mold fills, so a word is filled once
     gather_letter_mold_fills(log, _letter_molds, progress=progress)
     gather_letter_ink(log, _letter_molds, progress=progress)     # ROADMAP 2.757 (default OFF): one printed letter counted once, by the score's own letter models
     gather_letter_mold_players(log, _letter_molds, progress=progress)     # its own switch OMR_LETTER_MOLDS_TWO_PLAYERS (ON since landing run 16): "a 2"

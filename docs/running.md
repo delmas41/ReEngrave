@@ -238,6 +238,10 @@ from its environment takes `OMR_DETECTOR_CACHE=<that path>` among its `KEY=V` ar
 the page, a different crop, `imgsz` or conf floor, or another ultralytics or torch version is a miss and is read fresh. The process
 prints `detector-cache: N hit, M miss` on exit: a second read of the same pages should say 0 miss.
 
+**A score's words are learned before it is read (ROADMAP 2.756, ON).** Once per score, and again after the words reader's own source or the lexicon
+changes: `python3 -m tools.omr.staged.word_store build SCORE.pdf` (one process, about half an hour for an 87-page score). Where no store fits, the read
+knows only its own pages' words, prints that it has none and files it on the record.
+
 **Read the same cells (ROADMAP 2.231, the master cell map).** Cells are cut fresh in every gather, so an upstream staff or
 barline change moves them and two arms can read different cells. A MASTER (`tools/omr/staged/cell_map.py`, machine-local
 under `library/_shared-records/cell-maps/<pdf-sha16>-dpi600/`, gitignored) freezes per page every staff, barline, the

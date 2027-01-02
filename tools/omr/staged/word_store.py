@@ -1,5 +1,5 @@
 """ROADMAP 2.756 round 2 -- THE READER KNOWS A SCORE'S WORDS BEFORE IT READS ANY PAGE OF IT (STAGED GATHER; switch
-`OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, default OFF; needs `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`).
+`OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, default ON 2027-01-01; needs `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`).
 
 CAUSE (the 12-31 page read). A word is known by its shape once three clean copies of it have been read, but only among the pages of ONE page read, which holds two to
 four: `più`, `cresc.` and `a 2` had fewer than three alike copies there, so five words were lost or turned into dynamic letters. A musician has seen `cresc.` a hundred
@@ -53,8 +53,8 @@ NEVER_SCORES = ("imslp984073",)
 
 
 def enabled() -> bool:
-    """`OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, default OFF: an allow-list; only 1, true, yes or on turns it on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, ON by default since 2027-01-01; 0, false, no or off turn it OFF."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def active() -> bool:

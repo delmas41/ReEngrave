@@ -554,7 +554,7 @@ def family_row(detector_class: str, box: Sequence[float], strokes: Sequence[Any]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.767 -- A SHARP WITH ONE UPRIGHT BROKEN IS NEVER CALLED A FLAT (flag `OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT`, OFF by default)
+# ROADMAP 2.767 -- A SHARP WITH ONE UPRIGHT BROKEN IS NEVER CALLED A FLAT (flag `OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT`, default ON 2027-01-01)
 # ─────────────────────────────────────────────────────────────────────────────
 #: CAUSE (Litolff p1 Clarinets bar 18): a printed sharp whose right upright is missing between its two bars. `read_type` counts only an upright of
 #: `STEM_MIN_SP` or more, so one is left; the two bars and what remains of the other upright are the "bowl"; it answers flat, over the detector.
@@ -582,8 +582,8 @@ BAR_MIN_H_SP = 0.15
 
 
 def broken_sharp_enabled() -> bool:
-    """`OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT` (ROADMAP 2.767), default OFF: only 1, true, yes or on enable it."""
-    return os.environ.get(BROKEN_SHARP_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT` (ROADMAP 2.767), ON by default since 2027-01-01; 0, false, no or off turn it OFF."""
+    return os.environ.get(BROKEN_SHARP_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _runs(flags: Any) -> List[Tuple[int, int]]:

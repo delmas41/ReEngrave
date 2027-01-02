@@ -33,7 +33,7 @@ from tools.omr.staged.record import ABSTAIN, Log, Outcome, Q, READERS
 @pytest.fixture(autouse=True)
 def _the_wiped_page_reader(monkeypatch):
     """This file tests how the wiped-page reader's words are filed; with ROADMAP 2.722's switch on that reader does not run (`test_page_words_2722.py`)."""
-    monkeypatch.delenv("OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE", raising=False)
+    monkeypatch.setenv("OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE", "0")  # ON by default: these test the old wiped-page reader
 
 
 # ─────────────────────────────────────────────────────────────────────────────
