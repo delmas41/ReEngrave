@@ -143,3 +143,50 @@ resizing gives different last bits, so no cut was taken; changing the grid or wi
 
 Not checked: pages other than these two; a multi-page slice or a held page (no head shape yet) in a real read; timing on a quiet
 machine; the whole fast tier; the record of a read with the cache against one with no cache variable at all (2.189 did that).
+
+## 2.770 -- the deciding stage faster, same file (STAGED ADJUDICATE to EXPORT, speed only; no switch)
+
+CAUSE: work that grows with the record was redone per decision: the grouping of readings compared every pair of interpretations, every
+row filed was admitted, looked up and re-spelled one call at a time, and Python re-walked millions of live rows looking for garbage.
+PROCESS LESSON: the first shortcut for the pair test (a set built per call) made the slow slice slower (157 to 205 s) with every test
+green; only the timed slice showed it.
+
+**Before (main 392d37b6d), Litolff p4-5, cProfile.** `correlated_groups` 38 of 156 s (25,000 calls; 71 million `find` calls);
+`_admit` 18 s (15.5 million calls, nearly all answering True for a plain reading); `to_key` 9 s (4 million calls); the vocabulary check
+9 s (197,000 rows filed, the vocabulary rebuilt from the class body each time); `closure` 8 s (2 million). Sampled on Brahms p18-19:
+grouping 40% of 266 s. Garbage collection 9 of 69 s on the half-cut tree (21 full passes, 7 s).
+
+**Cut.** (1) Grouping: one node per (reader, crop, quantity) bucket; an interpretation is held against clusters already found, not
+against every other row; a directly shared row answers before any ancestry is spelled (`Log.direct`, a set per row, at most 5 million
+ids). (2) `Evidence.rows`: rows of a quantity that holds no stem view and no held-out tier are admitted without a call; a wider `rows`
+query is kept until that quantity is written. (3) `Subject` keeps its key and ancestors; the vocabulary keeps its members.
+(4) `subjects_for` reads the per-quantity index instead of every row. (5) Fewer garbage collections while deciding
+(`run_meter.fewer_collections`; thresholds put back). (6) `head_ink` takes each stroke's centre once; `remap_row_ids` skips numbers.
+Why no answer can change: each grouping node is a set the definition already joins, output order is first-seen as before; a kept value
+is a pure function of an append-only log (the `rows` keep is versioned by the quantity's write count); a collection frees only the
+unreachable. `tests/test_deciding_faster_2770.py` holds the grouping and the pair test against the all-pairs definition on random
+logs, with a planted error for each kept thing that the comparison catches.
+
+**Proof** (`probe2770/proof.sh`; kept outputs in `library/_manager-reads-0101/l2770/`). The nine slices of the 2027-01-01 landing read,
+UNSET records, `origin/main` against the branch, one process, load under 15 at each start: exported MusicXML byte-identical on all
+nine; every observation, abstention and verdict row, the summary, the export report, the counts and a 1-in-97 sample of spelled bases
+byte-identical on all nine. No field differs (the probe writes no provenance, so a page read's commit and timing fields are not
+compared). The proof ran at 0b1894e1f; the later commit adds a hit counter, re-checked on Litolff p4-5.
+
+Seconds, before to after (peak GB): lit45 94 to 58 (2.6 to 2.9); bra1819 269 to 144 (6.2 to 7.0); bra78 119 to 74 (3.2 to 3.4);
+bra01 168 to 104 (3.6 to 4.0); bra2425 231 to 123 (5.7 to 6.4); bra1314 235 to 110 (5.0 to 5.6; the before run ended at load 28);
+lit03 246 to 151 (5.2 to 5.8); lit69 238 to 144 (6.0 to 6.4); bra35 421 to 235 (7.9 to 8.8). All nine: 2,021 to 1,143 s. At two
+processes, longest first, that is about 10 minutes of deciding (arithmetic, not run), so the 10-minute target is NOT shown met.
+
+**Neighbour pages: not built.** Document-wide decisions (movement spans, the part and system keys, instrument identity against the
+document's largest system) read every loaded page, so a neighbour's verdicts depend on the scored page; a neighbour-only cache could
+answer stale. Verdict ids also number through the whole slice.
+
+**For 2.765:** `does_it_work.decide` calls `pipeline.decide`, so its stages gain; its rebuild and export need
+`@run_meter.fewer_collections()` on that function too.
+
+**Next cut.** The load and rebuild (about 15 s of 144 on bra1819), the export (11 s: `obs_of` scans, the GATHER source parsed once a
+slice), the grouping's one linear walk over each decision's thousands of rows, the stroke owner computing a cell's view twice.
+
+Not checked: a page read (GATHER plus deciding) end to end; two processes at once; the slow tests and the whole fast tier; a run with
+switches set; `does_it_work` itself on this tree; a Python hash seed other than 0.
