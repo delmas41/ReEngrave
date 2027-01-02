@@ -10,6 +10,16 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2027-01-01 -- Landing 0101d: the words reader ON with the score's words learned first; broken sharp ON; page read faster
+
+STAGED. Default ON, each turned off by 0/false/no/off: `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, `OMR_COPIED_WORD_NEVER_ON_A_BARLINE`,
+`OMR_WORDS_KNOWN_FROM_EARLIER_PAGES`, `OMR_WORD_LEAVES_THE_MARK_UNDER_ITS_FEET`, `OMR_KNOWN_WORD_LETTER_IS_NO_DYNAMIC`,
+`OMR_DYNAMIC_GIVES_A_WORD_ITS_LETTERS_BACK`, `OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, `OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT`.
+2.768 (speed, no switch) landed too. A score's words are built once: `python3 -m tools.omr.staged.word_store build SCORE.pdf` (Brahms 34 min,
+Litolff 29 min; again after the words reader's source changes). One read of Brahms p1, p19 and Litolff p1-3, on against off: right->wrong 0;
+one unwritten->wrong, Brahms p19 Contrabassoon 364 `più ff` for one f (older two-box count, 2.757's). Written words still carry odd capitals on
+the Litolff (`cresC.`, `CreSC.`). Work files `library/_manager-reads-0101/landing-d/`.
+
 ## 2027-01-01 -- Landing 0101 page read filed; three more switches ON
 
 STAGED. Default ON, turned off by 0/false/no/off: 2.728 rule A (`OMR_ARC_ENDS_ON_THE_NOTE_ITS_TIP_STANDS_OVER`), 2.759

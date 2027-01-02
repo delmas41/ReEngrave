@@ -1,5 +1,5 @@
 """ROADMAP 2.722 -- THE WORDS ARE READ OFF THE UNTOUCHED PAGE (STAGED GATHER, the page-wide pass; switch
-`OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF).
+`OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default ON 2027-01-01).
 
 Sean 2026-12-29: "build the words and recount". The design is ROADMAP 2.716's (`benchmarks/words-from-scratch-2716-2026-12/FINDINGS.md`).
 
@@ -87,11 +87,11 @@ _DARK = 90          # on the 0..255 ink picture (255 = black)
 
 
 def enabled() -> bool:
-    """`OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF: an allow-list; only 1, true, yes or on turns it on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, ON by default since 2027-01-01; 0, false, no or off turn it OFF."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
-# ── ROADMAP 2.756: five rules for the words reader (Probe EL), each its own switch, all default OFF (allow-lists) ──
+# ── ROADMAP 2.756: five rules for the words reader (Probe EL), each its own switch, all default ON 2027-01-01 (deny-lists) ──
 
 ENV_BARLINE = "OMR_COPIED_WORD_NEVER_ON_A_BARLINE"
 ENV_EARLIER = "OMR_WORDS_KNOWN_FROM_EARLIER_PAGES"
@@ -101,28 +101,28 @@ ENV_GIVES_BACK = "OMR_DYNAMIC_GIVES_A_WORD_ITS_LETTERS_BACK"
 
 
 def barline_ink_enabled() -> bool:
-    """`OMR_COPIED_WORD_NEVER_ON_A_BARLINE`, default OFF: the letter copier holds the whole barline's ink, not only a staff's height of it."""
-    return os.environ.get(ENV_BARLINE, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_COPIED_WORD_NEVER_ON_A_BARLINE`, ON by default since 2027-01-01; 0, false, no or off turn it OFF: the letter copier holds the whole barline's ink, not only a staff's height of it."""
+    return os.environ.get(ENV_BARLINE, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def earlier_pages_enabled() -> bool:
-    """`OMR_WORDS_KNOWN_FROM_EARLIER_PAGES`, default OFF: a word printed clearly three times is known on every later page, and `a 2` counts as a word."""
-    return os.environ.get(ENV_EARLIER, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_WORDS_KNOWN_FROM_EARLIER_PAGES`, ON by default since 2027-01-01; 0, false, no or off turn it OFF: a word printed clearly three times is known on every later page, and `a 2` counts as a word."""
+    return os.environ.get(ENV_EARLIER, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def feet_enabled() -> bool:
-    """`OMR_WORD_LEAVES_THE_MARK_UNDER_ITS_FEET`, default OFF: a word claims its letters' ink, never a separate mark that begins under their feet."""
-    return os.environ.get(ENV_FEET, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_WORD_LEAVES_THE_MARK_UNDER_ITS_FEET`, ON by default since 2027-01-01; 0, false, no or off turn it OFF: a word claims its letters' ink, never a separate mark that begins under their feet."""
+    return os.environ.get(ENV_FEET, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def no_dynamic_enabled() -> bool:
-    """`OMR_KNOWN_WORD_LETTER_IS_NO_DYNAMIC`, default OFF: a letter of a known word is never spelled as a dynamic."""
-    return os.environ.get(ENV_NO_DYNAMIC, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_KNOWN_WORD_LETTER_IS_NO_DYNAMIC`, ON by default since 2027-01-01; 0, false, no or off turn it OFF: a letter of a known word is never spelled as a dynamic."""
+    return os.environ.get(ENV_NO_DYNAMIC, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def gives_back_enabled() -> bool:
-    """`OMR_DYNAMIC_GIVES_A_WORD_ITS_LETTERS_BACK`, default OFF: a dynamic that starts inside a known word gives the word its letters back."""
-    return os.environ.get(ENV_GIVES_BACK, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_DYNAMIC_GIVES_A_WORD_ITS_LETTERS_BACK`, ON by default since 2027-01-01; 0, false, no or off turn it OFF: a dynamic that starts inside a known word gives the word its letters back."""
+    return os.environ.get(ENV_GIVES_BACK, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def counts_as_a_word(w: "Word") -> bool:
@@ -992,8 +992,8 @@ def guessed_words(lk: PageLook, pats: Sequence[Tuple[str, np.ndarray, int]], pri
 def words_there(lk: PageLook, before: Sequence[PageLook] = (), scope: Any = None) -> List[Word]:
     """The words this page shows by the shape of the sure words of the pages read so far, one by one: known as TEXT before the dynamics are read, so the p of a
     misspelled `più` is no dynamic. They are written, blue, only after the last page (`gather.gather_page_word_fills`), by every page's patterns."""
-    if before and earlier_pages_enabled():
-        # rule 2: the earlier pages only ADD words: what the page knows by itself stays as it knew it (`sempre più` known whole)
+    if before and (earlier_pages_enabled() or any(getattr(k, "png", None) == b"" for k in before)):
+        # rule 2 (and the whole score's own words, `word_store`: a stored page holds copies and no picture): the other pages only ADD words: what the page knows by itself stays as it knew it (`sempre più` known whole)
         own = words_there(lk, (), scope)
         mine = list(lk.alone)
         more = [w for w in _words_there(lk, before, scope) if not any(overlap(w.box, o.box) > 0.4 for o in own)]

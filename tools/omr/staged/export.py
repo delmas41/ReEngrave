@@ -86,7 +86,7 @@ from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what thi
 from . import mark_place as _mark_place             # ROADMAP 2.715 (switch, default ON): a dynamic or word is written at the note it is printed with
 from . import arc_named_after as _arc_named_after   # ROADMAP 2.734 (switch OMR_ARC_BOUND_FIRST_THEN_NAMED, default ON 2027-01-01)
 from . import small_rules as _small_rules           # ROADMAP 2.721 (switch OMR_SMALL_PRINT_RULES, default ON)
-from . import page_words as _page_words             # ROADMAP 2.722 (switch, default OFF): the words are read off the untouched page
+from . import page_words as _page_words             # ROADMAP 2.722 (switch, default ON 2027-01-01): the words are read off the untouched page
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
 from . import ink_at_export as _ink_end             # ROADMAP 2.736 / 2.738 (four switches, default ON 2026-12-31 (Sean)): the last stage may not drop ink without saying so
 
@@ -16350,6 +16350,12 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
              for b in lst if all(k in b for k in ("page", "system", "staff", "cell"))],
             [a for a in rec.abstentions if a.get("quantity") == Q.GLYPH_BOX and a.get("reader") == "yolo_rescue_stem_head"],
             held_staves=_FILED.staves if _FILED is not None else ())
+    # ROADMAP 2.756 r2 (switch OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE): only present when the switch put a row on the record -- whether the score's own
+    # words were known before this read, or why not.
+    _ws = [(r, r in rec.observations) for r in rec.obs_of(Q.LETTER_MOLD_FILL) + [a for a in rec.abstentions if a.get("quantity") == Q.LETTER_MOLD_FILL]
+           if (r.get("detail") or {}).get("kind") == "word_store"]
+    if _ws:
+        report["word_store"] = dict(_ws[0][0]["detail"], loaded=_ws[0][1])
     # ROADMAP 2.333: only present when the flag is on, so OFF writes the report it always wrote.
     if dropped_head_marks_mode() != "off":
         report["dropped_head_marks"] = {
