@@ -452,15 +452,13 @@ def head_ink(heads: Sequence[Dict[str, Any]], strokes: Dict[int, Dict[str, Any]]
     slur) is not the head's. Same definition as the contact pass's `core`. Pure."""
     held = held or {}
     out: Dict[Any, set] = {}
+    # ROADMAP 2.770, SPEED ONLY: the strokes that may be a head's, each with its centre, once -- not once per head.
+    loose = [(int(o), (s["box"][0] + s["box"][2]) / 2.0, (s["box"][1] + s["box"][3]) / 2.0)
+             for o, s in strokes.items() if s.get("kind") not in ("vertical", "barline") and o not in held] if heads else []
     for h in heads:
         x0, y0, x1, y1 = h["box"]
         mine = {int(i) for i in (h.get("strokes") or ()) if int(i) in strokes}
-        for o, s in strokes.items():
-            if s.get("kind") in ("vertical", "barline") or o in held:
-                continue
-            b = s["box"]
-            if x0 <= (b[0] + b[2]) / 2.0 <= x1 and y0 <= (b[1] + b[3]) / 2.0 <= y1:
-                mine.add(int(o))
+        mine.update([o for o, x, y in loose if x0 <= x <= x1 and y0 <= y <= y1])
         out[h["id"]] = mine
     return out
 

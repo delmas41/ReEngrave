@@ -75,6 +75,9 @@ class DanglingRowId(ValueError):
     reports as a regression (2.153: 16 judged tiles)."""
 
 
+_NO_ID = frozenset((float, int, bool, type(None)))
+
+
 def remap_row_ids(x, id_map: Dict[str, str], *, where: str = "",
                   parent_verdicts: frozenset = frozenset()):
     """`x` with every row id it carries re-pointed through `id_map`.
@@ -93,7 +96,13 @@ def remap_row_ids(x, id_map: Dict[str, str], *, where: str = "",
     verdict the record does not hold, or a row written after this one
     (impossible in an append-only log).
     """
+    # ROADMAP 2.770, SPEED ONLY: a number, a flag or None holds no id; the recursion builds no closure for them.
+    if x.__class__ in _NO_ID:
+        return x
+
     def again(v):
+        if v.__class__ in _NO_ID:
+            return v
         return remap_row_ids(v, id_map, where=where,
                              parent_verdicts=parent_verdicts)
     if isinstance(x, str):

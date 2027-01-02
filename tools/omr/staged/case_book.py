@@ -86,6 +86,8 @@ import xml.etree.ElementTree as ET
 from fractions import Fraction
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+from .run_meter import fewer_collections
+
 #: An instrument, not a consumer: it names quantities of the saved read to REPORT and COMPARE them, never to decide.
 DERIVED_CHECK = True
 
@@ -331,6 +333,7 @@ def plant(rec: dict, subject: str, quantity: str, delta: int = 1) -> Tuple[dict,
 
 # ───────────────────────────── 4. deciding and reading back ─────────────────────────────
 
+@fewer_collections()          # ROADMAP 2.770: the rebuild and the export too, not the deciding stages alone
 def decide(rec: dict) -> Tuple[dict, str, dict]:
     """The real deciding stages over `rec`'s GATHER rows: (record json with verdicts, the traced MusicXML, the export report)."""
     from .review import rerun as RR
