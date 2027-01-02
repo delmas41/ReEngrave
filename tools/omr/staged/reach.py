@@ -578,7 +578,7 @@ NOT_A_STAGE = frozenset({
     "held_chord_ties.py",
     # ROADMAP 2.697: the two pure rules, the page binding's last step and the switch (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, ON since landing run 11, 2026-12-27) for "a chord's two ties are read as
     # a pair": it marks runs of `Q.PAGE_ARC_BINDING` (called from `ownership.adjudicate_page_arc_binding`) and its entries go in `Q.HELD_CHORD_TIE`; files no row of its own.
-    # ROADMAP 2.759: also the one guard of the later curve rules (`OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD`, built OFF): puts back a run a rule wrote onto a head held back as unread; files no row.
+    # ROADMAP 2.759: also the one guard of the later curve rules (`OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD`, default ON 2027-01-01): puts back a run a rule wrote onto a head held back as unread; files no row.
     "chord_tie_pair.py",
     # ROADMAP 2.726: three pure slur rules, their page steps and three switches (`OMR_ARC_GOES_TO_THE_STAFF_WHOSE_NOTES_IT_REACHES`, `OMR_ARC_PAIR_ONE_SLUR_PER_PLAYER`,
     # `OMR_ARC_TO_A_CHANGED_SIGN_IS_A_SLUR`, all default ON 2026-12-31 (Sean)): it marks runs of `Q.PAGE_ARC_BINDING` (called from `ownership.adjudicate_page_arc_binding`); files no row of its own.

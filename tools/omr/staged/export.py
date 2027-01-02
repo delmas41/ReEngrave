@@ -1561,14 +1561,14 @@ def note_slur_runs(ev: Optional[Dict[str, Any]], heads: Iterable[Dict[str, Any]]
     return out
 
 
-#: ROADMAP 2.761 (switch `OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`, built OFF). Sean 2027-01-01, asked "When only the curve is the guess, should we colour the
+#: ROADMAP 2.761 (switch `OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`, default ON 2027-01-01). Sean 2027-01-01, asked "When only the curve is the guess, should we colour the
 #: curve blue and leave its note black?": *"Leave note black."*
 CURVE_DOUBT_ENV = "OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK"
 
 
 def curve_doubt_leaves_note_black_enabled() -> bool:
-    """`OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`, default OFF (built 2027-01-01): only 1, true, yes or on turn it ON."""
-    return os.environ.get(CURVE_DOUBT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_CURVE_DOUBT_LEAVES_ITS_NOTE_BLACK`, ON by default since 2027-01-01 (Sean's standing rule): 0, false, no or off turn it OFF."""
+    return os.environ.get(CURVE_DOUBT_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def only_the_curve_is_guessed(guess: Optional[Dict[str, Any]], head: Optional[Dict[str, Any]] = None) -> bool:

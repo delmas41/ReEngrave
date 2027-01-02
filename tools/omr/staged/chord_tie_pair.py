@@ -123,7 +123,7 @@ def enabled() -> bool:
 
 # ───────────────────────────── ink held back as unread (ROADMAP 2.759) ─────────────────────────────
 
-#: ROADMAP 2.759 (default OFF). Some heads are held back from the arc binder as unread ink (`ownership._found_heads_withheld_from_arcs`); the list of heads below
+#: ROADMAP 2.759 (default ON 2027-01-01). Some heads are held back from the arc binder as unread ink (`ownership._found_heads_withheld_from_arcs`); the list of heads below
 #: (`_PageInk`), which every later curve rule reads, never asked. THE RULE: a curve ends only on a note that is written -- no curve rule writes a curve (or a partner
 #: tie) onto held ink, and none moves it to the note beside it: the curve is left as it stood before that rule (the binder's red where refused). The held head STAYS
 #: in the list, so a column never shrinks to its other note; what the list knows (`_PageInk.held_keys`) is asked of what each rule wrote (`HeldInk.run`), in one place.
@@ -134,8 +134,8 @@ HELD_WORD = "a_curve_is_never_written_on_ink_held_unread"
 
 
 def held_enabled() -> bool:
-    """`OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD` (ROADMAP 2.759), default OFF (allow-list)."""
-    return os.environ.get(ENV_HELD, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD` (ROADMAP 2.759), ON by default since 2027-01-01 (Sean's standing rule); 0/false/no/off turns it off."""
+    return os.environ.get(ENV_HELD, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _named(e: Dict[str, Any]) -> List[str]:

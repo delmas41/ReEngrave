@@ -95,6 +95,7 @@ def test_p3_oboes_bar_49_with_the_landed_defaults_2697_reads_the_g5s_arc_as_the_
     """Landing run 11: with 2.697 ON (default) the arc from the withheld G5's place is the chord's second tie (rule TWO), never a plain
     slur; Sean's bars say the G5 is tied (full-size Litolff p2 Oboes 49, right in proof run 12-27's all-on arm)."""
     monkeypatch.delenv("OMR_CHORD_TWO_TIES_READ_AS_A_PAIR", raising=False)
+    monkeypatch.setenv("OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD", "0")   # ON since 2027-01-01; on this pocket-size fixture it holds the G5's second tie back
     _w, by = _p3_runs(monkeypatch)
     a = by[30]
     assert (_end(a, "right"), a["status"], a.get("kind"), a.get("rule")) == ("glyph/3/0/1/1/3", "written", "tie", "chord_two_curves_are_its_two_ties")
@@ -129,6 +130,7 @@ def test_2759_rule_a_never_ends_a_curve_on_the_held_head_of_oboes_bar_293(monkey
 
 
 def test_2759_CONTROL_without_the_never_rule_a_writes_a_slur_onto_the_held_head(monkeypatch):
+    monkeypatch.setenv("OMR_ARC_NEVER_WRITTEN_ON_INK_HELD_UNREAD", "0")   # the second guard (2.759 r2), ON since 2027-01-01, would catch the same slur
     _w, _a, b, _tie, _end = _rule_a_runs(monkeypatch, disarm=True)
     assert (b["status"], b.get("kind"), b.get("start"), b.get("stop")) == ("written", "slur", "glyph/10/1/1/4/4", FOUND)
 

@@ -26,10 +26,10 @@ def _runs(name, on=True):
 
 @pytest.mark.parametrize("env,asked", zip(SWITCHES, ASKED))
 def test_each_switch_has_its_default_and_zero_turns_it_off(monkeypatch, env, asked):
-    """C and D are ON unset since 2026-12-31 (Sean); A (the tip) and B (pieces) stay OFF."""
+    """C and D are ON unset since 2026-12-31 (Sean), A (the tip) since 2027-01-01 (standing rule); B (pieces) stays OFF."""
     for k in SWITCHES:
         monkeypatch.delenv(k, raising=False)
-    assert [f() for f in ASKED] == [k in (W.ENV_ONE_END, W.ENV_OUTER) for k in SWITCHES]
+    assert [f() for f in ASKED] == [k in (W.ENV_TIP, W.ENV_ONE_END, W.ENV_OUTER) for k in SWITCHES]
     for v in ("0", "false", "no", "off", " OFF "):
         monkeypatch.setenv(env, v)
         assert not asked(), v
