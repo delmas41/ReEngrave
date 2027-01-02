@@ -4063,6 +4063,9 @@ RECORD_FORMAT = 2
 #: out first. Speed only.
 CLOSURE_MEMO_MAX_IDS = 60_000_000
 
+#: ROADMAP 2.770: the direct-rows memo (`Log.direct`) holds at most this many ids in all, then starts again. Speed only.
+DIRECT_MEMO_MAX_IDS = 5_000_000
+
 
 class AlreadyAdjudicated(RuntimeError):
     """A second verdict on one (subject, quantity) without `revises=`.
@@ -4120,7 +4123,7 @@ class Log:
                  "_quantity_version", "_desc_index_cache", "_desc_result_cache", "_rows_cache",
                  "_desc_index_builds", "_desc_result_builds", "_desc_result_hits",
                  "_closure_cache", "_qic_cache", "_subjects_cache", "_desc_prefix_cache",
-                 "_subject_keys", "_closure_memo_ids", "_direct_cache")
+                 "_subject_keys", "_closure_memo_ids", "_direct_cache", "_direct_memo_ids")
 
     def __init__(self) -> None:
         self._obs: dict[str, Observation] = {}
@@ -4159,6 +4162,7 @@ class Log:
         #: ROADMAP 2.770: `rows` of a wider scope, by (quantity, subject key, scope), with the quantity's count at build.
         self._rows_cache: dict[tuple, tuple] = {}
         self._direct_cache: dict[str, frozenset] = {}     # ROADMAP 2.770: `direct`, by row id (a row never changes)
+        self._direct_memo_ids = 0
         # exposed for tests / the roadmap-1.2 profile, never read by a
         # decision: how many times the expensive paths actually ran.
         self._desc_index_builds: dict[str, int] = {}
@@ -4586,7 +4590,12 @@ class Log:
         """ROADMAP 2.770, SPEED ONLY: `_edges(row)` as a set, made once per row."""
         kept = self._direct_cache.get(row.id)
         if kept is None:
-            kept = self._direct_cache[row.id] = frozenset(self._edges(row))
+            kept = frozenset(self._edges(row))
+            if self._direct_memo_ids > DIRECT_MEMO_MAX_IDS:
+                self._direct_cache.clear()
+                self._direct_memo_ids = 0
+            self._direct_cache[row.id] = kept
+            self._direct_memo_ids += len(kept)
         return kept
 
     def closure_of_many(self, row_ids: Sequence[str]) -> set:
@@ -4641,6 +4650,7 @@ class Log:
         if quantities:
             self._qic_cache.clear()
             self._direct_cache.clear()      # ROADMAP 2.770: both are pure functions of the log, rebuilt on the next ask
+            self._direct_memo_ids = 0
             self._rows_cache.clear()
         return n
 
