@@ -223,6 +223,9 @@ class _Bar:
     #: ROADMAP 2.544 r2 (`OMR_TIED_BAR_KEEPS_ITS_VOICE`): 2 on a one-voice bar whose tied note belongs to the lower voice of the bar beside it
     #: (`Cell.written_voice`): the bar stands in that voice's own context, so LilyPond draws the tie.
     written_voice: int = 0
+    #: ROADMAP 2.773 (`OMR_BAR_REST_WRITTEN_WITH_NO_METER`): the bar's length in quarters on a system with no meter, as its bars name it. It sets
+    #: LilyPond's bar TIMING only (no `\\time`, nothing printed), so the barlines fall where the bars end. None everywhere else.
+    timing_q: Optional[float] = None
 
 
 def _lily_gap_text(gap_units: int, divisions: int,
@@ -716,6 +719,8 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 _timed = SX._place_voices_in_time(streams, judged, divisions, cell.unplaced if cell else (), counters)
                 if _timed is not None:
                     streams = _timed
+            # ROADMAP 2.773 (none with it OFF): the MusicXML twin's bar rest where no meter is declared, from the ONE copy
+            events, streams = SX._bar_rest_without_a_meter(rec, run, events, streams, judged, divisions, counters)
             held = SX._bar_holds_out(events, streams, divisions, judged)
             # ⚠️ ROADMAP 2.117, THE LILYPOND TWIN of `_part_xml`'s branch: the
             # SAME planner (`SX._partial_bar_plan`), so the two files cannot
@@ -830,7 +835,8 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 _attach_seen_mark_words(SX._ink_end.solid_marks_of(cell), streams, events)      # ROADMAP 2.736 (none with it OFF): in a bar written red too
 
             if (len(events) == 1 and events[0].get("kind") == "rest"
-                    and (events[0].get("rest") or {}).get("measure_rest")):
+                    and (events[0].get("rest") or {}).get("measure_rest")
+                    and not events[0].get("bar_rest_without_a_meter")):      # ROADMAP 2.773: no meter to size `_Bar` by -- written as its event (r2.), with its colour
                 # ⚠️ THE WHOLE-REST-MEANS-THE-BAR CONVENTION, READ OFF THE
                 # SAME FLAG `staged.export._rest_xml` READS -- not re-derived
                 # from bar SHAPE the way `tools.omr.export._is_lone_measure_
@@ -902,6 +908,10 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
         if len(bars) - _run_first_bar == run.n_measures:
             for _j, _b in enumerate(bars[_run_first_bar:]):          # ROADMAP 2.544 r2 (0 on every bar with the switch off)
                 _b.written_voice = getattr(run.cells.get(_j), "written_voice", 0)
+        if SX.bar_rest_with_no_meter_enabled():
+            _q = SX._system_bar_length(rec, run.page, run.system)[0]
+            for _b in bars[_run_first_bar:]:
+                _b.timing_q = _q if _b.meter is None else None
         if run.held_neighbours and len(bars) > _run_first_bar:
             bars[_run_first_bar].held_neighbours = tuple(run.held_neighbours)       # ROADMAP 2.738 (c) (none with it OFF)
         if SX.header_clef_guessed_at(run, 0) and len(bars) > _run_first_bar:
@@ -1497,6 +1507,7 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
     prev_key: Any = object()
     key_as_read = key_only_as_read_enabled()
     prev_meter: Any = object()
+    prev_timing: Optional[float] = None
     for bar in bars:
         if bar.kind != "tacet":
             # ⚠️ `prev` IS NOT TOUCHED FOR A TACET BAR, matching `staged.
@@ -1549,6 +1560,12 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                 d = bar.meter.get("denominator", 4)
                 lines.append(f'{indent}  \\time {n}/{d}')
             prev_meter = bar.meter
+            if bar.meter is not None:
+                prev_timing = None              # `\\time` sets the bar's length itself
+        if bar.meter is None and bar.timing_q and bar.timing_q != prev_timing:
+            # ROADMAP 2.773: TIMING only -- no time signature is written or invented
+            lines.append(f'{indent}  \\set Timing.measureLength = #(ly:make-moment {round(bar.timing_q * 2)}/8)')
+            prev_timing = bar.timing_q
         lines.append(f'{indent}  ' + _render_bar(bar, wedges, counters))
         # ROADMAP 2.593 r7: a clef printed after this bar's marks -- written after the bar's rest (a decided whole-bar rest carries it here), or
         # after the event that carried it; either way it is the clef in force from the next bar, so the next bar does not state it again

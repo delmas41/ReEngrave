@@ -916,11 +916,20 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
         tmarks = None
         full = _fill_gaps([g if g is not None else c for g, c in zip(seq, cseq)], ncells, nsys, w.pages)
         div_now: Optional[int] = None
+        time_now: Optional[str] = None          # ROADMAP 2.773: the `<time>` in force in this part, and the page that first wrote it
+        time_page: Optional[int] = None
         for mi, m in enumerate(ms):
             d_ = m.find("attributes/divisions")
             if d_ is not None:
                 div_now = int(d_.text)
+            t_ = m.find("attributes/time")
+            if t_ is not None:
+                shown = "%s/%s" % (t_.findtext("beats"), t_.findtext("beat-type"))
+                if shown != time_now:
+                    time_now, time_page = shown, None
             cell = full[mi]
+            if time_now is not None and time_page is None and cell is not None:
+                time_page = cell[0]
             if cell is None:
                 w.unplaced += 1
                 continue
@@ -940,8 +949,28 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
                 w.bars[cell] = dict(voices=voices, marks=marks[mi], part=part.get("id"), rank=rank, number=m.get("number"), filled=seq[mi] is None,
                                     red_marks=red_marks_of(m), mark_flags=mflags[mi], slur_ends=slur_ends_of(m, div_now),
                                     accent_t=accent_onsets_of(m, div_now), staccato_t=accent_onsets_of(m, div_now, "staccato"),
-                                    marks_t=tmarks[mi])
+                                    marks_t=tmarks[mi], meter=None if time_now is None else (time_now, time_page))
     return w
+
+
+def meter_of_page(w: "Written", page: int) -> Dict[str, Any]:
+    """ROADMAP 2.773: did the file have a time signature in force on `page`? {bars, without, meter: "2/4" | None, from_page}."""
+    ms = [b.get("meter") for c, b in w.bars.items() if c[0] == page]
+    have = [x for x in ms if x]
+    first = min(have, key=lambda x: (x[1] if x[1] is not None else page, x[0])) if have else None
+    return dict(bars=len(ms), without=len(ms) - len(have), meter=first[0] if first else None, from_page=first[1] if first else None)
+
+
+def meter_line(page: int, m: Dict[str, Any], arm: str = "") -> str:
+    head = "p%d%s: " % (page, " (%s)" % arm if arm else "")
+    if m["meter"] is None:
+        return head + "NO METER -- bar rests and bar sums are not judged fairly on this page"
+    part = "" if not m["without"] else (" | NO METER on %d of %d bars -- bar rests and bar sums there are not judged fairly" % (m["without"], m["bars"]))
+    return head + "meter: known from page %s (%s)%s" % (m["from_page"], m["meter"], part)
+
+
+def _no_meter_rest_wrong(items: Sequence[dict]) -> int:
+    return sum(1 for i in items if i.get("no_meter") and i["verdict"] == "wrong")
 
 
 # ───────────────────────────── ROADMAP 2.618: his bar found by its PLACE on the page ─────────────────────────────
@@ -1660,6 +1689,10 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
             n_found += got is not None
             n0 = len(items)
             score_bar(parse_bar(b["events"]), got["voices"] if got else [], page, pl, is_string_staff(pl.get("staff_name")), items)
+            if got is not None and not got.get("meter"):      # ROADMAP 2.773: his bar rest on a bar with no `<time>` in force is counted apart
+                for i_ in items[n0:]:
+                    if i_["kind"] == "rest" and i_["truth"] == "bar" and i_["verdict"] == "wrong" and i_["got"] == "4.0":      # a plain whole rest
+                        i_["no_meter"] = True
             if arc_edge(w, page, pl["system"], pl["cell"], last_cells)[0]:
                 gone = _leaving_ties(b)
                 if gone:
@@ -1687,7 +1720,7 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
     name_first_losses(items)
     P = w.pairing
     aside_slurs = [u for u in unpaired if u.get("edge")]
-    return dict(plate=plate, items=items, covered=covered,
+    return dict(plate=plate, items=items, covered=covered, meter={page: meter_of_page(w, page) for page in covered},
                 other_end_not_loaded=dict(ties=aside_ties, slurs=aside_slurs, n=len(aside_ties) + len(aside_slurs)), not_covered=not_covered, bars=bars, unplaced=w.unplaced, measures=w.measures,
                 multi_cell=w.multi_cell, unpaired_slurs=unpaired, slur_counts=sl_counts, guess_flags=guess_flags_in(xml),
                 paired_by="place" if P is not None else "cell number (no record beside the file)",
@@ -2410,6 +2443,8 @@ def compare_files(off_xml: str, on_xml: str, plate: str, pages: Optional[Iterabl
     cmp_ = compare_items(ai, bi)
     all_pages = sorted(p for (pl_, p) in truth if pl_ == plate)
     return dict(plate=plate, pages_truth=all_pages, pages_both=both, pages_not_both=[p for p in all_pages if p not in both],
+                meter=dict(off={p: a["meter"][p] for p in both}, on={p: b["meter"][p] for p in both}),
+                no_meter_bar_rests_wrong=dict(off=_no_meter_rest_wrong(ai), on=_no_meter_rest_wrong(bi)),
                 off=dict(tally=tally(ai), bars=a["bars"], unplaced=a["unplaced"], not_covered=a["not_covered"], unpaired_slurs=a["unpaired_slurs"],
                          other_end_not_loaded=_aside_counts(a, both)),
                 on=dict(tally=tally(bi), bars=b["bars"], unplaced=b["unplaced"], not_covered=b["not_covered"], unpaired_slurs=b["unpaired_slurs"],
@@ -2434,10 +2469,28 @@ def compare_naturals(off_hosts: Sequence[dict], on_hosts: Sequence[dict], plate:
 
 # ───────────────────────────── what it says ─────────────────────────────
 
+def meter_lines(res: Dict[str, Any]) -> List[str]:
+    """ROADMAP 2.773: per scored page, whether the read had the movement's meter -- printed first. Then the bar rests of his counted apart."""
+    m = res.get("meter") or {}
+    off, on = m.get("off") or {}, m.get("on") or {}
+    L = []
+    for p in sorted(on):
+        if off.get(p) == on[p]:
+            L.append(meter_line(p, on[p]))
+        else:
+            L += [meter_line(p, off[p], "OFF")] if p in off else []
+            L.append(meter_line(p, on[p], "ON"))
+    n = res.get("no_meter_bar_rests_wrong") or {}
+    if n.get("off") or n.get("on"):
+        L.append("bar rests of his on bars with no meter, written as a plain whole rest (NOT JUDGED, not a reading fault; inside the rest counts below): "
+                 "OFF %d -> ON %d" % (n["off"], n["on"]))
+    return L
+
+
 def covered_lines(res: Dict[str, Any]) -> List[str]:
     """The gate names what it cannot see."""
     plate = res["plate"]
-    L = ["bar truth (%s): Sean's answered bars on page(s) %s (%s bars)" % (
+    L = meter_lines(res) + ["bar truth (%s): Sean's answered bars on page(s) %s (%s bars)" % (
         plate, ", ".join(str(p) for p in res["pages_truth"]) or "none",
         "+".join(str(res["answered_bars"][str(p)]) for p in res["pages_truth"]) or "0")]
     L.append("  held by BOTH files and scored: page(s) %s%s" % (", ".join(map(str, res["pages_both"])) or "none",
@@ -2796,7 +2849,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if a.cmd == "score":
         rec = None if a.no_record else (a.record or sibling_record(a.file))
         res = score_file(pathlib.Path(a.file).read_text(), a.plate, a.page, legacy_chord_tie=a.legacy_chord_tie, record=rec)
-        t = tally(res["items"])
+        for p_ in res["covered"]:
+            print(meter_line(p_, res["meter"][p_]))
+        n_nm = _no_meter_rest_wrong(res["items"])
+        t = tally([i for i in res["items"] if not i.get("no_meter")])
         print("bar truth, %s, page(s) held %s (not held: %s); bars found by place %s; %d measures, %d with no glyph"
               % (a.plate, res["covered"], res["not_covered"], res["bars"], res["measures"], res["unplaced"]))
         print("  his bar paired with ours by %s%s" % (res["paired_by"], "" if not res["place_counts"] else
@@ -2810,6 +2866,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 v = t[k]
                 print("  %-14s wrong %4d (%s)  unread %4d (%s)  right %4d" % (
                     KIND_LABEL.get(k, k), v.get("wrong", 0), _split_text(v, "wrong") or "-", v.get("unread", 0), _split_text(v, "unread") or "-", v.get("right", 0)))
+        if n_nm:
+            print("  bar rests on a page with no meter: %d written as a plain whole rest -- counted apart, NOT in `rest wrong` above" % n_nm)
         if res.get("guess_flags"):
             print("  guess flags (blue words of ours, not scored): %s" % ("; ".join("%s %d" % kv for kv in sorted(res["guess_flags"].items()))))
         seen_ = Counter("%s %s" % (i["kind"], i.get("seen_how")) for i in res["items"] if i["verdict"] == "seen")
