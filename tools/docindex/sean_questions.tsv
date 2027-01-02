@@ -323,3 +323,4 @@ ANSWERED	2027-01-01	docs/DECISIONS.md	Should the rule go by when the music was c
 ANSWERED	2027-01-01	docs/DECISIONS.md	If you would rather have it off until the tie is fixed, say so and I'll turn it off.	docs/DECISIONS.md	leave it on while we fix it	2.769 fixes the tie
 ANSWERED	2027-01-01	docs/DECISIONS.md	Does the slur end on the C in the next bar (blue), or on the D (green)?	docs/DECISIONS.md	C in the next bar	Brahms p18 Flute bar 7; today's file is right
 ANSWERED	2027-01-01	docs/DECISIONS.md	Both are small lanes I can start once tonight's landings are in.	docs/DECISIONS.md	Go ahead and start those lanes now	claimed 2.770 and 2.771
+ANSWERED	2027-01-01	docs/DECISIONS.md	the same ink boxed twice is one letter, while two separate letters stay two	docs/DECISIONS.md	Yes your wording is better	page fact added; 2.757 round 2 builds it
