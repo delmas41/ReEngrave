@@ -7,3 +7,11 @@ echo "full re-gather $1 (tools/omr/night/wrap.sh)" > "$(dirname "$HL")/heavy-job
 trap 'rmdir "$HL" 2>/dev/null' EXIT
 trap 'exit 1' INT TERM HUP
 bash "$(dirname "$0")/night.sh" "$@"
+RC=$?
+# LAST STEP (ROADMAP 2.771): the whole fast tier once, from the pinned worktree's script, after night.sh has written ALLDONE. It can fail only its
+# own summary (library/_nightly-suite/<date>/summary.txt), never the night's status. NIGHT_SUITE=0 skips it; so does a one-half re-run.
+SUITE=${M:-/Users/seanjohnson/Desktop/ReEngrave}/.claude/worktrees/overnight-${1:-}/tools/omr/tests/nightly.sh
+if [ "${NIGHT_SUITE:-1}" != 0 ] && [ "${3:-both}" = both ] && [ -f "$SUITE" ]; then
+  bash "$SUITE" > "$(dirname "$0")/nightly-suite.log" 2>&1 || true
+fi
+exit $RC

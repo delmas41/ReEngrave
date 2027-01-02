@@ -169,6 +169,30 @@ pytest's reported time is test time, not wall time; a starved run reads
 exactly like a hang. Run with at most 4 workers (`-n 4`) so the shared box
 stays usable.
 
+### Which tests to run at a landing (ROADMAP 2.771)
+
+```bash
+python3 -m tools.omr.tests.covering [--base origin/main] [--why]      # which test files cover this change
+python3 -m tools.omr.tests.covering --run [--workers 2]              # run them, at nice 19 (fast tier; --slow adds the slow ones)
+bash tools/omr/tests/nightly.sh                                      # the whole fast tier, unattended
+```
+
+The selector reads the tree with `ast` and picks: every test file that reaches a changed function, class or constant
+through the repo's own references (the unit is the name, not the module -- `tools/omr/staged` imports itself in one
+loop); every test that names a changed switch, function or data file; and the tests of tree-wide facts (registries,
+flags, docs, order guards). It prints the count and a rough time, `--head COMMIT` replays a past change. It exits 3
+and says **run the whole fast tier** when the selection passes 60% of the test files or the change is to `pytest.ini`
+or the conftest. A change under the adjudicator registry, `export` or the switches in it really is run by 35-55% of the
+test files, so expect that. It cannot see a call built at run time; the nightly run is what catches that.
+
+**The nightly run** merges nothing and changes nothing: its own throwaway worktree of `origin/main`, waits for a
+1-minute load under 15, the whole fast tier on 4 workers at nice 19, then `staged.check` and `docindex --check`.
+It is the last step of the night re-gather (`tools/omr/night/wrap.sh`, `NIGHT_SUITE=0` skips it), so it runs on the
+nights a re-gather runs; any other time, by the command above. **The summary is
+`library/_nightly-suite/<date>/summary.txt`** (main checkout; at most 15 lines; `result.json`, `pytest.log` beside it;
+`timings.json` one level up feeds the selector's estimate). "likely" beside a failure is the newest commit since the
+last passing night that touches a module the test names, not a proof.
+
 ## 4. Flags
 
 The full table with a verdict on every flag is `docs/flags-2026-09.md`. The
