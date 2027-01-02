@@ -716,6 +716,8 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 _timed = SX._place_voices_in_time(streams, judged, divisions, cell.unplaced if cell else (), counters)
                 if _timed is not None:
                     streams = _timed
+            # ROADMAP 2.773 (none with it OFF): the MusicXML twin's bar rest where no meter is declared, from the ONE copy
+            events, streams = SX._bar_rest_without_a_meter(rec, run, events, streams, judged, divisions, counters)
             held = SX._bar_holds_out(events, streams, divisions, judged)
             # ⚠️ ROADMAP 2.117, THE LILYPOND TWIN of `_part_xml`'s branch: the
             # SAME planner (`SX._partial_bar_plan`), so the two files cannot
@@ -830,7 +832,8 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 _attach_seen_mark_words(SX._ink_end.solid_marks_of(cell), streams, events)      # ROADMAP 2.736 (none with it OFF): in a bar written red too
 
             if (len(events) == 1 and events[0].get("kind") == "rest"
-                    and (events[0].get("rest") or {}).get("measure_rest")):
+                    and (events[0].get("rest") or {}).get("measure_rest")
+                    and not events[0].get("bar_rest_without_a_meter")):      # ROADMAP 2.773: no meter to size `_Bar` by -- written as its event (r2.), with its colour
                 # ⚠️ THE WHOLE-REST-MEANS-THE-BAR CONVENTION, READ OFF THE
                 # SAME FLAG `staged.export._rest_xml` READS -- not re-derived
                 # from bar SHAPE the way `tools.omr.export._is_lone_measure_

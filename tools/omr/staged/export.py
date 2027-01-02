@@ -11394,6 +11394,9 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                                                    next((r.name for r in part if r.name), None)))     # the part's name, as `<part-name>` takes it
                     if _placed is not split[0]:
                         split = (_placed, split[1])
+            if split is not None:      # ROADMAP 2.773 (none with it OFF): no meter at all -- the lone whole rest is still the bar's rest
+                events, _nm_streams = _bar_rest_without_a_meter(rec, run, events, split[0], judged, divisions, counters)
+                split = (_nm_streams, split[1])
             held = (_bar_holds_out(events, split[0], divisions, judged)
                     if events else None)
             if held is None and events and _bar_quarters(judged) is None:
@@ -12792,6 +12795,80 @@ def _lone_whole_rest_is_the_bar(events: List[Dict[str, Any]],
                    "sized_by": "file_meter_in_force_2_98"}
     _decided("_lone_whole_rest_is_the_bar", det.get("glyph"), "the whole bar (%s quarters)" % want_q, det.get("duration_beats"), "a whole rest alone in its bar means the bar, sized by the meter in force")
     return [new]
+
+
+#: ROADMAP 2.773 (flag `OMR_BAR_REST_WRITTEN_WITH_NO_METER`, default OFF). STAGED EXPORT. A WHOLE REST ALONE IN ITS LINE IS THE BAR'S REST, METER OR NO METER.
+BAR_REST_NO_METER_ENV = "OMR_BAR_REST_WRITTEN_WITH_NO_METER"
+BAR_REST_LENGTH_DISPUTED_RULE = "bar_rest_length_disputed"
+BAR_REST_LENGTH_UNKNOWN_RULE = "bar_rest_length_unknown"
+
+
+def bar_rest_with_no_meter_enabled() -> bool:
+    """`OMR_BAR_REST_WRITTEN_WITH_NO_METER` (ROADMAP 2.773): default OFF."""
+    return os.environ.get(BAR_REST_NO_METER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _system_bar_length(rec: Record, page: int, system: int) -> Tuple[Optional[float], bool, Dict[float, int]]:
+    """ROADMAP 2.773: `(the bar's length in quarters, do the system's bars agree on it, the lengths seen)` as ADJUDICATE's meter reader already
+    filed them on this system's UNDECIDED meter verdict. Agreed only where that reader named the length over its floor
+    (`bars_name_a_length_without_a_form`: 3/4, 6/8 or 12/16 is unknown, three quarters is not) with no bar saying otherwise."""
+    v = rec.verdict(Q.METER, f"system/{page}/{system}") or {}
+    d = v.get("detail") or {}
+    seen = {float(k): int(n) for k, n in (d.get("bar_lengths_seen") or {}).items()}
+    if (v.get("outcome") != "decided" and v.get("reason") == "bars_name_a_length_without_a_form" and d.get("length")
+            and not d.get("bars_disagree")):
+        return float(d["length"]), True, seen
+    best = d.get("length") or (max(seen, key=lambda k: (seen[k], k)) if seen else None)
+    return (float(best) if best else None), False, seen
+
+
+def _bar_rest_without_a_meter(rec: Record, run: StaffRun, events: List[Dict[str, Any]],
+                              streams: Optional[List[List[Dict[str, Any]]]], judged: Optional[Dict[str, Any]],
+                              divisions: Optional[int], counters) -> Tuple[List[Dict[str, Any]], Optional[List[List[Dict[str, Any]]]]]:
+    """ROADMAP 2.773 (`OMR_BAR_REST_WRITTEN_WITH_NO_METER`, default OFF). A musician's words (ours): a whole rest standing alone in its player's
+    line for the bar is the bar's rest, and is written as the bar's rest whether or not we know the time signature.
+
+    Only where `_lone_whole_rest_is_the_bar` is silent because the part has declared NO `<time>` (`judged` None). The length is the one the
+    system's other bars already name (`_system_bar_length`): connected, never guessed. Where they disagree the majority's length is written
+    BLUE with the lengths seen; where none names a length the rest is still the bar's rest, at the four-quarter placeholder, BLUE.
+
+    NEVER: a meter known (byte-identical); a `<time>` written or a meter invented; a whole rest that shares its line with a note or another
+    rest; a dotted rest, a half rest or an unread bar; a length the file's `divisions` cannot hold."""
+    if not bar_rest_with_no_meter_enabled() or _bar_quarters(judged) is not None or not events:
+        return events, streams
+    swap: Dict[int, Dict[str, Any]] = {}
+    for line in (streams if streams is not None else [events]):
+        if len(line) != 1:
+            continue
+        ev = line[0]
+        det = ev.get("rest") or {}
+        if (ev.get("kind") != "rest" or det.get("class") != "restWhole" or det.get("measure_rest")
+                or int(ev.get("dots") or 0) or int(det.get("dots") or 0)):
+            continue
+        length, agreed, seen = _system_bar_length(rec, run.page, run.system)
+        want = length if length is not None else float(ev["duration_beats"])
+        if divisions and abs(want * divisions - round(want * divisions)) > 1e-6:
+            counters["bar_rests_with_no_meter_left_divisions_cannot_hold"] += 1
+            continue
+        fit = _legacy._dotted_duration_for_beats(want)
+        new = dict(ev, duration_beats=want, bar_rest_without_a_meter=True)
+        if fit is not None:
+            new["duration_type"], new["dots"] = fit
+        new["rest"] = {**det, "measure_rest": True, "duration_beats": want, "sized_by": "system_bar_length_2_773"}
+        if not agreed:
+            rule = BAR_REST_LENGTH_DISPUTED_RULE if length is not None else BAR_REST_LENGTH_UNKNOWN_RULE
+            _add_guess(new["rest"], {"stage": "EXPORT", "rule": rule, "quantity": Q.DURATION,
+                                     "candidates": [{"value": k, "support": float(n)} for k, n in sorted(seen.items())],
+                                     "chosen": {"value": want}}, "_bar_rest_without_a_meter")
+        counters["bar_rests_written_with_no_meter" if agreed else
+                 "bar_rests_written_with_no_meter_length_not_agreed"] += 1
+        _decided("_bar_rest_without_a_meter", det.get("glyph"), "the whole bar (%s quarters)" % want, ev.get("duration_beats"),
+                 "a whole rest alone in its line is the bar's rest, meter or no meter")
+        swap[id(ev)] = new
+    if not swap:
+        return events, streams
+    return ([swap.get(id(e), e) for e in events],
+            None if streams is None else [[swap.get(id(e), e) for e in line] for line in streams])
 
 
 def _rests_to_the_silent_voice(streams: List[List[Dict[str, Any]]], judged: Optional[Dict[str, Any]],
