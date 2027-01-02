@@ -310,7 +310,7 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "score's own clean copies -- an interpretation of the ink. Scoreless: how close the fit came (R, O, the free share and its margin "
         "against the cut) is in its detail. Consumed by `adjudicators/text._letter_mold_words` (words) and, as a `Q.DYNAMIC_PAGE_READ` row, by "
         "`adjudicate_dynamic` (dynamics); kind `players` (\"a 2\", its own switch OMR_LETTER_MOLDS_TWO_PLAYERS, ON since landing run 16) by `_letter_mold_players`. "
-        "ROADMAP 2.722 (switch OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE, default OFF): the words of reader `page_words` are filed here too, read by the same consumer.",
+        "ROADMAP 2.722 (switch OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE, default ON 2027-01-01): the words of reader `page_words` are filed here too, read by the same consumer.",
         None),
     "DYNAMIC_PAGE_READ": (
         DERIVED_FIT,
@@ -1219,7 +1219,7 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "TEXT_LAYER": None,
     "SURYA": ("direction_text.py", "_page_ink"),
     "TESSERACT": ("direction_text.py", "_page_ink"),
-    # ROADMAP 2.722 (switch OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE, default OFF). The page's ORIGINAL raster (`pws.page.rgb`, `dynamic_page_read.gray_of`), nothing erased;
+    # ROADMAP 2.722 (switch OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE, default ON 2027-01-01). The page's ORIGINAL raster (`pws.page.rgb`, `dynamic_page_read.gray_of`), nothing erased;
     # the patterns look at the same picture with its staff lines taken out along their own ink (`page_words.lines_out`).
     "APPLE_TEXT": ("staged/page_words.py", "read_page"),
     "PAGE_WORDS": ("staged/page_words.py", "lines_out"),

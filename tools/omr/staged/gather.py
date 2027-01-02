@@ -3334,6 +3334,7 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
         for job in jobs:
             census["observed" if _file_far_head_reading(log, job, ctx)
                    else "abstained"] += 1
+        ctx.drop_answers()                # ROADMAP 2.768: kept searches live for one page
     # A pool that just reached the minimum frees every page held for want of it.
     if pooled is not None and state.held:
         still = []
@@ -3344,6 +3345,7 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
                 continue
             for job in hjobs:
                 _file_far_head_reading(log, job, hctx)
+            hctx.drop_answers()
         state.held = still
     if own_state:
         finish_far_head_ledger_positions(log, state)
@@ -3360,6 +3362,7 @@ def finish_far_head_ledger_positions(log: Log, state: FarHeadState) -> None:
             hctx.adopt(pooled, f"document pool n={len(state.pool)}")
         for job in hjobs:
             _file_far_head_reading(log, job, hctx)
+        hctx.drop_answers()
     state.held = []
 
 
@@ -9749,10 +9752,11 @@ def gather_accidental_family(cells: Sequence[Any], local: Dict[int, Tuple[int, i
                 if own_ink and lines_at is not None and str(d.smufl_name).lower().startswith("accidental"):
                     # 2.638: an absorbed box keeps no family reading of its own (the stronger box of its ink stands for it); its own ink is
                     # read here only for the sign row, never put on the box
-                    d.sign_own_ink = _sign_own_ink_reading(c, res, d, box, _family_row_on(res, d.smufl_name, box, blocked, rivals, sp), blocked, sp,
+                    d.sign_own_ink = _sign_own_ink_reading(c, res, d, box, _family_row_on(res, d.smufl_name, box, blocked, rivals, sp,
+                                                                          getattr(c, "image_no_staff", None)), blocked, sp,
                                                            lines_at)
                 continue
-            fam = _family_row_on(res, d.smufl_name, box, blocked, rivals, sp)
+            fam = _family_row_on(res, d.smufl_name, box, blocked, rivals, sp, getattr(c, "image_no_staff", None))
             # the role evidence: the nearest head to the right of the (grown) mark at about its own height
             gb = fam["box"]
             frac = _acc_family.anchor_fraction(fam["type"]) or _ANCHOR_FRACTION.get(str(d.smufl_name).lower(), 0.5)
@@ -9766,7 +9770,8 @@ def gather_accidental_family(cells: Sequence[Any], local: Dict[int, Tuple[int, i
     return n
 
 
-def _family_row_on(res: Any, smufl_name: str, box: Sequence[float], blocked: Any, rivals: Sequence[str], sp: float) -> Dict[str, Any]:
+def _family_row_on(res: Any, smufl_name: str, box: Sequence[float], blocked: Any, rivals: Sequence[str], sp: float,
+                   image: Any = None) -> Dict[str, Any]:
     """The family reading of ONE box on a cell's stroke map (the body of `gather_accidental_family`'s loop, unchanged; ROADMAP 2.638 also reads
     the pieces of a sign's ink through it)."""
     from . import stroke_map as SM
@@ -9791,8 +9796,10 @@ def _family_row_on(res: Any, smufl_name: str, box: Sequence[float], blocked: Any
         fam = _acc_family.family_row(smufl_name, box, fine, f_shares, sp, blocked=f_blocked, rivals=rivals)
         for k_ in ("members", "grown_by"):
             fam[k_] = sorted({parent[i] for i in fam[k_]})
-        return fam
-    return _acc_family.family_row(smufl_name, box, res.strokes, shares, sp, blocked=sorted(blocked), rivals=rivals)
+    else:
+        fam = _acc_family.family_row(smufl_name, box, res.strokes, shares, sp, blocked=sorted(blocked), rivals=rivals)
+    # ROADMAP 2.767 (flag OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT, default ON 2027-01-01): a flat whose own ink shows a sharp's marks is not named
+    return _acc_family.never_a_flat_from_a_sharp(fam, res.strokes, image, box, sp)
 
 
 def _cell_lines_at(c: Any, res: Any) -> Optional[Any]:
@@ -9821,7 +9828,7 @@ def _sign_own_ink_reading(c: Any, res: Any, d: Any, box: Sequence[float], fam: O
         img = getattr(c, "image_no_staff", None)
         if img is not None:
             for seed, pb in _sign_ink.piece_boxes(np.asarray(img) == 0, box, sp):
-                pf.append((seed, _family_row_on(res, d.smufl_name, pb, blocked, (), sp)))
+                pf.append((seed, _family_row_on(res, d.smufl_name, pb, blocked, (), sp, img)))
     out = _sign_ink.gather_reading(fam, pf, lines_at)
     out["refused_by_its_class"] = bool(fam and (fam.get("features") or {}).get("class_sign_stands") is False)
     return out
@@ -17020,8 +17027,8 @@ def gather_letter_mold_players(log: Log, state: Any, *, progress: bool = False) 
     return filed
 
 
-def gather_page_word_fills(log: Log, state: Any, molds: Any, *, progress: bool = False) -> int:
-    """ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF), AFTER the page loop: the score's own sure words, of every page of this
+def gather_page_word_fills(log: Log, state: Any, molds: Any, *, store: Any = None, progress: bool = False) -> int:
+    """ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default ON 2027-01-01), AFTER the page loop: the score's own sure words, of every page of this
     gather call, are the patterns that find the rest (`page_words.guessed_words`, its nevers there). One `Q.LETTER_MOLD_FILL` row of kind `word` per word
     on its SYSTEM, read at ADJUDICATE by `adjudicators/text._letter_mold_words` as 2.710's are: GUESSED, written blue, claiming nothing. A place where the
     reader spells another word, or another letter stands against the fit, is abstained with its `why`. BEFORE `gather_letter_mold_fills`, whose looks
@@ -17030,7 +17037,7 @@ def gather_page_word_fills(log: Log, state: Any, molds: Any, *, progress: bool =
     from . import page_words as PW
     if not PW.enabled() or state is None or not state.pages:
         return 0
-    cs = PW.copies(state.pages)
+    cs = store.copies(state.pages) if store is not None else PW.copies(state.pages)      # ROADMAP 2.756 r2: the whole score's copies where stored
     pats, printed = PW.patterns(cs), PW.printed_forms(cs)
     n_copies = {k: max(n for q, _m, n in pats if q == k) for k in {q for q, _m, _n in pats}}
     looks = {lk.page: lk for lk in (molds.pages if molds is not None else ())}
@@ -19861,7 +19868,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
     per-measure cell whose padding reaches into the neighbour; a direction
     word never does.
 
-    ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF): with it ON none of the reader above runs. The words are read off
+    ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default ON 2027-01-01): with it ON none of the reader above runs. The words are read off
     the untouched page (`page_words.for_gather`; its module doc is the rule), and only what is filed, and the four states, are this function's.
     """
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
@@ -20185,6 +20192,22 @@ DOCUMENT_IDENTITY_ENV = "OMR_DOCUMENT_IDENTITY"
 def _document_identity_enabled() -> bool:
     return os.environ.get(DOCUMENT_IDENTITY_ENV, "1").strip().lower() \
         not in ("0", "", "false", "no", "off")
+
+
+def gather_word_store(log: Log, pdf_path: Any) -> Any:
+    """ROADMAP 2.756 round 2 (switch `OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, default ON 2027-01-01), ONCE before the first page: the score's clean word copies,
+    learned by a pass over the whole score (`word_store`, its rule and nevers there). Files one `Q.LETTER_MOLD_FILL` row of kind `word_store` on the
+    DOCUMENT either way (no consumer of fills takes it: they ask for a bar's own `word` or `players` rows): what was
+    loaded, or that there is none and why -- the read then knows only its own pages' words, and says so. Returns the store or None."""
+    from . import word_store as WS
+    store, note = WS.load(pdf_path)
+    if store is None:
+        log.abstain(R.DOCUMENT, Q.LETTER_MOLD_FILL, reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, reason=ABSTAIN.READER_UNAVAILABLE, kind="word_store", **note)
+        print("  words: no store for this score (%s) -- only the pages of this read teach its words. Build: python3 -m tools.omr.staged.word_store build %s"
+              % (note["why"], pdf_path))
+    else:
+        log.observe(R.DOCUMENT, Q.LETTER_MOLD_FILL, note["copies"], reader=READERS.PAGE_WORDS, frame=FRAME_PAGE, kind="word_store", **note)
+    return store
 
 
 def gather_document_identity(log: Log, pdf_path: Any) -> None:
@@ -20576,6 +20599,12 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
 
     from . import page_words as _page_words_mod
     _page_words_state = _page_words_mod.State()                 # ROADMAP 2.722: the pages' sure words, pooled into patterns after the last page
+    from . import word_store as _word_store_mod
+    _word_store = gather_word_store(log, pdf_path) if _word_store_mod.active() else None     # ROADMAP 2.756 r2: the whole score's words, before page 1
+
+    def _words_before(pws: Any) -> Any:
+        """What a page knows before it is read: the whole score's words where a store stands, else the words of the pages read so far."""
+        return _word_store.before(int(getattr(pws.page, "page_index", 0))) if _word_store is not None else _page_words_state.pages
 
     for pws, cells in pws_and_cells:
         # ⚠️ EXTERNAL FACTS FIRST. Not an ordering preference: anything
@@ -20942,10 +20971,10 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # with the running ledger of held ink filled after each step (nothing reads it). OFF = the call lines in the `else`, exactly as before; the test pins the two to the same
         # sequence. A reader added to the pass is one entry in `page_pass.CALLS` and one claimant in `CLAIM_ORDER` (2.380's `gather_key_change` goes there, and its call line below).
         from . import page_pass as _page_pass
-        if _page_words_mod.earlier_pages_enabled():
+        if _page_words_mod.earlier_pages_enabled() or _word_store is not None:
             # ROADMAP 2.756 rule 2 (switch OMR_WORDS_KNOWN_FROM_EARLIER_PAGES): the earlier pages' sure words reach the words reader on the page-wide
             # pass too (they were handed over only on the branch the default path skips)
-            pws.page_words_before = _page_words_state.pages
+            pws.page_words_before = _words_before(pws)
         if _page_pass.ledger_enabled():
             _page_pass.run_page_pass(_page_pass.Ctx(log=log, pws=pws, cells=cells, local=local, detections=detections, stroke_cells=stroke_cells, dossier=dossier, sources=sources,
                                                     roster=roster, work_id=work_id, pdf_path=pdf_path, surya_fallback=surya_fallback, ocr_fallback=ocr_fallback,
@@ -20999,7 +21028,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             gather_margin_labels(log, pws, cells, local, pdf_path=pdf_path,
                                  surya_fallback=surya_fallback,
                                  ocr_fallback=ocr_fallback)
-            pws.page_words_before = _page_words_state.pages        # ROADMAP 2.722: the sure words of the pages read so far (empty with the switch unset)
+            pws.page_words_before = _words_before(pws)             # ROADMAP 2.722: the sure words of the pages read so far (empty with the switch unset)
             gather_direction_words(log, pws, cells, local, detections,  # hard edge: last
                                    roster=roster, work_id=work_id)
             # ROADMAP 2.221 m1 / m1b (flags OMR_CLAIM_WORDS_FIRST / OMR_CLAIM_BRACKETS_FIRST, default ON): AFTER the word reader (reads its
@@ -21103,13 +21132,13 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER every claim reader of the page -- this page's clean copies of each read dynamic and word,
         # and its look (ink, the ink its claim rows hold, the readings' places) for the fill after the page loop. Files nothing.
         gather_letter_mold_page(log, int(getattr(pws.page, "page_index", 0)), _lm_gray(pws), _letter_molds, progress=progress)
-        if getattr(pws, "page_words_look", None) is not None:      # ROADMAP 2.722 (switch OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE, default OFF): kept for the fills after the last page
+        if getattr(pws, "page_words_look", None) is not None:      # ROADMAP 2.722 (switch OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE, default ON 2027-01-01): kept for the fills after the last page
             _page_words_state.pages.append(pws.page_words_look)
         _positions.gather_family_positions(log, pws, cells, local, detections)
 
     finish_far_head_ledger_positions(log, far_head_state)
     # ROADMAP 2.710 (switch OMR_LETTER_MOLDS_FILL, ON since landing run 16): AFTER the page loop -- the molds from every page's clean copies, fitted where the readers wrote nothing.
-    gather_page_word_fills(log, _page_words_state, _letter_molds, progress=progress)      # ROADMAP 2.722 (default OFF): BEFORE the mold fills, so a word is filled once
+    gather_page_word_fills(log, _page_words_state, _letter_molds, store=_word_store, progress=progress)      # ROADMAP 2.722 (default ON 2027-01-01): BEFORE the mold fills, so a word is filled once
     gather_letter_mold_fills(log, _letter_molds, progress=progress)
     gather_letter_ink(log, _letter_molds, progress=progress)     # ROADMAP 2.757 (default OFF): one printed letter counted once, by the score's own letter models
     gather_letter_mold_players(log, _letter_molds, progress=progress)     # its own switch OMR_LETTER_MOLDS_TWO_PLAYERS (ON since landing run 16): "a 2"

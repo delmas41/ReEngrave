@@ -757,15 +757,22 @@ def match_head_template(
             if candidate.shape[0] != CANONICAL_H or candidate.shape[1] != CANONICAL_W:
                 candidate = cv2.resize(candidate, (CANONICAL_W, CANONICAL_H),
                                        interpolation=cv2.INTER_AREA)
-            cand_line = None
-            if ink_line is not ink:
-                cand_line = ink_line[ly0:ly1, lx0:lx1]
-                if cand_line.shape[0] != CANONICAL_H or cand_line.shape[1] != CANONICAL_W:
-                    cand_line = cv2.resize(cand_line, (CANONICAL_W, CANONICAL_H),
-                                           interpolation=cv2.INTER_AREA)
-            out = (candidate, cand_line)
+            out = [candidate, None, (ly0, ly1, lx0, lx1)]
         _windows[(dxp, shift)] = out
         return out
+
+    def _line_window(win) -> Any:
+        # ROADMAP 2.768: the line ink's window is cut only for a template that has line bands to score (`raw` has none)
+        if ink_line is ink:
+            return None
+        if win[1] is None:
+            ly0, ly1, lx0, lx1 = win[2]
+            cand_line = ink_line[ly0:ly1, lx0:lx1]
+            if cand_line.shape[0] != CANONICAL_H or cand_line.shape[1] != CANONICAL_W:
+                cand_line = cv2.resize(cand_line, (CANONICAL_W, CANONICAL_H),
+                                       interpolation=cv2.INTER_AREA)
+            win[1] = cand_line
+        return win[1]
 
     def _best_for(tmpl: Optional[Template]) -> Tuple[Optional[float], Optional[int]]:
         if tmpl is None:
@@ -778,7 +785,8 @@ def match_head_template(
             win = _window(dxp, shift)
             if win is None:
                 continue
-            candidate, cand_line = win
+            candidate = win[0]
+            cand_line = _line_window(win) if tmpl.line_mask_components else None
             score = _template_score(tmpl, candidate, cand_line, line_term, _ncc_memo)
             if score is None:
                 continue

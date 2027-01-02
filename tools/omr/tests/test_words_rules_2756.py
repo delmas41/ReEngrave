@@ -35,17 +35,18 @@ def fx():
 @pytest.fixture(autouse=True)
 def unset(monkeypatch):
     for e in ALL:
-        monkeypatch.delenv(e, raising=False)
+        monkeypatch.setenv(e, "0")      # ON by default since 2027-01-01: each test turns on what it tests
 
 
-def test_five_switches_are_off_unset_and_allow_lists(monkeypatch):
+def test_five_switches_are_on_unset_and_deny_lists(monkeypatch):
     preds = (PW.barline_ink_enabled, PW.earlier_pages_enabled, PW.feet_enabled, PW.no_dynamic_enabled, PW.gives_back_enabled)
     for env, on in zip(ALL, preds):
-        assert not on()
-        for v in ("", "0", "false", "no", "off", "2"):
+        monkeypatch.delenv(env, raising=False)
+        assert on()
+        for v in ("0", "false", "no", "off", "OFF"):
             monkeypatch.setenv(env, v)
             assert not on()
-        for v in ("1", "true", "yes", "on", "ON"):
+        for v in ("", "1", "true", "yes", "on"):
             monkeypatch.setenv(env, v)
             assert on()
 
@@ -116,7 +117,7 @@ def test_CONTROL_without_earlier_pages_or_without_the_switch_a_2_is_not_told(fx,
     lk, before, want = _a2(fx)
     monkeypatch.setenv(PW.ENV_EARLIER, "1")
     assert not _has_a2(PW.words_there(lk, []), want)
-    monkeypatch.delenv(PW.ENV_EARLIER)
+    monkeypatch.setenv(PW.ENV_EARLIER, "0")
     lk, before, want = _a2(fx)
     assert not _has_a2(PW.words_there(lk, [before]), want)
 

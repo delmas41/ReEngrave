@@ -26,6 +26,7 @@ negative above, >8 below) -- `Q.NOTEHEAD_STAFF_POSITION`'s unit.
 """
 from __future__ import annotations
 
+import copy
 import os
 
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -653,6 +654,34 @@ def pooled_shape(samples: Sequence[Dict[str, Any]]) -> Optional[Dict[str, float]
     return dict(width_sp=med("long_sp"), height_sp=med("short_sp"), tilt_deg=med("tilt"))
 
 
+#: ROADMAP 2.768: most distinct head-box searches one page keeps (a dense Litolff page asks about 460, a Brahms page 700); past it the search is just run
+BOX_ANSWERS_MAX = 4096
+
+
+def _box_question_key(q: tuple) -> tuple:
+    """The key an answer of `search_standard_box` is kept under: every argument (its own function so a test can plant a key that forgets one)."""
+    return q
+
+
+def search_standard_box(gray, templates, box, kind, spacing, thickness, shape_items, lines, others) -> Dict[str, Any]:
+    """The page-standard head box at one head: counter filled, template position search, oval-against-ink fit gate. PURE: the answer depends on
+    these arguments and on nothing else (no record, no switch, no page context), which is what lets `FarHeadPage` keep it (ROADMAP 2.768)."""
+    shp = dict(shape_items)
+    gray_f, _info = shb.fill_counter(
+        gray, box, spacing, thickness, shp["height_sp"],
+        shp["width_sp"], kind == "hollow")
+    st = shb.standard_head_box(gray_f, box, spacing, templates, shp, kind, list(others))
+    poly = ht.geometry_outline_poly(st["centre"][0], st["centre"][1], spacing,
+                                    shp["tilt_deg"], shp["width_sp"], shp["height_sp"])
+    chk = _oval_vs_ink(gray_f, box, spacing, thickness, list(lines), poly,
+                       st["centre"][0], st["centre"][1])
+    iou, off = chk["iou_open"], chk["offset_open_sp"]
+    st["fit"] = dict(iou_open=iou, offset_open_sp=off)
+    st["pass"] = bool(st["placed"] and off is not None and iou >= shb.FIT_IOU_MIN
+                      and off <= shb.FIT_OFFSET_MAX_SPACES)
+    return st
+
+
 class FarHeadPage:
     """Everything the reader needs from ONE page, measured once.
 
@@ -759,22 +788,25 @@ class FarHeadPage:
 
     # -- the standard box, hollow-filled (score_standard_box_hollow) --------
     def _standard_box(self, h, lines, spacing) -> Dict[str, Any]:
-        shp, tm = self.shape, self.templates
-        gray_f, _info = shb.fill_counter(
-            self.gray, h["box"], spacing, self.thickness, shp["height_sp"],
-            shp["width_sp"], h["kind"] == "hollow")
-        others = [b for (s, b) in self.nh if s != h["subject"]] \
-            + [b for (_s, b) in self.acc]
-        st = shb.standard_head_box(gray_f, h["box"], spacing, tm, shp, h["kind"], others)
-        poly = ht.geometry_outline_poly(st["centre"][0], st["centre"][1], spacing,
-                                        shp["tilt_deg"], shp["width_sp"], shp["height_sp"])
-        chk = _oval_vs_ink(gray_f, h["box"], spacing, self.thickness, list(lines), poly,
-                           st["centre"][0], st["centre"][1])
-        iou, off = chk["iou_open"], chk["offset_open_sp"]
-        st["fit"] = dict(iou_open=iou, offset_open_sp=off)
-        st["pass"] = bool(st["placed"] and off is not None and iou >= shb.FIT_IOU_MIN
-                          and off <= shb.FIT_OFFSET_MAX_SPACES)
+        """`search_standard_box` for this head, each distinct question once per page (ROADMAP 2.768: 2.240 and 2.255 ask the same head again;
+        SPEED ONLY, the answer is the one the search would give). The question IS the argument list of the search (`q`), so a thing the
+        search reads cannot be missing from it; the raster and the page's templates are held with the answer and compared by identity."""
+        # the excluded boxes: every OTHER head (by subject) and every accidental
+        others = tuple(tuple(b) for (s, b) in self.nh if s != h["subject"]) + tuple(tuple(b) for (_s, b) in self.acc)
+        q = (tuple(h["box"]), h["kind"], spacing, self.thickness, tuple(sorted(self.shape.items())), tuple(lines), others)
+        answers = self.__dict__.setdefault("_box_answers", {})
+        key = _box_question_key(q)
+        kept = answers.get(key)
+        if kept is not None and kept[1] is self.gray and kept[2] is self.templates:
+            return copy.deepcopy(kept[0])
+        st = search_standard_box(self.gray, self.templates, *q)
+        if len(answers) < BOX_ANSWERS_MAX:
+            answers[key] = (copy.deepcopy(st), self.gray, self.templates)
         return st
+
+    def drop_answers(self) -> None:
+        """The page is read: forget the kept searches (they hold the page's raster)."""
+        self.__dict__.pop("_box_answers", None)
 
     def refuse_not_a_note(self, subject: str, box, cls, spacing) -> Optional[Dict[str, Any]]:
         """`not_a_note_reason` over this subject's own evidence, or `None` (switched off, or no reason)."""

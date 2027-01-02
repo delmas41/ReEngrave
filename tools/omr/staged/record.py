@@ -3453,7 +3453,7 @@ class READERS(_Vocab):
     TEXT_LAYER = "text_layer"                # the PDF's own text
     SURYA = "surya"                          # local OCR
     TESSERACT = "tesseract"
-    #: ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF): the text reader built into the Mac, over the untouched page (`page_words`)
+    #: ROADMAP 2.722 (switch `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default ON 2027-01-01): the text reader built into the Mac, over the untouched page (`page_words`)
     APPLE_TEXT = "apple_text"
     #: ROADMAP 2.722: a word found by this score's own printed copies of it, or a misspelling its shape agrees with (`page_words`)
     PAGE_WORDS = "page_words"
