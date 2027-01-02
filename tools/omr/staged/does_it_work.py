@@ -515,6 +515,7 @@ def refresh(read_dir: pathlib.Path, keep_arg: Optional[str], say=print) -> pathl
                 _clone(old / "overlays" / k, keep / "overlays" / k)
                 man["overlays"].setdefault(k, e)
     states: Dict[str, Dict[str, str]] = {}
+    gs = gather_switches()[0]           # of this tree, once: it takes about half a minute
     for n in done:
         prov = _provenance(read_dir / (n + ".unset.rec.json"))
         c = prov["commit"]
@@ -524,7 +525,6 @@ def refresh(read_dir: pathlib.Path, keep_arg: Optional[str], say=print) -> pathl
         env = {k: v for k, v in prov["settings"]["env_overrides"].items() if k.startswith("OMR_")}
         on_now = {k: v == "ON" for k, v in states[c].items() if v in ("ON", "OFF")}
         on_now.update({k: _on(v, on_now.get(k, False)) for k, v in env.items()})
-        gs = gather_switches()[0]
         for suf in (".rec.json", ".musicxml"):
             _clone(read_dir / (n + ".unset" + suf), keep / (n + suf))
         man["slices"][n] = dict(commit=c, dirty=prov.get("dirty"), read_dir=str(read_dir), env=env, pages=prov["settings"]["args"]["pages"],
@@ -558,7 +558,7 @@ def refresh(read_dir: pathlib.Path, keep_arg: Optional[str], say=print) -> pathl
             say("  overlay %s: %d marks" % (f, len(ov["subjects"])))
         del a, b
     mf.write_text(json.dumps(man, indent=1))
-    for line in stale_lines(newer_gather_switches([states_cached(keep)], gather_switches()[0], man, list(man["slices"])), man):
+    for line in stale_lines(newer_gather_switches([states_cached(keep)], gs, man, list(man["slices"])), man):
         say(line)
     if not keep_arg:
         (KEEP_ROOT / "CURRENT").write_text(keep.name)
