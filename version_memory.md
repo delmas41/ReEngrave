@@ -10,6 +10,16 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2027-01-01 -- 2.765 landed: one command says whether a change works
+
+`python3 -m tools.omr.staged.does_it_work` (STAGED, a checking tool: no reader, default or exported byte changes) re-decides the kept saved
+reads of the 14 answered pages and scores them against his bars. Few pages: `--on OMR_X --pages brahms:19,litolff:1 --jobs 1`, 3-10 min;
+all 14 is 45 min an arm. It ends `STALE READ` (exit 2) where a page reader was switched on by default after the kept read, unless
+`--accept-stale`. The kept read is now `library/_answered-pages-gather/e1120996f-20270101` (the older copy, 3.8 GB, deleted). Proof cases run
+on the merged tree; Violin II 224 now needs both the half-note measure and the same-print rule off to break. Gate: the tool's tests, docindex,
+flag and registry tests 113 passed; `staged.check` 254; docindex 0/0/0. No whole fast tier (another landing ran it on main; tool and tests
+only). Work files `library/_manager-reads-0101/landing-e/`.
+
 ## 2027-01-01 -- Landing 0101d: the words reader ON with the score's words learned first; broken sharp ON; page read faster
 
 STAGED. Default ON, each turned off by 0/false/no/off: `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, `OMR_COPIED_WORD_NEVER_ON_A_BARLINE`,
