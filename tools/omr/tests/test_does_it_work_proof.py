@@ -28,7 +28,7 @@ def test_without_the_same_print_rule_and_its_tie_the_flute_tie_is_gone():
 
 
 def test_the_words_switch_needs_a_real_read():
-    out = _run(on=["OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE", "OMR_COPIED_WORD_NEVER_ON_A_BARLINE"], pages="brahms:1")
+    out = _run(off=["OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE", "OMR_COPIED_WORD_NEVER_ON_A_BARLINE"], pages="brahms:1")
     assert out["cannot"] and D.exit_code(out) != 0
 
 
