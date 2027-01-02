@@ -152,6 +152,8 @@ editions (`build_wishlist`'s logic), uses a held one or opens IMSLP for the
 one click and watches `~/Downloads`, then runs `tools.omr.staged` per
 movement into `out/<work_id>/`. Never defeats the IMSLP download gate.
 
+**Does this change work?** Before a page read: `python3 -m tools.omr.staged.does_it_work --on OMR_X` (`docs/measuring.md`, "Does it work?").
+
 ## 2b. The lane report (ROADMAP 2.188; the one command every lane reports with)
 
 ```bash
