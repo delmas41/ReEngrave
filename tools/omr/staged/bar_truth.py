@@ -1691,7 +1691,7 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
             score_bar(parse_bar(b["events"]), got["voices"] if got else [], page, pl, is_string_staff(pl.get("staff_name")), items)
             if got is not None and not got.get("meter"):      # ROADMAP 2.773: his bar rest on a bar with no `<time>` in force is counted apart
                 for i_ in items[n0:]:
-                    if i_["kind"] == "rest" and i_["truth"] == "bar" and i_["verdict"] == "wrong":
+                    if i_["kind"] == "rest" and i_["truth"] == "bar" and i_["verdict"] == "wrong" and i_["got"] == "4.0":      # a plain whole rest
                         i_["no_meter"] = True
             if arc_edge(w, page, pl["system"], pl["cell"], last_cells)[0]:
                 gone = _leaving_ties(b)

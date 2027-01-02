@@ -12867,8 +12867,9 @@ def _bar_rest_without_a_meter(rec: Record, run: StaffRun, events: List[Dict[str,
         swap[id(ev)] = new
     if not swap:
         return events, streams
-    return ([swap.get(id(e), e) for e in events],
-            None if streams is None else [[swap.get(id(e), e) for e in line] for line in streams])
+    out_streams = None if streams is None else [[swap.get(id(e), e) for e in line] for line in streams]
+    events[:] = [swap.get(id(e), e) for e in events]      # in place: the bar's own list is what the clef-after-its-marks step (2.593 r7) looks at
+    return events, out_streams
 
 
 def _rests_to_the_silent_voice(streams: List[List[Dict[str, Any]]], judged: Optional[Dict[str, Any]],
