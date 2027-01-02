@@ -4438,6 +4438,8 @@ class Log:
         if kept is None or kept[0] != version:
             kept = self._rows_cache[key] = (
                 version, tuple([store[i] for i in self._ids(quantity, subject, scope) if i in store]))
+        else:
+            self._desc_result_hits += 1      # a repeated query answered without walking the subjects again
         return kept[1]
 
     def refusals(self, quantity: str, subject: Subject, *,
