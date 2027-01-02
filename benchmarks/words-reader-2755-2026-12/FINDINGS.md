@@ -290,9 +290,36 @@ Words on (2.756 r2's replay: words, five rules, whole-score store, on the 12-31 
 count off against on: Brahms p19 bar 364 Contrabassoon `più ff` to `più f` (wrong to right 1, blue); Litolff p6 Horn `ff` to `f` and Clarinet blue `ff` to `ff`
 (page not answered). Right to wrong 0, unwritten to wrong 0. The other slices were not replayed with words on.
 
+### One letter boxed twice (added after the words family went ON; Sean 01-01)
+
+CAUSE: with "più" read (main's default now), Brahms p19 bar 364 Contrabassoon wrote `più ff` for one printed f: the detector has two boxes on it, one reaching 1.5
+spaces past the f onto empty paper, and the box rule calls two boxes one letter only where the two BOXES together are no wider than 2.9 spaces.
+
+Rule: **the same ink boxed twice is one letter; two separate letters stay two.** GATHER (`dynamic_mark.one_letter_boxed_twice`, same switch, no score model
+needed): both boxes hold the same ink (nine tenths of the ink under either is under both; staff lines, stems, barlines lifted) AND the whole printed mark that ink
+belongs to, followed past the boxes to letters standing level beside it, is no wider than one letter (2.9 spaces). NEVER two boxes whose ink differs; NEVER a mark
+wider than one letter, so an ff boxed twice on its second f is left alone (the first f may have no box). ADJUDICATE connects the pair into the twin grouping.
+
+Margins: marks of the 14 answered pages counted by the score's own letters (our count, not his): one letter at most 2.65 (Breitkopf) / 3.00 (Litolff) spaces wide, two
+at least 3.15 / 3.06. The first build measured only the ink inside the boxes and would have joined boxes on the second f of printed ff's (contact sheet, our look);
+that case is now the control (`test_letters_by_ink_2757_r2.py`). A second fault of the first build: a wide box clipping 3 px of the `ù` pulled it into the mark.
+
+Reach, 14 answered pages: 294 box pairs share a letter by this rule; the box rule already counted 279 as one. The other 15 (all one printed letter, our look:
+`out/print/letters-by-ink-r2-0101/boxes_joined_that_the_box_rule_counted_twice.png`) stand in 16 bar dynamics. The join alone changes ONE written dynamic: Contrabassoon
+364 `più ff` to `più f`, wrong to right (blue both). The other 15 bar dynamics write the same with and without it (not matched one by one to his answers); right to
+wrong 0.
+
+### Full switch on the tree with words ON
+
+bra01, bra1819, lit03 from the 01-01 words-on real gathers; the other six slices from the 01-01 saved gathers (no word rows). Each re-decided with the switch unset
+and on, 14 answered pages: right to wrong 0, unwritten to wrong 0. Written dynamics that change: Brahms p19 364 Contrabassoon `più ff` to `più f` (right); Litolff p3
+Oboe and Clarinet and p6 Clarinet blue `ff` to plain `ff` (print `ff`, our look; not judged). Litolff p6 Horn `ff` to `f` appears only with the whole-score word
+store replayed (one f cut by a barline; not judged).
+
 ### Checks
 
-See PROGRESS.md.
+Gate, merged tree (origin/main aa5cede61): switch unset, one record per publisher byte-identical to main (`bra01`, `lit45`); dynamic, letter, word, flag and registry test
+files 1551 passed, 2 skipped, unset and on; `staged.check` with the switch on 254 open, main 254.
 
 ### Not checked
 
