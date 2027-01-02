@@ -27,7 +27,7 @@ import time
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Tuple
 
-from tools.omr.tests import covering as C
+from tools.omr import covering as C
 
 LOCK_STALE_S = 8 * 3600        # our own lock
 RECORD_LOCK_STALE_S = 3600     # lane_report's: older than this is reported, never removed

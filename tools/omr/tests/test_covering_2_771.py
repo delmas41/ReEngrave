@@ -7,7 +7,7 @@ import subprocess
 
 import pytest
 
-from tools.omr.tests import covering as C
+from tools.omr import covering as C
 from tools.omr.tests import nightly as N
 
 FILES = {

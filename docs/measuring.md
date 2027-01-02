@@ -183,7 +183,11 @@ loop); every test that names a changed switch, function or data file; and the te
 flags, docs, order guards). It prints the count and a rough time, `--head COMMIT` replays a past change. It exits 3
 and says **run the whole fast tier** when the selection passes 60% of the test files or the change is to `pytest.ini`
 or the conftest. A change under the adjudicator registry, `export` or the switches in it really is run by 35-55% of the
-test files, so expect that. It cannot see a call built at run time; the nightly run is what catches that.
+test files, so expect that. It cannot see a call built at run time; the nightly run is what catches that. The logic is
+`tools/omr/covering.py`. Measured 2027-01-01: a selection of 103 files (2,834 tests) took 38 minutes on ONE worker, 29
+of them in five whole-tree tests (`test_staged_out_of_pipeline_producer`, `test_stage_review_evidence`,
+`test_staged_check`, `test_case_book`, `test_flow_map_2_331`) that almost any selection includes. At 2 workers a
+selected run loads the machine half as much as the full tier at 4 but need not finish sooner.
 
 **The nightly run** merges nothing and changes nothing: its own throwaway worktree of `origin/main`, waits for a
 1-minute load under 15, the whole fast tier on 4 workers at nice 19, then `staged.check` and `docindex --check`.
