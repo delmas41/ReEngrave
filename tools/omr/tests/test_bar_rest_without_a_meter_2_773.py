@@ -1,4 +1,4 @@
-"""ROADMAP 2.773 -- A WHOLE REST ALONE IN ITS BAR IS THE BAR'S REST, METER OR NO METER (`OMR_BAR_REST_WRITTEN_WITH_NO_METER`, default OFF).
+"""ROADMAP 2.773 -- A WHOLE REST ALONE IN ITS BAR IS THE BAR'S REST, METER OR NO METER (`OMR_BAR_REST_WRITTEN_WITH_NO_METER`, default ON 2027-01-01).
 STAGED EXPORT.
 
 Sean: *"A whole rest means the BAR whatever the meter"* (page-facts §1). The fault (Probe EO, 2.772): ten of his fourteen answered pages are
@@ -162,10 +162,12 @@ class TheWrittenFiles(unittest.TestCase):
         self.assertIsNone(ET.fromstring(xml).find(".//rest").get("measure"))
         self.assertEqual(ET.fromstring(xml).find(".//note/type").text, "whole")
 
-    def test_unset_is_off(self):
-        with mock.patch.dict(os.environ):
-            os.environ.pop(FLAG, None)
-            self.assertFalse(SX.bar_rest_with_no_meter_enabled())
+    def test_unset_is_on_and_only_an_off_word_turns_it_off(self):
+        for v, want in ((None, True), ("", True), ("1", True), ("on", True), ("0", False), ("false", False), ("no", False), ("OFF", False)):
+            with mock.patch.dict(os.environ, {} if v is None else {FLAG: v}):
+                if v is None:
+                    os.environ.pop(FLAG, None)
+                self.assertEqual(SX.bar_rest_with_no_meter_enabled(), want, v)
 
 
 class TheScorerSaysWhetherAMeterWasInForce(unittest.TestCase):

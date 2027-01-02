@@ -15,8 +15,10 @@ positive controls that stop the repair passing by sizing everything.
 """
 from __future__ import annotations
 
+import os
 import unittest
 import xml.etree.ElementTree as ET
+from unittest import mock
 
 from tools.omr import acceptance
 from tools.omr.staged import consequences
@@ -101,12 +103,23 @@ class TestALoneWholeRestOnAMeterlessSystemIsTheFilesBar(unittest.TestCase):
 
     def test_no_meter_in_force_stays_as_it_was(self):
         """Never an invented meter: a part that has declared no `<time>`
-        sizes nothing and asserts no `measure="yes"` (rule 8)."""
+        sizes nothing and asserts no `measure="yes"` (rule 8), with 2.773's
+        `OMR_BAR_REST_WRITTEN_WITH_NO_METER` off."""
         page = _one_staff_page(notes=[], meter=None)
         _add_rest(page, 0, "restWhole", dict(UNFLAGGED_WHOLE))
-        xml, rep = SX.to_musicxml(page)
+        with mock.patch.dict(os.environ, {SX.BAR_REST_NO_METER_ENV: "0"}):
+            xml, rep = SX.to_musicxml(page)
         self.assertEqual(rep["written"]["measure_rests_sized_by_the_file_meter"], 0)
         self.assertIsNone(ET.fromstring(xml).find(".//rest").get("measure"))
+
+    def test_no_meter_in_force_the_lone_whole_rest_is_still_the_bar(self):
+        """ROADMAP 2.773, on by default: the rest is the bar's rest; no `<time>` is written."""
+        page = _one_staff_page(notes=[], meter=None)
+        _add_rest(page, 0, "restWhole", dict(UNFLAGGED_WHOLE))
+        with mock.patch.dict(os.environ, {SX.BAR_REST_NO_METER_ENV: "1"}):
+            xml, _rep = SX.to_musicxml(page)
+        self.assertEqual(ET.fromstring(xml).find(".//rest").get("measure"), "yes")
+        self.assertIsNone(ET.fromstring(xml).find(".//time"))
 
 
 class TestTheLilyPondPathAgrees(unittest.TestCase):

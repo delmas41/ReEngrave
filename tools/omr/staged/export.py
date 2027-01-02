@@ -12797,15 +12797,16 @@ def _lone_whole_rest_is_the_bar(events: List[Dict[str, Any]],
     return [new]
 
 
-#: ROADMAP 2.773 (flag `OMR_BAR_REST_WRITTEN_WITH_NO_METER`, default OFF). STAGED EXPORT. A WHOLE REST ALONE IN ITS LINE IS THE BAR'S REST, METER OR NO METER.
+#: ROADMAP 2.773 (flag `OMR_BAR_REST_WRITTEN_WITH_NO_METER`, default ON 2027-01-01). STAGED EXPORT. A WHOLE REST ALONE IN ITS LINE IS THE BAR'S REST, METER OR NO METER.
 BAR_REST_NO_METER_ENV = "OMR_BAR_REST_WRITTEN_WITH_NO_METER"
 BAR_REST_LENGTH_DISPUTED_RULE = "bar_rest_length_disputed"
 BAR_REST_LENGTH_UNKNOWN_RULE = "bar_rest_length_unknown"
 
 
 def bar_rest_with_no_meter_enabled() -> bool:
-    """`OMR_BAR_REST_WRITTEN_WITH_NO_METER` (ROADMAP 2.773): default OFF."""
-    return os.environ.get(BAR_REST_NO_METER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_BAR_REST_WRITTEN_WITH_NO_METER` (ROADMAP 2.773), ON by default since 2027-01-01 (Sean's standing rule of 2026-12-31: a clean switch
+    goes on at its landing); 0, false, no or off turn it OFF."""
+    return os.environ.get(BAR_REST_NO_METER_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _system_bar_length(rec: Record, page: int, system: int) -> Tuple[Optional[float], bool, Dict[float, int]]:
@@ -12825,7 +12826,7 @@ def _system_bar_length(rec: Record, page: int, system: int) -> Tuple[Optional[fl
 def _bar_rest_without_a_meter(rec: Record, run: StaffRun, events: List[Dict[str, Any]],
                               streams: Optional[List[List[Dict[str, Any]]]], judged: Optional[Dict[str, Any]],
                               divisions: Optional[int], counters) -> Tuple[List[Dict[str, Any]], Optional[List[List[Dict[str, Any]]]]]:
-    """ROADMAP 2.773 (`OMR_BAR_REST_WRITTEN_WITH_NO_METER`, default OFF). A musician's words (ours): a whole rest standing alone in its player's
+    """ROADMAP 2.773 (`OMR_BAR_REST_WRITTEN_WITH_NO_METER`, default ON 2027-01-01). A musician's words (ours): a whole rest standing alone in its player's
     line for the bar is the bar's rest, and is written as the bar's rest whether or not we know the time signature.
 
     Only where `_lone_whole_rest_is_the_bar` is silent because the part has declared NO `<time>` (`judged` None). The length is the one the
