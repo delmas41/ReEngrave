@@ -1355,7 +1355,8 @@ MODEL_JOIN_SPACES = 0.5
 
 
 def letter_ink_enabled() -> bool:
-    """`OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK` (ROADMAP 2.757), default OFF: each letter of a dynamic is counted from its own ink."""
+    """`OMR_DYNAMIC_LETTERS_COUNTED_BY_THEIR_INK` (ROADMAP 2.757), default OFF: each letter of a dynamic is counted from its own ink. NEVER where the
+    count would change a bar's answer while a letter of that bar runs into writing nobody read (round 2, `adjudicators.text`)."""
     import os
     return os.environ.get(LETTER_INK_SWITCH, "").strip().lower() in ("1", "true", "yes", "on")
 
