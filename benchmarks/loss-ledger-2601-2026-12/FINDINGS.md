@@ -15403,3 +15403,9 @@ back on today's record and re-exported; none counted by `bar_truth` as a right a
 (2.726 rule one, the moved curves): Litolff Viola 90-93 (blue open); Brahms Bassoon 16-17 and Clarinet 34-35 (blue open), Horn 39-40 (blue), Timpani 35-37 and 39-41 (two
 plain slurs), Flute 7 (a slur end). Owner not pinned: Litolff Flute 118-119 C6 (a plain slur). Blue turned red: Litolff Bassoon 11-12, Flutes F 49-51. No black curve turned red;
 red curves were added beside standing ones at Litolff Horn 103-104, p5 Clarinet 1-2 and Flute 56-57, Brahms Flute 11-12 and Clarinet 1-2.
+
+Correction after the crops (`out/print/gone-curves-0101/`, printed scan with a
+box on the traced ink): Viola 90-93 is not lost. The ink is the Cello's slur,
+hung on the Viola on 12-31, and today's file writes a black slur on the Cello
+from bar 90 to 93. Bassoon 16-17 was the Clarinet's lower tie hung on the
+Bassoon (the Clarinet tie is written both days).
