@@ -856,8 +856,11 @@ NOT_A_STAGE = frozenset({
     "letter_molds.py",
     # ROADMAP 2.722. `page_words.py` is PURE (the page's pictures, its staff lines and the text readers' words in; sure words, patterns, fits and refused
     # places out: no log, no cell, no quantity named) -- `gather.gather_direction_words` and `gather.gather_page_word_fills` are its stages (switch
-    # `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default OFF).
+    # `OMR_WORDS_READ_OFF_THE_UNTOUCHED_PAGE`, default ON 2027-01-01).
     "page_words.py",
+    # ROADMAP 2.756 r2. `word_store.py` reads pages for their words and keeps the word cuts on disk: no log, no quantity named -- `gather.gather_word_store`
+    # is its stage (switch `OMR_WORDS_LEARNED_FROM_THE_WHOLE_SCORE`, default ON 2027-01-01).
+    "word_store.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /
     # unknown). It writes nothing and runs no stage; its callers (ADJUDICATE `rhythm._bar_lengths_for`, EVALUATE

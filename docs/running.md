@@ -233,6 +233,17 @@ on the frozen sample; the first run of a sample page reads it, every later one d
 smaller page list (a control; the report says it is not the frozen sample). Cache OFF unless a dir is given; each process prints
 `detector-cache: N hit, M miss, ... MB` on exit.
 
+**A page-read script passes it (ROADMAP 2.768).** `python3 -m tools.omr.staged` and any script that calls it read without the saved
+answers unless told. Pass the one flag, with the shared directory's absolute path so that every worktree uses the same one:
+`--detector-cache /Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/detector-cache` (a landing runner that deletes `OMR_*`
+from its environment takes `OMR_DETECTOR_CACHE=<that path>` among its `KEY=V` arguments instead). New weights, a different render of
+the page, a different crop, `imgsz` or conf floor, or another ultralytics or torch version is a miss and is read fresh. The process
+prints `detector-cache: N hit, M miss` on exit: a second read of the same pages should say 0 miss.
+
+**A score's words are learned before it is read (ROADMAP 2.756, ON).** Once per score, and again after the words reader's own source or the lexicon
+changes: `python3 -m tools.omr.staged.word_store build SCORE.pdf` (one process, about half an hour for an 87-page score). Where no store fits, the read
+knows only its own pages' words, prints that it has none and files it on the record.
+
 **Read the same cells (ROADMAP 2.231, the master cell map).** Cells are cut fresh in every gather, so an upstream staff or
 barline change moves them and two arms can read different cells. A MASTER (`tools/omr/staged/cell_map.py`, machine-local
 under `library/_shared-records/cell-maps/<pdf-sha16>-dpi600/`, gitignored) freezes per page every staff, barline, the

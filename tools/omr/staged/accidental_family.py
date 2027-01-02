@@ -24,6 +24,8 @@ from __future__ import annotations
 import os
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+import numpy as np
+
 ENV = "OMR_ACCIDENTAL_FAMILY"
 REASON = "accidental_family"
 
@@ -548,6 +550,104 @@ def family_row(detector_class: str, box: Sequence[float], strokes: Sequence[Any]
             "agrees_with_detector": (t["type"] == type_of_class(detector_class)) if t["type"] in TYPES else None}
     if kind_enabled():
         out["features"]["class_sign_stands"] = class_sign_stands(out, box, sp)      # 2.247 r2: read by gather_accidental_positions
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.767 -- A SHARP WITH ONE UPRIGHT BROKEN IS NEVER CALLED A FLAT (flag `OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT`, default ON 2027-01-01)
+# ─────────────────────────────────────────────────────────────────────────────
+#: CAUSE (Litolff p1 Clarinets bar 18): a printed sharp whose right upright is missing between its two bars. `read_type` counts only an upright of
+#: `STEM_MIN_SP` or more, so one is left; the two bars and what remains of the other upright are the "bowl"; it answers flat, over the detector.
+#: THE RULE (ours, in a musician's words): a flat is one upright with a closed bowl at its foot and nothing crossing it. Where two bars run out of
+#: the upright's LEFT side, and a thin piece of a second upright stands where a sharp's would -- at the upright's top, or down at its foot -- the
+#: sign is not called a flat: it is not named (`unclear`), and the note is blue with the detector's sign and `flat` / `sharp` on the record.
+#: NEVERS: never where only one of the two marks is there (a staff or ledger line's leftover crosses a real flat; a neighbouring sign's upright
+#: stands beside one); never names a sharp from the shape; never a sharp where no sign was boxed; never a key signature's box; changes only a
+#: "flat" -- never a natural, a sharp or an unclear reading.
+#: INK / BOX ([4.9]): both marks are read from the sign's OWN INK (the union of its strokes' pixels), sized in staff spaces; the box only seeds the
+#: strokes, as before.
+#: SIZES: the second upright stands `STEM_GAP_MIN_SP` or more from the first and no farther than the sharp is wide; its ends within the sharp's own
+#: stagger (`SHARP_STAGGER_MAX_SP` at the top, `SHARP_STAGGER_REVERSE_MAX_SP` at the foot). The other four below are measured on two publishers
+#: (Litolff, Breitkopf) and may only NARROW elsewhere (CLAUDE 4).
+BROKEN_SHARP_ENV = "OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT"
+BROKEN_SHARP_WHY = "a_sharps_two_bars_and_a_piece_of_its_second_upright"
+#: a piece of a second upright: no wider than this, and at least this long
+UPRIGHT_STUB_MAX_W_SP = 0.32
+UPRIGHT_STUB_MIN_H_SP = 0.25
+#: the farthest a second upright stands from the first, centre to centre (measured 0.44-0.63)
+UPRIGHT_STUB_MAX_GAP_SP = 0.8
+#: a bar crossing the upright: ink running at least this far out of its left side, over at least this height
+BAR_OUT_LEFT_MIN_SP = 0.2
+BAR_MIN_H_SP = 0.15
+
+
+def broken_sharp_enabled() -> bool:
+    """`OMR_SHARP_WITH_A_BROKEN_UPRIGHT_IS_NO_FLAT` (ROADMAP 2.767), ON by default since 2027-01-01; 0, false, no or off turn it OFF."""
+    return os.environ.get(BROKEN_SHARP_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _runs(flags: Any) -> List[Tuple[int, int]]:
+    """[(start, end_exclusive)] of the True runs of a 1-d boolean array."""
+    idx = np.flatnonzero(flags)
+    if not idx.size:
+        return []
+    cut = np.flatnonzero(np.diff(idx) > 1)
+    return [(int(a), int(b) + 1) for a, b in zip(np.r_[idx[0], idx[cut + 1]], np.r_[idx[cut], idx[-1]])]
+
+
+def a_sharps_marks(ink: Any, upright: Sequence[float], sp: float) -> Dict[str, Any]:
+    """The two marks of a sharp around the ONE upright a flat was read from. `ink` = the sign's own ink as a boolean array; `upright` = its
+    (x0, y0, x1, y1) and `sp` the staff space, both in the array's pixels. Returns `{"bars_out_left": n, "upright_pieces": [(top, bottom)]}`
+    (heights in spaces below the upright's top). Pure."""
+    x0, y0, x1, y1 = [float(v) for v in upright]
+    h = (y1 - y0) / sp
+    left: List[bool] = []
+    right: List[bool] = []
+    for row in ink:
+        out = stub = False
+        for a, b in _runs(row):
+            if a <= x1 and b >= x0:                                     # the run through the upright: what runs out of its left side
+                out = out or (x0 - a) / sp >= BAR_OUT_LEFT_MIN_SP
+            elif a >= x1 and (b - a) / sp <= UPRIGHT_STUB_MAX_W_SP:     # a thin run apart from it, where a second upright stands
+                stub = stub or STEM_GAP_MIN_SP <= ((a + b) / 2.0 - (x0 + x1) / 2.0) / sp <= UPRIGHT_STUB_MAX_GAP_SP
+        left.append(out)
+        right.append(stub)
+    bars = [r for r in _runs(np.array(left, dtype=bool)) if (r[1] - r[0]) / sp >= BAR_MIN_H_SP]
+    pieces = []
+    for a, b in _runs(np.array(right, dtype=bool)):
+        top, bot = (a - y0) / sp, (b - y0) / sp
+        if (b - a) / sp >= UPRIGHT_STUB_MIN_H_SP and (top <= SHARP_STAGGER_MAX_SP or bot >= h - SHARP_STAGGER_REVERSE_MAX_SP):
+            pieces.append((round(top, 2), round(bot, 2)))
+    return {"bars_out_left": len(bars), "upright_pieces": pieces}
+
+
+def never_a_flat_from_a_sharp(fam: Dict[str, Any], strokes: Sequence[Any], image: Any, box: Sequence[float], sp: float) -> Dict[str, Any]:
+    """ROADMAP 2.767 (rule above): `fam` is `family_row`'s dict for an `accidental*` box; `strokes` the cell's strokes; `image` the cell's
+    staff-erased raster (`image_no_staff`, ink = 0, canonical px -- the stroke map's own masks are reduced too far to keep a broken upright apart
+    from a bar); `sp` canonical px. Returns `fam` unchanged unless its flat shows both marks of a sharp."""
+    if (not broken_sharp_enabled() or fam.get("why") != "one_stem_with_a_bowl" or image is None
+            or not str(fam.get("detector_class", "")).lower().startswith("accidental")):
+        return fam
+    parts = [p for i in fam.get("members") or () if 0 <= i < len(strokes) for p in (getattr(strokes[i], "parts", None) or [strokes[i]])]
+    stems = [p for p in parts if p.kind == "vertical" and STEM_MIN_SP <= p.length_sp <= STEM_MAX_SP]
+    if len(stems) != 1:
+        return fam
+    sx0, sy0, sx1, sy1 = _sbox(stems[0])
+    img = np.asarray(image)
+    # the sign's rows, and across only as far as a bar or a second upright can reach
+    top = max(0, int(min(fam["box"][1], sy0) - 0.3 * sp))
+    bottom = min(img.shape[0], int(max(fam["box"][3], sy1) + 0.3 * sp) + 1)
+    left = max(0, int(sx0 - sp))
+    right = min(img.shape[1], int(sx1 + UPRIGHT_STUB_MAX_GAP_SP * sp + UPRIGHT_STUB_MAX_W_SP * sp) + 1)
+    marks = a_sharps_marks(img[top:bottom, left:right] == 0, (sx0 - left, sy0 - top, sx1 - left, sy1 - top), sp)
+    if marks["bars_out_left"] < 2 or not marks["upright_pieces"]:
+        return fam
+    det = fam.get("detector_type")
+    could = ["sharp", "flat"] + ([det] if det in TYPES and det not in ("sharp", "flat") else [])
+    out = dict(fam, type="unclear", why=BROKEN_SHARP_WHY, margin=None, agrees_with_detector=None)
+    out["features"] = dict(fam.get("features") or {}, shape_candidates=could, **marks)
+    if kind_enabled():
+        out["features"]["class_sign_stands"] = class_sign_stands(out, box, sp)
     return out
 
 

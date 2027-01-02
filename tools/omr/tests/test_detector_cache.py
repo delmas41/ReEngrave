@@ -2,6 +2,8 @@
 ultralytics NMS + construct_results, so a miss/hit comparison exercises the same code a real model does."""
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pytest
 
@@ -104,6 +106,18 @@ def test_one_key_part_is_a_miss(tmp_path, wfile, change):
     elif change == "shape":
         img = np.full((201, 300, 3), 255, np.uint8)
     _run(m, w, root, img, **kw)
+    assert m.calls == n + 1
+
+
+def test_weights_overwritten_at_the_same_path_is_a_miss(tmp_path, wfile):
+    """ROADMAP 2.768: new weights dropped over the old file (same path, same size) must not be answered by the old ones."""
+    m, root = FakeModel(), tmp_path / "c"
+    _run(m, wfile, root, _img())
+    n = m.calls
+    before = os.stat(wfile).st_mtime_ns
+    open(wfile, "wb").write(b"weights-two")
+    os.utime(wfile, ns=(before + 10**9, before + 10**9))
+    _run(m, wfile, root, _img())
     assert m.calls == n + 1
 
 
