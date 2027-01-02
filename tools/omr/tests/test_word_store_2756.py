@@ -112,6 +112,10 @@ def test_a_copy_from_unclear_ink_is_never_taken_from_the_store(tmp_path):
     assert st.looks[0].own_copies == [] and note["copies"] == 0
 
 
+def test_a_path_with_no_file_behind_it_has_no_store(tmp_path):
+    assert WS.load(tmp_path / "gone.pdf", tmp_path / "stores") == (None, {"why": "no_pdf"})
+
+
 def test_never_the_pocket_litolff(tmp_path):
     pdf = tmp_path / "beethoven--imslp984073.pdf"
     pdf.write_bytes(b"s")

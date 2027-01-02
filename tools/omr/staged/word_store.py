@@ -196,7 +196,7 @@ class Store:
 def load(pdf_path: Any, root: Any = None) -> Tuple[Optional[Store], Dict[str, Any]]:
     """`(store, note)`. The store is None where there is none to trust, and the note says why: `no_pdf`, `none_built`, `built_by_another_reader`,
     `half_built`, `another_score`."""
-    if not pdf_path:
+    if not pdf_path or not pathlib.Path(pdf_path).is_file():
         return None, {"why": "no_pdf"}
     sha = score_id(pdf_path)
     d = store_dir(sha, root)
